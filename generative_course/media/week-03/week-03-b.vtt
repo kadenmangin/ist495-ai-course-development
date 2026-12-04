@@ -1,0 +1,2251 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:03.886
+Picture the last week of month eight at Pulse Fitness.
+
+2
+00:00:03.886 --> 00:00:13.673
+ClassSpot's small-business tier is about to switch off, and the new booking system has gone live at all four studios, right on schedule.
+
+3
+00:00:13.673 --> 00:00:15.328
+The demo was beautiful.
+
+4
+00:00:15.328 --> 00:00:21.877
+Smooth animations, bright colors, a booking screen the owner showed off at a staff meeting.
+
+5
+00:00:21.877 --> 00:00:25.763
+Then Saturday morning arrives at the Riverside studio.
+
+6
+00:00:25.763 --> 00:00:27.994
+A line forms at the front desk.
+
+7
+00:00:27.994 --> 00:00:39.004
+The associate on shift started three weeks ago, and the check-in screen needs five taps and a search that behaves differently from the one she practiced.
+
+8
+00:00:39.004 --> 00:00:43.538
+Instructors cannot find the waitlist button for their regulars.
+
+9
+00:00:43.538 --> 00:00:50.663
+Corporate still cannot see which equipment is broken, because nobody ever agreed who types that in.
+
+10
+00:00:50.663 --> 00:00:55.628
+Everything the team built works, and the project is still in trouble.
+
+11
+00:00:55.628 --> 00:00:56.996
+Today is about why.
+
+12
+00:00:56.996 --> 00:01:08.294
+It is about the map every systems project follows, the five analyst roles who walk it together, and one test that tells you whether all that effort mattered.
+
+13
+00:01:08.294 --> 00:01:11.748
+I will say the test now so you can watch for it.
+
+14
+00:01:11.748 --> 00:01:16.138
+Success is value to the organization, not a wonderful system.
+
+15
+00:01:16.138 --> 00:01:20.926
+By the end of this lecture you will be able to do five things.
+
+16
+00:01:20.926 --> 00:01:29.112
+First, name the four phases in order, say what question each one answers, and name what each one produces.
+
+17
+00:01:29.112 --> 00:01:37.143
+Second, take any activity on a Pulse Fitness project and place it in the right phase and the right step.
+
+18
+00:01:37.143 --> 00:01:46.102
+Third, explain gradual refinement, and recognize when it is perfectly normal for work to return to an earlier phase.
+
+19
+00:01:46.102 --> 00:01:53.670
+Fourth, tell the five analyst roles apart and say which of them leads at which point in a project.
+
+20
+00:01:53.670 --> 00:02:03.864
+And fifth, explain why an analyst is judged by value to the organization, and turn that value into numbers you could actually check.
+
+21
+00:02:03.864 --> 00:02:08.729
+There are two pause points in this video, so keep a pen nearby.
+
+22
+00:02:08.729 --> 00:02:11.586
+Let's begin with the big idea itself.
+
+23
+00:02:11.586 --> 00:02:16.467
+The systems development life cycle, or SDLC for short, is a process.
+
+24
+00:02:16.467 --> 00:02:20.055
+Not a product, not a piece of software, a process.
+
+25
+00:02:20.055 --> 00:02:33.261
+It describes how an organization works out how an information system can support a business need, designs that system, builds or buys it, and delivers it to the people who will use it.
+
+26
+00:02:33.261 --> 00:02:35.630
+Why bother with a process at all?
+
+27
+00:02:35.630 --> 00:02:45.175
+Because systems are expensive, they involve many people who want different things, and they are hard to change once they are running.
+
+28
+00:02:45.175 --> 00:02:56.946
+A booking system at Pulse Fitness touches roughly nine thousand members, about thirty-five instructors, about twenty front-desk associates and four studio managers.
+
+29
+00:02:56.946 --> 00:03:05.845
+If everybody improvises, nobody knows what has been decided, what is still open, or who has to say yes before the next move.
+
+30
+00:03:05.845 --> 00:03:08.716
+The SDLC gives the team a shared script.
+
+31
+00:03:08.716 --> 00:03:18.621
+It names the kinds of work that must happen, the order in which decisions get firmer, and the documents that prove each decision was made.
+
+32
+00:03:18.621 --> 00:03:22.591
+The key person in this process is the systems analyst.
+
+33
+00:03:22.591 --> 00:03:25.238
+So what does an analyst actually do?
+
+34
+00:03:25.238 --> 00:03:37.151
+An analyst studies how the business operates today, spots places where a system could make things better, and then shapes a system that captures that improvement.
+
+35
+00:03:37.151 --> 00:03:40.092
+Notice what that description leaves out.
+
+36
+00:03:40.092 --> 00:03:47.151
+It does not say the analyst writes the software, though many analysts can read and discuss code.
+
+37
+00:03:47.151 --> 00:03:52.298
+It does not say the analyst is graded on how clever the technology is.
+
+38
+00:03:52.298 --> 00:04:02.078
+Think of the analyst as the person who stands between the business and the technology and makes sure each side understands the other.
+
+39
+00:04:02.078 --> 00:04:17.078
+When a studio manager at Eastgate says, we cannot see what is happening in our classes, the analyst's job is to find out what that really means, what it costs, and what a system would need to do about it.
+
+40
+00:04:17.078 --> 00:04:21.931
+Programmers then build from the clarity the analyst helped create.
+
+41
+00:04:21.931 --> 00:04:26.493
+Now the sentence I most want you to remember from this lecture.
+
+42
+00:04:26.493 --> 00:04:31.779
+The analyst's goal is value for the organization, not a wonderful system.
+
+43
+00:04:31.779 --> 00:04:34.603
+Compare two outcomes for Pulse Fitness.
+
+44
+00:04:34.603 --> 00:04:47.059
+In the first, the team ships a gorgeous booking app, but the front desk cannot check a member in quickly on a Saturday morning, and the ClassSpot cutoff has already passed.
+
+45
+00:04:47.059 --> 00:04:56.690
+In the second, the team delivers a plainer system on time, with a real waitlist and a check-in screen a new hire learns in one shift.
+
+46
+00:04:56.690 --> 00:05:00.528
+The first is the more beautiful piece of engineering.
+
+47
+00:05:00.528 --> 00:05:02.628
+The second creates the value.
+
+48
+00:05:02.628 --> 00:05:16.748
+It cuts double-bookings, moves complaints from about one hundred fifty a month toward the target of under forty, and means a booking system exists on the day ClassSpot's small-business tier ends.
+
+49
+00:05:16.748 --> 00:05:18.486
+Technology is the means.
+
+50
+00:05:18.486 --> 00:05:19.862
+Value is the point.
+
+51
+00:05:19.862 --> 00:05:22.048
+What does value actually mean?
+
+52
+00:05:22.048 --> 00:05:29.989
+For most companies it ultimately means higher profit, reached through more revenue, lower cost or lower risk.
+
+53
+00:05:29.989 --> 00:05:34.434
+Government agencies and nonprofits measure value differently.
+
+54
+00:05:34.434 --> 00:05:41.501
+They might count people served, a service level met, or a mission advanced within a fixed budget.
+
+55
+00:05:41.501 --> 00:05:45.144
+Whatever the measure, the system is a means to it.
+
+56
+00:05:45.144 --> 00:05:53.158
+For Pulse Fitness, value shows up as retained members, because members who cannot book a class tend to cancel.
+
+57
+00:05:53.158 --> 00:06:03.212
+It shows up as fewer front-desk hours spent fixing booking problems, a lower no-show rate, and a launch that beats the ClassSpot deadline.
+
+58
+00:06:03.212 --> 00:06:07.365
+Here is a habit that will serve you for the whole course.
+
+59
+00:06:07.365 --> 00:06:12.757
+Ask of any feature, who is better off, by how much, and how would we know?
+
+60
+00:06:12.757 --> 00:06:16.909
+If nobody can answer, that feature is a candidate to cut.
+
+61
+00:06:16.909 --> 00:06:24.414
+State value as something you can measure, like a complaint count or a no-show rate, never as a feeling.
+
+62
+00:06:24.414 --> 00:06:27.522
+Why does a process like this save value?
+
+63
+00:06:27.522 --> 00:06:30.630
+Think about when you discover a mistake.
+
+64
+00:06:30.630 --> 00:06:33.816
+Take the waitlist rule for Elite members.
+
+65
+00:06:33.816 --> 00:06:45.239
+If you find out during analysis that nobody has defined it, fixing it costs one sentence in a requirement and a conversation with a studio manager.
+
+66
+00:06:45.239 --> 00:06:52.233
+If you find out during design, a data layout has to change and a screen has to be redrawn.
+
+67
+00:06:52.233 --> 00:06:57.906
+If you find out during construction, code and tests have to be rewritten.
+
+68
+00:06:57.906 --> 00:07:10.805
+If you find out after launch, you are patching a live system while a front desk is busy and members are watching, and you are also explaining yourself to the sponsor.
+
+69
+00:07:10.805 --> 00:07:17.488
+I am not giving you numbers for this, because the exact amounts vary between projects.
+
+70
+00:07:17.488 --> 00:07:20.208
+This curve is only an illustration.
+
+71
+00:07:20.208 --> 00:07:22.539
+But the direction is reliable.
+
+72
+00:07:22.539 --> 00:07:30.621
+The later a mistake is found, the more of the system stands on top of it, and the more it costs to move.
+
+73
+00:07:30.621 --> 00:07:31.458
+Quick recap.
+
+74
+00:07:31.458 --> 00:07:36.479
+The SDLC is a process for turning a business need into a working system.
+
+75
+00:07:36.479 --> 00:07:40.663
+The systems analyst bridges the business and the technology.
+
+76
+00:07:40.663 --> 00:07:49.241
+And the analyst's goal is value to the organization, stated in measurable terms, not a system that merely impresses people.
+
+77
+00:07:49.241 --> 00:07:56.861
+The SDLC has four phases, and the quickest way to remember them is by the question each one answers.
+
+78
+00:07:56.861 --> 00:08:02.043
+Planning asks why we should build this, and how we will go about it.
+
+79
+00:08:02.043 --> 00:08:09.738
+Analysis asks who the users are, what the system has to do, and the places and times it will be used.
+
+80
+00:08:09.738 --> 00:08:12.558
+Design asks how exactly it will work.
+
+81
+00:08:12.558 --> 00:08:18.044
+And implementation asks how we build it, deliver it and keep it running.
+
+82
+00:08:18.044 --> 00:08:20.635
+Why, then what, then how, then do.
+
+83
+00:08:20.635 --> 00:08:25.359
+Notice that the questions get more specific as you move right.
+
+84
+00:08:25.359 --> 00:08:32.521
+Planning is allowed to be broad, because it is deciding whether the project deserves to exist.
+
+85
+00:08:32.521 --> 00:08:36.712
+Analysis has to become concrete about people and needs.
+
+86
+00:08:36.712 --> 00:08:40.065
+Design has to become exact about mechanisms.
+
+87
+00:08:40.065 --> 00:08:42.656
+Implementation has to become real.
+
+88
+00:08:42.656 --> 00:08:48.828
+That growing precision is the heart of this lecture, and we will name it shortly.
+
+89
+00:08:48.828 --> 00:08:50.862
+Each phase is made of steps.
+
+90
+00:08:50.862 --> 00:09:00.816
+Each step uses techniques, such as interviewing people, drawing models or building a prototype, and each technique produces deliverables.
+
+91
+00:09:00.816 --> 00:09:09.971
+A deliverable is a tangible output that other people can review, such as a plan, a model, a specification or working software.
+
+92
+00:09:09.971 --> 00:09:13.241
+That hierarchy is more useful than it sounds.
+
+93
+00:09:13.241 --> 00:09:18.182
+When you feel lost on a project, ask yourself which step you are in.
+
+94
+00:09:18.182 --> 00:09:26.174
+If you cannot answer, you cannot say what you should be producing, and you cannot say who needs to look at it.
+
+95
+00:09:26.174 --> 00:09:29.880
+Deliverables also give a sponsor something to hold.
+
+96
+00:09:29.880 --> 00:09:33.295
+A sponsor cannot inspect progress as a feeling.
+
+97
+00:09:33.295 --> 00:09:38.817
+A sponsor can read a plan, challenge a proposal and approve a specification.
+
+98
+00:09:38.817 --> 00:09:47.172
+Each phase ends with a deliverable that is a natural moment to stop, show the work and ask whether everyone agrees.
+
+99
+00:09:47.172 --> 00:09:49.652
+Here are the four main deliverables.
+
+100
+00:09:49.652 --> 00:09:55.025
+Planning produces the project plan, which says how the work will be organized.
+
+101
+00:09:55.025 --> 00:10:04.393
+Analysis produces the system proposal, which summarizes what the business needs and lets the decision makers choose whether to continue.
+
+102
+00:10:04.393 --> 00:10:10.454
+Design produces the system specification, which is the blueprint the builders work from.
+
+103
+00:10:10.454 --> 00:10:19.064
+Implementation produces a working system, along with a support plan that says how the system will be kept alive after launch.
+
+104
+00:10:19.064 --> 00:10:21.269
+Four phases, four named outputs.
+
+105
+00:10:21.269 --> 00:10:28.708
+If someone tells you the project is in design, you can ask, may I see the system proposal that got you here?
+
+106
+00:10:28.708 --> 00:10:34.700
+If someone says the system is ready to build, you can ask for the system specification.
+
+107
+00:10:34.700 --> 00:10:43.448
+Those questions are how analysts keep projects honest, and they work in any organization, in any industry, with any technology.
+
+108
+00:10:43.448 --> 00:10:49.388
+A word of warning about vocabulary, because the phases use words that sound alike.
+
+109
+00:10:49.388 --> 00:10:55.255
+Students mix up the analysis deliverable and the design deliverable all the time.
+
+110
+00:10:55.255 --> 00:10:56.342
+Here is a test.
+
+111
+00:10:56.342 --> 00:11:03.441
+Read a sentence and ask whether it says what the business needs or how the system will provide it.
+
+112
+00:11:03.441 --> 00:11:08.584
+A member can join the waitlist for a full class is a statement of need.
+
+113
+00:11:08.584 --> 00:11:14.886
+It says nothing about databases or screens, and a studio manager can read it and agree.
+
+114
+00:11:14.886 --> 00:11:21.333
+It belongs in analysis, in the requirements and the models that feed the system proposal.
+
+115
+00:11:21.333 --> 00:11:32.126
+The booking record has a waitlist position field, and a program promotes the next member whenever a cancellation occurs, is a statement of mechanism.
+
+116
+00:11:32.126 --> 00:11:36.906
+A studio manager would not check that sentence, an engineer would.
+
+117
+00:11:36.906 --> 00:11:40.528
+It belongs in design, in the system specification.
+
+118
+00:11:40.528 --> 00:11:43.788
+Same idea, different level, different reader.
+
+119
+00:11:43.788 --> 00:11:49.655
+When you write a sentence in either phase, know which reader you are writing for.
+
+120
+00:11:49.655 --> 00:11:52.938
+Let me start a whiteboard we will keep growing.
+
+121
+00:11:52.938 --> 00:11:58.804
+It is for the Pulse Booking and Membership System, or PBMS, the project in our case.
+
+122
+00:11:58.804 --> 00:12:10.468
+In the planning row I write project plan, with the month eight ClassSpot deadline as a fixed point and a one-time budget ceiling of three hundred ten thousand dollars.
+
+123
+00:12:10.468 --> 00:12:19.268
+In the analysis row, system proposal, holding requirements and models for booking, waitlists, check-in and equipment tracking.
+
+124
+00:12:19.268 --> 00:12:26.880
+In the design row, system specification, holding the architecture, screens, data layouts and program designs.
+
+125
+00:12:26.880 --> 00:12:34.493
+In the implementation row, a working system and a support plan, installed one studio at a time with training.
+
+126
+00:12:34.493 --> 00:12:36.169
+Keep this board in mind.
+
+127
+00:12:36.169 --> 00:12:44.690
+Everything in the next several minutes fills in a row, and every example you meet in the course should be placeable on it.
+
+128
+00:12:44.690 --> 00:12:45.329
+To recap.
+
+129
+00:12:45.329 --> 00:12:47.177
+Planning asks why and how.
+
+130
+00:12:47.177 --> 00:12:50.019
+Analysis asks who, what, where and when.
+
+131
+00:12:50.019 --> 00:12:51.795
+Design asks how it works.
+
+132
+00:12:51.795 --> 00:12:54.993
+Implementation builds, delivers and supports.
+
+133
+00:12:54.993 --> 00:12:58.759
+Each produces a named deliverable you can ask to see.
+
+134
+00:12:58.759 --> 00:13:01.085
+Pause the video and try this.
+
+135
+00:13:01.085 --> 00:13:04.615
+Four Pulse Fitness activities are on screen.
+
+136
+00:13:04.615 --> 00:13:09.108
+For each one, name the phase and the step it belongs to.
+
+137
+00:13:09.108 --> 00:13:11.675
+Use the whiteboard in your head.
+
+138
+00:13:11.675 --> 00:13:14.483
+You have two minutes, so start now.
+
+139
+00:15:14.483 --> 00:15:16.335
+Let's check your placements.
+
+140
+00:15:16.335 --> 00:15:23.017
+Activity one, interviewing the four studio managers, is analysis, in the requirements gathering step.
+
+141
+00:15:23.017 --> 00:15:28.045
+You are finding out what the business needs, and that is analysis territory.
+
+142
+00:15:28.045 --> 00:15:34.330
+Activity two, deciding whether to hire an outside firm, is design, in the design strategy step.
+
+143
+00:15:34.330 --> 00:15:44.056
+It sounds like planning because it is about money and risk, but you cannot choose well until you know the requirements, so it comes after analysis.
+
+144
+00:15:44.056 --> 00:15:54.641
+Activity three, planning how desk staff will learn the console, belongs to implementation, in the installation step, which carries training and change planning.
+
+145
+00:15:54.641 --> 00:15:59.471
+Many people say design here, because training feels close to the screens.
+
+146
+00:15:59.471 --> 00:16:00.132
+It is not.
+
+147
+00:16:00.132 --> 00:16:03.573
+Interface design decides what the screens look like.
+
+148
+00:16:03.573 --> 00:16:06.484
+Training prepares people to use what exists.
+
+149
+00:16:06.484 --> 00:16:14.489
+Activity four, estimating whether benefits justify the cost, is planning, in project initiation, where feasibility lives.
+
+150
+00:16:14.489 --> 00:16:18.194
+If you matched all four, you already understand the map.
+
+151
+00:16:18.194 --> 00:16:19.781
+If you missed one, good.
+
+152
+00:16:19.781 --> 00:16:22.759
+The next few minutes walk through every step.
+
+153
+00:16:22.759 --> 00:16:24.309
+Planning has two steps.
+
+154
+00:16:24.309 --> 00:16:26.467
+The first is project initiation.
+
+155
+00:16:26.467 --> 00:16:30.512
+Someone identifies the business value a system could create.
+
+156
+00:16:30.512 --> 00:16:40.558
+The team requests a feasibility analysis, which asks whether the idea is technically possible, financially worthwhile and organizationally realistic.
+
+157
+00:16:40.558 --> 00:16:44.401
+Then decision makers approve the project or turn it down.
+
+158
+00:16:44.401 --> 00:16:48.715
+Notice that nothing here says what the system will do in detail.
+
+159
+00:16:48.715 --> 00:16:51.682
+Initiation asks should we, not what exactly.
+
+160
+00:16:51.682 --> 00:16:55.120
+For Pulse Fitness the story is already in the case.
+
+161
+00:16:55.120 --> 00:16:57.817
+The owner, Renee Okafor, is the sponsor.
+
+162
+00:16:57.817 --> 00:17:01.862
+ClassSpot is ending its small-business tier in eight months.
+
+163
+00:17:01.862 --> 00:17:10.155
+Members double-book, popular classes overfill, and the front desk fields an estimated one hundred fifty complaints a month.
+
+164
+00:17:10.155 --> 00:17:19.864
+Three tools, ClassSpot, FitBill and a paper binder, do not talk to each other, and the planned Northside studio cannot launch on that patchwork.
+
+165
+00:17:19.864 --> 00:17:21.482
+That is a business case.
+
+166
+00:17:21.482 --> 00:17:28.966
+Lecture 3A takes initiation and feasibility much further, so here we only need to see where it sits on the map.
+
+167
+00:17:28.966 --> 00:17:32.343
+The second planning step is project management.
+
+168
+00:17:32.343 --> 00:17:42.332
+Once the project is approved, the project manager creates the workplan, staffs the project and puts supporting tools and controls in place.
+
+169
+00:17:42.332 --> 00:17:44.919
+The deliverable is the project plan.
+
+170
+00:17:44.919 --> 00:17:50.956
+For Pulse Fitness, the shape of that plan is dictated by facts nobody can negotiate.
+
+171
+00:17:50.956 --> 00:17:54.693
+Booking must be live at every studio by month eight.
+
+172
+00:17:54.693 --> 00:17:59.436
+The one-time budget ceiling is three hundred ten thousand dollars.
+
+173
+00:17:59.436 --> 00:18:03.389
+Members must not lose existing reservations on the way.
+
+174
+00:18:03.389 --> 00:18:11.222
+The Northside studio opens in about ten months, so the design must grow to five locations without a redesign.
+
+175
+00:18:11.222 --> 00:18:17.546
+A good project plan turns those constraints into milestones, owners and a list of risks.
+
+176
+00:18:17.546 --> 00:18:20.852
+Treat the plan as a hypothesis, not a promise.
+
+177
+00:18:20.852 --> 00:18:29.044
+It records the best current understanding of the work, and it will be revised as later phases teach the team more.
+
+178
+00:18:29.044 --> 00:18:30.482
+That is not failure.
+
+179
+00:18:30.482 --> 00:18:33.931
+It is exactly how this process is meant to work.
+
+180
+00:18:33.931 --> 00:18:34.862
+Now analysis.
+
+181
+00:18:34.862 --> 00:18:38.871
+Analysis is about the business need, not the technology.
+
+182
+00:18:38.871 --> 00:18:46.962
+It identifies the people who will use the system, the functions it must perform, and the places and times of use.
+
+183
+00:18:46.962 --> 00:18:49.683
+The word how does not belong here yet.
+
+184
+00:18:49.683 --> 00:18:54.122
+The phase has three steps, and the first is analysis strategy.
+
+185
+00:18:54.122 --> 00:18:59.850
+This is the team's plan for the analysis itself, and it centers on two pictures.
+
+186
+00:18:59.850 --> 00:19:02.929
+The as-is picture is how things work today.
+
+187
+00:19:02.929 --> 00:19:15.674
+For Pulse Fitness that means ClassSpot for booking, FitBill for billing, and a paper binder for equipment, with desk staff re-entering the same member information in two systems.
+
+188
+00:19:15.674 --> 00:19:26.056
+The to-be picture is how the business should work if the new system exists, one integrated platform that still uses the existing payment gateway.
+
+189
+00:19:26.056 --> 00:19:37.655
+The strategy decides how the team will learn about both, for example which people to interview and whether someone should watch the front desk on a busy Saturday.
+
+190
+00:19:37.655 --> 00:19:41.209
+The second analysis step is requirements gathering.
+
+191
+00:19:41.209 --> 00:19:53.892
+The team elicits what stakeholders actually need, forms a concept of the new system, and builds business analysis models that describe how the business will run if the system exists.
+
+192
+00:19:53.892 --> 00:19:57.655
+In this course you will build three families of model.
+
+193
+00:19:57.655 --> 00:20:03.509
+Use cases describe what people do with the system, such as a member booking a class.
+
+194
+00:20:03.509 --> 00:20:11.175
+A class diagram describes what things exist and how they relate, such as members, bookings and class sessions.
+
+195
+00:20:11.175 --> 00:20:19.816
+Behavior models describe how things change over time, such as a booking moving from requested to confirmed or to waitlisted.
+
+196
+00:20:19.816 --> 00:20:22.812
+You will meet each one later in the course.
+
+197
+00:20:22.812 --> 00:20:33.126
+Lecture 4B teaches the five main techniques for gathering requirements, and the models turn the raw material into something precise enough to check.
+
+198
+00:20:33.126 --> 00:20:37.237
+Notice that none of these is a screen design or a database.
+
+199
+00:20:37.237 --> 00:20:44.276
+They describe the business, which is why analysis can happen before anyone has chosen any technology.
+
+200
+00:20:44.276 --> 00:20:47.630
+The third analysis step is the system proposal.
+
+201
+00:20:47.630 --> 00:20:57.549
+The findings are packaged and taken to the sponsor and the other senior people with authority, and they choose whether the project goes on.
+
+202
+00:20:57.549 --> 00:21:05.684
+For Pulse Fitness that audience would be Renee Okafor, the four studio managers and the corporate operations lead.
+
+203
+00:21:05.684 --> 00:21:16.317
+The proposal summarizes the requirements and models and includes a revised view of feasibility, now informed by real detail instead of early guesses.
+
+204
+00:21:16.317 --> 00:21:18.672
+Do not treat this as a formality.
+
+205
+00:21:18.672 --> 00:21:24.666
+It is a genuine go or no-go moment, and it is the last cheap place to change course.
+
+206
+00:21:24.666 --> 00:21:33.872
+Perhaps the sponsor asks for a smaller scope to protect the deadline, or realizes that one requirement costs more than its value.
+
+207
+00:21:33.872 --> 00:21:43.862
+Either answer is a success of the process, because the organization learned it before spending the large sums that live in the later phases.
+
+208
+00:21:43.862 --> 00:21:49.818
+One mistake appears again and again in analysis, and it is drifting into how too early.
+
+209
+00:21:49.818 --> 00:21:53.104
+Imagine a meeting during requirements gathering.
+
+210
+00:21:53.104 --> 00:22:00.635
+A well-meaning developer says, we should use a relational database and send push alerts for waitlist openings.
+
+211
+00:22:00.635 --> 00:22:02.073
+It sounds productive.
+
+212
+00:22:02.073 --> 00:22:10.905
+But nobody has yet decided who gets offered a freed seat, how long they have to accept, or what an Elite member's priority means.
+
+213
+00:22:10.905 --> 00:22:17.614
+The analyst's reply is a question about what the member must be able to do when the class is full.
+
+214
+00:22:17.614 --> 00:22:25.008
+Analysis postpones technology choices deliberately, so they can be made against requirements that are clear.
+
+215
+00:22:25.008 --> 00:22:27.678
+That does not mean ignoring technology.
+
+216
+00:22:27.678 --> 00:22:32.812
+The infrastructure analyst may still be asked whether an idea is realistic.
+
+217
+00:22:32.812 --> 00:22:40.138
+It means the decisions about mechanisms wait until design, when there is something solid to choose against.
+
+218
+00:22:40.138 --> 00:22:40.521
+Recap.
+
+219
+00:22:40.521 --> 00:22:46.709
+Planning has two steps, project initiation and project management, and produces the project plan.
+
+220
+00:22:46.709 --> 00:22:55.448
+Analysis has three, strategy, requirements gathering and the system proposal, and it asks what the business needs, never how to build it.
+
+221
+00:22:55.448 --> 00:23:07.726
+Design settles the way the system will work: the hardware, software and network it runs on, the screens, forms and reports people see, and the databases and files behind them.
+
+222
+00:23:07.726 --> 00:23:08.989
+It has four steps.
+
+223
+00:23:08.989 --> 00:23:11.304
+The first is the design strategy.
+
+224
+00:23:11.304 --> 00:23:20.776
+The team decides whether to develop the system in-house, outsource development to another company, or buy an existing packaged product.
+
+225
+00:23:20.776 --> 00:23:25.336
+For Pulse Fitness, the case packet deliberately leaves this open.
+
+226
+00:23:25.336 --> 00:23:28.563
+The choice is scheduled for around month four.
+
+227
+00:23:28.563 --> 00:23:32.141
+Why does it come after analysis rather than before?
+
+228
+00:23:32.141 --> 00:23:38.596
+Because you cannot compare a vendor's product against requirements you have not yet written.
+
+229
+00:23:38.596 --> 00:23:48.558
+A packaged tool might cover the waitlist well and the equipment tracking badly, and you would only know by checking each against the proposal.
+
+230
+00:23:48.558 --> 00:23:56.276
+Later in the course we study how to weigh these three paths, so here the key point is where the decision sits.
+
+231
+00:23:56.276 --> 00:24:01.675
+The second design step covers architecture design and interface design together.
+
+232
+00:24:01.675 --> 00:24:10.247
+The architecture describes the hardware, software and network the system will use: what runs where, and how the pieces connect.
+
+233
+00:24:10.247 --> 00:24:19.628
+For Pulse Fitness that means tablets or kiosks at four front desks, a hosted application, and a connection to the existing payment gateway.
+
+234
+00:24:19.628 --> 00:24:29.279
+The case warns that studio Wi-Fi was not built with a business-critical system in mind, so the architecture cannot assume perfect connectivity.
+
+235
+00:24:29.279 --> 00:24:36.771
+Interface design describes how users move through the system and what the screens, forms and reports look like.
+
+236
+00:24:36.771 --> 00:24:38.796
+Think of the check-in console.
+
+237
+00:24:38.796 --> 00:24:46.017
+Desk staff turn over often, they are mostly part-time students, and a long line is visible to every member.
+
+238
+00:24:46.017 --> 00:24:50.809
+The interface has to be learnable in one shift and fast under pressure.
+
+239
+00:24:50.809 --> 00:24:56.276
+That is a design requirement that comes from the people, not from the technology.
+
+240
+00:24:56.276 --> 00:25:00.612
+The third design step is the database and file specifications.
+
+241
+00:25:00.612 --> 00:25:09.915
+The team defines exactly what data will be stored, in what structure and where, including files that will be loaded from old systems.
+
+242
+00:25:09.915 --> 00:25:25.092
+For Pulse Fitness that includes how a booking records its status and, when a class is full, its position on the waitlist, plus how booking history from ClassSpot and member records from FitBill will be brought across.
+
+243
+00:25:25.092 --> 00:25:27.471
+The fourth step is program design.
+
+244
+00:25:27.471 --> 00:25:36.773
+The team defines the programs or modules to be written and what each one must do, in enough detail that programmers can work from it.
+
+245
+00:25:36.773 --> 00:25:43.767
+One example is a program that promotes the next member in line whenever a cancellation opens a seat.
+
+246
+00:25:43.767 --> 00:25:48.873
+Some summaries describe program design as choosing programming languages.
+
+247
+00:25:48.873 --> 00:25:55.798
+Language choice is a design decision, but it belongs mainly to the strategy and architecture steps.
+
+248
+00:25:55.798 --> 00:26:00.414
+Program design is about the pieces of software and their behavior.
+
+249
+00:26:00.414 --> 00:26:06.233
+Design ends with a package of deliverables that together form the system specification.
+
+250
+00:26:06.233 --> 00:26:10.715
+It is the blueprint handed to the people who will build the system.
+
+251
+00:26:10.715 --> 00:26:17.270
+That brings us to implementation, where the system is actually built, or purchased and configured.
+
+252
+00:26:17.270 --> 00:26:22.554
+This is the phase that draws the most attention, and the case packet shows why.
+
+253
+00:26:22.554 --> 00:26:24.829
+Look at its indicative cost table.
+
+254
+00:26:24.829 --> 00:26:36.534
+If I group the lines by my own reading, the core build or license, data migration, front-desk hardware, testing and training come to two hundred thirty-three thousand dollars.
+
+255
+00:26:36.534 --> 00:26:44.160
+Analysis and design effort is fifty-five thousand, and project management with contingency is twenty-two thousand.
+
+256
+00:26:44.160 --> 00:26:51.250
+That puts about three-quarters of the three hundred ten thousand dollar total in implementation-type work.
+
+257
+00:26:51.250 --> 00:26:55.598
+Treat the grouping as a teaching illustration rather than a rule.
+
+258
+00:26:55.598 --> 00:27:00.414
+It is still a good reminder of why mistakes found late are so expensive.
+
+259
+00:27:00.414 --> 00:27:02.565
+Implementation has three steps.
+
+260
+00:27:02.565 --> 00:27:03.952
+First, construction.
+
+261
+00:27:03.952 --> 00:27:08.878
+The system is built and tested to confirm that it performs as designed.
+
+262
+00:27:08.878 --> 00:27:10.335
+Second, installation.
+
+263
+00:27:10.335 --> 00:27:14.359
+The organization moves from the old system to the new one.
+
+264
+00:27:14.359 --> 00:27:23.587
+Installation includes a conversion plan, which says how data and users cross over, plus a change management plan and a training plan.
+
+265
+00:27:23.587 --> 00:27:28.444
+People often summarize this step as turn off the old, turn on the new.
+
+266
+00:27:28.444 --> 00:27:32.537
+For Pulse Fitness, that is precisely what the case forbids.
+
+267
+00:27:32.537 --> 00:27:40.239
+Members must not lose reservations, so the conversion has to be phased by studio or run in parallel for a time.
+
+268
+00:27:40.239 --> 00:27:47.385
+Riverside might go first, with the old and new booking lists checked against each other, then the rest.
+
+269
+00:27:47.385 --> 00:27:57.931
+Training for about twenty front-desk associates and support for instructors who like ClassSpot are part of installation, not extras bolted on afterward.
+
+270
+00:27:57.931 --> 00:28:01.572
+The third implementation step is the support plan.
+
+271
+00:28:01.572 --> 00:28:16.207
+The team defines who will keep the system running and improving after launch, including how problems are reported, how change requests are collected and how the team reviews the system once it is live.
+
+272
+00:28:16.207 --> 00:28:21.012
+This is the step students forget, and organizations forget it too.
+
+273
+00:28:21.012 --> 00:28:28.585
+A system without a support plan is a system whose first real problem becomes an emergency with no owner.
+
+274
+00:28:28.585 --> 00:28:33.390
+For Pulse Fitness the support plan also has to account for growth.
+
+275
+00:28:33.390 --> 00:28:37.322
+When the Northside studio opens, who adds it, and how?
+
+276
+00:28:37.322 --> 00:28:39.215
+And notice the loop arrow.
+
+277
+00:28:39.215 --> 00:28:46.569
+Support requests, such as a new idea from an instructor, become inputs to the next round of planning.
+
+278
+00:28:46.569 --> 00:28:49.845
+That is why the model is called a life cycle.
+
+279
+00:28:49.845 --> 00:28:56.690
+The system's life continues after the project team celebrates, and the work comes back around.
+
+280
+00:28:56.690 --> 00:28:57.053
+Recap.
+
+281
+00:28:57.053 --> 00:29:05.222
+Design has four steps, strategy, architecture and interface, data and files, and program design, and produces the system specification.
+
+282
+00:29:05.222 --> 00:29:12.000
+Implementation has construction, installation and the support plan, and it is usually the largest share of cost.
+
+283
+00:29:12.000 --> 00:29:21.855
+There is one more big idea about the SDLC, and textbooks state it in a single sentence: the SDLC is a process of gradual refinement.
+
+284
+00:29:21.855 --> 00:29:23.647
+Here is what that means.
+
+285
+00:29:23.647 --> 00:29:28.799
+At the start of a project, the idea of the system is broad and fuzzy.
+
+286
+00:29:28.799 --> 00:29:36.190
+Each phase takes the decisions of the previous phase and makes them more detailed and more precise.
+
+287
+00:29:36.190 --> 00:29:38.057
+Think about an architect.
+
+288
+00:29:38.057 --> 00:29:43.880
+A napkin sketch says there will be a house by the lake with room for a family.
+
+289
+00:29:43.880 --> 00:29:46.643
+A floor plan says where the walls go.
+
+290
+00:29:46.643 --> 00:29:50.376
+Construction drawings say what size every beam is.
+
+291
+00:29:50.376 --> 00:29:52.989
+Then, finally, there is a building.
+
+292
+00:29:52.989 --> 00:29:55.826
+Nobody pours concrete from the napkin.
+
+293
+00:29:55.826 --> 00:30:02.471
+And nobody would draw construction drawings before knowing roughly what the family wants.
+
+294
+00:30:02.471 --> 00:30:10.759
+Planning is the napkin, analysis is the floor plan, design is the drawings, and implementation is the building.
+
+295
+00:30:10.759 --> 00:30:14.238
+Let's watch one Pulse Fitness idea get refined.
+
+296
+00:30:14.238 --> 00:30:16.089
+The idea is the waitlist.
+
+297
+00:30:16.089 --> 00:30:28.969
+At the planning level, it is a vision: members double-book and popular classes overfill, which drives about one hundred fifty complaints a month, and the goal is under forty.
+
+298
+00:30:28.969 --> 00:30:40.962
+At the analysis level it becomes a requirement: when a class is full, a member can join an ordered waitlist, and when a seat opens, the next member is offered it.
+
+299
+00:30:40.962 --> 00:30:44.145
+A booking can now be in a waitlisted state.
+
+300
+00:30:44.145 --> 00:31:01.393
+At the design level it becomes a blueprint: a booking record carries a status and a waitlist position, a program promotes the next member in line on every cancellation, and a screen offers a join-waitlist button when a class is full.
+
+301
+00:31:01.393 --> 00:31:12.645
+At the implementation level it is real: the program is built and tested, desk staff are trained, and the support plan says who watches the no-show rate.
+
+302
+00:31:12.645 --> 00:31:15.310
+Same idea, four levels of precision.
+
+303
+00:31:15.310 --> 00:31:18.209
+Refinement has a practical consequence.
+
+304
+00:31:18.209 --> 00:31:25.195
+Each phase's deliverable becomes the input to the next, so the chain of reasoning has to hold.
+
+305
+00:31:25.195 --> 00:31:30.991
+A good habit is to be able to trace any piece of the system back up the chain.
+
+306
+00:31:30.991 --> 00:31:34.633
+Take the join-waitlist button on a design sketch.
+
+307
+00:31:34.633 --> 00:31:37.011
+Ask which requirement it serves.
+
+308
+00:31:37.011 --> 00:31:42.956
+The requirement says a member can join an ordered waitlist when a class is full.
+
+309
+00:31:42.956 --> 00:31:46.970
+Then ask which value number that requirement supports.
+
+310
+00:31:46.970 --> 00:31:51.057
+It supports fewer double-bookings and fewer complaints.
+
+311
+00:31:51.057 --> 00:31:53.064
+Now run the chain downward.
+
+312
+00:31:53.064 --> 00:32:03.691
+The complaint target led to a requirement, the requirement led to a design element, and the design element is a feature that testing can prove.
+
+313
+00:32:03.691 --> 00:32:11.494
+If you ever find a screen that traces back to no requirement, you may be building something nobody needs.
+
+314
+00:32:11.494 --> 00:32:18.034
+And if you find a requirement that traces to no value, ask why it is on the list at all.
+
+315
+00:32:18.034 --> 00:32:22.345
+That habit connects the phases to the analyst's real goal.
+
+316
+00:32:22.345 --> 00:32:30.021
+The lecture page has an interactive element called the SDLC cycle, and I want to show you how to use it.
+
+317
+00:32:30.021 --> 00:32:35.999
+You will see four phase buttons, a Follow menu, a view toggle and a what-if menu.
+
+318
+00:32:35.999 --> 00:32:41.608
+Pick Equipment tracking from the Follow menu, then click through the phases.
+
+319
+00:32:41.608 --> 00:32:50.539
+At planning, the vision is that corporate cannot see which equipment is broken, because each studio keeps a paper binder.
+
+320
+00:32:50.539 --> 00:32:57.477
+At analysis, it becomes a requirement to record each item's condition and maintenance history.
+
+321
+00:32:57.477 --> 00:33:03.750
+At design, it becomes tables and a tablet form coordinators can use on the gym floor.
+
+322
+00:33:03.750 --> 00:33:09.212
+At implementation, it is migrated binder entries and trained coordinators.
+
+323
+00:33:09.212 --> 00:33:12.533
+Watch the level of detail bar fill as you go.
+
+324
+00:33:12.533 --> 00:33:14.305
+Then try the Roles view.
+
+325
+00:33:14.305 --> 00:33:23.235
+It shows which analyst role leads in the phase you picked, and what that person actually does on a Pulse Fitness project.
+
+326
+00:33:23.235 --> 00:33:26.483
+Spend a few minutes with it after the video.
+
+327
+00:33:26.483 --> 00:33:29.170
+Now the part that surprises beginners.
+
+328
+00:33:29.170 --> 00:33:32.990
+Refinement is gradual, but it is not strictly one way.
+
+329
+00:33:32.990 --> 00:33:34.333
+Real projects loop.
+
+330
+00:33:34.333 --> 00:33:36.455
+Watch the three dashed arrows.
+
+331
+00:33:36.455 --> 00:33:42.820
+Suppose the sponsor reads the system proposal and trims the scope to protect the deadline.
+
+332
+00:33:42.820 --> 00:33:47.701
+The project plan changes, which means work has gone back to planning.
+
+333
+00:33:47.701 --> 00:33:56.541
+Suppose that during design, the team learns that Elite members get priority on the waitlist, a rule no requirement mentioned.
+
+334
+00:33:56.541 --> 00:34:00.148
+The right response is not to code the rule quietly.
+
+335
+00:34:00.148 --> 00:34:07.079
+Work returns to analysis, the requirement is recorded, the models are updated, and design resumes.
+
+336
+00:34:07.079 --> 00:34:12.030
+Suppose that two months after launch, instructors ask for class packs.
+
+337
+00:34:12.030 --> 00:34:21.295
+That request arrives through the support plan, and it is treated like any new idea, with initiation, a feasibility look and a plan.
+
+338
+00:34:21.295 --> 00:34:24.478
+Going back is a normal part of learning more.
+
+339
+00:34:24.478 --> 00:34:30.207
+What would be a failure is going back silently, so nobody knows the plan changed.
+
+340
+00:34:30.207 --> 00:34:35.002
+One more thing before the pause, to prevent a common confusion.
+
+341
+00:34:35.002 --> 00:34:39.949
+The four phases are not a single recipe for how to run a project.
+
+342
+00:34:39.949 --> 00:34:51.670
+A methodology is a formalized approach to carrying out the SDLC, and different methodologies arrange the same kinds of work in different orders and sizes.
+
+343
+00:34:51.670 --> 00:34:54.562
+Some run each phase once, in sequence.
+
+344
+00:34:54.562 --> 00:34:59.966
+Others repeat all four, in short rounds, delivering a little at a time.
+
+345
+00:34:59.966 --> 00:35:09.252
+Next week, in Lecture 4A, we compare the families and the choices, and you will learn how to pick one for a given context.
+
+346
+00:35:09.252 --> 00:35:14.580
+What does not change is that the same four kinds of work still happen.
+
+347
+00:35:14.580 --> 00:35:28.736
+Whatever approach Pulse Fitness picks, someone still has to decide why the system is worth building, find out what it must do, work out how it will operate, and put it in people's hands.
+
+348
+00:35:28.736 --> 00:35:31.552
+The phases are the stable vocabulary.
+
+349
+00:35:31.552 --> 00:35:35.586
+The methodology is how you spend your time inside it.
+
+350
+00:35:35.586 --> 00:35:35.991
+Recap.
+
+351
+00:35:35.991 --> 00:35:42.060
+Gradual refinement means each phase turns the previous phase's decisions into more detail.
+
+352
+00:35:42.060 --> 00:35:47.320
+Work can legitimately return to an earlier phase when you learn something new.
+
+353
+00:35:47.320 --> 00:35:53.793
+And methodologies differ in how they arrange the four phases, not in whether the work gets done.
+
+354
+00:35:53.793 --> 00:35:55.969
+Pause the video and try this.
+
+355
+00:35:55.969 --> 00:35:57.995
+Three events are on screen.
+
+356
+00:35:57.995 --> 00:36:04.297
+For each, say which earlier phase the work returns to and which deliverable changes.
+
+357
+00:36:04.297 --> 00:36:05.573
+Take two minutes.
+
+358
+00:36:05.573 --> 00:36:07.448
+Begin when you are ready.
+
+359
+00:38:07.448 --> 00:38:08.976
+Let's check the loops.
+
+360
+00:38:08.976 --> 00:38:15.921
+Event A, the owner holding equipment tracking out of the first release, sends work back to planning.
+
+361
+00:38:15.921 --> 00:38:22.102
+The project plan changes, and the scope described in the system proposal changes with it.
+
+362
+00:38:22.102 --> 00:38:27.520
+Event B, the waitlist priority for Elite members, sends work back to analysis.
+
+363
+00:38:27.520 --> 00:38:34.395
+You add the requirement, update the booking model, and then resume design with the new information.
+
+364
+00:38:34.395 --> 00:38:47.869
+Event C, class packs requested after launch, starts a new round at planning, entering through the support plan, and it begins with initiation and a quick feasibility look just like any new idea.
+
+365
+00:38:47.869 --> 00:38:50.161
+Notice something about all three.
+
+366
+00:38:50.161 --> 00:38:58.078
+Each loop needed somebody to notice a problem, understand its business meaning, and decide where the fix belonged.
+
+367
+00:38:58.078 --> 00:38:59.606
+Those are people jobs.
+
+368
+00:38:59.606 --> 00:39:04.607
+A project team usually divides that work among several kinds of analyst.
+
+369
+00:39:04.607 --> 00:39:06.621
+So let's meet the five roles.
+
+370
+00:39:06.621 --> 00:39:10.164
+Five roles show up in most descriptions of the SDLC.
+
+371
+00:39:10.164 --> 00:39:15.412
+First, the business analyst, who looks after the business side of the system.
+
+372
+00:39:15.412 --> 00:39:23.453
+That means pinning down the value the system will create and coming up with ideas for how processes could work better.
+
+373
+00:39:23.453 --> 00:39:33.948
+At Pulse Fitness, that person works out how fewer no-shows turn into retained members and revenue, and what a better cancellation process would look like.
+
+374
+00:39:33.948 --> 00:39:38.923
+Second, the systems analyst, who looks after the information system side.
+
+375
+00:39:38.923 --> 00:39:56.301
+That means working out how a system can improve the business, designing the new business processes together with the business analyst, designing the new information system, and making sure the organization's standards for information systems are followed.
+
+376
+00:39:56.301 --> 00:40:03.661
+In our case, the systems analyst models booking, waitlist and check-in, and designs how they behave in PBMS.
+
+377
+00:40:03.661 --> 00:40:09.931
+In this course, when the assignments say you are the analyst, this is the hat you wear most.
+
+378
+00:40:09.931 --> 00:40:20.509
+Third, the infrastructure analyst, who looks after how the system will fit the organization's technical environment: hardware, software, networks and databases.
+
+379
+00:40:20.509 --> 00:40:27.385
+This person has experience with networking and with the products that make up the technical environment.
+
+380
+00:40:27.385 --> 00:40:39.087
+At Pulse Fitness, they judge whether studio Wi-Fi and the link to the payment gateway can carry a business-critical system, and whether the front-desk tablets are up to the job.
+
+381
+00:40:39.087 --> 00:40:44.773
+Fourth, the change management analyst, who looks after the human side of installation.
+
+382
+00:40:44.773 --> 00:40:54.558
+That includes making sure documentation and support exist, teaching people the new system, and planning how to win over those who resist the change.
+
+383
+00:40:54.558 --> 00:41:03.748
+At Pulse, that role plans how instructors who are loyal to ClassSpot, and desk staff who turn over often, will learn to use the new system.
+
+384
+00:41:03.748 --> 00:41:09.103
+A technically perfect system that people quietly route around is a failed system.
+
+385
+00:41:09.103 --> 00:41:12.975
+Fifth, the project manager, who owns the finish line.
+
+386
+00:41:12.975 --> 00:41:22.399
+The job is to land the project on time and within budget, and to make sure the system delivers the benefits the sponsor intended.
+
+387
+00:41:22.399 --> 00:41:35.037
+That includes managing and developing the team members, creating the project plans, assigning resources, and acting as the main point of contact for people outside the team.
+
+388
+00:41:35.037 --> 00:41:48.478
+For Pulse Fitness, this is the person who holds the month eight deadline and the three hundred ten thousand dollar ceiling, and who tells Renee Okafor the truth when either is at risk.
+
+389
+00:41:48.478 --> 00:41:50.012
+Now an honest caveat.
+
+390
+00:41:50.012 --> 00:41:52.350
+These are roles, not job titles.
+
+391
+00:41:52.350 --> 00:41:56.441
+On a small project, one person often wears several hats.
+
+392
+00:41:56.441 --> 00:42:03.892
+In the course assignments, you act as the systems analyst and also the project lead for Pulse Fitness.
+
+393
+00:42:03.892 --> 00:42:10.759
+The other roles still describe work that someone has to do, even when the same person does it.
+
+394
+00:42:10.759 --> 00:42:13.899
+Here is a picture of who typically leads when.
+
+395
+00:42:13.899 --> 00:42:20.316
+It is a teaching judgment for a typical project, not a standard, so real projects will differ.
+
+396
+00:42:20.316 --> 00:42:27.621
+The business analyst leads early, when value is being defined and the business processes are being studied.
+
+397
+00:42:27.621 --> 00:42:34.311
+The systems analyst leads in the middle, when requirements become models and models become design.
+
+398
+00:42:34.311 --> 00:42:41.958
+The infrastructure analyst leads in design and implementation, when the system meets real hardware and networks.
+
+399
+00:42:41.958 --> 00:42:54.997
+The change management analyst leads in implementation, when the system meets real people, though they should be listening from the start, because resistance is easier to prevent than to cure.
+
+400
+00:42:54.997 --> 00:43:05.579
+The project manager leads at the start and the end and supports in between, because planning and delivery are where schedules and benefits are won or lost.
+
+401
+00:43:05.579 --> 00:43:07.627
+Look at the lighter cells too.
+
+402
+00:43:07.627 --> 00:43:09.470
+Light does not mean absent.
+
+403
+00:43:09.470 --> 00:43:11.586
+It means consulted when needed.
+
+404
+00:43:11.586 --> 00:43:13.716
+What skills do these roles lean on?
+
+405
+00:43:13.716 --> 00:43:18.767
+The textbook by Dennis, Wixom and Tegarden groups analyst skills into six families.
+
+406
+00:43:18.767 --> 00:43:21.688
+Technical skill is understanding the technology.
+
+407
+00:43:21.688 --> 00:43:25.278
+Business skill is understanding how the organization works.
+
+408
+00:43:25.278 --> 00:43:29.172
+Analytical skill is solving problems and spotting opportunities.
+
+409
+00:43:29.172 --> 00:43:33.554
+Interpersonal skill is communicating, listening and working with people.
+
+410
+00:43:33.554 --> 00:43:37.631
+Management skill is leading a team and handling resources and risk.
+
+411
+00:43:37.631 --> 00:43:44.385
+Ethical skill is dealing honestly and fairly with colleagues and handling confidential information responsibly.
+
+412
+00:43:44.385 --> 00:43:49.010
+The ratings on screen are my own teaching judgment, but the pattern is real.
+
+413
+00:43:49.010 --> 00:43:53.574
+The infrastructure analyst leans hardest on technical and analytical skill.
+
+414
+00:43:53.574 --> 00:43:59.233
+The change management analyst and project manager lean on interpersonal and management skill.
+
+415
+00:43:59.233 --> 00:44:02.458
+The systems analyst needs a mix of almost everything.
+
+416
+00:44:02.458 --> 00:44:09.517
+And ethical skill is core for every role, because analysts see sensitive information about members, staff and money.
+
+417
+00:44:09.517 --> 00:44:12.176
+Notice one more thing about the roles.
+
+418
+00:44:12.176 --> 00:44:14.484
+They are not just a list of jobs.
+
+419
+00:44:14.484 --> 00:44:20.081
+Together they form a chain that carries value from the first idea to the launch.
+
+420
+00:44:20.081 --> 00:44:23.019
+The business analyst identifies the value.
+
+421
+00:44:23.019 --> 00:44:26.797
+The systems analyst designs a system that captures it.
+
+422
+00:44:26.797 --> 00:44:31.974
+The infrastructure analyst makes sure the technical platform can carry it.
+
+423
+00:44:31.974 --> 00:44:36.591
+The change management analyst makes sure people actually adopt it.
+
+424
+00:44:36.591 --> 00:44:44.776
+And the project manager makes sure it arrives on time, within budget, and with the benefits the sponsor was promised.
+
+425
+00:44:44.776 --> 00:44:48.554
+If any link in that chain is missing, value leaks out.
+
+426
+00:44:48.554 --> 00:44:52.471
+A brilliant design nobody is trained to use loses value.
+
+427
+00:44:52.471 --> 00:44:58.068
+A well-trained desk using a system that cannot handle the Wi-Fi loses value too.
+
+428
+00:44:58.068 --> 00:45:01.916
+That is why the course keeps returning to stakeholders.
+
+429
+00:45:01.916 --> 00:45:07.862
+Systems fail more often from misunderstood people than from misunderstood technology.
+
+430
+00:45:07.862 --> 00:45:08.249
+Recap.
+
+431
+00:45:08.249 --> 00:45:21.538
+The business analyst owns value, the systems analyst owns the system, the infrastructure analyst owns the platform, the change management analyst owns the people side, and the project manager owns delivery.
+
+432
+00:45:21.538 --> 00:45:24.828
+On small projects one person may wear several hats.
+
+433
+00:45:24.828 --> 00:45:27.080
+Time to put the whole map to work.
+
+434
+00:45:27.080 --> 00:45:35.492
+We will walk the Pulse Booking and Membership System through all four phases, using the indicative timeline in the case packet.
+
+435
+00:45:35.492 --> 00:45:36.751
+Look at the ribbon.
+
+436
+00:45:36.751 --> 00:45:41.321
+Project initiation, feasibility and planning take months one and two.
+
+437
+00:45:41.321 --> 00:45:45.031
+Requirements determination runs from month two to three.
+
+438
+00:45:45.031 --> 00:45:51.125
+The analysis models, use cases, class model and behavior models, take months three and four.
+
+439
+00:45:51.125 --> 00:45:55.298
+The decision about build, buy or outsource lands in month four.
+
+440
+00:45:55.298 --> 00:45:59.736
+Architecture, data and interface design run from month four to six.
+
+441
+00:45:59.736 --> 00:46:03.181
+Construction and testing cover months five to seven.
+
+442
+00:46:03.181 --> 00:46:08.149
+Installation and conversion, phased by studio, fill months seven and eight.
+
+443
+00:46:08.149 --> 00:46:10.401
+Now notice what the ribbon is not.
+
+444
+00:46:10.401 --> 00:46:11.527
+The bars overlap.
+
+445
+00:46:11.527 --> 00:46:21.927
+Requirements start before planning is quite finished, design starts while analysis models are being completed, and construction begins before design is over.
+
+446
+00:46:21.927 --> 00:46:26.232
+Phases are sequential in emphasis, but never perfectly separated.
+
+447
+00:46:26.232 --> 00:46:30.207
+That overlap is gradual refinement showing up on a calendar.
+
+448
+00:46:30.207 --> 00:46:32.775
+Start with planning, months one and two.
+
+449
+00:46:32.775 --> 00:46:43.944
+Initiation is the problem statement from Renee Okafor and a feasibility look at whether a single integrated system is technically, financially and organizationally realistic.
+
+450
+00:46:43.944 --> 00:46:54.729
+Project management is the workplan with the month eight sunset as a fixed milestone, a one-time ceiling of three hundred ten thousand dollars, and a named project lead.
+
+451
+00:46:54.729 --> 00:47:01.470
+The deliverable is the project plan, and the project manager and business analyst carry most of the work.
+
+452
+00:47:01.470 --> 00:47:02.561
+Analysis follows.
+
+453
+00:47:02.561 --> 00:47:09.173
+The analysis strategy compares the as-is tools, ClassSpot, FitBill and the binder, with a to-be system.
+
+454
+00:47:09.173 --> 00:47:21.691
+Requirements gathering draws on studio managers who want visibility, desk staff who need speed, instructors worried about their regulars, equipment coordinators and the corporate operations lead.
+
+455
+00:47:21.691 --> 00:47:25.735
+The business analyst and systems analyst turn that into models.
+
+456
+00:47:25.735 --> 00:47:31.448
+The deliverable is the system proposal, which goes back to the sponsor for a go or no-go.
+
+457
+00:47:31.448 --> 00:47:34.158
+Design runs from month four to month six.
+
+458
+00:47:34.158 --> 00:47:39.314
+The first step is the design strategy, and the case leaves it open on purpose.
+
+459
+00:47:39.314 --> 00:47:49.691
+Month four is when the team compares building in-house, buying a packaged product and outsourcing, using the requirements from the proposal as the yardstick.
+
+460
+00:47:49.691 --> 00:47:53.128
+Then comes architecture design and interface design.
+
+461
+00:47:53.128 --> 00:48:08.133
+The infrastructure analyst checks that studio networks and the payment gateway link can carry a business-critical system, and the systems analyst sketches the member booking screens, the check-in console and the equipment form.
+
+462
+00:48:08.133 --> 00:48:18.709
+Next come database and file specifications for members, bookings, class sessions and equipment, plus the files that must move across from ClassSpot and FitBill.
+
+463
+00:48:18.709 --> 00:48:26.773
+Finally, program design describes the units of software, such as promoting the next member in line, and what each must do.
+
+464
+00:48:26.773 --> 00:48:31.862
+All of it is gathered as the system specification and handed to the builders.
+
+465
+00:48:31.862 --> 00:48:34.643
+Implementation spans months five to eight.
+
+466
+00:48:34.643 --> 00:48:44.375
+Construction and testing run in months five to seven, whether the team is building, configuring a purchased product or supervising an outside firm.
+
+467
+00:48:44.375 --> 00:48:53.379
+Testing checks the things the specification promised, for example that a cancellation in a full class confirms the first member in line.
+
+468
+00:48:53.379 --> 00:48:57.087
+Installation and conversion fill months seven and eight.
+
+469
+00:48:57.087 --> 00:49:08.474
+The conversion plan has to respect the rule that active bookings are never lost, so the rollout goes studio by studio, with old and new bookings checked against each other.
+
+470
+00:49:08.474 --> 00:49:21.120
+The change management analyst runs training for about twenty front-desk associates, prepares guides for a team that turns over often, and works with instructors who are attached to ClassSpot.
+
+471
+00:49:21.120 --> 00:49:26.218
+The infrastructure analyst gets tablets and connections working at each desk.
+
+472
+00:49:26.218 --> 00:49:29.330
+The project manager keeps the month eight date.
+
+473
+00:49:29.330 --> 00:49:34.759
+And the support plan names who owns problems and who adds Northside when it opens.
+
+474
+00:49:34.759 --> 00:49:39.208
+Let's trace a second need, because the widget lets you do it too.
+
+475
+00:49:39.208 --> 00:49:40.509
+Equipment tracking.
+
+476
+00:49:40.509 --> 00:49:56.595
+At planning, the vision is that corporate cannot see which of the roughly thirty-five major items at each studio are broken, under warranty or due for replacement, because each studio keeps a paper binder and an occasional spreadsheet.
+
+477
+00:49:56.595 --> 00:50:04.673
+At analysis, it becomes a requirement: record each item's condition and its maintenance history, visible company-wide.
+
+478
+00:50:04.673 --> 00:50:10.423
+The class model gets an equipment class and a maintenance record class to hold that.
+
+479
+00:50:10.423 --> 00:50:21.170
+At design, it becomes equipment and maintenance tables, a simple tablet form a coordinator can fill in on the gym floor, and a downtime report for corporate.
+
+480
+00:50:21.170 --> 00:50:29.521
+At implementation, binder entries are migrated, coordinators are trained, and the support plan says who corrects bad data.
+
+481
+00:50:29.521 --> 00:50:39.310
+The case says coordinators want the new system to reduce paperwork, not add it, and that sentence is a design test for every field on the form.
+
+482
+00:50:39.310 --> 00:50:43.314
+Now test the whole project against the value question.
+
+483
+00:50:43.314 --> 00:50:50.581
+For Pulse Fitness, value is a booking system live at all four studios before the ClassSpot sunset.
+
+484
+00:50:50.581 --> 00:50:57.180
+It is booking complaints heading from about one hundred fifty a month toward under forty.
+
+485
+00:50:57.180 --> 00:51:08.154
+It is a no-show rate moving from about twelve percent toward the six to eight percent range the case describes for a working waitlist and reminders.
+
+486
+00:51:08.154 --> 00:51:11.935
+And it is less duplicated typing at the front desk.
+
+487
+00:51:11.935 --> 00:51:13.937
+Now ask, how would we know?
+
+488
+00:51:13.937 --> 00:51:21.426
+Each number needs an owner and a moment when it is checked, and the support plan is where that lives.
+
+489
+00:51:21.426 --> 00:51:26.987
+It names who reviews the complaint count and the no-show rate after launch.
+
+490
+00:51:26.987 --> 00:51:30.250
+Apply the same test to any proposed feature.
+
+491
+00:51:30.250 --> 00:51:35.292
+A fancy animation on the booking screen moves none of these numbers.
+
+492
+00:51:35.292 --> 00:51:39.741
+A reliable waitlist and a fast check-in screen move several.
+
+493
+00:51:39.741 --> 00:51:43.448
+The scoreboard is how you keep the project honest.
+
+494
+00:51:43.448 --> 00:51:46.994
+Finally, a legitimate loop in this very project.
+
+495
+00:51:46.994 --> 00:51:57.411
+Imagine that during design the team is laying out booking data and a studio manager mentions that Elite members get priority on the waitlist.
+
+496
+00:51:57.411 --> 00:52:03.838
+The tiers in the case say so, and no requirement ever recorded how that priority works.
+
+497
+00:52:03.838 --> 00:52:08.787
+A tempting move is to invent a rule in the data layout and move on.
+
+498
+00:52:08.787 --> 00:52:12.259
+The disciplined move is to go back to analysis.
+
+499
+00:52:12.259 --> 00:52:16.840
+The systems analyst asks the stakeholders what priority means.
+
+500
+00:52:16.840 --> 00:52:21.568
+Does an Elite member skip the line, or only tie-break within it?
+
+501
+00:52:21.568 --> 00:52:24.006
+The answer becomes a requirement.
+
+502
+00:52:24.006 --> 00:52:29.842
+The booking model is updated so the Waitlisted state knows who is next in line.
+
+503
+00:52:29.842 --> 00:52:32.649
+The project plan notes the small slip.
+
+504
+00:52:32.649 --> 00:52:36.195
+Then design resumes with the better information.
+
+505
+00:52:36.195 --> 00:52:37.746
+That loop took a day.
+
+506
+00:52:37.746 --> 00:52:48.828
+Discovering the same gap during testing, or after launch, would have cost far more, because more of the system would be built on the wrong assumption.
+
+507
+00:52:48.828 --> 00:52:50.593
+Here is the whole board.
+
+508
+00:52:50.593 --> 00:52:58.025
+Four phases, each with its steps, its deliverable, its months from the case, and the roles that lead.
+
+509
+00:52:58.025 --> 00:53:00.158
+Dotted arrows show the loops.
+
+510
+00:53:00.158 --> 00:53:07.222
+And beside it, the value scoreboard, because without it the board is just a diagram of activity.
+
+511
+00:53:07.222 --> 00:53:26.057
+If you can look at any Pulse Fitness task and say, that is analysis, requirements gathering, led by the systems analyst, producing material for the system proposal, and it matters because it supports fewer complaints, then you have understood this lecture.
+
+512
+00:53:26.057 --> 00:53:27.676
+Keep this board handy.
+
+513
+00:53:27.676 --> 00:53:40.552
+In the weeks ahead, each model you draw and each decision you make will land on one of its rows, and every time you do, you will see more clearly why the whole process exists.
+
+514
+00:53:40.552 --> 00:53:43.220
+Let's close with five common mistakes.
+
+515
+00:53:43.220 --> 00:53:47.572
+Mistake one is treating the phases as a one-way conveyor belt.
+
+516
+00:53:47.572 --> 00:53:51.855
+Refinement means detail grows, not that decisions are frozen.
+
+517
+00:53:51.855 --> 00:53:58.454
+Discoveries send work back, and a launched system returns to planning when a new need appears.
+
+518
+00:53:58.454 --> 00:54:01.403
+Pretending otherwise just hides the loops.
+
+519
+00:54:01.403 --> 00:54:07.792
+Mistake two is equating the SDLC with one methodology, usually the strictly sequential one.
+
+520
+00:54:07.792 --> 00:54:10.670
+The four phases appear in every approach.
+
+521
+00:54:10.670 --> 00:54:18.253
+Methodologies differ in how they order them, how big a piece they take at a time, and how often they repeat.
+
+522
+00:54:18.253 --> 00:54:29.767
+When someone says we do not do the SDLC, they usually mean we do not do it in one long sequence, and they are still planning, analyzing, designing and implementing.
+
+523
+00:54:29.767 --> 00:54:35.172
+Next week gives you the vocabulary to talk about those differences precisely.
+
+524
+00:54:35.172 --> 00:54:39.660
+Mistake three is judging success by how impressive the system is.
+
+525
+00:54:39.660 --> 00:54:49.534
+The analyst's goal is value to the organization, and value shows up in outcomes you can measure, such as complaints, no-shows and launch dates.
+
+526
+00:54:49.534 --> 00:54:53.400
+A stunning interface that slows the desk down is a loss.
+
+527
+00:54:53.400 --> 00:54:56.714
+Mistake four is putting work in the wrong phase.
+
+528
+00:54:56.714 --> 00:55:07.347
+Choosing a database product during analysis, deciding build versus buy before the requirements are known, or treating implementation as only writing code.
+
+529
+00:55:07.347 --> 00:55:18.187
+Implementation also includes installation, conversion, training and the support plan, and projects that skip those steps discover the omission on launch day.
+
+530
+00:55:18.187 --> 00:55:19.499
+A quick test helps.
+
+531
+00:55:19.499 --> 00:55:22.260
+Ask which question the activity answers.
+
+532
+00:55:22.260 --> 00:55:25.989
+If it answers what the business needs, it is analysis.
+
+533
+00:55:25.989 --> 00:55:29.648
+If it answers how the system will work, it is design.
+
+534
+00:55:29.648 --> 00:55:36.000
+If it answers how we get this into people's hands and keep it running, it is implementation.
+
+535
+00:55:36.000 --> 00:55:39.801
+Mistake five is assuming one person equals one role.
+
+536
+00:55:39.801 --> 00:55:42.432
+Roles describe work, not job titles.
+
+537
+00:55:42.432 --> 00:55:50.398
+On a small project, one person may be the systems analyst, the business analyst and the project lead at once.
+
+538
+00:55:50.398 --> 00:55:53.322
+The danger is not the combining of hats.
+
+539
+00:55:53.322 --> 00:55:56.465
+The danger is forgetting that a hat exists.
+
+540
+00:55:56.465 --> 00:56:00.119
+The one most often forgotten is change management.
+
+541
+00:56:00.119 --> 00:56:07.940
+A team that starts thinking about training and resistance on launch day has already lost weeks of goodwill.
+
+542
+00:56:07.940 --> 00:56:21.388
+Pulse Fitness has instructors who are loyal to ClassSpot and desk staff who turn over often, and they should be heard from the first week of analysis, not the last week before go-live.
+
+543
+00:56:21.388 --> 00:56:24.458
+The same goes for the infrastructure view.
+
+544
+00:56:24.458 --> 00:56:29.793
+Ask early whether the studio networks can carry what you are dreaming up.
+
+545
+00:56:29.793 --> 00:56:31.582
+Here is what you now know.
+
+546
+00:56:31.582 --> 00:56:41.008
+The SDLC is the process of working out how an information system can support business needs, designing it, building it and delivering it.
+
+547
+00:56:41.008 --> 00:56:45.480
+Its four phases ask four questions and produce four deliverables.
+
+548
+00:56:45.480 --> 00:56:49.402
+Planning asks why and how, and produces the project plan.
+
+549
+00:56:49.402 --> 00:56:54.493
+Analysis asks who, what, where and when, and produces the system proposal.
+
+550
+00:56:54.493 --> 00:56:59.172
+Design asks how it will work, and produces the system specification.
+
+551
+00:56:59.172 --> 00:57:05.708
+Implementation builds, delivers and supports, and produces a working system and a support plan.
+
+552
+00:57:05.708 --> 00:57:12.382
+Refinement is gradual, so detail grows from phase to phase, and loops to earlier work are normal.
+
+553
+00:57:12.382 --> 00:57:22.358
+Five roles share the effort: a business analyst, a systems analyst, an infrastructure analyst, a change management analyst and a project manager.
+
+554
+00:57:22.358 --> 00:57:28.138
+And the goal behind all of it is value for the organization, not a wonderful system.
+
+555
+00:57:28.138 --> 00:57:28.688
+Next up.
+
+556
+00:57:28.688 --> 00:57:41.072
+If you have not yet watched Lecture 3A, go there for the deep dive on planning, project initiation, feasibility and the business case, because those feed everything on today's map.
+
+557
+00:57:41.072 --> 00:57:45.406
+Next week, Lecture 4A covers systems development methodologies.
+
+558
+00:57:45.406 --> 00:58:01.298
+You will see how organizations arrange these same four phases in different ways: families that put process, data or objects at the center, approaches that run the phases in sequence, and approaches that repeat them in short rounds.
+
+559
+00:58:01.298 --> 00:58:06.320
+You will learn how to choose among them for a context like Pulse Fitness.
+
+560
+00:58:06.320 --> 00:58:13.131
+Lecture 4B then goes deep on the requirements step of analysis, with the five gathering techniques.
+
+561
+00:58:13.131 --> 00:58:21.456
+Before then, try the SDLC cycle widget, finish the check yourself questions, and do the in-class activity with your team.
+
+562
+00:58:21.456 --> 00:58:24.414
+Thanks for watching, and see you next time.

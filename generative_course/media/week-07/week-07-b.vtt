@@ -1,0 +1,2787 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.830
+It is nine fifty on a Saturday morning at the Uptown studio, and a cycling class starts in ten minutes.
+
+2
+00:00:07.830 --> 00:00:13.076
+A member steps up to the front desk, and the associate taps her name.
+
+3
+00:00:13.076 --> 00:00:16.116
+The screen shows two facts side by side.
+
+4
+00:00:16.116 --> 00:00:18.017
+Her membership is frozen.
+
+5
+00:00:18.017 --> 00:00:21.058
+Her booking for this class is confirmed.
+
+6
+00:00:21.058 --> 00:00:29.192
+The associate looks at the member, the member looks at the associate, and the line behind them gets longer.
+
+7
+00:00:29.192 --> 00:00:30.408
+Which fact wins?
+
+8
+00:00:30.408 --> 00:00:31.777
+Is she allowed in?
+
+9
+00:00:31.777 --> 00:00:36.946
+Later, you, the systems analyst, ask three people what the rule was.
+
+10
+00:00:36.946 --> 00:00:41.507
+The developer says a freeze should cancel upcoming bookings.
+
+11
+00:00:41.507 --> 00:00:46.981
+The studio manager says a freeze should be refused while bookings exist.
+
+12
+00:00:46.981 --> 00:00:50.173
+The front desk says nobody ever told them.
+
+13
+00:00:50.173 --> 00:00:54.051
+Three honest answers, and no model that settles it.
+
+14
+00:00:54.051 --> 00:01:02.717
+Today you learn the diagram that settles it, the state machine diagram from the Unified Modeling Language, or UML.
+
+15
+00:01:02.717 --> 00:01:12.828
+By the end, you will be able to draw every state a membership or a booking can be in, and every legal move between them, on one page.
+
+16
+00:01:12.828 --> 00:01:17.561
+By the end of this lecture you should be able to do five things.
+
+17
+00:01:17.561 --> 00:01:28.952
+First, read and draw a state machine diagram, with states, an initial marker, final states, and transitions labelled with an event, a guard and an effect.
+
+18
+00:01:28.952 --> 00:01:39.603
+Second, explain the three internal activities, entry, do and exit, say what order they run in, and say exactly what happens to a deferred event.
+
+19
+00:01:39.603 --> 00:01:46.260
+Third, spot an ambiguous machine, one where two guards can be true at once, and repair it.
+
+20
+00:01:46.260 --> 00:01:55.432
+Fourth, design a life cycle for a Pulse Fitness object and keep it consistent with the Booking machine that everyone shares.
+
+21
+00:01:55.432 --> 00:02:02.237
+Fifth, decide which alternate flows in a use case turn into transitions, and which never do.
+
+22
+00:02:02.237 --> 00:02:12.000
+Lab three, the state machine engine, is assigned this week, and it asks you to build exactly the Booking machine we will meet today.
+
+23
+00:02:12.000 --> 00:02:14.184
+Start with one word, cancel.
+
+24
+00:02:14.184 --> 00:02:22.296
+A member cancels a booking on Tuesday for a class that runs on Thursday, and nothing remarkable happens.
+
+25
+00:02:22.296 --> 00:02:26.743
+The seat goes back to the pool, maybe the waitlist moves.
+
+26
+00:02:26.743 --> 00:02:34.699
+Now the same member presses the same button after the class has started, and the system should say no.
+
+27
+00:02:34.699 --> 00:02:37.039
+Same event, different outcome.
+
+28
+00:02:37.039 --> 00:02:39.067
+The button did not change.
+
+29
+00:02:39.067 --> 00:02:41.095
+The member did not change.
+
+30
+00:02:41.095 --> 00:02:44.917
+What changed is where the booking is in its life.
+
+31
+00:02:44.917 --> 00:02:48.428
+That is the idea this whole lecture rests on.
+
+32
+00:02:48.428 --> 00:02:56.930
+For some objects, the response to an event depends on the state the object is in, and not on the event alone.
+
+33
+00:02:56.930 --> 00:03:03.638
+A plain list of use cases cannot show that, because each use case is a single episode.
+
+34
+00:03:03.638 --> 00:03:12.453
+A class diagram cannot show it either, because it shows what the Booking holds, not what the Booking may do next.
+
+35
+00:03:12.453 --> 00:03:16.587
+We need a model that follows one object through time.
+
+36
+00:03:16.587 --> 00:03:22.749
+That model is the state machine diagram, and it answers one question very well.
+
+37
+00:03:22.749 --> 00:03:29.379
+Given where this object is right now, what can happen to it, and what will it become?
+
+38
+00:03:29.379 --> 00:03:30.852
+So what is a state?
+
+39
+00:03:30.852 --> 00:03:35.967
+The standard definition says a state occupies an interval of time.
+
+40
+00:03:35.967 --> 00:03:38.757
+Look at the timeline of one Booking.
+
+41
+00:03:38.757 --> 00:03:42.167
+For a moment after creation it is Requested.
+
+42
+00:03:42.167 --> 00:03:49.840
+Then the system checks capacity and it becomes Confirmed, and it stays Confirmed for hours or days.
+
+43
+00:03:49.840 --> 00:03:57.900
+On class day the member checks in and the booking is CheckedIn, and when the class ends it is Completed.
+
+44
+00:03:57.900 --> 00:04:00.225
+Each coloured band is a state.
+
+45
+00:04:00.225 --> 00:04:02.318
+Notice what a state is not.
+
+46
+00:04:02.318 --> 00:04:05.883
+It is not an instant, and it is not an action.
+
+47
+00:04:05.883 --> 00:04:09.836
+Confirmed is something the booking is, for a while.
+
+48
+00:04:09.836 --> 00:04:13.478
+Checking capacity is something the system does.
+
+49
+00:04:13.478 --> 00:04:16.501
+A quick test helps you tell them apart.
+
+50
+00:04:16.501 --> 00:04:19.524
+Ask, how long was it in that condition?
+
+51
+00:04:19.524 --> 00:04:24.484
+If the answer makes sense, say two days, you have found a state.
+
+52
+00:04:24.484 --> 00:04:35.179
+If the answer is silly, how long was it checking capacity, a second, you have probably found an action, and actions belong somewhere else.
+
+53
+00:04:35.179 --> 00:04:41.379
+Usually they belong on the arrows between the states, or in an activity diagram.
+
+54
+00:04:41.379 --> 00:04:44.128
+Here is a connection to last week.
+
+55
+00:04:44.128 --> 00:04:51.160
+In the class diagram, the Membership class has a tier attribute and a status attribute.
+
+56
+00:04:51.160 --> 00:04:53.827
+The status values are the states.
+
+57
+00:04:53.827 --> 00:05:09.993
+That is how a structural model and a behavioral model fit together, the class diagram says the object holds a status, and the state machine says which values it can hold and how it moves between them.
+
+58
+00:05:09.993 --> 00:05:10.882
+Now a trap.
+
+59
+00:05:10.882 --> 00:05:13.469
+Why is the tier not a state too?
+
+60
+00:05:13.469 --> 00:05:17.995
+A Premium member and an Elite member can both be Active.
+
+61
+00:05:17.995 --> 00:05:27.937
+The tier changes how the member is charged and how the waitlist treats them, but it does not change which events are legal.
+
+62
+00:05:27.937 --> 00:05:30.281
+So here is the rule of thumb.
+
+63
+00:05:30.281 --> 00:05:34.646
+If the legal events or guards change, make it a state.
+
+64
+00:05:34.646 --> 00:05:40.223
+If it only changes a value that the rules read, keep it an attribute.
+
+65
+00:05:40.223 --> 00:05:46.447
+Draw a state for every tier and you triple the diagram and learn nothing new.
+
+66
+00:05:46.447 --> 00:05:54.207
+Keep the tier as a number the guards can read, and the diagram stays small enough to talk about.
+
+67
+00:05:54.207 --> 00:05:56.966
+Which classes deserve a state machine?
+
+68
+00:05:56.966 --> 00:06:01.687
+Not all of them, and it is a mistake to draw one for every class.
+
+69
+00:06:01.687 --> 00:06:09.530
+Draw one when an object has a meaningful life with rules about order, and a wrong move costs money or trust.
+
+70
+00:06:09.530 --> 00:06:13.524
+In the Pulse Fitness class model, four classes qualify.
+
+71
+00:06:13.524 --> 00:06:17.300
+Booking, which we will spend most of the lecture on.
+
+72
+00:06:17.300 --> 00:06:20.496
+Membership, which gets its own design today.
+
+73
+00:06:20.496 --> 00:06:27.104
+PersonalTrainingSession, which has a status that moves from scheduled to done or cancelled.
+
+74
+00:06:27.104 --> 00:06:36.400
+And Equipment, whose status moves between in service and needing maintenance, and that is the one your in class team will model.
+
+75
+00:06:36.400 --> 00:06:38.360
+Two classes do not qualify.
+
+76
+00:06:38.360 --> 00:06:44.461
+A MaintenanceRecord is append only, you add rows and never move them through stages.
+
+77
+00:06:44.461 --> 00:06:46.131
+A Studio simply exists.
+
+78
+00:06:46.131 --> 00:06:53.393
+This whiteboard will keep growing through the lecture, so remember the four boxes with status lines.
+
+79
+00:06:53.393 --> 00:06:55.862
+Those are the objects with a past.
+
+80
+00:06:55.862 --> 00:06:56.710
+Why bother?
+
+81
+00:06:56.710 --> 00:07:02.571
+Because three audiences use this diagram, and each gets something different.
+
+82
+00:07:02.571 --> 00:07:13.829
+Designers get the names of the states and the rules about order, so the status attribute is no longer a free text field where any string can land.
+
+83
+00:07:13.829 --> 00:07:24.624
+Developers get a list of operations and their guards, because each event becomes a method and each guard becomes a condition they must code.
+
+84
+00:07:24.624 --> 00:07:26.475
+Testers get a checklist.
+
+85
+00:07:26.475 --> 00:07:35.959
+Every transition is a test case, and every combination of an event and a state that has no transition is a test of refusal.
+
+86
+00:07:35.959 --> 00:07:39.429
+That last group is where most real bugs hide.
+
+87
+00:07:39.429 --> 00:07:41.897
+People test that a freeze works.
+
+88
+00:07:41.897 --> 00:07:46.369
+Far fewer test that a freeze is refused when it should be.
+
+89
+00:07:46.369 --> 00:07:54.157
+A state machine makes the refusals visible, because a missing arrow is a decision you have to defend.
+
+90
+00:07:54.157 --> 00:07:56.085
+And the diagram is cheap.
+
+91
+00:07:56.085 --> 00:08:01.097
+A defect found on this page costs you a few minutes in a meeting.
+
+92
+00:08:01.097 --> 00:08:07.034
+The same defect found by a member at the front desk costs a Saturday morning.
+
+93
+00:08:07.034 --> 00:08:07.945
+Quick recap.
+
+94
+00:08:07.945 --> 00:08:11.661
+A state is a condition that lasts, not an action.
+
+95
+00:08:11.661 --> 00:08:16.666
+The same event can have different outcomes depending on the state.
+
+96
+00:08:16.666 --> 00:08:25.539
+The status values of a class are its states, and a value that only the rules read, like the tier, stays an attribute.
+
+97
+00:08:25.539 --> 00:08:30.621
+Draw machines for objects with a past, like Booking and Membership.
+
+98
+00:08:30.621 --> 00:08:34.243
+Time to learn the notation, one piece at a time.
+
+99
+00:08:34.243 --> 00:08:38.318
+A state is a rounded rectangle with a name at the top.
+
+100
+00:08:38.318 --> 00:08:40.279
+Names describe conditions.
+
+101
+00:08:40.279 --> 00:08:43.222
+Confirmed, Waitlisted, Frozen, PastDue.
+
+102
+00:08:43.222 --> 00:08:55.824
+If you catch yourself writing a verb phrase, like Confirming or Sending Email, you have probably drawn an action, and it belongs on an arrow or in an activity diagram.
+
+103
+00:08:55.824 --> 00:09:03.974
+Below the name there is an optional lower compartment, where you list work that belongs to the state itself.
+
+104
+00:09:03.974 --> 00:09:06.841
+We will fill that compartment shortly.
+
+105
+00:09:06.841 --> 00:09:09.558
+For now, remember two quality rules.
+
+106
+00:09:09.558 --> 00:09:16.424
+Every state should be reachable, meaning some path of arrows from the start gets you there.
+
+107
+00:09:16.424 --> 00:09:22.084
+And every state should have a way out, unless it is deliberately an ending.
+
+108
+00:09:22.084 --> 00:09:30.007
+A state nobody can enter is dead weight, and a state nobody can leave, which is not an ending, is a trap.
+
+109
+00:09:30.007 --> 00:09:33.931
+Both are defects, and you hunt for them in a review.
+
+110
+00:09:33.931 --> 00:09:36.107
+Every machine needs a start.
+
+111
+00:09:36.107 --> 00:09:40.536
+The start is the initial pseudostate, a small filled dot.
+
+112
+00:09:40.536 --> 00:09:43.256
+The word pseudostate is deliberate.
+
+113
+00:09:43.256 --> 00:09:45.044
+The dot is not a state.
+
+114
+00:09:45.044 --> 00:09:47.219
+An object never waits there.
+
+115
+00:09:47.219 --> 00:09:50.950
+It marks where the life begins and nothing more.
+
+116
+00:09:50.950 --> 00:09:59.886
+Exactly one unlabelled arrow leaves the dot, and it points to the state the object is in right after it is created.
+
+117
+00:09:59.886 --> 00:10:02.917
+For a Booking, that state is Requested.
+
+118
+00:10:02.917 --> 00:10:05.404
+For a Membership, it is Pending.
+
+119
+00:10:05.404 --> 00:10:07.502
+Why Pending and not Active?
+
+120
+00:10:07.502 --> 00:10:15.040
+Because a new sign up is not usable until payment clears, and the machine has to say so out loud.
+
+121
+00:10:15.040 --> 00:10:21.412
+A common beginner move is to draw two dots, or to hang a guard on the first arrow.
+
+122
+00:10:21.412 --> 00:10:21.956
+Do not.
+
+123
+00:10:21.956 --> 00:10:38.897
+If an object can be born in two different states, you have probably confused two different objects, or you have hidden a decision that deserves a real transition, like the one from Requested to Confirmed or Waitlisted.
+
+124
+00:10:38.897 --> 00:10:40.068
+Now the ending.
+
+125
+00:10:40.068 --> 00:10:46.319
+Strict UML draws a final state as a bullseye, a ring around a dot, with no name.
+
+126
+00:10:46.319 --> 00:10:49.131
+But look at a Pulse Fitness booking.
+
+127
+00:10:49.131 --> 00:10:51.632
+It can end three different ways.
+
+128
+00:10:51.632 --> 00:10:55.616
+It can complete, because the member took the class.
+
+129
+00:10:55.616 --> 00:11:00.226
+It can be cancelled, because the member changed their mind.
+
+130
+00:11:00.226 --> 00:11:04.445
+Or it can be a no show, because the member never came.
+
+131
+00:11:04.445 --> 00:11:06.789
+Those are not the same ending.
+
+132
+00:11:06.789 --> 00:11:15.930
+The case packet says roughly twelve percent of class bookings are no shows today, and the goal is to bring that down.
+
+133
+00:11:15.930 --> 00:11:22.805
+You cannot even measure that if the model lumps all endings into one anonymous bullseye.
+
+134
+00:11:22.805 --> 00:11:26.008
+So this course draws named ending states.
+
+135
+00:11:26.008 --> 00:11:31.946
+A normal rounded box, a small bullseye in the corner, and no arrows leaving.
+
+136
+00:11:31.946 --> 00:11:38.509
+Read it as shorthand for the state, followed by an arrow to the strict final marker.
+
+137
+00:11:38.509 --> 00:11:45.931
+Lab three uses the same idea and calls them final states, and its engine refuses to leave them.
+
+138
+00:11:45.931 --> 00:11:52.518
+Let's start drawing the Booking machine on the whiteboard, and add to it as we learn.
+
+139
+00:11:52.518 --> 00:11:56.083
+Start with the dot, and an arrow to Requested.
+
+140
+00:11:56.083 --> 00:12:03.832
+A booking is Requested when the member asks for a seat but the system has not yet checked the class.
+
+141
+00:12:03.832 --> 00:12:06.777
+From Requested there are two ways out.
+
+142
+00:12:06.777 --> 00:12:10.884
+If the class has room, the booking becomes Confirmed.
+
+143
+00:12:10.884 --> 00:12:14.991
+If the class is full, the booking becomes Waitlisted.
+
+144
+00:12:14.991 --> 00:12:23.825
+Notice that both arrows start at the same state and are triggered by the same thing, the capacity check finishing.
+
+145
+00:12:23.825 --> 00:12:29.017
+That is allowed, and it is common, but it carries a responsibility.
+
+146
+00:12:29.017 --> 00:12:35.759
+Something has to say which arrow fires, and that something is the guard, which is next.
+
+147
+00:12:35.759 --> 00:12:40.641
+A transition is an arrow from a source state to a target state.
+
+148
+00:12:40.641 --> 00:12:50.483
+It says, if the object is in the source, and the event happens, and the condition holds, then the object ends up in the target.
+
+149
+00:12:50.483 --> 00:12:57.806
+Before we move on, here is a review checklist you can run on any machine in under a minute.
+
+150
+00:12:57.806 --> 00:13:01.025
+Is every state reachable from the start?
+
+151
+00:13:01.025 --> 00:13:05.612
+Does every state have a way out, or is it a named ending?
+
+152
+00:13:05.612 --> 00:13:07.785
+Is there exactly one start?
+
+153
+00:13:07.785 --> 00:13:12.855
+Are the endings named when the difference between them matters?
+
+154
+00:13:12.855 --> 00:13:18.327
+And are the guards exclusive, which is the item we have not met yet.
+
+155
+00:13:18.327 --> 00:13:23.075
+Lab three has a function that does the first check for you.
+
+156
+00:13:23.075 --> 00:13:30.961
+It walks the arrows from the initial state, ignoring guards, and reports every state it can reach.
+
+157
+00:13:30.961 --> 00:13:36.192
+Anything missing from that list is a state nobody can ever enter.
+
+158
+00:13:36.192 --> 00:13:41.664
+Run that check on your own diagrams by hand before you hand them in.
+
+159
+00:13:41.664 --> 00:13:54.621
+You will be surprised how often a state that looked fine on paper turns out to have no incoming arrow, because it was added late in a meeting and never wired up.
+
+160
+00:13:54.621 --> 00:13:55.082
+Recap.
+
+161
+00:13:55.082 --> 00:13:58.542
+A state is a rounded box holding a condition.
+
+162
+00:13:58.542 --> 00:14:03.693
+The initial pseudostate is a dot with one arrow to the first state.
+
+163
+00:14:03.693 --> 00:14:09.152
+Endings are final states, and we name them when the difference matters.
+
+164
+00:14:09.152 --> 00:14:13.151
+A transition is an arrow with a source and a target.
+
+165
+00:14:13.151 --> 00:14:17.379
+Check reachability and exits on every machine you draw.
+
+166
+00:14:17.379 --> 00:14:23.259
+Every arrow carries a label, and every label has the same three part shape.
+
+167
+00:14:23.259 --> 00:14:28.512
+Event, then a guard in square brackets, then a slash and an effect.
+
+168
+00:14:28.512 --> 00:14:30.315
+Learn it as a sentence.
+
+169
+00:14:30.315 --> 00:14:36.587
+Take the label freezeRequested, guard no bookings ahead, effect log the request.
+
+170
+00:14:36.587 --> 00:14:37.684
+Read it aloud.
+
+171
+00:14:37.684 --> 00:14:48.895
+When the member asks to freeze, if the member has no bookings ahead, the system logs the request, and the membership moves to the target state.
+
+172
+00:14:48.895 --> 00:14:51.796
+The event is what triggers the arrow.
+
+173
+00:14:51.796 --> 00:14:54.069
+It is the thing that happens.
+
+174
+00:14:54.069 --> 00:15:00.341
+The guard is a condition that must be true at that moment for the arrow to fire.
+
+175
+00:15:00.341 --> 00:15:04.967
+The effect is the behavior that runs while the arrow fires.
+
+176
+00:15:04.967 --> 00:15:07.240
+All three parts are optional.
+
+177
+00:15:07.240 --> 00:15:10.846
+No guard means always, once the event happens.
+
+178
+00:15:10.846 --> 00:15:13.590
+No effect means nothing extra runs.
+
+179
+00:15:13.590 --> 00:15:19.862
+And no event at all gives a special kind of arrow that we meet in a few minutes.
+
+180
+00:15:19.862 --> 00:15:21.728
+Where do events come from?
+
+181
+00:15:21.728 --> 00:15:24.239
+There are four kinds worth knowing.
+
+182
+00:15:24.239 --> 00:15:29.692
+A call or signal event is a message arriving, like checkIn or memberCancels.
+
+183
+00:15:29.692 --> 00:15:31.629
+This is the commonest kind.
+
+184
+00:15:31.629 --> 00:15:34.140
+A time event is a duration passing.
+
+185
+00:15:34.140 --> 00:15:42.176
+A sign up that expires after twenty four hours with no payment is a time event, written after twenty four hours.
+
+186
+00:15:42.176 --> 00:15:48.346
+A change event fires when a condition becomes true, such as a class reaching capacity.
+
+187
+00:15:48.346 --> 00:15:52.794
+And a completion event fires when a state's own work finishes.
+
+188
+00:15:52.794 --> 00:15:55.736
+Two naming habits make machines readable.
+
+189
+00:15:55.736 --> 00:16:03.341
+Name events as things that happened, like paymentCleared or classEnds, not as commands like clear payment.
+
+190
+00:16:03.341 --> 00:16:10.158
+And keep each event name to one meaning, so that classEnds means the same thing on every arrow.
+
+191
+00:16:10.158 --> 00:16:12.023
+One warning about numbers.
+
+192
+00:16:12.023 --> 00:16:19.700
+The twenty four hours here, and the fifteen minute lockout later, are illustrative values for the exercise.
+
+193
+00:16:19.700 --> 00:16:25.655
+They are not Pulse Fitness policy, and the real values would come from the sponsor.
+
+194
+00:16:25.655 --> 00:16:30.311
+Now the guard, and the rule that matters most in this lecture.
+
+195
+00:16:30.311 --> 00:16:34.067
+A guard is checked at the moment the event occurs.
+
+196
+00:16:34.067 --> 00:16:42.177
+When two arrows leave the same state on the same event, their guards must not both be true at the same time.
+
+197
+00:16:42.177 --> 00:16:43.529
+Look at Requested.
+
+198
+00:16:43.529 --> 00:16:49.612
+On capacityChecked, one arrow says seats available and the other says class full.
+
+199
+00:16:49.612 --> 00:16:55.696
+A class cannot have seats available and be full, so exactly one arrow is enabled.
+
+200
+00:16:55.696 --> 00:17:01.028
+Now suppose a careless team wrote the second guard as class is popular.
+
+201
+00:17:01.028 --> 00:17:05.459
+A popular class that still has seats satisfies both guards.
+
+202
+00:17:05.459 --> 00:17:08.688
+The model no longer says which arrow fires.
+
+203
+00:17:08.688 --> 00:17:19.202
+The standard leaves that choice undefined, so each implementation picks its own, and two teams build two different systems from one diagram.
+
+204
+00:17:19.202 --> 00:17:21.380
+That is an ambiguous machine.
+
+205
+00:17:21.380 --> 00:17:23.558
+It is not a style preference.
+
+206
+00:17:23.558 --> 00:17:28.966
+It is a modeling defect, and today's lab teaches your code to detect it.
+
+207
+00:17:28.966 --> 00:17:33.170
+Notice what the rule asks for and what it does not.
+
+208
+00:17:33.170 --> 00:17:35.560
+It asks for exclusive guards.
+
+209
+00:17:35.560 --> 00:17:38.528
+It does not ask for complete guards.
+
+210
+00:17:38.528 --> 00:17:43.886
+If no guard is true, the event is simply discarded in that state.
+
+211
+00:17:43.886 --> 00:17:46.523
+Sometimes that is exactly right.
+
+212
+00:17:46.523 --> 00:17:56.415
+A member tries to cancel after the class began, no arrow handles it, so the state does not change, and the answer is no.
+
+213
+00:17:56.415 --> 00:18:01.526
+Sometimes it is a gap, and your job is to tell the difference.
+
+214
+00:18:01.526 --> 00:18:04.658
+Here is the review habit that does it.
+
+215
+00:18:04.658 --> 00:18:05.647
+Draw a grid.
+
+216
+00:18:05.647 --> 00:18:09.274
+States down the side, events across the top.
+
+217
+00:18:09.274 --> 00:18:13.313
+In every cell, count the arrows that are enabled.
+
+218
+00:18:13.313 --> 00:18:17.682
+A cell should hold exactly one, or deliberately none.
+
+219
+00:18:17.682 --> 00:18:20.567
+A cell that holds two is ambiguous.
+
+220
+00:18:20.567 --> 00:18:31.448
+A cell that holds none by accident is a hole in the requirements, and it is better to find it on the grid than in front of a member.
+
+221
+00:18:31.448 --> 00:18:34.122
+Last piece of the label, the effect.
+
+222
+00:18:34.122 --> 00:18:38.133
+An effect is behavior that runs while the arrow fires.
+
+223
+00:18:38.133 --> 00:18:42.069
+It can set a value, log something, or send a message.
+
+224
+00:18:42.069 --> 00:18:45.931
+Sending messages is how machines talk to each other.
+
+225
+00:18:45.931 --> 00:18:52.912
+When a membership is cancelled, its effect can be, each future Booking receives memberCancels.
+
+226
+00:18:52.912 --> 00:19:01.156
+That event lands in each Booking's own machine, which handles it according to its own state and its own guards.
+
+227
+00:19:01.156 --> 00:19:02.939
+This matters for guards.
+
+228
+00:19:02.939 --> 00:19:06.281
+Every object has its own copy of the machine.
+
+229
+00:19:06.281 --> 00:19:12.223
+When a spot opens in a full class, every waitlisted Booking receives spotOpened.
+
+230
+00:19:12.223 --> 00:19:17.422
+But the guard says next in line, and it is evaluated once per Booking.
+
+231
+00:19:17.422 --> 00:19:23.512
+Only the first in the queue has a true guard, so only that one moves to Confirmed.
+
+232
+00:19:23.512 --> 00:19:25.517
+The others stay Waitlisted.
+
+233
+00:19:25.517 --> 00:19:32.276
+No ambiguity, because the guards are tested inside separate machines, one object at a time.
+
+234
+00:19:32.276 --> 00:19:33.999
+One last kind of arrow.
+
+235
+00:19:33.999 --> 00:19:40.143
+Suppose a state does some work, such as Authenticating, which verifies a password.
+
+236
+00:19:40.143 --> 00:19:46.286
+When the work finishes, the object should move on without anyone sending an event.
+
+237
+00:19:46.286 --> 00:19:50.182
+The arrow that does this has no event, only a guard.
+
+238
+00:19:50.182 --> 00:19:56.625
+It is called a completion transition, and it fires when the state's own activity ends.
+
+239
+00:19:56.625 --> 00:19:59.172
+The same exclusivity rule applies.
+
+240
+00:19:59.172 --> 00:20:13.407
+If three completion arrows leave Authenticating, their guards must be exclusive, and ideally they must also cover every outcome, so the object is never stuck in a state whose work has ended.
+
+241
+00:20:13.407 --> 00:20:16.854
+We will see exactly that in the login example.
+
+242
+00:20:16.854 --> 00:20:18.951
+For now, just keep the idea.
+
+243
+00:20:18.951 --> 00:20:26.069
+An arrow with a guard and no event means, when you are done here, go there, if the guard holds.
+
+244
+00:20:26.069 --> 00:20:26.521
+Recap.
+
+245
+00:20:26.521 --> 00:20:29.160
+A label reads event, guard, effect.
+
+246
+00:20:29.160 --> 00:20:35.342
+Guards from one state on one event must be exclusive, or the machine is ambiguous.
+
+247
+00:20:35.342 --> 00:20:38.659
+If no guard is true, the event is discarded.
+
+248
+00:20:38.659 --> 00:20:44.690
+Effects can send messages to other objects, and each object has its own machine.
+
+249
+00:20:44.690 --> 00:20:46.788
+Pause the video and try this.
+
+250
+00:20:46.788 --> 00:20:52.720
+A teammate proposes two arrows from Confirmed to Cancelled, both on memberCancels.
+
+251
+00:20:52.720 --> 00:20:55.396
+One has the guard before class start.
+
+252
+00:20:55.396 --> 00:20:58.362
+The other has the guard never checked in.
+
+253
+00:20:58.362 --> 00:21:00.315
+Is this machine acceptable?
+
+254
+00:21:00.315 --> 00:21:03.860
+If not, describe a real member who triggers both.
+
+255
+00:21:03.860 --> 00:21:05.379
+You have two minutes.
+
+256
+00:23:05.379 --> 00:23:07.789
+Here is the answer to the pause.
+
+257
+00:23:07.789 --> 00:23:10.049
+The machine is not acceptable.
+
+258
+00:23:10.049 --> 00:23:16.074
+Picture a member who has not checked in and presses cancel an hour before class.
+
+259
+00:23:16.074 --> 00:23:17.957
+Never checked in is true.
+
+260
+00:23:17.957 --> 00:23:19.991
+Before class start is true.
+
+261
+00:23:19.991 --> 00:23:24.961
+Both arrows are enabled, and the model cannot say which one fires.
+
+262
+00:23:24.961 --> 00:23:29.932
+The repair is easy once you see why the second guard is redundant.
+
+263
+00:23:29.932 --> 00:23:35.882
+A booking that has never been checked in is, by definition, still in Confirmed.
+
+264
+00:23:35.882 --> 00:23:43.188
+A booking that was checked in lives in CheckedIn, which is a different state with its own arrows.
+
+265
+00:23:43.188 --> 00:23:51.021
+The state already carries that information, so repeating it in a guard added nothing except the overlap.
+
+266
+00:23:51.021 --> 00:23:52.979
+That is a useful instinct.
+
+267
+00:23:52.979 --> 00:23:58.326
+Before you write a guard, ask whether the source state already says it.
+
+268
+00:23:58.326 --> 00:24:02.017
+A guard that only repeats the state is redundant.
+
+269
+00:24:02.017 --> 00:24:07.063
+It is harmless on its own, but it is exactly how overlaps sneak in.
+
+270
+00:24:07.063 --> 00:24:15.348
+In the canonical machine, Confirmed on memberCancels has exactly one arrow, with the guard before class start.
+
+271
+00:24:15.348 --> 00:24:15.724
+Good.
+
+272
+00:24:15.724 --> 00:24:17.737
+Now the lower compartment.
+
+273
+00:24:17.737 --> 00:24:24.861
+Inside a state box you can list work that belongs to the state rather than to any one arrow.
+
+274
+00:24:24.861 --> 00:24:26.564
+There are three kinds.
+
+275
+00:24:26.564 --> 00:24:30.358
+Entry runs once, on arrival, however you arrived.
+
+276
+00:24:30.358 --> 00:24:35.778
+Do runs while the object stays in the state, and stops when it leaves.
+
+277
+00:24:35.778 --> 00:24:39.805
+Exit runs once, on leaving, whichever way you leave.
+
+278
+00:24:39.805 --> 00:24:40.734
+Take Frozen.
+
+279
+00:24:40.734 --> 00:24:42.592
+On entry, pause billing.
+
+280
+00:24:42.592 --> 00:24:45.689
+While frozen, show a notice at check in.
+
+281
+00:24:45.689 --> 00:24:47.780
+On exit, clear that notice.
+
+282
+00:24:47.780 --> 00:24:48.631
+Why bother?
+
+283
+00:24:48.631 --> 00:24:50.877
+Because they say a rule once.
+
+284
+00:24:50.877 --> 00:24:53.432
+Imagine three arrows into Frozen.
+
+285
+00:24:53.432 --> 00:25:05.124
+Without an entry action, each arrow would repeat, pause billing, and the day someone adds a fourth arrow they forget, and a frozen member gets charged.
+
+286
+00:25:05.124 --> 00:25:11.318
+Put it on the state and every route in is covered, including routes added later.
+
+287
+00:25:11.318 --> 00:25:13.719
+The same logic applies to exit.
+
+288
+00:25:13.719 --> 00:25:19.448
+Whatever you set up on the way in, tear down on the way out, in one place.
+
+289
+00:25:19.448 --> 00:25:26.437
+When an arrow fires, the order is fixed, and you must be able to replay it from the diagram.
+
+290
+00:25:26.437 --> 00:25:28.640
+First, exit the source state.
+
+291
+00:25:28.640 --> 00:25:30.995
+Second, run the arrow's effect.
+
+292
+00:25:30.995 --> 00:25:38.059
+Third, enter the target state, which means its entry action, and then its do activity begins.
+
+293
+00:25:38.059 --> 00:25:41.021
+Replay unfreeze, from Frozen to Active.
+
+294
+00:25:41.021 --> 00:25:43.300
+Exit Frozen, clear the notice.
+
+295
+00:25:43.300 --> 00:25:45.047
+Effect, resume billing.
+
+296
+00:25:45.047 --> 00:25:48.238
+Enter Active, enable booking and check in.
+
+297
+00:25:48.238 --> 00:25:50.973
+Now the design decision hiding here.
+
+298
+00:25:50.973 --> 00:25:56.898
+Why is resume billing an effect of unfreeze, and not an exit action of Frozen?
+
+299
+00:25:56.898 --> 00:25:59.708
+Because exit runs on every route out.
+
+300
+00:25:59.708 --> 00:26:03.126
+A member can also leave Frozen by cancelling.
+
+301
+00:26:03.126 --> 00:26:11.634
+If resume billing lived in exit, cancelling a frozen membership would restart billing for someone who just quit.
+
+302
+00:26:11.634 --> 00:26:13.229
+Same trap with entry.
+
+303
+00:26:13.229 --> 00:26:18.623
+Put work in entry or exit only when it is true for every way in or out.
+
+304
+00:26:18.623 --> 00:26:22.345
+Put it on the arrow when it belongs to one route.
+
+305
+00:26:22.345 --> 00:26:25.160
+A related distinction trips people up.
+
+306
+00:26:25.160 --> 00:26:33.605
+Suppose Active receives renewalCharged, the monthly charge went through, and the effect is to extend the end date.
+
+307
+00:26:33.605 --> 00:26:37.680
+You could draw a loop arrow from Active back to Active.
+
+308
+00:26:37.680 --> 00:26:42.866
+A loop is a self transition, and it leaves the state and re-enters it.
+
+309
+00:26:42.866 --> 00:26:49.904
+That means exit runs, disabling booking and check in, and then entry runs, enabling them again.
+
+310
+00:26:49.904 --> 00:26:55.682
+For a split second a member with a seat in the next class could be locked out.
+
+311
+00:26:55.682 --> 00:26:58.275
+That is almost never what you mean.
+
+312
+00:26:58.275 --> 00:27:01.387
+The alternative is an internal transition.
+
+313
+00:27:01.387 --> 00:27:06.721
+You write it inside the state box, event, optional guard, slash, effect.
+
+314
+00:27:06.721 --> 00:27:12.129
+The effect runs, the object stays put, and no exit or entry action fires.
+
+315
+00:27:12.129 --> 00:27:20.648
+In Active, renewalCharged, changeTier with a guard, and the refusal to freeze with bookings ahead are all internal.
+
+316
+00:27:20.648 --> 00:27:25.241
+Use a loop only when you really want the object to start over.
+
+317
+00:27:25.241 --> 00:27:28.817
+Now the fourth line of the compartment, defer.
+
+318
+00:27:28.817 --> 00:27:33.482
+A member asks to change tier while the membership is Frozen.
+
+319
+00:27:33.482 --> 00:27:41.878
+Frozen cannot sensibly re-price a plan that is paused, but throwing the request away loses a real intention.
+
+320
+00:27:41.878 --> 00:27:44.676
+So the state lists defer changeTier.
+
+321
+00:27:44.676 --> 00:27:50.429
+Here is the precise meaning, and it is the point most often misunderstood.
+
+322
+00:27:50.429 --> 00:27:54.083
+A deferred event does not trigger a transition.
+
+323
+00:27:54.083 --> 00:27:55.871
+It does nothing at all.
+
+324
+00:27:55.871 --> 00:28:02.323
+It is held in the event pool, which is the place where events wait to be processed.
+
+325
+00:28:02.323 --> 00:28:09.242
+It stays there until the object reaches a state that does not defer it and can handle it.
+
+326
+00:28:09.242 --> 00:28:15.772
+Then the event is handled as if it had just arrived, including a check of its guard.
+
+327
+00:28:15.772 --> 00:28:27.433
+The state that defers an event is like a receptionist who says, I have written that down, and I will pass it on when your case reaches the right desk.
+
+328
+00:28:27.433 --> 00:28:30.621
+Nothing is lost, and nothing happens yet.
+
+329
+00:28:30.621 --> 00:28:36.115
+So an event that arrives in a state has exactly three possible fates.
+
+330
+00:28:36.115 --> 00:28:39.937
+If an arrow for it is enabled, that arrow fires.
+
+331
+00:28:39.937 --> 00:28:48.697
+If there is no arrow for it, or every guard is false, and the state does not defer it, the event is discarded.
+
+332
+00:28:48.697 --> 00:28:50.289
+That is the refusal.
+
+333
+00:28:50.289 --> 00:28:54.191
+And if the state defers it, it waits in the pool.
+
+334
+00:28:54.191 --> 00:28:59.128
+When the object later enters a new state, the pool is scanned.
+
+335
+00:28:59.128 --> 00:29:02.154
+Events the new state also defers stay.
+
+336
+00:29:02.154 --> 00:29:07.569
+The others are dispatched in order, as though they had just arrived.
+
+337
+00:29:07.569 --> 00:29:08.684
+One more rule.
+
+338
+00:29:08.684 --> 00:29:18.558
+If the object reaches a final state first, nothing will ever handle the waiting events, so they are discarded with the pool.
+
+339
+00:29:18.558 --> 00:29:20.071
+A note on spelling.
+
+340
+00:29:20.071 --> 00:29:26.282
+The standard writes a deferral as the event name, a slash, and the word defer.
+
+341
+00:29:26.282 --> 00:29:31.538
+Some tools and textbooks write defer, a slash, and the event name.
+
+342
+00:29:31.538 --> 00:29:35.440
+This course uses the second form in its diagrams.
+
+343
+00:29:35.440 --> 00:29:40.138
+They mean the same thing, so read whichever your tool uses.
+
+344
+00:29:40.138 --> 00:29:40.602
+Recap.
+
+345
+00:29:40.602 --> 00:29:46.719
+Entry runs on arrival, do runs while the object is there, exit runs on leaving.
+
+346
+00:29:46.719 --> 00:29:50.280
+The order for an arrow is exit, effect, entry.
+
+347
+00:29:50.280 --> 00:29:54.538
+An internal transition runs its effect without leaving.
+
+348
+00:29:54.538 --> 00:30:04.138
+A deferred event is held in the pool until a state that can handle it is reached, and is discarded if the object ends first.
+
+349
+00:30:04.138 --> 00:30:09.893
+Let's apply everything to two small machines before we return to Pulse Fitness.
+
+350
+00:30:09.893 --> 00:30:14.045
+First a login with lockout, because every system has one.
+
+351
+00:30:14.045 --> 00:30:15.939
+The user starts LoggedOut.
+
+352
+00:30:15.939 --> 00:30:21.111
+When the user submits credentials, the machine moves to Authenticating.
+
+353
+00:30:21.111 --> 00:30:31.236
+Authenticating is a real state, with a do activity, verify the credentials, because verification takes time and can fail in different ways.
+
+354
+00:30:31.236 --> 00:30:34.295
+Why is that a state and not just an arrow?
+
+355
+00:30:34.295 --> 00:30:42.381
+Because something has to hold the object while the work happens, and because that is where the branching lives.
+
+356
+00:30:42.381 --> 00:30:53.453
+When the do activity ends, the machine has to decide what the result means, and it does that with completion arrows, the ones with a guard and no event.
+
+357
+00:30:53.453 --> 00:30:57.241
+The structure is the same one you saw for Requested.
+
+358
+00:30:57.241 --> 00:31:03.724
+A state, some work, and a fan of exclusive guards that decide where the object goes next.
+
+359
+00:31:03.724 --> 00:31:06.314
+Three arrows leave Authenticating.
+
+360
+00:31:06.314 --> 00:31:13.092
+The first has guard valid and goes to LoggedIn, with the effect, reset the failure count.
+
+361
+00:31:13.092 --> 00:31:18.119
+The second has guard invalid, and fewer than two earlier failures.
+
+362
+00:31:18.119 --> 00:31:23.755
+It returns to LoggedOut, adds one to the failure count and shows an error.
+
+363
+00:31:23.755 --> 00:31:28.553
+The third has guard invalid, and at least two earlier failures.
+
+364
+00:31:28.553 --> 00:31:33.351
+That is the third bad attempt in a row, and it moves to Locked.
+
+365
+00:31:33.351 --> 00:31:36.930
+Check the guards the way you would in a review.
+
+366
+00:31:36.930 --> 00:31:39.825
+Valid and invalid cannot both be true.
+
+367
+00:31:39.825 --> 00:31:45.004
+Within invalid, fewer than two and at least two cannot both be true.
+
+368
+00:31:45.004 --> 00:31:47.060
+So the three are exclusive.
+
+369
+00:31:47.060 --> 00:31:49.192
+Do they cover every outcome?
+
+370
+00:31:49.192 --> 00:31:56.428
+Every attempt is either valid or invalid, and every invalid one has some failure count, so yes.
+
+371
+00:31:56.428 --> 00:32:04.805
+When a machine's guards are both exclusive and complete, the object can never be stranded after its work ends.
+
+372
+00:32:04.805 --> 00:32:08.690
+That is the ideal to aim for on any completion fan.
+
+373
+00:32:08.690 --> 00:32:10.382
+Notice a design choice.
+
+374
+00:32:10.382 --> 00:32:15.165
+Locked is a state, but how many failures so far is just a number.
+
+375
+00:32:15.165 --> 00:32:24.363
+You could draw a state for every count, Failed once, Failed twice, and so on, but that repeats the tier mistake from earlier.
+
+376
+00:32:24.363 --> 00:32:28.852
+Those states would have identical arrows and identical rules.
+
+377
+00:32:28.852 --> 00:32:30.986
+Only the number would differ.
+
+378
+00:32:30.986 --> 00:32:34.739
+Keep it as an attribute, and let the guard read it.
+
+379
+00:32:34.739 --> 00:32:38.859
+Reserve states for the things that change what is legal.
+
+380
+00:32:38.859 --> 00:32:44.452
+Locked is a true state, because while locked, a correct password is refused.
+
+381
+00:32:44.452 --> 00:32:52.693
+It leaves on a time event, after fifteen minutes, or when an administrator unlocks it, and both reset the count.
+
+382
+00:32:52.693 --> 00:32:57.918
+LoggedIn leaves on logout, or on an idle timeout, after thirty minutes.
+
+383
+00:32:57.918 --> 00:33:04.614
+Those two numbers are illustrative, a real system would take them from its security policy.
+
+384
+00:33:04.614 --> 00:33:07.410
+The point of the example is the shape.
+
+385
+00:33:07.410 --> 00:33:12.414
+Do, completion arrows, exclusive guards, a counter, and time events.
+
+386
+00:33:12.414 --> 00:33:15.251
+The second pattern is an online order.
+
+387
+00:33:15.251 --> 00:33:18.760
+This one is not part of the Pulse Fitness case.
+
+388
+00:33:18.760 --> 00:33:25.853
+I chose it because everyone has placed an order, and because it shows deferral doing real work.
+
+389
+00:33:25.853 --> 00:33:27.645
+The order starts Placed.
+
+390
+00:33:27.645 --> 00:33:30.930
+When payment is authorized, it becomes Paid.
+
+391
+00:33:30.930 --> 00:33:34.663
+When the warehouse accepts it, it becomes Packing.
+
+392
+00:33:34.663 --> 00:33:45.041
+If the customer cancels while it is only Placed or Paid, life is simple, the order goes to Cancelled, and a refund runs if money was taken.
+
+393
+00:33:45.041 --> 00:33:46.982
+Now the interesting state.
+
+394
+00:33:46.982 --> 00:33:50.790
+Packing has a do activity, pick and pack the items.
+
+395
+00:33:50.790 --> 00:33:57.957
+While staff are walking the shelves and filling the box, the order cannot sensibly be cancelled.
+
+396
+00:33:57.957 --> 00:34:05.871
+The items are half packed, a label may be printed, and the warehouse system is partway through a sequence.
+
+397
+00:34:05.871 --> 00:34:11.172
+What should the model do with a cancel request that arrives right then?
+
+398
+00:34:11.172 --> 00:34:13.188
+The model has three options.
+
+399
+00:34:13.188 --> 00:34:23.050
+It could reject the cancel outright, which is simple but cruel to a customer who changed their mind a minute after the warehouse started.
+
+400
+00:34:23.050 --> 00:34:27.297
+It could interrupt the packing, which is complex and risky.
+
+401
+00:34:27.297 --> 00:34:28.449
+Or it can defer.
+
+402
+00:34:28.449 --> 00:34:33.488
+Packing lists defer customerCancels, so the request waits in the pool.
+
+403
+00:34:33.488 --> 00:34:38.455
+When packing finishes, a completion arrow moves the order to Shipped.
+
+404
+00:34:38.455 --> 00:34:43.422
+Shipped handles customerCancels with a guard, parcel not yet scanned.
+
+405
+00:34:43.422 --> 00:34:51.413
+If the carrier has not scanned the parcel, the effect is recall it and refund, and the order goes to Cancelled.
+
+406
+00:34:51.413 --> 00:34:57.459
+If the parcel was already scanned, the guard is false, and the request is discarded.
+
+407
+00:34:57.459 --> 00:35:01.131
+Notice that the guard is not exhaustive on purpose.
+
+408
+00:35:01.131 --> 00:35:04.298
+A scanned parcel simply cannot be cancelled.
+
+409
+00:35:04.298 --> 00:35:10.345
+Deferral plus a guard is how this machine says, yes, later, if it is still possible.
+
+410
+00:35:10.345 --> 00:35:13.122
+Which of the three options is right?
+
+411
+00:35:13.122 --> 00:35:15.590
+That is not a modeling question.
+
+412
+00:35:15.590 --> 00:35:20.295
+It is a business question that the diagram forces you to ask.
+
+413
+00:35:20.295 --> 00:35:24.768
+Rejecting is cheapest to build and worst for the customer.
+
+414
+00:35:24.768 --> 00:35:31.016
+Interrupting gives the best customer answer and costs the most, and it adds risk.
+
+415
+00:35:31.016 --> 00:35:37.649
+Deferring costs a pool and one guard, and the customer gets a delayed but safe answer.
+
+416
+00:35:37.649 --> 00:35:43.819
+The value of the state machine is that you cannot leave the question unanswered.
+
+417
+00:35:43.819 --> 00:35:53.615
+A team with only a list of use cases can write cancel an order and never discover that nobody decided what happens mid packing.
+
+418
+00:35:53.615 --> 00:36:02.639
+A team with a state machine has a cell on its grid for Packing and customerCancels, and an empty cell is conspicuous.
+
+419
+00:36:02.639 --> 00:36:11.586
+When you find such a cell, take it to the stakeholder who owns the rule, and write down the decision in the diagram.
+
+420
+00:36:11.586 --> 00:36:12.050
+Recap.
+
+421
+00:36:12.050 --> 00:36:20.708
+The login uses a do activity and three exclusive completion guards, and keeps the failure count as an attribute.
+
+422
+00:36:20.708 --> 00:36:27.510
+The order uses deferral plus a guard to say, handle this later, if it is still possible.
+
+423
+00:36:27.510 --> 00:36:32.690
+In both, an empty cell on the grid is a question for a stakeholder.
+
+424
+00:36:32.690 --> 00:36:34.933
+Now the machine everyone shares.
+
+425
+00:36:34.933 --> 00:36:44.116
+This is the canonical Pulse Fitness Booking machine, the one in Lab three, and every other model in the project must agree with it.
+
+426
+00:36:44.116 --> 00:36:45.939
+Walk the happy path first.
+
+427
+00:36:45.939 --> 00:36:48.042
+A booking starts at Requested.
+
+428
+00:36:48.042 --> 00:36:54.842
+The system checks capacity, and the event capacityChecked arrives with the guard seats available.
+
+429
+00:36:54.842 --> 00:36:56.945
+The booking becomes Confirmed.
+
+430
+00:36:56.945 --> 00:37:02.973
+Hours or days later, on class day, the member arrives and the associate sends checkIn.
+
+431
+00:37:02.973 --> 00:37:08.652
+The guard says on class day, before class end, and the booking becomes CheckedIn.
+
+432
+00:37:08.652 --> 00:37:15.241
+When the class ends, classEnds arrives, and CheckedIn moves to Completed with no guard at all.
+
+433
+00:37:15.241 --> 00:37:19.167
+Four states, three arrows, and it reads like a sentence.
+
+434
+00:37:19.167 --> 00:37:24.705
+The member asked, the class had room, the member showed up, the class happened.
+
+435
+00:37:24.705 --> 00:37:32.276
+Every Pulse Fitness stakeholder could follow that without knowing UML, and that is the point of the diagram.
+
+436
+00:37:32.276 --> 00:37:33.752
+Now the unhappy paths.
+
+437
+00:37:33.752 --> 00:37:40.061
+If the class is full, capacityChecked with the guard class full sends Requested to Waitlisted.
+
+438
+00:37:40.061 --> 00:37:49.122
+When someone cancels and a spot opens, spotOpened arrives with the guard next in line, and the first waiting booking becomes Confirmed.
+
+439
+00:37:49.122 --> 00:37:52.276
+A waitlisted member can also change their mind.
+
+440
+00:37:52.276 --> 00:37:58.115
+memberCancels from Waitlisted has no guard at all, because there is nothing to protect.
+
+441
+00:37:58.115 --> 00:37:59.927
+They simply leave the line.
+
+442
+00:37:59.927 --> 00:38:08.182
+A Confirmed booking can be cancelled too, but only before the class starts, so that arrow has the guard before class start.
+
+443
+00:38:08.182 --> 00:38:09.390
+Four arrows added.
+
+444
+00:38:09.390 --> 00:38:14.491
+Now do the exclusivity review on the pairs that share a source and an event.
+
+445
+00:38:14.491 --> 00:38:19.592
+Requested on capacityChecked, seats available against class full, exclusive.
+
+446
+00:38:19.592 --> 00:38:22.008
+Waitlisted has two different events.
+
+447
+00:38:22.008 --> 00:38:25.900
+Confirmed has three different events, so nothing collides.
+
+448
+00:38:25.900 --> 00:38:29.793
+Eight arrows in total, and no overlapping guards anywhere.
+
+449
+00:38:29.793 --> 00:38:32.283
+One more detail to read closely.
+
+450
+00:38:32.283 --> 00:38:35.552
+The event classEnds appears on two arrows.
+
+451
+00:38:35.552 --> 00:38:40.610
+From Confirmed it goes to NoShow with the guard never checked in.
+
+452
+00:38:40.610 --> 00:38:44.500
+From CheckedIn it goes to Completed with no guard.
+
+453
+00:38:44.500 --> 00:38:46.057
+Is that a collision?
+
+454
+00:38:46.057 --> 00:38:49.948
+No, because the two arrows leave different states.
+
+455
+00:38:49.948 --> 00:38:54.694
+The exclusivity rule is about one source state and one event.
+
+456
+00:38:54.694 --> 00:39:02.476
+At any moment a booking is in exactly one state, so only one of those arrows can even be considered.
+
+457
+00:39:02.476 --> 00:39:13.915
+A fair question is whether the guard never checked in is needed at all, since a booking still in Confirmed has by definition never been checked in.
+
+458
+00:39:13.915 --> 00:39:15.160
+It is redundant.
+
+459
+00:39:15.160 --> 00:39:22.630
+The canonical machine keeps it as a readable note of intent, and the lab uses it as a guard key.
+
+460
+00:39:22.630 --> 00:39:27.533
+A redundant guard is a smell, because it invites overlap later.
+
+461
+00:39:27.533 --> 00:39:29.323
+But it is not a defect.
+
+462
+00:39:29.323 --> 00:39:31.034
+Overlap is the defect.
+
+463
+00:39:31.034 --> 00:39:34.683
+Lab three turns this diagram into a small engine.
+
+464
+00:39:34.683 --> 00:39:41.609
+You build a general machine, then configure it with exactly the Booking machine you just saw.
+
+465
+00:39:41.609 --> 00:39:48.310
+The guard keys in the lab are the same ideas in code, like seats_available and class_full.
+
+466
+00:39:48.310 --> 00:39:56.725
+One function finds the available transitions for a state, an event, and a context of true and false guard values.
+
+467
+00:39:56.725 --> 00:39:59.480
+Another, fire, returns the new state.
+
+468
+00:39:59.480 --> 00:40:03.278
+And here is the lecture's point turned into a test.
+
+469
+00:40:03.278 --> 00:40:10.501
+If fire finds zero matching transitions, it raises an error, because the event is not legal here.
+
+470
+00:40:10.501 --> 00:40:18.245
+If it finds more than one, it raises an error that says ambiguous, instead of quietly picking the first.
+
+471
+00:40:18.245 --> 00:40:26.213
+A third function walks the arrows from the initial state, ignoring guards, to find states nobody can reach.
+
+472
+00:40:26.213 --> 00:40:32.096
+The write up asks you to explain why the engine treats two matches as an error.
+
+473
+00:40:32.096 --> 00:40:37.234
+If you understand the last two segments, you already have the answer.
+
+474
+00:40:37.234 --> 00:40:40.138
+See the week overview for the due date.
+
+475
+00:40:40.138 --> 00:40:43.923
+Now a skill that connects this week to Week five.
+
+476
+00:40:43.923 --> 00:40:48.790
+A fully dressed use case lists a main flow and alternate flows.
+
+477
+00:40:48.790 --> 00:40:54.120
+Students often assume that every alternate flow becomes a transition.
+
+478
+00:40:54.120 --> 00:40:59.836
+It does not, and learning the test will save you from a cluttered diagram.
+
+479
+00:40:59.836 --> 00:41:01.150
+The test is this.
+
+480
+00:41:01.150 --> 00:41:08.797
+Does the flow end with an object that has a state machine sitting in a different state than before?
+
+481
+00:41:08.797 --> 00:41:15.672
+If yes, you have a transition, and the condition that selects the flow becomes the guard.
+
+482
+00:41:15.672 --> 00:41:26.487
+If the flow is a refusal, or it never creates the object in the first place, there is no movement of that object, so there is no transition.
+
+483
+00:41:26.487 --> 00:41:29.191
+The refusal is still real behavior.
+
+484
+00:41:29.191 --> 00:41:32.203
+It belongs in the use case description.
+
+485
+00:41:32.203 --> 00:41:35.989
+It just does not belong on this object's diagram.
+
+486
+00:41:35.989 --> 00:41:39.310
+Let's run six real flows through that test.
+
+487
+00:41:39.310 --> 00:41:42.268
+Flow one, Book a Class, seats available.
+
+488
+00:41:42.268 --> 00:41:51.068
+The use case creates a Booking, and its first move is Requested to Confirmed on capacityChecked, guard seats available.
+
+489
+00:41:51.068 --> 00:41:51.882
+Transition.
+
+490
+00:41:51.882 --> 00:41:56.467
+Flow two, the class is full and the member joins the waitlist.
+
+491
+00:41:56.467 --> 00:42:01.421
+That is the other guard on the same event, Requested to Waitlisted.
+
+492
+00:42:01.421 --> 00:42:02.235
+Transition.
+
+493
+00:42:02.235 --> 00:42:08.151
+Flow three, the membership is not active and the booking is refused at step two.
+
+494
+00:42:08.151 --> 00:42:12.735
+No Booking was created, so there is no object, and no machine.
+
+495
+00:42:12.735 --> 00:42:15.472
+Only the Membership machine was read.
+
+496
+00:42:15.472 --> 00:42:16.507
+No transition.
+
+497
+00:42:16.507 --> 00:42:22.719
+Flow four, at check in there is no booking today, so the associate offers a walk in.
+
+498
+00:42:22.719 --> 00:42:27.969
+That is a different use case that creates a new Booking from the start.
+
+499
+00:42:27.969 --> 00:42:31.593
+No transition on the booking that does not exist.
+
+500
+00:42:31.593 --> 00:42:36.029
+Flow five, the membership is frozen, so check in is blocked.
+
+501
+00:42:36.029 --> 00:42:42.093
+The use case refuses before checkIn is ever sent, and the Booking stays Confirmed.
+
+502
+00:42:42.093 --> 00:42:43.129
+No transition.
+
+503
+00:42:43.129 --> 00:42:47.344
+Flow six, a member tries to cancel after the class began.
+
+504
+00:42:47.344 --> 00:42:53.999
+The guard before class start is false, the event is discarded, and the state is unchanged.
+
+505
+00:42:53.999 --> 00:42:55.034
+No transition.
+
+506
+00:42:55.034 --> 00:42:57.880
+A final honest note about consistency.
+
+507
+00:42:57.880 --> 00:43:06.042
+The sample check in description from Assignment three says the system verifies the class has not yet started.
+
+508
+00:43:06.042 --> 00:43:12.482
+The canonical Booking machine says check in is allowed on class day, before class end.
+
+509
+00:43:12.482 --> 00:43:14.579
+Those are not the same rule.
+
+510
+00:43:14.579 --> 00:43:19.446
+A member who arrives ten minutes late fits one and not the other.
+
+511
+00:43:19.446 --> 00:43:24.088
+For Lab three and for the exam, the canonical machine governs.
+
+512
+00:43:24.088 --> 00:43:27.234
+But in a real project you would not shrug.
+
+513
+00:43:27.234 --> 00:43:37.193
+You would take the question to the sponsor, decide which rule the business wants, and then change both documents in the same sitting.
+
+514
+00:43:37.193 --> 00:43:42.884
+This is the everyday value of having a state machine next to your use cases.
+
+515
+00:43:42.884 --> 00:43:49.698
+It gives the two models a place to disagree out loud, instead of in the code, months later.
+
+516
+00:43:49.698 --> 00:43:53.442
+Models that cannot contradict each other are rare.
+
+517
+00:43:53.442 --> 00:43:58.759
+Models whose contradictions are cheap to find are what we are building.
+
+518
+00:43:58.759 --> 00:43:59.189
+Recap.
+
+519
+00:43:59.189 --> 00:44:03.636
+The Booking machine starts at Requested and has three endings.
+
+520
+00:44:03.636 --> 00:44:09.446
+A flow becomes a transition only when it moves an existing object to a new state.
+
+521
+00:44:09.446 --> 00:44:20.276
+Refusals, and flows that never create the Booking, produce no transition, and the guard on a transition comes from the condition that selects the flow.
+
+522
+00:44:20.276 --> 00:44:22.370
+Pause the video and try this.
+
+523
+00:44:22.370 --> 00:44:25.982
+A Premium member is Active with no bookings ahead.
+
+524
+00:44:25.982 --> 00:44:27.787
+Frozen defers changeTier.
+
+525
+00:44:27.787 --> 00:44:28.798
+Run two paths.
+
+526
+00:44:28.798 --> 00:44:31.688
+Path A, freeze, request Elite, unfreeze.
+
+527
+00:44:31.688 --> 00:44:34.432
+Path B, freeze, request Elite, cancel.
+
+528
+00:44:34.432 --> 00:44:38.621
+After each event, write the state, the pool, and the tier.
+
+529
+00:44:38.621 --> 00:44:40.138
+You have two minutes.
+
+530
+00:46:40.138 --> 00:46:46.352
+Let's check your answer, because it is the heart of the design we are about to build.
+
+531
+00:46:46.352 --> 00:46:46.864
+Path A.
+
+532
+00:46:46.864 --> 00:46:52.640
+The member freezes, and the machine is Frozen with an empty pool, tier Premium.
+
+533
+00:46:52.640 --> 00:46:54.541
+The member asks for Elite.
+
+534
+00:46:54.541 --> 00:47:03.460
+Frozen defers changeTier, so the machine stays Frozen, the pool now holds changeTier Elite, and the tier is still Premium.
+
+535
+00:47:03.460 --> 00:47:04.484
+Then unfreeze.
+
+536
+00:47:04.484 --> 00:47:07.700
+The machine leaves Frozen and enters Active.
+
+537
+00:47:07.700 --> 00:47:09.455
+Now the pool is scanned.
+
+538
+00:47:09.455 --> 00:47:13.257
+Active does not defer changeTier, so it is released.
+
+539
+00:47:13.257 --> 00:47:21.957
+Its guard is, tier differs, and Elite differs from Premium, so the internal transition fires and the plan is re-priced.
+
+540
+00:47:21.957 --> 00:47:23.273
+Final tier, Elite.
+
+541
+00:47:23.273 --> 00:47:25.686
+Path B is the same for two steps.
+
+542
+00:47:25.686 --> 00:47:30.584
+Then cancelRequested sends the machine to Cancelled, a final state.
+
+543
+00:47:30.584 --> 00:47:36.286
+Nothing can ever handle the waiting request, so it is discarded with the pool.
+
+544
+00:47:36.286 --> 00:47:37.968
+The tier stays Premium.
+
+545
+00:47:37.968 --> 00:47:40.966
+If you got both, you understand deferral.
+
+546
+00:47:40.966 --> 00:47:45.030
+Now design the whole Membership machine, in four moves.
+
+547
+00:47:45.030 --> 00:47:47.099
+Move one, choose the states.
+
+548
+00:47:47.099 --> 00:47:50.202
+The case packet gives us the raw material.
+
+549
+00:47:50.202 --> 00:47:53.010
+Three tiers, Basic, Premium and Elite.
+
+550
+00:47:53.010 --> 00:48:01.360
+Signup, tier changes, freezes, cancellations, and renewal billing that goes through the existing payment gateway.
+
+551
+00:48:01.360 --> 00:48:06.458
+We ask, at each point in a membership's life, which events are legal?
+
+552
+00:48:06.458 --> 00:48:10.079
+A new sign up is not usable until payment clears.
+
+553
+00:48:10.079 --> 00:48:13.552
+Call that Pending, and it is the initial state.
+
+554
+00:48:13.552 --> 00:48:16.951
+A paid membership allows booking and check in.
+
+555
+00:48:16.951 --> 00:48:18.059
+That is Active.
+
+556
+00:48:18.059 --> 00:48:21.975
+A paused membership allows neither and does not bill.
+
+557
+00:48:21.975 --> 00:48:23.084
+That is Frozen.
+
+558
+00:48:23.084 --> 00:48:28.330
+A renewal that failed leaves the member in a grace period, owing money.
+
+559
+00:48:28.330 --> 00:48:29.512
+That is PastDue.
+
+560
+00:48:29.512 --> 00:48:31.581
+And Cancelled ends the life.
+
+561
+00:48:31.581 --> 00:48:32.468
+Five states.
+
+562
+00:48:32.468 --> 00:48:36.828
+The tier is not one of them, for the reason we met earlier.
+
+563
+00:48:36.828 --> 00:48:42.887
+Premium and Elite members are both Active, and the same events are legal for both.
+
+564
+00:48:42.887 --> 00:48:47.172
+The tier is an attribute that guards and effects may read.
+
+565
+00:48:47.172 --> 00:48:48.564
+Move two, the arrows.
+
+566
+00:48:48.564 --> 00:48:54.329
+From Pending, paymentCleared moves to Active, and the effect is, issue the member card.
+
+567
+00:48:54.329 --> 00:49:02.745
+If no payment arrives, a time event, signupExpired after twenty four hours, an illustrative figure, sends Pending to Cancelled.
+
+568
+00:49:02.745 --> 00:49:05.661
+From Active, renewalFailed moves to PastDue.
+
+569
+00:49:05.661 --> 00:49:11.227
+From PastDue, paymentCleared returns to Active, with the effect, record the payment.
+
+570
+00:49:11.227 --> 00:49:13.215
+And now the interesting arrow.
+
+571
+00:49:13.215 --> 00:49:20.703
+freezeRequested from Active, with the guard no bookings ahead, moves to Frozen, with the effect, log the request.
+
+572
+00:49:20.703 --> 00:49:21.697
+Why that guard?
+
+573
+00:49:21.697 --> 00:49:33.956
+Because the packet lists freezes as a feature, but a frozen membership cannot attend, and a confirmed booking for a frozen member is exactly the Saturday morning problem we opened with.
+
+574
+00:49:33.956 --> 00:49:37.667
+So the rule is, no freezing while future bookings exist.
+
+575
+00:49:37.667 --> 00:49:43.034
+And to leave Frozen, unfreeze returns to Active, with the effect, resume billing.
+
+576
+00:49:43.034 --> 00:49:47.321
+What about a member who asks to freeze while bookings exist?
+
+577
+00:49:47.321 --> 00:49:52.251
+The guard on the arrow to Frozen is false, so that arrow is disabled.
+
+578
+00:49:52.251 --> 00:49:59.895
+If nothing else handled the event, it would be discarded silently, and the member would see nothing happen.
+
+579
+00:49:59.895 --> 00:50:05.182
+That is a poor experience, so we add an internal transition inside Active.
+
+580
+00:50:05.182 --> 00:50:10.540
+freezeRequested, guard bookings ahead, effect refuse and list the bookings.
+
+581
+00:50:10.540 --> 00:50:11.612
+Check the pair.
+
+582
+00:50:11.612 --> 00:50:18.613
+No bookings ahead and bookings ahead are exact opposites, so exactly one is enabled in every case.
+
+583
+00:50:18.613 --> 00:50:26.972
+The machine now answers every freeze request, and Active is never left on a refusal, so no exit or entry action runs.
+
+584
+00:50:26.972 --> 00:50:30.473
+Active also lists two other internal transitions.
+
+585
+00:50:30.473 --> 00:50:33.044
+renewalCharged extends the end date.
+
+586
+00:50:33.044 --> 00:50:37.331
+changeTier, with the guard tier differs, re-prices the plan.
+
+587
+00:50:37.331 --> 00:50:44.690
+A tier change to the tier you already hold fails the guard and is discarded, which is the right result.
+
+588
+00:50:44.690 --> 00:50:46.988
+Move three, internal activities.
+
+589
+00:50:46.988 --> 00:50:50.076
+Active, entry, enable booking and check in.
+
+590
+00:50:50.076 --> 00:50:51.440
+Exit, disable them.
+
+591
+00:50:51.440 --> 00:50:53.523
+Frozen, entry, pause billing.
+
+592
+00:50:53.523 --> 00:50:56.324
+Do, show the frozen notice at check in.
+
+593
+00:50:56.324 --> 00:50:57.975
+Exit, clear the notice.
+
+594
+00:50:57.975 --> 00:50:59.484
+And defer changeTier.
+
+595
+00:50:59.484 --> 00:51:01.854
+PastDue, entry, email the member.
+
+596
+00:51:01.854 --> 00:51:03.649
+Do, retry the card daily.
+
+597
+00:51:03.649 --> 00:51:05.301
+Exit, clear the notice.
+
+598
+00:51:05.301 --> 00:51:07.383
+And defer changeTier as well.
+
+599
+00:51:07.383 --> 00:51:09.250
+Why does PastDue defer it?
+
+600
+00:51:09.250 --> 00:51:18.874
+Re-pricing a plan while the last charge keeps failing would muddle the retries, so the request waits until the member is Active again.
+
+601
+00:51:18.874 --> 00:51:22.034
+Notice also what is not in the exit actions.
+
+602
+00:51:22.034 --> 00:51:31.011
+Resume billing is an effect of unfreeze, not an exit of Frozen, because a frozen member who cancels must not be billed again.
+
+603
+00:51:31.011 --> 00:51:45.517
+And the three routes into Cancelled, from Active, Frozen and PastDue, share one effect, stop billing and cancel future bookings, which we write on the arrows and not on a state that cannot have actions.
+
+604
+00:51:45.517 --> 00:51:52.712
+Move four, the consistency check, and it is the one that separates a careful analyst from a hopeful one.
+
+605
+00:51:52.712 --> 00:51:56.101
+Does this machine contradict the Booking machine?
+
+606
+00:51:56.101 --> 00:51:57.139
+Walk the links.
+
+607
+00:51:57.139 --> 00:52:07.169
+Booking a class requires an active membership, so the Book a Class alternate flow refuses at step two when the membership is anything but Active.
+
+608
+00:52:07.169 --> 00:52:08.069
+That matches.
+
+609
+00:52:08.069 --> 00:52:12.704
+Cancelling a membership sends memberCancels to each future Booking.
+
+610
+00:52:12.704 --> 00:52:23.910
+A Confirmed booking before class start moves to Cancelled, and a Waitlisted one moves to Cancelled, using only arrows that already exist in the canonical machine.
+
+611
+00:52:23.910 --> 00:52:29.098
+Nothing in the Membership machine adds, removes or renames a Booking state.
+
+612
+00:52:29.098 --> 00:52:32.073
+What about Elite and its priority waitlist?
+
+613
+00:52:32.073 --> 00:52:38.368
+That affects who counts as next in line, a rule the waitlist reads from the tier attribute.
+
+614
+00:52:38.368 --> 00:52:40.305
+No Membership state changes.
+
+615
+00:52:40.305 --> 00:52:47.153
+One open case worth raising with the sponsor, a PastDue member who still holds a Confirmed booking.
+
+616
+00:52:47.153 --> 00:52:49.160
+The use case blocks check in.
+
+617
+00:52:49.160 --> 00:52:53.379
+Whether the booking should also lapse is a business decision.
+
+618
+00:52:53.379 --> 00:52:56.662
+Now try it yourself in the widget on this page.
+
+619
+00:52:56.662 --> 00:52:57.920
+Three experiments.
+
+620
+00:52:57.920 --> 00:53:05.604
+First, fire paymentCleared to reach Active, tick the box, member has bookings ahead, and fire freezeRequested.
+
+621
+00:53:05.604 --> 00:53:14.615
+The state card shows the arrow to Frozen disabled by its guard, and the refusal fires instead, because its sibling guard is true.
+
+622
+00:53:14.615 --> 00:53:18.387
+Second, untick the box and fire freezeRequested again.
+
+623
+00:53:18.387 --> 00:53:22.160
+Watch the log show exit, effect, entry, in that order.
+
+624
+00:53:22.160 --> 00:53:26.281
+Select Elite, fire changeTier, and see it wait in the pool.
+
+625
+00:53:26.281 --> 00:53:29.634
+Fire unfreeze and watch it released and handled.
+
+626
+00:53:29.634 --> 00:53:35.083
+Third, from Active fire unfreeze, which no arrow handles, and see it rejected.
+
+627
+00:53:35.083 --> 00:53:44.862
+Then switch on defect mode, which rewrites the freeze guard to something that is always true, tick bookings ahead, and fire freezeRequested.
+
+628
+00:53:44.862 --> 00:53:49.682
+Two arrows are enabled at once, and the widget reports the ambiguity.
+
+629
+00:53:49.682 --> 00:53:52.966
+That is the defect from Lab three, now visible.
+
+630
+00:53:52.966 --> 00:53:55.829
+Finish with the review habit, the grid.
+
+631
+00:53:55.829 --> 00:54:04.859
+Five states down, nine events across, and in every cell, the arrow that fires, a guard that blocks, a deferral, or nothing.
+
+632
+00:54:04.859 --> 00:54:06.768
+Most cells are deliberate.
+
+633
+00:54:06.768 --> 00:54:11.172
+unfreeze in Active is nothing, there is nothing to unfreeze.
+
+634
+00:54:11.172 --> 00:54:15.798
+renewalCharged in Frozen is nothing, because billing is paused.
+
+635
+00:54:15.798 --> 00:54:19.468
+Two cells deserve a conversation with the sponsor.
+
+636
+00:54:19.468 --> 00:54:21.744
+A freeze request while PastDue.
+
+637
+00:54:21.744 --> 00:54:26.810
+No arrow handles it, so it is discarded, and the member sees nothing.
+
+638
+00:54:26.810 --> 00:54:33.931
+Is that what the business wants, or should a member in arrears get a message that says pay first?
+
+639
+00:54:33.931 --> 00:54:35.840
+And changeTier in Pending.
+
+640
+00:54:35.840 --> 00:54:39.511
+Nothing handles it, and Pending does not defer it.
+
+641
+00:54:39.511 --> 00:54:44.870
+Plausible, since a sign up is not yet a membership, but worth confirming.
+
+642
+00:54:44.870 --> 00:54:48.394
+Those two cells are the output of your analysis.
+
+643
+00:54:48.394 --> 00:54:56.690
+A diagram that has had every cell questioned is a model you can hand to a developer and a tester with confidence.
+
+644
+00:54:56.690 --> 00:54:59.814
+Let's close with the mistakes I see most.
+
+645
+00:54:59.814 --> 00:55:03.547
+Mistake one, using a state machine for a process.
+
+646
+00:55:03.547 --> 00:55:13.148
+If your states are named Check Capacity, Send Email and Update Record, you drew an activity diagram wearing the wrong clothes.
+
+647
+00:55:13.148 --> 00:55:16.958
+A state is a condition that lasts, like Confirmed.
+
+648
+00:55:16.958 --> 00:55:22.215
+Verbs belong on arrows as events or effects, or in activity diagrams.
+
+649
+00:55:22.215 --> 00:55:24.501
+The tell is the duration test.
+
+650
+00:55:24.501 --> 00:55:29.835
+If you cannot say how long the object spends there, it is not a state.
+
+651
+00:55:29.835 --> 00:55:33.645
+Mistake two, making every attribute value a state.
+
+652
+00:55:33.645 --> 00:55:37.988
+A state per membership tier, or a state per failed login.
+
+653
+00:55:37.988 --> 00:55:45.150
+If the legal events and guards do not change, keep it an attribute and let the guards read it.
+
+654
+00:55:45.150 --> 00:55:53.379
+Diagrams with a state for every value grow without bound and still fail to answer the questions that matter.
+
+655
+00:55:53.379 --> 00:55:55.831
+Mistake three, overlapping guards.
+
+656
+00:55:55.831 --> 00:56:01.166
+Two arrows from one state on one event, with guards that can both be true.
+
+657
+00:56:01.166 --> 00:56:08.881
+The machine is ambiguous, implementers will choose differently, and the lab's engine will refuse to run it.
+
+658
+00:56:08.881 --> 00:56:18.254
+Test every combination of the inputs, and when two guards seem to overlap, ask whether the state already says what the guard says.
+
+659
+00:56:18.254 --> 00:56:22.652
+Mistake four, turning every alternate flow into a transition.
+
+660
+00:56:22.652 --> 00:56:27.339
+Only flows that leave an existing object in a different state do.
+
+661
+00:56:27.339 --> 00:56:29.718
+A refusal produces no transition.
+
+662
+00:56:29.718 --> 00:56:33.900
+A flow that never creates the object produces none either.
+
+663
+00:56:33.900 --> 00:56:39.379
+Write those in the use case description, and leave the diagram for movement.
+
+664
+00:56:39.379 --> 00:56:44.643
+Both mistakes come from the same habit, which is drawing from the screen.
+
+665
+00:56:44.643 --> 00:56:46.157
+Draw from the object.
+
+666
+00:56:46.157 --> 00:56:50.483
+Ask, what is it, what can happen to it, what does it become?
+
+667
+00:56:50.483 --> 00:56:55.034
+Mistake five, thinking a deferred event triggers something.
+
+668
+00:56:55.034 --> 00:56:57.271
+Deferral is not a transition.
+
+669
+00:56:57.271 --> 00:57:01.976
+When a state defers an event, nothing happens at that moment.
+
+670
+00:57:01.976 --> 00:57:04.445
+The event is parked in the pool.
+
+671
+00:57:04.445 --> 00:57:17.173
+It waits until the object reaches a state that does not defer it and can handle it, and then it is handled as if it had just arrived, including a check of its guard.
+
+672
+00:57:17.173 --> 00:57:25.504
+And if the object reaches a final state first, the event is discarded, because no state will ever handle it.
+
+673
+00:57:25.504 --> 00:57:30.826
+If you remember one picture, remember a note in a tray, not an arrow.
+
+674
+00:57:30.826 --> 00:57:33.140
+One more habit worth building.
+
+675
+00:57:33.140 --> 00:57:36.226
+When you finish a machine, run the grid.
+
+676
+00:57:36.226 --> 00:57:41.240
+Every state, every event, one enabled arrow or a deliberate none.
+
+677
+00:57:41.240 --> 00:57:48.414
+Most of the defects in this lecture, overlaps, holes, dead states, show up the moment you do.
+
+678
+00:57:48.414 --> 00:57:50.543
+Here is what you can do now.
+
+679
+00:57:50.543 --> 00:57:55.106
+A state machine diagram follows one object through its life.
+
+680
+00:57:55.106 --> 00:57:59.516
+A state is a condition that lasts for an interval of time.
+
+681
+00:57:59.516 --> 00:58:03.014
+Transitions are labelled event, guard, effect.
+
+682
+00:58:03.014 --> 00:58:07.881
+The event triggers, the guard must be true, and the effect runs.
+
+683
+00:58:07.881 --> 00:58:14.573
+The initial pseudostate points to the first state, and ending states have nowhere to go.
+
+684
+00:58:14.573 --> 00:58:24.610
+Inside a state, entry runs on arrival, do runs while there, exit runs on leaving, and for an arrow the order is exit, effect, entry.
+
+685
+00:58:24.610 --> 00:58:28.793
+An internal transition runs its effect without leaving.
+
+686
+00:58:28.793 --> 00:58:38.298
+A deferred event waits in the pool until a state that can handle it is reached, and it is discarded if the object ends first.
+
+687
+00:58:38.298 --> 00:58:44.534
+Guards from one state on one event must be exclusive, or the machine is ambiguous.
+
+688
+00:58:44.534 --> 00:58:52.138
+And a use case flow becomes a transition only when it moves an existing object to a different state.
+
+689
+00:58:52.138 --> 00:58:56.642
+Next time, in lecture eight A, we move from analysis to design.
+
+690
+00:58:56.642 --> 00:59:07.508
+Moving to design starts with verification, checking that the use case, class and behavioral models agree with each other before anyone builds from them.
+
+691
+00:59:07.508 --> 00:59:15.515
+You have just seen the first example, the check in rule that differs between a use case and the Booking machine.
+
+692
+00:59:15.515 --> 00:59:21.163
+Then we meet layers, and two measures of design quality, coupling and cohesion.
+
+693
+00:59:21.163 --> 00:59:31.100
+The lecture ends with design strategies, build, buy or outsource, which is the decision Pulse Fitness corporate has deliberately left open.
+
+694
+00:59:31.100 --> 00:59:40.394
+Before then, lab three is assigned this week, so start with the Booking machine tests, and see the week overview for the due date.
+
+695
+00:59:40.394 --> 00:59:53.334
+For the discussion prompt, pick an object in your own life with a life cycle, list its states and one guarded transition, and say which alternate flow would not become a transition.
+
+696
+00:59:53.334 --> 00:59:54.621
+See you next time.

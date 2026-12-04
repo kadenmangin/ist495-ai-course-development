@@ -1,0 +1,2243 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:05.868
+Imagine it is month five of the Pulse Fitness project, and the team is proud.
+
+2
+00:00:05.868 --> 00:00:13.337
+The front-desk check-in screen for the Pulse Booking and Membership System, the PBMS, is finished.
+
+3
+00:00:13.337 --> 00:00:17.224
+It has colours, icons, a logo, and rounded corners.
+
+4
+00:00:17.224 --> 00:00:26.217
+Then a part-time associate, whom we will call Dana, tries it at the Riverside studio, five minutes before the six a.m.
+
+5
+00:00:26.217 --> 00:00:27.284
+cycling class.
+
+6
+00:00:27.284 --> 00:00:32.467
+There is a search box, eleven buttons, and a list too small to read.
+
+7
+00:00:32.467 --> 00:00:39.174
+It takes her nine seconds to check in one member, and there are fourteen people waiting.
+
+8
+00:00:39.174 --> 00:00:45.423
+Nobody can say what went wrong, because nobody drew the screen before building it.
+
+9
+00:00:45.423 --> 00:00:51.673
+Everything about it was decided in code, and changing it now means rewriting code.
+
+10
+00:00:51.673 --> 00:01:00.208
+This is lecture twelve B, and it is about the cheap drawing that would have caught this problem a month earlier.
+
+11
+00:01:00.208 --> 00:01:10.345
+It is called a wireframe, and by the end of the hour you will know how to draw one, how finished it should look, and how to judge it.
+
+12
+00:01:10.345 --> 00:01:15.016
+By the end of this lecture you should be able to do five things.
+
+13
+00:01:15.016 --> 00:01:28.155
+One, explain what a wireframe is, name its three purposes, and say where it sits in the design process you met in lecture twelve A, on the human-computer interaction layer, or HCI.
+
+14
+00:01:28.155 --> 00:01:39.324
+Two, tell low, mid and high fidelity apart by what each shows and what it costs to change, and pick the lowest fidelity that can answer a given question.
+
+15
+00:01:39.324 --> 00:01:51.733
+Three, draw a Pulse Fitness screen with its layout regions, navigation, real content, interactive elements and annotations, in the default, success and full-class states.
+
+16
+00:01:51.733 --> 00:01:59.470
+Four, draw a screen flow as a small state machine whose screens match the Booking states you already know.
+
+17
+00:01:59.470 --> 00:02:09.032
+And five, apply seven best practices and a six-question checklist to critique a wireframe, tracing every screen back to a use case.
+
+18
+00:02:09.032 --> 00:02:14.069
+Lab six and the interface part of the later assignment use all of it.
+
+19
+00:02:14.069 --> 00:02:15.501
+Start with a house.
+
+20
+00:02:15.501 --> 00:02:20.099
+Before anyone pours concrete, an architect draws a blueprint.
+
+21
+00:02:20.099 --> 00:02:26.354
+It shows where the walls, doors and stairs go, and it says nothing about the paint.
+
+22
+00:02:26.354 --> 00:02:34.796
+If the stairs are in the wrong place, you want to learn that on paper, because on paper the fix costs an eraser.
+
+23
+00:02:34.796 --> 00:02:37.810
+A wireframe is a blueprint for a screen.
+
+24
+00:02:37.810 --> 00:02:47.005
+It shows where the header goes, where the navigation goes, where the list of classes goes, and where the Book button goes.
+
+25
+00:02:47.005 --> 00:02:54.090
+It leaves out the colour scheme, the photographs, the fonts, and the brand polish, on purpose.
+
+26
+00:02:54.090 --> 00:03:01.627
+It is traditionally drawn in black, white and grey so that nobody mistakes it for a finished design.
+
+27
+00:03:01.627 --> 00:03:10.898
+Our whiteboard starts here with the Book a class screen, the screen where a Pulse member picks a class and reserves a seat.
+
+28
+00:03:10.898 --> 00:03:17.379
+Over this lecture that blank phone outline will turn into a complete, reviewed design.
+
+29
+00:03:17.379 --> 00:03:20.620
+What separates a wireframe from a doodle?
+
+30
+00:03:20.620 --> 00:03:26.547
+A doodle of a phone with some rectangles says the author has been thinking.
+
+31
+00:03:26.547 --> 00:03:31.289
+A wireframe says something you can build from or argue with.
+
+32
+00:03:31.289 --> 00:03:50.336
+For Book a class it says that a row of day buttons sits at the top, that a list of class cards sits under it, that each card shows the class name, the start time, the studio and the seats left, and that each card has exactly one main action.
+
+33
+00:03:50.336 --> 00:03:58.319
+It says that the action reads Book when seats remain, and reads Join waitlist when the class is full.
+
+34
+00:03:58.319 --> 00:04:04.404
+Notice that the last sentence is a rule about behavior, not about appearance.
+
+35
+00:04:04.404 --> 00:04:13.572
+A wireframe is where behavior first becomes visible, and that is why a sponsor or a front-desk lead can react to it.
+
+36
+00:04:13.572 --> 00:04:22.345
+Another analyst could take this page and either build it or tell you it is wrong, and both outcomes are useful.
+
+37
+00:04:22.345 --> 00:04:28.684
+A wireframe serves three purposes, and it helps to know which one you are serving.
+
+38
+00:04:28.684 --> 00:04:31.622
+The first is structural clarification.
+
+39
+00:04:31.622 --> 00:04:41.208
+Before a team can argue usefully about how a screen looks, it must agree on what the screen contains and how it is arranged.
+
+40
+00:04:41.208 --> 00:04:44.532
+Drawing forces the questions into the open.
+
+41
+00:04:44.532 --> 00:04:48.552
+Does the member pick a day first, or a studio first?
+
+42
+00:04:48.552 --> 00:04:51.335
+Where does the waitlist action live?
+
+43
+00:04:51.335 --> 00:04:58.215
+Is My bookings a tab on the bottom of every screen, or a page you reach from the profile?
+
+44
+00:04:58.215 --> 00:05:08.111
+A written requirement can stay vague about all three for months, and everyone nods because everyone imagines a different answer.
+
+45
+00:05:08.111 --> 00:05:10.275
+A drawing cannot stay vague.
+
+46
+00:05:10.275 --> 00:05:22.026
+The moment you put a box on the page, you have chosen a position for it, and the person across the table can say, that is not where I would look for it.
+
+47
+00:05:22.026 --> 00:05:26.897
+Disagreement found at this stage is the cheapest kind there is.
+
+48
+00:05:26.897 --> 00:05:30.271
+The second purpose is generating design ideas.
+
+49
+00:05:30.271 --> 00:05:37.021
+A wireframe is cheap, so you can draw three versions in the time it would take to build one.
+
+50
+00:05:37.021 --> 00:05:45.532
+That matters because the cheapest way to find a good design is to make several bad and medium ones and compare them.
+
+51
+00:05:45.532 --> 00:05:50.227
+A team that has drawn only one layout has not designed anything.
+
+52
+00:05:50.227 --> 00:05:53.236
+It has transcribed the first idea it had.
+
+53
+00:05:53.236 --> 00:05:57.344
+The third purpose is iterative, incremental improvement.
+
+54
+00:05:57.344 --> 00:06:03.360
+Draw, show it to a stakeholder, note what confused her, redraw, and show it again.
+
+55
+00:06:03.360 --> 00:06:09.890
+Each round improves one thing, and no round is expensive enough to make anyone defensive.
+
+56
+00:06:09.890 --> 00:06:18.034
+If this sounds like the adaptive methodologies from Week four, it is the same logic applied to a single screen.
+
+57
+00:06:18.034 --> 00:06:22.216
+Learn early, in small steps, while change is nearly free.
+
+58
+00:06:22.216 --> 00:06:28.966
+Those are the three purposes: clarify structure, generate ideas, improve a little at a time.
+
+59
+00:06:28.966 --> 00:06:31.007
+Where does the wireframe sit?
+
+60
+00:06:31.007 --> 00:06:44.315
+In lecture twelve A you saw the interface design process: use scenarios, then navigation structure, then interface standards, then an interface prototype, with user evaluation looping back.
+
+61
+00:06:44.315 --> 00:06:50.300
+The wireframe is how the first three steps become visible, and how the fourth begins.
+
+62
+00:06:50.300 --> 00:06:54.525
+A use scenario says what a front-desk associate wants to do.
+
+63
+00:06:54.525 --> 00:06:59.524
+The navigation structure says which screens exist and how they connect.
+
+64
+00:06:59.524 --> 00:07:02.834
+The standards sheet says which patterns repeat.
+
+65
+00:07:02.834 --> 00:07:07.199
+A wireframe puts one screen on a page using all three at once.
+
+66
+00:07:07.199 --> 00:07:17.620
+Later versions of that same wireframe become the first rough form of the prototype, and the prototype is what you put in front of users to evaluate.
+
+67
+00:07:17.620 --> 00:07:22.690
+So a wireframe is neither the beginning nor the end of interface design.
+
+68
+00:07:22.690 --> 00:07:29.379
+It is the first place where your analysis models and your design principles meet a real screen.
+
+69
+00:07:29.379 --> 00:07:33.827
+Wireframes inherit from the analysis models you built earlier.
+
+70
+00:07:33.827 --> 00:07:44.086
+The main flow of the Check In at Front Desk use case lists what the associate does, step by step, and each step needs an element on the screen.
+
+71
+00:07:44.086 --> 00:07:46.525
+Each alternate flow needs a state.
+
+72
+00:07:46.525 --> 00:07:51.690
+The member has no booking today, so the screen offers a walk-in booking.
+
+73
+00:07:51.690 --> 00:07:56.927
+The membership is frozen, so check-in is blocked and the screen says why.
+
+74
+00:07:56.927 --> 00:08:08.118
+And the Booking state machine hands you the vocabulary for every status label: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow.
+
+75
+00:08:08.118 --> 00:08:18.520
+If a wireframe invents a new word for the same status, say Booked on one screen and Reserved on another, it has quietly disagreed with the model.
+
+76
+00:08:18.520 --> 00:08:20.242
+Nobody notices at first.
+
+77
+00:08:20.242 --> 00:08:26.483
+Six months later a support call is about whether a Reserved booking is a Confirmed one.
+
+78
+00:08:26.483 --> 00:08:30.690
+Three words get used loosely, so let us keep them apart.
+
+79
+00:08:30.690 --> 00:08:36.701
+A wireframe shows structure, content and actions, and it does not look finished.
+
+80
+00:08:36.701 --> 00:08:44.140
+A mockup is a finished-looking picture of a screen, with the visual design applied but no behavior.
+
+81
+00:08:44.140 --> 00:08:48.798
+A prototype responds to input, so a person can tap through it.
+
+82
+00:08:48.798 --> 00:08:50.902
+Each has a typical question.
+
+83
+00:08:50.902 --> 00:08:54.734
+For a wireframe it is, what belongs on this screen?
+
+84
+00:08:54.734 --> 00:08:57.589
+For a mockup it is, is the look right?
+
+85
+00:08:57.589 --> 00:09:01.496
+For a prototype it is, can people complete the task?
+
+86
+00:09:01.496 --> 00:09:02.999
+The boundaries blur.
+
+87
+00:09:02.999 --> 00:09:12.316
+A wireframe with hot-spots linking the screens behaves like a simple prototype, and a polished wireframe is nearly a mockup.
+
+88
+00:09:12.316 --> 00:09:14.795
+Do not spend energy on the label.
+
+89
+00:09:14.795 --> 00:09:21.558
+Spend it on the question you are asking, because the right form follows from the question.
+
+90
+00:09:21.558 --> 00:09:23.586
+That brings us to fidelity.
+
+91
+00:09:23.586 --> 00:09:28.954
+So far: a wireframe is a blueprint for one screen, drawn plain on purpose.
+
+92
+00:09:28.954 --> 00:09:37.005
+It serves three purposes: clarifying structure, generating design ideas, and improving a design in cheap steps.
+
+93
+00:09:37.005 --> 00:09:46.361
+It inherits from your use cases, your navigation tree and your Booking states, and it is not the same as a mockup or a prototype.
+
+94
+00:09:46.361 --> 00:09:48.828
+Next, how finished should it look?
+
+95
+00:09:48.828 --> 00:09:53.762
+Fidelity means how close a wireframe is to the finished product.
+
+96
+00:09:53.762 --> 00:10:04.710
+There are three common levels, low, mid and high, and the useful way to think about them is not as quality grades but as answers to questions.
+
+97
+00:10:04.710 --> 00:10:06.175
+Look at the figure.
+
+98
+00:10:06.175 --> 00:10:11.340
+It is the same Pulse Fitness Book a class screen drawn three times.
+
+99
+00:10:11.340 --> 00:10:15.812
+On the left, boxes with dashed outlines and generic words.
+
+100
+00:10:15.812 --> 00:10:22.057
+In the middle, tidy grey boxes with real words, Cycling, six a.m., Join waitlist.
+
+101
+00:10:22.057 --> 00:10:28.302
+On the right, colour, a filled header, a Confirmed pill and a filled Book button.
+
+102
+00:10:28.302 --> 00:10:35.472
+Under each panel the figure lists what that version can tell you and what it costs to change.
+
+103
+00:10:35.472 --> 00:10:38.093
+Notice the arrow along the bottom.
+
+104
+00:10:38.093 --> 00:10:48.039
+As you move right, detail goes up, the cost of changing it goes up, and so does the risk that people start defending the details.
+
+105
+00:10:48.039 --> 00:10:54.207
+Keep that arrow in mind, because it explains most of the advice in this lecture.
+
+106
+00:10:54.207 --> 00:10:56.929
+A low-fidelity wireframe is a sketch.
+
+107
+00:10:56.929 --> 00:11:03.109
+It uses boxes, lines and generic labels like class name, time and seats, and action.
+
+108
+00:11:03.109 --> 00:11:07.671
+It can be pencil on paper or a few rectangles on a whiteboard.
+
+109
+00:11:07.671 --> 00:11:14.072
+It tells you which regions the screen has, in what order, and where a person goes next.
+
+110
+00:11:14.072 --> 00:11:26.874
+In other words, it is about layout, navigation and information architecture, which is the way content and functions are grouped, ordered and labelled so people can find them.
+
+111
+00:11:26.874 --> 00:11:32.686
+Its great strength is that it is almost free, and nobody thinks it is finished.
+
+112
+00:11:32.686 --> 00:11:41.442
+When the front-desk lead looks at a dashed box labelled Roster, she feels free to say, put the walk-in button above it.
+
+113
+00:11:41.442 --> 00:11:46.665
+Because no one spent an hour aligning that box, nobody minds moving it.
+
+114
+00:11:46.665 --> 00:11:50.270
+Its weakness is that it hides content completely.
+
+115
+00:11:50.270 --> 00:11:55.862
+A generic label cannot tell you whether Join waitlist will be misunderstood.
+
+116
+00:11:55.862 --> 00:11:59.533
+A mid-fidelity wireframe is tidy and still unstyled.
+
+117
+00:11:59.533 --> 00:12:05.533
+The boxes are aligned, the labels are real words, and the screen carries sample data.
+
+118
+00:12:05.533 --> 00:12:09.063
+Cycling, six a.m., Riverside, Full, Join waitlist.
+
+119
+00:12:09.063 --> 00:12:13.863
+This is the level where you iterate toward something close to final.
+
+120
+00:12:13.863 --> 00:12:16.758
+Real content matters more than it sounds.
+
+121
+00:12:16.758 --> 00:12:28.829
+Put a long class name like Advanced Interval Strength and Conditioning into a placeholder box and nothing happens, because a placeholder says class name and fits anywhere.
+
+122
+00:12:28.829 --> 00:12:34.053
+Put it into a real mid-fidelity card and the name does not fit in its row.
+
+123
+00:12:34.053 --> 00:12:39.277
+That is a layout problem you discovered in a minute instead of in testing.
+
+124
+00:12:39.277 --> 00:12:51.772
+Mid fidelity answers whether the words say what will happen, whether your status words match the Booking states, and whether twelve roster rows still fit on the check-in screen.
+
+125
+00:12:51.772 --> 00:12:53.184
+Its limit is visual.
+
+126
+00:12:53.184 --> 00:13:01.655
+With no colour, type or spacing polish, it cannot tell you whether Waitlisted stands out from Confirmed in bright light.
+
+127
+00:13:01.655 --> 00:13:05.474
+A high-fidelity wireframe looks like the real product.
+
+128
+00:13:05.474 --> 00:13:11.273
+It has colour, type, icons, real images and often clickable links between screens.
+
+129
+00:13:11.273 --> 00:13:20.961
+It answers visual-design questions: contrast, the size of tap targets, emphasis, and how the finished screen feels when somebody uses it.
+
+130
+00:13:20.961 --> 00:13:33.266
+Picture a member standing outside the Riverside studio at six in the morning with the sun on her phone, trying to tell whether her cycling booking is Confirmed or Waitlisted.
+
+131
+00:13:33.266 --> 00:13:35.600
+A grey sketch cannot answer that.
+
+132
+00:13:35.600 --> 00:13:41.186
+A high-fidelity version can, because the answer depends on contrast and colour.
+
+133
+00:13:41.186 --> 00:13:52.218
+High fidelity is also what you build when you want a usability session in which someone taps through a booking on a phone and you watch where they hesitate.
+
+134
+00:13:52.218 --> 00:13:54.623
+So high fidelity is not a mistake.
+
+135
+00:13:54.623 --> 00:14:02.897
+It is the right tool for a narrow set of questions, namely the ones where appearance and feel are the whole question.
+
+136
+00:14:02.897 --> 00:14:07.449
+Two things go wrong as fidelity rises, and both are about people.
+
+137
+00:14:07.449 --> 00:14:09.130
+The first is plain cost.
+
+138
+00:14:09.130 --> 00:14:11.651
+A low-fidelity change takes minutes.
+
+139
+00:14:11.651 --> 00:14:14.592
+A mid-fidelity change takes up to an hour.
+
+140
+00:14:14.592 --> 00:14:20.125
+A high-fidelity change takes hours, because you restyle, re-export and re-link.
+
+141
+00:14:20.125 --> 00:14:24.887
+Those figures are illustrative, not measured, but the shape is real.
+
+142
+00:14:24.887 --> 00:14:27.408
+The second problem is psychological.
+
+143
+00:14:27.408 --> 00:14:33.782
+A screen that looks finished attracts comments about colour and icons instead of structure.
+
+144
+00:14:33.782 --> 00:14:43.586
+People hesitate to criticise something that looks like somebody's finished work, and the people who built it are reluctant to throw it away.
+
+145
+00:14:43.586 --> 00:14:49.679
+So if the structure is wrong, high fidelity makes the wrongness harder to say out loud.
+
+146
+00:14:49.679 --> 00:14:51.710
+The chart is a warning label.
+
+147
+00:14:51.710 --> 00:14:56.823
+The further right you go, the more the team defends instead of improving.
+
+148
+00:14:56.823 --> 00:15:01.655
+That is why polish should be earned by questions that really need it.
+
+149
+00:15:01.655 --> 00:15:03.996
+The rule that follows is simple.
+
+150
+00:15:03.996 --> 00:15:09.630
+Choose the lowest fidelity that can still answer the question you are asking.
+
+151
+00:15:09.630 --> 00:15:11.606
+Let us walk down the table.
+
+152
+00:15:11.606 --> 00:15:16.142
+Should the member app have four top-level destinations or six?
+
+153
+00:15:16.142 --> 00:15:21.117
+That is a navigation question, and labelled boxes answer it, so low.
+
+154
+00:15:21.117 --> 00:15:25.653
+Will Join waitlist make a member think she already has a seat?
+
+155
+00:15:25.653 --> 00:15:30.848
+That is about wording and status labels, which need real words, so mid.
+
+156
+00:15:30.848 --> 00:15:34.287
+Does the roster survive twelve realistic names?
+
+157
+00:15:34.287 --> 00:15:37.725
+Placeholder boxes never overflow, so mid again.
+
+158
+00:15:37.725 --> 00:15:42.188
+Can a member see Waitlisted versus Confirmed in bright light?
+
+159
+00:15:42.188 --> 00:15:45.042
+That is contrast and emphasis, so high.
+
+160
+00:15:45.042 --> 00:15:49.651
+Where do members hesitate when they join a waitlist on a phone?
+
+161
+00:15:49.651 --> 00:15:54.407
+You need something that responds to a tap, so high and clickable.
+
+162
+00:15:54.407 --> 00:15:58.870
+Notice that the answer is never always the most detailed one.
+
+163
+00:15:58.870 --> 00:16:04.138
+The expensive level is justified only when the question is a visual one.
+
+164
+00:16:04.138 --> 00:16:10.001
+Now try this yourself in the fidelity wireframes widget on the lecture page.
+
+165
+00:16:10.001 --> 00:16:17.793
+On the Compare tab you can look at the same Book a class screen at each fidelity and in three states.
+
+166
+00:16:17.793 --> 00:16:23.502
+Browsing, a full class that offers the waitlist, and a successful booking.
+
+167
+00:16:23.502 --> 00:16:28.362
+Switch the fidelity and watch what appears and what disappears.
+
+168
+00:16:28.362 --> 00:16:31.371
+In low, Cycling is just a labelled box.
+
+169
+00:16:31.371 --> 00:16:35.923
+In mid, it gets its real name and its Join waitlist button.
+
+170
+00:16:35.923 --> 00:16:39.163
+In high, it gets colour and a status pill.
+
+171
+00:16:39.163 --> 00:16:52.664
+Then turn on the annotations, and the numbered markers tell you which part is the day picker, which is the class card, which is the primary action and which is the navigation.
+
+172
+00:16:52.664 --> 00:16:56.676
+The second tab is the one that makes the rule stick.
+
+173
+00:16:56.676 --> 00:17:05.470
+It gives you six design questions from the Pulse project, and you choose the lowest fidelity that can answer each.
+
+174
+00:17:05.470 --> 00:17:07.862
+Try it before the next section.
+
+175
+00:17:07.862 --> 00:17:11.026
+You rarely climb the whole ladder at once.
+
+176
+00:17:11.026 --> 00:17:26.469
+A common pattern is to start low to settle the structure, move to mid to settle content, and build high fidelity only for the few questions that need it, usually after the structure and wording are agreed.
+
+177
+00:17:26.469 --> 00:17:33.701
+Teams sometimes feel pressure to skip ahead because high fidelity looks impressive in a meeting.
+
+178
+00:17:33.701 --> 00:17:35.359
+It does not save time.
+
+179
+00:17:35.359 --> 00:17:44.173
+It moves the structure arguments into the most expensive version of the design, where they take longer and cost more.
+
+180
+00:17:44.173 --> 00:17:49.597
+Skipping the lower levels is like laying carpet before the walls are in.
+
+181
+00:17:49.597 --> 00:17:56.678
+The carpet looks great right up until someone decides the wall belongs two metres to the left.
+
+182
+00:17:56.678 --> 00:18:05.793
+Climb the ladder one rung at a time, and stop climbing when the question you have can be answered at the rung you are on.
+
+183
+00:18:05.793 --> 00:18:07.091
+Remember the ladder.
+
+184
+00:18:07.091 --> 00:18:15.655
+Low fidelity answers structure questions, mid answers wording and realistic-content questions, and high answers appearance and feel.
+
+185
+00:18:15.655 --> 00:18:19.613
+Cost to change and the urge to defend both rise as you climb.
+
+186
+00:18:19.613 --> 00:18:24.414
+So choose the lowest fidelity that answers the question you actually have.
+
+187
+00:18:24.414 --> 00:18:30.399
+Whatever the fidelity, a wireframe you can build from contains five kinds of information.
+
+188
+00:18:30.399 --> 00:18:35.040
+The figure labels them on a mid-fidelity front-desk check-in console.
+
+189
+00:18:35.040 --> 00:18:36.385
+One, layout regions.
+
+190
+00:18:36.385 --> 00:18:39.882
+The big areas of the screen and their relative size.
+
+191
+00:18:39.882 --> 00:18:43.043
+A header bar, a navigation column, a work area.
+
+192
+00:18:43.043 --> 00:18:48.827
+Regions are the first thing to settle, and the thing a low-fidelity sketch is best at.
+
+193
+00:18:48.827 --> 00:18:49.903
+Two, navigation.
+
+194
+00:18:49.903 --> 00:18:51.854
+How a person moves elsewhere.
+
+195
+00:18:51.854 --> 00:19:00.328
+The console has one destination per front-desk task, Roster, Walk-in, and PT sessions, which means personal training sessions.
+
+196
+00:19:00.328 --> 00:19:06.649
+That follows the earlier rule that navigation should mirror use cases and not database tables.
+
+197
+00:19:06.649 --> 00:19:07.658
+Three, content.
+
+198
+00:19:07.658 --> 00:19:09.743
+The information actually shown.
+
+199
+00:19:09.743 --> 00:19:11.694
+At mid fidelity this is real.
+
+200
+00:19:11.694 --> 00:19:18.621
+Priya Shah, Cycling six a.m., Confirmed, with the Booking state spelled exactly as the model spells it.
+
+201
+00:19:18.621 --> 00:19:21.370
+Callout four is interactive elements.
+
+202
+00:19:21.370 --> 00:19:27.685
+Buttons, links, fields and toggles, with the conditions under which each one is live.
+
+203
+00:19:27.685 --> 00:19:32.960
+In the figure, Check in works only on a row whose Booking is Confirmed.
+
+204
+00:19:32.960 --> 00:19:41.133
+A Waitlisted row shows a blocked action marked Not yet, because a member on the waitlist does not have a seat.
+
+205
+00:19:41.133 --> 00:19:44.328
+A row that is already CheckedIn shows Done.
+
+206
+00:19:44.328 --> 00:19:48.340
+This is where the state machine becomes a design tool.
+
+207
+00:19:48.340 --> 00:19:58.370
+The Booking state machine allows Confirmed to move to CheckedIn on the check-in event, and it does not allow Waitlisted to do the same.
+
+208
+00:19:58.370 --> 00:20:02.680
+So the screen should not offer a button the model forbids.
+
+209
+00:20:02.680 --> 00:20:15.310
+Showing a clickable button that can only fail is the kind of design flaw that costs a front-desk associate a few wasted seconds each time, repeated across a busy morning.
+
+210
+00:20:15.310 --> 00:20:22.581
+The fifth part is annotations, and it is the cheapest part to skip and the most expensive to lack.
+
+211
+00:20:22.581 --> 00:20:34.230
+A Check in button on a drawing does not say whether the system shows a confirmation dialog, changes the row in place, or moves the associate to another page.
+
+212
+00:20:34.230 --> 00:20:38.681
+That choice is the feedback principle from lecture twelve A.
+
+213
+00:20:38.681 --> 00:20:53.594
+If you write next to the button, the row changes to CheckedIn at once, with no pop-up, and the message strip shows who was checked in and when, the button stops being decoration and becomes a decision.
+
+214
+00:20:53.594 --> 00:21:01.311
+Without annotations a reviewer has to guess the behavior, and guesses are where misunderstandings begin.
+
+215
+00:21:01.311 --> 00:21:04.278
+A good annotation is short and specific.
+
+216
+00:21:04.278 --> 00:21:07.840
+It states a rule, a condition, or a consequence.
+
+217
+00:21:07.840 --> 00:21:14.591
+It does not say, this is the button for checking in, because the picture already says that.
+
+218
+00:21:14.591 --> 00:21:16.966
+Add what the picture cannot say.
+
+219
+00:21:16.966 --> 00:21:19.896
+Now the point students most often miss.
+
+220
+00:21:19.896 --> 00:21:24.255
+A wireframe of the happy path is not a finished wireframe.
+
+221
+00:21:24.255 --> 00:21:30.116
+A screen changes with the situation, and each situation needs its own drawing.
+
+222
+00:21:30.116 --> 00:21:33.798
+For Book a class, four states matter immediately.
+
+223
+00:21:33.798 --> 00:21:38.457
+Default, where the member is browsing classes with seats left.
+
+224
+00:21:38.457 --> 00:21:44.469
+Success, where a message says the member is booked and the card shows Confirmed.
+
+225
+00:21:44.469 --> 00:21:50.931
+Full class, where Join waitlist replaces Book and a plain note says the class is full.
+
+226
+00:21:50.931 --> 00:21:56.266
+And not allowed on this plan, which comes from the case packet's tiers.
+
+227
+00:21:56.266 --> 00:22:04.157
+A Basic member has off-peak access only, so a peak-time class shows a reason in place of the Book button.
+
+228
+00:22:04.157 --> 00:22:07.689
+Each of these states traces back to a use case.
+
+229
+00:22:07.689 --> 00:22:11.446
+The main flow of Book a Class gives the first two.
+
+230
+00:22:11.446 --> 00:22:17.382
+The Join Waitlist extension, triggered when the class is full, gives the third.
+
+231
+00:22:17.382 --> 00:22:19.862
+A business rule gives the fourth.
+
+232
+00:22:19.862 --> 00:22:23.906
+The full-class row is the one most often drawn badly.
+
+233
+00:22:23.906 --> 00:22:30.467
+The tempting design leaves Book clickable and shows an error after the member taps it.
+
+234
+00:22:30.467 --> 00:22:38.554
+The member has done something and been told no, which is exactly the experience that generates complaints.
+
+235
+00:22:38.554 --> 00:22:41.453
+The better design removes the mistake.
+
+236
+00:22:41.453 --> 00:22:49.617
+When the class is full, the button already reads Join waitlist, so the only possible tap is one that works.
+
+237
+00:22:49.617 --> 00:23:02.511
+This is the error prevention principle from lecture twelve A, and a wireframe is where you can apply it, because here the button is a box you can relabel in two seconds.
+
+238
+00:23:02.511 --> 00:23:05.563
+The same idea applies to the plan limit.
+
+239
+00:23:05.563 --> 00:23:09.835
+A Basic member never sees a Book button on a peak class.
+
+240
+00:23:09.835 --> 00:23:11.208
+She sees a reason.
+
+241
+00:23:11.208 --> 00:23:19.448
+That design also answers a stakeholder's likely question, why can I not book this, before she has to ask it.
+
+242
+00:23:19.448 --> 00:23:21.527
+One wireframe shows a moment.
+
+243
+00:23:21.527 --> 00:23:28.263
+A task usually takes several screens, and the connections between them are part of the design.
+
+244
+00:23:28.263 --> 00:23:34.641
+A screen flow shows them, and it looks very much like a state machine, because it is one.
+
+245
+00:23:34.641 --> 00:23:41.378
+Screens are states, arrows are taps or system events, and the bracketed conditions are guards.
+
+246
+00:23:41.378 --> 00:23:42.524
+Read the figure.
+
+247
+00:23:42.524 --> 00:23:47.971
+The member starts at the class list, taps a class, and reaches class detail.
+
+248
+00:23:47.971 --> 00:23:56.428
+From there, tapping Book under the guard, seats available, leads to the Booked screen, where the booking is Confirmed.
+
+249
+00:23:56.428 --> 00:24:04.741
+Tapping Join waitlist under the guard, class full, leads to the On waitlist screen, where the booking is Waitlisted.
+
+250
+00:24:04.741 --> 00:24:12.911
+Every screen also carries the bottom navigation, which is why the figure does not draw a back arrow from each one.
+
+251
+00:24:12.911 --> 00:24:15.562
+Look at which words the screens show.
+
+252
+00:24:15.562 --> 00:24:17.784
+Booked, On waitlist, Cancelled.
+
+253
+00:24:17.784 --> 00:24:19.862
+They map onto Booking states.
+
+254
+00:24:19.862 --> 00:24:23.623
+Now compare the flow with the Booking state machine.
+
+255
+00:24:23.623 --> 00:24:31.290
+From On waitlist, the system event, spot opens, under the guard, next in line, moves the member to Booked.
+
+256
+00:24:31.290 --> 00:24:37.944
+That is the state machine's transition from Waitlisted to Confirmed on the spotOpened event.
+
+257
+00:24:37.944 --> 00:24:44.598
+Tapping Leave waitlist ends in Cancelled, matching Waitlisted to Cancelled on memberCancels.
+
+258
+00:24:44.598 --> 00:24:52.410
+And a Confirmed booking may be cancelled only before class start, the same guard the canonical machine uses.
+
+259
+00:24:52.410 --> 00:24:54.796
+The correspondence is deliberate.
+
+260
+00:24:54.796 --> 00:25:00.655
+The screen flow is a view of the Booking state machine through the member's eyes.
+
+261
+00:25:00.655 --> 00:25:10.781
+If a screen flow ever offers a move that the state machine forbids, such as a Cancel button on a Completed booking, one of the two is wrong.
+
+262
+00:25:10.781 --> 00:25:20.690
+It is far cheaper to find that out now, with two diagrams side by side, than after the button has been built and a member has pressed it.
+
+263
+00:25:20.690 --> 00:25:27.228
+To recap: every wireframe needs layout regions, navigation, content, interactive elements and annotations.
+
+264
+00:25:27.228 --> 00:25:31.546
+Every screen needs its states, because alternate flows become screens.
+
+265
+00:25:31.546 --> 00:25:35.309
+Prevent errors by designing the button that can only succeed.
+
+266
+00:25:35.309 --> 00:25:40.552
+And draw a screen flow whose screens and guards agree with the Booking state machine.
+
+267
+00:25:40.552 --> 00:25:42.814
+Pause the video and try this.
+
+268
+00:25:42.814 --> 00:25:52.957
+You are drawing the wireframe set for Book a class, and Lab six will check that your screen definition covers its required states.
+
+269
+00:25:52.957 --> 00:26:02.865
+List every state you will draw, say what the screen shows in each, and name the Booking state, if any, that the member ends in.
+
+270
+00:26:02.865 --> 00:26:10.433
+Think about the main flow, the extension for a full class, and one more case from the plan rules.
+
+271
+00:26:10.433 --> 00:26:13.241
+You have one hundred twenty seconds.
+
+272
+00:28:13.241 --> 00:28:14.730
+Here is the answer.
+
+273
+00:28:14.730 --> 00:28:22.014
+State one is default, the member is browsing, with seats left and a Book button on each card.
+
+274
+00:28:22.014 --> 00:28:23.737
+No Booking exists yet.
+
+275
+00:28:23.737 --> 00:28:32.901
+State two is success, with a message such as, you are booked for Cycling at six a.m., and the card showing Confirmed.
+
+276
+00:28:32.901 --> 00:28:40.734
+State three is the full class, where Join waitlist replaces Book, and the member ends in Waitlisted.
+
+277
+00:28:40.734 --> 00:28:44.729
+State four is the one that is not a booking at all.
+
+278
+00:28:44.729 --> 00:28:53.736
+A Basic member looks at a peak-time class and sees a reason in place of the Book button, and no Booking is created.
+
+279
+00:28:53.736 --> 00:29:00.708
+That fourth state is the one people forget, because it does not come from the happy path.
+
+280
+00:29:00.708 --> 00:29:07.209
+A fifth, a cancel confirmation that ends in Cancelled, is optional here and useful.
+
+281
+00:29:07.209 --> 00:29:16.138
+Lab six checks for default, success and full waitlist at a minimum, so those three are the floor, not the ceiling.
+
+282
+00:29:16.138 --> 00:29:19.603
+Good wireframe work comes down to seven habits.
+
+283
+00:29:19.603 --> 00:29:26.827
+Each one prevents a specific, common failure, so I will give you the failure along with the habit.
+
+284
+00:29:26.827 --> 00:29:29.850
+The first is to start from a design goal.
+
+285
+00:29:29.850 --> 00:29:35.968
+Before you draw anything, write the one question this wireframe is meant to answer.
+
+286
+00:29:35.968 --> 00:29:38.770
+Does the waitlist action read clearly?
+
+287
+00:29:38.770 --> 00:29:42.234
+Do the five front-desk tasks fit on one screen?
+
+288
+00:29:42.234 --> 00:29:52.408
+Without a goal, a wireframe becomes an opinion contest, and reviewers comment on whatever they happen to notice first, usually the colour.
+
+289
+00:29:52.408 --> 00:30:01.549
+With a goal, the review has a target and the wireframe has a fidelity, because the question tells you which fidelity to use.
+
+290
+00:30:01.549 --> 00:30:04.497
+A goal also tells you when you are done.
+
+291
+00:30:04.497 --> 00:30:08.036
+If the question has been answered, stop drawing.
+
+292
+00:30:08.036 --> 00:30:12.828
+Extra polish after that point is not diligence, it is decoration.
+
+293
+00:30:12.828 --> 00:30:16.328
+The second habit is to choose the right size.
+
+294
+00:30:16.328 --> 00:30:22.161
+Decide which device you are drawing for and set the drawing frame to match.
+
+295
+00:30:22.161 --> 00:30:25.194
+The member app is a phone-sized screen.
+
+296
+00:30:25.194 --> 00:30:36.005
+The check-in console runs on a tablet or a kiosk at the front desk, and the case packet budgets for tablets and kiosks in all four studios.
+
+297
+00:30:36.005 --> 00:30:44.794
+A layout that works at tablet width may not fit on a phone, so draw in the frame where the user will actually be.
+
+298
+00:30:44.794 --> 00:30:50.083
+If the screen has to adapt to both, draw the second size separately.
+
+299
+00:30:50.083 --> 00:30:55.449
+Do not assume it will shrink gracefully, because it usually will not.
+
+300
+00:30:55.449 --> 00:30:58.327
+The third habit is to keep it simple.
+
+301
+00:30:58.327 --> 00:31:02.216
+Use few shapes, one line weight and no decoration.
+
+302
+00:31:02.216 --> 00:31:16.138
+Every extra detail is something a reviewer can argue about and something you must redraw, and simplicity makes visible when a screen has fifteen elements and the user needs three.
+
+303
+00:31:16.138 --> 00:31:19.837
+The fourth habit is to maintain design consistency.
+
+304
+00:31:19.837 --> 00:31:23.390
+Use the same pattern for the same job everywhere.
+
+305
+00:31:23.390 --> 00:31:33.181
+If the primary action sits at the right end of a card on the booking screen, it should sit at the right end on the cancellation screen.
+
+306
+00:31:33.181 --> 00:31:39.781
+Reuse the Booking state names exactly, on the member screens and on the front-desk console.
+
+307
+00:31:39.781 --> 00:31:51.530
+Consistency is the interface standards sheet from lecture twelve A showing up in the drawing, and it is what lets a part-time associate learn the console quickly.
+
+308
+00:31:51.530 --> 00:31:59.798
+Remember that Pulse front-desk staff turn over often, and the case packet says training time is a real constraint.
+
+309
+00:31:59.798 --> 00:32:03.134
+The fifth habit is to make navigation obvious.
+
+310
+00:32:03.134 --> 00:32:08.284
+A person should always be able to tell where they are and how to leave.
+
+311
+00:32:08.284 --> 00:32:16.552
+Put the four member destinations, Classes, My bookings, Membership and Profile, in the same place on every screen.
+
+312
+00:32:16.552 --> 00:32:24.243
+Let me stay on navigation, because it is where a wireframe either earns its keep or fails quietly.
+
+313
+00:32:24.243 --> 00:32:32.249
+Name destinations after what the member is trying to do, not after what the company calls its modules.
+
+314
+00:32:32.249 --> 00:32:37.272
+A label like Hub or More or Zone tells nobody what is behind it.
+
+315
+00:32:37.272 --> 00:32:40.726
+Keep the path to the most common task short.
+
+316
+00:32:40.726 --> 00:32:54.383
+From the home screen to a class detail should be a few taps, and you can count them directly on the wireframe, which is something you cannot do with a requirements paragraph.
+
+317
+00:32:54.383 --> 00:33:01.289
+A wireframe whose navigation is a mystery to the reviewer will be a mystery to the user.
+
+318
+00:33:01.289 --> 00:33:03.252
+A simple test works well.
+
+319
+00:33:03.252 --> 00:33:11.100
+Cover the screen title and ask someone where they are and how they would get back to their bookings.
+
+320
+00:33:11.100 --> 00:33:17.379
+If they cannot answer in a couple of seconds, the navigation is not obvious yet.
+
+321
+00:33:17.379 --> 00:33:20.466
+The sixth habit is perhaps the hardest.
+
+322
+00:33:20.466 --> 00:33:23.236
+Do not get attached to the details.
+
+323
+00:33:23.236 --> 00:33:26.639
+A wireframe is a question, not a statement.
+
+324
+00:33:26.639 --> 00:33:32.259
+The first draft of the roster will be wrong in ways you cannot see yet.
+
+325
+00:33:32.259 --> 00:33:40.411
+Teams that fall in love with a drawing end up defending it, and defending is the opposite of iterating.
+
+326
+00:33:40.411 --> 00:33:44.685
+A useful rule is to expect to throw each version away.
+
+327
+00:33:44.685 --> 00:34:01.385
+If the studio manager looks at your roster and says, we do not need the search box at all, because the associate sees the whole roster already, the right response is not to explain why the search box is helpful.
+
+328
+00:34:01.385 --> 00:34:07.400
+The right response is to cross it out and see whether the screen got better.
+
+329
+00:34:07.400 --> 00:34:19.034
+Throwing a wireframe away is a normal outcome and often a sign that the process worked, because it means a bad idea cost minutes rather than weeks.
+
+330
+00:34:19.034 --> 00:34:22.403
+The seventh habit is to use a tool that fits.
+
+331
+00:34:22.403 --> 00:34:30.337
+Paper, a whiteboard, a diagram editor such as draw.io, and a design tool such as Figma are all legitimate.
+
+332
+00:34:30.337 --> 00:34:34.454
+The right one depends on the fidelity and the audience.
+
+333
+00:34:34.454 --> 00:34:42.014
+Paper is the fastest for low fidelity, and nothing beats it for three quick versions in five minutes.
+
+334
+00:34:42.014 --> 00:34:51.969
+A shared design tool is better when several people must edit, annotate or link screens together, or when you want a clickable result.
+
+335
+00:34:51.969 --> 00:34:55.862
+The principle is to choose the tool that disappears.
+
+336
+00:34:55.862 --> 00:35:05.218
+If you spend your hour learning a complicated tool to draw boxes, the tool has become the goal, which breaks the first habit.
+
+337
+00:35:05.218 --> 00:35:17.793
+For your assignments, paper or draw.io is fine at low fidelity, and the grading looks at the states, the annotations and the reasoning, not at how pretty the lines are.
+
+338
+00:35:17.793 --> 00:35:19.162
+Seven habits, then.
+
+339
+00:35:19.162 --> 00:35:20.963
+Start from a design goal.
+
+340
+00:35:20.963 --> 00:35:22.548
+Choose the right size.
+
+341
+00:35:22.548 --> 00:35:23.628
+Keep it simple.
+
+342
+00:35:23.628 --> 00:35:24.781
+Stay consistent.
+
+343
+00:35:24.781 --> 00:35:26.510
+Make navigation obvious.
+
+344
+00:35:26.510 --> 00:35:28.743
+Do not get attached to details.
+
+345
+00:35:28.743 --> 00:35:35.586
+And pick a tool that fits, which usually means the simplest one that can hold your annotations.
+
+346
+00:35:35.586 --> 00:35:37.690
+Habits tell you how to draw.
+
+347
+00:35:37.690 --> 00:35:41.222
+A checklist tells you whether you are finished.
+
+348
+00:35:41.222 --> 00:35:45.956
+Before a wireframe set is called done, ask six questions of it.
+
+349
+00:35:45.956 --> 00:35:48.436
+One, which screens are essential?
+
+350
+00:35:48.436 --> 00:35:54.899
+List what each actor needs to finish their tasks and make sure every one has a screen.
+
+351
+00:35:54.899 --> 00:35:57.829
+Two, what is the flow through the task?
+
+352
+00:35:57.829 --> 00:36:03.766
+Trace the path from entry to goal and find where people could stall or give up.
+
+353
+00:36:03.766 --> 00:36:07.222
+Three, are navigation and organization usable?
+
+354
+00:36:07.222 --> 00:36:10.754
+Can people find things and reverse out of them?
+
+355
+00:36:10.754 --> 00:36:17.292
+Four, what is the main goal of each screen, and where does each screen let you go next?
+
+356
+00:36:17.292 --> 00:36:23.153
+Five, which elements, content and interactive features does each screen carry?
+
+357
+00:36:23.153 --> 00:36:27.211
+Is each one needed, and is anything important missing?
+
+358
+00:36:27.211 --> 00:36:34.575
+Six, how do the parts combine into screen templates, so that learning one screen teaches the rest?
+
+359
+00:36:34.575 --> 00:36:38.483
+These work on your own drawings and on a teammate's.
+
+360
+00:36:38.483 --> 00:36:43.674
+Let us run the checklist against the whole PBMS, not just one screen.
+
+361
+00:36:43.674 --> 00:36:45.781
+Which screens are essential?
+
+362
+00:36:45.781 --> 00:36:53.304
+For members: the class list, class detail, booked, on waitlist, My bookings, Membership and Profile.
+
+363
+00:36:53.304 --> 00:36:59.248
+For the front desk: the roster, walk-in booking and personal training check-in.
+
+364
+00:36:59.248 --> 00:37:01.505
+For managers: a schedule view.
+
+365
+00:37:01.505 --> 00:37:06.245
+Notice how each group follows an actor from the use-case model.
+
+366
+00:37:06.245 --> 00:37:12.489
+That is the trace from screens back to use cases that keeps a wireframe set honest.
+
+367
+00:37:12.489 --> 00:37:16.777
+If a screen has no use case behind it, ask why it exists.
+
+368
+00:37:16.777 --> 00:37:21.141
+If a use case has no screen, ask how it will be performed.
+
+369
+00:37:21.141 --> 00:37:29.266
+For example, Log an Equipment Issue is a real use case in the model, so a coordinator needs a screen for it.
+
+370
+00:37:29.266 --> 00:37:34.759
+A wireframe set that quietly drops it has silently removed a requirement.
+
+371
+00:37:34.759 --> 00:37:40.534
+Question two is the flow, and it is often called the conversion funnel.
+
+372
+00:37:40.534 --> 00:37:47.205
+That is the path a person walks toward completing the thing the system exists for.
+
+373
+00:37:47.205 --> 00:37:51.354
+For the member app, the thing is a seat in a class.
+
+374
+00:37:51.354 --> 00:37:58.268
+The path is class list, class detail, Book or Join waitlist, and a confirming screen.
+
+375
+00:37:58.268 --> 00:38:00.872
+Count the taps on the wireframe.
+
+376
+00:38:00.872 --> 00:38:13.643
+If it takes three taps from the class list to Confirmed, that is the funnel to protect, and every extra screen you add is a place where a member may give up.
+
+377
+00:38:13.643 --> 00:38:24.951
+The case packet tells us members vote with their feet when booking gets worse, so the funnel is a business concern as much as a design one.
+
+378
+00:38:24.951 --> 00:38:26.496
+Then look for gaps.
+
+379
+00:38:26.496 --> 00:38:28.693
+Where could a member stall?
+
+380
+00:38:28.693 --> 00:38:32.760
+What happens at class detail if the class is full?
+
+381
+00:38:32.760 --> 00:38:36.828
+What does she see if her plan does not include it?
+
+382
+00:38:36.828 --> 00:38:38.494
+Continue down the table.
+
+383
+00:38:38.494 --> 00:38:48.843
+Navigation: four top-level destinations for members, and a different, smaller navigation for the console, because the console serves different tasks.
+
+384
+00:38:48.843 --> 00:38:56.275
+Goal and exits: class detail exists to commit to a booking, and its exits are Book, Join waitlist and Back.
+
+385
+00:38:56.275 --> 00:39:02.179
+Elements: each class card carries a name, time, studio, seats and one primary action.
+
+386
+00:39:02.179 --> 00:39:05.026
+Check that against the case packet scope.
+
+387
+00:39:05.026 --> 00:39:17.389
+It has nothing about nutrition tracking or loyalty points, because those are explicitly out of scope, so a card that offers them is a design that has quietly widened the project.
+
+388
+00:39:17.389 --> 00:39:25.168
+Templates: a shared header, a shared message strip and the same bottom navigation reused by every member screen.
+
+389
+00:39:25.168 --> 00:39:29.891
+That last row is where consistency from the best practices pays off.
+
+390
+00:39:29.891 --> 00:39:35.586
+When screens share a template, a new member learns one and gets the rest for free.
+
+391
+00:39:35.586 --> 00:39:38.746
+A checklist catches structural mistakes.
+
+392
+00:39:38.746 --> 00:39:40.484
+People catch the rest.
+
+393
+00:39:40.484 --> 00:39:46.488
+When you review a wireframe with a stakeholder, give her a task, not a tour.
+
+394
+00:39:46.488 --> 00:39:49.254
+Do not walk her through the screen.
+
+395
+00:39:49.254 --> 00:39:55.179
+Say, show me how you would get into the Friday cycling class if it is full.
+
+396
+00:39:55.179 --> 00:39:57.786
+Then watch where her finger goes.
+
+397
+00:39:57.786 --> 00:40:02.526
+If she hesitates over Join waitlist, the wording needs work.
+
+398
+00:40:02.526 --> 00:40:08.688
+If she looks for a button that is not there, you have found a missing element.
+
+399
+00:40:08.688 --> 00:40:13.191
+If she taps the wrong card, the card layout is ambiguous.
+
+400
+00:40:13.191 --> 00:40:22.987
+Resist the urge to explain, because every explanation you give is a gap in the design that you are covering with your voice.
+
+401
+00:40:22.987 --> 00:40:29.228
+Silence is difficult for the designer, and it is exactly the data you came for.
+
+402
+00:40:29.228 --> 00:40:34.759
+Ask her to think aloud, and write down what she says in her own words.
+
+403
+00:40:34.759 --> 00:40:38.725
+Record each finding as a change, not as a verdict.
+
+404
+00:40:38.725 --> 00:40:43.960
+She did not like it is a verdict, and you cannot redraw a verdict.
+
+405
+00:40:43.960 --> 00:40:52.447
+Rename Join waitlist to Join the waitlist, and add a line saying that it does not hold a seat, is a change.
+
+406
+00:40:52.447 --> 00:40:57.761
+You can do it before the meeting ends and show her the new version.
+
+407
+00:40:57.761 --> 00:41:01.727
+That is the iterative improvement we started with.
+
+408
+00:41:01.727 --> 00:41:07.042
+Draw, review with a task, record changes, redraw, and review again.
+
+409
+00:41:07.042 --> 00:41:10.532
+Keep the changes small and the rounds quick.
+
+410
+00:41:10.532 --> 00:41:25.920
+Also keep a short log of what you changed and why, because it becomes the rationale you hand to developers later, and it protects the design from being undone by someone who was not in the room.
+
+411
+00:41:25.920 --> 00:41:33.931
+Wireframes are not the only record of a design decision, but they are the cheapest place to make one.
+
+412
+00:41:33.931 --> 00:41:44.267
+The six checklist questions cover essential screens, the flow, navigation, each screen's goal and exits, its elements, and the shared templates.
+
+413
+00:41:44.267 --> 00:41:46.636
+Trace every screen to a use case.
+
+414
+00:41:46.636 --> 00:41:55.034
+Then review with a task and not a tour, and write every finding as a change you could redraw before the meeting ends.
+
+415
+00:41:55.034 --> 00:41:57.167
+Pause the video and try this.
+
+416
+00:41:57.167 --> 00:42:08.051
+A teammate hands you a finished, high-fidelity mockup of the waitlist screen, purple theme included, and says it is ready for the sponsor on Friday.
+
+417
+00:42:08.051 --> 00:42:14.375
+The sponsor will decide whether the member app has four top-level destinations or six.
+
+418
+00:42:14.375 --> 00:42:20.111
+What do you say to your teammate, and what do you take to the sponsor instead?
+
+419
+00:42:20.111 --> 00:42:22.759
+You have one hundred twenty seconds.
+
+420
+00:44:22.759 --> 00:44:24.186
+Here is the answer.
+
+421
+00:44:24.186 --> 00:44:29.897
+Take the low-fidelity navigation sketch, and say so kindly to your teammate.
+
+422
+00:44:29.897 --> 00:44:38.388
+The decision on Friday is a structure question, four destinations or six, and a row of labelled boxes answers it.
+
+423
+00:44:38.388 --> 00:44:46.052
+Better still, the sponsor, Renee Okafor, can pick up a pen and rearrange the boxes during the meeting.
+
+424
+00:44:46.052 --> 00:44:59.728
+With the polished mockup in front of her, she is much more likely to talk about the purple, and much less likely to say, I think Profile should not be a top-level destination at all.
+
+425
+00:44:59.728 --> 00:45:01.682
+Nothing is wasted, though.
+
+426
+00:45:01.682 --> 00:45:12.051
+The mockup is exactly right for a later visual question, for instance whether Waitlisted can be told apart from Confirmed in bright light.
+
+427
+00:45:12.051 --> 00:45:18.438
+Good work in the wrong place at the wrong time is still the wrong thing to hand over.
+
+428
+00:45:18.438 --> 00:45:23.172
+Match the version to the question, and file the rest for later.
+
+429
+00:45:23.172 --> 00:45:26.565
+Let us put everything together on one screen.
+
+430
+00:45:26.565 --> 00:45:36.892
+The task: design the member's Book a class screen for Pulse Fitness, moving from a sketch to a mid-fidelity set that is ready for review.
+
+431
+00:45:36.892 --> 00:45:39.530
+Step one is the goal and the frame.
+
+432
+00:45:39.530 --> 00:45:48.274
+The goal is a question: can a member tell, without help, which classes she can book and what happens if one is full?
+
+433
+00:45:48.274 --> 00:45:55.059
+The frame is a phone, because members book through a mobile-responsive web page or an app.
+
+434
+00:45:55.059 --> 00:45:59.581
+The fidelity is low, because the open question is structure.
+
+435
+00:45:59.581 --> 00:46:08.099
+Before drawing a single box, we know what we are testing, where it will be seen, and how finished it should look.
+
+436
+00:46:08.099 --> 00:46:14.884
+Seat counts and class times in this example are illustrative assumptions for the exercise.
+
+437
+00:46:14.884 --> 00:46:21.517
+The status words, though, are the canonical Booking states, and I will use them exactly.
+
+438
+00:46:21.517 --> 00:46:24.244
+Step two is the low-fidelity regions.
+
+439
+00:46:24.244 --> 00:46:26.529
+A header with the screen title.
+
+440
+00:46:26.529 --> 00:46:28.076
+A row of day buttons.
+
+441
+00:46:28.076 --> 00:46:34.930
+A scrolling list of class cards, each with a name, a time and seats line, and one action box.
+
+442
+00:46:34.930 --> 00:46:41.120
+And at the bottom, the navigation with Classes, My bookings, Membership and Profile.
+
+443
+00:46:41.120 --> 00:46:49.227
+At this level the team argues about structure, and the live argument is the day picker versus a studio picker.
+
+444
+00:46:49.227 --> 00:46:53.575
+The team draws both in the margin and settles on day first.
+
+445
+00:46:53.575 --> 00:46:55.860
+The reason comes from the case.
+
+446
+00:46:55.860 --> 00:47:09.420
+Members want one booking experience with cross-studio visibility, so the screen should lead with what is available when, and the studio becomes a filter rather than the first decision.
+
+447
+00:47:09.420 --> 00:47:12.662
+That took about five minutes and one eraser.
+
+448
+00:47:12.662 --> 00:47:22.759
+If the team had started in a polished design tool, this argument would still have happened, only later, with more drawings to throw away.
+
+449
+00:47:22.759 --> 00:47:27.808
+Step three is to list the states, and the use case does the work.
+
+450
+00:47:27.808 --> 00:47:37.285
+The main flow of Book a Class gives the default state, where a member browses, and the success state, where she is booked.
+
+451
+00:47:37.285 --> 00:47:46.452
+The Join Waitlist use case extends Book a Class at the extension point, class is full, and that gives the third state.
+
+452
+00:47:46.452 --> 00:47:51.191
+Then we look beyond the use case and into the business rules.
+
+453
+00:47:51.191 --> 00:48:00.047
+The case packet describes the Basic tier as off-peak, with Premium covering any class, and illustrates it as such.
+
+454
+00:48:00.047 --> 00:48:08.592
+So a peak-time class is not open to a Basic member, and that gives the fourth state, not allowed on this plan.
+
+455
+00:48:08.592 --> 00:48:13.097
+Four states from one use case, one extension and one rule.
+
+456
+00:48:13.097 --> 00:48:24.828
+If we had drawn only the default screen, three of those four would have been invented by a developer at some point later, probably under time pressure.
+
+457
+00:48:24.828 --> 00:48:29.500
+Step four is to move to mid fidelity and put in real content.
+
+458
+00:48:29.500 --> 00:48:35.167
+Default: Cycling, six a.m., Riverside, four seats left, and a Book button.
+
+459
+00:48:35.167 --> 00:48:40.529
+Full: the same card now reads Full, and the button says Join waitlist.
+
+460
+00:48:40.529 --> 00:48:49.796
+Booked: the message strip says, you are booked, Cycling, six a.m., and the card shows Confirmed with a quiet Cancel link.
+
+461
+00:48:49.796 --> 00:48:59.983
+Notice that Cancel is a link and not a second big button, so the member is not tempted to tap it by accident next to her new booking.
+
+462
+00:48:59.983 --> 00:49:01.668
+Plan limit: a six p.m.
+
+463
+00:49:01.668 --> 00:49:09.556
+class shows Premium plans only in place of Book, so a Basic member never taps something that will fail.
+
+464
+00:49:09.556 --> 00:49:21.198
+Each of these screens carries annotations, for instance, Cancel is available only before class start, which is the guard from the Booking state machine.
+
+465
+00:49:21.198 --> 00:49:26.483
+Now the screens can be judged by their words as well as their layout.
+
+466
+00:49:26.483 --> 00:49:28.471
+Step five is the screen flow.
+
+467
+00:49:28.471 --> 00:49:40.882
+Connect Class list, Class detail, Booked, On waitlist and Cancelled with the four guards we have used all lecture: seats available, class full, next in line, and before class start.
+
+468
+00:49:40.882 --> 00:49:44.584
+Then check each screen name against the state machine.
+
+469
+00:49:44.584 --> 00:49:46.161
+Booked means Confirmed.
+
+470
+00:49:46.161 --> 00:49:48.150
+On waitlist means Waitlisted.
+
+471
+00:49:48.150 --> 00:49:49.932
+Cancelled means Cancelled.
+
+472
+00:49:49.932 --> 00:49:54.389
+Walk each transition and ask whether the state machine allows it.
+
+473
+00:49:54.389 --> 00:50:01.451
+Class detail to Booked requires seats available, matching Requested to Confirmed on the capacity check.
+
+474
+00:50:01.451 --> 00:50:07.074
+Class detail to On waitlist requires class full, matching Requested to Waitlisted.
+
+475
+00:50:07.074 --> 00:50:09.748
+The flow also exposes a missing screen.
+
+476
+00:50:09.748 --> 00:50:14.959
+If a Waitlisted member is promoted when a spot opens, how does she find out?
+
+477
+00:50:14.959 --> 00:50:25.655
+The team adds a notification line to the annotation, and flags it for the architecture discussion, since pushing a message to a phone needs a place to live.
+
+478
+00:50:25.655 --> 00:50:27.530
+Step six is the checklist.
+
+479
+00:50:27.530 --> 00:50:33.298
+Essential screens: five for this task, with My bookings as a separate wireframe.
+
+480
+00:50:33.298 --> 00:50:38.994
+Flow: class list to Confirmed takes three taps, which is the funnel to protect.
+
+481
+00:50:38.994 --> 00:50:42.959
+Navigation: the same bottom navigation on every screen.
+
+482
+00:50:42.959 --> 00:50:49.737
+Goal and exits: class detail exists to commit, and its exits are Book, Join waitlist and Back.
+
+483
+00:50:49.737 --> 00:51:00.480
+Elements: one primary action per card, with Cancel kept as a quiet link, and nothing about nutrition or loyalty points because they are out of scope.
+
+484
+00:51:00.480 --> 00:51:07.113
+Templates: the header, the message strip and the bottom navigation form the shared template.
+
+485
+00:51:07.113 --> 00:51:11.511
+Everything passes, which is a good sign, but it is not proof.
+
+486
+00:51:11.511 --> 00:51:15.765
+The checklist tells you the set is complete and consistent.
+
+487
+00:51:15.765 --> 00:51:22.759
+Only a person trying to use it can tell you whether it is understandable, and that is step seven.
+
+488
+00:51:22.759 --> 00:51:25.562
+Step seven is the task-based review.
+
+489
+00:51:25.562 --> 00:51:33.660
+We hand a studio manager the mid-fidelity set and say, you want the Friday cycling class and it is full.
+
+490
+00:51:33.660 --> 00:51:34.205
+Get in.
+
+491
+00:51:34.205 --> 00:51:40.745
+She taps Join waitlist, arrives at On waitlist, and asks out loud, do I have a seat?
+
+492
+00:51:40.745 --> 00:51:50.790
+That one question reveals a wording problem that the low-fidelity sketch could never have shown, because the sketch had no words.
+
+493
+00:51:50.790 --> 00:51:53.671
+The fix is a label and an annotation.
+
+494
+00:51:53.671 --> 00:52:03.170
+The On waitlist screen now says, you are on the waitlist, you do not have a seat yet, we will confirm you if a spot opens.
+
+495
+00:52:03.170 --> 00:52:15.006
+That text mirrors the state machine, where a Waitlisted booking becomes Confirmed only when the spotOpened event happens and the member is next in line.
+
+496
+00:52:15.006 --> 00:52:20.690
+We record the finding as a change, redraw in a minute, and show it again.
+
+497
+00:52:20.690 --> 00:52:24.778
+Step eight is to decide whether to go to high fidelity.
+
+498
+00:52:24.778 --> 00:52:27.900
+The structure and the wording are settled.
+
+499
+00:52:27.900 --> 00:52:37.192
+One question remains, and it is visual: will Waitlisted and Confirmed be distinguishable at a glance in bright morning light?
+
+500
+00:52:37.192 --> 00:52:43.064
+That question justifies a high-fidelity version of two states and nothing else.
+
+501
+00:52:43.064 --> 00:52:53.620
+The team builds only those two screens, leaves the rest at mid fidelity, and shows them to a few members outside Riverside on a sunny morning.
+
+502
+00:52:53.620 --> 00:52:59.641
+Now look at the sequence as a whole, because it is what I want you to carry away.
+
+503
+00:52:59.641 --> 00:53:01.053
+A goal and a frame.
+
+504
+00:53:01.053 --> 00:53:04.472
+The lowest fidelity that answers the question.
+
+505
+00:53:04.472 --> 00:53:06.777
+States taken from the use case.
+
+506
+00:53:06.777 --> 00:53:09.824
+A flow checked against the state machine.
+
+507
+00:53:09.824 --> 00:53:10.716
+A checklist.
+
+508
+00:53:10.716 --> 00:53:12.203
+A task-based review.
+
+509
+00:53:12.203 --> 00:53:14.508
+And only then selective polish.
+
+510
+00:53:14.508 --> 00:53:18.670
+Each step is small, and each one makes the next cheaper.
+
+511
+00:53:18.670 --> 00:53:22.759
+That is how a screen gets designed rather than guessed.
+
+512
+00:53:22.759 --> 00:53:26.902
+Five mistakes show up again and again in wireframe work.
+
+513
+00:53:26.902 --> 00:53:29.344
+First, starting at high fidelity.
+
+514
+00:53:29.344 --> 00:53:36.743
+A polished first draft invites reviewers to debate colours and makes the team protect hours of work.
+
+515
+00:53:36.743 --> 00:53:43.773
+Start where the open question is structural, and move up only when the questions become visual.
+
+516
+00:53:43.773 --> 00:53:46.436
+Second, drawing only the happy path.
+
+517
+00:53:46.436 --> 00:53:53.096
+A screen with a default state and no full-class, error or not-allowed state is incomplete.
+
+518
+00:53:53.096 --> 00:54:01.013
+Remember that alternate flows in your use cases become states on your screens, and Lab six checks for them.
+
+519
+00:54:01.013 --> 00:54:10.854
+If you can point at an alternate flow in a use-case description and cannot point at the screen that shows it, you have found the gap.
+
+520
+00:54:10.854 --> 00:54:16.552
+An assignment grader will find it too, and so will a member on a busy Monday.
+
+521
+00:54:16.552 --> 00:54:19.900
+Third, inventing new words for the same status.
+
+522
+00:54:19.900 --> 00:54:32.793
+If the booking screen says Reserved, the console says Booked, and the model says Confirmed, the interface disagrees with the analysis, and every later conversation has to translate.
+
+523
+00:54:32.793 --> 00:54:35.643
+Reuse the canonical Booking state names.
+
+524
+00:54:35.643 --> 00:54:38.207
+Fourth, placeholder text everywhere.
+
+525
+00:54:38.207 --> 00:54:49.605
+Item one, item two, and text goes here hide exactly the problems that real content causes: long class names, twelve roster rows, or a status word that confuses.
+
+526
+00:54:49.605 --> 00:54:55.019
+Use real Pulse names, times and statuses by the time you reach mid fidelity.
+
+527
+00:54:55.019 --> 00:55:00.931
+It takes ten minutes to type them in, and it prevents a late surprise about layout.
+
+528
+00:55:00.931 --> 00:55:07.841
+Both of these mistakes come from the same instinct, which is to treat the wireframe as a picture.
+
+529
+00:55:07.841 --> 00:55:12.828
+A wireframe is a testable claim about what the screen will say and do.
+
+530
+00:55:12.828 --> 00:55:14.902
+Fifth, skipping annotations.
+
+531
+00:55:14.902 --> 00:55:26.014
+A button with no note about what happens next leaves the behavior to the reader's imagination, and with three readers you will get three imaginations.
+
+532
+00:55:26.014 --> 00:55:31.718
+Write down the feedback, the enabled conditions, and where each action leads.
+
+533
+00:55:31.718 --> 00:55:34.015
+All five mistakes share a root.
+
+534
+00:55:34.015 --> 00:55:42.904
+Somebody treated the wireframe as a finished product rather than as a question that is cheap to ask and cheap to answer.
+
+535
+00:55:42.904 --> 00:55:46.386
+Keep it rough while the question is structural.
+
+536
+00:55:46.386 --> 00:55:49.794
+Make it real when the question is about words.
+
+537
+00:55:49.794 --> 00:55:53.720
+Make it pretty only when the question is about looks.
+
+538
+00:55:53.720 --> 00:55:57.869
+And when you finish a wireframe set, do the quick audit.
+
+539
+00:55:57.869 --> 00:56:00.758
+Does every alternate flow have a state?
+
+540
+00:56:00.758 --> 00:56:03.647
+Does every status word match the model?
+
+541
+00:56:03.647 --> 00:56:05.869
+Does every action have a note?
+
+542
+00:56:05.869 --> 00:56:10.759
+If the answer to all three is yes, the set is ready for reviewers.
+
+543
+00:56:10.759 --> 00:56:12.272
+Let us pull it together.
+
+544
+00:56:12.272 --> 00:56:20.214
+A wireframe is an unstyled blueprint of one screen that shows structure, layout, navigation, content and interactive elements.
+
+545
+00:56:20.214 --> 00:56:26.077
+It clarifies structure, generates design ideas, and lets you improve a design in cheap steps.
+
+546
+00:56:26.077 --> 00:56:28.220
+Fidelity is how finished it looks.
+
+547
+00:56:28.220 --> 00:56:36.541
+Low fidelity answers structure questions, mid answers wording and realistic-content questions, and high answers appearance and feel.
+
+548
+00:56:36.541 --> 00:56:40.638
+So choose the lowest fidelity that answers the question you have.
+
+549
+00:56:40.638 --> 00:56:52.552
+Every wireframe needs layout regions, navigation, content, interactive elements and annotations, and every screen needs its states, because alternate flows in your use cases become screens.
+
+550
+00:56:52.552 --> 00:56:59.486
+A screen flow connects the screens like a state machine, and its screens should agree with the Booking states.
+
+551
+00:56:59.486 --> 00:57:08.690
+Seven habits and six checklist questions turn critique from taste into method, and a task-based review turns feedback into changes you can redraw.
+
+552
+00:57:08.690 --> 00:57:13.012
+Next time is lecture thirteen A, the physical architecture layer.
+
+553
+00:57:13.012 --> 00:57:24.515
+We will compare server-based, client-based and client-server designs, including two-tier, three-tier and n-tier, and then look at cloud and Internet of Things architectures.
+
+554
+00:57:24.515 --> 00:57:28.172
+Your wireframes already contain architecture questions.
+
+555
+00:57:28.172 --> 00:57:37.083
+The check-in console needs a near real-time view of bookings, which is a statement about where the data lives and how fast it travels.
+
+556
+00:57:37.083 --> 00:57:43.599
+Members will use the app on phones over Wi-Fi that was never built for a business-critical system.
+
+557
+00:57:43.599 --> 00:57:48.520
+Keep your annotations, because we will read them for those hidden demands.
+
+558
+00:57:48.520 --> 00:57:56.565
+Meanwhile, Lab six, the UI wireframe and form validator, is assigned this week, and its due date is on the week overview.
+
+559
+00:57:56.565 --> 00:58:05.010
+Its screen-coverage check is the mechanical version of today's states table, so run it against your own Book a class wireframe.
+
+560
+00:58:05.010 --> 00:58:06.207
+See you next time.

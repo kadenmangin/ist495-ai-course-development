@@ -1,0 +1,2647 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:04.023
+Imagine it is six weeks after go-live at Pulse Fitness.
+
+2
+00:00:04.023 --> 00:00:08.412
+Renee Okafor, the owner, opens her new dashboard and smiles.
+
+3
+00:00:08.412 --> 00:00:09.510
+Waitlists work.
+
+4
+00:00:09.510 --> 00:00:12.290
+Complaints at the front desk are down.
+
+5
+00:00:12.290 --> 00:00:18.069
+Equipment downtime, the number she wanted most, is the lowest it has ever been.
+
+6
+00:00:18.069 --> 00:00:25.676
+Then she walks the floor at Eastgate and finds a treadmill with a handwritten sign taped to the console.
+
+7
+00:00:25.676 --> 00:00:26.627
+Out of order.
+
+8
+00:00:26.627 --> 00:00:36.942
+The equipment coordinator tells her, politely, that he stopped logging breakages in the system after the first report ranked his studio last.
+
+9
+00:00:36.942 --> 00:00:43.452
+The paper binder is back in the equipment room, and it is the only place the truth lives.
+
+10
+00:00:43.452 --> 00:00:44.623
+Nothing crashed.
+
+11
+00:00:44.623 --> 00:00:46.013
+Nothing was hacked.
+
+12
+00:00:46.013 --> 00:00:49.597
+The software did exactly what it was built to do.
+
+13
+00:00:49.597 --> 00:00:54.425
+And still the people, the incentives and the numbers pulled apart.
+
+14
+00:00:54.425 --> 00:01:01.155
+This story is invented, but every piece of it is plausible, and that gap is today's subject.
+
+15
+00:01:01.155 --> 00:01:07.080
+Technology and society are not two separate things, with one acting on the other.
+
+16
+00:01:07.080 --> 00:01:08.690
+They shape each other.
+
+17
+00:01:08.690 --> 00:01:13.296
+By the end of this lecture you will be able to do five things.
+
+18
+00:01:13.296 --> 00:01:21.246
+First, explain technology and society as a two-way process, with a Pulse Fitness example in each direction.
+
+19
+00:01:21.246 --> 00:01:32.837
+Second, argue that a design decision, such as a waitlist rule or a report, is not value-neutral, by naming the value it carries, who it favors and who pays.
+
+20
+00:01:32.837 --> 00:01:47.548
+Third, produce a stakeholder analysis of gains and losses for a proposed change to the Pulse Booking and Membership System, which I will call P B M S, and propose a mitigation for the heaviest loss.
+
+21
+00:01:47.548 --> 00:01:52.303
+Fourth, tell intended, unintended and paradoxical effects apart.
+
+22
+00:01:52.303 --> 00:01:57.801
+And fifth, apply a short ethics checklist to a feature that collects data.
+
+23
+00:01:57.801 --> 00:01:59.138
+This is a lead-in.
+
+24
+00:01:59.138 --> 00:02:05.379
+Lecture fifteen B returns to these ideas in full, and today we plant the first four.
+
+25
+00:02:05.379 --> 00:02:11.425
+Let's start with two stories people tell about technology, and both are too simple.
+
+26
+00:02:11.425 --> 00:02:15.213
+The first story is called technological determinism.
+
+27
+00:02:15.213 --> 00:02:20.094
+It says technology arrives from outside and forces people to adapt.
+
+28
+00:02:20.094 --> 00:02:23.372
+Install the new system, and behavior follows.
+
+29
+00:02:23.372 --> 00:02:28.107
+If members stop turning up, it must be because the app made them.
+
+30
+00:02:28.107 --> 00:02:30.656
+The second story says the opposite.
+
+31
+00:02:30.656 --> 00:02:36.848
+Technology is clay in human hands, so the tool barely matters and only the people do.
+
+32
+00:02:36.848 --> 00:02:40.928
+If a rollout fails, the users must have used it wrongly.
+
+33
+00:02:40.928 --> 00:02:46.027
+Both stories are comforting, because each puts the cause in one place.
+
+34
+00:02:46.027 --> 00:02:47.921
+Real projects are messier.
+
+35
+00:02:47.921 --> 00:02:52.437
+The field that studies this mess is called social informatics.
+
+36
+00:02:52.437 --> 00:03:07.589
+It looks at how information and communication technologies, or I C Ts, are designed, used and changed inside their social and institutional settings, and what results for organizations and the people in them.
+
+37
+00:03:07.589 --> 00:03:09.701
+A booking system is an I C T.
+
+38
+00:03:09.701 --> 00:03:15.310
+So is a spreadsheet, and so is a paper log once you add the habits around it.
+
+39
+00:03:15.310 --> 00:03:20.665
+Social informatics takes a third position, and it is the one to remember.
+
+40
+00:03:20.665 --> 00:03:32.182
+Technology is designed by people inside a particular time, culture and organization, so it carries their assumptions, their priorities and their blind spots.
+
+41
+00:03:32.182 --> 00:03:39.664
+Then, once it is in use, it changes what people do, who talks to whom, who knows what and who decides.
+
+42
+00:03:39.664 --> 00:03:43.625
+Those changes feed back into what people ask for next.
+
+43
+00:03:43.625 --> 00:03:45.459
+Neither side leads alone.
+
+44
+00:03:45.459 --> 00:03:50.961
+The name for this is mutual shaping, and some authors call it co-evolution.
+
+45
+00:03:50.961 --> 00:03:52.868
+Notice the word over time.
+
+46
+00:03:52.868 --> 00:03:57.782
+A technology has a history, and so does the organization around it.
+
+47
+00:03:57.782 --> 00:04:04.238
+You cannot read a system's meaning off its feature list, because meaning is made in use.
+
+48
+00:04:04.238 --> 00:04:05.411
+Think of a road.
+
+49
+00:04:05.411 --> 00:04:16.634
+Engineers design it, but once it exists, towns grow along it, traffic patterns settle, and then the next road gets planned around what the first one did.
+
+50
+00:04:16.634 --> 00:04:18.248
+The loop never closes.
+
+51
+00:04:18.248 --> 00:04:19.862
+It just keeps turning.
+
+52
+00:04:19.862 --> 00:04:22.977
+Here is the loop with Pulse Fitness inside it.
+
+53
+00:04:22.977 --> 00:04:25.009
+Start with the social context.
+
+54
+00:04:25.009 --> 00:04:33.677
+Pulse has about thirty-five instructors, many part-time or on contract, and several have built personal followings on ClassSpot.
+
+55
+00:04:33.677 --> 00:04:38.485
+The front desk turns over often, so the staff are mostly new each year.
+
+56
+00:04:38.485 --> 00:04:46.679
+Members have learned to live with a booking app that never handled waitlists properly, which means they have workarounds.
+
+57
+00:04:46.679 --> 00:04:50.674
+That context shapes the design choices for the next system.
+
+58
+00:04:50.674 --> 00:04:51.690
+Waitlist order.
+
+59
+00:04:51.690 --> 00:04:52.977
+Cancellation rules.
+
+60
+00:04:52.977 --> 00:04:54.467
+Who sees which screen.
+
+61
+00:04:54.467 --> 00:05:04.692
+Those choices are deployed into the daily routines of four studios, where the front desk runs the check-in console and instructors check their rosters.
+
+62
+00:05:04.692 --> 00:05:08.891
+Out of that use come consequences, some intended and some not.
+
+63
+00:05:08.891 --> 00:05:11.668
+And the consequences reshape the context.
+
+64
+00:05:11.668 --> 00:05:16.002
+Members now expect to be promoted from a waitlist automatically.
+
+65
+00:05:16.002 --> 00:05:19.117
+Managers expect numbers they never had before.
+
+66
+00:05:19.117 --> 00:05:23.586
+The next lap starts from a different place than the first one did.
+
+67
+00:05:23.586 --> 00:05:28.653
+The first practical consequence is that context changes meaning.
+
+68
+00:05:28.653 --> 00:05:30.711
+One system, many meanings.
+
+69
+00:05:30.711 --> 00:05:36.569
+To a member, P B M S is a convenience, a way to grab a seat from the sofa.
+
+70
+00:05:36.569 --> 00:05:47.494
+To an instructor, it may be a threat, because the relationships that took years to build sit in a tool the company is about to switch off.
+
+71
+00:05:47.494 --> 00:05:53.906
+To a studio manager, it is a window into operations that corporate never offered.
+
+72
+00:05:53.906 --> 00:05:59.844
+To the owner, it is a deadline, a budget line and a promise to the members.
+
+73
+00:05:59.844 --> 00:06:02.060
+All four people are correct.
+
+74
+00:06:02.060 --> 00:06:14.172
+That matters for you, because requirements gathered from only one of those viewpoints describe a different system from the one the others will live with.
+
+75
+00:06:14.172 --> 00:06:23.751
+So when someone says the system is simple, ask who it is simple for, and who is doing the work that makes it look simple.
+
+76
+00:06:23.751 --> 00:06:27.393
+The system is the same artifact in every case.
+
+77
+00:06:27.393 --> 00:06:31.034
+What it means is made by the people around it.
+
+78
+00:06:31.034 --> 00:06:33.054
+Two more consequences follow.
+
+79
+00:06:33.054 --> 00:06:36.607
+Technology enables and constrains at the same time.
+
+80
+00:06:36.607 --> 00:06:45.662
+A booking system lets members reserve a seat from a phone, and it also limits them with capacity numbers and cancellation windows.
+
+81
+00:06:45.662 --> 00:06:51.930
+Whatever a system allows, or forbids, is a rule about social behavior built into software.
+
+82
+00:06:51.930 --> 00:06:55.831
+The second consequence is that technology moves control.
+
+83
+00:06:55.831 --> 00:07:05.513
+Who can see a roster, who can override a booking, who can read a report: each of these is a change to the organization's control structure.
+
+84
+00:07:05.513 --> 00:07:14.707
+A new system can quietly shift power from the people who carried information in their heads to the people who hold it in a database.
+
+85
+00:07:14.707 --> 00:07:26.617
+Lecture two A gave you tools for asking whether and how fast an organization adopts a technology, namely diffusion and the technology, organization, environment framework.
+
+86
+00:07:26.617 --> 00:07:29.264
+Today's question comes after adoption.
+
+87
+00:07:29.264 --> 00:07:33.931
+What does the technology do to the people who have to live with it?
+
+88
+00:07:33.931 --> 00:07:40.653
+Mutual shaping also plays out over years, and Pulse already has a short history that shows it.
+
+89
+00:07:40.653 --> 00:07:47.089
+A consumer scheduling tool like ClassSpot is a sensible first choice for one small studio.
+
+90
+00:07:47.089 --> 00:07:51.951
+Then Pulse grows to four studios, and the tool never changes to fit.
+
+91
+00:07:51.951 --> 00:07:55.598
+Members learn workarounds for the missing waitlist.
+
+92
+00:07:55.598 --> 00:07:58.387
+Instructors build followings inside it.
+
+93
+00:07:58.387 --> 00:08:05.467
+The front desk learns to enter the same member twice, once in the booking tool and once in billing.
+
+94
+00:08:05.467 --> 00:08:12.045
+Each of those habits becomes part of how Pulse really works, even though nobody designed it.
+
+95
+00:08:12.045 --> 00:08:23.487
+Then the vendor announces that its small-business tier ends in eight months, and a decision made by someone outside the company forces a change on a fixed date.
+
+96
+00:08:23.487 --> 00:08:25.060
+Look at what happened.
+
+97
+00:08:25.060 --> 00:08:26.991
+The tool shaped the habits.
+
+98
+00:08:26.991 --> 00:08:31.138
+The habits shaped what Pulse expects from the next system.
+
+99
+00:08:31.138 --> 00:08:33.927
+And an outside decision set the timing.
+
+100
+00:08:33.927 --> 00:08:38.289
+Technology alone did not steer, and neither did people alone.
+
+101
+00:08:38.289 --> 00:08:41.793
+That is mutual shaping, with a calendar attached.
+
+102
+00:08:41.793 --> 00:08:42.405
+To recap.
+
+103
+00:08:42.405 --> 00:08:47.779
+Technology and society shape each other over time, and neither one leads alone.
+
+104
+00:08:47.779 --> 00:08:51.792
+The same system means different things to different groups.
+
+105
+00:08:51.792 --> 00:08:56.758
+And a system enables some actions, constrains others, and shifts control.
+
+106
+00:08:56.758 --> 00:09:01.655
+Keep those three in mind, because the next idea builds directly on them.
+
+107
+00:09:01.655 --> 00:09:09.111
+You will hear someone say that technology is just a tool, and that only the user can be good or bad.
+
+108
+00:09:09.111 --> 00:09:15.523
+That claim contains a half-truth, so let's separate the true half from the false half.
+
+109
+00:09:15.523 --> 00:09:20.667
+The true half is that technology does not decide outcomes on its own.
+
+110
+00:09:20.667 --> 00:09:27.303
+The same waitlist can be run fairly or unfairly, depending on policy and who enforces it.
+
+111
+00:09:27.303 --> 00:09:31.329
+The false half is the idea that the design is neutral.
+
+112
+00:09:31.329 --> 00:09:34.982
+Think of a building with a staircase and no ramp.
+
+113
+00:09:34.982 --> 00:09:41.618
+Nobody wrote a sign saying wheelchair users may not enter, but the design decided anyway.
+
+114
+00:09:41.618 --> 00:09:43.556
+Systems work the same way.
+
+115
+00:09:43.556 --> 00:09:49.223
+A designed system makes some actions easy, some tedious and some impossible.
+
+116
+00:09:49.223 --> 00:10:00.332
+Defaults, required fields, the order in which rules fire, what gets measured and what stays invisible: all of those were chosen by people with goals.
+
+117
+00:10:00.332 --> 00:10:03.090
+That is what not value-neutral means.
+
+118
+00:10:03.090 --> 00:10:07.862
+The system carries values, whether or not anyone intended it to.
+
+119
+00:10:07.862 --> 00:10:13.534
+Let's make this concrete with decisions P B M S forces Pulse Fitness to make.
+
+120
+00:10:13.534 --> 00:10:14.860
+Take the waitlist.
+
+121
+00:10:14.860 --> 00:10:18.617
+When a class is full and a seat opens, who gets it?
+
+122
+00:10:18.617 --> 00:10:22.006
+Option one is strict first come, first served.
+
+123
+00:10:22.006 --> 00:10:26.278
+The value encoded is fairness measured by time of request.
+
+124
+00:10:26.278 --> 00:10:36.075
+It favors members who book early and stay organized, and it costs members with irregular schedules, who are often the busiest people.
+
+125
+00:10:36.075 --> 00:10:39.243
+Option two puts Elite members at the front.
+
+126
+00:10:39.243 --> 00:10:48.746
+Pulse's membership tiers already list priority waitlist as an Elite benefit, so the business has made this choice in its pricing.
+
+127
+00:10:48.746 --> 00:10:53.092
+The value encoded is loyalty and revenue from the top tier.
+
+128
+00:10:53.092 --> 00:10:56.996
+It favors Elite members and the owner's revenue plan.
+
+129
+00:10:56.996 --> 00:11:05.615
+It costs Basic and Premium members behind them, and it can cost instructors whose loyal regulars are on a lower tier.
+
+130
+00:11:05.615 --> 00:11:07.456
+Neither option is wicked.
+
+131
+00:11:07.456 --> 00:11:14.897
+Each is a value judgment, and the software will carry it out ten thousand times without asking again.
+
+132
+00:11:14.897 --> 00:11:16.568
+The table has more rows.
+
+133
+00:11:16.568 --> 00:11:20.679
+Suppose booking is available only through a smartphone app.
+
+134
+00:11:20.679 --> 00:11:24.928
+The value is convenience for people who already live in apps.
+
+135
+00:11:24.928 --> 00:11:25.973
+It favors them.
+
+136
+00:11:25.973 --> 00:11:30.292
+It costs members without a recent phone, or with limited data.
+
+137
+00:11:30.292 --> 00:11:34.263
+Suppose corporate wants fill rate reported by instructor.
+
+138
+00:11:34.263 --> 00:11:39.348
+The value is that popularity and utilization are the measures of success.
+
+139
+00:11:39.348 --> 00:11:50.982
+It favors corporate, which wants to compare four studios, and it costs instructors who teach early or niche classes that will never fill like a Saturday cycling class.
+
+140
+00:11:50.982 --> 00:11:54.952
+Suppose equipment condition is logged in a shared system.
+
+141
+00:11:54.952 --> 00:11:57.808
+The value is transparency about downtime.
+
+142
+00:11:57.808 --> 00:12:02.197
+Members and managers gain, because they can see what is broken.
+
+143
+00:12:02.197 --> 00:12:10.139
+The coordinators bear the cost, because their work is now recorded and measured by people who never saw it before.
+
+144
+00:12:10.139 --> 00:12:13.413
+Each row looks like a small technical decision.
+
+145
+00:12:13.413 --> 00:12:16.966
+Each one is a decision about whose interests count.
+
+146
+00:12:16.966 --> 00:12:18.998
+Notice what I am not saying.
+
+147
+00:12:18.998 --> 00:12:22.337
+I am not saying these designers were villains.
+
+148
+00:12:22.337 --> 00:12:27.273
+Every system embeds some values, because every design has to choose.
+
+149
+00:12:27.273 --> 00:12:36.782
+The professional mistake is choosing without noticing, and then treating the result as a natural fact about how the software works.
+
+150
+00:12:36.782 --> 00:12:39.322
+Watch for the assumed typical user.
+
+151
+00:12:39.322 --> 00:12:49.775
+Tools and workplaces get built around one imagined body, one device, one schedule, and everyone who differs from that image pays a little extra.
+
+152
+00:12:49.775 --> 00:12:57.977
+Hand tools sized for one hand, chairs set for one height, a booking form with a field that does not fit everyone.
+
+153
+00:12:57.977 --> 00:12:59.284
+Nobody meant harm.
+
+154
+00:12:59.284 --> 00:13:00.735
+Nobody asked either.
+
+155
+00:13:00.735 --> 00:13:03.929
+So here is a habit for your analyst toolkit.
+
+156
+00:13:03.929 --> 00:13:08.647
+For every significant rule, default or report, ask two questions.
+
+157
+00:13:08.647 --> 00:13:10.970
+Whose interests does this serve?
+
+158
+00:13:10.970 --> 00:13:12.930
+And whose does it set back?
+
+159
+00:13:12.930 --> 00:13:17.793
+Then write the answers down, so the people who decide can see them.
+
+160
+00:13:17.793 --> 00:13:20.237
+Two cautions keep this idea honest.
+
+161
+00:13:20.237 --> 00:13:25.124
+First, not value-neutral does not mean technology determines outcomes.
+
+162
+00:13:25.124 --> 00:13:32.316
+Policy, enforcement and culture still matter, and a waitlist rule can be applied generously or harshly.
+
+163
+00:13:32.316 --> 00:13:36.714
+Second, it does not mean every design choice is a moral crisis.
+
+164
+00:13:36.714 --> 00:13:37.971
+Most are ordinary.
+
+165
+00:13:37.971 --> 00:13:39.437
+The aim is awareness.
+
+166
+00:13:39.437 --> 00:13:51.586
+When a rule has real consequences for real people, make the value visible, say who benefits and who pays, and let the people with authority decide with that in front of them.
+
+167
+00:13:51.586 --> 00:13:56.892
+If they still choose Elite priority, that is a legitimate business decision.
+
+168
+00:13:56.892 --> 00:14:02.897
+It becomes an illegitimate surprise only when nobody noticed it was a decision at all.
+
+169
+00:14:02.897 --> 00:14:03.727
+Quick recap.
+
+170
+00:14:03.727 --> 00:14:08.020
+Systems are not neutral, because design choices encode values.
+
+171
+00:14:08.020 --> 00:14:12.659
+For each one, name the value, name who it favors and name who pays.
+
+172
+00:14:12.659 --> 00:14:14.736
+And remember the two cautions.
+
+173
+00:14:14.736 --> 00:14:20.690
+Design shapes outcomes without determining them, and awareness is the goal, not alarm.
+
+174
+00:14:20.690 --> 00:14:23.052
+Pause the video and try this.
+
+175
+00:14:23.052 --> 00:14:24.763
+You have two minutes.
+
+176
+00:14:24.763 --> 00:14:34.377
+Write down your answer before you let the timer run out, and make sure you name a winner and a loser for each version.
+
+177
+00:14:34.377 --> 00:14:36.414
+Then restart and compare.
+
+178
+00:16:36.414 --> 00:16:39.638
+Here is how I would answer the pause question.
+
+179
+00:16:39.638 --> 00:16:43.142
+First come, first served encodes fairness by time.
+
+180
+00:16:43.142 --> 00:16:46.016
+The winners are early, organized bookers.
+
+181
+00:16:46.016 --> 00:16:54.846
+The losers are members with irregular schedules, and also Elite members, whose tier promised them something this rule ignores.
+
+182
+00:16:54.846 --> 00:16:57.650
+Elite first encodes loyalty and revenue.
+
+183
+00:16:57.650 --> 00:17:01.224
+The winners are Elite members and the owner's plan.
+
+184
+00:17:01.224 --> 00:17:07.672
+The losers are Basic and Premium members, and instructors whose regulars sit in lower tiers.
+
+185
+00:17:07.672 --> 00:17:12.788
+If your answer found a loser in both versions, you have the main insight.
+
+186
+00:17:12.788 --> 00:17:16.713
+Every real choice has a distribution of gains and costs.
+
+187
+00:17:16.713 --> 00:17:19.446
+That brings us to the word stakeholder.
+
+188
+00:17:19.446 --> 00:17:24.773
+A stakeholder is anyone who affects, or is affected by, a system or project.
+
+189
+00:17:24.773 --> 00:17:30.240
+A stakeholder analysis lists each group and asks what the change does to them.
+
+190
+00:17:30.240 --> 00:17:33.954
+Winners and losers is just shorthand for net effects.
+
+191
+00:17:33.954 --> 00:17:36.828
+It says nothing about anyone's character.
+
+192
+00:17:36.828 --> 00:17:43.211
+To keep the analysis from collapsing into good guys and bad guys, I use four dimensions.
+
+193
+00:17:43.211 --> 00:17:44.662
+First, daily effort.
+
+194
+00:17:44.662 --> 00:17:47.201
+Does the work get easier or harder?
+
+195
+00:17:47.201 --> 00:17:49.740
+Second, control over your own work.
+
+196
+00:17:49.740 --> 00:17:51.771
+Do you decide more, or less?
+
+197
+00:17:51.771 --> 00:17:55.181
+Third, how seen and measured your work becomes.
+
+198
+00:17:55.181 --> 00:18:02.145
+More visibility can be recognition, or it can be surveillance, and the same feature can be both.
+
+199
+00:18:02.145 --> 00:18:04.321
+Fourth, standing and security.
+
+200
+00:18:04.321 --> 00:18:10.995
+Does the change affect your status, your income or your sense that your skills still matter?
+
+201
+00:18:10.995 --> 00:18:14.912
+A group can gain on one dimension and lose on another.
+
+202
+00:18:14.912 --> 00:18:25.721
+A front-desk associate may gain on daily effort, because double entry ends, and lose on being measured, because the console now times every check-in.
+
+203
+00:18:25.721 --> 00:18:28.550
+That is why most groups come out mixed.
+
+204
+00:18:28.550 --> 00:18:35.586
+If your analysis shows clean winners and clean losers, you probably looked at one dimension only.
+
+205
+00:18:35.586 --> 00:18:38.535
+Let's walk the six groups at Pulse Fitness.
+
+206
+00:18:38.535 --> 00:18:41.072
+Members, about nine thousand of them.
+
+207
+00:18:41.072 --> 00:18:47.107
+Their gains are a real waitlist, far fewer overfilled classes and a view across studios.
+
+208
+00:18:47.107 --> 00:18:53.964
+Their costs are a new app to learn, rules that now apply to them and more of their behavior tracked.
+
+209
+00:18:53.964 --> 00:19:01.096
+Formal power over the project is none, though they can cancel their memberships, and that is real power.
+
+210
+00:19:01.096 --> 00:19:05.896
+Next, instructors, about thirty-five, mostly part-time or on contract.
+
+211
+00:19:05.896 --> 00:19:10.285
+They gain rooms that stop overfilling and better schedule tools.
+
+212
+00:19:10.285 --> 00:19:15.839
+They pay with disrupted followings, because their regulars are tied to ClassSpot.
+
+213
+00:19:15.839 --> 00:19:20.365
+They also face fill-rate scrutiny, and they lose some flexibility.
+
+214
+00:19:20.365 --> 00:19:27.771
+Their formal power is low, even though their loyalty to the brand is exactly what makes the studios special.
+
+215
+00:19:27.771 --> 00:19:36.000
+Notice that the instructors' costs arrive first, at go-live, while their benefits come later and are shared with others.
+
+216
+00:19:36.000 --> 00:19:37.348
+Now the other four.
+
+217
+00:19:37.348 --> 00:19:40.468
+Front-desk associates, about twenty of them.
+
+218
+00:19:40.468 --> 00:19:44.298
+They gain the end of double entry and faster check-in.
+
+219
+00:19:44.298 --> 00:19:50.752
+They pay with a new console, learned while the lobby is full, and with stricter procedures.
+
+220
+00:19:50.752 --> 00:19:54.582
+They turn over often, so training is a permanent cost.
+
+221
+00:19:54.582 --> 00:19:55.929
+Their power is low.
+
+222
+00:19:55.929 --> 00:19:58.057
+Studio managers, four of them.
+
+223
+00:19:58.057 --> 00:20:08.199
+They gain cross-studio visibility and fewer complaints, and they pay with parallel running at go-live and comparison against the other studios.
+
+224
+00:20:08.199 --> 00:20:09.759
+Their power is medium.
+
+225
+00:20:09.759 --> 00:20:18.979
+The owner and corporate gain the deadline met, one view of the business and a platform that can take Northside and a sixth studio.
+
+226
+00:20:18.979 --> 00:20:24.653
+They pay in budget pressure and in launch risk, and they have the highest power.
+
+227
+00:20:24.653 --> 00:20:27.561
+Finally, the four equipment coordinators.
+
+228
+00:20:27.561 --> 00:20:30.823
+The paper binder is replaced, which they want.
+
+229
+00:20:30.823 --> 00:20:37.135
+But their work becomes visible and measured, and data entry takes time away from repairs.
+
+230
+00:20:37.135 --> 00:20:38.483
+Their power is low.
+
+231
+00:20:38.483 --> 00:20:41.698
+Let's put those six groups on one picture.
+
+232
+00:20:41.698 --> 00:20:47.057
+Across the bottom is the net effect on the group, from loses to gains.
+
+233
+00:20:47.057 --> 00:20:50.502
+Up the side is formal power over the project.
+
+234
+00:20:50.502 --> 00:20:53.641
+The owner and the managers sit top right.
+
+235
+00:20:53.641 --> 00:20:56.321
+They gain, and they hold the power.
+
+236
+00:20:56.321 --> 00:21:01.297
+Instructors sit left of center, with a net loss and little power.
+
+237
+00:21:01.297 --> 00:21:04.513
+Members gain but have little formal power.
+
+238
+00:21:04.513 --> 00:21:08.341
+Coordinators and the front desk are mixed and low.
+
+239
+00:21:08.341 --> 00:21:16.686
+Please treat this as a discussion starter, because the placement is my judgment, and you could argue with it.
+
+240
+00:21:16.686 --> 00:21:18.676
+But the pattern is common.
+
+241
+00:21:18.676 --> 00:21:25.260
+Benefits tend to collect where the power is, and costs land on people with little say.
+
+242
+00:21:25.260 --> 00:21:27.098
+There is a second layer.
+
+243
+00:21:27.098 --> 00:21:30.007
+Costs are usually immediate and local.
+
+244
+00:21:30.007 --> 00:21:32.150
+Learn the console this week.
+
+245
+00:21:32.150 --> 00:21:37.663
+Benefits are delayed and central, such as better reporting next quarter.
+
+246
+00:21:37.663 --> 00:21:45.931
+A project can be a clear net gain for the company and still ask one associate to carry a heavy burden alone.
+
+247
+00:21:45.931 --> 00:21:49.558
+Those six groups are a start, not the full roster.
+
+248
+00:21:49.558 --> 00:21:58.914
+The case packet also lists about twelve personal trainers, who want session scheduling that does not collide with class bookings.
+
+249
+00:21:58.914 --> 00:22:05.079
+It lists the corporate operations lead, who wants utilization and downtime reporting.
+
+250
+00:22:05.079 --> 00:22:13.057
+It lists the payment gateway provider, an outside dependency, and candidate vendors who will bid in week nine.
+
+251
+00:22:13.057 --> 00:22:17.337
+Each of these has gains and costs, and each deserves a row.
+
+252
+00:22:17.337 --> 00:22:19.295
+Then ask a harder question.
+
+253
+00:22:19.295 --> 00:22:21.616
+Who is not on the roster at all?
+
+254
+00:22:21.616 --> 00:22:26.983
+People who would join Pulse but cannot use a smartphone-only booking flow.
+
+255
+00:22:26.983 --> 00:22:28.796
+Members who bring guests.
+
+256
+00:22:28.796 --> 00:22:34.744
+Anyone whose cost is easy to ignore because nobody speaks for them in the meeting.
+
+257
+00:22:34.744 --> 00:22:36.920
+You will not always find them.
+
+258
+00:22:36.920 --> 00:22:50.483
+But asking who is missing from the room improves an analysis more than adding another column to a spreadsheet, and it is a habit you can practice in every elicitation session from now on.
+
+259
+00:22:50.483 --> 00:22:55.717
+Now try it yourself with the winners and losers sorter on the lecture page.
+
+260
+00:22:55.717 --> 00:22:56.694
+Pick a change.
+
+261
+00:22:56.694 --> 00:23:01.719
+I will use the one where corporate ranks instructors by class fill rate.
+
+262
+00:23:01.719 --> 00:23:07.861
+Sort each of the six groups into gains, mixed, loses or little effect, then press check.
+
+263
+00:23:07.861 --> 00:23:16.166
+The tool shows a model answer with reasons, and it accepts defensible alternatives, because analysis involves judgment.
+
+264
+00:23:16.166 --> 00:23:18.539
+For this change, instructors lose.
+
+265
+00:23:18.539 --> 00:23:26.565
+They are held to a number they only partly control, because time slot, class type and season all affect fill rates.
+
+266
+00:23:26.565 --> 00:23:31.241
+Corporate gains, because it finally gets comparison across studios.
+
+267
+00:23:31.241 --> 00:23:41.011
+Now tick the mitigation, which shows fill rate next to time slot, class type and trend, and uses the report for coaching instead of ranking.
+
+268
+00:23:41.011 --> 00:23:44.920
+Watch the instructors' verdict move from loses to mixed.
+
+269
+00:23:44.920 --> 00:23:45.618
+Same data.
+
+270
+00:23:45.618 --> 00:23:49.037
+Different design, different distribution of pain.
+
+271
+00:23:49.037 --> 00:23:51.410
+That is the point of the exercise.
+
+272
+00:23:51.410 --> 00:23:52.876
+Losses are not fixed.
+
+273
+00:23:52.876 --> 00:23:54.621
+They are partly designed.
+
+274
+00:23:54.621 --> 00:23:57.657
+What should an analyst do about the losses?
+
+275
+00:23:57.657 --> 00:24:03.872
+First, not pretend they are absent, and not assume the losers are just resisting change.
+
+276
+00:24:03.872 --> 00:24:05.709
+Resistance is information.
+
+277
+00:24:05.709 --> 00:24:09.240
+It often points at a real cost the design ignored.
+
+278
+00:24:09.240 --> 00:24:11.005
+Then you have five tools.
+
+279
+00:24:11.005 --> 00:24:13.901
+Redesign the feature so the cost shrinks.
+
+280
+00:24:13.901 --> 00:24:17.079
+Let instructors pin seats for their regulars.
+
+281
+00:24:17.079 --> 00:24:21.669
+Sequence the change, so the heaviest burden arrives with support.
+
+282
+00:24:21.669 --> 00:24:26.189
+Phase the go-live by studio, and put a super-user on each shift.
+
+283
+00:24:26.189 --> 00:24:31.839
+Compensate the cost, with paid training time, recognition or a say in the rules.
+
+284
+00:24:31.839 --> 00:24:40.173
+Give voice, by interviewing affected groups early and giving them a seat at design reviews, before the design hardens.
+
+285
+00:24:40.173 --> 00:24:42.291
+And finally, decide knowingly.
+
+286
+00:24:42.291 --> 00:24:43.916
+Sometimes a loss stays.
+
+287
+00:24:43.916 --> 00:24:53.379
+Then the sponsor should choose that on purpose, with the cost written down, rather than discover it at go-live and call it a surprise.
+
+288
+00:24:53.379 --> 00:24:53.770
+Recap.
+
+289
+00:24:53.770 --> 00:24:58.855
+Analyze each stakeholder group along effort, control, visibility and standing.
+
+290
+00:24:58.855 --> 00:25:00.876
+Expect most groups to be mixed.
+
+291
+00:25:00.876 --> 00:25:05.830
+Benefits tend to collect where power sits, and costs land where it does not.
+
+292
+00:25:05.830 --> 00:25:12.414
+Then reduce the heaviest loss by redesign, sequencing, compensation or voice, or accept it knowingly.
+
+293
+00:25:12.414 --> 00:25:17.964
+Every system has intended effects, the outcomes written in the business case.
+
+294
+00:25:17.964 --> 00:25:20.848
+It also has side effects nobody planned.
+
+295
+00:25:20.848 --> 00:25:22.145
+Some are harmless.
+
+296
+00:25:22.145 --> 00:25:24.163
+Some are pleasant surprises.
+
+297
+00:25:24.163 --> 00:25:34.904
+A cross-studio calendar might lead members to try a second studio, which could even lift attendance, though that is a guess for Pulse and not a fact.
+
+298
+00:25:34.904 --> 00:25:36.129
+Some are harmful.
+
+299
+00:25:36.129 --> 00:25:45.068
+And some are paradoxical, which means that in the situation where the system lands, it produces the opposite of its purpose.
+
+300
+00:25:45.068 --> 00:25:47.519
+The reason this matters is simple.
+
+301
+00:25:47.519 --> 00:25:57.826
+Buying or building the technology and getting the outcome you wanted are two separate claims, and the business case quietly treats them as one.
+
+302
+00:25:57.826 --> 00:26:06.621
+Your job as an analyst is to keep them apart, and to look for evidence of the second after go-live instead of assuming it.
+
+303
+00:26:06.621 --> 00:26:09.078
+Two famous examples set the pattern.
+
+304
+00:26:09.078 --> 00:26:11.399
+The first is the paperless office.
+
+305
+00:26:11.399 --> 00:26:21.638
+Computers were expected to make paper disappear, and in many organizations printing went up, because it became cheap and easy to produce another copy.
+
+306
+00:26:21.638 --> 00:26:24.300
+The second is the productivity paradox.
+
+307
+00:26:24.300 --> 00:26:34.948
+In the nineteen eighties, economists noticed that organizations were spending heavily on computers, yet the gain was hard to see in productivity statistics.
+
+308
+00:26:34.948 --> 00:26:37.747
+People have offered several explanations.
+
+309
+00:26:37.747 --> 00:26:40.409
+Workers needed time to learn the tools.
+
+310
+00:26:40.409 --> 00:26:42.730
+Knowledge work is hard to measure.
+
+311
+00:26:42.730 --> 00:26:47.849
+And organizations needed time to reorganize around what the tools could do.
+
+312
+00:26:47.849 --> 00:26:50.443
+You do not have to settle that debate.
+
+313
+00:26:50.443 --> 00:26:52.491
+You need only keep the lesson.
+
+314
+00:26:52.491 --> 00:26:55.494
+Technology does not deliver value by itself.
+
+315
+00:26:55.494 --> 00:27:03.276
+Value appears when people and processes change around it, and sometimes the change goes somewhere nobody expected.
+
+316
+00:27:03.276 --> 00:27:06.484
+At Pulse, the paper binder is a modest example.
+
+317
+00:27:06.484 --> 00:27:13.241
+If a tablet is awkward in the equipment room, the binder may simply survive next to the new system.
+
+318
+00:27:13.241 --> 00:27:15.912
+Where do unintended effects come from?
+
+319
+00:27:15.912 --> 00:27:18.161
+Five sources cover most of them.
+
+320
+00:27:18.161 --> 00:27:20.410
+One, adaptation and workarounds.
+
+321
+00:27:20.410 --> 00:27:23.291
+People route around rules that cost them.
+
+322
+00:27:23.291 --> 00:27:25.891
+Two, measures that turn into targets.
+
+323
+00:27:25.891 --> 00:27:30.810
+When a number is used to judge people, they start managing the number.
+
+324
+00:27:30.810 --> 00:27:33.832
+This is often summarized as Goodhart's law.
+
+325
+00:27:33.832 --> 00:27:37.627
+A measure used as a target stops being a good measure.
+
+326
+00:27:37.627 --> 00:27:39.946
+Three, interaction between rules.
+
+327
+00:27:39.946 --> 00:27:44.303
+Two sensible rules can combine into something nobody designed.
+
+328
+00:27:44.303 --> 00:27:46.060
+Four, crowding and scale.
+
+329
+00:27:46.060 --> 00:27:54.634
+A feature that works at one studio can behave differently when four studios and nine thousand members share the same data.
+
+330
+00:27:54.634 --> 00:27:56.461
+Five, context differences.
+
+331
+00:27:56.461 --> 00:28:06.721
+The same feature meets a different culture at Riverside than at Eastgate, and a rule that fits a weekday morning crowd may not fit a Saturday one.
+
+332
+00:28:06.721 --> 00:28:12.414
+When you evaluate a feature, run down that list and ask which source could apply.
+
+333
+00:28:12.414 --> 00:28:16.686
+Let's trace the paradox from our opening story, step by step.
+
+334
+00:28:16.686 --> 00:28:20.749
+Corporate wants equipment downtime visible across studios.
+
+335
+00:28:20.749 --> 00:28:22.149
+That is a good goal.
+
+336
+00:28:22.149 --> 00:28:24.881
+A report ranks the studios by downtime.
+
+337
+00:28:24.881 --> 00:28:27.893
+Managers are now judged on that one figure.
+
+338
+00:28:27.893 --> 00:28:31.885
+So logging a breakage starts to count against the studio.
+
+339
+00:28:31.885 --> 00:28:36.298
+The coordinators, who are sensible people, log fewer breakages.
+
+340
+00:28:36.298 --> 00:28:39.940
+Reported downtime looks low, so nobody investigates.
+
+341
+00:28:39.940 --> 00:28:44.422
+Meanwhile broken machines stay in service, and members complain.
+
+342
+00:28:44.422 --> 00:28:50.936
+Complaints reach corporate, which adds pressure for better numbers, and the loop turns again.
+
+343
+00:28:50.936 --> 00:28:54.088
+This is a reinforcing loop, marked with an R.
+
+344
+00:28:54.088 --> 00:28:56.609
+Every step is reasonable on its own.
+
+345
+00:28:56.609 --> 00:29:00.392
+No one lied, no one was lazy, and the software worked.
+
+346
+00:29:00.392 --> 00:29:09.147
+The paradox came from the combination of a measure, an incentive and a person with a sensible reason to protect their studio.
+
+347
+00:29:09.147 --> 00:29:15.310
+Remember this scenario is illustrative, but you can already see how easy it is to build.
+
+348
+00:29:15.310 --> 00:29:18.560
+Here are three more plausible Pulse examples.
+
+349
+00:29:18.560 --> 00:29:31.703
+A no-show fee might cut no-shows, which sit near twelve percent today, but it might also push members to stop booking classes they are unsure about, so some seats go empty after all.
+
+350
+00:29:31.703 --> 00:29:41.597
+Faster check-in is a clear win for the lobby, but managers might read it as a reason to cut desk staffing, and then busy hours get worse.
+
+351
+00:29:41.597 --> 00:29:49.685
+Live capacity across studios could pile members into one popular class while the neighbor studio sits half full.
+
+352
+00:29:49.685 --> 00:29:52.357
+None of these predictions is certain.
+
+353
+00:29:52.357 --> 00:29:53.802
+They are hypotheses.
+
+354
+00:29:53.802 --> 00:30:01.095
+The skill is generating them before go-live, cheaply, while changing the design is still inexpensive.
+
+355
+00:30:01.095 --> 00:30:12.000
+A useful way to generate hypotheses is to ask of every rule, what will a reasonable person do in response, and does that response still serve our goal?
+
+356
+00:30:12.000 --> 00:30:16.838
+Here is a practical defense against the measure-becomes-target problem.
+
+357
+00:30:16.838 --> 00:30:18.678
+Never track a number alone.
+
+358
+00:30:18.678 --> 00:30:24.537
+Pair it with a counter-measure that would move the other way if people were gaming it.
+
+359
+00:30:24.537 --> 00:30:39.119
+In the downtime story, the reported downtime figure should sit beside the number of breakage entries logged in each studio, the number of member complaints about broken machines, and the days from report to repair.
+
+360
+00:30:39.119 --> 00:30:49.817
+If downtime falls while breakage entries fall and complaints rise, the dashboard has just told you that the figure is being managed instead of the equipment.
+
+361
+00:30:49.817 --> 00:30:51.929
+The same trick works elsewhere.
+
+362
+00:30:51.929 --> 00:30:57.108
+Pair the no-show rate with bookings per member and membership cancellations.
+
+363
+00:30:57.108 --> 00:31:01.536
+Pair seconds per check-in with comments members make at the desk.
+
+364
+00:31:01.536 --> 00:31:04.671
+A paired measure costs a little more to build.
+
+365
+00:31:04.671 --> 00:31:14.483
+It turns a dashboard from a scoreboard into an early-warning system, and it is cheap compared with learning about a problem from a cancellation.
+
+366
+00:31:14.483 --> 00:31:18.493
+You cannot foresee everything, but you can raise the odds.
+
+367
+00:31:18.493 --> 00:31:21.259
+Before go-live, hold a short pre-mortem.
+
+368
+00:31:21.259 --> 00:31:27.275
+Assume it is six months later and the feature has backfired, then list how it happened.
+
+369
+00:31:27.275 --> 00:31:37.441
+Teams are surprisingly good at this when they are asked to explain a failure that has already happened in imagination, instead of defending a plan.
+
+370
+00:31:37.441 --> 00:31:39.100
+Then plan the look back.
+
+371
+00:31:39.100 --> 00:31:49.888
+A post-implementation review, which we meet in week fifteen, should ask what the system actually changed, not only whether it met the original requirements.
+
+372
+00:31:49.888 --> 00:31:52.308
+Feed what you learn into the rules.
+
+373
+00:31:52.308 --> 00:32:01.850
+If coordinators are logging fewer breakages after a report launches, that is a signal to change the report, not to scold the coordinators.
+
+374
+00:32:01.850 --> 00:32:06.207
+Evidence of unintended effects is information the design needs.
+
+375
+00:32:06.207 --> 00:32:06.552
+Recap.
+
+376
+00:32:06.552 --> 00:32:09.486
+Effects can be intended, unintended or paradoxical.
+
+377
+00:32:09.486 --> 00:32:15.468
+Look for workarounds, measures that become targets, rule interactions, crowding and context differences.
+
+378
+00:32:15.468 --> 00:32:19.034
+Hold a pre-mortem before go-live, and plan a review afterward.
+
+379
+00:32:19.034 --> 00:32:21.192
+Pause the video and try this.
+
+380
+00:32:21.192 --> 00:32:22.754
+You have two minutes.
+
+381
+00:32:22.754 --> 00:32:28.780
+Name one unintended effect and one measurement you would watch to catch it early.
+
+382
+00:32:28.780 --> 00:32:32.276
+Then restart and compare your answer with mine.
+
+383
+00:34:32.276 --> 00:34:35.515
+Here is one good answer to the pause question.
+
+384
+00:34:35.515 --> 00:34:40.797
+A no-show fee may lead members to book fewer classes they are unsure about.
+
+385
+00:34:40.797 --> 00:34:47.558
+The no-show rate drops, which looks like success, but seats go empty and total attendance falls.
+
+386
+00:34:47.558 --> 00:34:55.515
+The early signals are bookings per member per week and membership cancellations, tracked beside the no-show rate.
+
+387
+00:34:55.515 --> 00:35:05.093
+Another good answer is that members cancel just before the fee window opens, so the no-show rate improves while late cancellations rise.
+
+388
+00:35:05.093 --> 00:35:12.628
+If you named either, you were thinking about how people respond to rules, which is the heart of this topic.
+
+389
+00:35:12.628 --> 00:35:15.234
+Notice something else about that fee.
+
+390
+00:35:15.234 --> 00:35:20.445
+It decides who bears the risk when plans change, the studio or the member.
+
+391
+00:35:20.445 --> 00:35:25.656
+That is a fairness question, and fairness questions are ethical questions.
+
+392
+00:35:25.656 --> 00:35:32.276
+So let's turn to ethics directly, since every feature that touches people has an ethical side.
+
+393
+00:35:32.276 --> 00:35:36.144
+Ethics is reasoning about what we owe other people.
+
+394
+00:35:36.144 --> 00:35:37.206
+Avoiding harm.
+
+395
+00:35:37.206 --> 00:35:38.950
+Treating people fairly.
+
+396
+00:35:38.950 --> 00:35:40.771
+Respecting their rights.
+
+397
+00:35:40.771 --> 00:35:41.757
+Being honest.
+
+398
+00:35:41.757 --> 00:35:44.411
+In systems work it is not abstract.
+
+399
+00:35:44.411 --> 00:35:55.712
+Every data field, report and automated rule has an ethical side, because it decides what we know about people, who can see it and what we do with it.
+
+400
+00:35:55.712 --> 00:36:07.924
+Law matters here, and privacy and employment rules vary from place to place and change over time, so checking with qualified counsel is part of any real project.
+
+401
+00:36:07.924 --> 00:36:10.502
+But law is a floor, not a ceiling.
+
+402
+00:36:10.502 --> 00:36:17.328
+A practice can be perfectly legal and still be unfair or intrusive enough to damage trust.
+
+403
+00:36:17.328 --> 00:36:26.354
+Trust is a business asset at a studio like Pulse, where members hand over their routines, their money and their bodies.
+
+404
+00:36:26.354 --> 00:36:35.304
+So an analyst needs a way to turn a vague worry into a specific question that can be raised in a requirements meeting.
+
+405
+00:36:35.304 --> 00:36:37.655
+We will build that in a moment.
+
+406
+00:36:37.655 --> 00:36:41.589
+Start with an inventory of what P B M S will hold.
+
+407
+00:36:41.589 --> 00:36:45.995
+It will know each member's identity and contact details.
+
+408
+00:36:45.995 --> 00:36:54.806
+It will know when and where they train, which reveals routines, such as the evening they always spend at Harbor.
+
+409
+00:36:54.806 --> 00:36:58.976
+It will know how often they skip classes they booked.
+
+410
+00:36:58.976 --> 00:37:05.270
+It will log which associate checked a member in, and how long the check-in took.
+
+411
+00:37:05.270 --> 00:37:08.260
+It will rank instructors by fill rate.
+
+412
+00:37:08.260 --> 00:37:15.891
+And it will hold equipment records, which are low risk for people but high value for the company.
+
+413
+00:37:15.891 --> 00:37:20.691
+One item is missing, and its absence is a good design choice.
+
+414
+00:37:20.691 --> 00:37:28.322
+Pulse keeps its existing payment gateway, and P B M S integrates with it instead of replacing it.
+
+415
+00:37:28.322 --> 00:37:32.807
+That means P B M S can avoid storing card numbers at all.
+
+416
+00:37:32.807 --> 00:37:36.426
+The safest data is the data you never collect.
+
+417
+00:37:36.426 --> 00:37:43.034
+Hold on to that principle, because the first question on the checklist builds on it.
+
+418
+00:37:43.034 --> 00:37:45.791
+Here is the checklist, six questions.
+
+419
+00:37:45.791 --> 00:37:46.536
+One, need.
+
+420
+00:37:46.536 --> 00:37:53.540
+Do we need this data or feature to meet a stated goal, or are we collecting it because we can?
+
+421
+00:37:53.540 --> 00:37:54.434
+Two, access.
+
+422
+00:37:54.434 --> 00:37:58.979
+Who can see it, and is that the smallest group that needs to?
+
+423
+00:37:58.979 --> 00:38:00.097
+Three, purpose.
+
+424
+00:38:00.097 --> 00:38:04.940
+Will it be used only for the reason we gave when we collected it?
+
+425
+00:38:04.940 --> 00:38:07.101
+Four, retention and accuracy.
+
+426
+00:38:07.101 --> 00:38:11.273
+How long do we keep it, and how can a person correct it?
+
+427
+00:38:11.273 --> 00:38:12.391
+Five, fairness.
+
+428
+00:38:12.391 --> 00:38:19.394
+Does a rule or automated decision treat groups of people differently, and can we justify that?
+
+429
+00:38:19.394 --> 00:38:20.736
+Six, transparency.
+
+430
+00:38:20.736 --> 00:38:28.037
+Could we explain the rule plainly to the person it affects, and would they accept the explanation?
+
+431
+00:38:28.037 --> 00:38:31.539
+Let's apply the first three to attendance data.
+
+432
+00:38:31.539 --> 00:38:31.912
+Need.
+
+433
+00:38:31.912 --> 00:38:41.151
+Pulse needs attendance to manage waitlists and no-shows, but does it need a minute-by-minute record of when someone arrives?
+
+434
+00:38:41.151 --> 00:38:41.672
+Access.
+
+435
+00:38:41.672 --> 00:38:49.272
+A studio manager may need totals, but does every associate need to see how often a named member skips?
+
+436
+00:38:49.272 --> 00:38:49.868
+Purpose.
+
+437
+00:38:49.868 --> 00:38:56.276
+Was this collected for scheduling, and is it quietly becoming a basis for sales calls?
+
+438
+00:38:56.276 --> 00:38:59.706
+Now a harder case for the other three questions.
+
+439
+00:38:59.706 --> 00:39:06.994
+A studio manager asks P B M S to record how many seconds each front-desk associate takes per check-in.
+
+440
+00:39:06.994 --> 00:39:08.280
+Is that unethical?
+
+441
+00:39:08.280 --> 00:39:09.566
+Not automatically.
+
+442
+00:39:09.566 --> 00:39:12.924
+The data could support fair staffing decisions.
+
+443
+00:39:12.924 --> 00:39:18.569
+If Saturday mornings need two associates instead of one, a manager should know.
+
+444
+00:39:18.569 --> 00:39:30.645
+But the same data can become surveillance, and a number like that can be used to discipline a part-time student for having a long conversation with a nervous new member.
+
+445
+00:39:30.645 --> 00:39:32.860
+So run the remaining questions.
+
+446
+00:39:32.860 --> 00:39:33.574
+Retention.
+
+447
+00:39:33.574 --> 00:39:38.576
+Do we need individual records for a year, or would weekly averages do?
+
+448
+00:39:38.576 --> 00:39:39.219
+Fairness.
+
+449
+00:39:39.219 --> 00:39:44.578
+Does the metric punish associates who help members with the most questions?
+
+450
+00:39:44.578 --> 00:39:45.507
+Transparency.
+
+451
+00:39:45.507 --> 00:39:50.580
+Will associates be told, in writing, exactly what the data is used for?
+
+452
+00:39:50.580 --> 00:39:59.369
+An honest answer might be, we collect team-level averages, we keep them ninety days, and we do not use them for discipline.
+
+453
+00:39:59.369 --> 00:40:01.655
+That is a design, not a refusal.
+
+454
+00:40:01.655 --> 00:40:03.855
+Ethics is not only about data.
+
+455
+00:40:03.855 --> 00:40:07.302
+It is also about who can use the system at all.
+
+456
+00:40:07.302 --> 00:40:12.436
+Earlier we saw smartphone-only booking favor members who live in apps.
+
+457
+00:40:12.436 --> 00:40:15.077
+Now think about who is outside that.
+
+458
+00:40:15.077 --> 00:40:18.157
+Members with older phones or limited data.
+
+459
+00:40:18.157 --> 00:40:23.291
+Members with a disability that makes a small touch screen hard to use.
+
+460
+00:40:23.291 --> 00:40:26.665
+Members who simply prefer to talk to a person.
+
+461
+00:40:26.665 --> 00:40:36.199
+If the only way to reserve a class is a recent app, those members lose a service they pay for, and nobody decided that on purpose.
+
+462
+00:40:36.199 --> 00:40:39.353
+The ethical question is fairness of access.
+
+463
+00:40:39.353 --> 00:40:41.773
+The practical answers are modest.
+
+464
+00:40:41.773 --> 00:40:45.954
+A mobile-responsive web page, so no download is required.
+
+465
+00:40:45.954 --> 00:40:50.501
+Booking at the front desk, which the console already supports.
+
+466
+00:40:50.501 --> 00:40:54.168
+Readable text and controls that work for everyone.
+
+467
+00:40:54.168 --> 00:41:02.016
+The case packet already allows an app or a mobile-responsive web experience, so the option is on the table.
+
+468
+00:41:02.016 --> 00:41:08.690
+The analyst's contribution is to ask early and write the alternative into the requirements.
+
+469
+00:41:08.690 --> 00:41:10.894
+Professional codes back this up.
+
+470
+00:41:10.894 --> 00:41:20.677
+The Association for Computing Machinery, or A C M, publishes a Code of Ethics and Professional Conduct for people who build computing systems.
+
+471
+00:41:20.677 --> 00:41:28.254
+Its principles include avoiding harm, being fair and not discriminating, respecting privacy, and being honest.
+
+472
+00:41:28.254 --> 00:41:31.492
+For an analyst, the practical duty is concrete.
+
+473
+00:41:31.492 --> 00:41:36.315
+When a requirement conflicts with those principles, raise the concern.
+
+474
+00:41:36.315 --> 00:41:37.141
+Document it.
+
+475
+00:41:37.141 --> 00:41:39.552
+Make sure the sponsor has heard it.
+
+476
+00:41:39.552 --> 00:41:41.481
+That is not insubordination.
+
+477
+00:41:41.481 --> 00:41:42.446
+It is the job.
+
+478
+00:41:42.446 --> 00:41:53.950
+Sponsors usually want to know, because a privacy problem found in design costs little, and the same problem found after a complaint or a news story costs a great deal.
+
+479
+00:41:53.950 --> 00:41:57.464
+Ethics is also not a separate phase of the project.
+
+480
+00:41:57.464 --> 00:42:01.390
+It runs through elicitation, when you decide whom to ask.
+
+481
+00:42:01.390 --> 00:42:05.042
+Through modeling, when you decide what gets recorded.
+
+482
+00:42:05.042 --> 00:42:07.659
+Through design, when you set defaults.
+
+483
+00:42:07.659 --> 00:42:11.586
+And through testing, when you check who the system fails.
+
+484
+00:42:11.586 --> 00:42:11.994
+Recap.
+
+485
+00:42:11.994 --> 00:42:14.238
+Law is a floor and not a ceiling.
+
+486
+00:42:14.238 --> 00:42:16.890
+Inventory the data a feature will hold.
+
+487
+00:42:16.890 --> 00:42:22.534
+Run the six questions: need, access, purpose, retention, fairness and transparency.
+
+488
+00:42:22.534 --> 00:42:31.034
+And when a requirement conflicts with professional principles, raise it, document it, and make sure the sponsor has heard it.
+
+489
+00:42:31.034 --> 00:42:35.473
+You will never be handed a deliverable called social informatics.
+
+490
+00:42:35.473 --> 00:42:42.370
+You will use these ideas inside the work you already do, so let's place them on the project timeline.
+
+491
+00:42:42.370 --> 00:42:49.745
+During initiation, a stakeholder analysis feeds the organizational feasibility section of the business case.
+
+492
+00:42:49.745 --> 00:42:51.657
+We build that in week three.
+
+493
+00:42:51.657 --> 00:43:02.651
+During requirements determination, you interview the groups likely to lose as carefully as the groups likely to gain, because they know where the process breaks.
+
+494
+00:43:02.651 --> 00:43:11.665
+During design, you review defaults, rules and reports for embedded values, and you run the ethics checklist on every new data field.
+
+495
+00:43:11.665 --> 00:43:19.177
+During installation, change management turns your mitigations into a plan, with training, phasing and support.
+
+496
+00:43:19.177 --> 00:43:21.226
+We cover that in week fifteen.
+
+497
+00:43:21.226 --> 00:43:25.391
+And after go-live, you look for the effects nobody predicted.
+
+498
+00:43:25.391 --> 00:43:28.669
+The same few questions come back at every stage.
+
+499
+00:43:28.669 --> 00:43:29.352
+Who gains?
+
+500
+00:43:29.352 --> 00:43:29.966
+Who pays?
+
+501
+00:43:29.966 --> 00:43:32.151
+What will people do in response?
+
+502
+00:43:32.151 --> 00:43:33.517
+What do we owe them?
+
+503
+00:43:33.517 --> 00:43:39.931
+Social informatics is usually summarized as a list of key ideas, seven in the version we use.
+
+504
+00:43:39.931 --> 00:43:41.793
+Today you met four of them.
+
+505
+00:43:41.793 --> 00:43:50.552
+One, context shapes what a technology means and does, which we saw as mutual shaping and as one system with different meanings.
+
+506
+00:43:50.552 --> 00:44:00.483
+Two, technology is not value-neutral, and its use creates winners and losers, which was the design decisions table and the stakeholder analysis.
+
+507
+00:44:00.483 --> 00:44:06.207
+Three, use has multiple and often paradoxical effects, which was the downtime loop.
+
+508
+00:44:06.207 --> 00:44:10.000
+Four, use has ethical aspects, which was the checklist.
+
+509
+00:44:10.000 --> 00:44:22.138
+There are three more, and Lecture fifteen B teaches all seven formally and ties them to the whole lifecycle, once you have seen requirements, modeling, design and installation.
+
+510
+00:44:22.138 --> 00:44:28.966
+It will feel different then, because you will have built the thing whose effects you are analyzing.
+
+511
+00:44:28.966 --> 00:44:35.178
+Here is a preview of the three you will meet later, so nothing in fifteen B ambushes you.
+
+512
+00:44:35.178 --> 00:44:38.319
+The fifth idea says systems are configurable.
+
+513
+00:44:38.319 --> 00:44:44.392
+Organizations assemble different combinations of components, so no two end up the same.
+
+514
+00:44:44.392 --> 00:44:53.047
+At Pulse that becomes real in week nine, when the company decides between building PBMS, buying a package or outsourcing it.
+
+515
+00:44:53.047 --> 00:44:56.398
+The sixth says technologies follow trajectories.
+
+516
+00:44:56.398 --> 00:45:00.726
+Products have versions, and past choices constrain later ones.
+
+517
+00:45:00.726 --> 00:45:08.753
+The ClassSpot sunset is a trajectory in action, because a vendor decision about a product tier forces Pulse's hand.
+
+518
+00:45:08.753 --> 00:45:19.712
+The seventh says design, development and use co-evolve, which is the loop from the start of this lecture, followed all the way through the life of a project.
+
+519
+00:45:19.712 --> 00:45:21.736
+You already have the picture.
+
+520
+00:45:21.736 --> 00:45:26.483
+In fifteen B we add the vocabulary and the full lifecycle around it.
+
+521
+00:45:26.483 --> 00:45:30.678
+One last point before the worked example, about spirit.
+
+522
+00:45:30.678 --> 00:45:36.934
+None of this is meant to stop projects or to make you suspicious of every feature.
+
+523
+00:45:36.934 --> 00:45:41.664
+Most real changes have losers, and a design with none is rare.
+
+524
+00:45:41.664 --> 00:45:53.412
+The goal is to make the distribution of gains and costs a conscious decision, made by people who can see it, instead of an accident discovered at go-live.
+
+525
+00:45:53.412 --> 00:46:04.931
+A good analyst helps a sponsor say, yes, instructors will carry the heaviest cost, here is how we reduce it, and here is what we are not willing to do.
+
+526
+00:46:04.931 --> 00:46:12.865
+That sentence is worth more to a project than a hundred pages of requirements that never mention people.
+
+527
+00:46:12.865 --> 00:46:21.103
+It is also what separates an analyst who documents what was asked from one who understands what will happen.
+
+528
+00:46:21.103 --> 00:46:21.570
+Recap.
+
+529
+00:46:21.570 --> 00:46:30.980
+The same questions return at every stage of a project: who gains, who pays, what will people do, and what do we owe them.
+
+530
+00:46:30.980 --> 00:46:37.435
+You have four of the seven social informatics ideas, and fifteen B brings the rest.
+
+531
+00:46:37.435 --> 00:46:43.034
+The aim is a conscious distribution of gains and costs, not zero losers.
+
+532
+00:46:43.034 --> 00:46:47.534
+Let's put the whole lecture to work on one realistic task.
+
+533
+00:46:47.534 --> 00:46:52.578
+You are the systems analyst on the Pulse Fitness P B M S project.
+
+534
+00:46:52.578 --> 00:47:01.500
+The sponsor, Renee Okafor, asks for a one-page view of the human impact of go-live before the steering group meets.
+
+535
+00:47:01.500 --> 00:47:03.672
+She does not want a lecture.
+
+536
+00:47:03.672 --> 00:47:09.569
+She wants to know who will be unhappy, why, and what you are doing about it.
+
+537
+00:47:09.569 --> 00:47:18.181
+You start from the stakeholder roster in the case packet, which gives you the groups and what each cares about.
+
+538
+00:47:18.181 --> 00:47:23.069
+Then you build a table with one row per group and four columns.
+
+539
+00:47:23.069 --> 00:47:25.164
+What the change gives them.
+
+540
+00:47:25.164 --> 00:47:26.638
+What it costs them.
+
+541
+00:47:26.638 --> 00:47:29.121
+One plausible unintended effect.
+
+542
+00:47:29.121 --> 00:47:33.466
+And a mitigation, the thing you would do about the cost.
+
+543
+00:47:33.466 --> 00:47:34.707
+Notice the plan.
+
+544
+00:47:34.707 --> 00:47:48.828
+We are using the stakeholder analysis, the unintended effects list and the mitigation tools from this lecture, in that order, on a real page that someone will use to make a decision.
+
+545
+00:47:48.828 --> 00:47:50.164
+First row, members.
+
+546
+00:47:50.164 --> 00:47:53.962
+The gain is a real waitlist and a view across studios.
+
+547
+00:47:53.962 --> 00:47:58.394
+The cost is a new app to learn and rules that are now enforced.
+
+548
+00:47:58.394 --> 00:48:01.348
+A plausible unintended effect is crowding.
+
+549
+00:48:01.348 --> 00:48:07.890
+If members can see live capacity everywhere, they may pile into the same few popular classes.
+
+550
+00:48:07.890 --> 00:48:15.698
+The mitigation is a similar class nearby suggestion, plus plain communication about the rules before they bite.
+
+551
+00:48:15.698 --> 00:48:17.386
+Second row, instructors.
+
+552
+00:48:17.386 --> 00:48:19.707
+The gain is fewer overfull rooms.
+
+553
+00:48:19.707 --> 00:48:23.646
+The cost is disrupted followings and fill-rate scrutiny.
+
+554
+00:48:23.646 --> 00:48:28.078
+Now the unintended effect, and this is the one that worries me.
+
+555
+00:48:28.078 --> 00:48:38.066
+If instructors feel the system threatens their regulars, some may steer those regulars outside the system, by private message or a side group.
+
+556
+00:48:38.066 --> 00:48:46.225
+That would erode the data PBMS depends on, and it would hurt the studio's relationship with its most loyal teachers.
+
+557
+00:48:46.225 --> 00:48:55.862
+The mitigation is to migrate each instructor's regular list at go-live, and to use fill rate with context, for coaching, not for ranking.
+
+558
+00:48:55.862 --> 00:48:58.224
+Third row, front-desk associates.
+
+559
+00:48:58.224 --> 00:49:02.231
+The gain is the end of double entry and faster check-in.
+
+560
+00:49:02.231 --> 00:49:11.249
+The cost is a new console, learned while the lobby is busy, and the staff turn over often, so that cost never fully goes away.
+
+561
+00:49:11.249 --> 00:49:14.040
+The unintended effect is speed targets.
+
+562
+00:49:14.040 --> 00:49:27.064
+Once the console logs how long each check-in takes, someone will be tempted to turn the number into a target, and associates will rush members, which is the opposite of good service.
+
+563
+00:49:27.064 --> 00:49:37.871
+The mitigation is training before go-live with a super-user on each shift, and a written statement of what the logs are used for and what they are not.
+
+564
+00:49:37.871 --> 00:49:39.875
+Fourth row, studio managers.
+
+565
+00:49:39.875 --> 00:49:43.739
+They gain cross-studio reporting and fewer complaints.
+
+566
+00:49:43.739 --> 00:49:49.894
+They pay in parallel running at go-live, and in being compared with the other studios.
+
+567
+00:49:49.894 --> 00:49:54.903
+The unintended effect is managing the dashboard instead of the studio.
+
+568
+00:49:54.903 --> 00:50:00.414
+The mitigation is to pair every number with context, and review it regularly.
+
+569
+00:50:00.414 --> 00:50:02.953
+Fifth row, the owner and corporate.
+
+570
+00:50:02.953 --> 00:50:11.515
+They gain the deadline met, a platform that can add Northside and further studios, and one view of the whole business.
+
+571
+00:50:11.515 --> 00:50:14.925
+They pay in budget pressure and in launch risk.
+
+572
+00:50:14.925 --> 00:50:23.487
+The unintended effect is over-reading rankings, treating a utilization number as if it were a judgment of performance.
+
+573
+00:50:23.487 --> 00:50:29.364
+The mitigation is to agree up front what each report may and may not be used for.
+
+574
+00:50:29.364 --> 00:50:31.758
+Last row, equipment coordinators.
+
+575
+00:50:31.758 --> 00:50:35.894
+They gain the end of the paper binder, which they wanted.
+
+576
+00:50:35.894 --> 00:50:42.642
+They pay because their work becomes visible and measured, and typing takes time from repairs.
+
+577
+00:50:42.642 --> 00:50:51.856
+The unintended effect is the downtime loop from earlier, where fewer breakages get logged if downtime is used to judge studios.
+
+578
+00:50:51.856 --> 00:51:02.522
+The mitigation is a quick mobile log form, and reporting downtime by cause, so that time spent waiting for a part is not blamed on the coordinator.
+
+579
+00:51:02.522 --> 00:51:04.119
+The table is complete.
+
+580
+00:51:04.119 --> 00:51:08.690
+Now comes the part that earns your salary, which is reading it.
+
+581
+00:51:08.690 --> 00:51:11.689
+Read the Pulse Fitness table as a whole.
+
+582
+00:51:11.689 --> 00:51:17.012
+The owner and the managers gain the most, and they hold the most power.
+
+583
+00:51:17.012 --> 00:51:23.760
+Instructors and equipment coordinators carry the most visible costs, and they hold little.
+
+584
+00:51:23.760 --> 00:51:27.659
+Members gain overall, but they have no formal voice.
+
+585
+00:51:27.659 --> 00:51:31.482
+The front desk is mixed, and also has little voice.
+
+586
+00:51:31.482 --> 00:51:36.431
+That asymmetry is the finding, and it is the sentence Renee needs.
+
+587
+00:51:36.431 --> 00:51:39.055
+It does not say the project is bad.
+
+588
+00:51:39.055 --> 00:51:44.828
+The deadline is hard, the sunset is real, and doing nothing is not an option.
+
+589
+00:51:44.828 --> 00:51:55.025
+It says the people who will decide whether the system works day to day are mostly the people who gain the least and are heard the least.
+
+590
+00:51:55.025 --> 00:52:04.247
+Systems fail at that point, quietly, through workarounds, resentment and turnover, long before a dashboard shows a problem.
+
+591
+00:52:04.247 --> 00:52:07.171
+So the recommendation has to aim there.
+
+592
+00:52:07.171 --> 00:52:14.069
+Not at everyone equally, but at the groups whose cost is heaviest and whose power is lowest.
+
+593
+00:52:14.069 --> 00:52:16.142
+So you recommend three things.
+
+594
+00:52:16.142 --> 00:52:23.330
+One, a regular-list migration for instructors, so each teacher's following moves with them into P B M S.
+
+595
+00:52:23.330 --> 00:52:31.071
+Two, a reporting policy that separates coaching from ranking, agreed with corporate before any report goes live.
+
+596
+00:52:31.071 --> 00:52:37.360
+Three, a quick mobile log form for equipment coordinators, with downtime reported by cause.
+
+597
+00:52:37.360 --> 00:52:38.880
+Can Pulse afford them?
+
+598
+00:52:38.880 --> 00:52:50.906
+The case packet's indicative budget already sets aside roughly twenty thousand dollars for training and change management, out of a three hundred ten thousand dollar ceiling.
+
+599
+00:52:50.906 --> 00:52:53.394
+You are not asking for a new budget.
+
+600
+00:52:53.394 --> 00:53:00.927
+You are asking the steering group to spend part of an existing line deliberately, on the groups that need it.
+
+601
+00:53:00.927 --> 00:53:06.802
+That is a much easier conversation than asking for rescue money after a rough launch.
+
+602
+00:53:06.802 --> 00:53:10.188
+Notice also how specific the recommendations are.
+
+603
+00:53:10.188 --> 00:53:13.022
+Each one names a group, a cost and a fix.
+
+604
+00:53:13.022 --> 00:53:19.034
+Vague advice such as improve communication gives the steering group nothing to approve.
+
+605
+00:53:19.034 --> 00:53:23.200
+Let's finish by comparing two versions of the same memo.
+
+606
+00:53:23.200 --> 00:53:29.671
+The weak version says P B M S is a net positive for Pulse, and stakeholders will adapt.
+
+607
+00:53:29.671 --> 00:53:34.952
+Every word of that might be true, and the memo is still nearly useless.
+
+608
+00:53:34.952 --> 00:53:36.290
+It hides who pays.
+
+609
+00:53:36.290 --> 00:53:38.001
+It names no mitigation.
+
+610
+00:53:38.001 --> 00:53:40.158
+It treats adaptation as free.
+
+611
+00:53:40.158 --> 00:53:46.406
+It never mentions that the system will hold attendance data and staff activity logs.
+
+612
+00:53:46.406 --> 00:53:59.422
+The strong version gives the table, states the asymmetry, recommends three fixes against an existing budget line, and records two ethical questions for the requirements phase.
+
+613
+00:53:59.422 --> 00:54:05.819
+Who can see staff activity logs and member attendance data, and how long is each kept?
+
+614
+00:54:05.819 --> 00:54:17.720
+Now the sponsor has a plain answer to who will be unhappy and what we are doing about it, and the steering group can accept the remaining losses with open eyes.
+
+615
+00:54:17.720 --> 00:54:24.414
+That is the standard to aim for in your own work, starting with today's in-class activity.
+
+616
+00:54:24.414 --> 00:54:27.731
+Five common mistakes, in three short scenes.
+
+617
+00:54:27.731 --> 00:54:31.652
+Mistake one is saying the technology is just a tool.
+
+618
+00:54:31.652 --> 00:54:39.268
+It sounds modest and responsible, and it hides every value choice in the defaults, rules and reports.
+
+619
+00:54:39.268 --> 00:54:43.189
+The fix is to name the value, and say who it favors.
+
+620
+00:54:43.189 --> 00:54:48.392
+Mistake two is letting net positive for the company end the analysis.
+
+621
+00:54:48.392 --> 00:54:51.709
+A total benefit says nothing about who pays.
+
+622
+00:54:51.709 --> 00:54:59.250
+A project can create a large gain for the owner and ask a part-time associate to carry a heavy load.
+
+623
+00:54:59.250 --> 00:55:09.580
+The fix is always asking how costs and gains are distributed, and writing the distribution into the page that reaches the decision maker.
+
+624
+00:55:09.580 --> 00:55:15.310
+If you remember only these two, you are already ahead of many project memos.
+
+625
+00:55:15.310 --> 00:55:20.599
+Mistake three is labeling a group a winner or a loser once, for everything.
+
+626
+00:55:20.599 --> 00:55:25.042
+Most groups are mixed, and the answer depends on the dimension.
+
+627
+00:55:25.042 --> 00:55:29.697
+The front desk gains effort and loses privacy in the same feature.
+
+628
+00:55:29.697 --> 00:55:34.563
+Use effort, control, visibility and standing, and write down the mix.
+
+629
+00:55:34.563 --> 00:55:38.089
+Mistake four is treating resistance as irrational.
+
+630
+00:55:38.089 --> 00:55:43.801
+When instructors push back on the new system, they are not just afraid of change.
+
+631
+00:55:43.801 --> 00:55:50.782
+They may be accurately predicting that regulars they spent years building will get harder to reach.
+
+632
+00:55:50.782 --> 00:56:00.444
+Resistance usually points at a real cost the design ignored, so interview the people who are resisting, and ask what they expect to lose.
+
+633
+00:56:00.444 --> 00:56:11.586
+They are often right about something you have not modeled yet, and they usually know exactly where the current process only works because of unwritten favors.
+
+634
+00:56:11.586 --> 00:56:19.367
+Mistake five bundles two habits that come from the same root, which is assuming that someone else will notice.
+
+635
+00:56:19.367 --> 00:56:24.885
+One habit is assuming the business case will come true and never looking back.
+
+636
+00:56:24.885 --> 00:56:37.335
+Unintended and paradoxical effects appear only in use, so plan a check after go-live, in the post-implementation review, and treat the evidence as input for changing the rules.
+
+637
+00:56:37.335 --> 00:56:44.692
+The other habit is treating ethics as someone else's job, the lawyer's or the sponsor's or the vendor's.
+
+638
+00:56:44.692 --> 00:56:47.168
+Legal review catches some problems.
+
+639
+00:56:47.168 --> 00:56:52.685
+It does not ask whether a feature is fair, or whether staff will feel watched.
+
+640
+00:56:52.685 --> 00:56:56.364
+You are in the room when the data fields are chosen.
+
+641
+00:56:56.364 --> 00:56:58.910
+That makes the first question yours.
+
+642
+00:56:58.910 --> 00:57:06.621
+Need, access, purpose, retention, fairness and transparency are a small price for being the person who asked.
+
+643
+00:57:06.621 --> 00:57:08.074
+Let's pull it together.
+
+644
+00:57:08.074 --> 00:57:10.602
+Technology and society shape each other.
+
+645
+00:57:10.602 --> 00:57:20.332
+People with goals, habits and power build systems, and those systems then change routines, relationships and control, which changes what people want next.
+
+646
+00:57:20.332 --> 00:57:24.376
+Because designs encode choices, technology is not value-neutral.
+
+647
+00:57:24.376 --> 00:57:37.836
+Waitlist rules, reports and defaults favor some groups and set back others, and PBMS will do that for Pulse members, instructors, front-desk staff, managers, the owner and equipment coordinators in different ways.
+
+648
+00:57:37.836 --> 00:57:46.745
+Most groups are mixed, so a stakeholder analysis across several dimensions, with a mitigation for the heaviest loss, is a core analyst habit.
+
+649
+00:57:46.745 --> 00:57:52.053
+Effects can be unintended or paradoxical, so hold a pre-mortem and plan a look back.
+
+650
+00:57:52.053 --> 00:58:00.394
+And data collection and automation always carry ethical questions about need, access, purpose, retention, fairness and transparency.
+
+651
+00:58:00.394 --> 00:58:03.932
+You now have four of the seven social informatics ideas.
+
+652
+00:58:03.932 --> 00:58:06.207
+Lecture fifteen B teaches all seven.
+
+653
+00:58:06.207 --> 00:58:17.250
+Next time, in Lecture three A, we move into the context of the systems development life cycle: planning, project initiation, feasibility and the business case.
+
+654
+00:58:17.250 --> 00:58:22.667
+This is where your stakeholder thinking from today gets its first formal home.
+
+655
+00:58:22.667 --> 00:58:25.931
+Feasibility is not only technical and economic.
+
+656
+00:58:25.931 --> 00:58:35.446
+It is also organizational, which asks whether the people and the setting can absorb the change, and who must carry the costs if they can.
+
+657
+00:58:35.446 --> 00:58:41.349
+A business case that counts only the company's gains will mislead the steering group.
+
+658
+00:58:41.349 --> 00:58:51.836
+Bring your stakeholder table from the activity, because you will extend it when you assess whether the Pulse Booking and Membership System is feasible.
+
+659
+00:58:51.836 --> 00:59:00.518
+Before then, try the winners and losers sorter on the lecture page, and run all four changes with and without the mitigation.
+
+660
+00:59:00.518 --> 00:59:04.060
+Then complete the in-class activity with your team.
+
+661
+00:59:04.060 --> 00:59:05.379
+See you in three A.

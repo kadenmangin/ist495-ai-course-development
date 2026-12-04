@@ -1,0 +1,2251 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:06.008
+It is Saturday morning at the Riverside studio, and the front desk is in trouble.
+
+2
+00:00:06.008 --> 00:00:09.940
+A member is holding her phone out across the counter.
+
+3
+00:00:09.940 --> 00:00:15.800
+She booked the seven o'clock cycling class yesterday, and the app confirmed it.
+
+4
+00:00:15.800 --> 00:00:22.105
+But the instructor's printed roster says the room is full, and her name is not on it.
+
+5
+00:00:22.105 --> 00:00:27.223
+Behind her, two more members are waiting with the same kind of story.
+
+6
+00:00:27.223 --> 00:00:40.797
+The associate on duty is a part-time student who started three weeks ago, and she is typing the same member details into two different systems, neither of which agrees with the other.
+
+7
+00:00:40.797 --> 00:00:42.577
+Nobody here is careless.
+
+8
+00:00:42.577 --> 00:00:45.915
+Everybody is using the tools they were given.
+
+9
+00:00:45.915 --> 00:00:50.069
+Those tools were simply never designed to work together.
+
+10
+00:00:50.069 --> 00:00:54.487
+That small scene is the reason an entire profession exists.
+
+11
+00:00:54.487 --> 00:01:02.275
+Somebody has to understand how a problem like this really works before anyone writes a line of software.
+
+12
+00:01:02.275 --> 00:01:09.464
+That somebody is the systems analyst, and learning to think like one is what this course is for.
+
+13
+00:01:09.464 --> 00:01:13.807
+Welcome to I S T four twenty, Systems Analysis and Design.
+
+14
+00:01:13.807 --> 00:01:23.317
+Over fifteen weeks you will take a company in trouble, called Pulse Fitness, and analyze and design the system that rescues it.
+
+15
+00:01:23.317 --> 00:01:24.890
+Today is orientation.
+
+16
+00:01:24.890 --> 00:01:28.484
+First we map the course and explain how it runs.
+
+17
+00:01:28.484 --> 00:01:38.069
+Then we spend the second half of the hour getting to know Pulse, because you are going to live inside its problems all semester.
+
+18
+00:01:38.069 --> 00:01:42.222
+By the end of this hour you should be able to do four things.
+
+19
+00:01:42.222 --> 00:01:51.686
+First, describe how the course is organized, including the weekly rhythm, the graded components, and the policies that shape your workload.
+
+20
+00:01:51.686 --> 00:01:59.720
+Second, compute a course grade from component scores, using the weights and the rule for dropping your lowest quizzes.
+
+21
+00:01:59.720 --> 00:02:10.478
+Third, summarize the Pulse Fitness case: the company, its three disconnected tools, the eight month deadline, and the scope and hard limits of the new system.
+
+22
+00:02:10.478 --> 00:02:22.938
+And fourth, read a case the way an analyst does, sorting each statement into fact, estimate, assumption, constraint, excluded item, or open decision, and naming the person it affects.
+
+23
+00:02:22.938 --> 00:02:25.661
+None of that needs technical background.
+
+24
+00:02:25.661 --> 00:02:31.448
+It needs careful reading, and careful reading is exactly the skill we are practicing.
+
+25
+00:02:31.448 --> 00:02:37.460
+Every information system starts as a problem that somebody can only describe roughly.
+
+26
+00:02:37.460 --> 00:02:41.420
+A front-desk associate says members keep double-booking.
+
+27
+00:02:41.420 --> 00:02:44.178
+A manager says the numbers never match.
+
+28
+00:02:44.178 --> 00:02:49.341
+An owner says the old tool is going away and something has to replace it.
+
+29
+00:02:49.341 --> 00:03:01.152
+The systems analyst turns those rough descriptions into a precise understanding that everyone shares, and then helps the team move from that understanding to a design.
+
+30
+00:03:01.152 --> 00:03:03.132
+Those two halves have names.
+
+31
+00:03:03.132 --> 00:03:06.527
+Analysis is working out what the system must do.
+
+32
+00:03:06.527 --> 00:03:09.144
+Design is deciding how it will do it.
+
+33
+00:03:09.144 --> 00:03:10.346
+Notice the order.
+
+34
+00:03:10.346 --> 00:03:18.621
+You cannot choose the how until you are sure about the what, and most failed projects got that order wrong somewhere.
+
+35
+00:03:18.621 --> 00:03:28.012
+People sometimes picture the analyst as a programmer who also talks to people, or a businessperson who also knows some database queries.
+
+36
+00:03:28.012 --> 00:03:29.600
+Neither is quite right.
+
+37
+00:03:29.600 --> 00:03:33.605
+The analyst has a skill of their own, made of three parts.
+
+38
+00:03:33.605 --> 00:03:42.444
+The first is structured investigation, which means asking the right people the right questions and noticing what they leave out.
+
+39
+00:03:42.444 --> 00:03:52.249
+The second is careful modeling, which means writing down what you learned in a form precise enough that two people cannot read it differently.
+
+40
+00:03:52.249 --> 00:04:02.814
+The third is translation in both directions, so the business hears its own needs described accurately, and the builders get instructions they can act on.
+
+41
+00:04:02.814 --> 00:04:04.264
+The job title varies.
+
+42
+00:04:04.264 --> 00:04:09.581
+You will see business analyst, product analyst, solutions analyst and others.
+
+43
+00:04:09.581 --> 00:04:13.655
+The skill travels with you under every one of those titles.
+
+44
+00:04:13.655 --> 00:04:16.917
+Here is the shape of the course as four moves.
+
+45
+00:04:16.917 --> 00:04:19.542
+The first move is to frame a project.
+
+46
+00:04:19.542 --> 00:04:30.960
+You learn what a system actually is, how technology fits into society and organizations, what a feasibility study asks, and how development methodologies differ.
+
+47
+00:04:30.960 --> 00:04:40.605
+The second move is to discover requirements, which means interviewing, observing and surveying the people who will live with the system.
+
+48
+00:04:40.605 --> 00:04:44.222
+Both of those moves happen before a single diagram.
+
+49
+00:04:44.222 --> 00:04:47.839
+The third move, modeling, is where diagrams arrive.
+
+50
+00:04:47.839 --> 00:05:00.037
+The fourth is design and delivery, where the model becomes architecture, data storage, screens, tests, and finally a system that real people use on a real Saturday morning.
+
+51
+00:05:00.037 --> 00:05:06.207
+Each move depends on the one before it, which is why the course is built the way it is.
+
+52
+00:05:06.207 --> 00:05:10.747
+When we model, we use the Unified Modeling Language, or U M L.
+
+53
+00:05:10.747 --> 00:05:13.676
+U M L is not a method and not a process.
+
+54
+00:05:13.676 --> 00:05:22.537
+It is a notation, a standard family of diagrams, and different diagrams answer different questions about the same system.
+
+55
+00:05:22.537 --> 00:05:26.711
+A use-case diagram answers who does what with the system.
+
+56
+00:05:26.711 --> 00:05:35.059
+A class diagram answers what things the system has to keep track of, such as members, bookings and class sessions.
+
+57
+00:05:35.059 --> 00:05:43.114
+Behavioral diagrams, including state machine diagrams, answer how things happen and how they change over time.
+
+58
+00:05:43.114 --> 00:05:49.191
+A booking, for example, is requested, then confirmed, and might later be cancelled.
+
+59
+00:05:49.191 --> 00:05:51.461
+No single diagram is the model.
+
+60
+00:05:51.461 --> 00:05:58.345
+The model is what the diagrams say together, and you will build all of them for Pulse Fitness.
+
+61
+00:05:58.345 --> 00:06:01.193
+One more choice shapes the whole course.
+
+62
+00:06:01.193 --> 00:06:03.757
+We take an object-oriented approach.
+
+63
+00:06:03.757 --> 00:06:15.577
+That means we describe a system as a set of collaborating things, a member, a booking, a class session, instead of as boxes of processing connected by arrows of data.
+
+64
+00:06:15.577 --> 00:06:21.060
+The practical payoff is a single vocabulary that survives the entire project.
+
+65
+00:06:21.060 --> 00:06:36.085
+The booking you discover in an interview in Week four is the same booking that appears in a class diagram in Week six, the same booking whose life you draw in Week seven, and the same booking a developer builds.
+
+66
+00:06:36.085 --> 00:06:41.853
+The anchor textbook is Systems Analysis and Design by Dennis, Wixom and Tegarden.
+
+67
+00:06:41.853 --> 00:06:50.897
+Chapter numbers shift between editions, so each lecture page lists its readings, and you should confirm them against your copy.
+
+68
+00:06:50.897 --> 00:06:51.461
+To recap.
+
+69
+00:06:51.461 --> 00:06:55.602
+A systems analyst turns rough problems into precise understanding.
+
+70
+00:06:55.602 --> 00:06:59.680
+Analysis decides what the system must do, and design decides how.
+
+71
+00:06:59.680 --> 00:07:10.345
+The course moves from framing, to discovering, to modeling, to designing and delivering, and it uses one object-oriented vocabulary and one family of diagrams throughout.
+
+72
+00:07:10.345 --> 00:07:11.773
+Now the map itself.
+
+73
+00:07:11.773 --> 00:07:15.457
+The semester has fifteen weeks, plus finals week.
+
+74
+00:07:15.457 --> 00:07:21.547
+Every week has two lectures, called A and B, so there are thirty sessions in all.
+
+75
+00:07:21.547 --> 00:07:23.125
+Week nine is special.
+
+76
+00:07:23.125 --> 00:07:34.853
+Lecture A is a midterm review, and lecture B is the exam session itself, which means twenty-nine of the thirty sessions are narrated lectures like this one.
+
+77
+00:07:34.853 --> 00:07:38.312
+I should be straight with you about something.
+
+78
+00:07:38.312 --> 00:07:44.176
+Eleven of those thirty sessions were drafted without a class deck behind them.
+
+79
+00:07:44.176 --> 00:07:56.355
+They are marked as gap-filled drafts until an instructor has reviewed them, and the badge at the top of each lecture page tells you which kind you are looking at.
+
+80
+00:07:56.355 --> 00:08:01.241
+You deserve to know how finished the material in front of you is.
+
+81
+00:08:01.241 --> 00:08:03.063
+Read the map from the top.
+
+82
+00:08:03.063 --> 00:08:06.355
+The upper band groups the weeks into movements.
+
+83
+00:08:06.355 --> 00:08:08.666
+Foundations is Weeks one and two.
+
+84
+00:08:08.666 --> 00:08:15.881
+Week one is today and next lecture: what technology and systems are, and what an information system is.
+
+85
+00:08:15.881 --> 00:08:27.368
+Week two widens the lens to society and organizations, asking why some technologies are adopted and others are not, and how technology and society shape each other.
+
+86
+00:08:27.368 --> 00:08:30.940
+Then comes Plan and discover, Weeks three and four.
+
+87
+00:08:30.940 --> 00:08:39.976
+Week three introduces the project life cycle, the work of deciding whether a project is worth doing, and the role of the analyst.
+
+88
+00:08:39.976 --> 00:08:50.483
+Week four compares development methodologies, and then turns to requirements determination, which is the craft of finding out what people really need.
+
+89
+00:08:50.483 --> 00:08:56.729
+Next is the Model movement, Weeks five through eight, and it is the heart of the course.
+
+90
+00:08:56.729 --> 00:09:04.822
+Week five finishes the requirements story and starts the use-case diagrams that show who uses the system for what.
+
+91
+00:09:04.822 --> 00:09:10.714
+Week six is class diagrams, the structure of the things your system keeps track of.
+
+92
+00:09:10.714 --> 00:09:22.284
+Week seven is behavior: activity diagrams and sequence diagrams for processes and interactions, and state machine diagrams for how one thing changes over its life.
+
+93
+00:09:22.284 --> 00:09:25.337
+Week eight starts the bridge toward design.
+
+94
+00:09:25.337 --> 00:09:35.629
+You check your models against each other, meet ideas such as layers, coupling and cohesion, and compare the options for getting the system built.
+
+95
+00:09:35.629 --> 00:09:41.379
+By the end of Week eight you will have modeled a real system from several angles.
+
+96
+00:09:41.379 --> 00:09:42.898
+Week nine stands alone.
+
+97
+00:09:42.898 --> 00:09:46.663
+It is the midterm, and it covers Weeks one through eight.
+
+98
+00:09:46.663 --> 00:09:50.626
+After that comes the Design movement, Weeks ten to thirteen.
+
+99
+00:09:50.626 --> 00:09:54.787
+Week ten is class and method design, including design patterns.
+
+100
+00:09:54.787 --> 00:09:58.618
+Week eleven is how a system stores and retrieves its data.
+
+101
+00:09:58.618 --> 00:10:05.223
+Week twelve is the human-computer interaction layer, which means screens, navigation and wireframes.
+
+102
+00:10:05.223 --> 00:10:12.951
+Week thirteen is physical architecture: where the system actually runs, in server rooms, on devices and in the cloud.
+
+103
+00:10:12.951 --> 00:10:16.121
+Build and deliver is Weeks fourteen and fifteen.
+
+104
+00:10:16.121 --> 00:10:19.159
+Week fourteen covers construction and testing.
+
+105
+00:10:19.159 --> 00:10:26.425
+Week fifteen covers installation, converting from the old system, and the human work of organizational change.
+
+106
+00:10:26.425 --> 00:10:29.793
+Finals week closes the term with a cumulative exam.
+
+107
+00:10:29.793 --> 00:10:34.135
+Below the movements, the map shows what you hand in.
+
+108
+00:10:34.135 --> 00:10:36.557
+Look at how the bars overlap.
+
+109
+00:10:36.557 --> 00:10:47.746
+A bar starts in the week an item is assigned and ends in the week it is due, so at any moment several are usually in progress at once.
+
+110
+00:10:47.746 --> 00:10:51.754
+The page has an interactive version of this map.
+
+111
+00:10:51.754 --> 00:11:00.438
+Press Find the busiest week, and the chart picks the column with the tallest stack of items in progress.
+
+112
+00:11:00.438 --> 00:11:14.633
+Click any week and you see its two lectures, what is due, what is newly assigned, whether there is a quiz, and what part of the Pulse Fitness case you will be working on.
+
+113
+00:11:14.633 --> 00:11:20.979
+You can switch labs or assignments off to see how each one changes the load.
+
+114
+00:11:20.979 --> 00:11:25.655
+I want you to use that widget to plan, not just to look.
+
+115
+00:11:25.655 --> 00:11:26.299
+To recap.
+
+116
+00:11:26.299 --> 00:11:35.737
+Fifteen weeks and finals week, two lectures each, grouped into foundations, plan and discover, model, design, and build and deliver.
+
+117
+00:11:35.737 --> 00:11:39.955
+The midterm sits in Week nine and the final in finals week.
+
+118
+00:11:39.955 --> 00:11:45.103
+Deliverables overlap, so more than one is usually in progress at a time.
+
+119
+00:11:45.103 --> 00:11:47.419
+Pause the video and try this.
+
+120
+00:11:47.419 --> 00:11:55.405
+Look at the course map and find the week with the tallest stack of labs and assignments in progress.
+
+121
+00:11:55.405 --> 00:12:02.352
+Then say which of those items are due that week and which have only just been assigned.
+
+122
+00:12:02.352 --> 00:12:03.310
+Two minutes.
+
+123
+00:14:03.310 --> 00:14:04.796
+Here is the answer.
+
+124
+00:14:04.796 --> 00:14:07.219
+Week six has the tallest stack.
+
+125
+00:14:07.219 --> 00:14:14.489
+Four items are in progress: Lab zero one, Lab zero two, Assignment three and Assignment four.
+
+126
+00:14:14.489 --> 00:14:20.274
+But only two of them are due that week, Lab zero one and Assignment three.
+
+127
+00:14:20.274 --> 00:14:26.215
+Lab zero two and Assignment four are brand new, assigned in Week six itself.
+
+128
+00:14:26.215 --> 00:14:31.452
+Now think about a student who starts each item only when it is due.
+
+129
+00:14:31.452 --> 00:14:41.302
+In Week six that student has a lab and an assignment landing at the start of class, two new items arriving, and a weekly quiz.
+
+130
+00:14:41.302 --> 00:14:52.012
+Meanwhile the student who started Assignment three back in Week five, when it was assigned, walks into Week six with most of it finished.
+
+131
+00:14:52.012 --> 00:14:54.748
+The workload on paper is identical.
+
+132
+00:14:54.748 --> 00:14:57.797
+The experience is completely different.
+
+133
+00:14:57.797 --> 00:15:00.923
+So here is the first rule of the course.
+
+134
+00:15:00.923 --> 00:15:05.379
+Work starts when an item is assigned, not when it is due.
+
+135
+00:15:05.379 --> 00:15:08.308
+Now, what does a normal week look like?
+
+136
+00:15:08.308 --> 00:15:10.786
+Each lecture arrives as a bundle.
+
+137
+00:15:10.786 --> 00:15:18.369
+There is a lecture page, which holds the full notes and is what you are reading along with right now.
+
+138
+00:15:18.369 --> 00:15:28.056
+There is a narrated video of about an hour, with a script and a transcript, so you can search it or read it instead of listening.
+
+139
+00:15:28.056 --> 00:15:42.848
+The page includes interactive diagrams you can play with, three to five check yourself questions that give instant feedback and are never graded, and a thirty minute team activity on Pulse Fitness.
+
+140
+00:15:42.848 --> 00:15:47.053
+The check yourself questions are your cheapest practice.
+
+141
+00:15:47.053 --> 00:15:53.511
+If you can answer them without scrolling back up, you are probably ready for the quiz.
+
+142
+00:15:53.511 --> 00:16:02.897
+If you cannot, the explanation under each answer tells you which section to reread, so you never have to guess where to look.
+
+143
+00:16:02.897 --> 00:16:04.181
+Quizzes come next.
+
+144
+00:16:04.181 --> 00:16:06.892
+There are thirteen, one in most weeks.
+
+145
+00:16:06.892 --> 00:16:11.957
+There is none in Week nine, the midterm week, and none in Week fifteen.
+
+146
+00:16:11.957 --> 00:16:22.801
+Each quiz has about ten questions drawn from both lectures of that week, in a mix of multiple choice, multiple answer, numeric and short answer formats.
+
+147
+00:16:22.801 --> 00:16:34.002
+Questions come in two or three variants, and the order of questions and answers is shuffled on every attempt, so the person next to you has a different quiz.
+
+148
+00:16:34.002 --> 00:16:37.570
+Everything is graded automatically in the browser.
+
+149
+00:16:37.570 --> 00:16:48.913
+Short answers are checked against keyword rules, and when the rules cannot decide, the answer is flagged for an instructor to read instead of being guessed at.
+
+150
+00:16:48.913 --> 00:16:50.982
+Quizzes cannot be taken late.
+
+151
+00:16:50.982 --> 00:16:56.190
+That sounds harsh, but it is balanced by dropping your two lowest scores.
+
+152
+00:16:56.190 --> 00:17:04.966
+Alongside the quizzes there is a weekly discussion prompt on Canvas, a short written post that counts toward participation.
+
+153
+00:17:04.966 --> 00:17:09.781
+Now labs, and I know the word Python makes some people nervous.
+
+154
+00:17:09.781 --> 00:17:11.386
+There are seven labs.
+
+155
+00:17:11.386 --> 00:17:16.890
+Lab zero zero is setup, graded credit or no credit, and due in Week one.
+
+156
+00:17:16.890 --> 00:17:27.056
+Its only job is to prove that your computer can run Python and the automatic tests, so any problem shows up now and not in Week five.
+
+157
+00:17:27.056 --> 00:17:33.323
+The other six build small tools of the kind analysts and developers genuinely use.
+
+158
+00:17:33.323 --> 00:17:48.763
+They include a use-case model validator, a class diagram checker, a state machine engine, a coupling and cohesion analyzer, a minimal data access layer over SQLite, and a form validator for a wireframe.
+
+159
+00:17:48.763 --> 00:17:51.974
+You do not need to be a strong programmer.
+
+160
+00:17:51.974 --> 00:18:03.210
+Every lab comes with starter code, an automatic grader you can run as many times as you like, and a reference solution released after the due date.
+
+161
+00:18:03.210 --> 00:18:12.000
+About seventy percent of lab points come from the tests, and thirty percent from code quality and a short write up.
+
+162
+00:18:12.000 --> 00:18:16.756
+Assignments are where the Pulse Fitness case becomes your own work.
+
+163
+00:18:16.756 --> 00:18:20.448
+There are six, and they follow the project in order.
+
+164
+00:18:20.448 --> 00:18:24.778
+Assignment one is a feasibility analysis and project charter.
+
+165
+00:18:24.778 --> 00:18:29.392
+Assignment two is a requirements determination plan and findings.
+
+166
+00:18:29.392 --> 00:18:32.019
+Assignment three is a use-case model.
+
+167
+00:18:32.019 --> 00:18:34.504
+Assignment four is a class diagram.
+
+168
+00:18:34.504 --> 00:18:38.195
+Assignment five covers architecture and data design.
+
+169
+00:18:38.195 --> 00:18:44.087
+Assignment six is a user interface design plus an installation and conversion plan.
+
+170
+00:18:44.087 --> 00:18:49.269
+Each is a short document graded against a rubric you can read in advance.
+
+171
+00:18:49.269 --> 00:18:54.310
+Because they build on each other, an early mistake does not stay small.
+
+172
+00:18:54.310 --> 00:19:02.828
+A wrong assumption in Assignment one can leak into the use cases in Assignment three and the classes in Assignment four.
+
+173
+00:19:02.828 --> 00:19:14.897
+That is realistic, because real projects work that way, and it is a good reason to read the case carefully, which is where we are heading in the second half of this hour.
+
+174
+00:19:14.897 --> 00:19:15.515
+To recap.
+
+175
+00:19:15.515 --> 00:19:21.704
+A lecture is a page, a video, interactive diagrams, ungraded practice and a team activity.
+
+176
+00:19:21.704 --> 00:19:26.036
+Quizzes are about ten shuffled questions, graded automatically.
+
+177
+00:19:26.036 --> 00:19:29.818
+Labs build small Python tools with an automatic grader.
+
+178
+00:19:29.818 --> 00:19:32.981
+Assignments follow the Pulse project in order.
+
+179
+00:19:32.981 --> 00:19:36.144
+And the rule that governs all of it is simple.
+
+180
+00:19:36.144 --> 00:19:38.069
+Start when work is assigned.
+
+181
+00:19:38.069 --> 00:19:41.140
+Let us do the arithmetic everybody wants.
+
+182
+00:19:41.140 --> 00:19:46.983
+Six components make up your grade, and the weights add to one hundred percent.
+
+183
+00:19:46.983 --> 00:19:49.306
+Weekly quizzes are ten percent.
+
+184
+00:19:49.306 --> 00:19:55.074
+Assignments are twenty five percent, about four point one seven percent each.
+
+185
+00:19:55.074 --> 00:19:57.621
+Labs are also twenty five percent.
+
+186
+00:19:57.621 --> 00:20:06.011
+Lab zero zero is worth one percent as credit or no credit, and each of the six other labs is worth four percent.
+
+187
+00:20:06.011 --> 00:20:10.730
+The midterm is fifteen percent and the final is twenty percent.
+
+188
+00:20:10.730 --> 00:20:14.775
+Participation and discussion is the last five percent.
+
+189
+00:20:14.775 --> 00:20:16.573
+Now look at the bracket.
+
+190
+00:20:16.573 --> 00:20:26.312
+Labs and assignments together are half of your grade, and they are the part where you do the work of an analyst on the Pulse case.
+
+191
+00:20:26.312 --> 00:20:30.207
+The two exams together are only thirty five percent.
+
+192
+00:20:30.207 --> 00:20:32.110
+Quizzes carry a drop rule.
+
+193
+00:20:32.110 --> 00:20:39.283
+There are thirteen, the lowest two are dropped, and the best eleven count toward that ten percent.
+
+194
+00:20:39.283 --> 00:20:46.091
+Each counted quiz is therefore worth a little under one percentage point of your final grade.
+
+195
+00:20:46.091 --> 00:20:49.604
+Treat the drop rule as insurance, not as a plan.
+
+196
+00:20:49.604 --> 00:20:52.898
+It covers one rough week and one missed week.
+
+197
+00:20:52.898 --> 00:20:59.779
+A student who skips two quizzes on purpose has spent the insurance before anything went wrong.
+
+198
+00:20:59.779 --> 00:21:08.489
+The midterm is in Week nine, lasts seventy five minutes, has about forty questions, and covers Weeks one through eight.
+
+199
+00:21:08.489 --> 00:21:22.397
+The final is in finals week, lasts a hundred and ten minutes, has about sixty questions, and is cumulative, but roughly sixty five percent of its points come from Weeks nine through fifteen.
+
+200
+00:21:22.397 --> 00:21:31.034
+You may bring one double-sided page of notes to the midterm, with no devices, and two double-sided pages to the final.
+
+201
+00:21:31.034 --> 00:21:34.804
+Participation is five percent, and it has two halves.
+
+202
+00:21:34.804 --> 00:21:36.795
+Discussion is three percent.
+
+203
+00:21:36.795 --> 00:21:42.841
+There are thirteen weekly prompts, twelve posts count, and the lowest one is dropped.
+
+204
+00:21:42.841 --> 00:21:45.188
+The in-class half is two percent.
+
+205
+00:21:45.188 --> 00:21:58.914
+Every lecture has a thirty minute team activity on Pulse Fitness, scored out of twenty five using a rubric printed right on the lecture page, so you know in advance what full credit looks like.
+
+206
+00:21:58.914 --> 00:22:00.550
+Attendance is expected.
+
+207
+00:22:00.550 --> 00:22:14.134
+Excused absences, such as illness, university travel, religious observance or a family emergency, do not count against you, and a missed activity can be made up within a week for full credit.
+
+208
+00:22:14.134 --> 00:22:21.957
+If you pile up four or more unexcused absences on days with a graded activity, the in-class portion goes down.
+
+209
+00:22:21.957 --> 00:22:25.655
+Tell your instructor ahead of time whenever you can.
+
+210
+00:22:25.655 --> 00:22:31.639
+Let me run the numbers for a made-up student so you can see the pieces combine.
+
+211
+00:22:31.639 --> 00:22:35.577
+Her best eleven quizzes average eighty five percent.
+
+212
+00:22:35.577 --> 00:22:39.894
+Ten points times point eight five gives eight and a half.
+
+213
+00:22:39.894 --> 00:22:47.695
+Her assignments average eighty eight percent, and twenty five times point eight eight gives twenty two.
+
+214
+00:22:47.695 --> 00:23:03.297
+In labs she gets full credit on Lab zero zero, one point, and averages ninety percent on the other six, which together are worth twenty four points, so twenty one point six, for twenty two point six in all.
+
+215
+00:23:03.297 --> 00:23:09.432
+Her midterm is seventy eight percent, which is eleven point seven out of fifteen.
+
+216
+00:23:09.432 --> 00:23:14.431
+Her final is eighty two percent, sixteen point four out of twenty.
+
+217
+00:23:14.431 --> 00:23:18.748
+Participation is ninety percent of five, four and a half.
+
+218
+00:23:18.748 --> 00:23:21.550
+The total is eighty five point seven.
+
+219
+00:23:21.550 --> 00:23:27.761
+On the scale, a B runs from eighty three to eighty six point nine, so that is a B.
+
+220
+00:23:27.761 --> 00:23:29.427
+Grades are not curved.
+
+221
+00:23:29.427 --> 00:23:33.517
+The instructor may adjust them upward, never downward.
+
+222
+00:23:33.517 --> 00:23:34.690
+Next, late work.
+
+223
+00:23:34.690 --> 00:23:46.712
+Assignments and labs are accepted up to seventy two hours late, and the penalty is ten percent of the score you earned for every twenty four hours or part of a day.
+
+224
+00:23:46.712 --> 00:23:52.870
+Take an assignment that earns eighty five points and is handed in thirty hours late.
+
+225
+00:23:52.870 --> 00:24:02.107
+Thirty hours crosses two of those periods, so it loses twenty percent of eighty five, which is seventeen, leaving sixty eight.
+
+226
+00:24:02.107 --> 00:24:13.762
+Past seventy two hours, submit anyway, because a late submission at the end of the term may still earn up to half credit, once, at the instructor's discretion.
+
+227
+00:24:13.762 --> 00:24:22.559
+Quizzes cannot be late at all, and exam makeups are for documented, university recognized conflicts arranged in advance.
+
+228
+00:24:22.559 --> 00:24:27.984
+If you need more time, ask at least forty eight hours before the deadline.
+
+229
+00:24:27.984 --> 00:24:34.068
+A first extension of up to seventy two hours is granted routinely, with no penalty.
+
+230
+00:24:34.068 --> 00:24:36.414
+Asking early is the whole trick.
+
+231
+00:24:36.414 --> 00:24:40.253
+Now academic integrity and artificial intelligence.
+
+232
+00:24:40.253 --> 00:24:45.372
+Assignments and exams are individual work unless they say otherwise.
+
+233
+00:24:45.372 --> 00:24:57.417
+You may talk through the approach to a lab with a classmate, but the code and the write up you submit must be your own, and you must never share solution files.
+
+234
+00:24:57.417 --> 00:25:03.063
+Generative A I tools are allowed on labs and assignments, with attribution.
+
+235
+00:25:03.063 --> 00:25:11.644
+Attribution means a short A I use note that says which tool you used, what you asked it for, and what you changed.
+
+236
+00:25:11.644 --> 00:25:14.731
+They are not allowed on quizzes or exams.
+
+237
+00:25:14.731 --> 00:25:17.667
+And here is the line that matters most.
+
+238
+00:25:17.667 --> 00:25:21.205
+You are responsible for everything you hand in.
+
+239
+00:25:21.205 --> 00:25:31.593
+If a tool produces a diagram or an answer you cannot explain in your own words, that is treated as an integrity problem, not as a defense.
+
+240
+00:25:31.593 --> 00:25:34.831
+The reason is professional, not suspicious.
+
+241
+00:25:34.831 --> 00:25:40.552
+An analyst who cannot explain a model cannot defend it in front of a client.
+
+242
+00:25:40.552 --> 00:25:43.371
+Last in this section, time and support.
+
+243
+00:25:43.371 --> 00:25:56.455
+A three credit course expects about nine hours a week in total, roughly two and a half in class and six and a half outside it, on reading, quizzes, labs, assignments and discussion.
+
+244
+00:25:56.455 --> 00:26:02.383
+Weeks with a major deliverable run higher, and now you know which weeks those are.
+
+245
+00:26:02.383 --> 00:26:11.275
+Email is the main channel, with a reply within one business day, Monday to Friday, and the course code in the subject line.
+
+246
+00:26:11.275 --> 00:26:20.889
+If you want a grade reviewed, wait twenty four hours after it posts, then email within a week saying exactly what you want looked at.
+
+247
+00:26:20.889 --> 00:26:31.660
+Accommodations go through Student Disability Resources, and the sooner you share your letter, the better, because accommodations are not retroactive.
+
+248
+00:26:31.660 --> 00:26:36.648
+If life gets hard, deadlines can be adjusted for genuine emergencies.
+
+249
+00:26:36.648 --> 00:26:40.552
+Tell your instructor as much or as little as you like.
+
+250
+00:26:40.552 --> 00:26:41.210
+To recap.
+
+251
+00:26:41.210 --> 00:26:45.307
+Six components, with labs and assignments carrying half.
+
+252
+00:26:45.307 --> 00:26:51.380
+The best eleven of thirteen quizzes count, and participation has its own drop rule.
+
+253
+00:26:51.380 --> 00:26:55.404
+Late work loses ten percent a day for up to three days.
+
+254
+00:26:55.404 --> 00:27:01.476
+A I is allowed with attribution on labs and assignments, never on quizzes or exams.
+
+255
+00:27:01.476 --> 00:27:05.793
+And the syllabus is the authority if anything here differs.
+
+256
+00:27:05.793 --> 00:27:09.332
+Now meet the company you will spend the term with.
+
+257
+00:27:09.332 --> 00:27:20.020
+Pulse Fitness is a boutique fitness studio chain founded in 2014, with four locations in a mid-size metro area: Riverside, Uptown, Harbor and Eastgate.
+
+258
+00:27:20.020 --> 00:27:26.886
+It has roughly nine thousand active members, about two thousand to twenty six hundred per studio.
+
+259
+00:27:26.886 --> 00:27:29.646
+Members do three kinds of things there.
+
+260
+00:27:29.646 --> 00:27:36.583
+They take group classes, in yoga, cycling, high-intensity interval training, strength and Pilates.
+
+261
+00:27:36.583 --> 00:27:38.564
+They book personal training.
+
+262
+00:27:38.564 --> 00:27:41.042
+And they use open equipment access.
+
+263
+00:27:41.042 --> 00:27:57.109
+A fifth studio, Northside, is planned to open in about ten months, and that fact will quietly shape a lot of later decisions, because a system that works for four studios but needs a rebuild to add a fifth is not a good system.
+
+264
+00:27:57.109 --> 00:27:58.171
+One more point.
+
+265
+00:27:58.171 --> 00:28:04.966
+Pulse is fictional, invented for this course, so any resemblance to a real chain is coincidence.
+
+266
+00:28:04.966 --> 00:28:07.315
+Let us put numbers on the operation.
+
+267
+00:28:07.315 --> 00:28:12.927
+Each studio runs about forty group classes a week, with an average capacity of twenty.
+
+268
+00:28:12.927 --> 00:28:17.300
+Across four studios that is about one hundred sixty classes a week.
+
+269
+00:28:17.300 --> 00:28:39.749
+On the staffing side there are roughly twenty front-desk associates, about thirty five instructors, mostly part-time or contract, about twelve personal trainers, four equipment and facilities coordinators, one per studio, four studio managers, and a small corporate team of an owner and general manager, two operations staff and one bookkeeper.
+
+270
+00:28:39.749 --> 00:28:47.710
+Front-desk check-ins run about one hundred eighty per studio on a typical weekday and about two hundred fifty at weekends.
+
+271
+00:28:47.710 --> 00:29:00.828
+Do the multiplication on that weekday figure and you get roughly seven hundred twenty check-ins across the chain, handled mostly by part-time students, using whatever the software lets them do quickly.
+
+272
+00:29:00.828 --> 00:29:03.457
+The numbers are only half the picture.
+
+273
+00:29:03.457 --> 00:29:05.741
+The culture matters just as much.
+
+274
+00:29:05.741 --> 00:29:12.245
+Instructors are loyal to the Pulse brand, but skeptical of anything called corporate software.
+
+275
+00:29:12.245 --> 00:29:21.656
+Several have built personal followings on the current consumer booking app, so they worry that a new system will disrupt their regulars.
+
+276
+00:29:21.656 --> 00:29:32.796
+Front-desk associates are mostly part-time college students, so turnover is high, and they need software they can learn within a shift, not in a training course.
+
+277
+00:29:32.796 --> 00:29:41.446
+Studio managers want visibility that corporate cannot give them today, and corporate wants one picture of the whole business.
+
+278
+00:29:41.446 --> 00:29:43.314
+Why spend a minute on this?
+
+279
+00:29:43.314 --> 00:29:47.881
+Because every one of those attitudes is a requirement in disguise.
+
+280
+00:29:47.881 --> 00:29:53.693
+If instructors will not use the schedule view, it does not matter how elegant it is.
+
+281
+00:29:53.693 --> 00:29:59.229
+If the front desk cannot learn check-in quickly, lines form on Saturday morning.
+
+282
+00:29:59.229 --> 00:30:02.897
+An analyst who only reads the numbers will miss that.
+
+283
+00:30:02.897 --> 00:30:05.054
+Now the heart of the problem.
+
+284
+00:30:05.054 --> 00:30:09.815
+Pulse runs on three tools, and none of them talks to the others.
+
+285
+00:30:09.815 --> 00:30:15.693
+Membership billing runs on FitBill, a package built mainly for taking payments.
+
+286
+00:30:15.693 --> 00:30:24.694
+Class booking runs on ClassSpot, a consumer scheduling app that was never designed for a business with several locations.
+
+287
+00:30:24.694 --> 00:30:33.175
+And equipment condition lives in a paper binder at each studio, plus a spreadsheet that gets updated now and then.
+
+288
+00:30:33.175 --> 00:30:36.374
+Look at what that means for the front desk.
+
+289
+00:30:36.374 --> 00:30:47.980
+When someone joins, the associate keys the member's details into one system, and then keys the same details into another, because nothing passes them along.
+
+290
+00:30:47.980 --> 00:31:00.255
+Every duplicate entry is a chance for a typo, and every typo is a chance for the kind of mismatch we saw at the start, where the app said yes and the roster said no.
+
+291
+00:31:00.255 --> 00:31:06.207
+Three tools, no connections, and a human being acting as the cable between them.
+
+292
+00:31:06.207 --> 00:31:08.834
+Here is the part with a clock on it.
+
+293
+00:31:08.834 --> 00:31:13.722
+ClassSpot is discontinuing its small business tier in eight months.
+
+294
+00:31:13.722 --> 00:31:20.362
+After that date, Pulse has no booking system unless it has already moved to something else.
+
+295
+00:31:20.362 --> 00:31:23.062
+Even before then the tool is hurting.
+
+296
+00:31:23.062 --> 00:31:38.311
+It has no real waitlist and no view across studios, so members double-book, popular classes silently overfill, and the front desk fields an estimated one hundred fifty or more complaints a month about booking.
+
+297
+00:31:38.311 --> 00:31:47.870
+The class no-show rate is about twelve percent, and part of the reason is that there is no reliable cancellation and waitlist flow.
+
+298
+00:31:47.870 --> 00:31:57.939
+If a member cannot easily release a place, and the next person cannot easily take it, a seat sits empty while someone else is turned away.
+
+299
+00:31:57.939 --> 00:32:00.639
+Notice the words estimated and about.
+
+300
+00:32:00.639 --> 00:32:05.089
+The case itself is telling you these numbers are approximate.
+
+301
+00:32:05.089 --> 00:32:07.862
+We will come back to why that matters.
+
+302
+00:32:07.862 --> 00:32:10.522
+Two more pressures complete the picture.
+
+303
+00:32:10.522 --> 00:32:11.652
+First, equipment.
+
+304
+00:32:11.652 --> 00:32:17.836
+Each studio keeps equipment condition in that binder and an occasionally updated spreadsheet.
+
+305
+00:32:17.836 --> 00:32:28.940
+Corporate cannot see what is broken, what is under warranty, or what needs replacing across the chain, and members sometimes discover a broken machine before staff do.
+
+306
+00:32:28.940 --> 00:32:40.843
+There are about thirty five major items per studio, treadmills, bikes, racks, benches and specialty machines, so about one hundred forty across four studios, all tracked on paper.
+
+307
+00:32:40.843 --> 00:32:41.840
+Second, growth.
+
+308
+00:32:41.840 --> 00:32:51.947
+The Northside studio cannot sensibly launch on this patchwork, and corporate wants one system that can scale to a fifth and eventually a sixth location.
+
+309
+00:32:51.947 --> 00:32:55.471
+So the project is not only fixing today's complaints.
+
+310
+00:32:55.471 --> 00:33:01.655
+It is also clearing the road for expansion, and that will turn out to be a design constraint.
+
+311
+00:33:01.655 --> 00:33:02.249
+To recap.
+
+312
+00:33:02.249 --> 00:33:08.184
+Pulse Fitness has four studios, about nine thousand members and a fifth studio on the way.
+
+313
+00:33:08.184 --> 00:33:12.141
+Its people hold attitudes that act like hidden requirements.
+
+314
+00:33:12.141 --> 00:33:16.296
+Billing, booking and equipment run on three disconnected tools.
+
+315
+00:33:16.296 --> 00:33:22.759
+ClassSpot's small business tier ends in eight months, and complaints and no-shows show the strain.
+
+316
+00:33:22.759 --> 00:33:26.041
+Now to the project at the center of the case.
+
+317
+00:33:26.041 --> 00:33:33.407
+The company has launched the Pulse Booking and Membership System project, which we will call P B M S.
+
+318
+00:33:33.407 --> 00:33:42.815
+The sponsor, the person who champions the project and holds authority to fund it, is Renee Okafor, the owner and general manager.
+
+319
+00:33:42.815 --> 00:33:49.962
+She wants the ClassSpot deadline hit and members retained, and she is watching the budget closely.
+
+320
+00:33:49.962 --> 00:33:55.359
+You occupy the role of systems analyst and project lead, reporting to her.
+
+321
+00:33:55.359 --> 00:34:07.174
+Around the project sits a steering group made of the four studio managers, the corporate operations lead and, once one is chosen, a vendor or development partner.
+
+322
+00:34:07.174 --> 00:34:09.653
+That is how real engagements look.
+
+323
+00:34:09.653 --> 00:34:12.789
+You are not working for an abstract client.
+
+324
+00:34:12.789 --> 00:34:21.103
+You answer to a specific sponsor, you depend on specific managers, and you must earn the trust of specific people.
+
+325
+00:34:21.103 --> 00:34:23.004
+What will P B M S actually be?
+
+326
+00:34:23.004 --> 00:34:27.374
+The case describes a single integrated system with five capabilities.
+
+327
+00:34:27.374 --> 00:34:29.591
+The first is membership management.
+
+328
+00:34:29.591 --> 00:34:37.699
+That covers signing up, changing plans among Basic, Premium and Elite, freezing and cancelling memberships, and renewal billing.
+
+329
+00:34:37.699 --> 00:34:45.680
+Pulse does not want to rebuild payment processing, so billing processing integrates with its existing payment gateway instead.
+
+330
+00:34:45.680 --> 00:34:48.403
+The second is class scheduling and booking.
+
+331
+00:34:48.403 --> 00:34:56.068
+Members get a booking experience, an app or a mobile friendly website, with real waitlists and visibility across studios.
+
+332
+00:34:56.068 --> 00:34:59.615
+Instructors and managers get a schedule management view.
+
+333
+00:34:59.615 --> 00:35:02.655
+Notice how directly this answers the complaints.
+
+334
+00:35:02.655 --> 00:35:11.586
+Double booking, silent overfilling and the missing waitlist are the problems members live with today, and this capability exists to fix them.
+
+335
+00:35:11.586 --> 00:35:15.235
+The third capability is a front-desk check-in console.
+
+336
+00:35:15.235 --> 00:35:24.088
+It has to support fast check-in against a member's booking, walk-ins who did not book, and check-in for personal training sessions.
+
+337
+00:35:24.088 --> 00:35:29.224
+Fast is the keyword, because of those seven hundred or so weekday check-ins.
+
+338
+00:35:29.224 --> 00:35:31.454
+The fourth is equipment tracking.
+
+339
+00:35:31.454 --> 00:35:40.104
+Each studio gets an inventory of its major equipment, with condition status and maintenance history, replacing the paper binder.
+
+340
+00:35:40.104 --> 00:35:47.740
+The fifth is reporting, so corporate can see cross-studio class fill rates, no-show rates and equipment downtime.
+
+341
+00:35:47.740 --> 00:35:50.646
+Put the five together and notice something.
+
+342
+00:35:50.646 --> 00:35:52.674
+They are one system, not five.
+
+343
+00:35:52.674 --> 00:35:59.431
+A booking needs a member and a membership to check against, and a cycling class needs working bikes.
+
+344
+00:35:59.431 --> 00:36:08.690
+That is exactly why three disconnected tools are the problem, and why the answer is one integrated system with one shared set of records.
+
+345
+00:36:08.690 --> 00:36:12.269
+Equally important is what the system will not do.
+
+346
+00:36:12.269 --> 00:36:13.803
+The case is explicit.
+
+347
+00:36:13.803 --> 00:36:33.819
+Out of scope are rebuilding payment and card processing, because Pulse keeps its existing gateway, a public marketing website, a loyalty or rewards points program, support for franchises or multiple owners, since Pulse has a single owner, and nutrition or wellness tracking.
+
+348
+00:36:33.819 --> 00:36:39.079
+These might return in a future phase, but they are not part of this one.
+
+349
+00:36:39.079 --> 00:36:41.709
+Why write down what is not included?
+
+350
+00:36:41.709 --> 00:36:45.288
+Because scope creep rarely arrives as a bad idea.
+
+351
+00:36:45.288 --> 00:36:48.503
+It arrives as a good idea at the wrong time.
+
+352
+00:36:48.503 --> 00:36:51.059
+A rewards program sounds wonderful.
+
+353
+00:36:51.059 --> 00:36:56.392
+But every feature competes for the same eight months and the same budget.
+
+354
+00:36:56.392 --> 00:37:10.345
+An explicit exclusion list gives you something to point at when a well meaning stakeholder asks for one more thing, and it lets you answer politely that the idea is logged for a future phase.
+
+355
+00:37:10.345 --> 00:37:11.815
+Now the constraints.
+
+356
+00:37:11.815 --> 00:37:14.975
+A constraint is a limit you did not choose.
+
+357
+00:37:14.975 --> 00:37:16.446
+The case gives four.
+
+358
+00:37:16.446 --> 00:37:27.397
+One, booking must be live at every studio before ClassSpot's small business tier ends, eight months after project start, and this date does not move.
+
+359
+00:37:27.397 --> 00:37:33.204
+Two, the one time project budget ceiling is three hundred ten thousand dollars.
+
+360
+00:37:33.204 --> 00:37:39.893
+Ongoing hosting and subscription costs are a separate operating line, outside that ceiling.
+
+361
+00:37:39.893 --> 00:37:44.965
+Three, there must be no disruption to active bookings during go-live.
+
+362
+00:37:44.965 --> 00:37:52.976
+Members must not lose reservations, so the switch must be phased or run in parallel, not flipped all at once.
+
+363
+00:37:52.976 --> 00:37:59.298
+Four, the design must be able to add Northside, and later studios, without a redesign.
+
+364
+00:37:59.298 --> 00:38:02.385
+Notice how different these are from goals.
+
+365
+00:38:02.385 --> 00:38:06.207
+A goal such as fewer complaints can be argued about.
+
+366
+00:38:06.207 --> 00:38:09.735
+A constraint is a test every proposal must pass.
+
+367
+00:38:09.735 --> 00:38:15.395
+An idea that fails one of these four is not a smaller version of a good idea.
+
+368
+00:38:15.395 --> 00:38:17.379
+It is simply not an option.
+
+369
+00:38:17.379 --> 00:38:21.741
+Alongside the constraints are assumptions, and they are different.
+
+370
+00:38:21.741 --> 00:38:28.151
+An assumption is something the team treats as true in order to plan, without having confirmed it.
+
+371
+00:38:28.151 --> 00:38:29.605
+The packet lists four.
+
+372
+00:38:29.605 --> 00:38:38.394
+The existing payment gateway, assume a Stripe like provider, has a usable programming interface, so the new system can connect to it.
+
+373
+00:38:38.394 --> 00:38:49.165
+Front-desk and instructor staff have basic computer literacy but limited patience for complex software, so training time is a real constraint, not an afterthought.
+
+374
+00:38:49.165 --> 00:38:57.888
+Corporate has not yet decided whether to build custom software, buy a package, or outsource, and that choice belongs to later weeks.
+
+375
+00:38:57.888 --> 00:39:07.867
+And Wi-Fi exists at every studio but was not built for a business critical system, so the architecture should not assume enterprise grade connectivity.
+
+376
+00:39:07.867 --> 00:39:09.056
+Each carries risk.
+
+377
+00:39:09.056 --> 00:39:13.484
+If the gateway has no usable interface, a whole capability changes.
+
+378
+00:39:13.484 --> 00:39:19.034
+Good analysts write assumptions down precisely so that someone can check them early.
+
+379
+00:39:19.034 --> 00:39:24.231
+The case also gives an indicative cost picture that adds up to the ceiling.
+
+380
+00:39:24.231 --> 00:39:28.250
+Analysis and design effort is fifty five thousand dollars.
+
+381
+00:39:28.250 --> 00:39:32.130
+The core build or license is one hundred forty thousand.
+
+382
+00:39:32.130 --> 00:39:34.486
+Data migration is thirty thousand.
+
+383
+00:39:34.486 --> 00:39:39.890
+Front-desk hardware, tablets or kiosks for four studios, is eighteen thousand.
+
+384
+00:39:39.890 --> 00:39:43.632
+Testing and quality assurance is twenty five thousand.
+
+385
+00:39:43.632 --> 00:39:47.096
+Training and change management is twenty thousand.
+
+386
+00:39:47.096 --> 00:39:51.115
+Project management and contingency is twenty two thousand.
+
+387
+00:39:51.115 --> 00:39:56.935
+Add those up and you reach three hundred ten thousand dollars, right at the ceiling.
+
+388
+00:39:56.935 --> 00:39:58.529
+That is worth noticing.
+
+389
+00:39:58.529 --> 00:40:04.211
+The only cushion is the contingency, and it shares a line with project management.
+
+390
+00:40:04.211 --> 00:40:13.980
+A plan that lands exactly on its ceiling has no slack, so any estimate that turns out too low has to be paid for by squeezing something else.
+
+391
+00:40:13.980 --> 00:40:18.207
+You will examine this picture more closely in Assignment one.
+
+392
+00:40:18.207 --> 00:40:22.379
+The packet also gives a timeline, and note the word indicative.
+
+393
+00:40:22.379 --> 00:40:23.770
+It is not a schedule.
+
+394
+00:40:23.770 --> 00:40:27.876
+Months one and two cover initiation, feasibility and planning.
+
+395
+00:40:27.876 --> 00:40:31.717
+Requirements determination runs through about month three.
+
+396
+00:40:31.717 --> 00:40:40.260
+Analysis, where you build the models, comes next, and around month four comes the decision on whether to build, buy or outsource.
+
+397
+00:40:40.260 --> 00:40:52.379
+Architecture, data and interface design follow, construction and testing overlap them, and installation and conversion, studio by studio, finish at month eight, which is the deadline.
+
+398
+00:40:52.379 --> 00:40:53.836
+Here is the neat part.
+
+399
+00:40:53.836 --> 00:40:56.286
+Your semester follows the same order.
+
+400
+00:40:56.286 --> 00:40:59.796
+Feasibility and the charter are Weeks three and four.
+
+401
+00:40:59.796 --> 00:41:02.247
+Requirements are Weeks four and five.
+
+402
+00:41:02.247 --> 00:41:07.346
+The models fill Weeks five through eight, with design strategy in Week eight.
+
+403
+00:41:07.346 --> 00:41:13.439
+Design is Weeks ten to thirteen, testing is Week fourteen, and installation is Week fifteen.
+
+404
+00:41:13.439 --> 00:41:18.207
+In effect the course compresses eight project months into fifteen weeks.
+
+405
+00:41:18.207 --> 00:41:18.839
+To recap.
+
+406
+00:41:18.839 --> 00:41:25.163
+P B M S is one integrated system with five capabilities, and a written list of exclusions.
+
+407
+00:41:25.163 --> 00:41:34.157
+Four hard constraints act as tests every proposal must pass: the deadline, the budget, no lost bookings, and room for Northside.
+
+408
+00:41:34.157 --> 00:41:35.984
+Assumptions are different.
+
+409
+00:41:35.984 --> 00:41:40.552
+They are believed, not imposed, and they should be checked early.
+
+410
+00:41:40.552 --> 00:41:42.751
+Pause the video and try this.
+
+411
+00:41:42.751 --> 00:41:45.026
+A vendor proposes four things.
+
+412
+00:41:45.026 --> 00:41:48.136
+Go live at all four studios in month ten.
+
+413
+00:41:48.136 --> 00:41:52.307
+A one time cost of two hundred eighty thousand dollars.
+
+414
+00:41:52.307 --> 00:41:55.947
+Switching every studio over in a single weekend.
+
+415
+00:41:55.947 --> 00:41:59.815
+And a design that needs a rebuild to add Northside.
+
+416
+00:41:59.815 --> 00:42:03.228
+Check each against the four hard constraints.
+
+417
+00:42:03.228 --> 00:42:04.138
+Two minutes.
+
+418
+00:44:04.138 --> 00:44:08.214
+Let us check the proposal against the four constraints.
+
+419
+00:44:08.214 --> 00:44:11.475
+Going live in month ten fails the first one.
+
+420
+00:44:11.475 --> 00:44:20.517
+The ClassSpot tier ends in month eight, so for two months Pulse would have no booking system, and that date does not move.
+
+421
+00:44:20.517 --> 00:44:31.411
+A one time cost of two hundred eighty thousand dollars passes the budget test, because it sits under the three hundred ten thousand dollar ceiling.
+
+422
+00:44:31.411 --> 00:44:44.381
+Switching every studio in a single weekend fails the third constraint, because a one step flip risks losing reservations, and the case demands a phased or parallel conversion.
+
+423
+00:44:44.381 --> 00:44:49.420
+And a design that needs a rebuild to add Northside fails the fourth.
+
+424
+00:44:49.420 --> 00:44:54.608
+So three of the four points fail, and the one that passes is the cost.
+
+425
+00:44:54.608 --> 00:44:56.461
+Notice what you just did.
+
+426
+00:44:56.461 --> 00:45:01.130
+You judged a proposal by testing it against labeled statements.
+
+427
+00:45:01.130 --> 00:45:08.690
+That only works if the statements are labeled correctly, which brings us to the last skill of the day.
+
+428
+00:45:08.690 --> 00:45:16.948
+An analyst reads a case as a mixture of different kinds of statement, and each kind deserves different treatment.
+
+429
+00:45:16.948 --> 00:45:20.968
+There are six labels, and we will take three at a time.
+
+430
+00:45:20.968 --> 00:45:24.110
+A fact is verifiable and stated as certain.
+
+431
+00:45:24.110 --> 00:45:29.153
+Pulse has four studios, named Riverside, Uptown, Harbor and Eastgate.
+
+432
+00:45:29.153 --> 00:45:30.834
+You use facts directly.
+
+433
+00:45:30.834 --> 00:45:37.850
+An estimate is an approximate figure, usually flagged by words like about, roughly or estimated.
+
+434
+00:45:37.850 --> 00:45:42.673
+About thirty five major equipment items per studio is an estimate.
+
+435
+00:45:42.673 --> 00:45:50.274
+You can reason with it, but you carry its uncertainty along, and you never quote it as if it were exact.
+
+436
+00:45:50.274 --> 00:45:55.536
+An assumption is something believed true for planning but not confirmed.
+
+437
+00:45:55.536 --> 00:46:02.040
+Studio Wi-Fi being basic, and not built for a business critical system, is an assumption.
+
+438
+00:46:02.040 --> 00:46:07.448
+You record it, you test it early, and you note what breaks if it is wrong.
+
+439
+00:46:07.448 --> 00:46:10.980
+A constraint is a limit imposed on the project.
+
+440
+00:46:10.980 --> 00:46:18.720
+Adding Northside without a redesign is a constraint, and you treat it as a requirement on the solution.
+
+441
+00:46:18.720 --> 00:46:22.327
+Something out of scope is deliberately excluded.
+
+442
+00:46:22.327 --> 00:46:25.935
+Nutrition and wellness tracking is out of scope.
+
+443
+00:46:25.935 --> 00:46:30.819
+You do not design for it, and you log requests for a later phase.
+
+444
+00:46:30.819 --> 00:46:34.802
+And an open decision is a choice nobody has made yet.
+
+445
+00:46:34.802 --> 00:46:44.271
+Which vendor or development partner will do the work is an open decision, and your job is to find out who decides and by when.
+
+446
+00:46:44.271 --> 00:46:45.698
+One honest warning.
+
+447
+00:46:45.698 --> 00:46:49.456
+The packet does not label every statement for you.
+
+448
+00:46:49.456 --> 00:46:59.150
+It files some open decisions under assumptions, and some numbers appear without a hedge even though they are plainly approximate.
+
+449
+00:46:59.150 --> 00:47:04.335
+Labeling is a judgment you make, and you must be ready to explain it.
+
+450
+00:47:04.335 --> 00:47:12.000
+Two analysts may label a borderline statement differently, and that is fine if each can give a reason.
+
+451
+00:47:12.000 --> 00:47:14.889
+Stakeholders deserve the same discipline.
+
+452
+00:47:14.889 --> 00:47:19.327
+A simple way to start is to ask two questions about each group.
+
+453
+00:47:19.327 --> 00:47:21.934
+How much does the system affect them?
+
+454
+00:47:21.934 --> 00:47:23.132
+That is interest.
+
+455
+00:47:23.132 --> 00:47:25.950
+And how much can they shape or block it?
+
+456
+00:47:25.950 --> 00:47:26.936
+That is power.
+
+457
+00:47:26.936 --> 00:47:28.909
+The sponsor is high on both.
+
+458
+00:47:28.909 --> 00:47:34.897
+Members have high interest and almost no formal power, but they vote with their feet.
+
+459
+00:47:34.897 --> 00:47:39.688
+If the booking experience gets worse, they cancel their memberships.
+
+460
+00:47:39.688 --> 00:47:52.792
+Front-desk associates also have high interest and low formal power, yet they use the check-in console constantly, so their experience decides whether the system works on a busy Saturday.
+
+461
+00:47:52.792 --> 00:48:01.528
+Instructors have moderate formal power and strong informal influence, because their followings are part of why members come.
+
+462
+00:48:01.528 --> 00:48:07.728
+The payment gateway provider has little interest in the project, but it is a dependency.
+
+463
+00:48:07.728 --> 00:48:14.069
+We will refine this roster in Assignments one and two, and in Week two's look at adoption.
+
+464
+00:48:14.069 --> 00:48:14.683
+To recap.
+
+465
+00:48:14.683 --> 00:48:21.232
+Six labels sort a case: fact, estimate, assumption, constraint, out of scope, and open decision.
+
+466
+00:48:21.232 --> 00:48:24.234
+The label decides how you treat a statement.
+
+467
+00:48:24.234 --> 00:48:33.103
+Stakeholders are sorted by interest and power, and the quiet ones with little formal power often decide whether a system succeeds.
+
+468
+00:48:33.103 --> 00:48:35.259
+Time for the worked example.
+
+469
+00:48:35.259 --> 00:48:44.572
+The task is to turn the case packet's numbers into a first, quantified problem statement, labeling every number honestly.
+
+470
+00:48:44.572 --> 00:48:46.112
+We start with seats.
+
+471
+00:48:46.112 --> 00:48:56.657
+The packet says each studio runs about forty group classes a week, and there are four studios, so about one hundred sixty classes a week.
+
+472
+00:48:56.657 --> 00:48:58.735
+Average capacity is twenty.
+
+473
+00:48:58.735 --> 00:49:04.970
+One hundred sixty times twenty is three thousand two hundred class places a week.
+
+474
+00:49:04.970 --> 00:49:07.356
+Now stop and label that number.
+
+475
+00:49:07.356 --> 00:49:10.589
+The packet never says every class is full.
+
+476
+00:49:10.589 --> 00:49:15.669
+I am assuming it, just for this exercise, to get a feel for scale.
+
+477
+00:49:15.669 --> 00:49:22.289
+So three thousand two hundred is not a fact, and not even an estimate from the packet.
+
+478
+00:49:22.289 --> 00:49:29.217
+It is a derived figure that rests on an assumption, and I will say so every time I use it.
+
+479
+00:49:29.217 --> 00:49:34.759
+That one sentence of honesty is what separates an analysis from a guess.
+
+480
+00:49:34.759 --> 00:49:35.851
+Next, no-shows.
+
+481
+00:49:35.851 --> 00:49:40.514
+The packet gives a current no-show rate of about twelve percent.
+
+482
+00:49:40.514 --> 00:49:45.906
+Twelve percent of three thousand two hundred is three hundred eighty four.
+
+483
+00:49:45.906 --> 00:49:52.463
+So under our assumption, roughly three hundred eighty four booked places a week go unused.
+
+484
+00:49:52.463 --> 00:50:01.497
+The packet also gives an industry typical target of six to eight percent for a system with a working waitlist and reminders.
+
+485
+00:50:01.497 --> 00:50:06.452
+Six percent of three thousand two hundred is one hundred ninety two.
+
+486
+00:50:06.452 --> 00:50:09.293
+Eight percent is two hundred fifty six.
+
+487
+00:50:09.293 --> 00:50:21.897
+So moving from twelve percent into that target range would mean between one hundred ninety two and two hundred fifty six unused places, instead of three hundred eighty four.
+
+488
+00:50:21.897 --> 00:50:30.859
+That frees between one hundred twenty eight and one hundred ninety two places a week for members who today cannot get them.
+
+489
+00:50:30.859 --> 00:50:35.157
+Notice that we gave a range, because the target is a range.
+
+490
+00:50:35.157 --> 00:50:39.310
+We did not pretend to a precision the data does not have.
+
+491
+00:50:39.310 --> 00:50:45.233
+Let me put the labels in a table, because this is the habit I want you to copy.
+
+492
+00:50:45.233 --> 00:50:52.881
+Classes per week, about one hundred sixty, is an estimate, since it comes from about forty per studio.
+
+493
+00:50:52.881 --> 00:50:57.380
+Capacity of twenty is an average, so it is also an estimate.
+
+494
+00:50:57.380 --> 00:51:03.528
+Class places, three thousand two hundred, is derived, and it assumes full classes.
+
+495
+00:51:03.528 --> 00:51:07.052
+The twelve percent no-show rate is an estimate.
+
+496
+00:51:07.052 --> 00:51:10.875
+Three hundred eighty four unused places is derived.
+
+497
+00:51:10.875 --> 00:51:15.674
+The six to eight percent target is an industry typical estimate.
+
+498
+00:51:15.674 --> 00:51:23.321
+Complaints, about one hundred fifty a month, with a target of under forty, are an estimate and a goal.
+
+499
+00:51:23.321 --> 00:51:30.069
+The eight month deadline and the three hundred ten thousand dollar budget are constraints.
+
+500
+00:51:30.069 --> 00:51:37.417
+If a classmate asks where any number came from, you can point to its row and answer in a sentence.
+
+501
+00:51:37.417 --> 00:51:44.690
+That is what traceable analysis looks like, and it is exactly what your assignments will ask for.
+
+502
+00:51:44.690 --> 00:51:45.765
+Now complaints.
+
+503
+00:51:45.765 --> 00:51:55.231
+From about one hundred fifty a month to under forty is a drop of at least one hundred ten, which is more than seventy three percent.
+
+504
+00:51:55.231 --> 00:52:00.394
+One hundred ten divided by one hundred fifty is point seven three three.
+
+505
+00:52:00.394 --> 00:52:04.482
+With those pieces we can write a first problem statement.
+
+506
+00:52:04.482 --> 00:52:10.003
+Pulse Fitness must replace ClassSpot at all four studios within eight months.
+
+507
+00:52:10.003 --> 00:52:14.808
+Today, booking runs without a real waitlist or a cross-studio view.
+
+508
+00:52:14.808 --> 00:52:24.417
+About one hundred fifty booking complaints reach the front desk each month, and about twelve percent of booked class places go unused.
+
+509
+00:52:24.417 --> 00:52:40.552
+The new system aims to bring complaints under forty a month and the no-show rate toward six to eight percent, within a one time budget of three hundred ten thousand dollars, and without losing any existing booking at go-live.
+
+510
+00:52:40.552 --> 00:52:44.171
+Look at what that statement does and does not do.
+
+511
+00:52:44.171 --> 00:52:49.710
+It uses only numbers from the packet, or numbers clearly derived from them.
+
+512
+00:52:49.710 --> 00:52:54.363
+It names the deadline and the budget as constraints, not hopes.
+
+513
+00:52:54.363 --> 00:52:57.317
+It states targets as aims, not promises.
+
+514
+00:52:57.317 --> 00:53:08.470
+And it says nothing about screens, databases or technology, because at this stage the analyst's job is to state the problem, not to jump to a solution.
+
+515
+00:53:08.470 --> 00:53:11.941
+You will meet this statement again, indirectly.
+
+516
+00:53:11.941 --> 00:53:18.957
+A use case such as Book a Class in Week five exists because of the sentence about the waitlist.
+
+517
+00:53:18.957 --> 00:53:25.309
+A Booking class in Week six exists because bookings are what the complaints are about.
+
+518
+00:53:25.309 --> 00:53:35.206
+And the life of a Booking, requested, confirmed, waitlisted, checked in, completed or cancelled, becomes the Week seven state machine.
+
+519
+00:53:35.206 --> 00:53:43.034
+Every model you draw should trace back to a sentence in the case, and you should be able to say which one.
+
+520
+00:53:43.034 --> 00:53:47.088
+Let us close with the mistakes I most expect to see.
+
+521
+00:53:47.088 --> 00:53:50.908
+The first is starting work in the week it is due.
+
+522
+00:53:50.908 --> 00:53:57.300
+Deliverables overlap, and in the busiest weeks four items are in progress at once.
+
+523
+00:53:57.300 --> 00:54:04.471
+Start when an item is assigned, and you will finish ahead of the crush instead of inside it.
+
+524
+00:54:04.471 --> 00:54:07.590
+The second is treating about as exactly.
+
+525
+00:54:07.590 --> 00:54:13.748
+The packet's figures are approximate, and so are the numbers derived from them.
+
+526
+00:54:13.748 --> 00:54:21.933
+Use them for reasoning, say when a figure is derived, and never invent a number the packet does not give.
+
+527
+00:54:21.933 --> 00:54:31.911
+If you need an assumption to do the arithmetic, as we did with full classes, label it as an assumption and say why you chose it.
+
+528
+00:54:31.911 --> 00:54:38.069
+An invented number that sounds confident does more damage than an honest range.
+
+529
+00:54:38.069 --> 00:54:42.596
+The third mistake is confusing a constraint with an assumption.
+
+530
+00:54:42.596 --> 00:54:45.110
+The ClassSpot date is a constraint.
+
+531
+00:54:45.110 --> 00:54:49.637
+The payment gateway having a usable interface is an assumption.
+
+532
+00:54:49.637 --> 00:54:59.480
+Mix them up and you hide risk, because an assumption can be tested and, if it is wrong, changed, while a constraint cannot be negotiated.
+
+533
+00:54:59.480 --> 00:55:03.791
+The fourth mistake is designing for the loudest stakeholder.
+
+534
+00:55:03.791 --> 00:55:07.599
+The sponsor and the studio managers are easy to hear.
+
+535
+00:55:07.599 --> 00:55:19.095
+Front-desk associates and members have little formal power, yet they decide whether the system works on a Saturday morning or whether memberships quietly lapse.
+
+536
+00:55:19.095 --> 00:55:23.766
+Ask who is not in the room, and what they would say if they were.
+
+537
+00:55:23.766 --> 00:55:34.759
+That question is a habit worth building now, because in real projects the people who are hardest to hear are often the people the system matters most to.
+
+538
+00:55:34.759 --> 00:55:37.941
+The fifth mistake is drifting out of scope.
+
+539
+00:55:37.941 --> 00:55:45.120
+A loyalty program or a nutrition tracker may be appealing, but the case excludes them explicitly.
+
+540
+00:55:45.120 --> 00:55:50.818
+When you catch yourself modeling one, stop, write the idea down, and move on.
+
+541
+00:55:50.818 --> 00:55:56.813
+A good habit sits behind all five of these mistakes, and it is three small steps.
+
+542
+00:55:56.813 --> 00:56:05.693
+Label every statement you rely on as a fact, an estimate, an assumption, a constraint, an exclusion or an open decision.
+
+543
+00:56:05.693 --> 00:56:08.950
+Test every proposal against the constraints.
+
+544
+00:56:08.950 --> 00:56:12.872
+And trace every model back to a sentence in the case.
+
+545
+00:56:12.872 --> 00:56:22.345
+Do those three things consistently and you will avoid most of the errors that sink first drafts, in this course and in practice.
+
+546
+00:56:22.345 --> 00:56:24.080
+Let us pull it together.
+
+547
+00:56:24.080 --> 00:56:35.214
+IST 420 runs on a weekly rhythm of two lectures, a quiz, regular labs and assignments, and a thirty minute team activity, all pointed at one running case.
+
+548
+00:56:35.214 --> 00:56:50.108
+Six components make up your grade, with drop rules for quizzes and discussion posts, a defined late policy, and generative A I allowed with attribution on labs and assignments but never on quizzes or exams.
+
+549
+00:56:50.108 --> 00:56:54.518
+Because deliverables overlap, start work when it is assigned.
+
+550
+00:56:54.518 --> 00:57:10.641
+Pulse Fitness is a four studio chain with three disconnected tools, a booking vendor ending its small business tier in eight months, a three hundred ten thousand dollar one time budget and a go-live date that does not move.
+
+551
+00:57:10.641 --> 00:57:19.462
+P B M S is the single integrated system meant to fix that, with five capabilities in scope and a clear list of exclusions.
+
+552
+00:57:19.462 --> 00:57:28.138
+And reading a case well means labeling every statement and keeping track of every stakeholder, including the quiet ones.
+
+553
+00:57:28.138 --> 00:57:30.589
+Before next time, three small jobs.
+
+554
+00:57:30.589 --> 00:57:37.873
+Skim the first chapter of Dennis, Wixom and Tegarden, and the Krupczak reading on technological systems.
+
+555
+00:57:37.873 --> 00:57:40.674
+Post your first discussion contribution.
+
+556
+00:57:40.674 --> 00:57:45.226
+And start Lab zero zero, so you find any setup problem this week.
+
+557
+00:57:45.226 --> 00:57:50.339
+Lecture one B, Fundamentals, builds the vocabulary under everything else.
+
+558
+00:57:50.339 --> 00:58:06.867
+You will separate a technology's form from its function, learn what a system's boundary, inputs and outputs are, see how technological systems move matter, energy and information, and meet three ways of looking at an information system.
+
+559
+00:58:06.867 --> 00:58:13.871
+You will also see what it means to integrate technology, which is really what Pulse is trying to do.
+
+560
+00:58:13.871 --> 00:58:16.252
+A good question to bring with you.
+
+561
+00:58:16.252 --> 00:58:20.874
+Pick a system you use every day, and decide where its boundary is.
+
+562
+00:58:20.874 --> 00:58:22.345
+See you in lecture B.

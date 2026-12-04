@@ -1,0 +1,2467 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:06.235
+It is month five of the Pulse Fitness project, and the steering group is meeting.
+
+2
+00:00:06.235 --> 00:00:10.391
+Renee Okafor, the owner, says what every sponsor says.
+
+3
+00:00:10.391 --> 00:00:15.703
+The new system has to be fast, and it can never be down on Saturdays.
+
+4
+00:00:15.703 --> 00:00:20.090
+A hosting vendor on the call asks three polite questions.
+
+5
+00:00:20.090 --> 00:00:20.783
+Fast how?
+
+6
+00:00:20.783 --> 00:00:22.168
+Down for how long?
+
+7
+00:00:22.168 --> 00:00:24.939
+And what is the budget for being up?
+
+8
+00:00:24.939 --> 00:00:27.249
+Nobody in the room can answer.
+
+9
+00:00:27.249 --> 00:00:32.945
+Everyone agrees with the sentence, and nobody can build, test or price it.
+
+10
+00:00:32.945 --> 00:00:35.100
+That gap is today's lecture.
+
+11
+00:00:35.100 --> 00:00:56.652
+We will take sentences like those and turn them into numbers, turn the numbers into architecture decisions for the Pulse Booking and Membership System, the PBMS, and then draw those decisions as a deployment diagram that a developer, a hosting provider and a sponsor can all read.
+
+12
+00:00:56.652 --> 00:01:04.966
+Along the way you will see that every decision has a price, and that the skill is to say the price out loud.
+
+13
+00:01:04.966 --> 00:01:09.274
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:09.274 --> 00:01:17.688
+One, rewrite a vague nonfunctional requirement as a measurable, testable target, with a measure, a threshold and a condition.
+
+15
+00:01:17.688 --> 00:01:27.180
+Two, map each requirement to one or more architecture decisions, and for each decision say which requirements it serves and which it strains.
+
+16
+00:01:27.180 --> 00:01:41.114
+Three, build a deployment diagram for the PBMS by following a staged workshop method, with nodes, execution environments, artifacts, labeled paths, multiplicities and a clear boundary around what Pulse runs.
+
+17
+00:01:41.114 --> 00:01:47.846
+Four, test that diagram against failure scenarios and say which requirement each scenario exercises.
+
+18
+00:01:47.846 --> 00:01:55.048
+And five, spot the six most common drawing errors and record the trade-offs that survive in a decision log.
+
+19
+00:01:55.048 --> 00:01:57.943
+Lecture thirteen A gave you the vocabulary.
+
+20
+00:01:57.943 --> 00:02:01.241
+Today you use it, under pressure, on a real case.
+
+21
+00:02:01.241 --> 00:02:10.030
+Last lecture you sorted nonfunctional requirements into the four families that the textbook by Dennis, Wixom and Tegarden uses.
+
+22
+00:02:10.030 --> 00:02:14.389
+Operational, performance, security, and cultural and political.
+
+23
+00:02:14.389 --> 00:02:16.811
+I will assume you can do that sort.
+
+24
+00:02:16.811 --> 00:02:23.870
+Today the sorting is only the first step, because a label does not change a single line of the design.
+
+25
+00:02:23.870 --> 00:02:30.236
+What changes the design is reading a requirement as a question the architecture must answer.
+
+26
+00:02:30.236 --> 00:02:32.035
+Take the Pulse front desk.
+
+27
+00:02:32.035 --> 00:02:39.439
+A performance requirement asks how many network round trips sit between the associate's tap and the answer.
+
+28
+00:02:39.439 --> 00:02:45.183
+A security requirement asks what data lives on a device that can walk out the door.
+
+29
+00:02:45.183 --> 00:02:51.964
+A cultural requirement asks how much new behavior a part-time student must learn in a first shift.
+
+30
+00:02:51.964 --> 00:02:57.708
+Notice that each question points at something physical: a link, a device, a screen.
+
+31
+00:02:57.708 --> 00:03:02.483
+That is why these requirements drive the physical architecture layer.
+
+32
+00:03:02.483 --> 00:03:04.946
+Stakeholders speak in adjectives.
+
+33
+00:03:04.946 --> 00:03:05.319
+Fast.
+
+34
+00:03:05.319 --> 00:03:05.842
+Secure.
+
+35
+00:03:05.842 --> 00:03:07.558
+Easy on the front desk.
+
+36
+00:03:07.558 --> 00:03:13.157
+You cannot build an adjective, you cannot test it, and you cannot price it.
+
+37
+00:03:13.157 --> 00:03:15.844
+A usable requirement has four parts.
+
+38
+00:03:15.844 --> 00:03:19.203
+A quality, which says what is being measured.
+
+39
+00:03:19.203 --> 00:03:21.367
+A measure, which is the unit.
+
+40
+00:03:21.367 --> 00:03:24.801
+A threshold, which is how good is good enough.
+
+41
+00:03:24.801 --> 00:03:28.757
+And a condition, which says when, where and for whom.
+
+42
+00:03:28.757 --> 00:03:31.146
+Watch fast become a requirement.
+
+43
+00:03:31.146 --> 00:03:34.579
+The quality is the time to confirm a check-in.
+
+44
+00:03:34.579 --> 00:03:36.296
+The measure is seconds.
+
+45
+00:03:36.296 --> 00:03:38.461
+The threshold is two seconds.
+
+46
+00:03:38.461 --> 00:03:45.701
+The condition is at the front desk, measured at the tablet, for ninety-five percent of check-ins.
+
+47
+00:03:45.701 --> 00:03:56.151
+Written that way, a tester can pass or fail it, a hosting vendor can price it, and nobody can say later that they meant something different.
+
+48
+00:03:56.151 --> 00:04:04.138
+Each part you add removes an argument you would otherwise have in month six, when it is far more expensive.
+
+49
+00:04:04.138 --> 00:04:07.302
+Why ninety-five percent, and not the average?
+
+50
+00:04:07.302 --> 00:04:09.693
+Because averages hide the unlucky.
+
+51
+00:04:09.693 --> 00:04:14.124
+Suppose a studio has one hundred eighty check-ins on a weekday.
+
+52
+00:04:14.124 --> 00:04:21.015
+A hundred seventy-nine of them are instant, and one takes forty seconds because the Wi-Fi stalled.
+
+53
+00:04:21.015 --> 00:04:23.125
+The average looks respectable.
+
+54
+00:04:23.125 --> 00:04:30.086
+But a member and an associate stood at the desk for forty seconds while the queue grew behind them.
+
+55
+00:04:30.086 --> 00:04:32.618
+A percentile target tells the truth.
+
+56
+00:04:32.618 --> 00:04:41.971
+Saying that ninety-five percent of check-ins must finish within two seconds also says, openly, that up to five percent may be slower.
+
+57
+00:04:41.971 --> 00:04:46.120
+Five percent of one hundred eighty is nine check-ins a day.
+
+58
+00:04:46.120 --> 00:04:55.683
+If the sponsor will not accept nine slow check-ins a day, the target should be ninety-nine percent, and the architecture will cost more.
+
+59
+00:04:55.683 --> 00:04:57.512
+Notice what just happened.
+
+60
+00:04:57.512 --> 00:05:04.966
+The conversation about a percentile is really a conversation about money, and it is better to have it now.
+
+61
+00:05:04.966 --> 00:05:08.990
+A word of honesty about every number you will hear today.
+
+62
+00:05:08.990 --> 00:05:12.097
+The Pulse case packet gives us real context.
+
+63
+00:05:12.097 --> 00:05:18.735
+About a hundred eighty check-ins per studio on a weekday, about two hundred fifty on weekends.
+
+64
+00:05:18.735 --> 00:05:23.466
+Wi-Fi that exists but was not built for a business-critical system.
+
+65
+00:05:23.466 --> 00:05:25.443
+A hard eight-month deadline.
+
+66
+00:05:25.443 --> 00:05:27.915
+A fifth studio, Northside, to come.
+
+67
+00:05:27.915 --> 00:05:32.363
+What the case packet does not do is fix the targets themselves.
+
+68
+00:05:32.363 --> 00:05:40.413
+The two seconds, the ninety-five percent, the thirty-minute outage, all of those are illustrative exercise values.
+
+69
+00:05:40.413 --> 00:05:47.545
+In a real project, the analyst proposes them, with reasons, and the sponsor confirms or changes them.
+
+70
+00:05:47.545 --> 00:05:50.652
+That is a normal, healthy division of labor.
+
+71
+00:05:50.652 --> 00:05:54.254
+The analyst brings the structure and the questions.
+
+72
+00:05:54.254 --> 00:05:59.479
+The sponsor brings the business judgment about what a missed minute costs.
+
+73
+00:05:59.479 --> 00:06:07.034
+If you ever catch yourself inventing a number and presenting it as a fact, stop and label it as a proposal.
+
+74
+00:06:07.034 --> 00:06:09.660
+Here are the first four PBMS targets.
+
+75
+00:06:09.660 --> 00:06:16.544
+N one, check-in is confirmed within two seconds for ninety-five percent of check-ins at the desk.
+
+76
+00:06:16.544 --> 00:06:24.421
+It is a performance requirement, and it asks how many network round trips stand between the tap and the answer.
+
+77
+00:06:24.421 --> 00:06:30.027
+N two, check-in keeps working through a thirty-minute Wi-Fi or Internet outage.
+
+78
+00:06:30.027 --> 00:06:37.478
+Reliability, a close cousin of performance, and it asks what the tablet can do with no connection at all.
+
+79
+00:06:37.478 --> 00:06:45.426
+N three, booking and check-in are available ninety-nine point five percent of the minutes in a thirty-day month.
+
+80
+00:06:45.426 --> 00:06:50.322
+Availability, and it asks which single failure takes everything down.
+
+81
+00:06:50.322 --> 00:06:54.935
+N four, no card numbers are stored in, or pass through, the PBMS.
+
+82
+00:06:54.935 --> 00:07:04.941
+That is security and also a legal matter, because card data is governed by an industry standard and by the contract with the payment gateway.
+
+83
+00:07:04.941 --> 00:07:08.276
+It asks which system actually touches the card.
+
+84
+00:07:08.276 --> 00:07:09.042
+Three more.
+
+85
+00:07:09.042 --> 00:07:15.029
+N five, a lost tablet exposes at most that day's roster, and that roster is encrypted.
+
+86
+00:07:15.029 --> 00:07:19.346
+Security, asking what data lives on a device that can be lost.
+
+87
+00:07:19.346 --> 00:07:22.688
+N six, a fifth studio is added with no redesign.
+
+88
+00:07:22.688 --> 00:07:29.789
+Operational, covering capacity and maintainability, and it asks whether a studio is data or structure.
+
+89
+00:07:29.789 --> 00:07:33.479
+The case packet's Northside plan makes this one real.
+
+90
+00:07:33.479 --> 00:07:38.910
+N seven, a new associate checks in unaided after a fifteen-minute walkthrough.
+
+91
+00:07:38.910 --> 00:07:47.473
+That comes straight from the Pulse culture notes, where front-desk staff are mostly part-time students who turn over often.
+
+92
+00:07:47.473 --> 00:07:53.878
+The textbook's cultural family lists things like customization, language and unstated norms.
+
+93
+00:07:53.878 --> 00:07:59.379
+Learnability under turnover is a close relative, usually filed under usability.
+
+94
+00:07:59.379 --> 00:08:04.391
+The exact label matters much less than the fact that it is written down.
+
+95
+00:08:04.391 --> 00:08:08.987
+And as with N four, a requirement can sit in more than one family.
+
+96
+00:08:08.987 --> 00:08:12.259
+The architecture does not care about the label.
+
+97
+00:08:12.259 --> 00:08:14.069
+It cares about the target.
+
+98
+00:08:14.069 --> 00:08:17.363
+One last observation before we design anything.
+
+99
+00:08:17.363 --> 00:08:20.727
+Look at what is missing from that list of seven.
+
+100
+00:08:20.727 --> 00:08:23.460
+There is no requirement about raw size.
+
+101
+00:08:23.460 --> 00:08:24.722
+Do the arithmetic.
+
+102
+00:08:24.722 --> 00:08:31.030
+Suppose all two hundred fifty weekend check-ins at one studio landed inside a single hour.
+
+103
+00:08:31.030 --> 00:08:32.992
+That is about four a minute.
+
+104
+00:08:32.992 --> 00:08:36.356
+Any modern server handles that without noticing.
+
+105
+00:08:36.356 --> 00:08:39.931
+The PBMS is small in load and demanding in quality.
+
+106
+00:08:39.931 --> 00:08:49.322
+That is typical of business systems, and it is why the nonfunctional requirements, not the transaction count, drive this architecture.
+
+107
+00:08:49.322 --> 00:08:54.789
+When people hear architecture they picture big machines handling huge traffic.
+
+108
+00:08:54.789 --> 00:09:09.437
+Here, the interesting design questions are about what happens when a link drops, when a device goes missing, when one of four studios becomes five, and when a new hire has fifteen minutes to learn the console.
+
+109
+00:09:09.437 --> 00:09:14.483
+Those are quality questions, and they are what we map to decisions next.
+
+110
+00:09:14.483 --> 00:09:15.302
+Quick recap.
+
+111
+00:09:15.302 --> 00:09:20.423
+A usable requirement has a quality, a measure, a threshold and a condition.
+
+112
+00:09:20.423 --> 00:09:23.974
+A percentile target keeps the unlucky cases visible.
+
+113
+00:09:23.974 --> 00:09:27.661
+Targets are proposals until the sponsor confirms them.
+
+114
+00:09:27.661 --> 00:09:35.172
+The seven PBMS targets are about quality, not size, and each one asks a physical question of the architecture.
+
+115
+00:09:35.172 --> 00:09:43.228
+A decision is justified when you can walk a chain from a stakeholder concern to a physical choice, and back again.
+
+116
+00:09:43.228 --> 00:09:44.287
+Use four links.
+
+117
+00:09:44.287 --> 00:09:48.174
+First, the requirement, which is the measurable target.
+
+118
+00:09:48.174 --> 00:09:51.707
+Second, the question the architecture must answer.
+
+119
+00:09:51.707 --> 00:09:57.218
+Third, the lever, which is a general technique that could answer the question.
+
+120
+00:09:57.218 --> 00:10:03.295
+Fourth, the decision, which is the specific choice you make for Pulse, with its price.
+
+121
+00:10:03.295 --> 00:10:11.138
+The reason to use all four is that people argue about decisions, but they should be arguing about requirements.
+
+122
+00:10:11.138 --> 00:10:17.356
+If a developer proposes a cache and the sponsor asks why, you walk back along the chain.
+
+123
+00:10:17.356 --> 00:10:27.884
+The cache answers a question about round trips, the round trips come from a response time target, and that target is something the sponsor confirmed.
+
+124
+00:10:27.884 --> 00:10:32.123
+Now the sponsor is not arguing with a technology preference.
+
+125
+00:10:32.123 --> 00:10:38.483
+The sponsor is arguing with their own requirement, and that is a much better conversation.
+
+126
+00:10:38.483 --> 00:10:42.802
+You will reach for the same handful of levers again and again.
+
+127
+00:10:42.802 --> 00:10:52.485
+Placement means moving a software function to a different node, which is what lecture thirteen A did with the four functions and the tiers.
+
+128
+00:10:52.485 --> 00:10:59.730
+Replication means running more than one copy of something so that one failure does not stop the service.
+
+129
+00:10:59.730 --> 00:11:06.557
+Caching means keeping a copy of data near the user so the user does not wait for a distant system.
+
+130
+00:11:06.557 --> 00:11:14.150
+Isolation means putting a risky or regulated activity inside someone else's system so yours never touches it.
+
+131
+00:11:14.150 --> 00:11:20.210
+Encryption and access control make captured data unreadable and limit who can reach it.
+
+132
+00:11:20.210 --> 00:11:27.943
+Standardization means one shared structure for every site, so growth is adding rows instead of designing again.
+
+133
+00:11:27.943 --> 00:11:34.630
+And familiarity means reusing interaction patterns people already know, so training stays short.
+
+134
+00:11:34.630 --> 00:11:40.552
+Seven levers, and almost every Pulse decision today is one of them wearing a costume.
+
+135
+00:11:40.552 --> 00:11:42.735
+Follow one chain all the way.
+
+136
+00:11:42.735 --> 00:11:45.746
+N one wants a fast check-in at the desk.
+
+137
+00:11:45.746 --> 00:11:58.318
+A check-in that works only by calling the cloud passes through the studio Wi-Fi, the Internet, a load balancer, the application server and the database, and then back.
+
+138
+00:11:58.318 --> 00:12:04.114
+Every hop adds delay, and on a bad afternoon the Wi-Fi alone can add seconds.
+
+139
+00:12:04.114 --> 00:12:10.588
+The same chain fails completely during an outage, which is exactly what N two forbids.
+
+140
+00:12:10.588 --> 00:12:14.503
+One lever answers both questions, and it is caching.
+
+141
+00:12:14.503 --> 00:12:24.816
+Decision D one puts today's roster, with each member's booking status, on the tablet, plus a queue of check-in events waiting to be sent.
+
+142
+00:12:24.816 --> 00:12:32.946
+The tablet confirms the check-in against its own copy in a fraction of a second and syncs in the background.
+
+143
+00:12:32.946 --> 00:12:35.807
+One decision, two requirements served.
+
+144
+00:12:35.807 --> 00:12:43.862
+Hold on to that idea, because it is why the matrix we draw later has columns with more than one green cell.
+
+145
+00:12:43.862 --> 00:12:51.520
+A careful analyst writes down the consequences of a decision immediately, so let us do that for D one.
+
+146
+00:12:51.520 --> 00:12:55.499
+First, the roster is now a copy on a portable device.
+
+147
+00:12:55.499 --> 00:12:59.178
+That strains N five, and we will come back to it.
+
+148
+00:12:59.178 --> 00:13:01.430
+Second, the copy can be stale.
+
+149
+00:13:01.430 --> 00:13:06.835
+A member who cancelled a minute ago still looks confirmed on the tablet.
+
+150
+00:13:06.835 --> 00:13:10.364
+The Booking state machine tells you what to do.
+
+151
+00:13:10.364 --> 00:13:19.373
+Confirmed moves to CheckedIn on the check-in event, with the guard that it is the class day and the class has not ended.
+
+152
+00:13:19.373 --> 00:13:24.779
+Confirmed moves to Cancelled when the member cancels before class start.
+
+153
+00:13:24.779 --> 00:13:35.665
+When the queued check-in reaches the server and the booking is already Cancelled, the server's state wins, and the desk sees a needs-review flag.
+
+154
+00:13:35.665 --> 00:13:38.968
+Third, the queue holds only check-in events.
+
+155
+00:13:38.968 --> 00:13:44.223
+A walk-in or a payment that needs the server waits for the connection.
+
+156
+00:13:44.223 --> 00:13:46.401
+That limit is a decision too.
+
+157
+00:13:46.401 --> 00:13:55.034
+The sponsor must hear that offline mode means checking in members who already booked, not running the whole studio.
+
+158
+00:13:55.034 --> 00:13:55.846
+Now N three.
+
+159
+00:13:55.846 --> 00:13:58.823
+Ninety-nine point five percent availability.
+
+160
+00:13:58.823 --> 00:14:03.153
+A thirty-day month has forty-three thousand two hundred minutes.
+
+161
+00:14:03.153 --> 00:14:11.408
+Half a percent of that is two hundred sixteen minutes, or three hours thirty-six minutes of allowed downtime in the month.
+
+162
+00:14:11.408 --> 00:14:12.896
+Look at the neighbors.
+
+163
+00:14:12.896 --> 00:14:19.391
+Ninety-nine percent allows four hundred thirty-two minutes, which is seven hours twelve minutes.
+
+164
+00:14:19.391 --> 00:14:24.330
+Ninety-nine point nine percent allows only forty-three point two minutes.
+
+165
+00:14:24.330 --> 00:14:34.073
+Each extra nine is roughly ten times less downtime, from ninety-nine to ninety-nine point nine, and the cost of the architecture climbs with it.
+
+166
+00:14:34.073 --> 00:14:42.936
+So a legitimate analyst question for the sponsor is which nine do you really need, and what does a missed minute cost the business?
+
+167
+00:14:42.936 --> 00:14:52.138
+On a Saturday morning with a class starting every hour at four studios, that answer is not obviously the same as on a Tuesday afternoon.
+
+168
+00:14:52.138 --> 00:14:55.747
+Two small rules explain most availability design.
+
+169
+00:14:55.747 --> 00:15:00.093
+Rule one: parts in a chain, where each is needed, multiply.
+
+170
+00:15:00.093 --> 00:15:10.701
+Two parts that are each up ninety-nine point nine percent of the time give a chain that is up about ninety-nine point eight percent of the time.
+
+171
+00:15:10.701 --> 00:15:14.752
+A chain is always less available than its weakest part.
+
+172
+00:15:14.752 --> 00:15:22.339
+Rule two: parts in a redundant pair, where either one can serve, fail together only when both are down.
+
+173
+00:15:22.339 --> 00:15:36.777
+Two independent instances that are each up ninety-nine percent of the time are both down about one hundredth of one percent of the time, a pair availability of ninety-nine point nine nine percent.
+
+174
+00:15:36.777 --> 00:15:41.639
+Treat these numbers as an illustration of the idea, not a promise.
+
+175
+00:15:41.639 --> 00:15:53.498
+Real failures are not always independent, switching over takes a moment, and whatever sits in front of or behind the pair can still be a single point of failure.
+
+176
+00:15:53.498 --> 00:16:00.938
+That is why the PBMS design pairs D two, two application instances, with D three, a standby database.
+
+177
+00:16:00.938 --> 00:16:07.862
+Replicate one tier and leave another single, and you pay for resilience and do not receive it.
+
+178
+00:16:07.862 --> 00:16:14.908
+Each decision earns a short record, in the spirit of lightweight architecture decision records.
+
+179
+00:16:14.908 --> 00:16:17.578
+Four fields carry most of the value.
+
+180
+00:16:17.578 --> 00:16:20.026
+Which requirement does it answer.
+
+181
+00:16:20.026 --> 00:16:22.251
+Which options were considered.
+
+182
+00:16:22.251 --> 00:16:25.811
+What does it cost, which means its consequences.
+
+183
+00:16:25.811 --> 00:16:28.852
+And who owns the acceptance of that cost.
+
+184
+00:16:28.852 --> 00:16:44.576
+For D one, the answers are N one and N two, the alternative rejected is always calling the server, and the consequences are that N five is strained, data can be stale, and walk-ins and payments need a connection.
+
+185
+00:16:44.576 --> 00:16:47.024
+The owner is the operations lead.
+
+186
+00:16:47.024 --> 00:17:02.526
+For D two, the answer is N three, the alternative is one bigger instance, the consequence is extra hosting cost and a need for sessions that do not depend on one instance, and the owner is the hosting partner.
+
+187
+00:17:02.526 --> 00:17:04.899
+Keep the log beside the diagram.
+
+188
+00:17:04.899 --> 00:17:07.866
+The diagram says what is deployed where.
+
+189
+00:17:07.866 --> 00:17:10.759
+The log says why, and what you gave up.
+
+190
+00:17:10.759 --> 00:17:11.142
+Recap.
+
+191
+00:17:11.142 --> 00:17:15.292
+Walk the chain from requirement to question to lever to decision.
+
+192
+00:17:15.292 --> 00:17:17.335
+Seven levers cover most choices.
+
+193
+00:17:17.335 --> 00:17:22.124
+One decision can serve several requirements, and each carries consequences.
+
+194
+00:17:22.124 --> 00:17:29.403
+Availability is arithmetic: minutes of allowed downtime, chains that multiply, and pairs that need nothing shared.
+
+195
+00:17:29.403 --> 00:17:32.276
+Write every decision in a log with its owner.
+
+196
+00:17:32.276 --> 00:17:34.329
+Pause the video and try this.
+
+197
+00:17:34.329 --> 00:17:43.393
+After the budget talk, the sponsor says she wants ninety-nine point nine percent availability instead of ninety-nine point five.
+
+198
+00:17:43.393 --> 00:17:48.137
+How many minutes of downtime does that allow in a thirty-day month?
+
+199
+00:17:48.137 --> 00:17:52.527
+Which single part of the current design would worry you first?
+
+200
+00:17:52.527 --> 00:17:56.209
+And what must change about how you patch the system?
+
+201
+00:17:56.209 --> 00:17:58.759
+You have one hundred twenty seconds.
+
+202
+00:19:58.759 --> 00:20:00.509
+Here is the walkthrough.
+
+203
+00:20:00.509 --> 00:20:08.675
+Ninety-nine point nine percent of forty-three thousand two hundred minutes leaves forty-three point two minutes.
+
+204
+00:20:08.675 --> 00:20:14.216
+That is five times less than the two hundred sixteen the sponsor had before.
+
+205
+00:20:14.216 --> 00:20:17.789
+Now ask where one failure still stops everything.
+
+206
+00:20:17.789 --> 00:20:23.112
+The two application instances are a pair, and the database has a standby.
+
+207
+00:20:23.112 --> 00:20:26.684
+But the load balancer in front of them is single.
+
+208
+00:20:26.684 --> 00:20:32.809
+If it fails, the pair is unreachable, and a pair nobody can reach is no pair at all.
+
+209
+00:20:32.809 --> 00:20:39.882
+A managed balancing service that is itself redundant, or a second balancer, is the likely answer.
+
+210
+00:20:39.882 --> 00:20:47.537
+Next, the standby has to take over inside the allowance, so failover time is now part of the requirement.
+
+211
+00:20:47.537 --> 00:20:52.131
+And planned maintenance counts as downtime unless you avoid it.
+
+212
+00:20:52.131 --> 00:20:58.256
+With two instances you patch one at a time, a rolling patch, and users never notice.
+
+213
+00:20:58.256 --> 00:21:03.724
+Finally, tell the sponsor the price, and ask what a missed minute is worth.
+
+214
+00:21:03.724 --> 00:21:08.515
+Now the picture that ties the first half of the lecture together.
+
+215
+00:21:08.515 --> 00:21:10.358
+This is the trace matrix.
+
+216
+00:21:10.358 --> 00:21:19.351
+The columns are the seven requirements, the rows are eight architecture decisions, and the cells tell you how they relate.
+
+217
+00:21:19.351 --> 00:21:26.869
+A green cell means the decision serves the requirement, meaning it moves the system toward the target.
+
+218
+00:21:26.869 --> 00:21:34.756
+An amber cell means the decision strains the requirement, meaning it makes some other target harder to hit.
+
+219
+00:21:34.756 --> 00:21:36.525
+The word strain matters.
+
+220
+00:21:36.525 --> 00:21:37.999
+No decision is free.
+
+221
+00:21:37.999 --> 00:21:51.193
+Every choice that makes one thing better makes some other thing harder, and an architecture that shows only green cells is an architecture where the costs have not been found yet.
+
+222
+00:21:51.193 --> 00:22:03.724
+A trace matrix with two kinds of mark forces you to look for costs, and it takes thirty seconds to read, which is far less than a page of prose describing the same facts.
+
+223
+00:22:03.724 --> 00:22:05.688
+Read it by columns first.
+
+224
+00:22:05.688 --> 00:22:09.930
+Every requirement should have at least one green cell.
+
+225
+00:22:09.930 --> 00:22:18.100
+A column with none is a requirement nobody designed for, and you should find it before the auditor does.
+
+226
+00:22:18.100 --> 00:22:25.091
+Notice N one and N two rest only on D one, so that single cache is carrying two promises.
+
+227
+00:22:25.091 --> 00:22:30.669
+If the sponsor ever drops N two, the cache is still justified by N one.
+
+228
+00:22:30.669 --> 00:22:34.361
+That is useful to know before a budget meeting.
+
+229
+00:22:34.361 --> 00:22:35.696
+Now read by rows.
+
+230
+00:22:35.696 --> 00:22:42.374
+A row with only green cells deserves suspicion, because you may have missed its cost.
+
+231
+00:22:42.374 --> 00:22:47.872
+The rows with amber cells are where the real design thinking happened.
+
+232
+00:22:47.872 --> 00:22:52.507
+D one, the roster cache, has two green cells and one amber.
+
+233
+00:22:52.507 --> 00:23:03.898
+D eight, the encryption and access control row, has two green cells and no amber, and that is believable because it is mostly a hygiene decision.
+
+234
+00:23:03.898 --> 00:23:08.690
+Even then, ask what it costs in effort, not just in friction.
+
+235
+00:23:08.690 --> 00:23:14.371
+Four tensions live in the PBMS matrix, and you should know them by heart.
+
+236
+00:23:14.371 --> 00:23:16.551
+First, D one strains N five.
+
+237
+00:23:16.551 --> 00:23:25.968
+The cache that makes check-in fast and outage-proof is also a copy of member data on a device that can be left in a taxi.
+
+238
+00:23:25.968 --> 00:23:28.381
+Second, D five strains N seven.
+
+239
+00:23:28.381 --> 00:23:36.320
+D five is the encrypted cache with auto-lock and remote wipe, and it protects a lost tablet very well.
+
+240
+00:23:36.320 --> 00:23:48.228
+But auto-lock means an associate unlocks the screen many times a shift, and a new hire with fifteen minutes of training feels every one of those unlocks.
+
+241
+00:23:48.228 --> 00:23:54.221
+This one is a good reminder that a security control is also a usability cost.
+
+242
+00:23:54.221 --> 00:24:01.926
+The two tensions are neighbors: D five exists because of the first one, and creates the second one.
+
+243
+00:24:01.926 --> 00:24:06.207
+Decisions come in chains, and so do their consequences.
+
+244
+00:24:06.207 --> 00:24:08.037
+The other two tensions.
+
+245
+00:24:08.037 --> 00:24:09.788
+D six strains N three.
+
+246
+00:24:09.788 --> 00:24:21.565
+D six says a studio is a row of data, not a copy of the system, and that is exactly how Northside gets added without a redesign, which serves N six.
+
+247
+00:24:21.565 --> 00:24:27.692
+But one shared deployment means one failure reaches all four studios at once.
+
+248
+00:24:27.692 --> 00:24:34.377
+Engineers call that the blast radius, the size of the area a single failure affects.
+
+249
+00:24:34.377 --> 00:24:36.127
+D seven strains N two.
+
+250
+00:24:36.127 --> 00:24:46.313
+A browser console that looks like the booking page is easy to learn and needs nothing installed, which serves N seven and N six.
+
+251
+00:24:46.313 --> 00:24:53.554
+But offline use leans on the browser's storage, and a browser is free to clear or limit it.
+
+252
+00:24:53.554 --> 00:25:00.477
+So the same design choice that helps the new associate puts the outage promise at risk.
+
+253
+00:25:00.477 --> 00:25:05.093
+None of these tensions is a reason to reject the decision.
+
+254
+00:25:05.093 --> 00:25:08.276
+They are reasons to look straight at it.
+
+255
+00:25:08.276 --> 00:25:14.721
+When two requirements pull against each other you have exactly three honest options.
+
+256
+00:25:14.721 --> 00:25:17.254
+One, add a compensating decision.
+
+257
+00:25:17.254 --> 00:25:23.085
+D one strains N five, so D five encrypts the cache and allows a remote wipe.
+
+258
+00:25:23.085 --> 00:25:31.219
+D six strains N three, so D two and D three remove the single points of failure inside the one deployment.
+
+259
+00:25:31.219 --> 00:25:35.056
+This is the best option whenever it is affordable.
+
+260
+00:25:35.056 --> 00:25:37.358
+Two, relax or re-aim a target.
+
+261
+00:25:37.358 --> 00:25:47.793
+If remote wipe proves impractical, the sponsor may accept at most that day's roster, encrypted, with a four-hour lock as the new N five.
+
+262
+00:25:47.793 --> 00:25:52.934
+That is a legitimate move only when the sponsor makes it knowingly.
+
+263
+00:25:52.934 --> 00:25:54.853
+Three, accept and record.
+
+264
+00:25:54.853 --> 00:25:58.382
+D five strains N seven and nothing removes it.
+
+265
+00:25:58.382 --> 00:26:07.897
+So you shorten the unlock steps with a studio PIN, you teach it in the walkthrough, and you log the trade-off with an owner.
+
+266
+00:26:07.897 --> 00:26:12.425
+An accepted tension that is written down is a managed risk.
+
+267
+00:26:12.425 --> 00:26:15.724
+One that is not written down is a surprise.
+
+268
+00:26:15.724 --> 00:26:20.282
+How do you decide between those three options in practice?
+
+269
+00:26:20.282 --> 00:26:25.940
+You ask the sponsor three questions, and you ask them in plain language.
+
+270
+00:26:25.940 --> 00:26:28.691
+First, how likely is the bad thing?
+
+271
+00:26:28.691 --> 00:26:39.929
+For a lost tablet, ask how often equipment goes missing at a front desk, and what the answer would be for a tablet that is always on a counter.
+
+272
+00:26:39.929 --> 00:26:42.915
+Second, who is affected and how badly?
+
+273
+00:26:42.915 --> 00:26:51.245
+A lost day's roster touches members who booked that day, and their names and class times are the exposure.
+
+274
+00:26:51.245 --> 00:26:53.524
+Third, what would you accept?
+
+275
+00:26:53.524 --> 00:27:09.163
+If Renee says she can live with an encrypted roster that unlocks for four hours but cannot live with an unencrypted one, you have just found the line between relaxing a target and breaking a promise.
+
+276
+00:27:09.163 --> 00:27:12.385
+Write her answer in the log in her words.
+
+277
+00:27:12.385 --> 00:27:16.629
+The goal is not to push the decision up the hierarchy.
+
+278
+00:27:16.629 --> 00:27:22.759
+The goal is to put the choice in front of the person who owns the consequence.
+
+279
+00:27:22.759 --> 00:27:30.369
+Let me show you how to practice this in the page widget called the requirements-to-architecture mapper.
+
+280
+00:27:30.369 --> 00:27:32.291
+Start with nothing ticked.
+
+281
+00:27:32.291 --> 00:27:34.803
+All seven requirements read unmet.
+
+282
+00:27:34.803 --> 00:27:39.901
+Tick D four, the gateway-hosted payment form, and N four turns green.
+
+283
+00:27:39.901 --> 00:27:48.768
+Tick D one, the roster cache, and N one and N two turn green, but N five shows a strain and it reads unmet and strained.
+
+284
+00:27:48.768 --> 00:27:51.502
+Add D five and the strain is handled.
+
+285
+00:27:51.502 --> 00:27:55.936
+Now tick D seven and watch N two change to met with tension.
+
+286
+00:27:55.936 --> 00:28:03.325
+The effort points on each decision are an illustrative assumption, not dollars, but they are useful.
+
+287
+00:28:03.325 --> 00:28:13.522
+Drag the effort budget down and press best fit, and the widget searches every combination for the most requirements met within the budget.
+
+288
+00:28:13.522 --> 00:28:17.808
+Try it, and notice which decisions survive a tight budget.
+
+289
+00:28:17.808 --> 00:28:22.759
+Then press a requirement name to read the reasons behind each cell.
+
+290
+00:28:22.759 --> 00:28:24.359
+Two more observations.
+
+291
+00:28:24.359 --> 00:28:27.123
+First, decisions depend on each other.
+
+292
+00:28:27.123 --> 00:28:30.251
+D five encrypts a cache that D one creates.
+
+293
+00:28:30.251 --> 00:28:35.343
+Without D one, D five protects nothing here, and the mapper warns you.
+
+294
+00:28:35.343 --> 00:28:41.599
+Always ask whether a decision is a free-standing choice or a compensation for another.
+
+295
+00:28:41.599 --> 00:28:45.819
+Second, priorities decide which tension you resolve first.
+
+296
+00:28:45.819 --> 00:28:58.185
+The case packet sets a one-time budget ceiling of three hundred ten thousand dollars, with hosting kept in a separate operating line, and a hard deadline of eight months.
+
+297
+00:28:58.185 --> 00:28:59.422
+Effort is scarce.
+
+298
+00:28:59.422 --> 00:29:05.969
+So you rank the requirements with the sponsor and spend on the ones that cannot be missed.
+
+299
+00:29:05.969 --> 00:29:10.843
+Booking and check-in available on Saturday is probably one of them.
+
+300
+00:29:10.843 --> 00:29:13.825
+A slightly longer unlock step may not be.
+
+301
+00:29:13.825 --> 00:29:16.953
+Notice that ranking is a business judgment.
+
+302
+00:29:16.953 --> 00:29:26.483
+Your role as analyst is to make the trade visible and to see that the person who owns the consequence is the person who accepts it.
+
+303
+00:29:26.483 --> 00:29:26.879
+Recap.
+
+304
+00:29:26.879 --> 00:29:30.775
+Every decision serves some requirements and strains others.
+
+305
+00:29:30.775 --> 00:29:35.067
+Read the matrix by columns for gaps and by rows for hidden costs.
+
+306
+00:29:35.067 --> 00:29:40.877
+Handle each tension by compensating, relaxing the target, or accepting and recording it.
+
+307
+00:29:40.877 --> 00:29:45.103
+Decisions depend on each other, and priorities decide the order.
+
+308
+00:29:45.103 --> 00:29:51.376
+Lecture thirteen A covered the notation in detail, so here is only what the workshop uses.
+
+309
+00:29:51.376 --> 00:30:05.803
+A node is a three-dimensional box with a keyword, device for physical hardware, and execution environment for a software platform that hosts other software, such as a browser or a database management system.
+
+310
+00:30:05.803 --> 00:30:12.564
+An artifact is a rectangle marked with the artifact keyword, placed inside the node that runs it.
+
+311
+00:30:12.564 --> 00:30:18.279
+A communication path is a line between nodes, labeled with its protocol or medium.
+
+312
+00:30:18.279 --> 00:30:22.879
+A multiplicity such as one to many shows how many instances exist.
+
+313
+00:30:22.879 --> 00:30:25.806
+Keywords sit in angle quotes, like device.
+
+314
+00:30:25.806 --> 00:30:30.546
+One honest note about the dashed region that marks what Pulse hosts.
+
+315
+00:30:30.546 --> 00:30:35.285
+That is a drawing convention, not a formal UML element, so label it.
+
+316
+00:30:35.285 --> 00:30:40.024
+And components such as BookingService belong on a component diagram.
+
+317
+00:30:40.024 --> 00:30:44.276
+The deployment diagram shows the artifact that packages them.
+
+318
+00:30:44.276 --> 00:30:45.531
+Now the workshop.
+
+319
+00:30:45.531 --> 00:30:50.552
+Seven steps, run in order, and a team can do them in thirty minutes.
+
+320
+00:30:50.552 --> 00:30:53.063
+Step one, collect the constraints.
+
+321
+00:30:53.063 --> 00:31:00.816
+List the nonfunctional targets that affect placement, N one to N seven in our case, and draw nothing yet.
+
+322
+00:31:00.816 --> 00:31:06.649
+This stops the common habit of sketching boxes first and justifying them later.
+
+323
+00:31:06.649 --> 00:31:09.382
+Step two, list what must be deployed.
+
+324
+00:31:09.382 --> 00:31:25.183
+Name the software pieces from the design: the booking page, the check-in console, the manager dashboard, the application package, the report job, the database schema, and the roster-and-queue copy that D one needs.
+
+325
+00:31:25.183 --> 00:31:27.177
+Step three, name the nodes.
+
+326
+00:31:27.177 --> 00:31:29.614
+For each piece ask where it runs.
+
+327
+00:31:29.614 --> 00:31:39.287
+Group pieces that run on the same machine and platform, give each machine a device node and each platform an execution environment.
+
+328
+00:31:39.287 --> 00:31:41.797
+The test for step three is simple.
+
+329
+00:31:41.797 --> 00:31:48.000
+If you cannot say what machine an item runs on, you do not yet have a design for it.
+
+330
+00:31:48.000 --> 00:31:50.181
+Step four, place the artifacts.
+
+331
+00:31:50.181 --> 00:31:54.684
+Put each artifact inside the execution environment that runs it.
+
+332
+00:31:54.684 --> 00:31:57.217
+Step five, draw and label the paths.
+
+333
+00:31:57.217 --> 00:31:58.906
+Connect nodes that talk.
+
+334
+00:31:58.906 --> 00:32:06.505
+Label every line with its protocol or medium, and add multiplicities wherever more than one instance exists.
+
+335
+00:32:06.505 --> 00:32:08.475
+Step six, mark the boundary.
+
+336
+00:32:08.475 --> 00:32:14.526
+Show what Pulse deploys and operates, and draw the systems owned by others outside it.
+
+337
+00:32:14.526 --> 00:32:23.180
+This is where the payment gateway goes outside the line, and where you remember that outside the line does not mean absent.
+
+338
+00:32:23.180 --> 00:32:24.517
+It means dependent.
+
+339
+00:32:24.517 --> 00:32:26.627
+Step seven, test and document.
+
+340
+00:32:26.627 --> 00:32:33.382
+Walk failure scenarios against the drawing, then record the decisions and trade-offs in the log.
+
+341
+00:32:33.382 --> 00:32:36.337
+We will do step seven in the next section.
+
+342
+00:32:36.337 --> 00:32:38.729
+Notice how the order protects you.
+
+343
+00:32:38.729 --> 00:32:47.172
+Constraints come first so the diagram serves them, and testing comes last so the diagram is checked rather than admired.
+
+344
+00:32:47.172 --> 00:32:52.649
+Now let us build the PBMS diagram in six passes, and watch the figure grow.
+
+345
+00:32:52.649 --> 00:32:54.256
+Pass one, the clients.
+
+346
+00:32:54.256 --> 00:32:56.957
+Three kinds of device reach the PBMS.
+
+347
+00:32:56.957 --> 00:33:01.193
+A member's phone runs a web browser with the booking page.
+
+348
+00:33:01.193 --> 00:33:09.736
+The front-desk tablet runs a browser with the check-in console and the roster-and-queue artifact that D one requires.
+
+349
+00:33:09.736 --> 00:33:13.606
+A manager's laptop runs a browser with the dashboard.
+
+350
+00:33:13.606 --> 00:33:23.099
+Each client is a device holding an execution environment holding artifacts, and none holds business rules or database credentials.
+
+351
+00:33:23.099 --> 00:33:25.217
+Pass two, the studio network.
+
+352
+00:33:25.217 --> 00:33:28.795
+The tablet does not reach the Internet by itself.
+
+353
+00:33:28.795 --> 00:33:35.367
+It goes through the studio Wi-Fi router, one per studio, four now and five with Northside.
+
+354
+00:33:35.367 --> 00:33:41.866
+The multiplicity one to many near the tablet says a studio may have more than one tablet.
+
+355
+00:33:41.866 --> 00:33:45.517
+This pass makes the case packet's warning visible.
+
+356
+00:33:45.517 --> 00:33:52.966
+Connectivity at the studio is a link in the chain, and it is labeled so a reviewer can think about it.
+
+357
+00:33:52.966 --> 00:33:56.789
+Pass three, the cloud boundary and the application tier.
+
+358
+00:33:56.789 --> 00:34:06.553
+Inside the dashed region sit a load balancer and an application server virtual machine, a VM, running two instances of the application runtime.
+
+359
+00:34:06.553 --> 00:34:11.742
+The runtime hosts two artifacts, the application package and the report job.
+
+360
+00:34:11.742 --> 00:34:17.068
+The labels one and two on the link say one balancer in front of two instances.
+
+361
+00:34:17.068 --> 00:34:18.843
+That is D two on the page.
+
+362
+00:34:18.843 --> 00:34:20.550
+Pass four, the data tier.
+
+363
+00:34:20.550 --> 00:34:29.494
+The application server reaches the database server over structured query language, SQL, carried over transport layer security, TLS.
+
+364
+00:34:29.494 --> 00:34:41.375
+The database server runs a relational database management system holding the schema, and a standby database with the same schema stays in step through a synchronization path.
+
+365
+00:34:41.375 --> 00:34:42.467
+That is D three.
+
+366
+00:34:42.467 --> 00:34:47.725
+Notice that nothing about the database is exposed to the tablet or the phone.
+
+367
+00:34:47.725 --> 00:34:54.621
+Everything goes through the application server, which is where business rules and credentials belong.
+
+368
+00:34:54.621 --> 00:34:56.658
+Pass five, the outside world.
+
+369
+00:34:56.658 --> 00:35:07.336
+The payment gateway and the notification provider are amber nodes outside the boundary, reached by Hypertext Transfer Protocol Secure, HTTPS, API calls.
+
+370
+00:35:07.336 --> 00:35:09.303
+Pulse deploys nothing there.
+
+371
+00:35:09.303 --> 00:35:11.480
+Drawing them is not decoration.
+
+372
+00:35:11.480 --> 00:35:19.559
+They are dependencies Pulse does not control, and D four, the gateway-hosted payment form, relies on the first one.
+
+373
+00:35:19.559 --> 00:35:25.390
+If the gateway goes down, renewals wait, and your diagram should make that visible.
+
+374
+00:35:25.390 --> 00:35:27.919
+Pass six, labels and multiplicities.
+
+375
+00:35:27.919 --> 00:35:36.278
+Check that every line has a label, that every artifact sits inside a node, and that the legend explains your color use.
+
+376
+00:35:36.278 --> 00:35:45.200
+Colors help the reader, but the keywords and shapes carry the meaning, so the diagram must still be correct in black and white.
+
+377
+00:35:45.200 --> 00:35:55.034
+When you finish pass six, put the diagram next to the trace matrix and check that every green cell has something on the drawing to point at.
+
+378
+00:35:55.034 --> 00:36:01.702
+Take a moment over those path labels, because they are doing more work than they look like.
+
+379
+00:36:01.702 --> 00:36:05.146
+A label tells a reviewer what questions to ask.
+
+380
+00:36:05.146 --> 00:36:16.283
+Wi-Fi says the first hop is local, shared with other devices, and the least reliable link in the whole chain, so ask what the tablet does when it drops.
+
+381
+00:36:16.283 --> 00:36:25.882
+HTTPS says traffic crosses the public Internet and is encrypted in transit, so ask where the certificates live and who renews them.
+
+382
+00:36:25.882 --> 00:36:41.562
+SQL over TLS says the application server speaks to the database inside the hosting environment and the connection is encrypted, so ask who holds the database credentials and whether anyone else can reach that path.
+
+383
+00:36:41.562 --> 00:36:53.212
+Synchronization between the database and its standby says the standby might lag a little, so ask how much lag the sponsor can accept at the moment of failover.
+
+384
+00:36:53.212 --> 00:36:59.586
+One short word on a line turns an unexplained link into a list of reasonable questions.
+
+385
+00:36:59.586 --> 00:37:01.301
+A diagram names the nodes.
+
+386
+00:37:01.301 --> 00:37:04.930
+A specification sizes them, so a vendor can price them.
+
+387
+00:37:04.930 --> 00:37:08.690
+For each node write a minimum specification and a reason.
+
+388
+00:37:08.690 --> 00:37:14.825
+These values are illustrative assumptions, to be confirmed by load testing and vendor quotes.
+
+389
+00:37:14.825 --> 00:37:24.918
+A front-desk tablet: a current mainstream tablet, four gigabytes of memory, sixty-four gigabytes of storage, device encryption on and managed enrollment.
+
+390
+00:37:24.918 --> 00:37:28.876
+Enrollment is what makes the remote wipe of D five possible.
+
+391
+00:37:28.876 --> 00:37:39.364
+A studio router: business-grade, with a guest network kept separate from the staff network, so members' phones do not share a network with the check-in tablet.
+
+392
+00:37:39.364 --> 00:37:47.280
+An application server virtual machine: two virtual processors and eight gigabytes of memory per instance, two instances.
+
+393
+00:37:47.280 --> 00:37:50.843
+The second instance is there for D two, not for speed.
+
+394
+00:37:50.843 --> 00:38:03.310
+A database server: four virtual processors, sixteen gigabytes, encrypted solid-state storage, plus a standby of the same size, because the standby must carry the full load after a failover.
+
+395
+00:38:03.310 --> 00:38:03.692
+Recap.
+
+396
+00:38:03.692 --> 00:38:08.276
+Run the seven workshop steps in order, constraints first and tests last.
+
+397
+00:38:08.276 --> 00:38:15.660
+Build the PBMS diagram in six passes: clients, studio network, application tier, data tier, outside systems, labels.
+
+398
+00:38:15.660 --> 00:38:21.517
+Mark the boundary, label every path, and size every node with an illustrative specification.
+
+399
+00:38:21.517 --> 00:38:23.510
+Pause the video and try this.
+
+400
+00:38:23.510 --> 00:38:24.610
+Northside opens.
+
+401
+00:38:24.610 --> 00:38:32.307
+Using the finished PBMS deployment diagram, say exactly what you add, what you change, and what you leave alone.
+
+402
+00:38:32.307 --> 00:38:35.811
+Then say which requirement you are really checking.
+
+403
+00:38:35.811 --> 00:38:39.316
+Be specific about the nodes and the multiplicities.
+
+404
+00:38:39.316 --> 00:38:40.966
+You have ninety seconds.
+
+405
+00:40:10.966 --> 00:40:12.435
+Here is the answer.
+
+406
+00:40:12.435 --> 00:40:19.318
+You add one studio Wi-Fi router for Northside and the front-desk tablets that go with it.
+
+407
+00:40:19.318 --> 00:40:27.748
+The multiplicity one to many already says a studio can have several tablets, so the notation does not change.
+
+408
+00:40:27.748 --> 00:40:33.239
+You add a studio row to the data, because under D six a studio is data.
+
+409
+00:40:33.239 --> 00:40:37.880
+You change the note beside the router from four now to five.
+
+410
+00:40:37.880 --> 00:40:46.310
+And you leave every cloud node alone, the balancer, both application instances, the database and the standby.
+
+411
+00:40:46.310 --> 00:40:52.806
+That is the whole point of N six, and the diagram proves it by what does not change.
+
+412
+00:40:52.806 --> 00:40:58.220
+If your answer needed a new copy of the application, N six would fail.
+
+413
+00:40:58.220 --> 00:41:00.618
+One more thing to say out loud.
+
+414
+00:41:00.618 --> 00:41:09.667
+The change touches N three as well, because Northside now lives inside the blast radius of the one shared deployment.
+
+415
+00:41:09.667 --> 00:41:12.992
+The new studio does not break availability.
+
+416
+00:41:12.992 --> 00:41:15.931
+It raises the stakes of protecting it.
+
+417
+00:41:15.931 --> 00:41:21.790
+Step seven of the workshop is testing, and the test is a failure walkthrough.
+
+418
+00:41:21.790 --> 00:41:27.496
+A deployment diagram is a model of failure as much as a model of structure.
+
+419
+00:41:27.496 --> 00:41:37.920
+Take a scenario, find the node or the path on the drawing that fails, say what the user experiences, and name the requirement under test.
+
+420
+00:41:37.920 --> 00:41:45.605
+Do it in a table with three columns, scenario, what fails on the drawing, and requirement under test.
+
+421
+00:41:45.605 --> 00:41:48.573
+The method matters because it is cheap.
+
+422
+00:41:48.573 --> 00:41:50.855
+You are not building anything.
+
+423
+00:41:50.855 --> 00:41:55.345
+You are pointing at a picture and asking what happens next.
+
+424
+00:41:55.345 --> 00:42:09.877
+A team that does ten of these in half an hour finds problems that would otherwise appear in production, and the problems are found by asking about the physical world, not by reading the code.
+
+425
+00:42:09.877 --> 00:42:16.345
+If you cannot point at the thing that fails, your diagram is not detailed enough yet.
+
+426
+00:42:16.345 --> 00:42:17.435
+First scenario.
+
+427
+00:42:17.435 --> 00:42:20.996
+The Harbor studio loses Wi-Fi for twenty minutes.
+
+428
+00:42:20.996 --> 00:42:26.157
+On the drawing, the Wi-Fi path between the tablet and the router fails.
+
+429
+00:42:26.157 --> 00:42:35.678
+Because the tablet holds the roster and the queue, it keeps checking in booked members from its own copy, and it queues the events.
+
+430
+00:42:35.678 --> 00:42:41.856
+When the link returns, the queue syncs upward and the server applies the transitions.
+
+431
+00:42:41.856 --> 00:42:49.996
+The requirements under test are N two directly, and N one, because the desk answer never waited for the network.
+
+432
+00:42:49.996 --> 00:42:51.159
+Second scenario.
+
+433
+00:42:51.159 --> 00:42:54.647
+One application instance crashes during a patch.
+
+434
+00:42:54.647 --> 00:43:00.171
+On the drawing, one of the two instances behind the load balancer goes dark.
+
+435
+00:43:00.171 --> 00:43:04.968
+The balancer sends traffic to the other, and users notice nothing.
+
+436
+00:43:04.968 --> 00:43:07.730
+The requirement under test is N three.
+
+437
+00:43:07.730 --> 00:43:12.236
+Notice that in both scenarios the diagram does the explaining.
+
+438
+00:43:12.236 --> 00:43:18.414
+You point to a path or to a node, and the answer follows from the structure you drew.
+
+439
+00:43:18.414 --> 00:43:20.002
+Three more scenarios.
+
+440
+00:43:20.002 --> 00:43:22.044
+The primary database fails.
+
+441
+00:43:22.044 --> 00:43:27.642
+On the drawing the database server goes dark, and the standby is promoted.
+
+442
+00:43:27.642 --> 00:43:35.508
+Booking is briefly unavailable during the switch, which is why failover time belongs in the requirement.
+
+443
+00:43:35.508 --> 00:43:37.172
+N three is under test.
+
+444
+00:43:37.172 --> 00:43:39.290
+The payment gateway is down.
+
+445
+00:43:39.290 --> 00:43:45.039
+The external node fails, bookings and check-ins continue, and renewals wait.
+
+446
+00:43:45.039 --> 00:43:53.662
+Because of D four, PBMS handles no card data either way, so there is nothing to protect or lose, and N four holds.
+
+447
+00:43:53.662 --> 00:43:55.704
+A tablet is left in a taxi.
+
+448
+00:43:55.704 --> 00:43:57.519
+The tablet node is gone.
+
+449
+00:43:57.519 --> 00:44:04.630
+The roster on it is encrypted, it contains at most that day's data, and a remote wipe is sent.
+
+450
+00:44:04.630 --> 00:44:09.092
+The audit log lists what that tablet's session could reach.
+
+451
+00:44:09.092 --> 00:44:10.454
+That tests N five.
+
+452
+00:44:10.454 --> 00:44:14.917
+Notice that every row has a requirement in the last column.
+
+453
+00:44:14.917 --> 00:44:17.715
+If a scenario tests nothing, drop it.
+
+454
+00:44:17.715 --> 00:44:21.724
+If a requirement is tested by no scenario, write one.
+
+455
+00:44:21.724 --> 00:44:26.069
+Notice that all the scenarios so far are technical failures.
+
+456
+00:44:26.069 --> 00:44:33.383
+A good set of walkthroughs also covers the human requirements, or the cultural one never gets tested.
+
+457
+00:44:33.383 --> 00:44:39.321
+N seven says a new associate checks in unaided after a fifteen-minute walkthrough.
+
+458
+00:44:39.321 --> 00:44:41.276
+So write a scenario for it.
+
+459
+00:44:41.276 --> 00:44:48.807
+A new hire starts a Saturday shift, gets fifteen minutes of walkthrough, and then faces the first queue.
+
+460
+00:44:48.807 --> 00:44:50.834
+What on the drawing matters?
+
+461
+00:44:50.834 --> 00:45:01.045
+The browser console, which looks like the booking page the associate already knows, and the auto-lock from D five, which adds an unlock step.
+
+462
+00:45:01.045 --> 00:45:04.810
+The scenario does not need the diagram to answer it.
+
+463
+00:45:04.810 --> 00:45:13.428
+It tells you what to put in the usability test plan: time a new volunteer through the walkthrough and watch the unlock.
+
+464
+00:45:13.428 --> 00:45:17.772
+In the same table, add Northside opening, which tests N six.
+
+465
+00:45:17.772 --> 00:45:25.448
+A set of scenarios should touch every requirement at least once, including the ones that are about people.
+
+466
+00:45:25.448 --> 00:45:29.766
+A walkthrough that finds nothing should make you suspicious.
+
+467
+00:45:29.766 --> 00:45:31.853
+A good one produces findings.
+
+468
+00:45:31.853 --> 00:45:34.588
+Look at the report job on our diagram.
+
+469
+00:45:34.588 --> 00:45:39.697
+It shares the application virtual machine with the application package.
+
+470
+00:45:39.697 --> 00:45:46.678
+Ask what happens when a manager runs a heavy monthly utilization report during Saturday check-in.
+
+471
+00:45:46.678 --> 00:45:51.643
+The report competes for the same processors as the check-in requests.
+
+472
+00:45:51.643 --> 00:45:54.234
+That finding is not a drawing error.
+
+473
+00:45:54.234 --> 00:46:01.142
+It is a design weakness that the picture made visible, and we will fix it in the worked example.
+
+474
+00:46:01.142 --> 00:46:02.798
+The discipline is this.
+
+475
+00:46:02.798 --> 00:46:09.706
+Every finding changes three things together: the diagram, the trace matrix and the decision log.
+
+476
+00:46:09.706 --> 00:46:14.600
+If you fix only the drawing, the log still describes the old design.
+
+477
+00:46:14.600 --> 00:46:21.724
+If you fix only the log, the next reviewer will find the old drawing and wonder which one is right.
+
+478
+00:46:21.724 --> 00:46:26.452
+Now the six drawing errors that reviewers find again and again.
+
+479
+00:46:26.452 --> 00:46:30.505
+Number one, the tablet talks straight to the database.
+
+480
+00:46:30.505 --> 00:46:36.509
+Business rules and database credentials would then live on a device in a studio.
+
+481
+00:46:36.509 --> 00:46:39.961
+Route the path through the application server.
+
+482
+00:46:39.961 --> 00:46:42.663
+Number two, a class drawn as a node.
+
+483
+00:46:42.663 --> 00:46:47.016
+BookingService is a component, a piece of software design.
+
+484
+00:46:47.016 --> 00:46:54.296
+On a deployment diagram you show the artifact that packages it, placed on a node that can run it.
+
+485
+00:46:54.296 --> 00:46:58.949
+Number three, someone else's system sits inside your boundary.
+
+486
+00:46:58.949 --> 00:47:02.777
+The payment gateway is run by another organization.
+
+487
+00:47:02.777 --> 00:47:05.554
+Draw it outside, with a labeled path.
+
+488
+00:47:05.554 --> 00:47:09.156
+Pulse deploys nothing on it and does not run it.
+
+489
+00:47:09.156 --> 00:47:15.761
+The test for number three is to ask who gets paged at three in the morning if it breaks.
+
+490
+00:47:15.761 --> 00:47:22.966
+If the answer is not Pulse, it belongs outside the line, though it still belongs on the picture.
+
+491
+00:47:22.966 --> 00:47:26.644
+Number four, a communication path with no protocol.
+
+492
+00:47:26.644 --> 00:47:30.611
+Label every path, whether HTTPS, Wi-Fi or SQL over TLS.
+
+493
+00:47:30.611 --> 00:47:39.627
+The label is what lets a reviewer check speed and security, and a bare line invites everyone to imagine a different protocol.
+
+494
+00:47:39.627 --> 00:47:43.378
+Number five, one box called Server holds everything.
+
+495
+00:47:43.378 --> 00:47:48.139
+Website, application and database schema side by side in one node.
+
+496
+00:47:48.139 --> 00:47:59.391
+Separate nodes or execution environments for web, application and database, so that failure, patching and security can be reasoned about one role at a time.
+
+497
+00:47:59.391 --> 00:48:02.997
+Number six, the deploy arrow points the wrong way.
+
+498
+00:48:02.997 --> 00:48:08.551
+A deployment dependency runs from the artifact to the node it is deployed on.
+
+499
+00:48:08.551 --> 00:48:16.125
+Or, better, nest the artifact inside the node and skip the arrow, which says the same thing more cleanly.
+
+500
+00:48:16.125 --> 00:48:25.862
+That last one is the easiest to get wrong, because most arrows in a diagram point from the thing that needs to the thing that provides.
+
+501
+00:48:25.862 --> 00:48:35.046
+Finish every workshop with three deliverables, the diagram, the trace matrix and the decision log, and make sure they agree.
+
+502
+00:48:35.046 --> 00:48:43.415
+If the diagram shows a standby database, the log has a D three entry and the matrix has a green cell for N three.
+
+503
+00:48:43.415 --> 00:48:52.747
+Teams that keep the three in step find that reviews are short, because a reviewer can start from any one and check the others.
+
+504
+00:48:52.747 --> 00:48:59.043
+Teams that let them drift apart find that every review begins with the same sentence.
+
+505
+00:48:59.043 --> 00:49:00.450
+Which one is right?
+
+506
+00:49:00.450 --> 00:49:05.560
+Put all three in the project repository as the architecture baseline.
+
+507
+00:49:05.560 --> 00:49:17.781
+The construction team will build from them, the testers will derive nonfunctional test cases from the log, and the hosting partner will price from the specification.
+
+508
+00:49:17.781 --> 00:49:22.966
+They are a small set of documents that do a surprising amount of work.
+
+509
+00:49:22.966 --> 00:49:23.366
+Recap.
+
+510
+00:49:23.366 --> 00:49:29.840
+Test the diagram with failure walkthroughs, each tied to a requirement, including the human ones.
+
+511
+00:49:29.840 --> 00:49:34.311
+Every finding updates the diagram, the matrix and the log together.
+
+512
+00:49:34.311 --> 00:49:41.586
+Watch for the six common errors, and keep the three deliverables in agreement before anyone builds from them.
+
+513
+00:49:41.586 --> 00:49:44.664
+Let us run the whole path on the Pulse case.
+
+514
+00:49:44.664 --> 00:49:46.623
+You are the systems analyst.
+
+515
+00:49:46.623 --> 00:49:58.165
+The sponsor, Renee Okafor, wants an agreed architecture baseline before construction ramps up, whatever mix of build, buy and outsource the design strategy produces.
+
+516
+00:49:58.165 --> 00:50:00.963
+You have the seven illustrative targets.
+
+517
+00:50:00.963 --> 00:50:02.921
+Step one is to confirm them.
+
+518
+00:50:02.921 --> 00:50:14.883
+At the steering meeting you present N one to N seven with their percentiles and thresholds, and you ask the sponsor and the four studio managers to confirm or change them.
+
+519
+00:50:14.883 --> 00:50:28.943
+Suppose the Harbor manager reports, as a hypothetical for this exercise, that the studio's Wi-Fi sometimes drops for a stretch of minutes, and everyone agrees that Saturday morning is the busiest time.
+
+520
+00:50:28.943 --> 00:50:40.345
+That confirms N two as a requirement rather than a nicety, and it echoes the case packet's warning that the networks were not built for a business-critical system.
+
+521
+00:50:40.345 --> 00:50:44.747
+Step two, propose the decisions and record the tensions.
+
+522
+00:50:44.747 --> 00:50:48.599
+You propose D one to D eight and show the matrix.
+
+523
+00:50:48.599 --> 00:50:56.696
+You point at the four amber cells and give each tension an owner and one of the three handling options.
+
+524
+00:50:56.696 --> 00:51:04.006
+D one against N five is handled by D five, which encrypts the cache and allows a remote wipe.
+
+525
+00:51:04.006 --> 00:51:13.911
+D six against N three is handled by D two and D three, which remove the single points of failure inside the shared deployment.
+
+526
+00:51:13.911 --> 00:51:22.715
+D five against N seven cannot be removed, so it is accepted and logged, with a studio PIN to shorten the unlock.
+
+527
+00:51:22.715 --> 00:51:36.551
+D seven against N two is accepted as well, and an offline test is added to the test plan, so the browser-storage risk is checked before launch and not discovered on a Saturday.
+
+528
+00:51:36.551 --> 00:51:39.931
+Four tensions, four owners, nothing hidden.
+
+529
+00:51:39.931 --> 00:51:42.934
+Step three, draw the diagram and walk it.
+
+530
+00:51:42.934 --> 00:51:46.597
+You follow the seven steps and produce the figure.
+
+531
+00:51:46.597 --> 00:51:50.919
+During the failure walkthrough the team finds three things.
+
+532
+00:51:50.919 --> 00:51:58.171
+First, the load balancer is a single point of failure, the same finding the pause exercise gave us.
+
+533
+00:51:58.171 --> 00:52:07.767
+Second, the report job shares the application virtual machine, so a heavy monthly report could slow check-in at the busiest moment.
+
+534
+00:52:07.767 --> 00:52:19.341
+Third, the diagram shows a standby database but does not say who restores from a point-in-time backup if both copies are damaged, or how long that would take.
+
+535
+00:52:19.341 --> 00:52:22.637
+That third finding is not about nodes at all.
+
+536
+00:52:22.637 --> 00:52:27.911
+It is an operating responsibility, and it goes in the log with an owner.
+
+537
+00:52:27.911 --> 00:52:30.475
+A diagram cannot answer everything.
+
+538
+00:52:30.475 --> 00:52:34.138
+What it can do is make the missing answer obvious.
+
+539
+00:52:34.138 --> 00:52:35.838
+Now fix what you found.
+
+540
+00:52:35.838 --> 00:52:41.972
+Move the report job to its own instance and have it read from the standby database.
+
+541
+00:52:41.972 --> 00:52:44.116
+Three things improve at once.
+
+542
+00:52:44.116 --> 00:52:48.181
+Reports no longer compete with check-in for processors.
+
+543
+00:52:48.181 --> 00:52:52.837
+The standby, which was idle insurance, becomes a working asset.
+
+544
+00:52:52.837 --> 00:52:59.046
+And N one is better protected on Saturdays because the heavy work is somewhere else.
+
+545
+00:52:59.046 --> 00:53:00.302
+The cost is real.
+
+546
+00:53:00.302 --> 00:53:10.058
+The reporting instance needs a read-only path to the standby and some care that reports can tolerate data that lags a moment behind.
+
+547
+00:53:10.058 --> 00:53:15.380
+Record the change in the log, update the matrix, and redraw the diagram.
+
+548
+00:53:15.380 --> 00:53:28.905
+The figure in this lecture shows the baseline before that change, with the report job still on the application virtual machine, so that you can see the problem you were asked to find.
+
+549
+00:53:28.905 --> 00:53:32.897
+In your own work you would show the corrected drawing.
+
+550
+00:53:32.897 --> 00:53:34.318
+Step four, price it.
+
+551
+00:53:34.318 --> 00:53:41.712
+The node specification table goes to the hosting partner and to the vendors in the build-or-buy process.
+
+552
+00:53:41.712 --> 00:53:52.162
+The case packet gives a one-time budget of three hundred ten thousand dollars, and it keeps hosting and subscriptions in a separate operating line.
+
+553
+00:53:52.162 --> 00:53:57.991
+So your specification has to say which items are one-time and which are recurring.
+
+554
+00:53:57.991 --> 00:54:03.323
+Tablets and routers are purchases and land in the front-desk hardware line.
+
+555
+00:54:03.323 --> 00:54:11.925
+Hosting for the two application instances, the database and its standby, and the notification provider are monthly costs.
+
+556
+00:54:11.925 --> 00:54:14.413
+The standby is the interesting one.
+
+557
+00:54:14.413 --> 00:54:27.352
+It is a recurring cost that buys availability, and now you can show the sponsor exactly which requirement it serves, N three, and what the sponsor gives up if the standby is removed.
+
+558
+00:54:27.352 --> 00:54:29.840
+That is what a trace matrix is for.
+
+559
+00:54:29.840 --> 00:54:32.897
+It turns a budget cut into a visible trade.
+
+560
+00:54:32.897 --> 00:54:34.346
+Step five, sign-off.
+
+561
+00:54:34.346 --> 00:54:44.851
+The sponsor accepts the log, including the two accepted tensions and the offline limit, which is that check-in covers members who already booked.
+
+562
+00:54:44.851 --> 00:54:50.285
+The three deliverables go into the repository as the architecture baseline.
+
+563
+00:54:50.285 --> 00:54:52.531
+Then you run a short checklist.
+
+564
+00:54:52.531 --> 00:54:55.936
+Does every requirement have a serving decision?
+
+565
+00:54:55.936 --> 00:55:00.283
+Yes, every column in the matrix has at least one green cell.
+
+566
+00:55:00.283 --> 00:55:04.195
+Does every strain have an owner and a handling option?
+
+567
+00:55:04.195 --> 00:55:08.107
+Yes, the entries for D one, D five, D six and D seven.
+
+568
+00:55:08.107 --> 00:55:12.817
+Does every artifact sit inside a node, and is every path labeled?
+
+569
+00:55:12.817 --> 00:55:14.990
+Yes, by review of the diagram.
+
+570
+00:55:14.990 --> 00:55:18.902
+And does the walkthrough have any unanswered scenario?
+
+571
+00:55:18.902 --> 00:55:25.351
+One, the load balancer redundancy decision, which is still open with the hosting partner.
+
+572
+00:55:25.351 --> 00:55:27.959
+An honest checklist has an open row.
+
+573
+00:55:27.959 --> 00:55:34.552
+A sign-off sheet that is all green on the first try usually means nobody tested the claims.
+
+574
+00:55:34.552 --> 00:55:36.285
+Five mistakes to avoid.
+
+575
+00:55:36.285 --> 00:55:39.450
+First, writing requirements as adjectives.
+
+576
+00:55:39.450 --> 00:55:42.690
+Fast and secure cannot be tested or priced.
+
+577
+00:55:42.690 --> 00:55:48.115
+Add a measure, a threshold, a percentile where it fits, and a condition.
+
+578
+00:55:48.115 --> 00:55:50.978
+Second, presenting a decision as free.
+
+579
+00:55:50.978 --> 00:55:56.178
+If your matrix has only green cells, you have not found the cost yet.
+
+580
+00:55:56.178 --> 00:56:01.527
+Name what each decision strains before the sponsor or the auditor does.
+
+581
+00:56:01.527 --> 00:56:09.665
+The sponsor will feel the cost sooner or later, and the later it arrives, the more it feels like a betrayal.
+
+582
+00:56:09.665 --> 00:56:14.111
+Say it early, with an owner, and it feels like engineering.
+
+583
+00:56:14.111 --> 00:56:23.379
+A good habit is to write the strain before the benefit when you present a decision, because it forces you to have found it.
+
+584
+00:56:23.379 --> 00:56:28.201
+Third, replicating one tier and calling the system highly available.
+
+585
+00:56:28.201 --> 00:56:36.284
+Two application instances in front of one database, or behind one balancer, still stop when the single part stops.
+
+586
+00:56:36.284 --> 00:56:38.269
+Walk the chain and multiply.
+
+587
+00:56:38.269 --> 00:56:41.672
+Fourth, assuming the cloud provides the quality.
+
+588
+00:56:41.672 --> 00:56:47.557
+A cloud provider offers building blocks, and some of them are redundant by default.
+
+589
+00:56:47.557 --> 00:56:59.540
+Whether you run two instances, whether you keep a standby, whether you test a restore, those are still your decisions, and they must appear in your diagram and your log.
+
+590
+00:56:59.540 --> 00:57:07.197
+The lecture thirteen A figure about who manages each layer is the right thing to keep open next to this one.
+
+591
+00:57:07.197 --> 00:57:09.750
+Cloud changes who runs the machines.
+
+592
+00:57:09.750 --> 00:57:13.862
+It does not change who is accountable for the requirement.
+
+593
+00:57:13.862 --> 00:57:18.629
+Fifth, letting the diagram, the matrix and the log drift apart.
+
+594
+00:57:18.629 --> 00:57:30.885
+A diagram with a standby database and a log that never mentions it will be wrong in the next review, and everyone will have to reconstruct the intent from memory.
+
+595
+00:57:30.885 --> 00:57:32.398
+The cure is a habit.
+
+596
+00:57:32.398 --> 00:57:41.099
+Any change to one of the three triggers a check of the other two, and the person making the change owns that check.
+
+597
+00:57:41.099 --> 00:57:44.504
+These five mistakes have something in common.
+
+598
+00:57:44.504 --> 00:57:58.652
+Each one is a failure to say something out loud: a target never stated as a number, a cost never named, a weak link never walked, an assumption never questioned, a document never updated.
+
+599
+00:57:58.652 --> 00:58:07.655
+Architecture is mostly the discipline of saying things out loud, and writing them where the next person will find them.
+
+600
+00:58:07.655 --> 00:58:09.964
+Here is the lecture in one minute.
+
+601
+00:58:09.964 --> 00:58:20.420
+Nonfunctional requirements drive physical architecture, and they become useful only when they are measurable, with a measure, a threshold and a condition.
+
+602
+00:58:20.420 --> 00:58:29.247
+Each requirement leads to a question, a lever and a decision, and every decision serves some requirements while it strains others.
+
+603
+00:58:29.247 --> 00:58:38.957
+The trace matrix shows both, and there are three honest responses to a strain: compensate for it, relax the target, or accept it and record it.
+
+604
+00:58:38.957 --> 00:58:50.500
+The deployment diagram workshop turns decisions into a drawing by listing what must be deployed, naming nodes, placing artifacts, labeling paths and marking the boundary.
+
+605
+00:58:50.500 --> 00:58:57.358
+Failure walkthroughs test the drawing and find weaknesses such as a lone load balancer before launch.
+
+606
+00:58:57.358 --> 00:59:01.092
+Six common errors are easy to avoid when you know them.
+
+607
+00:59:01.092 --> 00:59:04.759
+Keep the diagram, the matrix and the log in agreement.
+
+608
+00:59:04.759 --> 00:59:10.608
+Next time, in lecture fourteen A, we move from designing the system to building it.
+
+609
+00:59:10.608 --> 00:59:15.753
+The topic is system construction: programming, documentation and testing.
+
+610
+00:59:15.753 --> 00:59:23.646
+The architecture you recorded today becomes the environment that developers build for and testers must exercise.
+
+611
+00:59:23.646 --> 00:59:37.318
+The offline queue from D one, the failover from D three, and the labeled paths on your diagram all turn into test cases, in the same way that the Booking state machine did earlier in the course.
+
+612
+00:59:37.318 --> 00:59:39.221
+So bring your decision log.
+
+613
+00:59:39.221 --> 00:59:48.595
+It is the source of several nonfunctional test cases, and it is the first place a tester will look to learn what the system promised.
+
+614
+00:59:48.595 --> 00:59:59.307
+For the in-class activity, your team will extend this design to a self-service kiosk at Northside, with its own targets, decisions and diagram fragment.
+
+615
+00:59:59.307 --> 01:00:01.773
+Try the mapper widget before class.
+
+616
+01:00:01.773 --> 01:00:02.690
+See you then.

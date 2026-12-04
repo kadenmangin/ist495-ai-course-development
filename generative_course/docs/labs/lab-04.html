@@ -98,8 +98,14 @@ Ca(module) = count of other modules whose dep list contains module.
 Class definition for cohesion: {"methods": {method_name: [attributes touched]}}.
 
 Implement every function below. Run:  pytest labs/lab-04/tests -v
+
+This is the student starter file: every function body is a placeholder that raises
+NotImplementedError and its docstring states the required behavior. Ce stands for
+efferent (outgoing) coupling and Ca for afferent (incoming) coupling. The
+autograder is ../tests/test_architecture_metrics.py.
 """
 from __future__ import annotations
+# combinations() is provided to help you enumerate each unordered pair of methods.
 from itertools import combinations
 
 
@@ -256,20 +262,38 @@ def is_cohesive(class_def: dict, threshold: int = 0) -&gt; bool:
 <li>Treating a module's dependency list as already deduplicated (not using a set) → wrong Ce on a graph with a repeated dependency entry.</li>
 <li>LCOM computed without clipping at 0 (returning a negative number for a highly cohesive class) → autograder test fails (already counted).</li>
 </ul>
-<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-04/tests -v</code> runs the reference solution (13/13).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>architecture_metrics.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/architecture_metrics.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Coupling &amp; Cohesion Analyzer (reference solution)."""
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-04/tests -v</code> runs the reference solution (13/13).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>architecture_metrics.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/architecture_metrics.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Coupling &amp; Cohesion Analyzer (reference solution).
+
+This is the instructor's finished version of ../starter/architecture_metrics.py.
+It measures software design quality two ways: coupling (how much modules depend on
+each other, and the resulting instability score) and cohesion (whether the methods
+of one class work on the same data, using a simplified LCOM score).
+"""
 from __future__ import annotations
 from itertools import combinations
 
 
 def efferent_coupling(deps: dict, module: str) -&gt; int:
+    # set() removes duplicate entries so a repeated dependency is counted once; .get handles unknown modules.
+    """Return Ce: how many distinct modules `module` depends on (outgoing arrows)."""
     return len(set(deps.get(module, [])))
 
 
 def afferent_coupling(deps: dict, module: str) -&gt; int:
+    # Count modules other than this one whose dependency list mentions it.
+    """Return Ca: how many other modules depend on `module` (incoming arrows).
+
+    A module that lists itself does not count.
+    """
     return sum(1 for name, targets in deps.items() if name != module and module in targets)
 
 
 def instability(deps: dict, module: str) -&gt; float:
+    """Return Ce / (Ce + Ca): 0 means very stable, 1 means very unstable.
+
+    Raises ValueError for a module with no dependencies in either direction, where the
+    ratio is undefined.
+    """
     ce = efferent_coupling(deps, module)
     ca = afferent_coupling(deps, module)
     if ce + ca == 0:
@@ -278,6 +302,10 @@ def instability(deps: dict, module: str) -&gt; float:
 
 
 def instability_report(deps: dict) -&gt; dict:
+    """Return Ce, Ca and instability for every module, in sorted name order.
+
+    Isolated modules get an instability of None instead of raising.
+    """
     report = {}
     for module in sorted(deps):
         ce = efferent_coupling(deps, module)
@@ -285,41 +313,57 @@ def instability_report(deps: dict) -&gt; dict:
         report[module] = {
             "ce": ce,
             "ca": ca,
+            # Avoid dividing by zero: isolated modules report None.
             "instability": (ce / (ce + ca)) if (ce + ca) &gt; 0 else None,
         }
     return report
 
 
 def dangling_dependencies(deps: dict) -&gt; list:
+    # Gather every module name that appears as a dependency anywhere.
+    """Return the sorted names that are depended on but never defined as modules themselves."""
     targets = {t for targets in deps.values() for t in targets}
     return sorted(targets - set(deps.keys()))
 
 
 def shared_attribute_pairs(class_def: dict) -&gt; int:
+    """Count method pairs that touch at least one attribute in common."""
     methods = class_def["methods"]
     count = 0
+    # combinations(..., 2) yields each unordered pair of methods exactly once.
     for (m1, attrs1), (m2, attrs2) in combinations(methods.items(), 2):
+        # "&amp;" is set intersection: non-empty means the two methods share an attribute.
         if set(attrs1) &amp; set(attrs2):
             count += 1
     return count
 
 
 def disjoint_attribute_pairs(class_def: dict) -&gt; int:
+    """Count method pairs that touch no attribute in common."""
     methods = class_def["methods"]
     count = 0
+    # combinations(..., 2) yields each unordered pair of methods exactly once.
     for (m1, attrs1), (m2, attrs2) in combinations(methods.items(), 2):
+        # Empty intersection means the two methods share nothing.
         if not (set(attrs1) &amp; set(attrs2)):
             count += 1
     return count
 
 
 def lcom(class_def: dict) -&gt; int:
+    # With fewer than two methods there are no pairs to compare.
+    """Return a simplified Lack of Cohesion of Methods score.
+
+    It is disjoint pairs minus shared pairs, never below 0. A higher number means the
+    class is doing unrelated jobs and probably should be split.
+    """
     if len(class_def["methods"]) &lt; 2:
         return 0
     return max(0, disjoint_attribute_pairs(class_def) - shared_attribute_pairs(class_def))
 
 
 def is_cohesive(class_def: dict, threshold: int = 0) -&gt; bool:
+    """Return True if the class's LCOM score is at or under `threshold` (default 0)."""
     return lcom(class_def) &lt;= threshold
 </code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-04", "title": "Lab 04 \u2014 Coupling &amp; Cohesion Analyzer"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-08-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
 <footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>

@@ -1,0 +1,2363 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.448
+It is month four of the Pulse Fitness project, and the steering group is sitting in a meeting room.
+
+2
+00:00:07.448 --> 00:00:12.790
+Renee Okafor, the owner, has one question on the table in front of her.
+
+3
+00:00:12.790 --> 00:00:17.680
+Do we build the new system, buy one, or hire someone to build it?
+
+4
+00:00:17.680 --> 00:00:21.893
+Three people have three answers, and all three are sure.
+
+5
+00:00:21.893 --> 00:00:30.621
+The studio manager from Uptown wants to buy, because she has seen a booking product that looked wonderful in a demo.
+
+6
+00:00:30.621 --> 00:00:39.047
+The corporate operations lead wants to build, because nothing she has seen tracks equipment the way Pulse needs.
+
+7
+00:00:39.047 --> 00:00:43.110
+A third person says to outsource it and stop worrying.
+
+8
+00:00:43.110 --> 00:00:45.969
+Each of them is right about something.
+
+9
+00:00:45.969 --> 00:00:48.752
+But the calendar is on nobody's side.
+
+10
+00:00:48.752 --> 00:00:59.436
+ClassSpot, the booking app Pulse uses today, ends its small-business tier eight months after kickoff, and about four of those months are left.
+
+11
+00:00:59.436 --> 00:01:04.326
+Today you learn how an analyst turns that argument into evidence.
+
+12
+00:01:04.326 --> 00:01:14.483
+Then, in the second half, we point the same discipline at our own work and review a whole set of models before anyone builds from them.
+
+13
+00:01:14.483 --> 00:01:18.728
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:18.728 --> 00:01:32.590
+First, compare custom, packaged, outsourced and hybrid strategies for Pulse Fitness on control and fit, time to value, total cost, lock-in, integration, risk and skills, and name the hidden costs on each side.
+
+15
+00:01:32.590 --> 00:01:41.345
+Second, apply hard-constraint screens before scoring options in a weighted matrix, and explain what a weighted sum cannot represent.
+
+16
+00:01:41.345 --> 00:01:50.232
+Third, describe what a request for proposal contains, and design a scripted demonstration that tests a vendor against Pulse scenarios.
+
+17
+00:01:50.232 --> 00:02:01.906
+Fourth, review a set of analysis models for agreement between the use-case, activity, sequence, class and state models, and trace every requirement to a model element and back.
+
+18
+00:02:01.906 --> 00:02:09.931
+Fifth, give every class a layer and a package, and spot coupling and cohesion smells, including a cycle between packages.
+
+19
+00:02:09.931 --> 00:02:12.545
+Start with where this decision sits.
+
+20
+00:02:12.545 --> 00:02:20.388
+By month four the Pulse analysis team has finished describing what the system must do and what it must know.
+
+21
+00:02:20.388 --> 00:02:27.214
+The use cases, the class model and the behavior models say nothing about who builds it or how.
+
+22
+00:02:27.214 --> 00:02:32.007
+The first design question is therefore not a database or a screen.
+
+23
+00:02:32.007 --> 00:02:35.275
+It is how the system will be acquired at all.
+
+24
+00:02:35.275 --> 00:02:46.095
+That choice shapes everything after it, because a design for software Pulse will build is different from a design for a product Pulse will configure.
+
+25
+00:02:46.095 --> 00:02:54.809
+In the case packet, the decision falls in month four, after analysis and before architecture, data and interface design.
+
+26
+00:02:54.809 --> 00:02:57.714
+The packet also fixes what happens next.
+
+27
+00:02:57.714 --> 00:03:07.953
+Construction and testing run through months five to seven, and installation and conversion happen studio by studio in months seven and eight.
+
+28
+00:03:07.953 --> 00:03:19.862
+So when the steering group votes, roughly four months of working time remain before the first studio has to go live, and every option has to fit inside that window.
+
+29
+00:03:19.862 --> 00:03:22.938
+Here are the options, each in one sentence.
+
+30
+00:03:22.938 --> 00:03:37.103
+Custom development means Pulse designs and builds the software to its own models, using its own staff or contractors working under its direction, and Pulse owns the code and every decision about it.
+
+31
+00:03:37.103 --> 00:03:50.265
+Packaged software, often called commercial off-the-shelf software, means Pulse licenses an existing product made for a category of business, such as fitness studios, and configures it.
+
+32
+00:03:50.265 --> 00:03:56.131
+Outsourcing means an outside firm builds custom software to Pulse's specification.
+
+33
+00:03:56.131 --> 00:04:02.069
+The software is bespoke, but the building is done by someone else under a contract.
+
+34
+00:04:02.069 --> 00:04:06.933
+And then there is a fourth thing, which is not a pure option at all.
+
+35
+00:04:06.933 --> 00:04:08.150
+You can mix them.
+
+36
+00:04:08.150 --> 00:04:17.593
+Nothing in the case packet says the whole system must be acquired one way, and the system has parts that are very different in kind.
+
+37
+00:04:17.593 --> 00:04:23.172
+Keep that in mind, because the mix turns out to matter a great deal for Pulse.
+
+38
+00:04:23.172 --> 00:04:27.248
+One distinction trips people up, and it matters for cost.
+
+39
+00:04:27.248 --> 00:04:34.613
+When you buy a package, three different things can happen to a requirement it does not match perfectly.
+
+40
+00:04:34.613 --> 00:04:41.191
+Configuration means you change how the product behaves using the settings it already offers.
+
+41
+00:04:41.191 --> 00:04:47.269
+Suppose the platform lets you choose how many hours before class a member may cancel.
+
+42
+00:04:47.269 --> 00:04:54.777
+That is configuration, and it is cheap and safe, because the vendor supports it and it survives upgrades.
+
+43
+00:04:54.777 --> 00:05:01.855
+Customization means changing the product with new code, usually written by the vendor or a partner.
+
+44
+00:05:01.855 --> 00:05:06.289
+It costs money, and it may break when the product is upgraded.
+
+45
+00:05:06.289 --> 00:05:13.367
+A workaround means leaving the product alone and adding a separate tool beside it to cover the gap.
+
+46
+00:05:13.367 --> 00:05:19.016
+A spreadsheet that tracks equipment next to a booking platform is a workaround.
+
+47
+00:05:19.016 --> 00:05:24.736
+When a vendor says a requirement is supported, ask which of the three they mean.
+
+48
+00:05:24.736 --> 00:05:27.310
+The word hides very different bills.
+
+49
+00:05:27.310 --> 00:05:32.031
+Now the facts Pulse brings to the table, all from the case packet.
+
+50
+00:05:32.031 --> 00:05:33.533
+The deadline is hard.
+
+51
+00:05:33.533 --> 00:05:41.687
+Booking must be live at all four studios before ClassSpot's small-business tier ends, and that date does not move.
+
+52
+00:05:41.687 --> 00:05:51.128
+The one-time budget ceiling is three hundred ten thousand dollars, with hosting and subscription costs in a separate operating line.
+
+53
+00:05:51.128 --> 00:06:02.858
+No active booking may be disrupted at go-live, so conversion is phased or runs in parallel, and the new system must be ready before the old one can be switched off.
+
+54
+00:06:02.858 --> 00:06:11.084
+The Northside studio opens in about ten months, so whatever is chosen must add a fifth location without a redesign.
+
+55
+00:06:11.084 --> 00:06:19.023
+Pulse today runs three disconnected tools: FitBill for billing, ClassSpot for booking, and paper for equipment.
+
+56
+00:06:19.023 --> 00:06:23.315
+The strategy must close that gap, not just replace one tool.
+
+57
+00:06:23.315 --> 00:06:26.891
+And the corporate team has no developers on staff.
+
+58
+00:06:26.891 --> 00:06:29.466
+Notice what the packet does not say.
+
+59
+00:06:29.466 --> 00:06:32.184
+It does not prefer building or buying.
+
+60
+00:06:32.184 --> 00:06:34.759
+The constraints will have to decide.
+
+61
+00:06:34.759 --> 00:06:35.626
+Quick recap.
+
+62
+00:06:35.626 --> 00:06:40.037
+The first design decision is how the system will be acquired.
+
+63
+00:06:40.037 --> 00:06:45.389
+There are three pure options, build, buy and outsource, and a mix of them.
+
+64
+00:06:45.389 --> 00:06:57.103
+The case packet fixes the deadline, the budget ceiling, the conversion plan and the three-tool gap before any vendor is called, and those facts decide the choice.
+
+65
+00:06:57.103 --> 00:07:01.976
+Six trade-offs, one at a time, with cost to follow in its own section.
+
+66
+00:07:01.976 --> 00:07:03.577
+First, control and fit.
+
+67
+00:07:03.577 --> 00:07:06.152
+A custom system fits by construction.
+
+68
+00:07:06.152 --> 00:07:17.011
+The Booking state machine you drew in week seven, with its Waitlisted state and the priority rule for Elite members, can be implemented exactly as modelled.
+
+69
+00:07:17.011 --> 00:07:20.421
+A package fits the market its vendor had in mind.
+
+70
+00:07:20.421 --> 00:07:29.331
+For classes, bookings, waitlists and check-in, that is usually a good fit, because many fitness businesses need the same things.
+
+71
+00:07:29.331 --> 00:07:35.317
+Where Pulse is unusual, the fit degrades into settings, customization and workarounds.
+
+72
+00:07:35.317 --> 00:07:47.498
+Equipment tracking, with a condition status and a maintenance history for each of about thirty-five machines per studio, is the likely gap, since it is not a booking function.
+
+73
+00:07:47.498 --> 00:07:49.308
+Control is the other half.
+
+74
+00:07:49.308 --> 00:07:51.814
+A custom roadmap is Pulse's roadmap.
+
+75
+00:07:51.814 --> 00:07:54.737
+A package's roadmap belongs to its vendor.
+
+76
+00:07:54.737 --> 00:08:00.167
+The honest question is whether control is worth paying for in each capability.
+
+77
+00:08:00.167 --> 00:08:04.552
+A booking calendar is not what makes a boutique studio special.
+
+78
+00:08:04.552 --> 00:08:06.213
+Second, time to value.
+
+79
+00:08:06.213 --> 00:08:14.894
+This is how soon real members and staff get use from the system, and at Pulse it is not a preference, it is a gate.
+
+80
+00:08:14.894 --> 00:08:16.178
+Look at the bars.
+
+81
+00:08:16.178 --> 00:08:25.992
+They are illustrative estimates I made up for this lecture, of the months of work on the booking critical path after the decision.
+
+82
+00:08:25.992 --> 00:08:31.201
+A custom build, at about five and a half months, starts from nothing.
+
+83
+00:08:31.201 --> 00:08:35.655
+Architecture, construction and testing are all still ahead.
+
+84
+00:08:35.655 --> 00:08:46.148
+A package, at about two months, starts from a working product, and the work is configuration, loading data and connecting to other systems.
+
+85
+00:08:46.148 --> 00:08:56.566
+Outsourcing, at about four and a half, includes the weeks it takes to pick a firm and sign a contract before anyone writes a line of code.
+
+86
+00:08:56.566 --> 00:08:57.925
+Now draw the line.
+
+87
+00:08:57.925 --> 00:09:02.681
+Decision in month four, conversion starting around month seven.
+
+88
+00:09:02.681 --> 00:09:04.568
+That leaves three months.
+
+89
+00:09:04.568 --> 00:09:09.098
+Anything whose bar crosses that line is not a slower option.
+
+90
+00:09:09.098 --> 00:09:10.759
+It is a failed option.
+
+91
+00:09:10.759 --> 00:09:12.066
+Third, integration.
+
+92
+00:09:12.066 --> 00:09:15.781
+Pulse's pain is not only that ClassSpot is going away.
+
+93
+00:09:15.781 --> 00:09:24.794
+It is that front-desk staff re-enter the same member information in two systems, and corporate cannot see what equipment is broken.
+
+94
+00:09:24.794 --> 00:09:28.509
+So judge each option by how much of the gap it closes.
+
+95
+00:09:28.509 --> 00:09:38.622
+A packaged booking platform replaces ClassSpot, and it usually connects to billing and the payment gateway through interfaces the vendor publishes.
+
+96
+00:09:38.622 --> 00:09:47.085
+But unless it includes equipment tracking, the paper binder stays, and one of the three tools is as disconnected as before.
+
+97
+00:09:47.085 --> 00:09:54.928
+A custom build can use one data model across booking, membership and equipment, which closes the gap most cleanly.
+
+98
+00:09:54.928 --> 00:10:00.363
+Pulse also chooses how the connections to FitBill and the payment gateway work.
+
+99
+00:10:00.363 --> 00:10:07.862
+An outsourced build can do the same, but only as well as Pulse describes the interfaces in the specification.
+
+100
+00:10:07.862 --> 00:10:13.805
+Fourth, risk, and the rule is that every option moves risk rather than removing it.
+
+101
+00:10:13.805 --> 00:10:27.910
+Custom development puts construction risk on Pulse, which means estimating errors, defects, security, and key-person dependence, the danger that the one or two people who understand the code leave.
+
+102
+00:10:27.910 --> 00:10:43.733
+A package carries far less construction risk, because it already runs in daily use elsewhere, but it brings fit risk, a gap discovered late, and vendor risk, which means the supplier changes its terms, is bought or fails.
+
+103
+00:10:43.733 --> 00:10:57.051
+Outsourcing shifts some construction risk to the firm on paper, yet if the firm delivers late or badly, the members and the front desk still feel it, and the contract is slow to correct.
+
+104
+00:10:57.051 --> 00:11:00.058
+So do not ask which option is least risky.
+
+105
+00:11:00.058 --> 00:11:03.208
+Ask which risks Pulse is equipped to manage.
+
+106
+00:11:03.208 --> 00:11:07.862
+A company with no developers is badly equipped for the first one.
+
+107
+00:11:07.862 --> 00:11:08.785
+Fifth, skills.
+
+108
+00:11:08.785 --> 00:11:14.519
+The case describes a corporate team of an owner, two operations staff and a bookkeeper.
+
+109
+00:11:14.519 --> 00:11:16.496
+There is no development group.
+
+110
+00:11:16.496 --> 00:11:23.153
+Building in-house therefore starts with hiring or contracting, which blurs the line with outsourcing.
+
+111
+00:11:23.153 --> 00:11:29.217
+A package needs configuration skill and vendor management, which operations staff can learn.
+
+112
+00:11:29.217 --> 00:11:37.917
+Outsourcing needs strong specification and contract skills, because the firm builds exactly what is written and charges for changes.
+
+113
+00:11:37.917 --> 00:11:40.883
+Sixth, lock-in, which is the cost of leaving.
+
+114
+00:11:40.883 --> 00:11:43.190
+Pulse already holds a live example.
+
+115
+00:11:43.190 --> 00:11:46.683
+ClassSpot is withdrawing a tier and Pulse has no say.
+
+116
+00:11:46.683 --> 00:11:59.140
+Packaged software can recreate that exposure with a new vendor, unless the contract guarantees data export in a usable format, notice before price or feature changes, and help with an exit.
+
+117
+00:11:59.140 --> 00:12:03.490
+Custom code removes vendor lock-in and creates key-person lock-in.
+
+118
+00:12:03.490 --> 00:12:10.345
+Outsourced code can lock Pulse in to the firm that holds the knowledge, even when Pulse legally owns it.
+
+119
+00:12:10.345 --> 00:12:11.257
+Quick recap.
+
+120
+00:12:11.257 --> 00:12:14.374
+Custom fits best and costs the most time.
+
+121
+00:12:14.374 --> 00:12:20.229
+A package is fastest and fits the mainstream, with a likely gap at equipment.
+
+122
+00:12:20.229 --> 00:12:25.703
+Integration, risk and skills each point to a different mix of strengths.
+
+123
+00:12:25.703 --> 00:12:35.586
+Every option moves risk rather than removing it, and lock-in has a different face for each: a vendor, a firm, or a few key people.
+
+124
+00:12:35.586 --> 00:12:38.749
+Now cost, where the most mistakes are made.
+
+125
+00:12:38.749 --> 00:12:42.354
+The first number everybody asks for is the price.
+
+126
+00:12:42.354 --> 00:12:46.326
+The first mistake is treating that number as the cost.
+
+127
+00:12:46.326 --> 00:12:54.051
+Total cost of ownership, usually shortened to TCO, counts everything an option will cost across its life.
+
+128
+00:12:54.051 --> 00:13:01.628
+That includes the build or license cost, the running cost, support, change, and what it costs to leave.
+
+129
+00:13:01.628 --> 00:13:06.483
+For Pulse there is a second reason to look past the first invoice.
+
+130
+00:13:06.483 --> 00:13:17.297
+The case packet sets a one-time ceiling of three hundred ten thousand dollars and puts hosting and subscription costs in a separate operating line.
+
+131
+00:13:17.297 --> 00:13:22.814
+So a decision judged only against the ceiling is blind to the running cost.
+
+132
+00:13:22.814 --> 00:13:29.729
+A cheap license with a rich subscription passes the ceiling and quietly costs more every year.
+
+133
+00:13:29.729 --> 00:13:31.862
+Total cost is how you see it.
+
+134
+00:13:31.862 --> 00:13:40.703
+Here are the numbers, and I want to be clear that every one apart from the ceiling is an illustrative assumption made up for this lecture.
+
+135
+00:13:40.703 --> 00:13:57.424
+The packet's indicative cost picture puts the core build-or-license line at one hundred forty thousand dollars, and the other one-time lines, analysis, migration, hardware, testing, training, management and contingency, at one hundred seventy thousand together.
+
+136
+00:13:57.424 --> 00:14:03.895
+I keep those other lines fixed, which is a simplification, and swap in an estimate for the core line.
+
+137
+00:14:03.895 --> 00:14:11.839
+Custom is two hundred fifteen thousand, so a one-time total of three hundred eighty-five thousand, which breaks the ceiling.
+
+138
+00:14:11.839 --> 00:14:15.939
+Packaged is seventy-five thousand, total two hundred forty-five.
+
+139
+00:14:15.939 --> 00:14:21.897
+Outsourced is one hundred ninety thousand, total three hundred sixty, over the ceiling again.
+
+140
+00:14:21.897 --> 00:14:25.997
+Hybrid is one hundred twenty thousand, total two hundred ninety.
+
+141
+00:14:25.997 --> 00:14:30.226
+Running costs run from forty-eight to fifty-eight thousand a year.
+
+142
+00:14:30.226 --> 00:14:32.276
+These are shapes, not forecasts.
+
+143
+00:14:32.276 --> 00:14:36.818
+Now the hidden costs, and the point is that both sides have them.
+
+144
+00:14:36.818 --> 00:14:39.544
+When you build, maintenance never ends.
+
+145
+00:14:39.544 --> 00:14:45.624
+Fixes, security updates, hosting and small changes to business rules all fall on Pulse.
+
+146
+00:14:45.624 --> 00:14:50.027
+The knowledge lives in a few heads, and replacing them is slow.
+
+147
+00:14:50.027 --> 00:14:58.762
+You spend effort reinventing commodity features, such as calendars, accounts and notifications, that give Pulse no advantage.
+
+148
+00:14:58.762 --> 00:15:04.912
+And you test it all yourself, while a package arrives already tested by other customers.
+
+149
+00:15:04.912 --> 00:15:12.739
+When you buy, per-studio fees that look small at four locations grow when Northside opens and again for a sixth.
+
+150
+00:15:12.739 --> 00:15:19.169
+Every requirement the product cannot cover costs money, as customization or as a workaround.
+
+151
+00:15:19.169 --> 00:15:25.598
+The connections to FitBill and the payment gateway need upkeep whenever either side changes.
+
+152
+00:15:25.598 --> 00:15:27.206
+Prices move at renewal.
+
+153
+00:15:27.206 --> 00:15:32.796
+And exit has a cost, because getting your data out in a usable form may be hard.
+
+154
+00:15:32.796 --> 00:15:35.172
+Neither side is cheap in disguise.
+
+155
+00:15:35.172 --> 00:15:37.816
+Outsourcing has its own hidden costs.
+
+156
+00:15:37.816 --> 00:15:43.530
+Someone at Pulse has to direct the firm, review its work and approve milestones.
+
+157
+00:15:43.530 --> 00:15:52.389
+Every gap in the specification becomes a priced change order, so a vague requirement is cheap to write and expensive to fix.
+
+158
+00:15:52.389 --> 00:15:59.461
+When the firm leaves, Pulse needs documentation and a handover, or it pays again for the knowledge.
+
+159
+00:15:59.461 --> 00:16:07.390
+And a fixed price usually covers delivery only, so fixes after go-live often need a separate support agreement.
+
+160
+00:16:07.390 --> 00:16:09.033
+Now look at five years.
+
+161
+00:16:09.033 --> 00:16:22.963
+Counting the core line plus five years of running cost, custom comes to four hundred seventy-five thousand, packaged three hundred fifteen, outsourced four hundred forty, hybrid four hundred ten.
+
+162
+00:16:22.963 --> 00:16:25.964
+But the packaged bar is not like for like.
+
+163
+00:16:25.964 --> 00:16:28.964
+It is cheaper partly because it does less.
+
+164
+00:16:28.964 --> 00:16:36.036
+Equipment stays on paper, and the cost of that is real but sits in a spreadsheet nobody has priced.
+
+165
+00:16:36.036 --> 00:16:40.966
+Compare costs only after you have said what each option leaves unmet.
+
+166
+00:16:40.966 --> 00:16:41.813
+Quick recap.
+
+167
+00:16:41.813 --> 00:16:48.172
+Total cost of ownership counts running, change and exit costs, not only the first invoice.
+
+168
+00:16:48.172 --> 00:16:53.894
+Building, buying and outsourcing all have hidden costs, just in different places.
+
+169
+00:16:53.894 --> 00:17:01.241
+A cost comparison is fair only when each option does the same job, so state what an option leaves unmet.
+
+170
+00:17:01.241 --> 00:17:03.395
+Pause the video and try this.
+
+171
+00:17:03.395 --> 00:17:08.817
+The hybrid option has a core line of one hundred twenty thousand dollars.
+
+172
+00:17:08.817 --> 00:17:13.570
+The other one-time lines add up to one hundred seventy thousand.
+
+173
+00:17:13.570 --> 00:17:16.690
+The ceiling is three hundred ten thousand.
+
+174
+00:17:16.690 --> 00:17:19.066
+One, what is the one-time total?
+
+175
+00:17:19.066 --> 00:17:24.637
+Two, if the core line overruns by twenty percent, does the total still fit?
+
+176
+00:17:24.637 --> 00:17:28.053
+Three, roughly how much overrun can it absorb?
+
+177
+00:17:28.053 --> 00:17:30.207
+You have one hundred seconds.
+
+178
+00:19:10.207 --> 00:19:12.378
+Here is how that comes apart.
+
+179
+00:19:12.378 --> 00:19:25.029
+The one-time total for the hybrid is one hundred twenty plus one hundred seventy, which is two hundred ninety thousand, so there are twenty thousand dollars of headroom.
+
+180
+00:19:25.029 --> 00:19:28.997
+Now suppose the core line overruns by twenty percent.
+
+181
+00:19:28.997 --> 00:19:41.348
+Twenty percent of one hundred twenty thousand is twenty-four thousand, so the total becomes three hundred fourteen thousand, which is four thousand over the ceiling.
+
+182
+00:19:41.348 --> 00:19:43.070
+So no, it does not fit.
+
+183
+00:19:43.070 --> 00:19:54.524
+And twenty thousand of headroom on a one hundred twenty thousand dollar line is about sixteen and two thirds percent, so call it sixteen percent of room.
+
+184
+00:19:54.524 --> 00:19:56.395
+That is the real finding.
+
+185
+00:19:56.395 --> 00:19:58.865
+The hybrid is feasible, not safe.
+
+186
+00:19:58.865 --> 00:20:07.025
+An analyst who says it fits and stops has hidden the most important fact, which is how little slack there is.
+
+187
+00:20:07.025 --> 00:20:17.655
+Say it in the memo, and say what you would do about it, such as a price cap in the contract, or a smaller first release for the custom module.
+
+188
+00:20:17.655 --> 00:20:20.713
+Now the option nobody at the meeting suggested.
+
+189
+00:20:20.713 --> 00:20:23.055
+Look at what PBMS actually contains.
+
+190
+00:20:23.055 --> 00:20:33.269
+Booking and membership management are mainstream functions, which mature products handle well, and Pulse gains nothing from writing another booking calendar.
+
+191
+00:20:33.269 --> 00:20:36.587
+Equipment tracking is a smaller, Pulse-shaped need.
+
+192
+00:20:36.587 --> 00:20:47.321
+There are about thirty-five major items in each studio, each with a condition status and a maintenance history, and corporate wants downtime reported across studios.
+
+193
+00:20:47.321 --> 00:20:49.988
+Most booking platforms do not offer that.
+
+194
+00:20:49.988 --> 00:20:52.981
+A hybrid buys the first and builds the second.
+
+195
+00:20:52.981 --> 00:21:02.284
+In the diagram, the bought platform is blue, and the equipment tracking and cross-studio reporting components are amber, built by or for Pulse.
+
+196
+00:21:02.284 --> 00:21:12.107
+The platform keeps its dependence on the external payment gateway, so Pulse still does not rebuild payment processing, exactly as the case packet says.
+
+197
+00:21:12.107 --> 00:21:18.483
+The hybrid gets a package's speed where speed matters and a custom system's fit where fit matters.
+
+198
+00:21:18.483 --> 00:21:22.086
+But a hybrid has a price, and the diagram shows it.
+
+199
+00:21:22.086 --> 00:21:31.555
+The dashed frame is the seam, the place where the bought part meets the built part, and Pulse owns and maintains everything inside it.
+
+200
+00:21:31.555 --> 00:21:32.685
+Read the arrows.
+
+201
+00:21:32.685 --> 00:21:43.143
+Equipment tracking needs the studio and staff directory from the platform, so it knows which studio a machine belongs to and who the coordinator is.
+
+202
+00:21:43.143 --> 00:21:48.160
+Reporting needs the platform's booking export and the equipment status.
+
+203
+00:21:48.160 --> 00:21:53.883
+Each arrow is an interface that can change on the vendor's schedule, not Pulse's.
+
+204
+00:21:53.883 --> 00:21:58.405
+That makes the interfaces the first thing to test, before price.
+
+205
+00:21:58.405 --> 00:22:11.265
+If the chosen platform has no directory interface and no usable export, the seam would have to be built from screen scraping and spreadsheets, and the hybrid collapses into a tangle.
+
+206
+00:22:11.265 --> 00:22:18.897
+So when you write the request for proposal, make the interfaces a mandatory requirement, not a nice-to-have.
+
+207
+00:22:18.897 --> 00:22:23.108
+How does Pulse get comparable answers from several suppliers?
+
+208
+00:22:23.108 --> 00:22:29.942
+With a request for proposal, an RFP, which asks each of them the same questions in the same format.
+
+209
+00:22:29.942 --> 00:22:31.323
+Lighter tools exist.
+
+210
+00:22:31.323 --> 00:22:35.465
+A request for information just learns what is on the market.
+
+211
+00:22:35.465 --> 00:22:39.262
+A request for quote asks for a price on a defined item.
+
+212
+00:22:39.262 --> 00:22:44.992
+For a decision this size, an RFP is the usual tool, and a good one has eight parts.
+
+213
+00:22:44.992 --> 00:22:46.442
+Background and goals.
+
+214
+00:22:46.442 --> 00:22:51.482
+Scope, copied from the case packet, so nobody bids on payment processing.
+
+215
+00:22:51.482 --> 00:23:01.768
+Mandatory requirements, stated as pass or fail, such as ready for phased conversion by month seven and able to add a fifth studio without a redesign.
+
+216
+00:23:01.768 --> 00:23:12.123
+Desirable requirements, the numbered functional and nonfunctional requirements, each answered as supported, configurable, workaround or not supported.
+
+217
+00:23:12.123 --> 00:23:19.096
+A pricing format that separates one-time from recurring costs and names the price for a fifth studio.
+
+218
+00:23:19.096 --> 00:23:21.927
+The evaluation method, stated in advance.
+
+219
+00:23:21.927 --> 00:23:23.376
+Supplier information.
+
+220
+00:23:23.376 --> 00:23:26.345
+And a timeline that ends inside month four.
+
+221
+00:23:26.345 --> 00:23:27.673
+Then comes evidence.
+
+222
+00:23:27.673 --> 00:23:30.196
+A brochure says what a product can do.
+
+223
+00:23:30.196 --> 00:23:33.317
+A fit-gap analysis says what it does for Pulse.
+
+224
+00:23:33.317 --> 00:23:40.290
+Take the numbered functional requirements from your requirements table and mark the product against each.
+
+225
+00:23:40.290 --> 00:23:48.923
+In an illustrative case, booking, the waitlist, the front-desk list, the instructor roster and status display come back supported.
+
+226
+00:23:48.923 --> 00:23:55.497
+Auto-promotion with Elite priority and the membership changes come back configurable, to be proved.
+
+227
+00:23:55.497 --> 00:23:59.548
+Reporting is a workaround for the equipment downtime measure.
+
+228
+00:23:59.548 --> 00:24:05.723
+And cross-studio equipment visibility and logging an equipment issue come back not supported.
+
+229
+00:24:05.723 --> 00:24:09.243
+That one table already tells the story of the hybrid.
+
+230
+00:24:09.243 --> 00:24:12.696
+Then remove the gloss with a scripted demonstration.
+
+231
+00:24:12.696 --> 00:24:16.548
+Pulse writes the scenario and the vendor performs it live.
+
+232
+00:24:16.548 --> 00:24:27.172
+An Elite member and a Premium member are both waitlisted for a full cycling class, a confirmed member cancels, and the vendor must show who is promoted and why.
+
+233
+00:24:27.172 --> 00:24:33.366
+Contracts matter whether Pulse buys a platform or hires a firm for the equipment module.
+
+234
+00:24:33.366 --> 00:24:41.952
+A fixed-price contract suits work whose scope is clear, because the supplier carries the cost of its own estimating error.
+
+235
+00:24:41.952 --> 00:24:49.975
+It suits uncertain scope badly, because suppliers pad their bids and then argue over what the specification meant.
+
+236
+00:24:49.975 --> 00:24:59.054
+Time and materials suits uncertain scope, but it gives the buyer no cost ceiling, which clashes with a fixed budget like Pulse's.
+
+237
+00:24:59.054 --> 00:25:10.104
+Whichever you choose, tie payments to acceptance tests that come straight from your use cases, so that done means the main flow and the alternate flows work.
+
+238
+00:25:10.104 --> 00:25:12.708
+Agree who owns the code and the data.
+
+239
+00:25:12.708 --> 00:25:18.339
+And require help with an exit, because every supplier relationship ends one day.
+
+240
+00:25:18.339 --> 00:25:25.517
+These are the protections that turn the lock-in we discussed earlier from a worry into a managed risk.
+
+241
+00:25:25.517 --> 00:25:26.316
+Quick recap.
+
+242
+00:25:26.316 --> 00:25:34.099
+A hybrid buys the mainstream capability and builds the Pulse-shaped one, and the seam between them is Pulse's to own.
+
+243
+00:25:34.099 --> 00:25:36.893
+An RFP gives suppliers the same questions.
+
+244
+00:25:36.893 --> 00:25:41.816
+A fit-gap analysis and a scripted demonstration turn claims into evidence.
+
+245
+00:25:41.816 --> 00:25:46.207
+Contracts should tie payment to acceptance tests and protect exit.
+
+246
+00:25:46.207 --> 00:25:51.053
+Now the tool most analysts reach for, the weighted decision matrix.
+
+247
+00:25:51.053 --> 00:25:54.236
+The textbook calls it an alternative matrix.
+
+248
+00:25:54.236 --> 00:25:58.215
+List criteria down the side and options across the top.
+
+249
+00:25:58.215 --> 00:26:04.508
+Give each criterion a weight for its importance and each cell a score from one to five.
+
+250
+00:26:04.508 --> 00:26:10.150
+Then add up weight times score for each option and divide by the total weight.
+
+251
+00:26:10.150 --> 00:26:12.971
+In my version there are seven criteria.
+
+252
+00:26:12.971 --> 00:26:21.217
+In the cost row a high score means cheap, and in the risk row a high score means safe, so higher is always better.
+
+253
+00:26:21.217 --> 00:26:28.812
+These weights come from an imagined balanced steering group, and every score is an illustrative judgment.
+
+254
+00:26:28.812 --> 00:26:29.970
+Take the hybrid.
+
+255
+00:26:29.970 --> 00:26:38.505
+Seven times four is twenty-eight, six times four is twenty-four, then eighteen, eighteen, twelve, eighteen and twelve.
+
+256
+00:26:38.505 --> 00:26:45.088
+The sum is one hundred thirty, divided by thirty-nine, which gives three point three three.
+
+257
+00:26:45.088 --> 00:26:50.079
+The package sums to one hundred thirty-five, or three point four six.
+
+258
+00:26:50.079 --> 00:26:52.828
+On the matrix alone, the package wins.
+
+259
+00:26:52.828 --> 00:26:59.490
+But there is a trap, and the package that tops the matrix has already fallen into it.
+
+260
+00:26:59.490 --> 00:27:01.920
+A weighted sum is compensatory.
+
+261
+00:27:01.920 --> 00:27:07.329
+A strong score on one criterion can buy back a weak score on another.
+
+262
+00:27:07.329 --> 00:27:10.778
+For soft preferences, that is what you want.
+
+263
+00:27:10.778 --> 00:27:16.814
+For a hard constraint it is wrong, because a hard constraint is pass or fail.
+
+264
+00:27:16.814 --> 00:27:22.458
+Imagine a custom build that scores five on fit and one on time to value.
+
+265
+00:27:22.458 --> 00:27:36.410
+Put enough weight on fit and the matrix averages them into a respectable score, while the calendar quietly passes month eight and ClassSpot shuts down with nothing to replace it.
+
+266
+00:27:36.410 --> 00:27:40.016
+A good score on fit cannot undo a missed date.
+
+267
+00:27:40.016 --> 00:27:42.760
+The package has the mirror problem.
+
+268
+00:27:42.760 --> 00:27:53.655
+It scores well on speed and cost, but it has no equipment tracking, which is in scope, so it cannot be the answer however well it averages.
+
+269
+00:27:53.655 --> 00:27:58.913
+So test the hard constraints first, as screens, and score only the survivors.
+
+270
+00:27:58.913 --> 00:28:02.259
+This figure shows three screens and four options.
+
+271
+00:28:02.259 --> 00:28:07.108
+The deadline screen asks whether booking is ready by about month seven.
+
+272
+00:28:07.108 --> 00:28:13.800
+The budget screen asks whether the one-time total stays within three hundred ten thousand dollars.
+
+273
+00:28:13.800 --> 00:28:18.512
+The scope screen asks whether every in-scope capability is delivered.
+
+274
+00:28:18.512 --> 00:28:21.311
+Custom fails the deadline and the budget.
+
+275
+00:28:21.311 --> 00:28:24.453
+Packaged passes the first two and fails scope.
+
+276
+00:28:24.453 --> 00:28:27.526
+Outsourced fails the deadline and the budget.
+
+277
+00:28:27.526 --> 00:28:29.164
+Hybrid passes all three.
+
+278
+00:28:29.164 --> 00:28:34.901
+Any single failure removes an option, however well it would score on fit or control.
+
+279
+00:28:34.901 --> 00:28:43.027
+The ceiling, the deadline and the conversion months come from the case packet, and the estimates against them are mine.
+
+280
+00:28:43.027 --> 00:28:48.490
+Under these figures only the hybrid survives, so the matrix has nothing to rank.
+
+281
+00:28:48.490 --> 00:28:50.197
+That is an honest result.
+
+282
+00:28:50.197 --> 00:28:56.138
+The constraints decided, and the matrix confirms that the survivor is also competitive.
+
+283
+00:28:56.138 --> 00:29:01.766
+Weights are opinions and scores are estimates, so test how fragile the answer is.
+
+284
+00:29:01.766 --> 00:29:03.781
+That is sensitivity analysis.
+
+285
+00:29:03.781 --> 00:29:12.258
+Give heavy weight to fit, integration and control, a wish list, and custom leads the matrix at about three point nine two.
+
+286
+00:29:12.258 --> 00:29:18.442
+Give heavy weight to speed and cost, and the package leads at about three point nine two.
+
+287
+00:29:18.442 --> 00:29:23.166
+In both cases the screens remove the leader, and the hybrid is left.
+
+288
+00:29:23.166 --> 00:29:24.278
+Scores move too.
+
+289
+00:29:24.278 --> 00:29:34.353
+One point on one criterion shifts an option's total by that criterion's weight divided by thirty-nine, roughly a tenth to nearly two tenths here.
+
+290
+00:29:34.353 --> 00:29:43.247
+The gap between the package and the hybrid under balanced weights is only about thirteen hundredths, which is smaller than that.
+
+291
+00:29:43.247 --> 00:29:45.470
+And the screens have tolerances.
+
+292
+00:29:45.470 --> 00:29:59.158
+The hybrid needs about two point four months of work against three available, so about twenty-five percent schedule slip breaks the deadline, and roughly sixteen percent overrun breaks the ceiling.
+
+293
+00:29:59.158 --> 00:30:01.103
+Always report those margins.
+
+294
+00:30:01.103 --> 00:30:07.407
+You can try this yourself in the strategy decision tool that comes with this lecture.
+
+295
+00:30:07.407 --> 00:30:10.522
+I will pick the control and fit wish list.
+
+296
+00:30:10.522 --> 00:30:13.859
+Custom leads the matrix, just as we computed.
+
+297
+00:30:13.859 --> 00:30:20.014
+Now I switch on the deadline screen, then the budget screen, then the scope screen.
+
+298
+00:30:20.014 --> 00:30:27.282
+Custom drops out, then outsourced, then the package, and the recommendation changes to the hybrid.
+
+299
+00:30:27.282 --> 00:30:30.323
+The explanation below the chart says why.
+
+300
+00:30:30.323 --> 00:30:36.033
+A strength like fit or control cannot offset a failure that cannot be offset.
+
+301
+00:30:36.033 --> 00:30:38.629
+Next I drag the slip slider upward.
+
+302
+00:30:38.629 --> 00:30:44.636
+The hybrid holds, holds, and then fails when the work slips past about a quarter.
+
+303
+00:30:44.636 --> 00:30:52.571
+Try the other presets, and try turning off one screen at a time, to see which constraint is doing the work.
+
+304
+00:30:52.571 --> 00:30:58.207
+Notice that the tool repeats, every time, that its numbers are illustrative.
+
+305
+00:30:58.207 --> 00:31:00.390
+Finally, what no matrix holds.
+
+306
+00:31:00.390 --> 00:31:01.627
+Vendor viability.
+
+307
+00:31:01.627 --> 00:31:10.213
+A product that scores well today is worth little if its maker is gone in two years, and ClassSpot is the live example.
+
+308
+00:31:10.213 --> 00:31:10.723
+People.
+
+309
+00:31:10.723 --> 00:31:20.837
+Instructors with personal followings on the current app may resist the change, which is a change-management risk and not a cell in a table.
+
+310
+00:31:20.837 --> 00:31:22.074
+Estimate quality.
+
+311
+00:31:22.074 --> 00:31:27.459
+The matrix inherits every error in its inputs and makes them look precise.
+
+312
+00:31:27.459 --> 00:31:31.752
+And any criterion nobody listed has weight zero by default.
+
+313
+00:31:31.752 --> 00:31:34.371
+What if every option fails a screen?
+
+314
+00:31:34.371 --> 00:31:38.082
+A real analyst does not pick the least bad failure.
+
+315
+00:31:38.082 --> 00:31:52.344
+The analyst goes back to the sponsor with the facts and asks which constraint can change, for example whether a booking-only first release, with equipment tracking in a later phase, is acceptable.
+
+316
+00:31:52.344 --> 00:31:56.492
+That is a decision for Renee Okafor, not for the analyst.
+
+317
+00:31:56.492 --> 00:31:58.821
+The matrix informs the decision.
+
+318
+00:31:58.821 --> 00:32:00.276
+It does not make it.
+
+319
+00:32:00.276 --> 00:32:01.115
+Quick recap.
+
+320
+00:32:01.115 --> 00:32:04.471
+Test hard constraints as screens before scoring.
+
+321
+00:32:04.471 --> 00:32:12.721
+A weighted sum is compensatory, so it must never be allowed to average away a missed deadline or a missing capability.
+
+322
+00:32:12.721 --> 00:32:20.552
+Report how sensitive the answer is to weights, scores and estimates, and say plainly what the matrix cannot see.
+
+323
+00:32:20.552 --> 00:32:22.728
+Pause the video and try this.
+
+324
+00:32:22.728 --> 00:32:27.157
+A steering group puts most of its weight on speed and cost.
+
+325
+00:32:27.157 --> 00:32:38.040
+The matrix scores the package three point nine two, the hybrid three point three four, outsourced two point five and custom one point eight four.
+
+326
+00:32:38.040 --> 00:32:43.594
+The package has no equipment tracking, and equipment tracking is in scope.
+
+327
+00:32:43.594 --> 00:32:45.921
+What do you recommend, and why?
+
+328
+00:32:45.921 --> 00:32:49.823
+What would have to change for your answer to change?
+
+329
+00:32:49.823 --> 00:32:52.000
+You have one hundred seconds.
+
+330
+00:34:32.000 --> 00:34:34.107
+Here is how that comes apart.
+
+331
+00:34:34.107 --> 00:34:36.432
+You should recommend the hybrid.
+
+332
+00:34:36.432 --> 00:34:49.292
+The package scores highest under speed and cost first weights, but it fails the scope screen, and no amount of weight on speed can pay for a capability the system does not have.
+
+333
+00:34:49.292 --> 00:34:51.689
+Notice also what the weights did.
+
+334
+00:34:51.689 --> 00:34:57.284
+They changed the ranking, but not the answer, because the screens come first.
+
+335
+00:34:57.284 --> 00:34:59.899
+Now the second half of the question.
+
+336
+00:34:59.899 --> 00:35:02.660
+What would change your recommendation?
+
+337
+00:35:02.660 --> 00:35:03.895
+Two things could.
+
+338
+00:35:03.895 --> 00:35:09.417
+One is that the sponsor agrees to defer equipment tracking to a later phase.
+
+339
+00:35:09.417 --> 00:35:13.558
+That relaxes the scope constraint, so the package passes.
+
+340
+00:35:13.558 --> 00:35:22.132
+But that is Renee Okafor's decision, and the analyst's job is to put the choice in front of her with the consequences.
+
+341
+00:35:22.132 --> 00:35:29.978
+The other is that a different package turns up that does include equipment tracking and passes every screen.
+
+342
+00:35:29.978 --> 00:35:31.431
+Both are legitimate.
+
+343
+00:35:31.431 --> 00:35:34.483
+Quietly letting the weights decide is not.
+
+344
+00:35:34.483 --> 00:35:38.634
+Now the second half of the lecture, and a change of mood.
+
+345
+00:35:38.634 --> 00:35:40.818
+The strategy decision is made.
+
+346
+00:35:40.818 --> 00:35:47.227
+Whatever Pulse buys or builds, it starts from the models you have drawn since week five.
+
+347
+00:35:47.227 --> 00:35:55.966
+A use-case model, activity diagrams, sequence diagrams, a class model with eleven classes and the Booking state machine.
+
+348
+00:35:55.966 --> 00:36:02.957
+Each was drawn by a different person at a different time, and each answers a different question.
+
+349
+00:36:02.957 --> 00:36:08.127
+A design-model review asks whether, together, they describe one system.
+
+350
+00:36:08.127 --> 00:36:15.118
+Lecture eight A introduced the ideas, fidelity and balancing, and today they become a checklist.
+
+351
+00:36:15.118 --> 00:36:22.619
+Fidelity means two models tell the same story, so a fact in one is present and consistent in the other.
+
+352
+00:36:22.619 --> 00:36:25.605
+Balancing is the work of confirming that.
+
+353
+00:36:25.605 --> 00:36:26.989
+Look at the figure.
+
+354
+00:36:26.989 --> 00:36:36.966
+Every arrow is a question a reviewer asks about a pair of models, and a band along the bottom lists the checks that apply to every model.
+
+355
+00:36:36.966 --> 00:36:38.216
+Start at the top.
+
+356
+00:36:38.216 --> 00:36:40.129
+Requirements to use cases.
+
+357
+00:36:40.129 --> 00:36:47.853
+Does every requirement appear in at least one use case flow, and does every use case serve a requirement?
+
+358
+00:36:47.853 --> 00:36:56.018
+Take F R zero three, which says the system promotes the next waitlisted member automatically when a spot opens.
+
+359
+00:36:56.018 --> 00:37:03.154
+If it lives only in the requirements list and no flow ever performs a promotion, it is uncovered.
+
+360
+00:37:03.154 --> 00:37:05.876
+Next, use cases to activity diagrams.
+
+361
+00:37:05.876 --> 00:37:15.366
+Each flow, main or alternate, should be a path through the activity diagram, and the actors of the use case become the swimlanes.
+
+362
+00:37:15.366 --> 00:37:23.310
+The alternate flow where a member has no booking for today must be a branch on the diagram, not an omission.
+
+363
+00:37:23.310 --> 00:37:25.959
+Then use cases to sequence diagrams.
+
+364
+00:37:25.959 --> 00:37:35.522
+Each scenario needs an interaction, and the sequence diagram should show the same steps in the same order as the activity diagram.
+
+365
+00:37:35.522 --> 00:37:46.483
+If the activity diagram checks the membership before checking the booking and the sequence diagram does it the other way round, one of them is wrong.
+
+366
+00:37:46.483 --> 00:37:50.837
+Now sequence to class, the check that finds the most mistakes.
+
+367
+00:37:50.837 --> 00:37:54.769
+Every participant in a sequence diagram must be a class.
+
+368
+00:37:54.769 --> 00:38:01.019
+And every message sent to a participant must be an operation on that participant's class.
+
+369
+00:38:01.019 --> 00:38:07.058
+Suppose the sequence diagram shows the front-desk screen sending checkIn to a Booking.
+
+370
+00:38:07.058 --> 00:38:09.937
+Fine, if Booking has a checkIn operation.
+
+371
+00:38:09.937 --> 00:38:12.465
+In the course's class model it does.
+
+372
+00:38:12.465 --> 00:38:25.175
+Now suppose the same diagram shows Booking sending promoteNextWaitlisted to a ClassSession, and the ClassSession class lists only a capacity check and an operation to add a booking.
+
+373
+00:38:25.175 --> 00:38:27.282
+The message has nowhere to go.
+
+374
+00:38:27.282 --> 00:38:31.144
+That is a review finding, and the repair is a decision.
+
+375
+00:38:31.144 --> 00:38:40.273
+Either ClassSession gains the operation, which makes sense because the session knows who is waiting, or the message is redirected.
+
+376
+00:38:40.273 --> 00:38:48.138
+The finding costs nothing to fix on paper, and it would cost an argument between two developers once it is code.
+
+377
+00:38:48.138 --> 00:38:51.621
+Next, the class model against the state machine.
+
+378
+00:38:51.621 --> 00:39:01.706
+The state machine says a Booking passes through seven states, Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow.
+
+379
+00:39:01.706 --> 00:39:07.728
+So the class model must carry a state attribute that can hold exactly those values.
+
+380
+00:39:07.728 --> 00:39:12.299
+In the course's class model the Booking has a status attribute.
+
+381
+00:39:12.299 --> 00:39:18.539
+Typed as a free string, it invites a Waitlisted in one place and a Waiting in another.
+
+382
+00:39:18.539 --> 00:39:23.038
+Typed as an enumeration with the seven names, it cannot drift.
+
+383
+00:39:23.038 --> 00:39:25.505
+Guards are the same kind of check.
+
+384
+00:39:25.505 --> 00:39:35.155
+A guard such as on class day, before class end, needs the session's start and end times, so the data has to exist in the class model.
+
+385
+00:39:35.155 --> 00:39:37.186
+And the arrow runs back too.
+
+386
+00:39:37.186 --> 00:39:39.145
+State machine to use cases.
+
+387
+00:39:39.145 --> 00:39:49.739
+Every flow in a use case that changes a booking's state needs a transition, and every transition needs a trigger that some use case flow supplies.
+
+388
+00:39:49.739 --> 00:39:56.414
+The cancellation flow and the Confirmed to Cancelled transition must describe the same rule.
+
+389
+00:39:56.414 --> 00:39:59.327
+Finally, traceability, in both directions.
+
+390
+00:39:59.327 --> 00:40:09.178
+Forward tracing starts at each requirement and finds the use case, the model elements and later the design elements and tests that satisfy it.
+
+391
+00:40:09.178 --> 00:40:13.826
+A requirement with no trail is uncovered, and nobody will build it.
+
+392
+00:40:13.826 --> 00:40:19.791
+Backward tracing starts at each model element and asks which requirement justifies it.
+
+393
+00:40:19.791 --> 00:40:27.145
+An element with no requirement is either gold plating or a sign that a requirement was never written down.
+
+394
+00:40:27.145 --> 00:40:29.226
+Both are worth a conversation.
+
+395
+00:40:29.226 --> 00:40:32.555
+The rule also covers nonfunctional requirements.
+
+396
+00:40:32.555 --> 00:40:47.192
+Pulse's check-in speed target must land somewhere in the design, for example as a performance goal for the data management and physical architecture layers, and not only as a sentence in a requirements document.
+
+397
+00:40:47.192 --> 00:40:55.586
+The traceability matrix from the course keeps all of this in one grid, and a reviewer uses it as a map for where to look.
+
+398
+00:40:55.586 --> 00:40:56.432
+Quick recap.
+
+399
+00:40:56.432 --> 00:41:02.706
+A set of models can be right one by one and still contradict each other, so review pairs.
+
+400
+00:41:02.706 --> 00:41:11.235
+Every message must be an operation, every state a value of a state attribute, and every state-changing flow a transition.
+
+401
+00:41:11.235 --> 00:41:17.931
+Trace every requirement forward to model elements, and every element backward to a requirement.
+
+402
+00:41:17.931 --> 00:41:22.847
+Now the cross-cutting checks, starting with the cheapest one, names.
+
+403
+00:41:22.847 --> 00:41:25.811
+One concept gets one name in every model.
+
+404
+00:41:25.811 --> 00:41:35.499
+If the class model says ClassSession, the use cases should not say class in one place, session in another and booking slot in a third.
+
+405
+00:41:35.499 --> 00:41:45.186
+Four names for one thing look harmless on a page, but a developer will build four things, or spend a meeting finding out they are one.
+
+406
+00:41:45.186 --> 00:41:56.030
+Likewise a state called Waitlisted in the state machine should not appear as a waiting list in a sequence diagram as though it were a separate object.
+
+407
+00:41:56.030 --> 00:42:05.284
+The fix is a short glossary, started during analysis and checked in the review, with one agreed spelling for each business term.
+
+408
+00:42:05.284 --> 00:42:12.947
+Classes are singular nouns, operations are verbs, and states are named for the condition the object is in.
+
+409
+00:42:12.947 --> 00:42:20.828
+Naming review takes minutes and prevents the most expensive kind of misunderstanding, the one nobody notices.
+
+410
+00:42:20.828 --> 00:42:21.722
+Next, layers.
+
+411
+00:42:21.722 --> 00:42:24.131
+Lecture eight A named five of them.
+
+412
+00:42:24.131 --> 00:42:29.429
+The foundation layer holds general-purpose classes such as dates and strings.
+
+413
+00:42:29.429 --> 00:42:34.659
+The problem-domain layer holds the business classes you have been modelling.
+
+414
+00:42:34.659 --> 00:42:37.550
+The data management layer handles storage.
+
+415
+00:42:37.550 --> 00:42:43.330
+The human-computer interaction layer, usually called HCI, handles screens and input.
+
+416
+00:42:43.330 --> 00:42:47.803
+And the physical architecture layer covers hardware and networks.
+
+417
+00:42:47.803 --> 00:42:50.968
+The review question for every class is simple.
+
+418
+00:42:50.968 --> 00:42:52.413
+Which layer is it in?
+
+419
+00:42:52.413 --> 00:42:55.785
+Booking and Membership sit in the problem domain.
+
+420
+00:42:55.785 --> 00:43:05.626
+They hold business meaning, such as a booking's status and a membership's tier, and they should not contain screen layout or database commands.
+
+421
+00:43:05.626 --> 00:43:14.916
+If a Booking operation builds a message for the front-desk screen, or writes a record directly, the class is doing work for two layers.
+
+422
+00:43:14.916 --> 00:43:23.724
+That is a layer leak, and the fix is to give the screen work to the HCI layer and the storage work to the data management layer.
+
+423
+00:43:23.724 --> 00:43:24.657
+Then packages.
+
+424
+00:43:24.657 --> 00:43:31.583
+A package is a named group of related classes, and a package diagram shows which groups depend on which.
+
+425
+00:43:31.583 --> 00:43:34.446
+The Pulse classes fall into natural groups.
+
+426
+00:43:34.446 --> 00:43:38.709
+Booking holds ClassSession, Booking and PersonalTrainingSession.
+
+427
+00:43:38.709 --> 00:43:41.306
+Membership holds Member and Membership.
+
+428
+00:43:41.306 --> 00:43:44.436
+Staff holds StaffMember and its two subclasses.
+
+429
+00:43:44.436 --> 00:43:47.633
+Equipment holds Equipment and MaintenanceRecord.
+
+430
+00:43:47.633 --> 00:43:54.292
+Package dependencies should form a tree and not a loop, and the figure shows what a loop looks like.
+
+431
+00:43:54.292 --> 00:43:57.622
+Booking has to verify that a membership is active.
+
+432
+00:43:57.622 --> 00:44:02.151
+Membership has to check upcoming bookings before it allows a freeze.
+
+433
+00:44:02.151 --> 00:44:04.349
+Each package now needs the other.
+
+434
+00:44:04.349 --> 00:44:10.809
+Neither can be understood, tested or changed alone, and a rule change in one can break the other.
+
+435
+00:44:10.809 --> 00:44:16.869
+One repair is for Membership to announce a membershipFrozen event that Booking listens for.
+
+436
+00:44:16.869 --> 00:44:21.997
+Then Membership no longer knows Booking exists, and dependencies run one way.
+
+437
+00:44:21.997 --> 00:44:23.795
+A reviewer finds the cycle.
+
+438
+00:44:23.795 --> 00:44:25.793
+The designer picks the repair.
+
+439
+00:44:25.793 --> 00:44:29.775
+Coupling is how strongly modules depend on each other.
+
+440
+00:44:29.775 --> 00:44:34.493
+Cohesion is how well the contents of one module belong together.
+
+441
+00:44:34.493 --> 00:44:44.890
+We want low coupling and high cohesion, and in a review they show up as smells you can spot by reading diagrams, long before any code exists.
+
+442
+00:44:44.890 --> 00:44:54.254
+A god class is one class with many unrelated operations, such as a ClassSession that also formats email and calculates payroll.
+
+443
+00:44:54.254 --> 00:44:56.392
+Split it by reason to change.
+
+444
+00:44:56.392 --> 00:45:08.484
+A change that ripples is a rule that needs edits in many places, such as a cancellation window that touches Booking, ClassSession, Member and the front-desk screen.
+
+445
+00:45:08.484 --> 00:45:12.318
+Put the rule in one place and let others ask for it.
+
+446
+00:45:12.318 --> 00:45:19.617
+A message chain is a sequence diagram where one class reaches through several others to get a fact.
+
+447
+00:45:19.617 --> 00:45:22.788
+Ask the nearest class one question instead.
+
+448
+00:45:22.788 --> 00:45:29.793
+A thin class has one attribute and no behavior, like a Waitlist class holding a single counter.
+
+449
+00:45:29.793 --> 00:45:34.069
+Fold it into its owner, or find its real responsibilities.
+
+450
+00:45:34.069 --> 00:45:36.587
+How do you actually run a review?
+
+451
+00:45:36.587 --> 00:45:38.876
+As a short meeting with roles.
+
+452
+00:45:38.876 --> 00:45:44.905
+The author presents the models and answers questions, but does not defend them.
+
+453
+00:45:44.905 --> 00:45:52.154
+One or two reviewers read the models against the checklist beforehand and bring their findings.
+
+454
+00:45:52.154 --> 00:45:54.062
+A facilitator keeps time.
+
+455
+00:45:54.062 --> 00:45:56.733
+A scribe writes down every finding.
+
+456
+00:45:56.733 --> 00:46:10.087
+The meeting finds problems, and does not fix them on the spot, because design by committee in a meeting room is slow and tends to produce a worse answer than a day of thought.
+
+457
+00:46:10.087 --> 00:46:12.300
+Give each finding a severity.
+
+458
+00:46:12.300 --> 00:46:16.574
+Blocking means design cannot start until it is resolved.
+
+459
+00:46:16.574 --> 00:46:19.702
+Major means it will cause rework if left.
+
+460
+00:46:19.702 --> 00:46:21.763
+Minor means it is cosmetic.
+
+461
+00:46:21.763 --> 00:46:26.723
+Each one gets an owner and a due date, and the output is the log.
+
+462
+00:46:26.723 --> 00:46:32.828
+A review that ends with a pleasant conversation and no log has not happened yet.
+
+463
+00:46:32.828 --> 00:46:33.727
+Quick recap.
+
+464
+00:46:33.727 --> 00:46:37.101
+Use one name for each concept in every model.
+
+465
+00:46:37.101 --> 00:46:43.699
+Put every class in a layer and a package, and keep package dependencies running one way.
+
+466
+00:46:43.699 --> 00:46:54.345
+Look for god classes, ripples, message chains, layer leaks and thin classes, and record each finding with a severity, an owner and a due date.
+
+467
+00:46:54.345 --> 00:46:57.902
+Let's put the whole lecture to work on one example.
+
+468
+00:46:57.902 --> 00:46:59.088
+It is month four.
+
+469
+00:46:59.088 --> 00:47:03.692
+The steering group meets, and the analyst brings two deliverables.
+
+470
+00:47:03.692 --> 00:47:09.064
+First, a strategy recommendation for the Pulse Booking and Membership System.
+
+471
+00:47:09.064 --> 00:47:14.226
+Second, a review log from checking the analysis models against each other.
+
+472
+00:47:14.226 --> 00:47:21.551
+Every cost, month and score in the first deliverable is an illustrative assumption made for this lecture.
+
+473
+00:47:21.551 --> 00:47:34.037
+The deadline of eight months, the three hundred ten thousand dollar ceiling, the month four decision and the phased conversion in months seven and eight come from the case packet.
+
+474
+00:47:34.037 --> 00:47:41.990
+The second deliverable uses the course's own Pulse models, so the findings are real disagreements you can look up.
+
+475
+00:47:41.990 --> 00:47:48.966
+Watch how the two connect, because the review will end up changing what we ask the vendors to prove.
+
+476
+00:47:48.966 --> 00:47:49.598
+Part one.
+
+477
+00:47:49.598 --> 00:47:52.267
+The analyst applies the screens first.
+
+478
+00:47:52.267 --> 00:48:02.592
+Custom fails the deadline, ready about month nine and a half, and the ceiling, with a one-time total of three hundred eighty-five thousand dollars.
+
+479
+00:48:02.592 --> 00:48:08.773
+Outsourced fails both, at about month eight and a half and three hundred sixty thousand.
+
+480
+00:48:08.773 --> 00:48:13.127
+The package fails scope, because it has no equipment tracking.
+
+481
+00:48:13.127 --> 00:48:20.432
+The hybrid passes all three, at about month six and four tenths and two hundred ninety thousand dollars.
+
+482
+00:48:20.432 --> 00:48:21.556
+Then the matrix.
+
+483
+00:48:21.556 --> 00:48:26.051
+With balanced weights the hybrid scores three point three three.
+
+484
+00:48:26.051 --> 00:48:42.206
+The package, already screened out, scores three point four six and would have led on the matrix alone, and the memo says so openly, because a sponsor who later sees the package's higher score deserves to know why it was set aside.
+
+485
+00:48:42.206 --> 00:48:46.069
+Open reasoning is what makes a recommendation credible.
+
+486
+00:48:46.069 --> 00:48:55.358
+The memo's recommendation is to buy a packaged booking and membership platform and build equipment tracking and cross-studio reporting.
+
+487
+00:48:55.358 --> 00:48:57.216
+But it does not stop there.
+
+488
+00:48:57.216 --> 00:49:05.680
+It states the tolerances, which are about a quarter of schedule slip and about sixteen percent of overrun on the core line.
+
+489
+00:49:05.680 --> 00:49:07.400
+It states the conditions.
+
+490
+00:49:07.400 --> 00:49:13.111
+A scripted demonstration must show the Elite priority waitlist working as modelled.
+
+491
+00:49:13.111 --> 00:49:18.203
+The platform must offer a studio and staff directory and a booking export.
+
+492
+00:49:18.203 --> 00:49:25.222
+And the contract must include data export and a price for a fifth studio, because Northside is coming.
+
+493
+00:49:25.222 --> 00:49:28.524
+And it says what happens if the conditions fail.
+
+494
+00:49:28.524 --> 00:49:37.263
+The analyst returns to the sponsor and asks whether a booking-only first release, with equipment tracking later, is acceptable.
+
+495
+00:49:37.263 --> 00:49:42.906
+A recommendation with conditions and a fallback is something a sponsor can act on.
+
+496
+00:49:42.906 --> 00:49:46.897
+A bare answer is something she can only trust or distrust.
+
+497
+00:49:46.897 --> 00:49:48.459
+Part two, the review.
+
+498
+00:49:48.459 --> 00:49:52.106
+I compare two things the course already contains.
+
+499
+00:49:52.106 --> 00:49:59.846
+The use case Check In at Front Desk from assignment three, and the Booking state machine from lab three.
+
+500
+00:49:59.846 --> 00:50:06.990
+They were written at different times, and read side by side they disagree in two realistic ways.
+
+501
+00:50:06.990 --> 00:50:08.032
+Finding R one.
+
+502
+00:50:08.032 --> 00:50:13.167
+Step two of the use case verifies that the class has not yet started.
+
+503
+00:50:13.167 --> 00:50:20.534
+The state machine's Confirmed to CheckedIn transition is guarded by class day and before class end.
+
+504
+00:50:20.534 --> 00:50:22.841
+So the check-in window differs.
+
+505
+00:50:22.841 --> 00:50:28.795
+Is a member who arrives five minutes after the start of class checked in or not?
+
+506
+00:50:28.795 --> 00:50:29.911
+Severity major.
+
+507
+00:50:29.911 --> 00:50:36.907
+The repair is to ask the studio managers for the rule and state it identically in both models.
+
+508
+00:50:36.907 --> 00:50:37.949
+Finding R two.
+
+509
+00:50:37.949 --> 00:50:43.902
+Alternate flow two b blocks check-in when the membership is frozen or cancelled.
+
+510
+00:50:43.902 --> 00:50:47.326
+The transition has no membership guard at all.
+
+511
+00:50:47.326 --> 00:50:48.888
+Severity major again.
+
+512
+00:50:48.888 --> 00:50:55.586
+Add a guard, or decide that a freeze cancels future bookings, and record the rule in both.
+
+513
+00:50:55.586 --> 00:50:58.778
+Finding R three, and this one is blocking.
+
+514
+00:50:58.778 --> 00:51:03.110
+A Waitlisted booking is promoted when it is next in line.
+
+515
+00:51:03.110 --> 00:51:06.075
+But no model says how the order is set.
+
+516
+00:51:06.075 --> 00:51:23.631
+The case packet gives the Elite tier a priority waitlist, and the class model has a creation time on the booking and a tier on the membership, but nothing that says Elite members go first, or what happens between two Elite members.
+
+517
+00:51:23.631 --> 00:51:37.844
+Design cannot start on the promotion logic until the rule is defined, so the repair is to define the ordering rule, add whatever data it needs, and trace it to requirement F R zero three.
+
+518
+00:51:37.844 --> 00:51:39.516
+Finding R four, minor.
+
+519
+00:51:39.516 --> 00:51:46.964
+Requirement F R ten asks for a cross-studio utilization report, but no class in the model owns it.
+
+520
+00:51:46.964 --> 00:51:58.897
+The repair is to record reporting as a design-layer service that reads the problem-domain classes, so that it has a home without distorting the domain model.
+
+521
+00:51:58.897 --> 00:52:00.470
+Finding R five, minor.
+
+522
+00:52:00.470 --> 00:52:08.839
+The class model types status as a free string on several classes, while the state machine names exactly seven states.
+
+523
+00:52:08.839 --> 00:52:13.202
+Type the Booking status as an enumeration of the seven names.
+
+524
+00:52:13.202 --> 00:52:14.704
+Finding R six, major.
+
+525
+00:52:14.704 --> 00:52:23.358
+Booking and Membership depend on each other, because booking verifies a membership and a freeze checks upcoming bookings.
+
+526
+00:52:23.358 --> 00:52:28.508
+Break the cycle with a one-way dependency and a membership-frozen event.
+
+527
+00:52:28.508 --> 00:52:30.725
+Now step back and sort the log.
+
+528
+00:52:30.725 --> 00:52:34.159
+One blocking finding, three major and two minor.
+
+529
+00:52:34.159 --> 00:52:35.589
+And notice the loop.
+
+530
+00:52:35.589 --> 00:52:42.885
+R three and R four are exactly the logic Pulse cares most about, the waitlist order and the reporting.
+
+531
+00:52:42.885 --> 00:52:48.607
+That logic must be confirmed against the vendor's platform in the demonstration.
+
+532
+00:52:48.607 --> 00:52:52.040
+So the review does not just clean up the models.
+
+533
+00:52:52.040 --> 00:53:00.552
+It writes the script for the scripted demonstration, and it connects the second half of this lecture back to the first.
+
+534
+00:53:00.552 --> 00:53:02.371
+That is the full routine.
+
+535
+00:53:02.371 --> 00:53:10.157
+Screen the options against the hard constraints, score the survivors, and report how fragile the answer is.
+
+536
+00:53:10.157 --> 00:53:15.105
+Write the recommendation with tolerances, conditions and a fallback.
+
+537
+00:53:15.105 --> 00:53:26.602
+Then review the models in pairs, log every disagreement with a severity, an owner and a repair, and let the open findings shape what you ask vendors to prove.
+
+538
+00:53:26.602 --> 00:53:32.205
+Notice that nothing in this routine needed a new diagram or a clever formula.
+
+539
+00:53:32.205 --> 00:53:38.463
+It needed careful reading, and honesty about what the numbers can and cannot tell you.
+
+540
+00:53:38.463 --> 00:53:41.010
+It is also a routine you can reuse.
+
+541
+00:53:41.010 --> 00:53:56.000
+Next time a steering group argues about build versus buy, or someone hands you a stack of diagrams drawn by different people, you already know which questions to ask, in which order, and what to write down.
+
+542
+00:53:56.000 --> 00:53:59.548
+Let's close with the mistakes that cost the most.
+
+543
+00:53:59.548 --> 00:54:08.670
+First, choosing by price alone, or comparing a one-time license with a five-year build as though the lines were like for like.
+
+544
+00:54:08.670 --> 00:54:13.811
+Count hidden costs on both sides and say what each option leaves unmet.
+
+545
+00:54:13.811 --> 00:54:19.530
+Second, putting a hard constraint into a weighted matrix as one more criterion.
+
+546
+00:54:19.530 --> 00:54:25.033
+A strong score somewhere else can then hide a failure that cannot be offset.
+
+547
+00:54:25.033 --> 00:54:27.060
+A hard constraint is a gate.
+
+548
+00:54:27.060 --> 00:54:29.883
+Test it first, then score what is left.
+
+549
+00:54:29.883 --> 00:54:33.576
+Third, showing matrix results with false precision.
+
+550
+00:54:33.576 --> 00:54:38.137
+Two decimals on scores that came from opinions look scientific.
+
+551
+00:54:38.137 --> 00:54:39.078
+They are not.
+
+552
+00:54:39.078 --> 00:54:52.690
+Show the sensitivity, show the margin between first and second place, and say what the matrix leaves out, such as vendor viability and the feelings of instructors who love the current app.
+
+553
+00:54:52.690 --> 00:54:59.923
+Fourth, treating the choice as one strategy for the whole system, or treating a hybrid as free.
+
+554
+00:54:59.923 --> 00:55:04.263
+Parts of PBMS differ in kind, so the best answer may mix.
+
+555
+00:55:04.263 --> 00:55:13.553
+But a hybrid creates a seam that Pulse owns, and the seam needs its own interfaces, its own tests and its own maintenance.
+
+556
+00:55:13.553 --> 00:55:16.141
+Count it in the cost and the risk.
+
+557
+00:55:16.141 --> 00:55:18.730
+Fifth, reviewing each model alone.
+
+558
+00:55:18.730 --> 00:55:29.695
+A use-case model, a class model and a state machine can each pass their own checks and still contradict one another, as the check-in window did.
+
+559
+00:55:29.695 --> 00:55:30.989
+Review the pairs.
+
+560
+00:55:30.989 --> 00:55:35.482
+Trace every requirement forward and every element backward.
+
+561
+00:55:35.482 --> 00:55:44.542
+And give every class a layer and a package, because a class that nobody has placed is a class nobody has thought about.
+
+562
+00:55:44.542 --> 00:55:52.690
+Those five habits are what separate a recommendation a sponsor can use from a pile of diagrams and a score.
+
+563
+00:55:52.690 --> 00:55:55.986
+A few mistakes belong to the review itself.
+
+564
+00:55:55.986 --> 00:55:58.668
+The first is fixing in the meeting.
+
+565
+00:55:58.668 --> 00:56:07.406
+A group that starts redrawing a diagram at the whiteboard uses its hour on one finding and never reaches the rest.
+
+566
+00:56:07.406 --> 00:56:10.855
+Log the finding, assign an owner and move on.
+
+567
+00:56:10.855 --> 00:56:14.381
+The second is treating every finding as equal.
+
+568
+00:56:14.381 --> 00:56:25.112
+A cosmetic naming slip and a missing waitlist rule are not the same size, and a log without severities hides the one that stops the project.
+
+569
+00:56:25.112 --> 00:56:31.551
+The third is no log at all, which means the review exists only in people's memories.
+
+570
+00:56:31.551 --> 00:56:35.690
+And the fourth is treating the strategy memo as final.
+
+571
+00:56:35.690 --> 00:56:44.658
+It rests on estimates, so when a vendor's price arrives or a demo goes badly, rerun the screens with the new numbers.
+
+572
+00:56:44.658 --> 00:56:49.793
+A recommendation is a living document until the contract is signed.
+
+573
+00:56:49.793 --> 00:56:51.333
+Let's pull it together.
+
+574
+00:56:51.333 --> 00:56:56.287
+The design strategy for Pulse Fitness is decided by facts before opinions.
+
+575
+00:56:56.287 --> 00:57:09.075
+Custom, packaged, outsourced and hybrid options differ on control and fit, time to value, total cost of ownership, lock-in, integration, risk and skills, and each has hidden costs of its own.
+
+576
+00:57:09.075 --> 00:57:17.711
+The deadline, the ceiling and the required scope are hard constraints, so they are tested as screens before any weighted scoring.
+
+577
+00:57:17.711 --> 00:57:21.460
+Under the illustrative figures only the hybrid survives.
+
+578
+00:57:21.460 --> 00:57:28.021
+Buy the booking and membership platform, build equipment tracking and reporting, and own the seam.
+
+579
+00:57:28.021 --> 00:57:38.600
+An RFP, a fit-gap analysis and a scripted demonstration turn vendor claims into evidence, and a sensitivity check tells the sponsor how fragile the answer is.
+
+580
+00:57:38.600 --> 00:57:53.931
+The design-model review then checks the models in pairs, traces every requirement both ways, enforces one name per concept, places every class in a layer and a package, and catches cycles and smells while they are still drawings.
+
+581
+00:57:53.931 --> 00:57:57.378
+Next time is lecture nine A, the midterm review.
+
+582
+00:57:57.378 --> 00:58:02.190
+The midterm covers weeks one to eight and takes place in week nine.
+
+583
+00:58:02.190 --> 00:58:16.768
+The review walks back through the whole course so far, from systems and the development life cycle, through feasibility, requirements and the three analysis models, to the design material from this week.
+
+584
+00:58:16.768 --> 00:58:20.934
+As you prepare, three things from today are worth keeping.
+
+585
+00:58:20.934 --> 00:58:26.176
+Know how to screen options against a hard constraint before scoring them.
+
+586
+00:58:26.176 --> 00:58:29.911
+Know the hidden costs on each side of build and buy.
+
+587
+00:58:29.911 --> 00:58:40.826
+And know the review questions you ask between pairs of models, because the midterm is full of situations where one model quietly disagrees with another.
+
+588
+00:58:40.826 --> 00:58:48.726
+Lab four, the coupling and cohesion analyzer, is assigned this week, and its due date is on the week overview.
+
+589
+00:58:48.726 --> 00:58:53.466
+Before you submit your class diagram, run today's checklist on it.
+
+590
+00:58:53.466 --> 00:58:54.759
+See you next time.

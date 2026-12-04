@@ -1,0 +1,2695 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:03.840
+Imagine a Tuesday morning at the Riverside studio.
+
+2
+00:00:03.840 --> 00:00:08.217
+A member is standing at the front desk holding her phone.
+
+3
+00:00:08.217 --> 00:00:09.983
+She booked the six a.m.
+
+4
+00:00:09.983 --> 00:00:14.053
+cycling class last night, and the app said confirmed.
+
+5
+00:00:14.053 --> 00:00:23.728
+The desk screen says she is not on the list, because her booking lives in one tool and her membership status lives in another.
+
+6
+00:00:23.728 --> 00:00:31.254
+The associate, a part-time student, retypes her details by hand, apologizes, and finds her a bike.
+
+7
+00:00:31.254 --> 00:00:33.865
+Notice that nobody made a mistake.
+
+8
+00:00:33.865 --> 00:00:37.474
+Every tool did exactly what it was built to do.
+
+9
+00:00:37.474 --> 00:00:45.460
+Yet a member waited, an associate did double work, and corporate will never see the problem in a report.
+
+10
+00:00:45.460 --> 00:00:53.754
+Pulse Fitness has four studios, about nine thousand members, and three tools that do not talk to each other.
+
+11
+00:00:53.754 --> 00:00:59.283
+Before you can fix a situation like this, you need a way to describe it.
+
+12
+00:00:59.283 --> 00:01:02.047
+Where does the system begin and end?
+
+13
+00:01:02.047 --> 00:01:04.197
+What flows across that line?
+
+14
+00:01:04.197 --> 00:01:06.117
+Who counts as part of it?
+
+15
+00:01:06.117 --> 00:01:12.414
+Today you get that vocabulary, and you will use it in every diagram this semester.
+
+16
+00:01:12.414 --> 00:01:16.926
+By the end of this lecture you will be able to do five things.
+
+17
+00:01:16.926 --> 00:01:27.332
+First, tell the form of a technology from its function, and write a function as a short verb and noun phrase before anyone proposes a solution.
+
+18
+00:01:27.332 --> 00:01:39.557
+Second, draw a block diagram of a system, with its boundary, its parts, and the things that flow in and out, and say whether each flow is matter, energy or information.
+
+19
+00:01:39.557 --> 00:01:46.398
+Third, explain how real systems surprise us, using ideas like emergence, feedback and failure.
+
+20
+00:01:46.398 --> 00:01:59.496
+Fourth, describe an information system through three lenses, the technological, the social and the socio-technical, and say what each lens would add to a Pulse Fitness requirement.
+
+21
+00:01:59.496 --> 00:02:07.574
+And fifth, explain what technology integration really means, which turns out to be two different jobs, not one.
+
+22
+00:02:07.574 --> 00:02:15.724
+We will take them in that order, with a short pause to try things yourself in the middle and again near the end.
+
+23
+00:02:15.724 --> 00:02:18.278
+Start with something you can hold.
+
+24
+00:02:18.278 --> 00:02:21.508
+A paper clip is a bent piece of steel wire.
+
+25
+00:02:21.508 --> 00:02:23.686
+That description is its form.
+
+26
+00:02:23.686 --> 00:02:29.846
+Form means the material, the shape, and the physical characteristics of an object.
+
+27
+00:02:29.846 --> 00:02:31.874
+Now ask what the clip does.
+
+28
+00:02:31.874 --> 00:02:35.704
+It holds sheets of paper together by pinching them.
+
+29
+00:02:35.704 --> 00:02:37.282
+That is its function.
+
+30
+00:02:37.282 --> 00:02:45.770
+Function means what an object does, or can do, when it interacts with other things, here the paper and your hand.
+
+31
+00:02:45.770 --> 00:02:58.990
+This pair of ideas comes from Krupczak, in the twenty twenty-four book on technological systems, which describes the technologist as the person who connects form with function.
+
+32
+00:02:58.990 --> 00:03:00.116
+Why start here?
+
+33
+00:03:00.116 --> 00:03:06.501
+Because the two are easy to blur, and analysts who blur them make expensive mistakes.
+
+34
+00:03:06.501 --> 00:03:11.834
+When a stakeholder says we need an app, that is a statement about form.
+
+35
+00:03:11.834 --> 00:03:20.923
+When she says we need members to reserve a seat and the studio to know who is coming, that is a statement about function.
+
+36
+00:03:20.923 --> 00:03:25.655
+Keep those two separate and the rest of the course gets easier.
+
+37
+00:03:25.655 --> 00:03:30.116
+The relationship between form and function is many to many.
+
+38
+00:03:30.116 --> 00:03:33.669
+Take one function, record who attended a class.
+
+39
+00:03:33.669 --> 00:03:43.195
+A front-desk associate could do it with a clipboard, with a spreadsheet, with a tablet kiosk, or with a full check-in console.
+
+40
+00:03:43.195 --> 00:03:46.521
+Four very different forms, and one function.
+
+41
+00:03:46.521 --> 00:03:47.428
+Now flip it.
+
+42
+00:03:47.428 --> 00:03:49.092
+Take one form, a fork.
+
+43
+00:03:49.092 --> 00:03:55.518
+It lifts food, but it can also prop a door open or pin down a curling sheet of paper.
+
+44
+00:03:55.518 --> 00:03:57.634
+One form, several functions.
+
+45
+00:03:57.634 --> 00:04:00.205
+This matters because it frees you.
+
+46
+00:04:00.205 --> 00:04:04.514
+If you fix a function, you can compare many forms fairly.
+
+47
+00:04:04.514 --> 00:04:14.493
+If you fix a form too early, you only discover afterward that it handles the function badly, or handles a function nobody asked for.
+
+48
+00:04:14.493 --> 00:04:18.500
+There is an old design saying, form follows function.
+
+49
+00:04:18.500 --> 00:04:21.373
+Read it as an instruction about order.
+
+50
+00:04:21.373 --> 00:04:26.363
+Decide what must be done first, then choose the form that does it.
+
+51
+00:04:26.363 --> 00:04:35.586
+For an analyst, the function is the thing you can negotiate with stakeholders, and the form is something you design later.
+
+52
+00:04:35.586 --> 00:04:39.052
+Here is how that plays out at Pulse Fitness.
+
+53
+00:04:39.052 --> 00:04:42.597
+A studio manager says, we need a booking app.
+
+54
+00:04:42.597 --> 00:04:44.802
+Notice she has named a form.
+
+55
+00:04:44.802 --> 00:04:51.656
+Underneath it is a function, which we can write on the whiteboard as a verb and a noun.
+
+56
+00:04:51.656 --> 00:04:52.837
+Reserve a seat.
+
+57
+00:04:52.837 --> 00:04:56.854
+Then add what the studio needs, know who is coming.
+
+58
+00:04:56.854 --> 00:04:59.375
+Now ask which forms could do it.
+
+59
+00:04:59.375 --> 00:05:08.591
+An app, a mobile web page, a phone line, a paper sheet at the door, and today, ClassSpot, a consumer scheduling tool.
+
+60
+00:05:08.591 --> 00:05:11.348
+All of them are still on the table.
+
+61
+00:05:11.348 --> 00:05:21.904
+Only after you learn what the function demands, such as speed, class capacity, and visibility across four studios, do you narrow down.
+
+62
+00:05:21.904 --> 00:05:27.103
+That is exactly what the next few weeks turn into formal practice.
+
+63
+00:05:27.103 --> 00:05:34.901
+Requirements in Week four and use cases in Week five are, at heart, careful statements of function.
+
+64
+00:05:34.901 --> 00:05:36.477
+So make a habit now.
+
+65
+00:05:36.477 --> 00:05:42.621
+Whenever someone hands you a solution, ask what function it is meant to serve.
+
+66
+00:05:42.621 --> 00:05:46.053
+Two more ideas from Krupczak before we move on.
+
+67
+00:05:46.053 --> 00:05:55.546
+First, technology is often described as existing to solve problems, so the function of an object tells you what problem it solves.
+
+68
+00:05:55.546 --> 00:06:01.972
+Second, technology creates value, and sometimes the values pull in different directions.
+
+69
+00:06:01.972 --> 00:06:06.426
+A waitlist gives members a chance at a class that looks full.
+
+70
+00:06:06.426 --> 00:06:07.813
+That is real value.
+
+71
+00:06:07.813 --> 00:06:17.379
+But it also changes how instructors fill their rooms, and how the front desk handles complaints from members who were moved around.
+
+72
+00:06:17.379 --> 00:06:23.951
+Naming whose value a function creates, and whose it might reduce, is part of the analysis.
+
+73
+00:06:23.951 --> 00:06:27.748
+One last point so nobody leaves with the wrong idea.
+
+74
+00:06:27.748 --> 00:06:30.304
+Technology does not mean computers.
+
+75
+00:06:30.304 --> 00:06:35.197
+A hammer, a bicycle and a length of aluminum wire are technologies.
+
+76
+00:06:35.197 --> 00:06:41.258
+So is the spin bike in the Riverside cycling room, and so is the app that books it.
+
+77
+00:06:41.258 --> 00:06:48.414
+This course concentrates on digital technology, but the tools we are about to build work for both.
+
+78
+00:06:48.414 --> 00:06:55.164
+Here is a quick way to use the idea that function describes the problem a technology solves.
+
+79
+00:06:55.164 --> 00:07:00.961
+Take the paper binder that each Pulse studio uses to track equipment condition.
+
+80
+00:07:00.961 --> 00:07:05.070
+Its function is to record what state each machine is in.
+
+81
+00:07:05.070 --> 00:07:07.197
+What problem does that solve?
+
+82
+00:07:07.197 --> 00:07:11.600
+The coordinator can look up a treadmill and see its history.
+
+83
+00:07:11.600 --> 00:07:11.967
+Fine.
+
+84
+00:07:11.967 --> 00:07:14.902
+Now ask what problem it leaves unsolved.
+
+85
+00:07:14.902 --> 00:07:26.715
+Corporate cannot see what is broken across four studios, cannot tell what is under warranty, and members sometimes discover a broken machine before the staff do.
+
+86
+00:07:26.715 --> 00:07:36.180
+So the binder does serve its function, at the scale of one studio and one person's memory, and the function itself needs to grow.
+
+87
+00:07:36.180 --> 00:07:37.941
+Notice what we just did.
+
+88
+00:07:37.941 --> 00:07:43.004
+We did not criticize the binder's form, its paper and its ring clips.
+
+89
+00:07:43.004 --> 00:07:48.727
+We compared the function it delivers with the function the organization needs.
+
+90
+00:07:48.727 --> 00:07:59.586
+That comparison is the first step of nearly every analysis, and it is much easier to do before anyone has fallen in love with a particular solution.
+
+91
+00:07:59.586 --> 00:08:00.030
+Recap.
+
+92
+00:08:00.030 --> 00:08:03.946
+Form is what a technology is made of and shaped like.
+
+93
+00:08:03.946 --> 00:08:08.527
+Function is what it does in interaction with its surroundings.
+
+94
+00:08:08.527 --> 00:08:13.182
+Many forms can serve one function, and one form can serve many.
+
+95
+00:08:13.182 --> 00:08:20.276
+Analysts start with function, so every form stays on the table until the function is understood.
+
+96
+00:08:20.276 --> 00:08:22.030
+Now the second big idea.
+
+97
+00:08:22.030 --> 00:08:29.414
+A system is a set of interacting elements organized into a whole that we choose to treat as one unit.
+
+98
+00:08:29.414 --> 00:08:31.534
+A subway network is a system.
+
+99
+00:08:31.534 --> 00:08:37.163
+Track, stations, trains, signals and timetables work together to move people.
+
+100
+00:08:37.163 --> 00:08:42.207
+A river system is one, and so is the circulatory system in your body.
+
+101
+00:08:42.207 --> 00:08:44.692
+The important word is interacting.
+
+102
+00:08:44.692 --> 00:08:47.909
+Imagine forty yoga mats stacked in a closet.
+
+103
+00:08:47.909 --> 00:08:50.687
+Take one out and nothing else changes.
+
+104
+00:08:50.687 --> 00:08:53.246
+That is a collection, not a system.
+
+105
+00:08:53.246 --> 00:08:59.825
+Now consider a booking record, a class schedule, a capacity rule and a confirmation email.
+
+106
+00:08:59.825 --> 00:09:03.553
+Change the schedule and the capacity rule responds.
+
+107
+00:09:03.553 --> 00:09:06.623
+Change the booking and the email responds.
+
+108
+00:09:06.623 --> 00:09:11.887
+Those elements affect one another, and that is what makes them a system.
+
+109
+00:09:11.887 --> 00:09:13.788
+Krupczak puts it this way.
+
+110
+00:09:13.788 --> 00:09:26.069
+The interactions between elements create the dynamics of the system, and the exchanges between a system and its surroundings are how we recognize it in the first place.
+
+111
+00:09:26.069 --> 00:09:29.804
+To describe any system you have to say where it stops.
+
+112
+00:09:29.804 --> 00:09:38.728
+The boundary is an imagined enclosure that completely contains the system and separates it from everything else, its environment.
+
+113
+00:09:38.728 --> 00:09:43.224
+Sometimes nature supplies a boundary, like the skin of an animal.
+
+114
+00:09:43.224 --> 00:09:45.230
+More often, it is a decision.
+
+115
+00:09:45.230 --> 00:09:48.620
+There is no wall around the Pulse booking system.
+
+116
+00:09:48.620 --> 00:09:51.387
+Somebody has to designate where it ends.
+
+117
+00:09:51.387 --> 00:09:55.053
+Here is a rule of thumb that works well for analysts.
+
+118
+00:09:55.053 --> 00:09:59.065
+Things your project can change belong inside the boundary.
+
+119
+00:09:59.065 --> 00:10:03.354
+Things your project must accept and connect to belong outside.
+
+120
+00:10:03.354 --> 00:10:06.536
+The PBMS scope statement draws this very line.
+
+121
+00:10:06.536 --> 00:10:12.831
+PBMS stands for Pulse Booking and Membership System, the project this whole course follows.
+
+122
+00:10:12.831 --> 00:10:18.019
+Booking, membership, check-in, equipment tracking and reporting are inside.
+
+123
+00:10:18.019 --> 00:10:26.319
+The payment gateway is outside, because Pulse keeps that relationship and PBMS connects to it rather than rebuilding it.
+
+124
+00:10:26.319 --> 00:10:29.501
+Notice that the boundary is not physical here.
+
+125
+00:10:29.501 --> 00:10:34.759
+It is a line on a scope document, and everything that follows depends on it.
+
+126
+00:10:34.759 --> 00:10:42.161
+Once the boundary exists, inputs and outputs are easy to find, because they are found at the boundary.
+
+127
+00:10:42.161 --> 00:10:51.378
+A system receives inputs, transforms them through the interaction of its elements, and delivers outputs over some span of time.
+
+128
+00:10:51.378 --> 00:10:54.643
+That transformation is the system's function.
+
+129
+00:10:54.643 --> 00:10:56.022
+Think of the metro.
+
+130
+00:10:56.022 --> 00:11:01.175
+Riders and electricity go in, and rides and exhaust and noise come out.
+
+131
+00:11:01.175 --> 00:11:02.844
+Now the booking system.
+
+132
+00:11:02.844 --> 00:11:13.149
+Inputs are a member's request, the class schedule, the payment status from the gateway, and, easy to forget, electrical power for the servers.
+
+133
+00:11:13.149 --> 00:11:19.245
+Outputs are a confirmation, a waitlist offer and a utilization report for corporate.
+
+134
+00:11:19.245 --> 00:11:21.059
+Here is a three-way test.
+
+135
+00:11:21.059 --> 00:11:25.486
+If a thing crosses the boundary, it is an input or an output.
+
+136
+00:11:25.486 --> 00:11:30.711
+If it stays inside, it is an element or an interaction between elements.
+
+137
+00:11:30.711 --> 00:11:37.098
+If it sits outside and only trades flows with the system, it belongs to the environment.
+
+138
+00:11:37.098 --> 00:11:38.622
+Keep that test close.
+
+139
+00:11:38.622 --> 00:11:41.379
+We will use it again in a few minutes.
+
+140
+00:11:41.379 --> 00:11:42.898
+One more distinction.
+
+141
+00:11:42.898 --> 00:11:46.225
+An open system interacts with its environment.
+
+142
+00:11:46.225 --> 00:11:48.033
+A closed system does not.
+
+143
+00:11:48.033 --> 00:11:51.288
+In practice, every system we analyze is open.
+
+144
+00:11:51.288 --> 00:11:57.724
+Picture a closed booking system, one that received no requests and sent no confirmations.
+
+145
+00:11:57.724 --> 00:12:04.378
+It would have no function, because transforming inputs into outputs is what a system is for.
+
+146
+00:12:04.378 --> 00:12:06.909
+So treat closed as an idealization.
+
+147
+00:12:06.909 --> 00:12:12.189
+It is a thought experiment that shows you what an open system depends on.
+
+148
+00:12:12.189 --> 00:12:16.384
+Remove its inputs in your head and see what stops working.
+
+149
+00:12:16.384 --> 00:12:18.337
+A quick vocabulary warning.
+
+150
+00:12:18.337 --> 00:12:27.377
+In thermodynamics, closed usually means a system can exchange energy but not matter, and isolated means it exchanges neither.
+
+151
+00:12:27.377 --> 00:12:32.584
+In this course we follow Krupczak and use closed for no exchange at all.
+
+152
+00:12:32.584 --> 00:12:39.310
+If you meet the other usage in a physics class, you will know why the words seem to disagree.
+
+153
+00:12:39.310 --> 00:12:43.580
+Let us practice drawing a boundary with the rule of thumb.
+
+154
+00:12:43.580 --> 00:12:47.187
+Ask of each candidate, can the project change it?
+
+155
+00:12:47.187 --> 00:12:50.720
+The member booking screen, yes, so it is inside.
+
+156
+00:12:50.720 --> 00:12:53.370
+The front-desk console, yes, inside.
+
+157
+00:12:53.370 --> 00:12:58.597
+The class schedule rules, yes, inside, since they live in the software.
+
+158
+00:12:58.597 --> 00:13:00.363
+The payment gateway, no.
+
+159
+00:13:00.363 --> 00:13:06.179
+It belongs to another company, and the plan connects to it, so it sits outside.
+
+160
+00:13:06.179 --> 00:13:08.829
+Instructors' habits are interesting.
+
+161
+00:13:08.829 --> 00:13:21.784
+The project cannot change them directly, so they are outside, but the project can influence them through training and design, so they go in the environment with a dotted arrow.
+
+162
+00:13:21.784 --> 00:13:23.330
+And the studio Wi-Fi?
+
+163
+00:13:23.330 --> 00:13:25.097
+That is a judgment call.
+
+164
+00:13:25.097 --> 00:13:30.618
+The packet says it exists but was not built for a business-critical system.
+
+165
+00:13:30.618 --> 00:13:36.286
+As an illustration, we might place it outside and record it as an assumption.
+
+166
+00:13:36.286 --> 00:13:41.144
+Notice that a boundary is a list of decisions, each with a reason.
+
+167
+00:13:41.144 --> 00:13:49.241
+Write the reasons down, because later someone will ask why it was drawn that way, and you will want an answer.
+
+168
+00:13:49.241 --> 00:13:49.652
+Recap.
+
+169
+00:13:49.652 --> 00:13:56.845
+A system is interacting elements treated as one unit, and without interaction you only have a collection.
+
+170
+00:13:56.845 --> 00:14:02.462
+The boundary separates it from its environment, and someone chooses where it goes.
+
+171
+00:14:02.462 --> 00:14:05.476
+Inputs and outputs are what cross that line.
+
+172
+00:14:05.476 --> 00:14:09.517
+Real systems are open, and closed is a useful idealization.
+
+173
+00:14:09.517 --> 00:14:11.749
+Now we combine the two ideas.
+
+174
+00:14:11.749 --> 00:14:19.752
+A technological system is a set of interacting elements arranged to serve one or more declared purposes.
+
+175
+00:14:19.752 --> 00:14:23.215
+The scale is flexible, and that is its power.
+
+176
+00:14:23.215 --> 00:14:27.293
+A component can be treated as a technological system.
+
+177
+00:14:27.293 --> 00:14:31.449
+So can a device, an assembly, a factory or a building.
+
+178
+00:14:31.449 --> 00:14:32.988
+A cell phone is one.
+
+179
+00:14:32.988 --> 00:14:34.296
+A bicycle is one.
+
+180
+00:14:34.296 --> 00:14:41.914
+An MRI scanner, which stands for magnetic resonance imaging, is one, and so is a car assembly line.
+
+181
+00:14:41.914 --> 00:14:44.531
+Some are digital and some are not.
+
+182
+00:14:44.531 --> 00:14:58.690
+The environment of a technological system can include other technological systems, which is why your phone sits inside a network and your spin bike sits inside a room with other bikes.
+
+183
+00:14:58.690 --> 00:15:06.154
+And as we saw with the booking system, the boundary does not have to be a physical object at all.
+
+184
+00:15:06.154 --> 00:15:08.463
+This flexibility is the point.
+
+185
+00:15:08.463 --> 00:15:18.621
+One method will let you analyze a spin bike in the Riverside studio and the software that books it, and today you learn that method.
+
+186
+00:15:18.621 --> 00:15:22.010
+The method is called the block diagram model.
+
+187
+00:15:22.010 --> 00:15:27.884
+Draw a rectangle and label it with the system's function as a verb and a noun.
+
+188
+00:15:27.884 --> 00:15:32.177
+For the booking system, that label is reserve class seat.
+
+189
+00:15:32.177 --> 00:15:34.889
+Draw arrows coming in from the left.
+
+190
+00:15:34.889 --> 00:15:37.826
+These are the inputs, and they flow in.
+
+191
+00:15:37.826 --> 00:15:40.311
+Draw arrows leaving on the right.
+
+192
+00:15:40.311 --> 00:15:43.399
+These are the outputs, and they flow out.
+
+193
+00:15:43.399 --> 00:15:48.069
+Inside the rectangle, show the elements and how they interact.
+
+194
+00:15:48.069 --> 00:15:54.922
+Here we have a capacity check, a store of booking records, a waitlist queue and a notifier.
+
+195
+00:15:54.922 --> 00:16:00.194
+When a request comes in, the capacity check reads the booking records.
+
+196
+00:16:00.194 --> 00:16:04.035
+If seats remain, the notifier sends a confirmation.
+
+197
+00:16:04.035 --> 00:16:08.102
+If the class is full, the member goes to the waitlist.
+
+198
+00:16:08.102 --> 00:16:10.738
+Now look at the arrow looping back.
+
+199
+00:16:10.738 --> 00:16:17.818
+When a seat opens up, that fact returns to the capacity check, which promotes the next member.
+
+200
+00:16:17.818 --> 00:16:19.626
+That is a feedback loop.
+
+201
+00:16:19.626 --> 00:16:23.241
+Everything outside the rectangle is environment.
+
+202
+00:16:23.241 --> 00:16:29.793
+Check your diagram against the three-way test, and you can read any system at a glance.
+
+203
+00:16:29.793 --> 00:16:35.149
+Krupczak sorts everything that crosses a boundary into three kinds of flow.
+
+204
+00:16:35.149 --> 00:16:37.648
+Use the spin bike to remember them.
+
+205
+00:16:37.648 --> 00:16:44.217
+Matter is material in solid, liquid or gas form, with properties like mass, color and shape.
+
+206
+00:16:44.217 --> 00:16:50.644
+For the bike, lubricant and replacement parts enter at service time, and worn parts leave.
+
+207
+00:16:50.644 --> 00:16:56.999
+Energy is the ability to do work, whether force, power, electrical, kinetic or potential.
+
+208
+00:16:56.999 --> 00:17:08.210
+The rider's pedaling force flows in, electrical power runs the console, and the resistance you feel at the pedals flows back out, along with some waste heat.
+
+209
+00:17:08.210 --> 00:17:14.137
+Information is signals and data, patterns that carry meaning and support decisions.
+
+210
+00:17:14.137 --> 00:17:20.920
+The resistance setting the rider chooses flows in, and the cadence and power readout flows out.
+
+211
+00:17:20.920 --> 00:17:24.705
+Notice how a single object handles all three at once.
+
+212
+00:17:24.705 --> 00:17:25.847
+That is typical.
+
+213
+00:17:25.847 --> 00:17:34.345
+When you analyze a system, ask about each kind of flow in turn, because the one you forget is often the one that fails.
+
+214
+00:17:34.345 --> 00:17:40.485
+There is a subtle difference between these three that the examples so far only hint at.
+
+215
+00:17:40.485 --> 00:17:45.284
+In an ordinary engineering account, matter and energy are conserved.
+
+216
+00:17:45.284 --> 00:17:51.495
+What goes in either comes out, or builds up inside, and nothing is created from nothing.
+
+217
+00:17:51.495 --> 00:17:53.753
+Information behaves differently.
+
+218
+00:17:53.753 --> 00:18:00.458
+When the booking system copies a record into a utilization report, the original is not used up.
+
+219
+00:18:00.458 --> 00:18:03.634
+Information can be copied, lost, or invented.
+
+220
+00:18:03.634 --> 00:18:07.798
+It also does a second job that matter and energy do not do.
+
+221
+00:18:07.798 --> 00:18:08.645
+It controls.
+
+222
+00:18:08.645 --> 00:18:17.255
+The resistance setting on the bike is a tiny piece of information, and it governs how a large amount of energy is handled.
+
+223
+00:18:17.255 --> 00:18:23.889
+Technological systems process information, produce it, and use it to steer their own behavior.
+
+224
+00:18:23.889 --> 00:18:25.089
+One more warning.
+
+225
+00:18:25.089 --> 00:18:30.806
+Software systems like PBMS mostly handle information, but never only information.
+
+226
+00:18:30.806 --> 00:18:38.216
+They draw power in the servers and in every tablet at the front desk, and they sit among physical things.
+
+227
+00:18:38.216 --> 00:18:43.862
+Analysts who list only the data flows miss the dependencies that actually break.
+
+228
+00:18:43.862 --> 00:18:45.354
+Now try it yourself.
+
+229
+00:18:45.354 --> 00:18:50.578
+The lecture page has an interactive element called the system builder.
+
+230
+00:18:50.578 --> 00:18:52.518
+Choose the booking system.
+
+231
+00:18:52.518 --> 00:18:54.458
+You will see twelve items.
+
+232
+00:18:54.458 --> 00:18:56.547
+For each one, choose a role.
+
+233
+00:18:56.547 --> 00:19:03.188
+Is it an input, an element inside, an interaction, an output, or part of the environment?
+
+234
+00:19:03.188 --> 00:19:08.785
+For inputs and outputs, also tag the flow as matter, energy or information.
+
+235
+00:19:08.785 --> 00:19:11.098
+The diagram fills in as you go.
+
+236
+00:19:11.098 --> 00:19:15.650
+Press check, and each row tells you why it is right or wrong.
+
+237
+00:19:15.650 --> 00:19:17.440
+Then do two experiments.
+
+238
+00:19:17.440 --> 00:19:21.694
+First, flip the boundary to closed and read what happens.
+
+239
+00:19:21.694 --> 00:19:27.663
+The inputs are blocked, the outputs are blocked, and the system has no function.
+
+240
+00:19:27.663 --> 00:19:32.513
+Second, change the scope to software plus front desk and members.
+
+241
+00:19:32.513 --> 00:19:39.304
+Watch the member's request stop being an input and become an interaction inside the system.
+
+242
+00:19:39.304 --> 00:19:42.064
+Nothing about the real world changed.
+
+243
+00:19:42.064 --> 00:19:48.705
+Only the boundary moved, and with it the meaning of every flow that crossed the old line.
+
+244
+00:19:48.705 --> 00:19:52.138
+That is why the boundary is a modeling choice.
+
+245
+00:19:52.138 --> 00:19:58.985
+A quick word on that function label, because it is where many first diagrams go wrong.
+
+246
+00:19:58.985 --> 00:20:04.478
+The block diagram model asks for a verb and noun phrase for a reason.
+
+247
+00:20:04.478 --> 00:20:07.503
+Compare three labels for the same box.
+
+248
+00:20:07.503 --> 00:20:08.220
+Bookings.
+
+249
+00:20:08.220 --> 00:20:09.812
+That is only a noun.
+
+250
+00:20:09.812 --> 00:20:16.261
+It names a thing, and it tells you nothing about what the box does to its inputs.
+
+251
+00:20:16.261 --> 00:20:22.471
+Manage bookings is closer, but manage is a verb that can mean almost anything.
+
+252
+00:20:22.471 --> 00:20:26.133
+You cannot say what goes in or what comes out.
+
+253
+00:20:26.133 --> 00:20:29.636
+Reserve class seat is a verb with an object.
+
+254
+00:20:29.636 --> 00:20:39.110
+You can immediately ask what goes in, a request and a schedule, and what comes out, a confirmation or a waitlist offer.
+
+255
+00:20:39.110 --> 00:20:42.613
+A good label also lets you test the diagram.
+
+256
+00:20:42.613 --> 00:20:54.157
+If an arrow does not help the function, it probably does not belong, and if the function cannot happen without something, it is missing an arrow.
+
+257
+00:20:54.157 --> 00:20:59.172
+Treat the label as a small contract between you and the reader.
+
+258
+00:20:59.172 --> 00:20:59.581
+Recap.
+
+259
+00:20:59.581 --> 00:21:07.677
+A block diagram shows a verb and noun function, a boundary, elements inside, inputs flowing in and outputs flowing out.
+
+260
+00:21:07.677 --> 00:21:10.399
+Flows are matter, energy or information.
+
+261
+00:21:10.399 --> 00:21:15.638
+Matter and energy are conserved, information can be copied and also controls.
+
+262
+00:21:15.638 --> 00:21:19.448
+And moving the boundary changes what counts as an input.
+
+263
+00:21:19.448 --> 00:21:21.749
+Pause the video and try this.
+
+264
+00:21:21.749 --> 00:21:28.571
+Read the question on screen, sketch a small block diagram on paper, and tag each flow.
+
+265
+00:21:28.571 --> 00:21:30.237
+You have two minutes.
+
+266
+00:21:30.237 --> 00:21:34.759
+When the timer ends, I will walk through one good answer.
+
+267
+00:23:34.759 --> 00:23:36.345
+Here is one good answer.
+
+268
+00:23:36.345 --> 00:23:39.122
+The function is track equipment condition.
+
+269
+00:23:39.122 --> 00:23:41.172
+Inputs are information, mostly.
+
+270
+00:23:41.172 --> 00:23:48.181
+The coordinator's inspection findings flow in, and so does a maintenance record whenever a repair is done.
+
+271
+00:23:48.181 --> 00:23:52.214
+Power for the tablets is the energy input that people forget.
+
+272
+00:23:52.214 --> 00:23:54.132
+Outputs are also information.
+
+273
+00:23:54.132 --> 00:23:58.297
+A status for each machine, and a downtime report for corporate.
+
+274
+00:23:58.297 --> 00:24:06.231
+In the environment sit the coordinators, the corporate operations lead, and an interesting one, the machines themselves.
+
+275
+00:24:06.231 --> 00:24:09.604
+Many people draw the treadmill inside the boundary.
+
+276
+00:24:09.604 --> 00:24:13.240
+But the tracking system does not contain the treadmill.
+
+277
+00:24:13.240 --> 00:24:21.042
+It only receives information about its condition, so the treadmill is outside, exchanging information with the system.
+
+278
+00:24:21.042 --> 00:24:22.365
+Where did matter go?
+
+279
+00:24:22.365 --> 00:24:29.704
+In the tracking system, nowhere, unless you picture today's paper binder, where the information rides on paper.
+
+280
+00:24:29.704 --> 00:24:37.241
+If your answer differed in details but kept the function, the flows and the boundary consistent, it is a good one.
+
+281
+00:24:37.241 --> 00:24:47.659
+Krupczak lists several characteristics of technological systems, and together they explain why a system built from sensible parts can still surprise us.
+
+282
+00:24:47.659 --> 00:24:49.235
+The first is emergence.
+
+283
+00:24:49.235 --> 00:24:58.762
+What a system does arises from the interaction of its elements, and no single element has to be at fault for surprising behavior to appear.
+
+284
+00:24:58.762 --> 00:25:00.407
+Here is an illustration.
+
+285
+00:25:00.407 --> 00:25:07.740
+Suppose a reminder email, a late-cancellation rule and a waitlist promotion each work exactly as specified.
+
+286
+00:25:07.740 --> 00:25:12.812
+Combined, they might teach members something the designers never intended.
+
+287
+00:25:12.812 --> 00:25:21.791
+Cancel at the last minute, because someone on the waitlist will grab the spot anyway, and the reminder only makes it feel official.
+
+288
+00:25:21.791 --> 00:25:23.641
+Every part passed its test.
+
+289
+00:25:23.641 --> 00:25:26.314
+The behavior came from the combination.
+
+290
+00:25:26.314 --> 00:25:29.809
+This is why analysts cannot only verify components.
+
+291
+00:25:29.809 --> 00:25:35.635
+They have to ask what the interactions will do, and then watch for the answer in use.
+
+292
+00:25:35.635 --> 00:25:38.239
+Emergent behavior can be good as well.
+
+293
+00:25:38.239 --> 00:25:43.448
+A team of strangers that becomes a regular class community is emergence too.
+
+294
+00:25:43.448 --> 00:25:46.303
+The second characteristic is hierarchy.
+
+295
+00:25:46.303 --> 00:25:52.380
+Systems are made of subsystems, and a system can be a component of a bigger system.
+
+296
+00:25:52.380 --> 00:25:53.844
+Look at the picture.
+
+297
+00:25:53.844 --> 00:25:59.335
+Pulse Fitness operations is a system, made of people, studios and software.
+
+298
+00:25:59.335 --> 00:26:00.653
+Inside it is PBMS.
+
+299
+00:26:00.653 --> 00:26:08.852
+PBMS, as scoped in the case packet, has five subsystems, membership, booking, check-in, equipment and reporting.
+
+300
+00:26:08.852 --> 00:26:14.928
+Open up booking, and you find a capacity check, a waitlist queue and notifications.
+
+301
+00:26:14.928 --> 00:26:17.564
+Each of those could be opened again.
+
+302
+00:26:17.564 --> 00:26:26.129
+So at every level, a thing is a system when you look inside it, and a component when you look up at what contains it.
+
+303
+00:26:26.129 --> 00:26:27.886
+How far should you zoom?
+
+304
+00:26:27.886 --> 00:26:30.010
+There is no universal answer.
+
+305
+00:26:30.010 --> 00:26:34.182
+The depth you need is set by the question you are asking.
+
+306
+00:26:34.182 --> 00:26:38.355
+A budget conversation with the owner needs the top level.
+
+307
+00:26:38.355 --> 00:26:43.993
+A conversation with the developer building the waitlist needs the zoomed one.
+
+308
+00:26:43.993 --> 00:26:50.069
+Skilled analysts move between levels without losing track of which one they are on.
+
+309
+00:26:50.069 --> 00:26:51.853
+Systems are also dynamic.
+
+310
+00:26:51.853 --> 00:27:03.630
+They transform inputs into outputs over time, so a snapshot of the schedule at nine in the morning tells you little about how seats fill and free up through the day.
+
+311
+00:27:03.630 --> 00:27:11.552
+Many systems also contain feedback, a path that carries part of the output back to influence what happens next.
+
+312
+00:27:11.552 --> 00:27:17.262
+Krupczak's term for systems that hold themselves steady this way is homeostatic.
+
+313
+00:27:17.262 --> 00:27:18.833
+There are two flavors.
+
+314
+00:27:18.833 --> 00:27:21.688
+A balancing loop pushes toward a target.
+
+315
+00:27:21.688 --> 00:27:29.396
+A member cancels, a seat opens, the waitlist promotes the next person, and the class moves back toward full.
+
+316
+00:27:29.396 --> 00:27:30.966
+Think of a thermostat.
+
+317
+00:27:30.966 --> 00:27:33.607
+A reinforcing loop amplifies instead.
+
+318
+00:27:33.607 --> 00:27:41.744
+A class that fills quickly looks popular, which draws more members to try to book it, which fills it faster still.
+
+319
+00:27:41.744 --> 00:27:44.242
+Balancing loops keep things stable.
+
+320
+00:27:44.242 --> 00:27:48.738
+Reinforcing loops cause growth, and sometimes runaway behavior.
+
+321
+00:27:48.738 --> 00:27:57.517
+When you see a loop in a diagram, ask which kind it is, because the answer predicts how the system will behave when pushed.
+
+322
+00:27:57.517 --> 00:27:59.267
+Two more characteristics.
+
+323
+00:27:59.267 --> 00:28:04.798
+Nonlinearity means a change in output is not proportional to a change in input.
+
+324
+00:28:04.798 --> 00:28:08.228
+Picture the check-in console on a Monday evening.
+
+325
+00:28:08.228 --> 00:28:19.009
+As more members arrive, response time may barely change for a while, and then climb sharply as the load nears what the hardware or the network can handle.
+
+326
+00:28:19.009 --> 00:28:23.909
+Anyone who sized the system by simple proportions would be caught out.
+
+327
+00:28:23.909 --> 00:28:28.810
+The chart here is only an illustration, so do not read numbers off it.
+
+328
+00:28:28.810 --> 00:28:30.700
+Component autonomy is next.
+
+329
+00:28:30.700 --> 00:28:40.991
+Components have complex internal structure, more than one mode of operation, and dependencies on other systems, and they behave by their own logic.
+
+330
+00:28:40.991 --> 00:28:46.031
+The payment gateway has its own release schedule, whatever PBMS assumes.
+
+331
+00:28:46.031 --> 00:28:50.862
+Instructors have habits built over years on the consumer booking app.
+
+332
+00:28:50.862 --> 00:28:57.862
+When you list the elements of a system, note which ones you control and which ones merely cooperate.
+
+333
+00:28:57.862 --> 00:29:02.483
+The second group is where integration surprises tend to come from.
+
+334
+00:29:02.483 --> 00:29:04.840
+The last characteristic is failure.
+
+335
+00:29:04.840 --> 00:29:11.509
+Systems fail because of their internal interactions, and also because of forces in the environment.
+
+336
+00:29:11.509 --> 00:29:14.608
+The clearest Pulse example is a scheduled one.
+
+337
+00:29:14.608 --> 00:29:23.702
+ClassSpot is discontinuing its small-business tier in eight months, and after that date Pulse has no booking system unless it migrates.
+
+338
+00:29:23.702 --> 00:29:26.059
+Nothing is broken inside ClassSpot.
+
+339
+00:29:26.059 --> 00:29:28.282
+The environment changed under it.
+
+340
+00:29:28.282 --> 00:29:31.381
+A quieter example sits in the case packet too.
+
+341
+00:29:31.381 --> 00:29:37.107
+The Wi-Fi at the studios exists, but it was not built for a business-critical system.
+
+342
+00:29:37.107 --> 00:29:43.910
+A design that quietly assumes a perfect network is leaning on an environment that will not cooperate.
+
+343
+00:29:43.910 --> 00:29:46.807
+These seven characteristics are not trivia.
+
+344
+00:29:46.807 --> 00:29:48.558
+They are prediction tools.
+
+345
+00:29:48.558 --> 00:29:51.387
+Emergence tells you to watch combinations.
+
+346
+00:29:51.387 --> 00:29:54.284
+Hierarchy tells you which level you are on.
+
+347
+00:29:54.284 --> 00:29:57.383
+Feedback tells you what steadies or runs away.
+
+348
+00:29:57.383 --> 00:30:01.222
+Nonlinearity and autonomy tell you where to test hardest.
+
+349
+00:30:01.222 --> 00:30:06.207
+And failure tells you to study the environment as carefully as the system.
+
+350
+00:30:06.207 --> 00:30:06.581
+Recap.
+
+351
+00:30:06.581 --> 00:30:08.698
+Behavior emerges from interaction.
+
+352
+00:30:08.698 --> 00:30:10.442
+Systems nest in hierarchies.
+
+353
+00:30:10.442 --> 00:30:14.490
+They change over time and use feedback, balancing or reinforcing.
+
+354
+00:30:14.490 --> 00:30:22.274
+Outputs can respond nonlinearly, components have minds of their own, and systems fail from inside and from their environment.
+
+355
+00:30:22.274 --> 00:30:24.828
+Use these as prompts to predict behavior.
+
+356
+00:30:24.828 --> 00:30:31.126
+You have been doing systems thinking for the last twenty minutes, so let me name it.
+
+357
+00:30:31.126 --> 00:30:38.699
+Systems thinking is a way of seeing and understanding the world, and the phenomena in it, as systems.
+
+358
+00:30:38.699 --> 00:30:49.047
+Arnold and Wade, in a twenty fifteen paper, put forward a definition of systems thinking and built it around a small set of core concepts.
+
+359
+00:30:49.047 --> 00:31:00.069
+As this course summarizes them, they are elements, interconnections, function or purpose, environment or context, inputs and outputs, and boundary.
+
+360
+00:31:00.069 --> 00:31:05.543
+Read that list again and you will find every word came from this lecture.
+
+361
+00:31:05.543 --> 00:31:07.493
+That is not a coincidence.
+
+362
+00:31:07.493 --> 00:31:14.166
+These are the pieces you must be able to name before you can say you understand a system.
+
+363
+00:31:14.166 --> 00:31:22.864
+If you are curious about the full framework, the paper is in the reading list, and I would encourage you to read it.
+
+364
+00:31:22.864 --> 00:31:25.564
+For now, what matters is the stance.
+
+365
+00:31:25.564 --> 00:31:31.862
+Look at the whole, and how the parts connect, before you reach into any single part.
+
+366
+00:31:31.862 --> 00:31:37.162
+Turn those six concepts into six questions you can ask about any situation.
+
+367
+00:31:37.162 --> 00:31:39.070
+One, what are the elements?
+
+368
+00:31:39.070 --> 00:31:44.724
+At Pulse today, ClassSpot, FitBill, a paper binder, and the people who use them.
+
+369
+00:31:44.724 --> 00:31:49.388
+Two, how are they connected, and what moves along each connection?
+
+370
+00:31:49.388 --> 00:31:51.226
+Mostly, nothing automatic.
+
+371
+00:31:51.226 --> 00:31:55.325
+A person moves member details between booking and billing.
+
+372
+00:31:55.325 --> 00:31:59.353
+Three, what is the system for, and whose purpose is that?
+
+373
+00:31:59.353 --> 00:32:03.381
+The owner wants members retained and a hard deadline met.
+
+374
+00:32:03.381 --> 00:32:04.794
+Members want a seat.
+
+375
+00:32:04.794 --> 00:32:08.893
+Four, what is the environment, and what is changing in it?
+
+376
+00:32:08.893 --> 00:32:13.628
+ClassSpot is leaving small business, and a fifth studio is planned.
+
+377
+00:32:13.628 --> 00:32:17.444
+Five, what are the inputs and outputs at the boundary?
+
+378
+00:32:17.444 --> 00:32:22.250
+Requests, payments, schedules in, and confirmations and reports out.
+
+379
+00:32:22.250 --> 00:32:25.571
+Six, where is the boundary, and who decided it?
+
+380
+00:32:25.571 --> 00:32:28.752
+That last question is the one beginners skip.
+
+381
+00:32:28.752 --> 00:32:34.759
+Writing down who decided, and why, often reveals an assumption nobody has said aloud.
+
+382
+00:32:34.759 --> 00:32:37.521
+Here is why this habit pays for itself.
+
+383
+00:32:37.521 --> 00:32:44.677
+The front desk at Pulse fields an estimated one hundred fifty or more booking complaints every month.
+
+384
+00:32:44.677 --> 00:32:48.289
+Component thinking asks, which screen is confusing?
+
+385
+00:32:48.289 --> 00:32:52.044
+It sends a designer off to polish the booking screen.
+
+386
+00:32:52.044 --> 00:32:53.815
+That might help a little.
+
+387
+00:32:53.815 --> 00:32:56.861
+Systems thinking asks a different question.
+
+388
+00:32:56.861 --> 00:32:59.270
+What interconnections are missing?
+
+389
+00:32:59.270 --> 00:33:03.379
+ClassSpot has no real waitlist and no view across studios.
+
+390
+00:33:03.379 --> 00:33:09.046
+It does not exchange data with FitBill, so one member gets typed into two tools.
+
+391
+00:33:09.046 --> 00:33:14.005
+Double bookings and overfilled classes are not bugs in any one screen.
+
+392
+00:33:14.005 --> 00:33:19.106
+They are emergent results of how the pieces are, and are not, connected.
+
+393
+00:33:19.106 --> 00:33:24.065
+Polishing a screen cannot create a waitlist or a shared member record.
+
+394
+00:33:24.065 --> 00:33:29.449
+So the two ways of looking lead to different projects and different budgets.
+
+395
+00:33:29.449 --> 00:33:31.361
+Neither is lazy or foolish.
+
+396
+00:33:31.361 --> 00:33:35.116
+Component thinking is useful once you know the whole.
+
+397
+00:33:35.116 --> 00:33:37.241
+The mistake is starting there.
+
+398
+00:33:37.241 --> 00:33:40.454
+Where does this show up in the weeks ahead?
+
+399
+00:33:40.454 --> 00:33:41.276
+Everywhere.
+
+400
+00:33:41.276 --> 00:33:47.925
+At the start of a project, the boundary decides scope, and scope decides budget and risk.
+
+401
+00:33:47.925 --> 00:33:59.057
+When you gather requirements, function and purpose tell you what the system must do, and inputs and outputs tell you what it must accept and produce.
+
+402
+00:33:59.057 --> 00:34:08.098
+When you build models, in the weeks about use cases, classes and behavior, you are drawing elements and interconnections.
+
+403
+00:34:08.098 --> 00:34:17.437
+When you plan installation, the environment tells you what will push back, including people who have to change how they work.
+
+404
+00:34:17.437 --> 00:34:22.891
+Systems thinking is not a diagram, and it is not a method you apply once.
+
+405
+00:34:22.891 --> 00:34:29.540
+It is a habit of asking where the whole is, how the parts connect, and what lies outside.
+
+406
+00:34:29.540 --> 00:34:34.621
+If you remember one practice from today, make it the sixth question.
+
+407
+00:34:34.621 --> 00:34:41.793
+Whenever you see a boundary, ask who drew it, and what they were trying to include or leave out.
+
+408
+00:34:41.793 --> 00:34:42.138
+Recap.
+
+409
+00:34:42.138 --> 00:34:50.075
+Systems thinking looks at the whole through six ideas, elements, interconnections, purpose, environment, inputs and outputs, and boundary.
+
+410
+00:34:50.075 --> 00:34:56.690
+It finds causes in connections, not only in components, and it shapes scope, requirements, models and installation.
+
+411
+00:34:56.690 --> 00:35:02.772
+Now to the phrase in the course title that deserves a careful look, information system.
+
+412
+00:35:02.772 --> 00:35:08.155
+First, an information system is not the same thing as information technology.
+
+413
+00:35:08.155 --> 00:35:11.790
+Information technology is the hardware and software.
+
+414
+00:35:11.790 --> 00:35:17.453
+An information system is the larger thing in which that technology does its work.
+
+415
+00:35:17.453 --> 00:35:25.143
+Boell and Cecez-Kecmanovic, in a twenty fifteen conference paper, ask directly, what is an information system?
+
+416
+00:35:25.143 --> 00:35:28.639
+The three views in this lecture follow that paper.
+
+417
+00:35:28.639 --> 00:35:31.155
+The first is the technological view.
+
+418
+00:35:31.155 --> 00:35:41.991
+It describes an information system in terms of computer hardware and software, manual procedures, models used to analyze, plan and control, and a database.
+
+419
+00:35:41.991 --> 00:35:46.815
+The focus falls on technology that has been built into organizations.
+
+420
+00:35:46.815 --> 00:35:52.128
+If you ask a developer to draw the system, this is the picture you will get.
+
+421
+00:35:52.128 --> 00:35:57.931
+It is accurate as far as it goes, and it is the view most software courses live in.
+
+422
+00:35:57.931 --> 00:36:00.002
+The second is the social view.
+
+423
+00:36:00.002 --> 00:36:07.252
+Here an information system is a social system that happens to have information technology embedded in it.
+
+424
+00:36:07.252 --> 00:36:19.404
+The argument is that you cannot design a robust, effective information system with a significant amount of technology in an organization unless you treat it as a social system.
+
+425
+00:36:19.404 --> 00:36:21.959
+Think about what that means at Pulse.
+
+426
+00:36:21.959 --> 00:36:31.418
+About thirty-five instructors teach for the studios, mostly part time or on contract, and several built personal followings on ClassSpot.
+
+427
+00:36:31.418 --> 00:36:35.354
+They worry that a new system will disrupt their regulars.
+
+428
+00:36:35.354 --> 00:36:42.051
+None of that appears in a database schema, and all of it will decide whether the system succeeds.
+
+429
+00:36:42.051 --> 00:36:52.201
+Front-desk associates are mostly part-time students with high turnover, so the habits, trust and training of that group are part of the system too.
+
+430
+00:36:52.201 --> 00:36:57.517
+In the social view, the questions are about people, roles, norms and meaning.
+
+431
+00:36:57.517 --> 00:37:04.006
+The third is the socio-technical view, and it is the one that ties the other two together.
+
+432
+00:37:04.006 --> 00:37:16.047
+It says an information system emerges when the technical side and the social side interact, and that it should be theorized and studied with both perspectives at once.
+
+433
+00:37:16.047 --> 00:37:18.571
+Look at the overlap in the picture.
+
+434
+00:37:18.571 --> 00:37:22.969
+A waitlist rule lives in code, which is the technical circle.
+
+435
+00:37:22.969 --> 00:37:28.665
+Instructors' habits and the front desk's workarounds live in the social circle.
+
+436
+00:37:28.665 --> 00:37:36.379
+The thing you actually experience on a Tuesday morning lives in the middle, where the rule meets the habit.
+
+437
+00:37:36.379 --> 00:37:40.922
+Notice how this connects to the idea of emergence from earlier.
+
+438
+00:37:40.922 --> 00:37:45.897
+The behavior of the information system is not in either circle alone.
+
+439
+00:37:45.897 --> 00:37:48.348
+It emerges from their interaction.
+
+440
+00:37:48.348 --> 00:37:53.395
+That is why this course keeps coming back to the socio-technical view.
+
+441
+00:37:53.395 --> 00:38:04.138
+In Week two we will see how technology and society shape each other, and in Week fifteen we will see how change management makes this view practical.
+
+442
+00:38:04.138 --> 00:38:07.589
+Let me run one feature through all three views.
+
+443
+00:38:07.589 --> 00:38:12.215
+In the Pulse tiers, Elite members get priority on the waitlist.
+
+444
+00:38:12.215 --> 00:38:14.051
+Technological view first.
+
+445
+00:38:14.051 --> 00:38:16.327
+What data does a waitlist need?
+
+446
+00:38:16.327 --> 00:38:18.677
+A position, a tier, a timestamp.
+
+447
+00:38:18.677 --> 00:38:24.331
+In what order do we promote people, and what happens when two people qualify?
+
+448
+00:38:24.331 --> 00:38:28.296
+Those are good questions, and they have crisp answers.
+
+449
+00:38:28.296 --> 00:38:29.177
+Social view.
+
+450
+00:38:29.177 --> 00:38:35.492
+Does a member in the Basic tier accept that someone paying more can be promoted ahead?
+
+451
+00:38:35.492 --> 00:38:39.604
+Will instructors feel their regulars are treated fairly?
+
+452
+00:38:39.604 --> 00:38:43.496
+These have no crisp answers, but they shape behavior.
+
+453
+00:38:43.496 --> 00:38:44.964
+Now socio-technical.
+
+454
+00:38:44.964 --> 00:38:49.444
+The moment the rule exists in code, it becomes a social fact.
+
+455
+00:38:49.444 --> 00:38:56.640
+Members find out, compare notes, and bring their views to the front desk, which has to explain it.
+
+456
+00:38:56.640 --> 00:39:03.175
+Whether it feels fair belongs to the combination, not to the code or to the people alone.
+
+457
+00:39:03.175 --> 00:39:09.269
+An analyst who sees only the first view builds software that works and is not used.
+
+458
+00:39:09.269 --> 00:39:14.483
+One who sees only the second writes policies the system cannot enforce.
+
+459
+00:39:14.483 --> 00:39:14.878
+Recap.
+
+460
+00:39:14.878 --> 00:39:17.910
+An information system is more than technology.
+
+461
+00:39:17.910 --> 00:39:22.654
+The technological view looks at hardware, software, procedures and data.
+
+462
+00:39:22.654 --> 00:39:25.422
+The social view looks at people and norms.
+
+463
+00:39:25.422 --> 00:39:32.276
+The socio-technical view looks at what emerges when the two interact, and it needs both lenses together.
+
+464
+00:39:32.276 --> 00:39:34.464
+Pause the video and try this.
+
+465
+00:39:34.464 --> 00:39:37.181
+Read the three statements on screen.
+
+466
+00:39:37.181 --> 00:39:43.519
+Decide which view each one belongs to, and write one sentence of reasoning for each.
+
+467
+00:39:43.519 --> 00:39:45.103
+You have two minutes.
+
+468
+00:41:45.103 --> 00:41:47.141
+Here is how I would sort them.
+
+469
+00:41:47.141 --> 00:41:52.371
+Statement one, the waitlist table stores a position number, is technological.
+
+470
+00:41:52.371 --> 00:41:58.213
+It describes a data structure inside the software, and nobody's feelings appear in it.
+
+471
+00:41:58.213 --> 00:42:04.665
+Statement two, instructors worry the new system will break their regulars' routines, is social.
+
+472
+00:42:04.665 --> 00:42:10.643
+It describes expectations and relationships, and it would be true of any new technology.
+
+473
+00:42:10.643 --> 00:42:19.201
+Statement three, when Elite members are promoted first, the front desk spends its mornings explaining why, is socio-technical.
+
+474
+00:42:19.201 --> 00:42:24.839
+A rule built into the technology produces a social reaction that staff must handle.
+
+475
+00:42:24.839 --> 00:42:27.420
+The behavior lives in the interaction.
+
+476
+00:42:27.420 --> 00:42:34.009
+You may have argued differently on one of them, and that is fine, if your reasoning was explicit.
+
+477
+00:42:34.009 --> 00:42:37.609
+Statements can move between views when you add facts.
+
+478
+00:42:37.609 --> 00:42:45.691
+If statement one added, and members can see their position on their phone, it begins to enter the socio-technical zone.
+
+479
+00:42:45.691 --> 00:42:48.340
+The skill is not memorizing categories.
+
+480
+00:42:48.340 --> 00:42:52.552
+It is asking which side of the system is doing the explaining.
+
+481
+00:42:52.552 --> 00:42:59.188
+Our last big idea is technology integration, and it is the one this project is really about.
+
+482
+00:42:59.188 --> 00:43:03.300
+The word is used in two senses, and a project needs both.
+
+483
+00:43:03.300 --> 00:43:10.585
+In the first sense, integration means making separate technologies work together at different layers.
+
+484
+00:43:10.585 --> 00:43:16.500
+In the second, it means making technology work with the organization that uses it.
+
+485
+00:43:16.500 --> 00:43:23.641
+People often hear integration and think only of the first, wiring one piece of software to another.
+
+486
+00:43:23.641 --> 00:43:35.399
+But a perfectly connected set of systems that nobody in the organization can operate, or trusts, or has time to learn, is not integrated in any sense that matters.
+
+487
+00:43:35.399 --> 00:43:39.006
+Notice how this follows from what we just covered.
+
+488
+00:43:39.006 --> 00:43:46.003
+The first sense is the technological view applied to delivery, and the second is the social view.
+
+489
+00:43:46.003 --> 00:43:51.413
+The socio-technical view says you have to do both and keep them consistent.
+
+490
+00:43:51.413 --> 00:43:53.793
+Let us take the technology first.
+
+491
+00:43:53.793 --> 00:43:57.457
+What does it mean to integrate at different layers?
+
+492
+00:43:57.457 --> 00:44:01.265
+A layer is a level in how a technology is structured.
+
+493
+00:44:01.265 --> 00:44:05.072
+At the top is presentation, what users see and touch.
+
+494
+00:44:05.072 --> 00:44:08.808
+Beneath it is application, the rules and processing.
+
+495
+00:44:08.808 --> 00:44:11.754
+Beneath that is data, the stored records.
+
+496
+00:44:11.754 --> 00:44:14.915
+Hardware and networks sit under all of them.
+
+497
+00:44:14.915 --> 00:44:17.357
+You can integrate at any of these.
+
+498
+00:44:17.357 --> 00:44:23.248
+At the data layer, systems share one record of the truth, so a member exists once.
+
+499
+00:44:23.248 --> 00:44:32.947
+At the application layer, systems call each other through defined interfaces, for example an application programming interface, or API.
+
+500
+00:44:32.947 --> 00:44:40.562
+At the presentation layer, the user sees one front end and does not know how many systems stand behind it.
+
+501
+00:44:40.562 --> 00:44:44.011
+These are separate choices with different costs.
+
+502
+00:44:44.011 --> 00:44:51.626
+The design weeks go deeper, layers and coupling in Week eight, and physical architecture in Week thirteen.
+
+503
+00:44:51.626 --> 00:44:54.356
+For now, remember the question to ask.
+
+504
+00:44:54.356 --> 00:44:57.517
+Integrated at which layer, and why that one?
+
+505
+00:44:57.517 --> 00:45:00.984
+Pulse today is a case study in missing integration.
+
+506
+00:45:00.984 --> 00:45:02.752
+ClassSpot handles booking.
+
+507
+00:45:02.752 --> 00:45:04.384
+FitBill handles billing.
+
+508
+00:45:04.384 --> 00:45:10.230
+Equipment condition lives in a paper binder, plus an occasionally updated spreadsheet.
+
+509
+00:45:10.230 --> 00:45:12.814
+None of the three talks to the others.
+
+510
+00:45:12.814 --> 00:45:20.700
+The only link between booking and billing is the front-desk associate, who retypes the same member into two systems.
+
+511
+00:45:20.700 --> 00:45:24.711
+A human is an integration layer here, and an expensive one.
+
+512
+00:45:24.711 --> 00:45:29.673
+It is slow, it makes typing errors, and it quits and has to be retrained.
+
+513
+00:45:29.673 --> 00:45:31.373
+PBMS changes the picture.
+
+514
+00:45:31.373 --> 00:45:37.492
+Booking, membership and equipment functions share one data layer, so a member exists once.
+
+515
+00:45:37.492 --> 00:45:42.318
+Corporate gets reports across studios because the data is in one place.
+
+516
+00:45:42.318 --> 00:45:44.834
+But PBMS does not replace everything.
+
+517
+00:45:44.834 --> 00:45:52.176
+It connects to the existing payment gateway through an interface, rather than rebuilding payment processing.
+
+518
+00:45:52.176 --> 00:45:55.099
+That is integration as a deliberate choice.
+
+519
+00:45:55.099 --> 00:45:59.586
+Some things you merge, some you connect, and some you leave alone.
+
+520
+00:45:59.586 --> 00:46:01.028
+Now the second sense.
+
+521
+00:46:01.028 --> 00:46:08.102
+Integrating technology with the organization covers roles, procedures, training, incentives and habits.
+
+522
+00:46:08.102 --> 00:46:10.506
+At Pulse, three concerns stand out.
+
+523
+00:46:10.506 --> 00:46:21.426
+Instructors are loyal to the brand but skeptical of corporate software, so their regulars have to be protected, or at least the instructors have to believe so.
+
+524
+00:46:21.426 --> 00:46:28.705
+Front-desk staff turn over often, so training has to be fast, and screens have to be learnable in minutes.
+
+525
+00:46:28.705 --> 00:46:38.801
+And the project has a hard constraint that members must not lose existing reservations at go-live, so conversion must be phased or run in parallel.
+
+526
+00:46:38.801 --> 00:46:43.952
+None of these are technical problems, yet all of them can sink the project.
+
+527
+00:46:43.952 --> 00:46:45.600
+One warning about words.
+
+528
+00:46:45.600 --> 00:46:53.017
+Integration does not mean merging everything into one product, and buying one product does not guarantee it.
+
+529
+00:46:53.017 --> 00:47:00.503
+How tightly two systems are bound is a design choice, with trade-offs you will weigh when you reach coupling.
+
+530
+00:47:00.503 --> 00:47:05.379
+Integration is a property of how things fit together, never a purchase.
+
+531
+00:47:05.379 --> 00:47:12.296
+Let me make the layers concrete by following one member through a well-integrated version of Pulse.
+
+532
+00:47:12.296 --> 00:47:13.903
+She opens a single app.
+
+533
+00:47:13.903 --> 00:47:16.209
+That is presentation integration.
+
+534
+00:47:16.209 --> 00:47:25.431
+She sees her booking for tomorrow and her membership tier in the same place, without knowing how many systems are behind the screen.
+
+535
+00:47:25.431 --> 00:47:34.723
+When she taps to book, the booking logic asks the payment gateway, through its interface, whether her membership is in good standing.
+
+536
+00:47:34.723 --> 00:47:36.959
+That is application integration.
+
+537
+00:47:36.959 --> 00:47:43.946
+A request goes out, an answer comes back, and neither side needs to know how the other works inside.
+
+538
+00:47:43.946 --> 00:47:48.347
+Underneath, every step reads and writes the same member record.
+
+539
+00:47:48.347 --> 00:47:50.094
+That is data integration.
+
+540
+00:47:50.094 --> 00:47:53.098
+Now imagine only one layer were integrated.
+
+541
+00:47:53.098 --> 00:47:59.177
+With only the front end combined, the data is still in two places and will drift apart.
+
+542
+00:47:59.177 --> 00:48:03.508
+With only the data shared, staff still switch between screens.
+
+543
+00:48:03.508 --> 00:48:08.888
+With only the interfaces, you may have moving messages and no common meaning.
+
+544
+00:48:08.888 --> 00:48:14.897
+Integration choices are not all or nothing, and each layer solves a different problem.
+
+545
+00:48:14.897 --> 00:48:15.253
+Recap.
+
+546
+00:48:15.253 --> 00:48:16.855
+Integration has two senses.
+
+547
+00:48:16.855 --> 00:48:21.720
+Technologies are integrated at layers, such as data, application and presentation.
+
+548
+00:48:21.720 --> 00:48:26.823
+Technology is integrated with the organization through roles, procedures and training.
+
+549
+00:48:26.823 --> 00:48:30.621
+A project needs both, and neither means buying a single product.
+
+550
+00:48:30.621 --> 00:48:33.911
+Time to put everything together on one task.
+
+551
+00:48:33.911 --> 00:48:46.920
+You are the systems analyst for Pulse Fitness, and you have been asked to describe the check-in at the Riverside front desk, so the team can decide how PBMS should handle it.
+
+552
+00:48:46.920 --> 00:48:48.491
+This is a busy place.
+
+553
+00:48:48.491 --> 00:48:57.762
+The case packet gives us about one hundred eighty check-ins per weekday per studio, and about two hundred fifty on weekends.
+
+554
+00:48:57.762 --> 00:48:59.781
+Step one is function first.
+
+555
+00:48:59.781 --> 00:49:06.136
+Before we draw anything, we write the function as a verb and a noun, record check-in.
+
+556
+00:49:06.136 --> 00:49:08.155
+Today three forms serve it.
+
+557
+00:49:08.155 --> 00:49:18.997
+A paper sign-in sheet, a lookup in ClassSpot, and, in the plan, a check-in console that belongs to PBMS, the Pulse Booking and Membership System.
+
+558
+00:49:18.997 --> 00:49:26.174
+The function does not change as the form changes, and that is going to keep our analysis steady.
+
+559
+00:49:26.174 --> 00:49:31.034
+Everything else we decide will be tested against this one phrase.
+
+560
+00:49:31.034 --> 00:49:34.817
+Step two is the boundary, and we will draw it twice.
+
+561
+00:49:34.817 --> 00:49:39.037
+First, a tight boundary around the console software alone.
+
+562
+00:49:39.037 --> 00:49:40.201
+What crosses it?
+
+563
+00:49:40.201 --> 00:49:44.493
+The member presents an ID, which is information flowing in.
+
+564
+00:49:44.493 --> 00:49:49.731
+The booking record arrives from the booking subsystem, also information.
+
+565
+00:49:49.731 --> 00:49:55.115
+The tablet needs power, and that is energy, so it goes on the diagram too.
+
+566
+00:49:55.115 --> 00:50:03.263
+Going out, the console shows a check-in status to the associate, and it sends an attendance record to reporting.
+
+567
+00:50:03.263 --> 00:50:04.790
+Both are information.
+
+568
+00:50:04.790 --> 00:50:07.628
+Where are the associate and the member?
+
+569
+00:50:07.628 --> 00:50:13.448
+Outside, in the environment, because they only exchange flows with the software.
+
+570
+00:50:13.448 --> 00:50:17.012
+This drawing is useful for a particular question.
+
+571
+00:50:17.012 --> 00:50:21.014
+What must the console accept, and what must it produce?
+
+572
+00:50:21.014 --> 00:50:29.744
+It is the drawing a tester wants, and it is the drawing you would use to specify the interface to the booking subsystem.
+
+573
+00:50:29.744 --> 00:50:36.000
+But it says nothing about how long a check-in takes, because the people are not in it.
+
+574
+00:50:36.000 --> 00:50:37.271
+Now draw it wider.
+
+575
+00:50:37.271 --> 00:50:41.930
+Put the console, the associate and the member inside one boundary.
+
+576
+00:50:41.930 --> 00:50:44.189
+Watch what happens to the flows.
+
+577
+00:50:44.189 --> 00:50:47.083
+The member presenting an ID was an input.
+
+578
+00:50:47.083 --> 00:50:51.601
+It is now an interaction between two elements inside the system.
+
+579
+00:50:51.601 --> 00:50:58.378
+The check-in status shown to the associate, which was an output, becomes an interaction as well.
+
+580
+00:50:58.378 --> 00:51:02.684
+The associate, who was in the environment, is now an element.
+
+581
+00:51:02.684 --> 00:51:04.943
+What still crosses the boundary?
+
+582
+00:51:04.943 --> 00:51:11.226
+The booking record, the tablet's power, and the attendance record going out to reporting.
+
+583
+00:51:11.226 --> 00:51:15.532
+Same real-world event, different classification of the flows.
+
+584
+00:51:15.532 --> 00:51:19.203
+And this wider drawing answers a different question.
+
+585
+00:51:19.203 --> 00:51:26.757
+How long does the whole check-in take, from the member stepping up to the associate saying you are all set?
+
+586
+00:51:26.757 --> 00:51:34.734
+With about one hundred eighty check-ins on a weekday, the workflow question matters as much as the interface one.
+
+587
+00:51:34.734 --> 00:51:36.499
+Neither drawing is wrong.
+
+588
+00:51:36.499 --> 00:51:41.793
+Say which question you are answering, and keep the two from being mixed up.
+
+589
+00:51:41.793 --> 00:51:44.522
+Step three, apply the characteristics.
+
+590
+00:51:44.522 --> 00:51:45.600
+Feedback first.
+
+591
+00:51:45.600 --> 00:51:50.412
+A successful check-in moves a booking from confirmed to checked in.
+
+592
+00:51:50.412 --> 00:51:53.428
+Other parts of the system read that state.
+
+593
+00:51:53.428 --> 00:52:07.290
+If a member never checks in, the booking ends as a no-show, and the case packet tells us the no-show rate is about twelve percent, so this loop feeds directly into the waitlist and the reports.
+
+594
+00:52:07.290 --> 00:52:08.583
+Nonlinearity next.
+
+595
+00:52:08.583 --> 00:52:17.561
+At a busy hour, we should not assume that response time grows in proportion to load, and we should test at peak, not average.
+
+596
+00:52:17.561 --> 00:52:20.003
+Then failure from the environment.
+
+597
+00:52:20.003 --> 00:52:26.395
+The case packet notes that the studio Wi-Fi was not built for a business-critical system.
+
+598
+00:52:26.395 --> 00:52:38.102
+A console that assumes a perfect connection is leaning on an environment that will not cooperate, so the design needs a defined behavior when the connection drops.
+
+599
+00:52:38.102 --> 00:52:45.931
+Three characteristics gave us three concrete things to ask for, and we have not yet written a line of design.
+
+600
+00:52:45.931 --> 00:52:47.864
+Step four, the three views.
+
+601
+00:52:47.864 --> 00:52:48.866
+Technological.
+
+602
+00:52:48.866 --> 00:52:54.449
+What response time does check-in need, and what should the console do offline?
+
+603
+00:52:54.449 --> 00:52:54.950
+Social.
+
+604
+00:52:54.950 --> 00:53:03.612
+Associates are often part-time college students with high turnover, so the screen has to be learned in minutes, not days.
+
+605
+00:53:03.612 --> 00:53:09.911
+Instructors also watch who checks in, because attendance is how they see their regulars.
+
+606
+00:53:09.911 --> 00:53:11.056
+Socio-technical.
+
+607
+00:53:11.056 --> 00:53:13.061
+Here is the interesting one.
+
+608
+00:53:13.061 --> 00:53:17.928
+What happens when a member steps up and the console says not booked?
+
+609
+00:53:17.928 --> 00:53:23.011
+The software can display that message, but it cannot decide what to do.
+
+610
+00:53:23.011 --> 00:53:30.455
+The associate must decide whether to admit the member as a walk-in, ask them to wait, or turn them away.
+
+611
+00:53:30.455 --> 00:53:38.831
+That decision depends on a rule, on the associate's authority, on how busy the room is, and on the member's reaction.
+
+612
+00:53:38.831 --> 00:53:42.624
+The exception rule is part of the information system.
+
+613
+00:53:42.624 --> 00:53:50.069
+If you leave it out, the associates will invent their own, and every studio will invent a different one.
+
+614
+00:53:50.069 --> 00:53:51.671
+Step five, integration.
+
+615
+00:53:51.671 --> 00:53:56.548
+Today the associate re-keys member data between ClassSpot and FitBill.
+
+616
+00:53:56.548 --> 00:54:06.788
+In PBMS, the check-in console reads one member record at the data layer and the booking state through the application layer, so nothing is retyped.
+
+617
+00:54:06.788 --> 00:54:09.156
+But integration has a second half.
+
+618
+00:54:09.156 --> 00:54:18.352
+Associates need training before go-live, a clear rule for the walk-in case, and a reservation conversion that never loses a booking.
+
+619
+00:54:18.352 --> 00:54:20.511
+Now see what you have produced.
+
+620
+00:54:20.511 --> 00:54:30.334
+A function, a boundary statement with the reason for it, a flow table, three behavior risks, three views, and two kinds of integration notes.
+
+621
+00:54:30.334 --> 00:54:40.086
+That is a one-page system sketch, and it is the kind of document a project lead can hand to stakeholders before any technical design begins.
+
+622
+00:54:40.086 --> 00:54:44.754
+In the coming weeks, each piece of it turns into something sharper.
+
+623
+00:54:44.754 --> 00:54:46.913
+The function becomes use cases.
+
+624
+00:54:46.913 --> 00:54:48.864
+The elements become classes.
+
+625
+00:54:48.864 --> 00:54:52.138
+The state of a booking becomes a state machine.
+
+626
+00:54:52.138 --> 00:54:56.769
+Five mistakes show up again and again, so let me name them.
+
+627
+00:54:56.769 --> 00:54:59.595
+The first is starting with the form.
+
+628
+00:54:59.595 --> 00:55:08.936
+Someone says we need an app, and the team spends a month on screens before anyone can say what function the app serves.
+
+629
+00:55:08.936 --> 00:55:10.585
+The repair is simple.
+
+630
+00:55:10.585 --> 00:55:16.001
+Write the function as a verb and a noun before you compare any forms.
+
+631
+00:55:16.001 --> 00:55:20.397
+The second is treating the boundary as a fact of nature.
+
+632
+00:55:20.397 --> 00:55:26.834
+When nobody says where the boundary is, every stakeholder assumes a different one.
+
+633
+00:55:26.834 --> 00:55:31.779
+The studio manager thinks the front desk is part of the system.
+
+634
+00:55:31.779 --> 00:55:34.213
+The developer thinks it is not.
+
+635
+00:55:34.213 --> 00:55:38.294
+Then the requirements disagree and nobody knows why.
+
+636
+00:55:38.294 --> 00:55:43.397
+The repair is to say where the boundary is, say why, and draw it.
+
+637
+00:55:43.397 --> 00:55:50.069
+And when someone proposes moving it, treat that as a scope change, because it is one.
+
+638
+00:55:50.069 --> 00:55:54.033
+The third mistake is listing only information flows.
+
+639
+00:55:54.033 --> 00:56:05.162
+It feels natural, because we work with software, but it hides the power, the tablets, the networks and the physical records the system depends on.
+
+640
+00:56:05.162 --> 00:56:11.107
+Many real outages are an energy or matter problem wearing a software disguise.
+
+641
+00:56:11.107 --> 00:56:19.263
+The repair is to run through all three kinds of flow every time, and to ask what happens if each one stops.
+
+642
+00:56:19.263 --> 00:56:23.760
+The fourth mistake is treating a closed system as the goal.
+
+643
+00:56:23.760 --> 00:56:28.944
+Real systems are open, and they live in an environment that changes.
+
+644
+00:56:28.944 --> 00:56:39.844
+A plan that assumes the gateway will never update, or that a vendor will keep a tier alive forever, is a plan that treats the system as closed.
+
+645
+00:56:39.844 --> 00:56:48.000
+The repair is to list what is in the environment and decide how each item might change, or leave, or break.
+
+646
+00:56:48.000 --> 00:56:52.758
+The fifth mistake is believing that integration means buying one product.
+
+647
+00:56:52.758 --> 00:57:01.427
+A packaged system can still leave three teams working from three procedures, and a custom build can still leave data in three places.
+
+648
+00:57:01.427 --> 00:57:11.204
+Integration is the two jobs we saw, connecting technologies at their layers and connecting technology with the organization, and neither is purchased.
+
+649
+00:57:11.204 --> 00:57:14.593
+The repair is to ask both questions of every option.
+
+650
+00:57:14.593 --> 00:57:16.353
+Integrated at which layers?
+
+651
+00:57:16.353 --> 00:57:19.808
+Integrated with which roles, procedures and training?
+
+652
+00:57:19.808 --> 00:57:29.715
+If you want a single habit that protects you from all five mistakes, use the six systems thinking questions as a checklist at the start of any analysis.
+
+653
+00:57:29.715 --> 00:57:34.799
+Elements, connections, purpose, environment, inputs and outputs, and boundary.
+
+654
+00:57:34.799 --> 00:57:42.621
+Fifteen minutes with those questions, honestly answered, will save you weeks later, and they cost nothing but attention.
+
+655
+00:57:42.621 --> 00:57:44.215
+Let us pull it together.
+
+656
+00:57:44.215 --> 00:57:49.329
+A technology has a form and a function, and analysts start with the function.
+
+657
+00:57:49.329 --> 00:57:52.850
+A system is interacting elements treated as one unit.
+
+658
+00:57:52.850 --> 00:58:00.820
+The boundary separates it from its environment, someone chooses where it goes, and inputs and outputs are what cross it.
+
+659
+00:58:00.820 --> 00:58:09.189
+A block diagram shows the function, the boundary, the elements and the flows, and every flow is matter, energy or information.
+
+660
+00:58:09.189 --> 00:58:19.152
+Real systems show emergence, nest in hierarchies, use feedback, respond nonlinearly, contain autonomous parts and fail for reasons inside and outside.
+
+661
+00:58:19.152 --> 00:58:22.274
+Systems thinking turns that into six questions.
+
+662
+00:58:22.274 --> 00:58:30.178
+An information system can be seen as technological, social and socio-technical, and the last is where behavior emerges.
+
+663
+00:58:30.178 --> 00:58:37.817
+And technology integration means connecting technologies at their layers and connecting them with the organization.
+
+664
+00:58:37.817 --> 00:58:41.603
+Keep your block diagram handy, because you will reuse it.
+
+665
+00:58:41.603 --> 00:58:49.241
+The discussion prompt this week asks you to pick a system you use daily, and name its boundary, inputs and outputs.
+
+666
+00:58:49.241 --> 00:58:55.216
+Next time, in lecture two A, we zoom out from a single system to the world around it.
+
+667
+00:58:55.216 --> 00:59:03.018
+The environment, which we have been drawing as a few labels outside a boundary, turns out to be full of forces.
+
+668
+00:59:03.018 --> 00:59:10.187
+We will look at how technologies spread through society and organizations, a process called diffusion.
+
+669
+00:59:10.187 --> 00:59:20.308
+We will use the technology-organization-environment framework, TOE for short, to ask why one organization adopts a technology and another waits.
+
+670
+00:59:20.308 --> 00:59:30.711
+And we will meet the Gartner Hype Cycle, which describes the swing of expectations around a new technology, including the Trough of Disillusionment.
+
+671
+00:59:30.711 --> 00:59:39.848
+Before then, finish the reading, complete the activity on the lecture page in your team, and take the Week one quiz when it opens.
+
+672
+00:59:39.848 --> 00:59:41.956
+Bring your best system sketch.
+
+673
+00:59:41.956 --> 00:59:44.276
+Thank you, and see you next time.

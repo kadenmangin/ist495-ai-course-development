@@ -1,0 +1,2323 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:02.751
+It is Friday evening at Pulse Fitness.
+
+2
+00:00:02.751 --> 00:00:12.595
+The team has finished acceptance testing on the Pulse Booking and Membership System, which everyone calls PBMS, and every test is green.
+
+3
+00:00:12.595 --> 00:00:19.472
+The class diagram held up, the booking state machine behaves, and the check-in console is fast.
+
+4
+00:00:19.472 --> 00:00:25.842
+Renee Okafor, the owner, reads the report and asks three questions that no test answers.
+
+5
+00:00:25.842 --> 00:00:30.691
+On Monday morning, which system does the Riverside front desk open?
+
+6
+00:00:30.691 --> 00:00:35.324
+What happens to the bookings members already made for next week?
+
+7
+00:00:35.324 --> 00:00:40.391
+And when an instructor says the roster looks wrong, who does she call?
+
+8
+00:00:40.391 --> 00:00:44.589
+A system that passes its tests has not been installed yet.
+
+9
+00:00:44.589 --> 00:00:46.327
+It has only been proven.
+
+10
+00:00:46.327 --> 00:00:52.552
+Getting from proven to used, and then to trusted, is the subject of lecture fifteen A.
+
+11
+00:00:52.552 --> 00:00:56.867
+By the end of this lecture you should be able to do five things.
+
+12
+00:00:56.867 --> 00:01:08.397
+One, describe the unfreeze, move and refreeze stages, say which project activities belong to each, and name the cultural factors that change how a group takes up a system.
+
+13
+00:01:08.397 --> 00:01:19.859
+Two, tell direct from parallel conversion, pilot from phased from simultaneous conversion, and whole system from modular conversion, and rate each on risk, cost and time.
+
+14
+00:01:19.859 --> 00:01:31.861
+Three, recommend a conversion strategy for a described system, defend it against stated constraints, and explain when different pieces of one system deserve different strategies.
+
+15
+00:01:31.861 --> 00:01:43.391
+Four, build a change management plan with roles, policies, a cost and benefit view for each stakeholder, a way to motivate adoption, and a training mode for each audience.
+
+16
+00:01:43.391 --> 00:01:47.302
+Five, explain support, maintenance and project assessment.
+
+17
+00:01:47.302 --> 00:01:52.966
+Assignment six, parts B and C, asks for exactly this, so treat today as the toolkit.
+
+18
+00:01:52.966 --> 00:02:00.871
+Changing over to a new system, with or without computers, is one of the hardest jobs in any organization.
+
+19
+00:02:00.871 --> 00:02:09.679
+People have habits, shortcuts and relationships built around the as-is system, and a new system rearranges all three.
+
+20
+00:02:09.679 --> 00:02:18.563
+A classic way to think about this comes from the social psychologist Kurt Lewin, who described change in three stages.
+
+21
+00:02:18.563 --> 00:02:22.930
+Picture a block of ice shaped like the old way of working.
+
+22
+00:02:22.930 --> 00:02:25.942
+You cannot reshape it while it is solid.
+
+23
+00:02:25.942 --> 00:02:28.953
+First it has to thaw, which is unfreeze.
+
+24
+00:02:28.953 --> 00:02:32.944
+Then it can flow into a new shape, which is the move.
+
+25
+00:02:32.944 --> 00:02:36.482
+Then it has to harden again, which is refreeze.
+
+26
+00:02:36.482 --> 00:02:39.870
+The metaphor is simple and the lesson is not.
+
+27
+00:02:39.870 --> 00:02:46.345
+Most failed installations skip the first stage, rush the second, and forget the third.
+
+28
+00:02:46.345 --> 00:02:51.812
+Start with unfreeze, because it begins much earlier than most people think.
+
+29
+00:02:51.812 --> 00:03:00.998
+To unfreeze, the project team loosens the habits and norms that hold the old system in place, so that change becomes possible.
+
+30
+00:03:00.998 --> 00:03:03.622
+That is not a memo in the last week.
+
+31
+00:03:03.622 --> 00:03:07.049
+It is groundwork laid across the whole project.
+
+32
+00:03:07.049 --> 00:03:09.965
+Users learn that a new system is coming.
+
+33
+00:03:09.965 --> 00:03:20.754
+Some of them take part, perhaps instructors sitting in a requirements workshop, or studio managers testing a demo and saying what they would change.
+
+34
+00:03:20.754 --> 00:03:25.128
+And leaders say plainly why the old way is no longer enough.
+
+35
+00:03:25.128 --> 00:03:28.628
+At Pulse the reasons are real and easy to state.
+
+36
+00:03:28.628 --> 00:03:36.064
+ClassSpot is being discontinued, members double book, and front desk staff type the same member twice.
+
+37
+00:03:36.064 --> 00:03:41.313
+People who have heard that reasoning for months arrive at go-live ready.
+
+38
+00:03:41.313 --> 00:03:45.103
+People who first hear it on Monday arrive defensive.
+
+39
+00:03:45.103 --> 00:03:46.401
+Next is the move.
+
+40
+00:03:46.401 --> 00:03:56.171
+The organization shifts to the new system by following a migration plan, and that plan has two parts that must run side by side.
+
+41
+00:03:56.171 --> 00:04:05.560
+The technical part decides how the new system is installed and how the data in the as-is system gets into the to-be system.
+
+42
+00:04:05.560 --> 00:04:12.735
+The organizational part helps people understand the change and gives them reasons to adopt it.
+
+43
+00:04:12.735 --> 00:04:21.590
+Most of today is those two parts, conversion for the technical one and change management for the organizational one.
+
+44
+00:04:21.590 --> 00:04:23.116
+Then comes refreeze.
+
+45
+00:04:23.116 --> 00:04:26.475
+A move that does not stick is not a success.
+
+46
+00:04:26.475 --> 00:04:31.360
+The new system has to become the habitual way of doing the work.
+
+47
+00:04:31.360 --> 00:04:41.130
+The old route is closed, the new one is what everybody teaches and measures, and nobody keeps the former tool open just in case.
+
+48
+00:04:41.130 --> 00:04:48.000
+Refreeze is one of the main goals of the post-implementation work we will meet at the end.
+
+49
+00:04:48.000 --> 00:04:52.207
+Here is the whole story as one picture, the change curve.
+
+50
+00:04:52.207 --> 00:04:57.152
+The vertical scale is a conceptual illustration, not measured data.
+
+51
+00:04:57.152 --> 00:05:02.761
+Time runs left to right and the dashed line is how well the work goes today.
+
+52
+00:05:02.761 --> 00:05:07.707
+In unfreeze the curve may dip a little as people doubt the old way.
+
+53
+00:05:07.707 --> 00:05:15.309
+At go-live it dips much deeper, because people are slower with new tools and have lost their shortcuts.
+
+54
+00:05:15.309 --> 00:05:20.918
+Then, during refreeze, it recovers and, done well, ends above the old level.
+
+55
+00:05:20.918 --> 00:05:28.373
+The analyst's job is to make the dip shallow and short, and to make sure the recovery really happens.
+
+56
+00:05:28.373 --> 00:05:30.587
+Now look at the dashed branch.
+
+57
+00:05:30.587 --> 00:05:43.282
+If the move is rushed and nothing is refrozen, people drift back toward old habits and workarounds, and the organization pays for a new system without getting its benefits.
+
+58
+00:05:43.282 --> 00:05:47.636
+Plan for this early, while the code is still being written.
+
+59
+00:05:47.636 --> 00:05:54.648
+Training needs finished screens, data conversion needs rehearsals, and unfreezing needs months.
+
+60
+00:05:54.648 --> 00:06:05.793
+Pulse sets conversion at months seven and eight, with a sunset at month eight, so a plan that starts in month seven has no room for a failed rehearsal.
+
+61
+00:06:05.793 --> 00:06:08.801
+Technology does not land in an empty room.
+
+62
+00:06:08.801 --> 00:06:18.041
+The values, expectations and routines of a group shape how it hears about a new system, how quickly it learns, and what it fears.
+
+63
+00:06:18.041 --> 00:06:22.052
+Several frameworks help an analyst ask better questions.
+
+64
+00:06:22.052 --> 00:06:32.295
+The best known is the research of Geert Hofstede on cultural dimensions, and the anthropologist Edward Hall added ideas about context and time.
+
+65
+00:06:32.295 --> 00:06:34.659
+Before we use them, two cautions.
+
+66
+00:06:34.659 --> 00:06:41.105
+First, treat each one as a question to ask a group, never as a label to stick on a person.
+
+67
+00:06:41.105 --> 00:06:46.334
+A national average says very little about the individual in front of you.
+
+68
+00:06:46.334 --> 00:06:51.348
+Second, the cultures that matter most for Pulse are not national ones.
+
+69
+00:06:51.348 --> 00:06:54.284
+They are organizational and occupational.
+
+70
+00:06:54.284 --> 00:07:10.759
+Part time front desk students, independent instructors with their own followings, and corporate staff each have their own norms about speed, authority and risk, and a rollout that treats them as one audience will fit none of them.
+
+71
+00:07:10.759 --> 00:07:14.563
+Here are the lenses, each with the question it raises.
+
+72
+00:07:14.563 --> 00:07:21.467
+Speed of message asks how much detail people expect in documentation and how quickly they want it.
+
+73
+00:07:21.467 --> 00:07:24.144
+Front desk staff want a one page card.
+
+74
+00:07:24.144 --> 00:07:27.314
+Managers will read a longer guide on reports.
+
+75
+00:07:27.314 --> 00:07:35.134
+Context asks whether people want the whole picture of how a system fits the enterprise, or only their own task.
+
+76
+00:07:35.134 --> 00:07:37.740
+Corporate wants the design explained.
+
+77
+00:07:37.740 --> 00:07:41.544
+A new associate wants to know how to check someone in.
+
+78
+00:07:41.544 --> 00:07:45.912
+Time asks whether training should be compressed or spread out.
+
+79
+00:07:45.912 --> 00:07:50.703
+Instructors teach on set hours, so sessions must fit around classes.
+
+80
+00:07:50.703 --> 00:07:53.732
+Power distance asks how decisions are made.
+
+81
+00:07:53.732 --> 00:07:57.677
+Do instructors expect Renee to decide, or expect a vote?
+
+82
+00:07:57.677 --> 00:08:06.976
+Uncertainty asks how much risk a group will absorb, and a group that dislikes surprises will prefer a pilot with a visible fallback.
+
+83
+00:08:06.976 --> 00:08:12.823
+Individualism and collectivism ask whether benefits fall on people or on the group.
+
+84
+00:08:12.823 --> 00:08:18.952
+Masculinity and femininity is Hofstede's label for emphasis on competition versus care.
+
+85
+00:08:18.952 --> 00:08:24.236
+The practical question is whether every group gets fair access and benefit.
+
+86
+00:08:24.236 --> 00:08:30.576
+And long versus short orientation asks whether the system is a quick fix or an investment.
+
+87
+00:08:30.576 --> 00:08:32.690
+PBMS must serve Northside too.
+
+88
+00:08:32.690 --> 00:08:33.096
+Recap.
+
+89
+00:08:33.096 --> 00:08:36.416
+Change moves through unfreeze, move and refreeze.
+
+90
+00:08:36.416 --> 00:08:46.986
+Unfreeze starts early with involvement and honest reasons, the move has a technical part and an organizational part, and refreeze makes the new way routine.
+
+91
+00:08:46.986 --> 00:08:50.984
+Plan the whole thing while the system is still being built.
+
+92
+00:08:50.984 --> 00:08:55.862
+And use cultural lenses as questions about each audience, not as labels.
+
+93
+00:08:55.862 --> 00:08:57.381
+Now the technical side.
+
+94
+00:08:57.381 --> 00:09:03.851
+Conversion is the technical process by which users move from the as-is system to the to-be system.
+
+95
+00:09:03.851 --> 00:09:14.678
+In the Unified Process it belongs to the deployment workflow and to the configuration and change management workflow, and it runs beside the change management plan.
+
+96
+00:09:14.678 --> 00:09:18.441
+One spelling note, because it shows up on student papers.
+
+97
+00:09:18.441 --> 00:09:23.459
+It is a conversion plan, a plan for converting, and not a conversation plan.
+
+98
+00:09:23.459 --> 00:09:26.034
+A conversion plan has three components.
+
+99
+00:09:26.034 --> 00:09:33.758
+Install the hardware, which at Pulse means front desk tablets or kiosks, readers, network changes and cloud accounts.
+
+100
+00:09:33.758 --> 00:09:43.001
+Install the software, which means the application, its configuration, its connection to the payment gateway, and the accounts for each role.
+
+101
+00:09:43.001 --> 00:09:54.621
+And convert the data, which means moving members, memberships, class schedules, future bookings and equipment records into the new design and checking that they arrived intact.
+
+102
+00:09:54.621 --> 00:10:04.075
+Of the three jobs, data conversion is where schedules usually slip, because real data is messier than the sample data used in testing.
+
+103
+00:10:04.075 --> 00:10:07.673
+Imagine loading the future bookings from ClassSpot.
+
+104
+00:10:07.673 --> 00:10:10.425
+One member appears under two spellings.
+
+105
+00:10:10.425 --> 00:10:13.741
+One booking points to a class that was renamed.
+
+106
+00:10:13.741 --> 00:10:15.223
+Another has no email.
+
+107
+00:10:15.223 --> 00:10:21.855
+A load that looks fine in the test environment can quietly drop seats or double a reservation.
+
+108
+00:10:21.855 --> 00:10:34.555
+That is why a conversion plan includes rehearsals on a copy, and a reconciliation step that compares counts between old and new, class by class, before anyone relies on the result.
+
+109
+00:10:34.555 --> 00:10:36.530
+Pulse's constraint is blunt.
+
+110
+00:10:36.530 --> 00:10:39.635
+Members must not lose existing reservations.
+
+111
+00:10:39.635 --> 00:10:43.656
+The reconciliation is how you earn the right to say that.
+
+112
+00:10:43.656 --> 00:10:53.887
+With the three jobs defined, the next question is how to carry them out, and the textbook frames the answer as choices on three independent axes.
+
+113
+00:10:53.887 --> 00:10:55.862
+Style, location and modules.
+
+114
+00:10:55.862 --> 00:11:01.200
+Style is the first axis, and it asks how the old and new systems overlap.
+
+115
+00:11:01.200 --> 00:11:08.733
+In direct conversion, the new system is switched on and the old one is switched off at the same moment.
+
+116
+00:11:08.733 --> 00:11:11.731
+It is the simplest and cheapest approach.
+
+117
+00:11:11.731 --> 00:11:18.752
+It is what happens when you update a phone app, or install a new version of commercial software.
+
+118
+00:11:18.752 --> 00:11:27.015
+It is also the riskiest, because any defect that testing missed lands on everybody immediately, with no fallback.
+
+119
+00:11:27.015 --> 00:11:35.059
+In parallel conversion, the old and new systems both run, on the same real work, until the new one is trusted.
+
+120
+00:11:35.059 --> 00:11:40.398
+Staff enter the same transaction twice, and someone compares the results.
+
+121
+00:11:40.398 --> 00:11:48.076
+If the new system misbehaves, switch it off, repair it, and start the conversion again, with little lost.
+
+122
+00:11:48.076 --> 00:11:56.194
+The price is doing everything twice, with extra labor and extra time, and that effort is easy to underestimate.
+
+123
+00:11:56.194 --> 00:12:02.483
+Parallel is most valuable where mistakes are expensive, and money is the classic case.
+
+124
+00:12:02.483 --> 00:12:09.835
+The second axis is location, which matters whenever an organization has several sites or work groups.
+
+125
+00:12:09.835 --> 00:12:14.203
+Pilot conversion converts one location first as a real test.
+
+126
+00:12:14.203 --> 00:12:17.843
+If the system passes, it is installed at the rest.
+
+127
+00:12:17.843 --> 00:12:24.831
+The pilot gives real world testing at small scale, and it gives the team lessons to apply later.
+
+128
+00:12:24.831 --> 00:12:29.418
+Phased conversion installs the system at locations in sequence.
+
+129
+00:12:29.418 --> 00:12:33.858
+A first set, then a second, then a third, until all are done.
+
+130
+00:12:33.858 --> 00:12:43.322
+It has the same strengths as a pilot and the same temporary mismatch, because for a while different studios run different systems.
+
+131
+00:12:43.322 --> 00:12:44.851
+It also takes longer.
+
+132
+00:12:44.851 --> 00:12:52.057
+A pilot is really a phased conversion whose first wave is deliberately small and treated as a test.
+
+133
+00:12:52.057 --> 00:12:58.027
+Simultaneous conversion converts every location at the same moment, on a set date.
+
+134
+00:12:58.027 --> 00:13:05.379
+It is fast, it is usually paired with direct conversion, and it concentrates all the risk on one day.
+
+135
+00:13:05.379 --> 00:13:10.787
+The third axis is modules, and it asks how much of the system moves at once.
+
+136
+00:13:10.787 --> 00:13:15.411
+A whole system conversion installs the entire system in one step.
+
+137
+00:13:15.411 --> 00:13:19.680
+It is the most common choice, and the easiest to understand.
+
+138
+00:13:19.680 --> 00:13:25.657
+It gets hard when the system is large, because users must learn everything together.
+
+139
+00:13:25.657 --> 00:13:34.124
+A modular conversion moves one self contained module at a time, which works when the modules are separate and distinct.
+
+140
+00:13:34.124 --> 00:13:45.935
+It reduces what people must learn before they can begin, and it stretches the timeline and adds interfaces between the new modules and the old tools while both exist.
+
+141
+00:13:45.935 --> 00:13:47.571
+PBMS has natural seams.
+
+142
+00:13:47.571 --> 00:13:53.192
+Booking and check-in, membership and billing, equipment tracking and reporting.
+
+143
+00:13:53.192 --> 00:14:08.276
+Whether to cut along those seams is a real decision, not a formality, because every seam means a temporary connection between something new and something old, and every connection is a place for data to go wrong.
+
+144
+00:14:08.276 --> 00:14:08.690
+Recap.
+
+145
+00:14:08.690 --> 00:14:13.310
+A conversion plan installs hardware and software and converts data.
+
+146
+00:14:13.310 --> 00:14:22.414
+You choose a style, direct or parallel, a location approach, pilot, phased or simultaneous, and a module approach, whole or modular.
+
+147
+00:14:22.414 --> 00:14:28.552
+A complete plan is one choice from each axis, and we will keep adding to this whiteboard.
+
+148
+00:14:28.552 --> 00:14:32.664
+Textbooks compare these options on three characteristics.
+
+149
+00:14:32.664 --> 00:14:37.858
+Risk covers every aspect of the system, its integration and its modules.
+
+150
+00:14:37.858 --> 00:14:41.970
+How bad is the damage if something has escaped detection?
+
+151
+00:14:41.970 --> 00:14:46.371
+Cost covers things like salaries, travel and duplicated work.
+
+152
+00:14:46.371 --> 00:14:48.824
+Time is how long the switch takes.
+
+153
+00:14:48.824 --> 00:14:50.916
+Here are the typical ratings.
+
+154
+00:14:50.916 --> 00:14:53.802
+Direct is high risk, low cost and short.
+
+155
+00:14:53.802 --> 00:14:56.760
+Parallel is low risk, high cost and long.
+
+156
+00:14:56.760 --> 00:15:00.150
+Pilot is low risk, medium cost and medium time.
+
+157
+00:15:00.150 --> 00:15:03.325
+Phased is medium risk, medium cost and long.
+
+158
+00:15:03.325 --> 00:15:06.716
+Simultaneous is high risk, high cost and short.
+
+159
+00:15:06.716 --> 00:15:10.251
+Whole system is high risk, medium cost and short.
+
+160
+00:15:10.251 --> 00:15:13.353
+Modular is medium risk, high cost and long.
+
+161
+00:15:13.353 --> 00:15:17.248
+Green is better for the organization and red is worse.
+
+162
+00:15:17.248 --> 00:15:19.124
+Do not memorize the cells.
+
+163
+00:15:19.124 --> 00:15:20.351
+Read the pattern.
+
+164
+00:15:20.351 --> 00:15:26.483
+They are typical tendencies, not laws, and the pattern is what carries the reasoning.
+
+165
+00:15:26.483 --> 00:15:27.982
+What is the pattern?
+
+166
+00:15:27.982 --> 00:15:30.306
+No option is best on all three.
+
+167
+00:15:30.306 --> 00:15:36.003
+The fast options, direct, simultaneous and whole system, are the risky ones.
+
+168
+00:15:36.003 --> 00:15:42.301
+The safe options, parallel and pilot, spend either money or time to buy that safety.
+
+169
+00:15:42.301 --> 00:15:46.424
+And the price is not the same for every kind of safety.
+
+170
+00:15:46.424 --> 00:15:53.021
+Parallel catches mistakes by repeating the work, so you pay for every transaction twice.
+
+171
+00:15:53.021 --> 00:16:04.640
+A pilot catches mistakes by limiting how many people a mistake can reach, so you pay mostly in calendar time and in the temporary mismatch between studios.
+
+172
+00:16:04.640 --> 00:16:12.587
+That is why pilot and phased are often a better bargain than a full parallel run when you have many sites.
+
+173
+00:16:12.587 --> 00:16:21.208
+Parallel earns its cost when a single error is expensive, and a pilot earns it when the main danger is the unknown.
+
+174
+00:16:21.208 --> 00:16:29.379
+Good analysts say which of the three characteristics matters most for this system, and why, before they pick.
+
+175
+00:16:29.379 --> 00:16:34.081
+Here is the widget on the lecture page, the conversion chart.
+
+176
+00:16:34.081 --> 00:16:39.013
+Watch what happens when I choose direct, pilot and whole system.
+
+177
+00:16:39.013 --> 00:16:42.250
+Each axis has its own outline on the grid.
+
+178
+00:16:42.250 --> 00:16:53.039
+Below it, the plan gets a profile, an average of its three parts on risk, cost and time, with one as the best rating and three as the worst.
+
+179
+00:16:53.039 --> 00:16:55.891
+Remember the point from a moment ago.
+
+180
+00:16:55.891 --> 00:16:57.201
+The axes combine.
+
+181
+00:16:57.201 --> 00:17:05.216
+Pilot with direct conversion at the pilot studio is a real plan, and so is parallel, phased and modular.
+
+182
+00:17:05.216 --> 00:17:16.160
+The profile of a plan comes from all three choices, so a plan that is careful on two axes and reckless on the third still has a reckless spot.
+
+183
+00:17:16.160 --> 00:17:19.551
+Notice the table of twelve plans underneath.
+
+184
+00:17:19.551 --> 00:17:26.410
+Two styles, three location approaches and two module approaches make twelve combinations.
+
+185
+00:17:26.410 --> 00:17:31.034
+That is the full menu, and it is smaller than people expect.
+
+186
+00:17:31.034 --> 00:17:33.311
+Now the part that students skip.
+
+187
+00:17:33.311 --> 00:17:35.873
+Constraints come before preferences.
+
+188
+00:17:35.873 --> 00:17:46.189
+Pulse's case packet says that members must not lose existing reservations, and that conversion must be phased or parallel run, not a single flip.
+
+189
+00:17:46.189 --> 00:17:52.521
+That one sentence removes direct simultaneous conversion before anyone argues about cost.
+
+190
+00:17:52.521 --> 00:17:54.371
+The calendar removes more.
+
+191
+00:17:54.371 --> 00:18:05.968
+Installation and conversion sit in months seven and eight, and the sunset does not move, so as an illustrative assumption we give the conversion about eight weeks.
+
+192
+00:18:05.968 --> 00:18:10.379
+Suppose a parallel run adds two weeks of overlap to each wave.
+
+193
+00:18:10.379 --> 00:18:16.996
+Phased across four studios in four waves of three weeks is twelve weeks, and it does not fit.
+
+194
+00:18:16.996 --> 00:18:19.415
+It does not matter how safe it is.
+
+195
+00:18:19.415 --> 00:18:24.182
+The widget applies these two rules and marks the failing plans out.
+
+196
+00:18:24.182 --> 00:18:29.091
+Only the survivors are ranked by what the steering group cares about.
+
+197
+00:18:29.091 --> 00:18:33.645
+This is the same lesson as the build, buy or outsource decision.
+
+198
+00:18:33.645 --> 00:18:38.483
+A weighted score cannot rescue a plan that breaks a hard constraint.
+
+199
+00:18:38.483 --> 00:18:42.071
+One more idea, and it will be on your assignment.
+
+200
+00:18:42.071 --> 00:18:46.831
+The strategy does not have to be uniform across the whole system.
+
+201
+00:18:46.831 --> 00:18:49.614
+Different pieces carry different risk.
+
+202
+00:18:49.614 --> 00:18:51.737
+A booking glitch is annoying.
+
+203
+00:18:51.737 --> 00:18:57.815
+A member sees the wrong seat count, the front desk fixes it, and everyone moves on.
+
+204
+00:18:57.815 --> 00:19:04.186
+A wrong charge costs a member money and trust, and it may mean a refund and an apology.
+
+205
+00:19:04.186 --> 00:19:12.022
+Equipment records sit at the low end, because a wrong entry in the maintenance history is an inconvenience.
+
+206
+00:19:12.022 --> 00:19:26.374
+So the same project can use a direct switch for booking, once acceptance testing passes, and a parallel run for billing, running the old billing process alongside the new one and comparing totals.
+
+207
+00:19:26.374 --> 00:19:33.771
+In the widget, change the piece being converted from booking to billing and watch the best plan move.
+
+208
+00:19:33.771 --> 00:19:38.897
+Choosing by piece, on purpose, beats choosing one strategy by default.
+
+209
+00:19:38.897 --> 00:19:39.320
+Recap.
+
+210
+00:19:39.320 --> 00:19:43.837
+The fast options are risky and the safe ones cost money or time.
+
+211
+00:19:43.837 --> 00:19:46.378
+A plan combines one option per axis.
+
+212
+00:19:46.378 --> 00:19:52.166
+Hard constraints from the case remove plans before preferences rank the survivors.
+
+213
+00:19:52.166 --> 00:20:00.000
+And different pieces of one system can deserve different strategies, because the cost of an error is different.
+
+214
+00:20:00.000 --> 00:20:02.255
+Pause the video and try this.
+
+215
+00:20:02.255 --> 00:20:03.966
+Pulse has eight weeks.
+
+216
+00:20:03.966 --> 00:20:13.221
+A direct wave takes one week, a parallel wave takes three, and a pilot needs a two week review before the rest convert.
+
+217
+00:20:13.221 --> 00:20:14.544
+Test three plans.
+
+218
+00:20:14.544 --> 00:20:18.354
+One, direct and simultaneous at all four studios.
+
+219
+00:20:18.354 --> 00:20:21.699
+Two, a parallel run at each studio in turn.
+
+220
+00:20:21.699 --> 00:20:27.454
+Three, a pilot studio with a direct switch, then the other three together.
+
+221
+00:20:27.454 --> 00:20:32.276
+Which breaks a case rule, which cannot fit, and which is left?
+
+222
+00:23:02.276 --> 00:23:03.745
+Here is the answer.
+
+223
+00:23:03.745 --> 00:23:12.637
+Plan one, direct and simultaneous across all four studios, is exactly the single flip that the case packet forbids.
+
+224
+00:23:12.637 --> 00:23:21.065
+If anything is wrong, every studio and every active booking is exposed on the same morning, with no fallback.
+
+225
+00:23:21.065 --> 00:23:26.169
+Plan two, a parallel run at each studio in turn, is safe on paper.
+
+226
+00:23:26.169 --> 00:23:32.045
+But four waves of three weeks each is twelve weeks, and the window is eight.
+
+227
+00:23:32.045 --> 00:23:34.519
+It fails on time, not on safety.
+
+228
+00:23:34.519 --> 00:23:46.040
+Plan three, a pilot with a direct switch, then the other three together, takes one week for the pilot, two weeks of review and one week for the rest.
+
+229
+00:23:46.040 --> 00:23:49.675
+Four weeks in all, which fits and leaves slack.
+
+230
+00:23:49.675 --> 00:23:51.298
+Notice how it passes.
+
+231
+00:23:51.298 --> 00:24:00.036
+The pilot supplies the caution that a long parallel run would have supplied, and it costs far less calendar time.
+
+232
+00:24:00.036 --> 00:24:03.593
+So far we have treated conversion as an event.
+
+233
+00:24:03.593 --> 00:24:06.144
+A day, or a short series of days.
+
+234
+00:24:06.144 --> 00:24:10.552
+But some organizations have removed the event altogether.
+
+235
+00:24:10.552 --> 00:24:20.375
+In a DevOps approach, teams ship software updates continuously, in small pieces, so go live stops being one date and becomes a steady rhythm.
+
+236
+00:24:20.375 --> 00:24:32.498
+DevOps brings operations staff into the development team, and it joins the work of building, testing, releasing and running software, which used to belong to separate groups.
+
+237
+00:24:32.498 --> 00:24:34.866
+Two terms are worth keeping apart.
+
+238
+00:24:34.866 --> 00:24:41.973
+Continuous delivery means that every change that passes the automated checks is kept ready to release.
+
+239
+00:24:41.973 --> 00:24:43.923
+A person still decides when.
+
+240
+00:24:43.923 --> 00:24:50.890
+Continuous deployment goes one step further and releases each passing change to users automatically.
+
+241
+00:24:50.890 --> 00:24:52.771
+Both rest on the same idea.
+
+242
+00:24:52.771 --> 00:25:00.156
+If releases are small, each one carries little risk and, if one goes wrong, it can be rolled back quickly.
+
+243
+00:25:00.156 --> 00:25:05.172
+It is conversion, but sliced so thin that no single slice can hurt much.
+
+244
+00:25:05.172 --> 00:25:15.845
+This shift follows the trend toward service architectures and microservices, where a system is a set of small services that can each be released on its own.
+
+245
+00:25:15.845 --> 00:25:21.866
+It is common across industries, and it has prerequisites that are easy to underestimate.
+
+246
+00:25:21.866 --> 00:25:29.049
+First, infrastructure that can create, copy and discard environments on demand, such as a cloud platform.
+
+247
+00:25:29.049 --> 00:25:37.806
+Second, automation of building, testing and deploying, so that a release is a routine, repeatable step and not a weekend ordeal.
+
+248
+00:25:37.806 --> 00:25:49.026
+Third, domain understanding in the team, because small and frequent changes only help if the people making them know the business well enough to judge their effect.
+
+249
+00:25:49.026 --> 00:25:59.015
+Fourth, project management discipline, to prioritize and sequence many small changes and to keep a clear view of what is live in each environment.
+
+250
+00:25:59.015 --> 00:26:03.394
+A team missing any of the four does not get continuous delivery.
+
+251
+00:26:03.394 --> 00:26:05.172
+It gets frequent breakage.
+
+252
+00:26:05.172 --> 00:26:09.384
+For the analyst, continuous delivery changes the questions.
+
+253
+00:26:09.384 --> 00:26:16.879
+Each release is a small conversion, so the risk per release falls, and a mistake can be reversed quickly.
+
+254
+00:26:16.879 --> 00:26:19.877
+But the change management work never ends.
+
+255
+00:26:19.877 --> 00:26:30.012
+Users face a steady flow of changes, so release notes, short training updates and a way to give feedback become permanent parts of operations.
+
+256
+00:26:30.012 --> 00:26:36.865
+And change fatigue is a real hazard, because people stop reading notices that arrive every week.
+
+257
+00:26:36.865 --> 00:26:39.649
+Think about how this would reach Pulse.
+
+258
+00:26:39.649 --> 00:26:46.572
+If PBMS is bought as a vendor hosted package, the vendor may release updates on its own schedule.
+
+259
+00:26:46.572 --> 00:26:48.928
+Pulse would not control the date.
+
+260
+00:26:48.928 --> 00:26:59.421
+It would need a routine for reading release notes, checking the screens the front desk depends on, and telling staff before they see something new.
+
+261
+00:26:59.421 --> 00:27:00.706
+The event is gone.
+
+262
+00:27:00.706 --> 00:27:02.276
+The discipline is not.
+
+263
+00:27:02.276 --> 00:27:02.631
+Recap.
+
+264
+00:27:02.631 --> 00:27:06.887
+DevOps and continuous delivery deploy software in small, frequent steps.
+
+265
+00:27:06.887 --> 00:27:11.734
+They need infrastructure, automation, domain understanding and project management.
+
+266
+00:27:11.734 --> 00:27:19.655
+Risk per release falls, but release notes, short training and feedback become permanent work, and change fatigue is the cost to watch.
+
+267
+00:27:19.655 --> 00:27:24.250
+Now the organizational half of the migration plan, change management.
+
+268
+00:27:24.250 --> 00:27:27.580
+Every major change involves three kinds of people.
+
+269
+00:27:27.580 --> 00:27:30.577
+The sponsor has the authority and the budget.
+
+270
+00:27:30.577 --> 00:27:32.575
+For PBMS that is Renee Okafor.
+
+271
+00:27:32.575 --> 00:27:41.899
+A sponsor's visible, repeated backing is what makes unfreezing believable, and it has to continue after kickoff, not stop at a launch email.
+
+272
+00:27:41.899 --> 00:27:48.759
+The change agent leads the change day to day, planning, communicating, training and removing obstacles.
+
+273
+00:27:48.759 --> 00:27:57.350
+At Pulse that is mostly the systems analyst and project lead, joined by studio managers who carry the message to their own staff.
+
+274
+00:27:57.350 --> 00:28:01.346
+And the adopters are everyone who must change how they work.
+
+275
+00:28:01.346 --> 00:28:08.472
+Front desk associates, instructors, personal trainers, equipment coordinators, studio managers and members.
+
+276
+00:28:08.472 --> 00:28:14.599
+A common failure is a sponsor who delegates everything and a change agent with no authority.
+
+277
+00:28:14.599 --> 00:28:15.931
+The role needs both.
+
+278
+00:28:15.931 --> 00:28:17.170
+Next, resistance.
+
+279
+00:28:17.170 --> 00:28:27.226
+People usually have sound reasons for resisting a change, because a gain for the organization can be a loss for the individuals inside it.
+
+280
+00:28:27.226 --> 00:28:32.472
+Consider a Pulse instructor who built a personal following on ClassSpot.
+
+281
+00:28:32.472 --> 00:28:39.759
+She is skeptical of corporate software, and she worries that a new system will disrupt her regulars.
+
+282
+00:28:39.759 --> 00:28:41.727
+She is not being difficult.
+
+283
+00:28:41.727 --> 00:28:44.642
+She is reading her situation accurately.
+
+284
+00:28:44.642 --> 00:28:59.653
+If the new booking system makes it easier for members to drift to other instructors, or removes the informal ways she held a spot for a regular, she may lose something real, whatever the organization gains.
+
+285
+00:28:59.653 --> 00:29:03.296
+The useful response is not to label her resistant.
+
+286
+00:29:03.296 --> 00:29:09.198
+It is to ask what each group stands to lose and gain, and then act on the answer.
+
+287
+00:29:09.198 --> 00:29:13.862
+That is the purpose of the cost and benefit work coming shortly.
+
+288
+00:29:13.862 --> 00:29:14.642
+Now policy.
+
+289
+00:29:14.642 --> 00:29:20.597
+No information system is successfully adopted unless management policies support it.
+
+290
+00:29:20.597 --> 00:29:26.835
+Policies set goals, define how work is performed, and determine how people are rewarded.
+
+291
+00:29:26.835 --> 00:29:29.671
+There are three tools for changing them.
+
+292
+00:29:29.671 --> 00:29:37.824
+The first is standard operating procedures, the habitual routines for how work is done, whether formal or informal.
+
+293
+00:29:37.824 --> 00:29:44.417
+If the procedure still says to sign members in on a paper sheet, the console will be ignored.
+
+294
+00:29:44.417 --> 00:29:45.409
+So rewrite it.
+
+295
+00:29:45.409 --> 00:29:47.678
+Check in happens in the console.
+
+296
+00:29:47.678 --> 00:29:51.364
+The paper sign in sheet is retired on a stated date.
+
+297
+00:29:51.364 --> 00:29:53.775
+Class changes are entered in PBMS.
+
+298
+00:29:53.775 --> 00:29:59.659
+The goal is that following the procedure and using the new system are the same act.
+
+299
+00:29:59.659 --> 00:30:01.644
+Informal routines count too.
+
+300
+00:30:01.644 --> 00:30:12.207
+If everyone knows that the manager texts instructors about substitutions, then the text thread is the real procedure, and it needs to change as well.
+
+301
+00:30:12.207 --> 00:30:15.588
+The second tool is assigning meaning to events.
+
+302
+00:30:15.588 --> 00:30:20.840
+This is how an organization decides what counts as success and good work.
+
+303
+00:30:20.840 --> 00:30:28.178
+If managers praise fewer booking disputes and a waitlist that filled itself, staff learn what matters.
+
+304
+00:30:28.178 --> 00:30:36.668
+If managers keep asking for last month's spreadsheet, staff learn that too, and the new system becomes an extra chore.
+
+305
+00:30:36.668 --> 00:30:44.366
+The third tool is resource allocation, and managers can use it for clear and immediate effects on behavior.
+
+306
+00:30:44.366 --> 00:30:55.661
+Paid time for training, a floor walker at the studio during the first week, and a named person to call when something breaks all say that the change is real.
+
+307
+00:30:55.661 --> 00:31:01.848
+The case packet sets aside twenty thousand dollars for training and change management.
+
+308
+00:31:01.848 --> 00:31:05.157
+How that money is spent is a policy statement.
+
+309
+00:31:05.157 --> 00:31:10.625
+Spent on one tired Friday session, it tells staff the project does not care.
+
+310
+00:31:10.625 --> 00:31:15.517
+Spent on short sessions, cards and help, it tells them the opposite.
+
+311
+00:31:15.517 --> 00:31:18.450
+Next, cost and benefit by stakeholder.
+
+312
+00:31:18.450 --> 00:31:29.407
+You already know cost benefit analysis from the feasibility work early in the course, and that analysis looked at the organization as a whole.
+
+313
+00:31:29.407 --> 00:31:41.522
+Change management repeats it from the point of view of each group of adopters, including the people who use the front end and those who rely on the back end.
+
+314
+00:31:41.522 --> 00:31:52.249
+A system can be worth it for the organization and still cost one group more than it gives them, and that group is where trouble will start.
+
+315
+00:31:52.249 --> 00:32:00.197
+The analysis separates the groups who will likely support the change from the groups who may resist it.
+
+316
+00:32:00.197 --> 00:32:05.521
+And it must end in actions for the people affected, not just a table.
+
+317
+00:32:05.521 --> 00:32:12.621
+Say what each group gains, say what it pays, and then decide what you will do about the gap.
+
+318
+00:32:12.621 --> 00:32:15.142
+Here is an illustrative map for PBMS.
+
+319
+00:32:15.142 --> 00:32:22.366
+Perceived benefit runs across, perceived cost runs up, and the dashed diagonal is where the two are equal.
+
+320
+00:32:22.366 --> 00:32:28.908
+The placements are my judgment for the exercise, not survey data, and you should challenge them.
+
+321
+00:32:28.908 --> 00:32:37.291
+Members gain real waitlists and fewer double bookings, at the price of learning a new flow, so they sit far down and right.
+
+322
+00:32:37.291 --> 00:32:42.334
+Studio managers gain cross studio visibility at the price of new routines.
+
+323
+00:32:42.334 --> 00:32:50.375
+Front desk associates gain one entry instead of two, but must learn a new console while turnover keeps replacing them.
+
+324
+00:32:50.375 --> 00:32:54.941
+Equipment coordinators gain less paperwork once the binder retires.
+
+325
+00:32:54.941 --> 00:32:58.485
+Personal trainers gain scheduling without conflicts.
+
+326
+00:32:58.485 --> 00:32:59.848
+Now the instructors.
+
+327
+00:32:59.848 --> 00:33:07.958
+Their benefit is roster and waitlist visibility, and their cost is losing their own booking relationship with regulars.
+
+328
+00:33:07.958 --> 00:33:15.931
+They land above the line, where costs exceed benefits, and that is the group that needs a different kind of strategy.
+
+329
+00:33:15.931 --> 00:33:16.336
+Recap.
+
+330
+00:33:16.336 --> 00:33:19.844
+A change has a sponsor, a change agent and adopters.
+
+331
+00:33:19.844 --> 00:33:22.543
+Resistance usually has a rational cause.
+
+332
+00:33:22.543 --> 00:33:28.885
+Policies are revised through procedures, the meaning given to events, and resource allocation.
+
+333
+00:33:28.885 --> 00:33:34.552
+And cost and benefit must be assessed for each group of adopters, ending in actions.
+
+334
+00:33:34.552 --> 00:33:36.229
+Now motivating adoption.
+
+335
+00:33:36.229 --> 00:33:46.781
+Each prospective adopter has to believe that the new system gives more than it takes, and that belief starts with clear evidence that change is needed.
+
+336
+00:33:46.781 --> 00:33:52.930
+There are two strategies, and the cost and benefit work tells you which to use for whom.
+
+337
+00:33:52.930 --> 00:33:58.101
+An informational strategy persuades adopters that they will be better off.
+
+338
+00:33:58.101 --> 00:34:00.547
+The goal is conviction by evidence.
+
+339
+00:34:00.547 --> 00:34:09.422
+It works when a group's benefits exceed its costs, so you show the improvement, run a demonstration, answer questions honestly.
+
+340
+00:34:09.422 --> 00:34:14.314
+A political strategy uses organizational power instead of information.
+
+341
+00:34:14.314 --> 00:34:22.630
+A stated expectation from the sponsor, a date after which the old route is closed, a change in how people are rewarded.
+
+342
+00:34:22.630 --> 00:34:28.779
+It is used when a group's costs exceed its benefits and evidence alone will not move it.
+
+343
+00:34:28.779 --> 00:34:30.386
+Neither is good or bad.
+
+344
+00:34:30.386 --> 00:34:32.483
+They fit different situations.
+
+345
+00:34:32.483 --> 00:34:35.182
+Use the wrong strategy and it backfires.
+
+346
+00:34:35.182 --> 00:34:41.054
+Push with authority on people who would gladly adopt, and you make enemies for nothing.
+
+347
+00:34:41.054 --> 00:34:48.276
+Try to persuade people who lose something real with brochures and demonstrations, and it looks like denial.
+
+348
+00:34:48.276 --> 00:34:50.436
+A fair plan often combines both.
+
+349
+00:34:50.436 --> 00:34:51.853
+Take the instructors.
+
+350
+00:34:51.853 --> 00:34:57.792
+Information is still useful, because the roster and waitlist view really does help them.
+
+351
+00:34:57.792 --> 00:35:03.529
+But their costs exceed their benefits, so the plan also uses the sponsor's authority.
+
+352
+00:35:03.529 --> 00:35:08.388
+Renee Okafor states the date after which bookings run only through PBMS.
+
+353
+00:35:08.388 --> 00:35:14.463
+And the political strategy is used honestly, paired with ways to reduce the group's costs.
+
+354
+00:35:14.463 --> 00:35:19.322
+Keep the workflows that genuinely help instructors serve their regulars.
+
+355
+00:35:19.322 --> 00:35:26.206
+Put instructor representatives into the pilot review so they can change things, not only receive them.
+
+356
+00:35:26.206 --> 00:35:29.648
+Power without any concession feels like punishment.
+
+357
+00:35:29.648 --> 00:35:32.483
+Power with a real voice feels like a rule.
+
+358
+00:35:32.483 --> 00:35:35.705
+Then enabling adoption, which means training.
+
+359
+00:35:35.705 --> 00:35:45.372
+Training provides the skills and knowledge adopters need, and it is the most commonly overlooked part of an information system project.
+
+360
+00:35:45.372 --> 00:35:50.958
+When schedules tighten, it is the thing that gets squeezed into the last week.
+
+361
+00:35:50.958 --> 00:35:52.103
+Plan two things.
+
+362
+00:35:52.103 --> 00:35:53.607
+First, what to train.
+
+363
+00:35:53.607 --> 00:35:59.121
+That means the tasks each audience performs, and not a tour of every feature.
+
+364
+00:35:59.121 --> 00:36:06.139
+A front desk associate needs to check in a member, handle a walk in, and see why a booking failed.
+
+365
+00:36:06.139 --> 00:36:09.576
+She does not need to know how reports are built.
+
+366
+00:36:09.576 --> 00:36:11.080
+Second, who to train.
+
+367
+00:36:11.080 --> 00:36:17.309
+Audiences differ in prior knowledge, in time available and in tolerance for complexity.
+
+368
+00:36:17.309 --> 00:36:20.532
+Instructors have little time and need little.
+
+369
+00:36:20.532 --> 00:36:21.964
+Managers need depth.
+
+370
+00:36:21.964 --> 00:36:24.900
+New front desk hires arrive continuously.
+
+371
+00:36:24.900 --> 00:36:30.414
+The same lesson, delivered the same way to all of them, will fit nobody well.
+
+372
+00:36:30.414 --> 00:36:31.397
+Now the mode.
+
+373
+00:36:31.397 --> 00:36:36.538
+There are three standard choices, and again it is a trade-off table.
+
+374
+00:36:36.538 --> 00:36:43.948
+One on one training is low to medium to develop, high to deliver, high in impact and low in reach.
+
+375
+00:36:43.948 --> 00:36:51.888
+Classroom training is medium to develop, medium to deliver, medium to high in impact and medium in reach.
+
+376
+00:36:51.888 --> 00:36:59.600
+Computer based training is high to develop, low to deliver, low to medium in impact and high in reach.
+
+377
+00:36:59.600 --> 00:37:02.171
+Read it like the conversion table.
+
+378
+00:37:02.171 --> 00:37:13.815
+One on one is cheap to prepare and expensive to deliver, and it works best for a few people whose success matters a great deal, like four studio managers.
+
+379
+00:37:13.815 --> 00:37:25.535
+Computer based training is costly to build and cheap to run, and it suits large or constantly renewed audiences, like front desk staff who turn over often.
+
+380
+00:37:25.535 --> 00:37:27.728
+Classroom is the middle path.
+
+381
+00:37:27.728 --> 00:37:30.828
+Mixed plans are normal, and usually best.
+
+382
+00:37:30.828 --> 00:37:36.182
+One practical point about the audience that needs a fast reference.
+
+383
+00:37:36.182 --> 00:37:43.135
+Front desk associates will not read a manual while a member is standing at the counter.
+
+384
+00:37:43.135 --> 00:37:46.731
+What helps is a one page card at the console.
+
+385
+00:37:46.731 --> 00:37:48.729
+How to check in a member.
+
+386
+00:37:48.729 --> 00:37:50.647
+How to handle a walk in.
+
+387
+00:37:50.647 --> 00:37:53.364
+What to do when the class is full.
+
+388
+00:37:53.364 --> 00:37:54.323
+Who to call.
+
+389
+00:37:54.323 --> 00:38:03.674
+That card is a documentation artifact in its own right, and it is cheap to build, cheap to update and cheap to print.
+
+390
+00:38:03.674 --> 00:38:09.028
+It is also the kind of detail that decides whether training sticks.
+
+391
+00:38:09.028 --> 00:38:13.743
+Training that ends in the room is forgotten by the weekend.
+
+392
+00:38:13.743 --> 00:38:26.690
+Training that leaves a reference at the point of use is still working three months later, when a new hire joins and nobody remembers who ran the original session.
+
+393
+00:38:26.690 --> 00:38:27.108
+Recap.
+
+394
+00:38:27.108 --> 00:38:36.595
+Use an informational strategy when benefits exceed costs, and a political one, paired with real concessions, when costs exceed benefits.
+
+395
+00:38:36.595 --> 00:38:39.176
+Plan what to train and whom to train.
+
+396
+00:38:39.176 --> 00:38:44.897
+Match the mode to the audience, and leave a fast reference where the work happens.
+
+397
+00:38:44.897 --> 00:38:46.961
+Pause the video and try this.
+
+398
+00:38:46.961 --> 00:38:48.883
+Take three Pulse audiences.
+
+399
+00:38:48.883 --> 00:38:52.229
+Instructors, whose costs exceed their benefits.
+
+400
+00:38:52.229 --> 00:38:59.277
+Front desk associates, who gain a single entry but must learn a new console and turn over all year.
+
+401
+00:38:59.277 --> 00:39:03.904
+And the four studio managers, whose success matters a great deal.
+
+402
+00:39:03.904 --> 00:39:11.379
+For each, choose an informational or a political strategy, or both, and a training mode, with one reason.
+
+403
+00:41:41.379 --> 00:41:42.826
+Here are the answers.
+
+404
+00:41:42.826 --> 00:41:58.050
+Instructors need a political strategy, since their costs exceed their benefits, but paired with ways to cut those costs, such as keeping workflows that help them and giving their representatives a say in the pilot review.
+
+405
+00:41:58.050 --> 00:42:07.488
+For training, a brief classroom session at their own studio, scheduled around class times, because they have little time and need little.
+
+406
+00:42:07.488 --> 00:42:12.448
+Front desk associates fit an informational strategy, since they benefit.
+
+407
+00:42:12.448 --> 00:42:25.674
+Give them a short classroom session in the week before their studio goes live, a computer based module that new hires can take whenever they start, and the quick reference card at the console.
+
+408
+00:42:25.674 --> 00:42:33.665
+Studio managers also get an informational strategy, but with one on one training on reports and schedule management.
+
+409
+00:42:33.665 --> 00:42:37.316
+There are only four of them, and the stakes are high.
+
+410
+00:42:37.316 --> 00:42:40.967
+Now the system is live and the training has happened.
+
+411
+00:42:40.967 --> 00:42:42.621
+Three activities remain.
+
+412
+00:42:42.621 --> 00:42:44.736
+The first is system support.
+
+413
+00:42:44.736 --> 00:42:54.480
+It begins at the formal handover to the operating group, which takes over running the system from the project team that built it.
+
+414
+00:42:54.480 --> 00:42:57.728
+Support means helping users use the system.
+
+415
+00:42:57.728 --> 00:43:06.415
+A help desk or a named contact, online help, a clear way to report problems, and management of any vendor involved.
+
+416
+00:43:06.415 --> 00:43:13.365
+Without a planned handover, problems land on the people who know the least about the system.
+
+417
+00:43:13.365 --> 00:43:16.160
+Imagine a Saturday morning at Harbor.
+
+418
+00:43:16.160 --> 00:43:21.523
+The check in console freezes, and the associate on shift is a new hire.
+
+419
+00:43:21.523 --> 00:43:30.512
+If the project team has dispersed, and nobody has been named to own the system, then the fix is a chain of phone calls.
+
+420
+00:43:30.512 --> 00:43:38.897
+If support was planned, the associate knows who to call, and the person who answers knows who owns the problem.
+
+421
+00:43:38.897 --> 00:43:41.075
+The second is system maintenance.
+
+422
+00:43:41.075 --> 00:43:46.224
+Maintenance means refining the system so that it keeps meeting business needs.
+
+423
+00:43:46.224 --> 00:43:52.495
+It includes updates, inspections and repairs to keep the system efficient, secure and reliable.
+
+424
+00:43:52.495 --> 00:43:55.465
+A common classification separates four kinds.
+
+425
+00:43:55.465 --> 00:44:00.350
+Corrective maintenance fixes defects, like a waitlist that skips a member.
+
+426
+00:44:00.350 --> 00:44:10.251
+Adaptive maintenance adjusts the system to a new environment or a new rule, like a change in the cancellation window or a new payment gateway version.
+
+427
+00:44:10.251 --> 00:44:15.796
+Perfective maintenance improves features or performance, like a faster class search.
+
+428
+00:44:15.796 --> 00:44:22.925
+Preventive maintenance reduces future problems, like cleaning up code or updating a library before it fails.
+
+429
+00:44:22.925 --> 00:44:24.443
+Maintenance never ends.
+
+430
+00:44:24.443 --> 00:44:34.345
+That is one reason the five year cost of a system is larger than its one time cost, and why a hosting and support line sits beside the project budget.
+
+431
+00:44:34.345 --> 00:44:36.800
+The third is project assessment.
+
+432
+00:44:36.800 --> 00:44:44.703
+Its goal is to learn what worked in the system and in the project, what to keep doing, and what to fix.
+
+433
+00:44:44.703 --> 00:44:46.468
+It looks at two things.
+
+434
+00:44:46.468 --> 00:44:50.688
+The system, which asks whether it meets its objectives.
+
+435
+00:44:50.688 --> 00:44:57.593
+And the project, which asks how well the plan, the estimates and the communication worked.
+
+436
+00:44:57.593 --> 00:45:02.120
+This is where the numbers from the business case come back.
+
+437
+00:45:02.120 --> 00:45:04.652
+The case packet gives Pulse some.
+
+438
+00:45:04.652 --> 00:45:11.250
+Booking complaints run about one hundred fifty a month, and the target is under forty.
+
+439
+00:45:11.250 --> 00:45:20.994
+The no show rate is about twelve percent, and with a working waitlist and reminders the typical target is six to eight percent.
+
+440
+00:45:20.994 --> 00:45:32.580
+If PBMS is live and those numbers have not moved, either the system is not being used the way it was designed, or the design did not solve the problem.
+
+441
+00:45:32.580 --> 00:45:34.345
+Both are worth knowing.
+
+442
+00:45:34.345 --> 00:45:36.828
+Recap, and a link back to the start.
+
+443
+00:45:36.828 --> 00:45:40.483
+Support makes the new system easier than the old one.
+
+444
+00:45:40.483 --> 00:45:44.069
+Maintenance keeps it from decaying into workarounds.
+
+445
+00:45:44.069 --> 00:45:48.414
+Assessment shows the organization that the change was worth it.
+
+446
+00:45:48.414 --> 00:45:50.897
+Together they complete the refreeze.
+
+447
+00:45:50.897 --> 00:45:53.672
+Let's plan a go live for Pulse Fitness.
+
+448
+00:45:53.672 --> 00:45:55.380
+The task has four parts.
+
+449
+00:45:55.380 --> 00:46:00.788
+Recommend a conversion strategy for PBMS, and separate booking from billing.
+
+450
+00:46:00.788 --> 00:46:02.638
+Sequence the four studios.
+
+451
+00:46:02.638 --> 00:46:05.982
+Plan training and motivation for each audience.
+
+452
+00:46:05.982 --> 00:46:09.469
+And say how Pulse will know the change has stuck.
+
+453
+00:46:09.469 --> 00:46:15.375
+Facts come from the case packet, and anything I invent is labeled as an assumption.
+
+454
+00:46:15.375 --> 00:46:17.723
+Step one is the hard constraints.
+
+455
+00:46:17.723 --> 00:46:21.779
+The ClassSpot sunset is at month eight and does not move.
+
+456
+00:46:21.779 --> 00:46:28.753
+Active bookings must not be lost, so conversion must be phased or parallel run, not a single flip.
+
+457
+00:46:28.753 --> 00:46:37.790
+The one time budget includes thirty thousand dollars for data migration and twenty thousand for training and change management.
+
+458
+00:46:37.790 --> 00:46:41.846
+And there are four studios, with Northside opening later.
+
+459
+00:46:41.846 --> 00:46:43.696
+Notice what we did not do.
+
+460
+00:46:43.696 --> 00:46:46.614
+We have not argued about preferences yet.
+
+461
+00:46:46.614 --> 00:46:51.310
+Direct simultaneous conversion of the whole system is already out.
+
+462
+00:46:51.310 --> 00:46:53.613
+Step two is to choose by piece.
+
+463
+00:46:53.613 --> 00:46:58.886
+For booking and check in, an error is annoying and fixable at the desk.
+
+464
+00:46:58.886 --> 00:47:07.427
+The strategy is a pilot, then phased by studio, with a direct switch at each studio once acceptance testing passes.
+
+465
+00:47:07.427 --> 00:47:18.568
+The pilot gives real world testing, and ClassSpot keeps running at the studios that have not yet switched, so there is a fallback until each one goes.
+
+466
+00:47:18.568 --> 00:47:25.995
+For billing and membership, an error charges a member the wrong amount, which costs money and trust.
+
+467
+00:47:25.995 --> 00:47:37.952
+The strategy is a parallel run with the old FitBill process at the pilot studio for one full billing cycle, which we assume is monthly, and then a direct switch.
+
+468
+00:47:37.952 --> 00:47:42.854
+A repeated comparison finds errors before anyone is charged twice.
+
+469
+00:47:42.854 --> 00:47:55.034
+For equipment records, an error is an inconvenience, so a direct switch studio by studio is fine, and the paper binder is retired when the new records are verified.
+
+470
+00:47:55.034 --> 00:47:59.473
+You can check this reasoning in the conversion chart widget.
+
+471
+00:47:59.473 --> 00:48:12.049
+With the piece set to booking and the window at eight weeks, the best plan for balanced priorities is direct, pilot and whole system, which is roughly what we just chose.
+
+472
+00:48:12.049 --> 00:48:14.416
+Now switch the piece to billing.
+
+473
+00:48:14.416 --> 00:48:23.368
+The widget counts risk triple, an illustrative multiplier, and the best plan changes to parallel, pilot and whole system.
+
+474
+00:48:23.368 --> 00:48:25.809
+Nothing about the system changed.
+
+475
+00:48:25.809 --> 00:48:28.028
+Only the cost of an error did.
+
+476
+00:48:28.028 --> 00:48:30.987
+Now drag the window down to three weeks.
+
+477
+00:48:30.987 --> 00:48:37.793
+Plans start dropping out as they exceed the window, and at some point no plan passes at all.
+
+478
+00:48:37.793 --> 00:48:39.717
+Read what the widget says.
+
+479
+00:48:39.717 --> 00:48:51.035
+A real analyst would go back to the sponsor, widen the window, release fewer modules first, or agree a stopgap, instead of picking the least bad failure.
+
+480
+00:48:51.035 --> 00:48:56.213
+The multiplier, the week counts and the averages are all illustrative.
+
+481
+00:48:56.213 --> 00:48:59.172
+The shape of the reasoning is the point.
+
+482
+00:48:59.172 --> 00:49:01.249
+Step three is the sequence.
+
+483
+00:49:01.249 --> 00:49:02.865
+Riverside goes first.
+
+484
+00:49:02.865 --> 00:49:09.634
+As an assumption, it has the most representative mix of classes, so it is the best test.
+
+485
+00:49:09.634 --> 00:49:18.404
+After go live comes a stabilization period of about three weeks with extra support, and then a go or no go review.
+
+486
+00:49:18.404 --> 00:49:23.789
+Counting weeks from Riverside's go live, here is an illustrative plan.
+
+487
+00:49:23.789 --> 00:49:25.481
+Riverside in week one.
+
+488
+00:49:25.481 --> 00:49:27.943
+Review at the end of week three.
+
+489
+00:49:27.943 --> 00:49:29.481
+Uptown in week four.
+
+490
+00:49:29.481 --> 00:49:32.789
+Harbor in week six, two weeks after Uptown.
+
+491
+00:49:32.789 --> 00:49:34.559
+Eastgate in week seven.
+
+492
+00:49:34.559 --> 00:49:37.636
+And the sunset at the end of week eight.
+
+493
+00:49:37.636 --> 00:49:47.251
+Billing runs in parallel with FitBill for the Riverside members across weeks one to four, and switches when the totals match.
+
+494
+00:49:47.251 --> 00:49:49.021
+Look at the right edge.
+
+495
+00:49:49.021 --> 00:49:51.405
+Only one week of slack remains.
+
+496
+00:49:51.405 --> 00:50:02.483
+So a slip in acceptance testing or the pilot spends the buffer, and the steering group should treat the pilot start date as the date to protect.
+
+497
+00:50:02.483 --> 00:50:05.094
+Now the part that protects members.
+
+498
+00:50:05.094 --> 00:50:09.793
+Before each studio's go live, rehearse the data load on a copy.
+
+499
+00:50:09.793 --> 00:50:16.208
+At cutover, load the future dated bookings, then reconcile seat counts class by class.
+
+500
+00:50:16.208 --> 00:50:23.444
+If the seats confirmed in ClassSpot equal the seats confirmed in PBMS, members have lost nothing.
+
+501
+00:50:23.444 --> 00:50:32.171
+If they do not, ClassSpot is still running and still authoritative, so rolling back costs a day and not a reputation.
+
+502
+00:50:32.171 --> 00:50:36.870
+This is exactly why we convert before the sunset and not on it.
+
+503
+00:50:36.870 --> 00:50:41.495
+A direct switch on the last day would have no fallback at all.
+
+504
+00:50:41.495 --> 00:50:44.404
+It is also why the buffer week matters.
+
+505
+00:50:44.404 --> 00:50:47.537
+The phased plan has a temporary cost, too.
+
+506
+00:50:47.537 --> 00:50:52.833
+For a few weeks, a member who books across studios touches two systems.
+
+507
+00:50:52.833 --> 00:51:03.724
+Pulse needs an interim rule for that, perhaps front desk staff bridging manually, and the analyst should write it down before it surprises anyone.
+
+508
+00:51:03.724 --> 00:51:07.810
+Step four is cost and benefit by audience, and motivation.
+
+509
+00:51:07.810 --> 00:51:16.124
+About twenty front desk associates gain one entry instead of two and fast check in, and pay by learning a new console.
+
+510
+00:51:16.124 --> 00:51:27.255
+Informational strategy, a short classroom session in the week before their studio's go live, a card at the console, and a computer based module for new hires.
+
+511
+00:51:27.255 --> 00:51:35.427
+About thirty five instructors gain roster and waitlist visibility, and pay by losing their own booking relationship.
+
+512
+00:51:35.427 --> 00:51:37.964
+Informational first, then political.
+
+513
+00:51:37.964 --> 00:51:48.884
+Instructor representatives join the pilot review, valuable workflows are kept, and Renee Okafor states the date after which bookings run only through PBMS.
+
+514
+00:51:48.884 --> 00:51:54.731
+Four studio managers get one on one training and a seat at each go or no go review.
+
+515
+00:51:54.731 --> 00:52:02.622
+Four equipment coordinators get a one on one session, and the binder retires only after the records are checked.
+
+516
+00:52:02.622 --> 00:52:09.103
+Members get notice by email and at the studio, in app prompts, and desk staff ready to help.
+
+517
+00:52:09.103 --> 00:52:12.406
+Step five is the refreeze and the assessment.
+
+518
+00:52:12.406 --> 00:52:21.288
+Retire the ClassSpot account and the paper sign in sheet on stated dates, so there is no old route left to drift back to.
+
+519
+00:52:21.288 --> 00:52:29.068
+Put PBMS reports into the studio managers' weekly meeting, so the new system defines what good looks like.
+
+520
+00:52:29.068 --> 00:52:34.206
+And hand the system to a named operating owner, so support has a home.
+
+521
+00:52:34.206 --> 00:52:37.729
+Then judge the project against the case targets.
+
+522
+00:52:37.729 --> 00:52:43.234
+Booking complaints from about one hundred fifty a month toward under forty.
+
+523
+00:52:43.234 --> 00:52:48.592
+No shows from about twelve percent toward the six to eight percent range.
+
+524
+00:52:48.592 --> 00:52:55.125
+Record lessons from the pilot before the later studios convert, and again after Eastgate.
+
+525
+00:52:55.125 --> 00:52:59.088
+Northside, opening later, then uses a proven playbook.
+
+526
+00:52:59.088 --> 00:53:04.593
+Notice how every piece of this plan came from a concept in today's lecture.
+
+527
+00:53:04.593 --> 00:53:10.759
+The assignment asks you to do exactly this, in your own words, for your own choices.
+
+528
+00:53:10.759 --> 00:53:12.184
+Five common mistakes.
+
+529
+00:53:12.184 --> 00:53:14.560
+First, treating go live as the end.
+
+530
+00:53:14.560 --> 00:53:17.207
+Conversion is the middle of the change.
+
+531
+00:53:17.207 --> 00:53:31.598
+Without refreeze work, closing the old route, rewriting procedures, planning support and measuring results, people drift back to old habits and workarounds, and the organization pays for a system it does not use.
+
+532
+00:53:31.598 --> 00:53:35.806
+Second, choosing one strategy for the whole system by default.
+
+533
+00:53:35.806 --> 00:53:42.119
+Pieces with different consequences of error deserve different strategies, so decide by piece.
+
+534
+00:53:42.119 --> 00:53:47.549
+And let constraints in the case remove options before preferences rank the rest.
+
+535
+00:53:47.549 --> 00:53:58.206
+If your answer to the assignment says pilot for everything with no reasoning, you have not yet shown that you thought about billing differently from booking.
+
+536
+00:53:58.206 --> 00:54:02.483
+That distinction is worth a large share of the marks in part B.
+
+537
+00:54:02.483 --> 00:54:06.718
+Third, reading the risk, cost and time table as a ranking.
+
+538
+00:54:06.718 --> 00:54:11.611
+No option wins all three, and the ratings are tendencies, not laws.
+
+539
+00:54:11.611 --> 00:54:16.941
+Say which characteristic matters most for this system and why, then pick.
+
+540
+00:54:16.941 --> 00:54:24.682
+Saying parallel is best because its risk is low is half an argument, because you have not paid for it yet.
+
+541
+00:54:24.682 --> 00:54:29.063
+Fourth, running the wrong motivation strategy for the group.
+
+542
+00:54:29.063 --> 00:54:33.809
+Information for people who lose something real looks like denial.
+
+543
+00:54:33.809 --> 00:54:38.118
+Authority over people who would gladly adopt makes enemies.
+
+544
+00:54:38.118 --> 00:54:48.998
+Do the stakeholder cost and benefit first, then choose the strategy, and where you use power, pair it with a concession that lowers the group's cost.
+
+545
+00:54:48.998 --> 00:54:53.160
+People can live with a rule that comes with a real voice.
+
+546
+00:54:53.160 --> 00:54:57.103
+They rarely forgive a rule that comes with a brochure.
+
+547
+00:54:57.103 --> 00:55:06.115
+Fifth, leaving training to the last week, treating it as one session for everyone, or skipping support after go live.
+
+548
+00:55:06.115 --> 00:55:22.290
+Match the mode and the timing to each audience, give the front desk a card, and plan hypercare, a period of extra support right after go live, when problems are most likely and fixes should be fast and visible.
+
+549
+00:55:22.290 --> 00:55:25.679
+One habit ties these five mistakes together.
+
+550
+00:55:25.679 --> 00:55:31.995
+For every choice in your plan, be ready to say what in the situation put it there.
+
+551
+00:55:31.995 --> 00:55:34.537
+Why this strategy for this piece.
+
+552
+00:55:34.537 --> 00:55:37.002
+Why this mode for this audience.
+
+553
+00:55:37.002 --> 00:55:39.004
+Why this order of studios.
+
+554
+00:55:39.004 --> 00:55:47.092
+If you cannot say, the choice is a default, and defaults are how a tested, correct system ends up unused.
+
+555
+00:55:47.092 --> 00:55:51.405
+A plan with reasons can be defended to a steering group.
+
+556
+00:55:51.405 --> 00:55:53.793
+A plan with only labels cannot.
+
+557
+00:55:53.793 --> 00:55:55.300
+Let's pull it together.
+
+558
+00:55:55.300 --> 00:55:58.446
+Installing a system is a change in three stages.
+
+559
+00:55:58.446 --> 00:56:11.226
+Unfreeze prepares people early, move installs the system and converts data under a migration plan with a technical part and an organizational part, and refreeze makes the new way the routine one.
+
+560
+00:56:11.226 --> 00:56:15.355
+Cultural lenses help you ask the right questions of each group.
+
+561
+00:56:15.355 --> 00:56:26.628
+A conversion plan installs hardware and software and converts data, using a style, a location approach and a module approach, each with typical risk, cost and time ratings.
+
+562
+00:56:26.628 --> 00:56:29.643
+Constraints come first, and pieces can differ.
+
+563
+00:56:29.643 --> 00:56:33.313
+DevOps turns conversion into a stream of small releases.
+
+564
+00:56:33.313 --> 00:56:46.224
+Change management names the sponsor, the change agent and the adopters, revises policies, weighs costs and benefits by group, chooses informational or political motivation and picks training modes.
+
+565
+00:56:46.224 --> 00:56:50.025
+Support, maintenance and assessment complete the refreeze.
+
+566
+00:56:50.025 --> 00:56:57.103
+For Pulse, pilot then phased booking, with a parallel billing run at the pilot studio, fits the constraints.
+
+567
+00:56:57.103 --> 00:57:02.311
+Next time is lecture fifteen B, social informatics and course synthesis.
+
+568
+00:57:02.311 --> 00:57:08.604
+We start with seven ideas about how technology and its social setting shape each other.
+
+569
+00:57:08.604 --> 00:57:12.655
+That the context of use affects what a technology means.
+
+570
+00:57:12.655 --> 00:57:18.224
+That technology is not value neutral, so a change creates winners and losers.
+
+571
+00:57:18.224 --> 00:57:20.539
+That effects can be paradoxical.
+
+572
+00:57:20.539 --> 00:57:23.287
+That ethics belongs inside the design.
+
+573
+00:57:23.287 --> 00:57:26.832
+That systems can be configured in different ways.
+
+574
+00:57:26.832 --> 00:57:29.580
+That technologies follow trajectories.
+
+575
+00:57:29.580 --> 00:57:32.618
+And that technology and society co evolve.
+
+576
+00:57:32.618 --> 00:57:41.660
+You have already met several today, in the winners and losers of a change and in the way a policy can make or break adoption.
+
+577
+00:57:41.660 --> 00:57:47.085
+Then we close the course with a review of the whole development life cycle.
+
+578
+00:57:47.085 --> 00:57:56.849
+Bring your draft of Assignment six, especially parts B and C, and your own list of the decisions that most constrained your later work.
+
+579
+00:57:56.849 --> 00:57:59.526
+The due date is on the week overview.
+
+580
+00:57:59.526 --> 00:58:00.828
+See you next time.

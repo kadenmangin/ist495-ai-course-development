@@ -1,0 +1,2427 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.698
+It is six in the morning at the Riverside studio, and the first cycling class starts in ten minutes.
+
+2
+00:00:07.698 --> 00:00:15.705
+Mia, a part-time student who started at the front desk on Monday, has a line of members in front of her.
+
+3
+00:00:15.705 --> 00:00:17.322
+Each one says a name.
+
+4
+00:00:17.322 --> 00:00:30.409
+Mia types it into a blank search box, presses Search, opens the member record, scrolls to a tab called Bookings, picks today's class and presses a button labeled Process.
+
+5
+00:00:30.409 --> 00:00:36.106
+Six clicks and a lot of squinting, for something that should take one tap.
+
+6
+00:00:36.106 --> 00:00:45.036
+Then a member whose membership is frozen gets the same button, and it appears to work, and then it quietly does not.
+
+7
+00:00:45.036 --> 00:00:47.731
+Nothing is wrong with the database.
+
+8
+00:00:47.731 --> 00:00:50.810
+Nothing is wrong with the booking rules.
+
+9
+00:00:50.810 --> 00:00:57.123
+The people who built this console simply never asked what Mia would be looking at.
+
+10
+00:00:57.123 --> 00:00:59.355
+Today is about that question.
+
+11
+00:00:59.355 --> 00:01:07.593
+The screen is where all of our modeling work finally meets a person who has about four seconds of patience.
+
+12
+00:01:07.593 --> 00:01:09.517
+This is lecture twelve A.
+
+13
+00:01:09.517 --> 00:01:14.055
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:14.055 --> 00:01:22.493
+One, explain what the human-computer interaction layer is, and name its three mechanisms: navigation, input and output.
+
+15
+00:01:22.493 --> 00:01:33.200
+Two, take a Pulse Fitness screen and audit it against the six principles of interface design, naming the principle each flaw breaks and a specific fix.
+
+16
+00:01:33.200 --> 00:01:44.403
+Three, describe the four steps of the interface design process, plus the evaluation that closes the loop, and trace a screen back to the use case it supports.
+
+17
+00:01:44.403 --> 00:01:52.558
+Four, design navigation, input and output for a Pulse task, choosing controls and applying the principles for each.
+
+18
+00:01:52.558 --> 00:02:02.627
+And five, specify the five input validation checks for a form field, with a clear message for each and a decision about where each check runs.
+
+19
+00:02:02.627 --> 00:02:07.448
+Lab six, the wireframe and form validator, builds directly on today.
+
+20
+00:02:07.448 --> 00:02:09.851
+Start with an uncomfortable fact.
+
+21
+00:02:09.851 --> 00:02:12.400
+Users never see your class diagram.
+
+22
+00:02:12.400 --> 00:02:18.955
+They never see the schema, the servers, or the clever state machine you drew for bookings.
+
+23
+00:02:18.955 --> 00:02:20.193
+They see screens.
+
+24
+00:02:20.193 --> 00:02:21.576
+They press buttons.
+
+25
+00:02:21.576 --> 00:02:23.470
+They read what comes back.
+
+26
+00:02:23.470 --> 00:02:27.985
+So from the user's point of view, the interface is the system.
+
+27
+00:02:27.985 --> 00:02:33.738
+If the screens are confusing, the database behind them might as well not exist.
+
+28
+00:02:33.738 --> 00:02:52.090
+The user interface is everything people touch and read: the displays and screens, the navigation that moves between them, the forms that capture data, and the reports and messages the system produces, whether on a screen, on paper or in another medium.
+
+29
+00:02:52.090 --> 00:02:58.425
+This is why the interface is a critical part of building a system, not a coat of paint.
+
+30
+00:02:58.425 --> 00:03:01.411
+And look at where it sits in our process.
+
+31
+00:03:01.411 --> 00:03:09.859
+We designed the problem domain layer first, then the data management layer, and only now do we design the interface.
+
+32
+00:03:09.859 --> 00:03:11.679
+That order is on purpose.
+
+33
+00:03:11.679 --> 00:03:19.034
+The interface needs to know what information exists and which actions the business actually supports.
+
+34
+00:03:19.034 --> 00:03:21.911
+The layer that does this work has a name.
+
+35
+00:03:21.911 --> 00:03:26.752
+It is the human-computer interaction layer, usually shortened to HCI.
+
+36
+00:03:26.752 --> 00:03:35.523
+It sets out how people work with the system, and what kinds of input the system takes and what kinds of output it gives back.
+
+37
+00:03:35.523 --> 00:03:38.119
+Keeping it as its own layer pays off.
+
+38
+00:03:38.119 --> 00:03:47.030
+The screens can change without touching the business classes, and the business rules can change without redrawing every screen.
+
+39
+00:03:47.030 --> 00:03:48.292
+Now a distinction.
+
+40
+00:03:48.292 --> 00:03:58.045
+Interface design in the broad sense means defining how a system interacts with anything outside it, customers, suppliers and other systems.
+
+41
+00:03:58.045 --> 00:04:00.220
+A user interface is for people.
+
+42
+00:04:00.220 --> 00:04:03.658
+A system interface connects software to software.
+
+43
+00:04:03.658 --> 00:04:14.814
+When the Pulse Booking and Membership System, or PBMS, sends a card payment to the existing payment gateway and gets a result back, that is a system interface.
+
+44
+00:04:14.814 --> 00:04:20.287
+It matters, and it comes back when we talk about integration and architecture.
+
+45
+00:04:20.287 --> 00:04:27.724
+Today, though, we are designing for people, because people are the ones with feelings about button labels.
+
+46
+00:04:27.724 --> 00:04:31.276
+Two broad families of interface are worth naming.
+
+47
+00:04:31.276 --> 00:04:36.786
+A command-line interface accepts typed commands, the way a Linux shell does.
+
+48
+00:04:36.786 --> 00:04:46.210
+It is wonderfully fast for experts and nearly invisible to novices, because nothing on the screen tells you what the commands are.
+
+49
+00:04:46.210 --> 00:04:55.344
+A graphical user interface, or GUI, uses windows, menus, icons and controls, so the options are visible and can be pointed at.
+
+50
+00:04:55.344 --> 00:05:05.203
+Everything a Pulse member or associate touches is graphical, on a phone, on a tablet at the desk or on a laptop in the manager's office.
+
+51
+00:05:05.203 --> 00:05:08.537
+That said, the command-line idea has not died.
+
+52
+00:05:08.537 --> 00:05:17.309
+It lives inside graphical tools as keyboard shortcuts and search boxes, which is exactly why experienced users love them.
+
+53
+00:05:17.309 --> 00:05:21.586
+Notice the pattern, because it comes back in a few minutes.
+
+54
+00:05:21.586 --> 00:05:24.413
+The novice wants options to be visible.
+
+55
+00:05:24.413 --> 00:05:26.951
+The expert wants to skip past them.
+
+56
+00:05:26.951 --> 00:05:34.345
+A good interface will have to keep both people happy, and that tension is built into this whole topic.
+
+57
+00:05:34.345 --> 00:05:42.016
+Whatever the technology, every graphical interface does three jobs, and we will design each one separately.
+
+58
+00:05:42.016 --> 00:05:47.106
+Navigation is how the user tells the system what to do and where to go.
+
+59
+00:05:47.106 --> 00:05:54.562
+At Pulse that is the member app menu, the Book button and the confirmation that appears when you cancel.
+
+60
+00:05:54.562 --> 00:06:06.319
+Input is how the system captures information, and that means forms: the sign-up form, the freeze request, the class capacity field on the manager's schedule screen.
+
+61
+00:06:06.319 --> 00:06:11.839
+Output is how the system presents information to people and to other systems.
+
+62
+00:06:11.839 --> 00:06:18.076
+The class list, the booking confirmation, the nightly utilization report for corporate.
+
+63
+00:06:18.076 --> 00:06:20.442
+These are mechanisms, not stages.
+
+64
+00:06:20.442 --> 00:06:28.184
+A single screen usually mixes all three, a menu at the top, a form in the middle and a result at the bottom.
+
+65
+00:06:28.184 --> 00:06:32.701
+So when you audit a screen, you will ask two kinds of question.
+
+66
+00:06:32.701 --> 00:06:35.927
+First, does it follow the general principles?
+
+67
+00:06:35.927 --> 00:06:42.451
+Second, are the navigation, the input and the output each well designed on their own terms?
+
+68
+00:06:42.451 --> 00:06:45.103
+We start with the general principles.
+
+69
+00:06:45.103 --> 00:06:45.917
+Quick recap.
+
+70
+00:06:45.917 --> 00:06:48.494
+To users, the interface is the system.
+
+71
+00:06:48.494 --> 00:06:55.071
+The human-computer interaction layer sets how people work with it and what goes in and comes out.
+
+72
+00:06:55.071 --> 00:07:01.241
+And every graphical interface has three mechanisms to design: navigation, input and output.
+
+73
+00:07:01.241 --> 00:07:02.993
+Now the six principles.
+
+74
+00:07:02.993 --> 00:07:09.236
+Interface design has an artistic side, and no formula produces a beautiful screen.
+
+75
+00:07:09.236 --> 00:07:11.139
+But the goal is concrete.
+
+76
+00:07:11.139 --> 00:07:22.255
+We want interfaces that are simple, pleasing and easy to move through, and six principles turn that goal into questions you can ask of any screen.
+
+77
+00:07:22.255 --> 00:07:29.184
+They overlap, and sometimes they pull against each other, which is where judgment comes in.
+
+78
+00:07:29.184 --> 00:07:30.707
+The first is layout.
+
+79
+00:07:30.707 --> 00:07:39.843
+A screen should be a set of areas, each used for one purpose, and the areas should be in the same place on every screen.
+
+80
+00:07:39.843 --> 00:07:42.813
+Most desktop software follows one plan.
+
+81
+00:07:42.813 --> 00:07:48.828
+The top area is for navigation, the menu and the commands that move you around.
+
+82
+00:07:48.828 --> 00:07:55.452
+The bottom is the status area, which reports what you are doing or what is being shown.
+
+83
+00:07:55.452 --> 00:08:01.314
+The middle, the largest area, is the work area, where forms and reports live.
+
+84
+00:08:01.314 --> 00:08:02.761
+Look at the figure.
+
+85
+00:08:02.761 --> 00:08:07.862
+That is the Pulse member booking screen, and each area has one job.
+
+86
+00:08:07.862 --> 00:08:17.698
+For Pulse, the member app keeps four destinations in the top area on every screen: Classes, My bookings, Membership and Profile.
+
+87
+00:08:17.698 --> 00:08:21.079
+The list of class sessions fills the middle.
+
+88
+00:08:21.079 --> 00:08:29.070
+And a status line at the bottom says which studio and which week are showing and how many classes match.
+
+89
+00:08:29.070 --> 00:08:31.529
+On a phone the same plan adapts.
+
+90
+00:08:31.529 --> 00:08:39.136
+The navigation may become a bar at the bottom of the screen, because that is where a thumb reaches.
+
+91
+00:08:39.136 --> 00:08:41.518
+But the rule survives the move.
+
+92
+00:08:41.518 --> 00:08:46.743
+Each area has one job, and it does not wander from screen to screen.
+
+93
+00:08:46.743 --> 00:08:49.586
+Here is why that matters in practice.
+
+94
+00:08:49.586 --> 00:09:00.114
+A member who learns where the menu lives on the Classes screen should find it in the same spot on the Membership screen without thinking.
+
+95
+00:09:00.114 --> 00:09:11.102
+The moment one screen puts its links in a footer, every member who lands there has to hunt, and hunting feels like the system being unreliable.
+
+96
+00:09:11.102 --> 00:09:14.483
+Layout is a promise about where things live.
+
+97
+00:09:14.483 --> 00:09:17.097
+Second principle, content awareness.
+
+98
+00:09:17.097 --> 00:09:23.488
+It means the interface tells users what it contains with the least effort on their part.
+
+99
+00:09:23.488 --> 00:09:30.023
+Wherever users are, they should be able to tell their location and see what is on display.
+
+100
+00:09:30.023 --> 00:09:40.263
+It applies at several levels: the whole screen, the areas inside it, the fields within each area, and the information a form or report holds.
+
+101
+00:09:40.263 --> 00:09:44.838
+Picture a Pulse member who opens a screen titled just Schedule.
+
+102
+00:09:44.838 --> 00:09:47.161
+Is that all four studios or one?
+
+103
+00:09:47.161 --> 00:09:48.469
+This week or next?
+
+104
+00:09:48.469 --> 00:09:51.083
+Is a filter hiding half the classes?
+
+105
+00:09:51.083 --> 00:09:55.295
+That member might book Eastgate when they meant Riverside.
+
+106
+00:09:55.295 --> 00:09:57.401
+The fix costs almost nothing.
+
+107
+00:09:57.401 --> 00:10:06.042
+A descriptive title, a breadcrumb that reads Classes, Riverside, This week, and a visible chip for every active filter.
+
+108
+00:10:06.042 --> 00:10:07.277
+Fields count too.
+
+109
+00:10:07.277 --> 00:10:15.701
+A label that says Date is weaker than one that says Freeze starts, because the second tells you what the date means.
+
+110
+00:10:15.701 --> 00:10:20.276
+Content awareness is the principle of never making users guess.
+
+111
+00:10:20.276 --> 00:10:22.435
+Third principle, aesthetics.
+
+112
+00:10:22.435 --> 00:10:26.214
+It means interfaces that are pleasing to look at.
+
+113
+00:10:26.214 --> 00:10:28.990
+They do not need to be works of art.
+
+114
+00:10:28.990 --> 00:10:32.075
+They need to be functional and inviting.
+
+115
+00:10:32.075 --> 00:10:38.013
+In most cases less is more, and a simple, minimal design beats a crowded one.
+
+116
+00:10:38.013 --> 00:10:43.488
+White space, the empty room around and between elements, is not wasted.
+
+117
+00:10:43.488 --> 00:10:48.655
+It separates groups, rests the eye and shows what belongs together.
+
+118
+00:10:48.655 --> 00:10:56.984
+Color should be chosen with care and used sparingly, and type should be large enough to read without effort.
+
+119
+00:10:56.984 --> 00:11:06.238
+Some textbooks give rules of thumb, such as keeping a screen about half empty, or never using type below a certain size.
+
+120
+00:11:06.238 --> 00:11:09.246
+Treat those numbers as starting points.
+
+121
+00:11:09.246 --> 00:11:20.197
+Type that was acceptable on an old desktop monitor is far too small on a phone, and the way to settle the question is to test with real users.
+
+122
+00:11:20.197 --> 00:11:21.816
+One firm rule though.
+
+123
+00:11:21.816 --> 00:11:24.592
+Never let color carry meaning alone.
+
+124
+00:11:24.592 --> 00:11:31.147
+If a full class is only a red row, a member who cannot tell red from green misses it.
+
+125
+00:11:31.147 --> 00:11:32.690
+Write the word Full.
+
+126
+00:11:32.690 --> 00:11:40.499
+Aesthetics comes with a real trade-off, and it is worth saying out loud because students often miss it.
+
+127
+00:11:40.499 --> 00:11:42.318
+White space is not free.
+
+128
+00:11:42.318 --> 00:11:50.658
+Every bit of room you add between rows means fewer rows on screen, which means more scrolling or more screens.
+
+129
+00:11:50.658 --> 00:12:03.244
+A Pulse manager looking at a week of classes might prefer a dense table, while a member choosing a Tuesday morning class on a phone is better served by a looser list.
+
+130
+00:12:03.244 --> 00:12:07.944
+The right answer depends on the user, the task and the device.
+
+131
+00:12:07.944 --> 00:12:15.223
+That is why the principle is phrased as a balance between space and appearance, not as a number.
+
+132
+00:12:15.223 --> 00:12:22.274
+Hold on to that habit, because three of the remaining principles also pull against something.
+
+133
+00:12:22.274 --> 00:12:25.534
+Ease of learning pulls against ease of use.
+
+134
+00:12:25.534 --> 00:12:30.083
+Consistency pulls against the freedom to improve one screen.
+
+135
+00:12:30.083 --> 00:12:35.769
+And minimal effort pulls against making sure users do not slip by accident.
+
+136
+00:12:35.769 --> 00:12:41.379
+A designer's job is to know which way to lean for this user and this task.
+
+137
+00:12:41.379 --> 00:12:41.811
+Recap.
+
+138
+00:12:41.811 --> 00:12:46.777
+Layout gives each screen area one job and keeps it in the same place.
+
+139
+00:12:46.777 --> 00:12:52.318
+Content awareness means users always know where they are and what is showing.
+
+140
+00:12:52.318 --> 00:12:59.586
+Aesthetics means less is more, with white space, restrained color, and never color alone for meaning.
+
+141
+00:12:59.586 --> 00:13:02.155
+Fourth principle, user experience.
+
+142
+00:13:02.155 --> 00:13:06.385
+It starts from the fact that users are not all the same.
+
+143
+00:13:06.385 --> 00:13:13.109
+Some have experience with the system and some do not, and an interface should serve both.
+
+144
+00:13:13.109 --> 00:13:20.211
+Novices care most about ease of learning, which is how soon they can make sense of the system.
+
+145
+00:13:20.211 --> 00:13:27.614
+Experts care most about ease of use, which is how fast they can finish a task once it is familiar.
+
+146
+00:13:27.614 --> 00:13:29.805
+Often one design serves both.
+
+147
+00:13:29.805 --> 00:13:31.769
+Sometimes they pull apart.
+
+148
+00:13:31.769 --> 00:13:42.270
+A guided six-step wizard is a gift to a first-time member and an insult to the regular who books the same Tuesday cycling class every week.
+
+149
+00:13:42.270 --> 00:13:45.519
+Good design gives each group what it needs.
+
+150
+00:13:45.519 --> 00:13:51.563
+A newcomer sees zero seats left plus a one-line note that explains the waitlist.
+
+151
+00:13:51.563 --> 00:13:55.491
+A regular sees a Book again shortcut on My bookings.
+
+152
+00:13:55.491 --> 00:13:57.380
+Same screen, two ways in.
+
+153
+00:13:57.380 --> 00:14:12.414
+The front desk is the hardest case, because associates are often new, which argues for learnability, yet they do the same check-in about one hundred eighty times on a weekday, which argues for speed.
+
+154
+00:14:12.414 --> 00:14:18.967
+Fifth principle, consistency, and if you remember only one principle from today, make it this one.
+
+155
+00:14:18.967 --> 00:14:26.255
+Consistency lets users predict what will happen before they act, and that is what makes a system feel simple.
+
+156
+00:14:26.255 --> 00:14:28.061
+It works at several levels.
+
+157
+00:14:28.061 --> 00:14:33.343
+Consistent navigation controls tell users how actions are performed everywhere.
+
+158
+00:14:33.343 --> 00:14:38.091
+Consistent terminology means one word for one thing across the product.
+
+159
+00:14:38.091 --> 00:14:44.777
+Consistent forms and reports put the same kind of information in the same place with the same shape.
+
+160
+00:14:44.777 --> 00:14:49.926
+Pulse already owns the vocabulary, because we drew the Booking state machine.
+
+161
+00:14:49.926 --> 00:14:56.078
+The states are Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow.
+
+162
+00:14:56.078 --> 00:15:04.035
+Now imagine the member app says Held for a confirmed booking, the console says OK and the manager's report says Active.
+
+163
+00:15:04.035 --> 00:15:06.843
+Three groups, three languages, one object.
+
+164
+00:15:06.843 --> 00:15:09.050
+Training has to bridge every gap.
+
+165
+00:15:09.050 --> 00:15:11.925
+The analysis model is your vocabulary list.
+
+166
+00:15:11.925 --> 00:15:16.138
+Use it, and the interface speaks the same language as the team.
+
+167
+00:15:16.138 --> 00:15:21.905
+Consistency also lives in small things, and small things are where users stumble.
+
+168
+00:15:21.905 --> 00:15:27.032
+The Book button sits in the same place, in the same color, on every row.
+
+169
+00:15:27.032 --> 00:15:31.375
+Cancel booking never turns into Release on some other screen.
+
+170
+00:15:31.375 --> 00:15:39.919
+If it did, a member would reasonably wonder whether Release is a different action, perhaps one that also forfeits a fee.
+
+171
+00:15:39.919 --> 00:15:45.757
+Every inconsistency forces a small decision that the system should have made once.
+
+172
+00:15:45.757 --> 00:15:56.224
+Consistency can be at odds with improvement, since a designer who finds a better layout for one screen may break the pattern users already learned.
+
+173
+00:15:56.224 --> 00:16:00.852
+The usual answer is to improve the pattern everywhere or nowhere.
+
+174
+00:16:00.852 --> 00:16:07.331
+That is also why teams write interface standards, which we will meet in the design process.
+
+175
+00:16:07.331 --> 00:16:10.606
+Standards are the written form of consistency.
+
+176
+00:16:10.606 --> 00:16:19.862
+They stop a hundred small disagreements before they start, and they let a new developer build a screen that looks like it belongs.
+
+177
+00:16:19.862 --> 00:16:22.614
+Sixth principle, minimal user effort.
+
+178
+00:16:22.614 --> 00:16:29.531
+The interface should need the fewest possible clicks, taps and keystrokes to get a task done.
+
+179
+00:16:29.531 --> 00:16:39.869
+Many designers apply the three-click rule: from the start screen, a user should reach any needed fact or action after at most three clicks.
+
+180
+00:16:39.869 --> 00:16:43.141
+It is a rule of thumb, not a law of physics.
+
+181
+00:16:43.141 --> 00:16:52.736
+What really matters is that every step makes clear progress, and that the system never makes people supply what it already knows.
+
+182
+00:16:52.736 --> 00:16:55.116
+Here is the arithmetic at Pulse.
+
+183
+00:16:55.116 --> 00:17:01.289
+The case packet says a studio sees about one hundred eighty check-ins on a weekday.
+
+184
+00:17:01.289 --> 00:17:14.379
+If the console needs two extra clicks for each, that is three hundred sixty wasted clicks at one studio in one day, plus the pauses where the associate wonders what to do next.
+
+185
+00:17:14.379 --> 00:17:21.965
+Open the console on today's roster, make check-in one tap on a Confirmed row, and those clicks vanish.
+
+186
+00:17:21.965 --> 00:17:24.419
+Defaults do the same job quietly.
+
+187
+00:17:24.419 --> 00:17:26.353
+Preselect the home studio.
+
+188
+00:17:26.353 --> 00:17:28.138
+Start the date on today.
+
+189
+00:17:28.138 --> 00:17:30.679
+Now put the six principles to work.
+
+190
+00:17:30.679 --> 00:17:33.947
+Open the UI audit widget on the lecture page.
+
+191
+00:17:33.947 --> 00:17:39.175
+It shows a draft Pulse Book a Class screen with eleven numbered defects.
+
+192
+00:17:39.175 --> 00:17:47.743
+Click one, and choose the principle or area you think it breaks, the six principles plus navigation, input and output.
+
+193
+00:17:47.743 --> 00:17:57.763
+Defect six, for example, makes the member open Schedule, open Studios, pick a studio, type a class code, press Search and then press Book.
+
+194
+00:17:57.763 --> 00:18:02.701
+Six steps, one of which is retyping something the app already knows.
+
+195
+00:18:02.701 --> 00:18:04.734
+That is minimal user effort.
+
+196
+00:18:04.734 --> 00:18:13.302
+Some defects can be argued under two principles, and the widget gives partial credit for the defensible second answer.
+
+197
+00:18:13.302 --> 00:18:17.368
+In a real audit, say which principle is primary and why.
+
+198
+00:18:17.368 --> 00:18:23.467
+When you finish, switch to the revised screen and watch the audit sheet scores move.
+
+199
+00:18:23.467 --> 00:18:30.438
+Those scores are a teaching device, a fixed deduction per defect, not a measurement of anything.
+
+200
+00:18:30.438 --> 00:18:36.828
+The learning is in the sorting, because each principle suggests a different kind of fix.
+
+201
+00:18:36.828 --> 00:18:37.240
+Recap.
+
+202
+00:18:37.240 --> 00:18:43.288
+User experience serves novices through ease of learning and experts through ease of use.
+
+203
+00:18:43.288 --> 00:18:48.100
+Consistency lets users predict results, so use the model's vocabulary.
+
+204
+00:18:48.100 --> 00:18:52.430
+Minimal effort means few clicks, with three as a rule of thumb.
+
+205
+00:18:52.430 --> 00:18:57.103
+Audit a screen by sorting each defect under the principle it breaks.
+
+206
+00:18:57.103 --> 00:18:59.301
+Pause the video and try this.
+
+207
+00:18:59.301 --> 00:19:02.255
+Four things are wrong on Pulse screens.
+
+208
+00:19:02.255 --> 00:19:07.332
+One, the manager's report says Active where the app says Confirmed.
+
+209
+00:19:07.332 --> 00:19:10.741
+Two, a member screen is titled only Schedule.
+
+210
+00:19:10.741 --> 00:19:15.060
+Three, the menu moves to a footer on the Membership page.
+
+211
+00:19:15.060 --> 00:19:19.530
+Four, a full class turns its row red and says nothing else.
+
+212
+00:19:19.530 --> 00:19:22.182
+Name the principle each one breaks.
+
+213
+00:19:22.182 --> 00:19:24.000
+You have ninety seconds.
+
+214
+00:20:54.000 --> 00:20:56.225
+Here is how that comes apart.
+
+215
+00:20:56.225 --> 00:20:58.219
+Defect one is consistency.
+
+216
+00:20:58.219 --> 00:21:09.804
+It is one booking object described with two words, and the fix is to pull the words straight from the Booking states, so the report says Confirmed too.
+
+217
+00:21:09.804 --> 00:21:12.259
+Defect two is content awareness.
+
+218
+00:21:12.259 --> 00:21:19.930
+The title does not say which studio or which week, so the member cannot tell what the list contains.
+
+219
+00:21:19.930 --> 00:21:21.695
+Defect three is layout.
+
+220
+00:21:21.695 --> 00:21:27.142
+Navigation belongs in the top area, in the same place, on every screen.
+
+221
+00:21:27.142 --> 00:21:34.583
+And defect four is aesthetics, specifically the rule about not letting color carry meaning alone.
+
+222
+00:21:34.583 --> 00:21:36.118
+Write the word Full.
+
+223
+00:21:36.118 --> 00:21:42.102
+If you were torn on defect three between layout and consistency, that is fine.
+
+224
+00:21:42.102 --> 00:21:43.789
+The two are neighbors.
+
+225
+00:21:43.789 --> 00:21:47.625
+A fair way to settle it is to ask what the fix is.
+
+226
+00:21:47.625 --> 00:21:52.995
+Moving the menu back to the top is a layout fix, so layout is primary.
+
+227
+00:21:52.995 --> 00:22:00.207
+Naming the primary principle by the nature of the fix keeps audits honest and arguments short.
+
+228
+00:22:00.207 --> 00:22:03.123
+Principles tell you what good looks like.
+
+229
+00:22:03.123 --> 00:22:05.755
+A process tells you how to get there.
+
+230
+00:22:05.755 --> 00:22:12.656
+Interface design is driven by use cases, and it proceeds in small increments and repeated rounds.
+
+231
+00:22:12.656 --> 00:22:24.393
+It starts from the analysis models you already built, especially use cases, activity diagrams and sequence diagrams, because those say what users must be able to do.
+
+232
+00:22:24.393 --> 00:22:30.724
+Each round produces something users can react to, and what they say feeds the next round.
+
+233
+00:22:30.724 --> 00:22:33.640
+The common-sense approach has four steps.
+
+234
+00:22:33.640 --> 00:22:35.134
+First, use scenarios.
+
+235
+00:22:35.134 --> 00:22:37.482
+Second, the navigation structure.
+
+236
+00:22:37.482 --> 00:22:39.402
+Third, interface standards.
+
+237
+00:22:39.402 --> 00:22:41.608
+Fourth, an interface prototype.
+
+238
+00:22:41.608 --> 00:22:48.223
+Look at the figure and notice the arrow looping back from the prototype to the earlier steps.
+
+239
+00:22:48.223 --> 00:22:49.859
+That loop is the point.
+
+240
+00:22:49.859 --> 00:22:53.558
+Nobody gets a navigation structure right in one try.
+
+241
+00:22:53.558 --> 00:23:03.517
+The cheap way to find the mistakes is to show people a rough version early, and the expensive way is to find them after the code is written.
+
+242
+00:23:03.517 --> 00:23:06.279
+Step one is use scenario development.
+
+243
+00:23:06.279 --> 00:23:13.446
+A use scenario lists, in the user's own words, what a person does to get one piece of work done.
+
+244
+00:23:13.446 --> 00:23:17.627
+It follows a single route through an essential use case.
+
+245
+00:23:17.627 --> 00:23:22.330
+Take use case six from the Pulse model, Check In at Front Desk.
+
+246
+00:23:22.330 --> 00:23:38.082
+Its main flow gives scenario A: the associate selects the member from today's roster, the system verifies that the booking is Confirmed and the class has not started, marks it CheckedIn and shows a confirmation.
+
+247
+00:23:38.082 --> 00:23:46.144
+Alternate flow two A, a member with no booking today, gives scenario B: the system offers a walk-in booking.
+
+248
+00:23:46.144 --> 00:23:56.670
+Alternate flow two B, a membership that is frozen or cancelled, gives scenario C: check-in is blocked until the membership issue is resolved.
+
+249
+00:23:56.670 --> 00:23:59.134
+Notice what scenarios do for you.
+
+250
+00:23:59.134 --> 00:24:10.481
+They keep the team designing screens for tasks and not for features, and they turn the alternate flows you wrote weeks ago into screens that must exist.
+
+251
+00:24:10.481 --> 00:24:15.931
+A use case with a flow that no screen handles is a bug waiting to happen.
+
+252
+00:24:15.931 --> 00:24:18.794
+Step two is the navigation structure.
+
+253
+00:24:18.794 --> 00:24:31.097
+It lays out the building blocks of the interface and the links among them: which screens exist, what the user can do on each, and how people move between them.
+
+254
+00:24:31.097 --> 00:24:36.050
+You draw it as a tree or a map before sketching a single screen.
+
+255
+00:24:36.050 --> 00:24:38.990
+The figure shows the Pulse member app.
+
+256
+00:24:38.990 --> 00:24:40.306
+Home is the root.
+
+257
+00:24:40.306 --> 00:24:46.264
+Four destinations hang from it, Classes, My bookings, Membership and Profile.
+
+258
+00:24:46.264 --> 00:24:55.008
+Under Classes sits a day list, and under that a class detail screen where the member books or joins the waitlist.
+
+259
+00:24:55.008 --> 00:25:02.359
+Each box carries its click count from Home, so the three-click rule can be checked at a glance.
+
+260
+00:25:02.359 --> 00:25:04.603
+Two tests are worth applying.
+
+261
+00:25:04.603 --> 00:25:07.466
+Does every use scenario have a route?
+
+262
+00:25:07.466 --> 00:25:12.341
+And can a person predict where a screen lives before they look?
+
+263
+00:25:12.341 --> 00:25:23.793
+If a scenario needs five clicks, or a screen sits somewhere no user would guess, it is much cheaper to fix on this diagram than on a finished build.
+
+264
+00:25:23.793 --> 00:25:26.304
+Step three is interface standards.
+
+265
+00:25:26.304 --> 00:25:44.843
+These fix the design choices that stay constant from one screen, form or report to the next: the terms, the names and placement of buttons, the three-area layout, the colors for success and warning, the pattern for messages, even the format of a date.
+
+266
+00:25:44.843 --> 00:25:48.315
+A Pulse standards sheet might be a single page.
+
+267
+00:25:48.315 --> 00:25:51.417
+The primary button is always on the right.
+
+268
+00:25:51.417 --> 00:26:00.945
+Actions on a booking are called Book, Cancel booking and Join Waitlist everywhere, and status words come from the Booking states.
+
+269
+00:26:00.945 --> 00:26:05.155
+Every error message says what is wrong and how to fix it.
+
+270
+00:26:05.155 --> 00:26:11.728
+Writing this down once is how consistency stops being a hope and becomes a team practice.
+
+271
+00:26:11.728 --> 00:26:24.949
+It also helps the front-desk staff you worry about, since they work across the member app, the console and the manager's view, and the same words mean the same thing in all three.
+
+272
+00:26:24.949 --> 00:26:32.483
+A standards sheet is not glamorous, and it prevents more arguments than any other page in the project.
+
+273
+00:26:32.483 --> 00:26:42.069
+Step four is the interface prototype, a rough stand-in for a screen, form or report, drawn or simulated before the real one exists.
+
+274
+00:26:42.069 --> 00:26:48.728
+Wireframes are outlines of layout and content, and the next lecture is entirely about them.
+
+275
+00:26:48.728 --> 00:26:54.509
+A storyboard is a sequence of screens that tells the story of one use scenario.
+
+276
+00:26:54.509 --> 00:27:00.070
+Later you can build interactive prototypes with design or development tools.
+
+277
+00:27:00.070 --> 00:27:04.168
+The purpose is to let users react while change is cheap.
+
+278
+00:27:04.168 --> 00:27:07.095
+Moving a button on paper costs a minute.
+
+279
+00:27:07.095 --> 00:27:10.827
+Moving it after the code is written costs a ticket.
+
+280
+00:27:10.827 --> 00:27:14.120
+Then comes evaluation, which closes the loop.
+
+281
+00:27:14.120 --> 00:27:20.047
+Reviewers can check the design against the principles, as you did with the audit.
+
+282
+00:27:20.047 --> 00:27:23.706
+They can walk through a scenario screen by screen.
+
+283
+00:27:23.706 --> 00:27:28.682
+Or they can watch real users try real tasks, which teaches the most.
+
+284
+00:27:28.682 --> 00:27:42.000
+For Pulse, the best evaluator is a front-desk associate, since they are numerous, hurried and unforgiving, and one of them will find in two minutes what the team missed in two weeks.
+
+285
+00:27:42.000 --> 00:27:44.316
+One more thing about the process.
+
+286
+00:27:44.316 --> 00:27:47.685
+Interfaces do not live only on desktop monitors.
+
+287
+00:27:47.685 --> 00:27:56.527
+They run on phones, in social media and games, as dashboards that show many dimensions of data, and in immersive environments.
+
+288
+00:27:56.527 --> 00:28:00.668
+The six principles still apply, but the constraints change.
+
+289
+00:28:00.668 --> 00:28:07.827
+On a phone the screen is small and touched with a thumb, so controls need generous space between them.
+
+290
+00:28:07.827 --> 00:28:15.055
+There is no hover, so any information that appears only when a pointer rests on something is invisible.
+
+291
+00:28:15.055 --> 00:28:25.091
+Attention is divided, so text must stay readable without zooming, and the three-click rule gets stricter, because every extra screen is slower.
+
+292
+00:28:25.091 --> 00:28:36.390
+For Pulse that argues for designing the member app phone first and treating the desktop version as the adaptation, since members book from the couch and the bus.
+
+293
+00:28:36.390 --> 00:28:40.461
+The front-desk console is a tablet, which sits in between.
+
+294
+00:28:40.461 --> 00:28:45.724
+Design for the tightest constraint first and the roomier ones tend to work.
+
+295
+00:28:45.724 --> 00:28:46.108
+Recap.
+
+296
+00:28:46.108 --> 00:28:49.305
+Interface design is use-case driven and iterative.
+
+297
+00:28:49.305 --> 00:28:59.793
+Write use scenarios from the use cases, draw the navigation structure, fix the interface standards, build a prototype, then evaluate with users and go around again.
+
+298
+00:28:59.793 --> 00:29:05.145
+Now the three mechanisms, one by one, starting with navigation design.
+
+299
+00:29:05.145 --> 00:29:14.930
+Navigation lets users enter commands, move through the system and perform the actions that put information in and bring it back.
+
+300
+00:29:14.930 --> 00:29:17.300
+Three principles keep it sound.
+
+301
+00:29:17.300 --> 00:29:19.823
+The first is to prevent mistakes.
+
+302
+00:29:19.823 --> 00:29:23.569
+The best error message is the one you never need.
+
+303
+00:29:23.569 --> 00:29:26.016
+Take a full HIIT class at Pulse.
+
+304
+00:29:26.016 --> 00:29:37.254
+A weak design leaves the Book button live, lets the member tap it, and answers with a dialog titled Error four hundred nine and a single OK button.
+
+305
+00:29:37.254 --> 00:29:41.383
+The member learns nothing and has to guess what to do.
+
+306
+00:29:41.383 --> 00:29:54.379
+The strong design replaces Book with Join Waitlist, so the member cannot start an action that is bound to fail, and the action that does work is the one in front of them.
+
+307
+00:29:54.379 --> 00:30:06.000
+Prevention is often just a matter of asking, for every control, whether it can fail right now, and if it will, changing the control and not the apology.
+
+308
+00:30:06.000 --> 00:30:09.590
+Second principle, simplify recovery from mistakes.
+
+309
+00:30:09.590 --> 00:30:13.897
+Some mistakes will happen anyway, so give people a way back.
+
+310
+00:30:13.897 --> 00:30:15.764
+The cheapest form is undo.
+
+311
+00:30:15.764 --> 00:30:22.010
+The next best is a confirmation that names the consequence before it becomes permanent.
+
+312
+00:30:22.010 --> 00:30:35.794
+In the draft screen from the audit, a button labeled Release cancelled the booking at once, with no confirmation and no way back, and the seat went straight to the next person on the waitlist.
+
+313
+00:30:35.794 --> 00:30:42.687
+In the revised version the member taps Cancel booking and sees one card: Cancel Tuesday six a.m.
+
+314
+00:30:42.687 --> 00:30:43.261
+Cycling?
+
+315
+00:30:43.261 --> 00:30:45.630
+Your seat passes to the waitlist.
+
+316
+00:30:45.630 --> 00:30:48.287
+Two buttons, Keep and Cancel booking.
+
+317
+00:30:48.287 --> 00:30:56.615
+Notice that the sentence names what will happen to the seat, which is the part the member cannot see for themselves.
+
+318
+00:30:56.615 --> 00:30:59.702
+Then an acknowledgment confirms the result.
+
+319
+00:30:59.702 --> 00:31:07.814
+The cost of the extra step is real, so use it for actions that matter and are hard to reverse, not for every tap.
+
+320
+00:31:07.814 --> 00:31:14.276
+A confirmation on every click teaches users to dismiss confirmations without reading them.
+
+321
+00:31:14.276 --> 00:31:17.530
+Third principle, a consistent grammar order.
+
+322
+00:31:17.530 --> 00:31:23.816
+Every command has an object, the thing acted on, and an action, the thing done to it.
+
+323
+00:31:23.816 --> 00:31:28.253
+Users can choose either order, object first or action first.
+
+324
+00:31:28.253 --> 00:31:30.250
+The mistake is mixing them.
+
+325
+00:31:30.250 --> 00:31:45.263
+If on one screen the associate picks a member and then taps Check in, and on another screen taps Freeze first and then searches for the member, the associate has to remember which screen works which way.
+
+326
+00:31:45.263 --> 00:31:48.221
+Pick one grammar and keep it everywhere.
+
+327
+00:31:48.221 --> 00:31:54.285
+In the Pulse console the rule is simple: select the member first, then the action.
+
+328
+00:31:54.285 --> 00:32:05.231
+That fits how the associate thinks, since the person is standing right there, and it fits the roster layout, where actions live on the member's row.
+
+329
+00:32:05.231 --> 00:32:12.182
+Grammar order is easy to overlook in design reviews, because each screen looks fine by itself.
+
+330
+00:32:12.182 --> 00:32:16.841
+You only see the problem when you lay the screens side by side.
+
+331
+00:32:16.841 --> 00:32:23.793
+This is another reason to keep the navigation structure and the standards sheet close at hand.
+
+332
+00:32:23.793 --> 00:32:24.825
+Now the tools.
+
+333
+00:32:24.825 --> 00:32:27.995
+Navigation controls come in three families.
+
+334
+00:32:27.995 --> 00:32:37.431
+Language means the user types something, either a fixed command or natural language, and the search box is the everyday example.
+
+335
+00:32:37.431 --> 00:32:42.960
+A Pulse associate types a name or a booking reference and finds the member.
+
+336
+00:32:42.960 --> 00:32:50.258
+The weakness is that users must know what to type, so show an example in the box and forgive typos.
+
+337
+00:32:50.258 --> 00:32:52.838
+Menus are visible lists of choices.
+
+338
+00:32:52.838 --> 00:32:58.662
+They come as menu bars, drop-downs, pop-ups, tab bars, toolbars and image maps.
+
+339
+00:32:58.662 --> 00:33:02.791
+The member app's four top-level destinations are a menu.
+
+340
+00:33:02.791 --> 00:33:11.637
+The usual faults are too many items or items in places nobody would guess, so keep the list short and group it sensibly.
+
+341
+00:33:11.637 --> 00:33:21.810
+Messages are text from the system to the user, and they deserve their own scene, because messages are the interface at its most revealing.
+
+342
+00:33:21.810 --> 00:33:25.201
+Language and menus are what users choose from.
+
+343
+00:33:25.201 --> 00:33:33.310
+Messages are what the system says back, and when the system speaks badly, users trust all of it a little less.
+
+344
+00:33:33.310 --> 00:33:35.635
+There are five kinds of message.
+
+345
+00:33:35.635 --> 00:33:41.010
+A confirmation message asks before an action, such as Cancel this booking.
+
+346
+00:33:41.010 --> 00:33:45.223
+An acknowledgment says it happened, such as You're booked.
+
+347
+00:33:45.223 --> 00:33:50.089
+An error message says something went wrong and how to put it right.
+
+348
+00:33:50.089 --> 00:33:56.627
+A delay message tells users the system is working and, if possible, how long it will take.
+
+349
+00:33:56.627 --> 00:33:58.370
+A help message explains.
+
+350
+00:33:58.370 --> 00:34:02.510
+What separates good messages from bad is whom they serve.
+
+351
+00:34:02.510 --> 00:34:04.544
+Invalid input serves nobody.
+
+352
+00:34:04.544 --> 00:34:12.679
+Booking forty-eight thousand two hundred thirteen processed, status two, serves the database and not the reader.
+
+353
+00:34:12.679 --> 00:34:21.759
+The member needs different words: You're booked, Cycling, Tuesday six a.m., Riverside, and you can cancel until class starts.
+
+354
+00:34:21.759 --> 00:34:28.369
+Good messages say what is wrong or what happened, say what to do next, and use plain words.
+
+355
+00:34:28.369 --> 00:34:33.235
+A useful test is to read the message aloud to a member at the desk.
+
+356
+00:34:33.235 --> 00:34:37.448
+If you would feel silly saying it to a person, rewrite it.
+
+357
+00:34:37.448 --> 00:34:37.839
+Recap.
+
+358
+00:34:37.839 --> 00:34:43.439
+Navigation design prevents mistakes, simplifies recovery, and keeps one grammar order.
+
+359
+00:34:43.439 --> 00:34:50.276
+Its controls are language, menus and messages, and a good message says what happened and what to do next.
+
+360
+00:34:50.276 --> 00:34:51.689
+On to input design.
+
+361
+00:34:51.689 --> 00:35:01.656
+Input is how data gets into the system, either structured, such as item numbers, dates and amounts, or unstructured, such as comments.
+
+362
+00:35:01.656 --> 00:35:03.590
+Three principles guide it.
+
+363
+00:35:03.590 --> 00:35:05.598
+First, online versus batch.
+
+364
+00:35:05.598 --> 00:35:11.623
+Online input is processed as it is entered, so the user gets feedback right away.
+
+365
+00:35:11.623 --> 00:35:14.895
+Batch input is gathered and processed later.
+
+366
+00:35:14.895 --> 00:35:19.061
+The choice depends on how soon someone needs the result.
+
+367
+00:35:19.061 --> 00:35:26.870
+A member booking a class needs to know right now whether the seat is theirs, so booking has to be online.
+
+368
+00:35:26.870 --> 00:35:33.862
+A nightly billing run for renewals can be batch, because no one is waiting at a screen for it.
+
+369
+00:35:33.862 --> 00:35:36.540
+This choice has design consequences.
+
+370
+00:35:36.540 --> 00:35:41.746
+Online input needs a screen that responds and validates in the moment.
+
+371
+00:35:41.746 --> 00:35:55.655
+Batch input needs a careful way to report problems afterward, because the person who entered a record may be long gone when the error shows up, and an error nobody sees is the worst kind.
+
+372
+00:35:55.655 --> 00:35:59.004
+Second principle, capture data at the source.
+
+373
+00:35:59.004 --> 00:36:08.158
+Collect data where it first appears, ideally from the person who knows it, and avoid copying it from paper to screen later.
+
+374
+00:36:08.158 --> 00:36:13.590
+Each copying step is a chance for a typo, and it adds cost with no value.
+
+375
+00:36:13.590 --> 00:36:23.414
+At Pulse, a member who fills in their own sign-up form on their phone is better than an associate retyping a paper form at the desk.
+
+376
+00:36:23.414 --> 00:36:28.623
+A scan of a booking code at the door beats typing a booking reference.
+
+377
+00:36:28.623 --> 00:36:38.596
+The case packet already complains that front-desk staff re-enter the same member information in two systems, and that is this problem.
+
+378
+00:36:38.596 --> 00:36:41.349
+Third principle, minimize keystrokes.
+
+379
+00:36:41.349 --> 00:36:45.368
+Every typed character costs time and invites an error.
+
+380
+00:36:45.368 --> 00:36:47.377
+Prefer selecting to typing.
+
+381
+00:36:47.377 --> 00:36:52.066
+Fill in what the system already knows, such as the home studio.
+
+382
+00:36:52.066 --> 00:36:55.340
+Set sensible defaults, such as today's date.
+
+383
+00:36:55.340 --> 00:37:04.345
+A form that asks for fewer things is a form that gets finished, and an unfinished sign-up is a member Pulse does not get.
+
+384
+00:37:04.345 --> 00:37:07.106
+Input controls come in three families.
+
+385
+00:37:07.106 --> 00:37:15.462
+Text boxes take free text or values with no fixed list: a name, an emergency contact, a note on an equipment issue.
+
+386
+00:37:15.462 --> 00:37:22.511
+Number fields take numeric values, and where you can, they should refuse letters at the keyboard.
+
+387
+00:37:22.511 --> 00:37:27.597
+The class capacity on the manager's schedule screen is a number field.
+
+388
+00:37:27.597 --> 00:37:36.462
+Selection controls offer a choice from a known set: radio buttons, check boxes, drop-down lists, sliders and date pickers.
+
+389
+00:37:36.462 --> 00:37:42.493
+The membership tier, the studio, the class type and the start date all belong here.
+
+390
+00:37:42.493 --> 00:37:50.196
+Selection controls deserve the most attention, because they are the strongest form of validation there is.
+
+391
+00:37:50.196 --> 00:37:53.684
+A value that cannot be typed cannot be mistyped.
+
+392
+00:37:53.684 --> 00:37:58.407
+If the member picks Premium from a list, nobody can enter Premum.
+
+393
+00:37:58.407 --> 00:38:13.448
+Radio buttons suit a few choices that should all be visible, a drop-down suits a longer list, and a date picker beats a text box every time, since it also settles the question of which format the date is in.
+
+394
+00:38:13.448 --> 00:38:20.015
+Even with good controls, some bad data will arrive, so the system checks what it accepts.
+
+395
+00:38:20.015 --> 00:38:23.925
+Five checks, applied in this order, cover most cases.
+
+396
+00:38:23.925 --> 00:38:27.909
+Completeness asks whether a required value is present.
+
+397
+00:38:27.909 --> 00:38:30.049
+An email left blank fails it.
+
+398
+00:38:30.049 --> 00:38:35.656
+Format asks whether the value is the right kind of thing in the right shape.
+
+399
+00:38:35.656 --> 00:38:39.935
+Kai dot lee at example fails, because there is no at sign.
+
+400
+00:38:39.935 --> 00:38:44.436
+Range asks whether the value falls inside the allowed limits.
+
+401
+00:38:44.436 --> 00:38:50.855
+A membership start date last month fails, and so does a class capacity of four hundred.
+
+402
+00:38:50.855 --> 00:38:57.053
+Consistency asks whether the value agrees with other fields in the same transaction.
+
+403
+00:38:57.053 --> 00:39:00.151
+A freeze that ends before it starts fails.
+
+404
+00:39:00.151 --> 00:39:05.906
+And database compatibility asks whether the value fits what is already stored.
+
+405
+00:39:05.906 --> 00:39:10.038
+An email address that already has a Pulse account fails.
+
+406
+00:39:10.038 --> 00:39:13.137
+Look at the figure and notice the pattern.
+
+407
+00:39:13.137 --> 00:39:17.490
+The first three checks need only the field in front of you.
+
+408
+00:39:17.490 --> 00:39:22.138
+The last two need something else, another field or stored data.
+
+409
+00:39:22.138 --> 00:39:31.527
+A validation design is a table, and every row has four parts: the rule, the check type, where it runs, and the message.
+
+410
+00:39:31.527 --> 00:39:34.526
+Here is a row for the freeze end date.
+
+411
+00:39:34.526 --> 00:39:42.022
+It is required, a completeness check, and the message is Choose the date the freeze should end.
+
+412
+00:39:42.022 --> 00:39:52.831
+It must be a real date, a format check, and the message is Enter the date as year, month, day, for example, May first, twenty twenty-six.
+
+413
+00:39:52.831 --> 00:40:09.243
+And it must come after the freeze starts, a consistency check, which needs another field, so it runs on the server, with a message that says the freeze starts on the date shown, so the end date must be later.
+
+414
+00:40:09.243 --> 00:40:11.847
+Good messages share three traits.
+
+415
+00:40:11.847 --> 00:40:21.315
+They say what is wrong, they say how to fix it, and they keep what the user typed, so only the broken part needs repair.
+
+416
+00:40:21.315 --> 00:40:30.152
+A message that clears the whole form makes the correction cost more than the original entry, and people give up.
+
+417
+00:40:30.152 --> 00:40:34.966
+Compare that with Invalid input, which has none of the three.
+
+418
+00:40:34.966 --> 00:40:36.852
+Where do the checks run?
+
+419
+00:40:36.852 --> 00:40:46.366
+The first three, which need only the field, can run in the browser, which gives the member instant feedback while typing.
+
+420
+00:40:46.366 --> 00:40:49.117
+That is a courtesy, and a good one.
+
+421
+00:40:49.117 --> 00:40:52.812
+But the browser is not a safe place to rely on.
+
+422
+00:40:52.812 --> 00:41:04.055
+A request can reach the server without ever touching your form, from a script or a modified page, and then none of the browser checks have run.
+
+423
+00:41:04.055 --> 00:41:07.829
+So the server must repeat every check, all five.
+
+424
+00:41:07.829 --> 00:41:11.446
+Browser checks are for the user's convenience.
+
+425
+00:41:11.446 --> 00:41:15.298
+The server checks are the ones the system trusts.
+
+426
+00:41:15.298 --> 00:41:27.012
+Consistency and database checks cannot run in the browser anyway, since they need other fields or stored data, such as the list of registered emails.
+
+427
+00:41:27.012 --> 00:41:41.321
+In the widget's Validation tab you can type a value into a Pulse field and see which of the five checks pass, fail or do not apply, with a strong message and a weak one side by side.
+
+428
+00:41:41.321 --> 00:41:45.724
+The dates and limits there are made up for the exercise.
+
+429
+00:41:45.724 --> 00:41:46.087
+Recap.
+
+430
+00:41:46.087 --> 00:41:51.594
+Input design chooses online or batch, captures data at the source and minimizes keystrokes.
+
+431
+00:41:51.594 --> 00:41:53.894
+Selection controls prevent bad values.
+
+432
+00:41:53.894 --> 00:42:01.034
+Five checks guard the rest, completeness, format, range, consistency and database, and the server always repeats them.
+
+433
+00:42:01.034 --> 00:42:03.235
+Pause the video and try this.
+
+434
+00:42:03.235 --> 00:42:05.892
+Four values were rejected at Pulse.
+
+435
+00:42:05.892 --> 00:42:10.673
+One, a class capacity of four hundred, when the limit is forty.
+
+436
+00:42:10.673 --> 00:42:13.557
+Two, a freeze ending before it starts.
+
+437
+00:42:13.557 --> 00:42:16.897
+Three, an email that already has an account.
+
+438
+00:42:16.897 --> 00:42:22.058
+Four, the date March ninth typed where year, month, day is expected.
+
+439
+00:42:22.058 --> 00:42:28.509
+Name the check that failed in each, and say whether the browser alone could catch it.
+
+440
+00:42:28.509 --> 00:42:31.241
+You have one hundred twenty seconds.
+
+441
+00:44:31.241 --> 00:44:33.117
+Here is the walkthrough.
+
+442
+00:44:33.117 --> 00:44:36.713
+A capacity of four hundred is a range failure.
+
+443
+00:44:36.713 --> 00:44:44.921
+The value is a perfectly good number, just outside the limits, and the field alone is enough to catch it.
+
+444
+00:44:44.921 --> 00:44:49.690
+A freeze that ends before it starts is a consistency failure.
+
+445
+00:44:49.690 --> 00:44:51.879
+Each date is fine by itself.
+
+446
+00:44:51.879 --> 00:44:58.054
+The problem is that they contradict each other, so the check needs both fields.
+
+447
+00:44:58.054 --> 00:45:10.171
+An email that already has an account is a database compatibility failure, and only the server holds the account list, so the browser alone cannot catch it.
+
+448
+00:45:10.171 --> 00:45:16.659
+And March ninth typed into a field that wants year, month, day is a format failure.
+
+449
+00:45:16.659 --> 00:45:18.066
+Two quick lessons.
+
+450
+00:45:18.066 --> 00:45:27.994
+First, a value can pass the earlier checks and still fail a later one, which is why the order matters and why you run all five.
+
+451
+00:45:27.994 --> 00:45:34.795
+Second, if you reached for the check by looking at the number, ask the better question.
+
+452
+00:45:34.795 --> 00:45:37.374
+What does the check need to know?
+
+453
+00:45:37.374 --> 00:45:40.345
+The answer tells you where it can run.
+
+454
+00:45:40.345 --> 00:45:43.781
+Last of the three mechanisms is output design.
+
+455
+00:45:43.781 --> 00:45:51.028
+Output is whatever the system produces, on a screen, on paper, as a message or in another format.
+
+456
+00:45:51.028 --> 00:45:52.746
+Three principles apply.
+
+457
+00:45:52.746 --> 00:45:56.855
+The first is to understand how the report will be used.
+
+458
+00:45:56.855 --> 00:46:05.222
+Ask who reads it, what decision it supports, how often, and whether they will read it carefully or glance at it.
+
+459
+00:46:05.222 --> 00:46:09.256
+The same Pulse data feeds two quite different outputs.
+
+460
+00:46:09.256 --> 00:46:18.968
+A studio manager checking the morning wants a short list of today's classes that tells them in half a minute what needs attention.
+
+461
+00:46:18.968 --> 00:46:27.410
+Corporate wants a weekly comparison of fill rates and no-show rates across all four studios, to see where to act.
+
+462
+00:46:27.410 --> 00:46:32.116
+Give the manager the corporate table and they will not read it.
+
+463
+00:46:32.116 --> 00:46:37.121
+Give corporate the manager's list and they cannot compare anything.
+
+464
+00:46:37.121 --> 00:46:44.069
+Before you design a report, find the person who will read it, and ask what they will do next.
+
+465
+00:46:44.069 --> 00:46:47.112
+Second principle, manage information load.
+
+466
+00:46:47.112 --> 00:46:48.488
+More is not better.
+
+467
+00:46:48.488 --> 00:46:58.269
+Give the reader what the decision needs, in a sensible order, with the most important figure first and the detail available on request.
+
+468
+00:46:58.269 --> 00:47:05.804
+Group related things, use clear headings, and show totals so nobody has to add numbers up in their head.
+
+469
+00:47:05.804 --> 00:47:12.686
+The case packet says Pulse runs about one hundred sixty classes a week across the four studios.
+
+470
+00:47:12.686 --> 00:47:18.772
+Corporate does not need to read all of them to find the handful that are in trouble.
+
+471
+00:47:18.772 --> 00:47:32.030
+An exception report lists only the items outside a normal range, for example classes under some chosen fill threshold, or equipment out of service longer than a chosen number of days.
+
+472
+00:47:32.030 --> 00:47:38.188
+The thresholds are choices for the business to make, and the report should show them.
+
+473
+00:47:38.188 --> 00:47:48.621
+An exception report manages load by design, which is why it earns its place next to the detailed and summary reports in every analyst's toolbox.
+
+474
+00:47:48.621 --> 00:47:50.908
+Third principle, minimize bias.
+
+475
+00:47:50.908 --> 00:47:55.039
+Design choices can mislead without anyone telling a lie.
+
+476
+00:47:55.039 --> 00:47:57.916
+Take a chart of the Pulse no-show rate.
+
+477
+00:47:57.916 --> 00:48:07.654
+The case packet says it is about twelve percent now, with a target of six to eight percent once a real waitlist and reminders exist.
+
+478
+00:48:07.654 --> 00:48:17.983
+If the vertical axis starts at eleven percent, a small improvement looks like a collapse and the audience feels more progress than there is.
+
+479
+00:48:17.983 --> 00:48:26.909
+If the axis starts at zero and the target band is shaded, the same data tells an honest story: better, and not yet there.
+
+480
+00:48:26.909 --> 00:48:29.565
+Reports can mislead by omission too.
+
+481
+00:48:29.565 --> 00:48:38.934
+Showing only the best studio's numbers hides the rest, and a summary without the count behind it hides how small the sample is.
+
+482
+00:48:38.934 --> 00:48:45.721
+Show the scale honestly, show the context needed to read a number, and let the reader judge.
+
+483
+00:48:45.721 --> 00:48:53.172
+An analyst who designs outputs is shaping decisions, which is a responsibility, not a styling choice.
+
+484
+00:48:53.172 --> 00:48:55.634
+Output comes in five common forms.
+
+485
+00:48:55.634 --> 00:49:03.962
+A detailed report lists individual records, such as today's roster for one class with every booking and its status.
+
+486
+00:49:03.962 --> 00:49:12.290
+A summary report gives totals and groupings without every record, like weekly fill rate and no-show rate by studio.
+
+487
+00:49:12.290 --> 00:49:16.634
+An exception report shows only items outside a normal range.
+
+488
+00:49:16.634 --> 00:49:21.631
+A turnaround document is an output that comes back later as an input.
+
+489
+00:49:21.631 --> 00:49:25.759
+The nice Pulse example is the equipment inspection sheet.
+
+490
+00:49:25.759 --> 00:49:34.593
+It is printed, the coordinator walks the floor and marks what is broken, and then the sheet is entered or scanned back in.
+
+491
+00:49:34.593 --> 00:49:39.228
+It replaces the paper binder with something the system can read.
+
+492
+00:49:39.228 --> 00:49:42.776
+And a graph shows trends or comparisons visually.
+
+493
+00:49:42.776 --> 00:49:52.624
+Choose the graph for the question: a line for change over time, bars for comparison across studios, and always label the axes and units.
+
+494
+00:49:52.624 --> 00:49:56.679
+Whichever form you pick, go back to the first principle.
+
+495
+00:49:56.679 --> 00:49:59.793
+Who reads this, and what will they do next?
+
+496
+00:49:59.793 --> 00:50:00.174
+Recap.
+
+497
+00:50:00.174 --> 00:50:06.463
+Output design starts from how the report will be used, manages information load and minimizes bias.
+
+498
+00:50:06.463 --> 00:50:14.276
+The common forms are detailed, summary, exception, turnaround and graph, chosen for the question the reader needs answered.
+
+499
+00:50:14.276 --> 00:50:20.839
+Let's go back to Mia at the Riverside desk and redesign her console from the use case.
+
+500
+00:50:20.839 --> 00:50:30.455
+Start with the draft, six clicks from a blank search box to a finished check-in, with a Process button that is always enabled.
+
+501
+00:50:30.455 --> 00:50:35.187
+Now the source material, use case six, Check In at Front Desk.
+
+502
+00:50:35.187 --> 00:50:41.140
+The main flow says the associate selects the member from today's class roster.
+
+503
+00:50:41.140 --> 00:50:46.864
+The system verifies the booking is Confirmed and the class has not started.
+
+504
+00:50:46.864 --> 00:50:51.748
+The system marks the booking CheckedIn and shows a confirmation.
+
+505
+00:50:51.748 --> 00:50:54.801
+Two alternate flows matter just as much.
+
+506
+00:50:54.801 --> 00:51:03.348
+Two A, the member has no booking today, so the system offers a walk-in booking, or says so if the class is full.
+
+507
+00:51:03.348 --> 00:51:10.370
+Two B, the membership is frozen or cancelled, so check-in is blocked until that is resolved.
+
+508
+00:51:10.370 --> 00:51:14.949
+Step one of the process gives us three scenarios from these.
+
+509
+00:51:14.949 --> 00:51:17.086
+A, check in a booked member.
+
+510
+00:51:17.086 --> 00:51:18.612
+B, handle a walk-in.
+
+511
+00:51:18.612 --> 00:51:21.130
+C, a member whose plan is frozen.
+
+512
+00:51:21.130 --> 00:51:25.862
+Every design decision from here must serve one of those three.
+
+513
+00:51:25.862 --> 00:51:28.441
+Step two, the navigation structure.
+
+514
+00:51:28.441 --> 00:51:30.799
+The new console has two screens.
+
+515
+00:51:30.799 --> 00:51:40.599
+The first opens on today's roster for the studio where the tablet is installed, already loaded, with a class selector across the top.
+
+516
+00:51:40.599 --> 00:51:43.251
+The associate does not search first.
+
+517
+00:51:43.251 --> 00:51:45.830
+The people they need are on screen.
+
+518
+00:51:45.830 --> 00:51:50.104
+Checking in a booked member is one tap on a Confirmed row.
+
+519
+00:51:50.104 --> 00:51:58.946
+The second screen is a single walk-in booking form, which opens from the same row, completes, and returns to the roster.
+
+520
+00:51:58.946 --> 00:52:03.956
+Two screens, two routes, every scenario inside the three-click rule.
+
+521
+00:52:03.956 --> 00:52:11.103
+Compare that with the draft, which hid the same task behind six clicks and a tab called Bookings.
+
+522
+00:52:11.103 --> 00:52:14.272
+Now the arithmetic that motivates all this.
+
+523
+00:52:14.272 --> 00:52:18.840
+A studio sees about one hundred eighty check-ins on a weekday.
+
+524
+00:52:18.840 --> 00:52:28.861
+Saving even two clicks on each removes about three hundred sixty clicks a day at one studio, every day, for people who are already busy.
+
+525
+00:52:28.861 --> 00:52:33.724
+The saving is real, and it is mostly invisible until a line forms.
+
+526
+00:52:33.724 --> 00:52:39.101
+Step three, the standards, and this is where the earlier lectures pay off.
+
+527
+00:52:39.101 --> 00:52:50.653
+The status words on the roster come straight from the Booking state machine, so rows read Confirmed, Waitlisted, CheckedIn and NoShow, and never a new synonym.
+
+528
+00:52:50.653 --> 00:52:56.539
+The member app, the console and the manager's report all speak the same language.
+
+529
+00:52:56.539 --> 00:52:59.590
+The primary button is always on the right.
+
+530
+00:52:59.590 --> 00:53:04.168
+Messages follow one pattern, what happened and then what to do.
+
+531
+00:53:04.168 --> 00:53:05.911
+Now apply the scenarios.
+
+532
+00:53:05.911 --> 00:53:13.613
+A member with no booking today, scenario B, does not get an enabled check-in button that is bound to fail.
+
+533
+00:53:13.613 --> 00:53:20.879
+The row action becomes Walk-in booking, which is the navigation principle of preventing the mistake.
+
+534
+00:53:20.879 --> 00:53:31.269
+A member whose plan is frozen, scenario C, shows Membership frozen on the row, in words as well as color, and a help message points to renewal.
+
+535
+00:53:31.269 --> 00:53:36.210
+Nothing is left to guess, and nothing can be started that will fail.
+
+536
+00:53:36.210 --> 00:53:41.586
+The associate never reads an error, because the design does not offer one.
+
+537
+00:53:41.586 --> 00:53:43.434
+Step four turns to input.
+
+538
+00:53:43.434 --> 00:53:48.239
+The walk-in form has four fields, and each gets a validation row.
+
+539
+00:53:48.239 --> 00:53:58.588
+The member is chosen from a search, never typed in full, so a malformed value cannot be entered, and completeness is checked in the browser.
+
+540
+00:53:58.588 --> 00:54:04.576
+The class is picked from a list, a selection control, so nothing can be mistyped.
+
+541
+00:54:04.576 --> 00:54:17.291
+Whether a seat is available is a database compatibility check, because only the system knows the current booking count, and the server decides it inside the booking itself.
+
+542
+00:54:17.291 --> 00:54:25.718
+Whether the membership is active is a consistency check against the member's record, and again the server owns it.
+
+543
+00:54:25.718 --> 00:54:29.562
+Every one of those checks is repeated on the server.
+
+544
+00:54:29.562 --> 00:54:35.254
+The browser can grey out the Save button early, but only the server says yes.
+
+545
+00:54:35.254 --> 00:54:37.842
+The messages come from the pattern.
+
+546
+00:54:37.842 --> 00:54:45.677
+If the class has filled between the screen loading and the tap, the associate sees This class just filled.
+
+547
+00:54:45.677 --> 00:54:47.082
+Offer the waitlist?
+
+548
+00:54:47.082 --> 00:54:51.517
+That says what happened and what to do next, in plain words.
+
+549
+00:54:51.517 --> 00:54:52.727
+Last, the output.
+
+550
+00:54:52.727 --> 00:55:08.234
+At closing time, the studio manager wants to know which bookings were never checked in, because those become no-shows, and the case packet says the no-show rate is about twelve percent against a target of six to eight.
+
+551
+00:55:08.234 --> 00:55:12.360
+A single long list of every booking would bury the answer.
+
+552
+00:55:12.360 --> 00:55:23.457
+So the console produces an exception report, titled in words that say what it holds, Bookings never checked in, grouped by class, with the count at the top.
+
+553
+00:55:23.457 --> 00:55:30.072
+That is output design at work: understand the use, manage the load, show the number honestly.
+
+554
+00:55:30.072 --> 00:55:33.913
+Now audit the whole design against the six principles.
+
+555
+00:55:33.913 --> 00:55:36.261
+Layout, three areas, same places.
+
+556
+00:55:36.261 --> 00:55:40.315
+Content awareness, a title that names the studio and day.
+
+557
+00:55:40.315 --> 00:55:44.157
+Aesthetics, space between rows and words beside color.
+
+558
+00:55:44.157 --> 00:55:50.345
+User experience, obvious on day one for a new associate, fast on day ten for a regular.
+
+559
+00:55:50.345 --> 00:55:53.475
+Consistency, Booking state words everywhere.
+
+560
+00:55:53.475 --> 00:55:55.182
+Minimal effort, one tap.
+
+561
+00:55:55.182 --> 00:55:59.379
+Every design decision traces to a scenario and a principle.
+
+562
+00:55:59.379 --> 00:56:05.796
+Let's close the technical content with the mistakes that cost marks and cost projects.
+
+563
+00:56:05.796 --> 00:56:15.049
+First, treating the interface as decoration to add at the end, or treating rules of thumb like the three-click rule as laws.
+
+564
+00:56:15.049 --> 00:56:26.764
+The interface comes from your use cases and models, so it is designed and tested early and in rounds, and fewer clicks is not better if every click confuses.
+
+565
+00:56:26.764 --> 00:56:35.495
+Second, judging a screen with I like it or it looks messy instead of naming the principle that is broken and the fix.
+
+566
+00:56:35.495 --> 00:56:42.733
+Without the principle, two reviewers cannot agree, and the designer does not know what to change.
+
+567
+00:56:42.733 --> 00:56:49.598
+Compare it with Held versus Confirmed, which is a consistency defect with an obvious repair.
+
+568
+00:56:49.598 --> 00:56:58.104
+If you write an audit on an exam, give the defect, the principle and the fix, in that order, in one sentence each.
+
+569
+00:56:58.104 --> 00:57:03.103
+That small habit is the difference between a comment and a finding.
+
+570
+00:57:03.103 --> 00:57:10.639
+Third, leaving a button live when the action cannot succeed, and then explaining the failure afterward.
+
+571
+00:57:10.639 --> 00:57:13.858
+Prevent the mistake by changing the control.
+
+572
+00:57:13.858 --> 00:57:19.052
+A full class gets Join Waitlist, not a Book button that opens an error.
+
+573
+00:57:19.052 --> 00:57:26.441
+Fourth, validating only in the browser, or running one or two of the five checks and calling it done.
+
+574
+00:57:26.441 --> 00:57:29.733
+Remember what the browser can and cannot see.
+
+575
+00:57:29.733 --> 00:57:40.854
+Consistency and database checks need other fields and stored data, and any request can bypass the form, so the server must repeat every check, all five.
+
+576
+00:57:40.854 --> 00:57:52.998
+Learn the five as a chain, completeness, format, range, consistency and database, because exam questions love to hand you a rejected value and ask which check failed.
+
+577
+00:57:52.998 --> 00:58:04.045
+Remember the order of questions: is it there, is it shaped right, is it within limits, does it agree with the other fields, does it fit what is stored.
+
+578
+00:58:04.045 --> 00:58:08.069
+Walk the value down the chain and the answer drops out.
+
+579
+00:58:08.069 --> 00:58:12.558
+Fifth, writing messages for the system and not the person.
+
+580
+00:58:12.558 --> 00:58:21.226
+Invalid input, Error four hundred nine, Booking forty-eight thousand two hundred thirteen processed, status two.
+
+581
+00:58:21.226 --> 00:58:30.669
+A good message says what is wrong or what happened, and what to do next, in plain words, and it keeps what the user typed.
+
+582
+00:58:30.669 --> 00:58:33.842
+A last habit to take with you from today.
+
+583
+00:58:33.842 --> 00:58:41.814
+When you propose a design choice, say which principle it serves, and say what would make you change it.
+
+584
+00:58:41.814 --> 00:58:47.232
+A button on the right is not a rule until the standards sheet says so.
+
+585
+00:58:47.232 --> 00:58:53.114
+A three-click path is not a goal until someone has checked the click counts.
+
+586
+00:58:53.114 --> 00:59:01.086
+A design that can explain itself is easy to defend in a review, and easy to change when the facts move.
+
+587
+00:59:01.086 --> 00:59:11.379
+And a project that has a front-desk associate in the room when the prototype is shown will find most of these problems before you do.
+
+588
+00:59:11.379 --> 00:59:12.888
+Let's pull it together.
+
+589
+00:59:12.888 --> 00:59:22.072
+To users, the interface is the system, and the human-computer interaction layer defines how people navigate, enter data and receive results.
+
+590
+00:59:22.072 --> 00:59:24.172
+Six principles guide the design.
+
+591
+00:59:24.172 --> 00:59:28.501
+Layout, content awareness and aesthetics shape how a screen looks.
+
+592
+00:59:28.501 --> 00:59:33.684
+User experience, consistency and minimal user effort shape how it feels to use.
+
+593
+00:59:33.684 --> 00:59:43.262
+The process is driven by use cases and repeated in rounds: use scenarios, navigation structure, interface standards, a prototype, then evaluation.
+
+594
+00:59:43.262 --> 00:59:50.740
+Navigation prevents mistakes, simplifies recovery and keeps one grammar order, using language, menus and messages.
+
+595
+00:59:50.740 --> 00:59:59.662
+Input follows online or batch, capture at the source and minimal keystrokes, with five validation checks that the server always repeats.
+
+596
+00:59:59.662 --> 01:00:05.697
+Output starts from how the report will be used, manages information load and minimizes bias.
+
+597
+01:00:05.697 --> 01:00:11.405
+And every one of those choices should trace to a scenario and a principle you can name.
+
+598
+01:00:11.405 --> 01:00:15.931
+That is the standard I would like you to hold your own wireframes to.
+
+599
+01:00:15.931 --> 01:00:19.366
+Next time is lecture twelve B, on wireframes.
+
+600
+01:00:19.366 --> 01:00:28.604
+Wireframes are the main tool for step four of the process, and they are how you will show the screens we specified today.
+
+601
+01:00:28.604 --> 01:00:42.193
+We will cover what a wireframe is for, the difference between low, mid and high fidelity, the habits that make a wireframe useful, and a checklist you can use to review your own.
+
+602
+01:00:42.193 --> 01:00:47.994
+Come ready to take the check-in console from today's activity and sketch it.
+
+603
+01:00:47.994 --> 01:01:00.285
+Lab six, the wireframe and form validator, is assigned this week, and Assignment six builds on the same interface work, so the thinking you did today feeds both.
+
+604
+01:01:00.285 --> 01:01:03.034
+The week overview has the due dates.
+
+605
+01:01:03.034 --> 01:01:10.897
+Before then, open the audit widget once more, and try the Validation tab with a few values of your own.
+
+606
+01:01:10.897 --> 01:01:13.034
+See you in the next lecture.

@@ -1,0 +1,2655 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:05.968
+Imagine you have just finished the Book a Class use case for Pulse Fitness.
+
+2
+00:00:05.968 --> 00:00:10.743
+It is clear, it is numbered, and the sponsor has signed off.
+
+3
+00:00:10.743 --> 00:00:17.268
+You hand it to a developer, who reads it twice and comes back with five questions.
+
+4
+00:00:17.268 --> 00:00:20.292
+How many bookings can one member hold?
+
+5
+00:00:20.292 --> 00:00:23.156
+Can a booking belong to two members?
+
+6
+00:00:23.156 --> 00:00:27.294
+Where does the system remember that a class is full?
+
+7
+00:00:27.294 --> 00:00:34.615
+Is a waitlist spot a different thing from a booking, or the same thing in a different state?
+
+8
+00:00:34.615 --> 00:00:41.538
+And when you say class, do you mean Tuesday cycling in general, or this Tuesday at six?
+
+9
+00:00:41.538 --> 00:00:45.119
+Not one of those answers is in your use case.
+
+10
+00:00:45.119 --> 00:00:47.825
+A use case tells you what happens.
+
+11
+00:00:47.825 --> 00:00:50.451
+It does not tell you what exists.
+
+12
+00:00:50.451 --> 00:00:58.568
+Today we learn the model that answers those questions, the structural model, drawn as a class diagram.
+
+13
+00:00:58.568 --> 00:01:10.345
+We will learn the vocabulary, three ways to find the classes, how to draw them, and how to connect them with numbers that say exactly what you mean.
+
+14
+00:01:10.345 --> 00:01:14.658
+By the end of this lecture you should be able to do five things.
+
+15
+00:01:14.658 --> 00:01:25.172
+First, tell an object from a class, and an attribute from an operation, and explain how an operation in the analysis model later becomes a method in design.
+
+16
+00:01:25.172 --> 00:01:35.079
+Second, take a use-case description and run textual analysis on it, proposing classes, attributes and operations and defending what you throw away.
+
+17
+00:01:35.079 --> 00:01:42.088
+Third, explain how brainstorming and patterns find the classes that a single description never mentions.
+
+18
+00:01:42.088 --> 00:01:50.108
+Fourth, draw a class in UML notation, with its three compartments, typed attributes, operations and visibility markers.
+
+19
+00:01:50.108 --> 00:01:59.745
+And fifth, draw and read an association with multiplicity from both ends, and name the three special relationships that lecture six B develops.
+
+20
+00:01:59.745 --> 00:02:06.754
+Assignment four, the class diagram, and lab two, the class diagram checker, are both assigned this week.
+
+21
+00:02:06.754 --> 00:02:09.517
+Everything you need for them starts here.
+
+22
+00:02:09.517 --> 00:02:14.019
+Start with a single sentence from the Book a Class description.
+
+23
+00:02:14.019 --> 00:02:18.236
+The system verifies that the member's membership is active.
+
+24
+00:02:18.236 --> 00:02:21.737
+Look at everything that sentence quietly assumes.
+
+25
+00:02:21.737 --> 00:02:23.023
+There are members.
+
+26
+00:02:23.023 --> 00:02:25.096
+Each member has a membership.
+
+27
+00:02:25.096 --> 00:02:29.026
+Each membership has a status that can be active or not.
+
+28
+00:02:29.026 --> 00:02:34.243
+The sentence never says so, but it cannot work unless those things exist.
+
+29
+00:02:34.243 --> 00:02:38.245
+A structural model makes that hidden inventory explicit.
+
+30
+00:02:38.245 --> 00:02:47.035
+It shows the things the business keeps information about, what is known about each thing, and how the things are connected.
+
+31
+00:02:47.035 --> 00:02:54.610
+In the Unified Modeling Language, the standard family of modeling diagrams, we draw it as a class diagram.
+
+32
+00:02:54.610 --> 00:02:56.753
+And it is deliberately static.
+
+33
+00:02:56.753 --> 00:03:00.184
+It records what is true no matter when you look.
+
+34
+00:03:00.184 --> 00:03:02.470
+A booking belongs to one member.
+
+35
+00:03:02.470 --> 00:03:04.257
+A session has a capacity.
+
+36
+00:03:04.257 --> 00:03:12.046
+It says nothing about order, so it does not show that the capacity check comes before the booking is created.
+
+37
+00:03:12.046 --> 00:03:18.621
+Order, interaction and life history are the business of the behavioral models in week seven.
+
+38
+00:03:18.621 --> 00:03:20.398
+Now the first big idea.
+
+39
+00:03:20.398 --> 00:03:24.804
+An object is one particular thing, with its own identity.
+
+40
+00:03:24.804 --> 00:03:29.905
+The Tuesday six o'clock cycling session at Riverside is an object.
+
+41
+00:03:29.905 --> 00:03:35.007
+The Saturday morning yoga session at Harbor is a different object.
+
+42
+00:03:35.007 --> 00:03:44.204
+A specific member is an object, and so is a specific booking, and so is one particular treadmill on the Eastgate floor.
+
+43
+00:03:44.204 --> 00:03:49.692
+Each has data values of its own and can do things that suit what it is.
+
+44
+00:03:49.692 --> 00:03:52.011
+Identity is worth dwelling on.
+
+45
+00:03:52.011 --> 00:03:59.276
+Suppose two sessions happen to have the same topic, the same start time and the same capacity.
+
+46
+00:03:59.276 --> 00:04:07.855
+They are still two objects, because they are two separate scheduled events, each with its own list of bookings.
+
+47
+00:04:07.855 --> 00:04:12.184
+If a member cancels from one, the other does not change.
+
+48
+00:04:12.184 --> 00:04:16.976
+That is why a system tracks objects and not just their values.
+
+49
+00:04:16.976 --> 00:04:26.483
+When the front desk says the six o'clock class, they mean one specific object, and the model has to be able to point at it.
+
+50
+00:04:26.483 --> 00:04:31.214
+A class is the description that all objects of one kind share.
+
+51
+00:04:31.214 --> 00:04:39.075
+It says every ClassSession has a topic, a start time and a capacity, and can check whether it has room.
+
+52
+00:04:39.075 --> 00:04:41.288
+Here is a picture that helps.
+
+53
+00:04:41.288 --> 00:04:45.410
+The class is a blank booking form with labeled fields.
+
+54
+00:04:45.410 --> 00:04:49.836
+The objects are the filled-in forms in the filing cabinet.
+
+55
+00:04:49.836 --> 00:04:55.789
+Every filled form has the same fields, and no two have quite the same entries.
+
+56
+00:04:55.789 --> 00:04:57.315
+Look at the diagram.
+
+57
+00:04:57.315 --> 00:05:00.139
+On the left is the class, drawn once.
+
+58
+00:05:00.139 --> 00:05:04.413
+On the right are two objects, named tueSpin and satYoga.
+
+59
+00:05:04.413 --> 00:05:08.305
+Same attributes, same operations, different values.
+
+60
+00:05:08.305 --> 00:05:16.471
+The dashed arrows say that each object is an instance of the class, and making one is called instantiation.
+
+61
+00:05:16.471 --> 00:05:18.913
+Notice a detail of the notation.
+
+62
+00:05:18.913 --> 00:05:25.171
+The object's name is followed by a colon and the class name, and it is underlined.
+
+63
+00:05:25.171 --> 00:05:30.437
+The class diagram you will draw this week shows classes, not objects.
+
+64
+00:05:30.437 --> 00:05:38.069
+Objects live while the system runs, and you only draw them when you want to show a specific example.
+
+65
+00:05:38.069 --> 00:05:43.954
+The classes we find in this lecture are called analysis classes, or domain classes.
+
+66
+00:05:43.954 --> 00:05:51.754
+They come from the problem domain, the world of the business, and they speak the language of the stakeholders.
+
+67
+00:05:51.754 --> 00:05:52.251
+Member.
+
+68
+00:05:52.251 --> 00:05:52.818
+Booking.
+
+69
+00:05:52.818 --> 00:05:53.527
+Equipment.
+
+70
+00:05:53.527 --> 00:05:58.278
+They are not screens, buttons, database tables or network messages.
+
+71
+00:05:58.278 --> 00:06:08.915
+Later, during design, the team will add classes that exist only because of the technology, such as classes to build a screen or to talk to a database.
+
+72
+00:06:08.915 --> 00:06:12.744
+If you drag those in too early, two bad things happen.
+
+73
+00:06:12.744 --> 00:06:20.685
+The diagram gets cluttered, and the conversation slides toward implementation before the business is understood.
+
+74
+00:06:20.685 --> 00:06:22.387
+So here is a handy test.
+
+75
+00:06:22.387 --> 00:06:27.564
+Ask whether a business stakeholder would recognize the thing by its name.
+
+76
+00:06:27.564 --> 00:06:32.031
+Would an equipment coordinator know what you mean by Equipment?
+
+77
+00:06:32.031 --> 00:06:32.740
+Of course.
+
+78
+00:06:32.740 --> 00:06:35.860
+Would she know what a data access object is?
+
+79
+00:06:35.860 --> 00:06:38.696
+Probably not, and she shouldn't have to.
+
+80
+00:06:38.696 --> 00:06:40.966
+That belongs in a later lecture.
+
+81
+00:06:40.966 --> 00:06:45.947
+Let's start the running whiteboard we will keep building all lecture.
+
+82
+00:06:45.947 --> 00:06:53.671
+From a single sentence we already have three boxes, Member, Membership and ClassSession, all empty for now.
+
+83
+00:06:53.671 --> 00:06:56.775
+Why does it matter to get this right early?
+
+84
+00:06:56.775 --> 00:06:59.735
+Because a missed class has a long shadow.
+
+85
+00:06:59.735 --> 00:07:04.644
+Suppose the team never models the history of repairs on a treadmill.
+
+86
+00:07:04.644 --> 00:07:15.472
+Months later, in construction, a coordinator asks where she can see who fixed the Eastgate treadmill last time, and nobody has a place for the answer.
+
+87
+00:07:15.472 --> 00:07:19.876
+That is a late discovery, and late discoveries are expensive.
+
+88
+00:07:19.876 --> 00:07:22.908
+The model also has a long life downstream.
+
+89
+00:07:22.908 --> 00:07:25.723
+Developers will turn classes into code.
+
+90
+00:07:25.723 --> 00:07:29.477
+Database designers will later turn them into tables.
+
+91
+00:07:29.477 --> 00:07:34.241
+Testers will check behavior against the attributes and operations.
+
+92
+00:07:34.241 --> 00:07:36.840
+So a class diagram is not paperwork.
+
+93
+00:07:36.840 --> 00:07:44.276
+It is the shared map that three later phases will lean on, and the cheapest time to fix the map is now.
+
+94
+00:07:44.276 --> 00:07:45.177
+Quick recap.
+
+95
+00:07:45.177 --> 00:07:49.384
+An object is one particular thing with its own identity.
+
+96
+00:07:49.384 --> 00:07:54.116
+A class is the description shared by every object of that kind.
+
+97
+00:07:54.116 --> 00:07:59.825
+Analysis classes use the language of the business, not of screens or tables.
+
+98
+00:07:59.825 --> 00:08:02.078
+And a class diagram is static.
+
+99
+00:08:02.078 --> 00:08:07.862
+It shows what is true across time, and leaves order to the behavioral models.
+
+100
+00:08:07.862 --> 00:08:10.098
+Now what goes inside a class.
+
+101
+00:08:10.098 --> 00:08:15.959
+An attribute is a piece of information that every object of the class holds.
+
+102
+00:08:15.959 --> 00:08:17.887
+It has a name and a type.
+
+103
+00:08:17.887 --> 00:08:19.892
+Start time is a date time.
+
+104
+00:08:19.892 --> 00:08:21.665
+Capacity is an integer.
+
+105
+00:08:21.665 --> 00:08:36.009
+The membership tier is a string, or better, one of a short fixed list of allowed values, called an enumeration, since the case packet gives exactly three tiers: Basic, Premium and Elite.
+
+106
+00:08:36.009 --> 00:08:38.168
+Some attributes are derived.
+
+107
+00:08:38.168 --> 00:08:48.578
+The number of seats left in a session is just capacity minus the number of confirmed bookings, so it can be computed from other things.
+
+108
+00:08:48.578 --> 00:08:58.449
+UML marks a derived attribute with a leading slash, and writing it that way tells the reader the number matters to the business.
+
+109
+00:08:58.449 --> 00:09:05.158
+Whether the system stores it or recomputes it each time is a design question for later.
+
+110
+00:09:05.158 --> 00:09:11.172
+Your job in analysis is only to say the number exists and where it comes from.
+
+111
+00:09:11.172 --> 00:09:13.491
+Here is a habit to stop early.
+
+112
+00:09:13.491 --> 00:09:16.042
+An attribute holds a single fact.
+
+113
+00:09:16.042 --> 00:09:19.443
+It does not hold a pointer to another class.
+
+114
+00:09:19.443 --> 00:09:22.767
+Suppose a Booking needs to know its member.
+
+115
+00:09:22.767 --> 00:09:30.265
+Beginners often add an attribute called memberId to Booking, and then also draw a line to Member.
+
+116
+00:09:30.265 --> 00:09:42.323
+You have now said the same thing twice, and the attribute version is database thinking, a choice about how records will be matched, which belongs to design.
+
+117
+00:09:42.323 --> 00:09:45.647
+In the class diagram, the link is the line.
+
+118
+00:09:45.647 --> 00:09:51.135
+The line says the link exists, and the number at the end says how many.
+
+119
+00:09:51.135 --> 00:09:54.226
+So do not write memberId inside Booking.
+
+120
+00:09:54.226 --> 00:09:55.927
+Draw the line instead.
+
+121
+00:09:55.927 --> 00:10:03.193
+The Booking class keeps what is truly its own, such as its status and the time it was created.
+
+122
+00:10:03.193 --> 00:10:08.140
+You will see the same instinct again when we reach multiplicity.
+
+123
+00:10:08.140 --> 00:10:13.241
+A relationship is information about the model, not about a column.
+
+124
+00:10:13.241 --> 00:10:22.151
+The most common modeling question is whether something deserves a box or is just a line of text inside a box.
+
+125
+00:10:22.151 --> 00:10:23.378
+Use four tests.
+
+126
+00:10:23.378 --> 00:10:26.402
+First, does it have facts of its own?
+
+127
+00:10:26.402 --> 00:10:31.225
+An email address has none, so it is an attribute of Member.
+
+128
+00:10:31.225 --> 00:10:37.437
+A membership has a tier, a status and start and end dates, so it is a class.
+
+129
+00:10:37.437 --> 00:10:41.770
+Second, does it relate to other things independently?
+
+130
+00:10:41.770 --> 00:10:46.756
+If other classes need to point at it, it needs to be a class.
+
+131
+00:10:46.756 --> 00:10:51.415
+Third, does it change over time on a schedule of its own?
+
+132
+00:10:51.415 --> 00:11:03.677
+A booking has a status that moves through a life cycle, and that is one reason Booking is a class and not just a line between Member and ClassSession.
+
+133
+00:11:03.677 --> 00:11:07.519
+Fourth, is it a single value of something else?
+
+134
+00:11:07.519 --> 00:11:09.481
+Then it is an attribute.
+
+135
+00:11:09.481 --> 00:11:13.895
+Notice that the answer can move with the requirements.
+
+136
+00:11:13.895 --> 00:11:19.862
+The case packet gives only the tier names, so tier is an attribute today.
+
+137
+00:11:19.862 --> 00:11:23.723
+Let's push on that last point with a hypothetical.
+
+138
+00:11:23.723 --> 00:11:33.763
+Suppose the sponsor says each tier has its own monthly price, its own list of perks, and its own rule about the priority waitlist.
+
+139
+00:11:33.763 --> 00:11:38.551
+Now tier has facts of its own, and it relates to other things.
+
+140
+00:11:38.551 --> 00:11:46.351
+It has been promoted to a class, which we might call MembershipTier, and Membership would link to it.
+
+141
+00:11:46.351 --> 00:11:48.590
+Nothing in the world changed.
+
+142
+00:11:48.590 --> 00:11:50.366
+We simply learned more.
+
+143
+00:11:50.366 --> 00:11:57.317
+That is why good analysts write down decisions that depend on a fact they do not yet have.
+
+144
+00:11:57.317 --> 00:12:05.812
+A note on the diagram that says tier is an attribute until pricing is known saves the next person an argument.
+
+145
+00:12:05.812 --> 00:12:15.310
+It also shows a stakeholder exactly which question to answer, and a precise question is far more useful than a vague worry.
+
+146
+00:12:15.310 --> 00:12:17.267
+Now the bottom compartment.
+
+147
+00:12:17.267 --> 00:12:24.730
+An operation is a service that objects of a class can be asked to perform, or a rule that they enforce.
+
+148
+00:12:24.730 --> 00:12:26.469
+Confirm is an operation.
+
+149
+00:12:26.469 --> 00:12:28.136
+Cancel is an operation.
+
+150
+00:12:28.136 --> 00:12:30.382
+Check capacity is an operation.
+
+151
+00:12:30.382 --> 00:12:37.918
+In analysis you give it a name a stakeholder would understand and, if it helps, parameters and a result.
+
+152
+00:12:37.918 --> 00:12:45.598
+During design, the team decides how each one actually works, and the code that does it is called a method.
+
+153
+00:12:45.598 --> 00:12:47.700
+That is the whole difference.
+
+154
+00:12:47.700 --> 00:12:53.279
+An operation is the promise in the model, and a method is the implementation.
+
+155
+00:12:53.279 --> 00:12:58.641
+You can have an operation long before anyone picks a programming language.
+
+156
+00:12:58.641 --> 00:13:02.554
+Keep analysis operations at the level of the business.
+
+157
+00:13:02.554 --> 00:13:05.380
+Check capacity is a business operation.
+
+158
+00:13:05.380 --> 00:13:14.365
+Get status and set status are simple access routines that every attribute has, and listing them buries the interesting ones.
+
+159
+00:13:14.365 --> 00:13:17.915
+Leave out screen actions such as click book, too.
+
+160
+00:13:17.915 --> 00:13:21.103
+They describe the interface, not the domain.
+
+161
+00:13:21.103 --> 00:13:23.195
+Which class owns an operation?
+
+162
+00:13:23.195 --> 00:13:27.168
+Give it to the class that holds the information it needs.
+
+163
+00:13:27.168 --> 00:13:35.323
+A ClassSession knows its own capacity and its own bookings, so check capacity and add booking belong to ClassSession.
+
+164
+00:13:35.323 --> 00:13:41.736
+A Booking knows its own status, so confirm, waitlist, cancel and check in belong to Booking.
+
+165
+00:13:41.736 --> 00:13:44.524
+Sometimes two placements are defensible.
+
+166
+00:13:44.524 --> 00:13:51.425
+A book class operation on Member and an add booking operation on ClassSession could both be argued.
+
+167
+00:13:51.425 --> 00:13:59.372
+Choose the one where the needed knowledge lives, and write one sentence of reasoning, because a reviewer will ask.
+
+168
+00:13:59.372 --> 00:14:03.694
+There is a deeper reason for this habit, called encapsulation.
+
+169
+00:14:03.694 --> 00:14:12.825
+If anyone could set a booking's status to Confirmed directly, the capacity rule could be skipped, and a studio could be overfilled.
+
+170
+00:14:12.825 --> 00:14:20.632
+If status changes only through the booking's own operations, the rule lives in one place and cannot be bypassed.
+
+171
+00:14:20.632 --> 00:14:24.396
+The notation for that decision comes in a few minutes.
+
+172
+00:14:24.396 --> 00:14:26.069
+It is called visibility.
+
+173
+00:14:26.069 --> 00:14:27.018
+Quick recap.
+
+174
+00:14:27.018 --> 00:14:32.393
+An attribute is one typed fact and never a pointer to another class.
+
+175
+00:14:32.393 --> 00:14:37.374
+Four tests decide whether something is an attribute or a class.
+
+176
+00:14:37.374 --> 00:14:44.093
+An operation is the promise in the model, and a method is the code written in design.
+
+177
+00:14:44.093 --> 00:14:52.552
+Give each operation to the class that holds the knowledge needed to do it, and the rule stays in one place.
+
+178
+00:14:52.552 --> 00:14:54.620
+Pause the video and try this.
+
+179
+00:14:54.620 --> 00:14:57.329
+Here is part of the check-in use case.
+
+180
+00:14:57.329 --> 00:15:01.536
+The associate selects the member from today's class roster.
+
+181
+00:15:01.536 --> 00:15:07.526
+The system verifies that the booking is Confirmed and the class has not yet started.
+
+182
+00:15:07.526 --> 00:15:12.090
+The system marks the booking CheckedIn and shows a confirmation.
+
+183
+00:15:12.090 --> 00:15:18.365
+List the candidate classes, attributes and operations, and say what you would set aside.
+
+184
+00:15:18.365 --> 00:15:19.862
+You have two minutes.
+
+185
+00:17:19.862 --> 00:17:21.475
+Let's check your work.
+
+186
+00:17:21.475 --> 00:17:31.739
+Underline the nouns and you find the member, the roster, the booking, the class, the associate and the confirmation, plus the status values.
+
+187
+00:17:31.739 --> 00:17:33.719
+Three of these are classes.
+
+188
+00:17:33.719 --> 00:17:40.024
+Member, Booking and ClassSession all have facts of their own and relate to each other.
+
+189
+00:17:40.024 --> 00:17:46.255
+The booking's status is an attribute, and Confirmed and CheckedIn are not new things.
+
+190
+00:17:46.255 --> 00:17:53.514
+They are values that attribute can hold, and Week seven will show how a booking moves between them.
+
+191
+00:17:53.514 --> 00:18:03.411
+The class's start time is an attribute of ClassSession, and the sentence about the class not having started is a comparison against it.
+
+192
+00:18:03.411 --> 00:18:11.476
+The verb is marks, and that becomes a check in operation on Booking, because a booking changes its own status.
+
+193
+00:18:11.476 --> 00:18:13.089
+What do you set aside?
+
+194
+00:18:13.089 --> 00:18:17.927
+The associate is an actor, and this flow stores nothing about her.
+
+195
+00:18:17.927 --> 00:18:26.652
+The roster is just the day's bookings for one class session, so a separate class would repeat what a line already says.
+
+196
+00:18:26.652 --> 00:18:28.851
+The confirmation is an output.
+
+197
+00:18:28.851 --> 00:18:33.103
+If you caught most of that, you just did textual analysis.
+
+198
+00:18:33.103 --> 00:18:43.615
+Textual analysis is the most dependable way to begin, because it uses a document you already have, the use-case descriptions from assignment three.
+
+199
+00:18:43.615 --> 00:18:44.974
+The idea is simple.
+
+200
+00:18:44.974 --> 00:18:51.696
+Nouns and noun phrases point to things, so they are candidate classes or candidate attributes.
+
+201
+00:18:51.696 --> 00:18:55.772
+Verbs point to actions, so they are candidate operations.
+
+202
+00:18:55.772 --> 00:18:57.345
+Here is the procedure.
+
+203
+00:18:57.345 --> 00:19:03.566
+One, read one description slowly, underlining every noun phrase and marking every verb.
+
+204
+00:19:03.566 --> 00:19:06.856
+Two, list the noun phrases and merge synonyms.
+
+205
+00:19:06.856 --> 00:19:14.507
+If the text says class in one place and session in another and means the same thing, that is one candidate.
+
+206
+00:19:14.507 --> 00:19:20.156
+Three, triage each candidate with the four tests from earlier, plus three more.
+
+207
+00:19:20.156 --> 00:19:22.874
+Is it just the actor and nothing else?
+
+208
+00:19:22.874 --> 00:19:25.520
+Is it only an output the member sees?
+
+209
+00:19:25.520 --> 00:19:28.308
+Is it merely a value a status can hold?
+
+210
+00:19:28.308 --> 00:19:33.743
+Four, give each surviving attribute and operation to the class that owns it.
+
+211
+00:19:33.743 --> 00:19:40.966
+Five, write down what you are unsure about, because those doubts are your questions for stakeholders.
+
+212
+00:19:40.966 --> 00:19:42.449
+Now to the real thing.
+
+213
+00:19:42.449 --> 00:19:48.113
+Here is the Book a Class description, in the condensed form we will use all lecture.
+
+214
+00:19:48.113 --> 00:19:52.496
+One, the member selects a class session from a studio's schedule.
+
+215
+00:19:52.496 --> 00:19:59.172
+Two, the system verifies that the member's membership is active and that its tier allows the class.
+
+216
+00:19:59.172 --> 00:20:04.364
+Three, the system checks the session's capacity against its current bookings.
+
+217
+00:20:04.364 --> 00:20:12.118
+Four, the system creates a booking for the member and the session and confirms it, so its status becomes Confirmed.
+
+218
+00:20:12.118 --> 00:20:19.535
+Five, the system sends a confirmation with the topic, start time and instructor to the member's email address.
+
+219
+00:20:19.535 --> 00:20:21.761
+Then the alternate flow, three A.
+
+220
+00:20:21.761 --> 00:20:25.469
+If the session is full, the system offers the waitlist.
+
+221
+00:20:25.469 --> 00:20:31.538
+If the member accepts, the system waitlists the booking and its status becomes Waitlisted.
+
+222
+00:20:31.538 --> 00:20:34.370
+Underline every noun phrase as you listen.
+
+223
+00:20:34.370 --> 00:20:34.842
+Member.
+
+224
+00:20:34.842 --> 00:20:35.786
+Class session.
+
+225
+00:20:35.786 --> 00:20:36.258
+Studio.
+
+226
+00:20:36.258 --> 00:20:36.865
+Schedule.
+
+227
+00:20:36.865 --> 00:20:37.337
+System.
+
+228
+00:20:37.337 --> 00:20:38.079
+Membership.
+
+229
+00:20:38.079 --> 00:20:38.416
+Tier.
+
+230
+00:20:38.416 --> 00:20:39.023
+Capacity.
+
+231
+00:20:39.023 --> 00:20:39.562
+Booking.
+
+232
+00:20:39.562 --> 00:20:40.034
+Status.
+
+233
+00:20:40.034 --> 00:20:40.911
+Confirmation.
+
+234
+00:20:40.911 --> 00:20:41.315
+Topic.
+
+235
+00:20:41.315 --> 00:20:42.057
+Start time.
+
+236
+00:20:42.057 --> 00:20:42.799
+Instructor.
+
+237
+00:20:42.799 --> 00:20:43.743
+Email address.
+
+238
+00:20:43.743 --> 00:20:44.350
+Waitlist.
+
+239
+00:20:44.350 --> 00:20:47.586
+Roughly fifteen candidates from six short lines.
+
+240
+00:20:47.586 --> 00:20:49.955
+Triage the heavy hitters first.
+
+241
+00:20:49.955 --> 00:20:50.490
+Member.
+
+242
+00:20:50.490 --> 00:20:59.661
+The person is the actor, and the system also keeps its own record of each member, with an email address and a join date.
+
+243
+00:20:59.661 --> 00:21:05.622
+The actor is the person, and the class is the system's data about that person.
+
+244
+00:21:05.622 --> 00:21:12.194
+Membership has a tier, a status and dates, and it changes over time, so it is a class.
+
+245
+00:21:12.194 --> 00:21:18.078
+ClassSession is a dated occurrence with a topic, a start time and a capacity.
+
+246
+00:21:18.078 --> 00:21:22.740
+Members book the occurrence, not the idea of Tuesday cycling.
+
+247
+00:21:22.740 --> 00:21:31.299
+Studio has facts of its own and relationships of its own, since sessions happen there and equipment lives there.
+
+248
+00:21:31.299 --> 00:21:37.184
+Booking ties one member to one session and has its own status and life cycle.
+
+249
+00:21:37.184 --> 00:21:46.431
+And Instructor makes the list because Pulse stores facts about instructors and links each one to the sessions they teach.
+
+250
+00:21:46.431 --> 00:21:48.800
+Six classes, from one use case.
+
+251
+00:21:48.800 --> 00:21:55.448
+Notice that every one passed the tests, and none was chosen only because it was a noun.
+
+252
+00:21:55.448 --> 00:21:56.774
+Now fill the boxes.
+
+253
+00:21:56.774 --> 00:22:02.704
+Tier and status go into Membership, because each is a single fact about a membership.
+
+254
+00:22:02.704 --> 00:22:06.331
+Topic, start time and capacity go into ClassSession.
+
+255
+00:22:06.331 --> 00:22:11.145
+Status goes into Booking, and the member's email address into Member.
+
+256
+00:22:11.145 --> 00:22:12.191
+Then the verbs.
+
+257
+00:22:12.191 --> 00:22:17.214
+The description says the system checks, creates, confirms and waitlists.
+
+258
+00:22:17.214 --> 00:22:19.028
+Ask who has the knowledge.
+
+259
+00:22:19.028 --> 00:22:27.748
+The session checks its own capacity, because it knows its capacity and its bookings, so check capacity lands on ClassSession.
+
+260
+00:22:27.748 --> 00:22:31.306
+Creating a booking is a service the session offers.
+
+261
+00:22:31.306 --> 00:22:37.794
+It checks capacity first and then records the booking, so add booking is also ClassSession's.
+
+262
+00:22:37.794 --> 00:22:44.840
+A booking confirms itself and waitlists itself, because each is a change to the booking's own status.
+
+263
+00:22:44.840 --> 00:22:47.421
+So Booking gets confirm and waitlist.
+
+264
+00:22:47.421 --> 00:22:55.862
+Two of the verbs we have not used, selects and sends, deserve their own moment, because they are the ones that tempt you.
+
+265
+00:22:55.862 --> 00:23:01.683
+Setting things aside is half of the skill, so look at what we dropped and why.
+
+266
+00:23:01.683 --> 00:23:04.892
+Selects is the member's step on the screen.
+
+267
+00:23:04.892 --> 00:23:09.892
+It describes the dialogue, not a service offered by a domain class.
+
+268
+00:23:09.892 --> 00:23:20.265
+Sends is machinery around the model, and no business class owns it, unless a requirement says the system must store every message it sends.
+
+269
+00:23:20.265 --> 00:23:23.772
+Then a Notification class would earn its place.
+
+270
+00:23:23.772 --> 00:23:29.220
+System is the whole thing being modeled, not one of the things inside it.
+
+271
+00:23:29.220 --> 00:23:39.593
+Schedule is simply the ClassSession objects linked to a studio, and the association already says that, so a separate class would repeat it.
+
+272
+00:23:39.593 --> 00:23:45.414
+Confirmed and Waitlisted are values the status attribute can hold, not things.
+
+273
+00:23:45.414 --> 00:23:48.847
+And confirmation is an output the member sees.
+
+274
+00:23:48.847 --> 00:23:53.697
+If Pulse had to keep every confirmation, it would become a class.
+
+275
+00:23:53.697 --> 00:23:58.847
+Each of these has a reason that you can say out loud in one sentence.
+
+276
+00:23:58.847 --> 00:24:00.414
+That is the standard.
+
+277
+00:24:00.414 --> 00:24:04.349
+One phrase is a genuine judgment call, the waitlist.
+
+278
+00:24:04.349 --> 00:24:06.695
+In our model it is not a class.
+
+279
+00:24:06.695 --> 00:24:13.355
+It is the set of bookings whose status is Waitlisted, ordered by when they were created.
+
+280
+00:24:13.355 --> 00:24:18.048
+A waitlist has no facts of its own that a booking cannot hold.
+
+281
+00:24:18.048 --> 00:24:22.134
+But a WaitlistEntry class is a defensible alternative.
+
+282
+00:24:22.134 --> 00:24:33.411
+Suppose Pulse wanted to record when a member joined the waitlist, which spot number they hold, and when they were offered a seat and by what channel.
+
+283
+00:24:33.411 --> 00:24:37.044
+Those are facts about the waitlist entry itself.
+
+284
+00:24:37.044 --> 00:24:41.206
+If those requirements appeared, I would change my mind.
+
+285
+00:24:41.206 --> 00:24:45.672
+This is exactly what a good analyst does with a close call.
+
+286
+00:24:45.672 --> 00:24:51.650
+State the decision, state the reason, and state what new fact would reverse it.
+
+287
+00:24:51.650 --> 00:24:55.813
+Then the stakeholder can see the question that matters.
+
+288
+00:24:55.813 --> 00:25:04.138
+And if you wrote the opposite choice on your own diagram with a reason, a reviewer would give you full credit.
+
+289
+00:25:04.138 --> 00:25:08.393
+Try it yourself in the class finder widget on this page.
+
+290
+00:25:08.393 --> 00:25:13.180
+On the left is the same Book a Class text, with dotted phrases.
+
+291
+00:25:13.180 --> 00:25:16.067
+Pick a phrase, then decide what it is.
+
+292
+00:25:16.067 --> 00:25:19.182
+Class, attribute, operation or set aside.
+
+293
+00:25:19.182 --> 00:25:24.957
+If you pick attribute or operation, you also choose the class it belongs to.
+
+294
+00:25:24.957 --> 00:25:39.773
+A correct choice grows the diagram on the right, first with boxes, then with typed attributes and operations, and then with the associations that become possible once both of their classes exist.
+
+295
+00:25:39.773 --> 00:25:46.384
+A wrong choice gets a hint, not the answer, because the point is to practice the tests.
+
+296
+00:25:46.384 --> 00:25:50.791
+A Show the answer button is always there if you are stuck.
+
+297
+00:25:50.791 --> 00:25:56.489
+Repeated phrases are linked, so deciding member once decides it everywhere.
+
+298
+00:25:56.489 --> 00:26:02.112
+When you finish, the widget reports how many you got right the first time.
+
+299
+00:26:02.112 --> 00:26:05.379
+Try to beat your own score on a second run.
+
+300
+00:26:05.379 --> 00:26:06.885
+Now the honest limit.
+
+301
+00:26:06.885 --> 00:26:09.609
+Count what the widget did not produce.
+
+302
+00:26:09.609 --> 00:26:15.847
+Equipment, MaintenanceRecord, StaffMember, PersonalTrainer and PersonalTrainingSession.
+
+303
+00:26:15.847 --> 00:26:21.654
+None of them appears in Book a Class, because booking a class never touches them.
+
+304
+00:26:21.654 --> 00:26:28.824
+Textual analysis is only as complete as the descriptions you feed it, and it inherits their wording.
+
+305
+00:26:28.824 --> 00:26:31.764
+A vague description yields vague classes.
+
+306
+00:26:31.764 --> 00:26:38.001
+Two analysts who word the same use case differently will find slightly different nouns.
+
+307
+00:26:38.001 --> 00:26:41.443
+And a flow that omits something simply hides it.
+
+308
+00:26:41.443 --> 00:26:48.828
+So you read every use case, not one, and you add a second technique to find what the text does not say.
+
+309
+00:26:48.828 --> 00:26:57.001
+If your class model came only from the one description you analyzed first, treat it as a draft with obvious holes.
+
+310
+00:26:57.001 --> 00:26:58.578
+That is not a failure.
+
+311
+00:26:58.578 --> 00:27:03.310
+It is the normal condition of the model at this point in the work.
+
+312
+00:27:03.310 --> 00:27:04.157
+Quick recap.
+
+313
+00:27:04.157 --> 00:27:08.887
+Nouns suggest classes and attributes, and verbs suggest operations.
+
+314
+00:27:08.887 --> 00:27:15.804
+Triage every candidate with the tests, and give a one-sentence reason for each item you set aside.
+
+315
+00:27:15.804 --> 00:27:21.169
+A close call needs a decision, a reason, and the fact that would reverse it.
+
+316
+00:27:21.169 --> 00:27:27.310
+And one description is never enough, because it only mentions what its own flow needed.
+
+317
+00:27:27.310 --> 00:27:32.656
+Brainstorming gathers candidate classes from people instead of from text.
+
+318
+00:27:32.656 --> 00:27:42.103
+A small group, made of analysts and stakeholders, sits around a board and calls out anything the system might need to know about.
+
+319
+00:27:42.103 --> 00:27:47.889
+The rules are the usual ones, and they work because they protect fragile ideas.
+
+320
+00:27:47.889 --> 00:27:49.427
+Quantity comes first.
+
+321
+00:27:49.427 --> 00:27:51.990
+Nobody criticizes during the round.
+
+322
+00:27:51.990 --> 00:27:58.654
+Odd ideas are welcome, because an odd idea is often a real thing that no one has named yet.
+
+323
+00:27:58.654 --> 00:28:02.096
+And you filter only after the list is complete.
+
+324
+00:28:02.096 --> 00:28:07.442
+Then you filter the same way as in textual analysis, with the same tests.
+
+325
+00:28:07.442 --> 00:28:12.202
+What you gain is access to knowledge that was never written down.
+
+326
+00:28:12.202 --> 00:28:16.450
+A use-case description records what the author thought of.
+
+327
+00:28:16.450 --> 00:28:20.404
+A brainstorm records what the people in the room know.
+
+328
+00:28:20.404 --> 00:28:26.483
+That is why the list of people matters more than the cleverness of the facilitator.
+
+329
+00:28:26.483 --> 00:28:29.626
+Here is a brainstorm at the Riverside studio.
+
+330
+00:28:29.626 --> 00:28:33.118
+First, only front-desk associates are in the room.
+
+331
+00:28:33.118 --> 00:28:37.798
+The board fills with member, booking, class, waitlist and check-in.
+
+332
+00:28:37.798 --> 00:28:40.313
+Now invite an equipment coordinator.
+
+333
+00:28:40.313 --> 00:28:49.603
+The board suddenly gains treadmill, bike, binder, repair, warranty and broken, and the coordinator adds a few that surprise everyone.
+
+334
+00:28:49.603 --> 00:28:50.371
+Now filter.
+
+335
+00:28:50.371 --> 00:28:59.521
+Treadmills and bikes and racks are all kinds of equipment, with a condition, a purchase date and a studio, so Equipment is a class.
+
+336
+00:28:59.521 --> 00:29:09.510
+A repair is something that happens to a particular piece of equipment, more than once, with a description, a date reported and a date resolved.
+
+337
+00:29:09.510 --> 00:29:12.234
+That is a class too, MaintenanceRecord.
+
+338
+00:29:12.234 --> 00:29:17.402
+The binder is the old paper system, not a thing the new system must model.
+
+339
+00:29:17.402 --> 00:29:26.483
+Those two classes are two that no booking description would ever mention, and a meeting about booking would never have found them.
+
+340
+00:29:26.483 --> 00:29:27.993
+What about warranty?
+
+341
+00:29:27.993 --> 00:29:36.604
+It looks like an attribute of Equipment, a warranty end date, and in this project that is the safest first answer.
+
+342
+00:29:36.604 --> 00:29:44.459
+The case packet says corporate wants to know what is under warranty, which is exactly one date per item.
+
+343
+00:29:44.459 --> 00:29:54.051
+But suppose the coordinators say they also need the vendor, the contract number, the renewal terms and a list of covered parts.
+
+344
+00:29:54.051 --> 00:30:01.302
+Now the warranty has facts of its own and it relates to other things, and it grows into a class.
+
+345
+00:30:01.302 --> 00:30:07.420
+You will not know until you ask, and the brainstorm is where the question arises.
+
+346
+00:30:07.420 --> 00:30:09.308
+One more practical point.
+
+347
+00:30:09.308 --> 00:30:14.746
+The group should record the rejected ideas as well, with a brief reason.
+
+348
+00:30:14.746 --> 00:30:24.414
+When a stakeholder later asks why lockers are not in the model, you can answer in one sentence instead of reopening the meeting.
+
+349
+00:30:24.414 --> 00:30:25.344
+Now patterns.
+
+350
+00:30:25.344 --> 00:30:29.992
+A pattern is a reusable solution to a commonly occurring problem.
+
+351
+00:30:29.992 --> 00:30:38.932
+At the analysis level it is usually a small cluster of collaborating classes that shows up again and again across businesses.
+
+352
+00:30:38.932 --> 00:30:40.935
+Here is one you already own.
+
+353
+00:30:40.935 --> 00:30:43.080
+Call it the reservation shape.
+
+354
+00:30:43.080 --> 00:30:50.304
+There is a person, a limited, time-bound resource, and a record that links them and carries a status.
+
+355
+00:30:50.304 --> 00:30:53.379
+Hotels have guests, rooms and reservations.
+
+356
+00:30:53.379 --> 00:30:56.669
+Airlines have passengers, flights and tickets.
+
+357
+00:30:56.669 --> 00:31:00.031
+Pulse has members, class sessions and bookings.
+
+358
+00:31:00.031 --> 00:31:03.535
+Seeing the same shape tells you something useful.
+
+359
+00:31:03.535 --> 00:31:13.190
+The linking record is a class of its own, with its own status and life cycle, and that is where waitlisting and cancellation will live.
+
+360
+00:31:13.190 --> 00:31:15.479
+A pattern is not a magic answer.
+
+361
+00:31:15.479 --> 00:31:22.345
+It is a prompt that says, this problem has been solved before, so ask whether the solution fits.
+
+362
+00:31:22.345 --> 00:31:26.112
+A second familiar shape is a thing and its history.
+
+363
+00:31:26.112 --> 00:31:31.505
+An item that persists over time, and a log of events that happened to it.
+
+364
+00:31:31.505 --> 00:31:34.977
+Equipment and MaintenanceRecord fit that shape.
+
+365
+00:31:34.977 --> 00:31:45.171
+The record is appended each time a fault is reported or a repair is finished, and the equipment itself carries only its current condition.
+
+366
+00:31:45.171 --> 00:31:48.865
+The pattern also nudges you toward good questions.
+
+367
+00:31:48.865 --> 00:31:53.962
+Should a record ever be edited or deleted, or is history append only?
+
+368
+00:31:53.962 --> 00:32:04.600
+In the Pulse model the answer is append only, because the corporate team wants to see downtime over time, and rewriting a record would erase it.
+
+369
+00:32:04.600 --> 00:32:07.924
+Shapes like this one appear far outside gyms.
+
+370
+00:32:07.924 --> 00:32:10.140
+A vehicle has service records.
+
+371
+00:32:10.140 --> 00:32:12.209
+A patient has chart entries.
+
+372
+00:32:12.209 --> 00:32:19.448
+Recognizing the shape does not tell you the final answer, but it tells you which questions to ask.
+
+373
+00:32:19.448 --> 00:32:30.295
+Catalogs of published analysis patterns exist, and later in the course you will meet design patterns, which sit at the level of code structure.
+
+374
+00:32:30.295 --> 00:32:34.315
+For now, treat a pattern as a prompt, not a template.
+
+375
+00:32:34.315 --> 00:32:39.170
+Ask whether your domain fits the shape, then adjust to the case.
+
+376
+00:32:39.170 --> 00:32:45.617
+A pattern that is copied without checking the facts is as risky as an unchecked noun.
+
+377
+00:32:45.617 --> 00:32:56.616
+For example, the reservation shape works for Pulse bookings, but Pulse also has a waitlist and a check-in step that a hotel reservation does not.
+
+378
+00:32:56.616 --> 00:32:59.953
+The pattern got you the right three classes.
+
+379
+00:32:59.953 --> 00:33:04.808
+It did not tell you everything about the life of the middle one.
+
+380
+00:33:04.808 --> 00:33:10.345
+That part came from the case, from the use cases, and from asking people.
+
+381
+00:33:10.345 --> 00:33:14.915
+Now combine the three techniques, and then run cross-checks.
+
+382
+00:33:14.915 --> 00:33:23.064
+First, read the glossary from the requirements definition, because every defined term there is a candidate.
+
+383
+00:33:23.064 --> 00:33:28.396
+Second, reread every use case, not only the handful you wrote in full.
+
+384
+00:33:28.396 --> 00:33:36.013
+Third, ask of each class which use case needs it, and ask of each use case which classes it touches.
+
+385
+00:33:36.013 --> 00:33:44.086
+A class that no use case needs is probably gold plating, an extra that someone liked but nobody asked for.
+
+386
+00:33:44.086 --> 00:33:51.322
+A use case that touches no class has no data to work on, and probably it has been scoped badly.
+
+387
+00:33:51.322 --> 00:34:00.309
+This cross-check works in both directions, and it is the habit that turns a list of nouns into a model you can defend.
+
+388
+00:34:00.309 --> 00:34:05.793
+Lecture six B practices it on a class diagram that has deliberate flaws.
+
+389
+00:34:05.793 --> 00:34:06.680
+Quick recap.
+
+390
+00:34:06.680 --> 00:34:14.296
+Brainstorming draws on what people know and text omits, so the people in the room decide what you find.
+
+391
+00:34:14.296 --> 00:34:22.059
+Patterns, like the reservation shape and a thing with its history, are prompts to test against your case.
+
+392
+00:34:22.059 --> 00:34:31.448
+Then cross-check your classes against your use cases in both directions, so every class has a need and every use case has data.
+
+393
+00:34:31.448 --> 00:34:32.385
+Time to draw.
+
+394
+00:34:32.385 --> 00:34:36.346
+A class is a rectangle divided into three compartments.
+
+395
+00:34:36.346 --> 00:34:42.324
+The top one holds the class name, which is a singular noun with an initial capital.
+
+396
+00:34:42.324 --> 00:34:43.909
+Booking, not Bookings.
+
+397
+00:34:43.909 --> 00:34:51.687
+And certainly not BookClass, because that is an action, and actions are use cases or operations, not things.
+
+398
+00:34:51.687 --> 00:34:55.865
+The middle compartment lists the attributes, one per line.
+
+399
+00:34:55.865 --> 00:34:59.178
+The bottom lists the operations, one per line.
+
+400
+00:34:59.178 --> 00:35:01.987
+Only the name compartment is mandatory.
+
+401
+00:35:01.987 --> 00:35:11.278
+Overview diagrams often show names alone, so a large model fits on one page, and you will see that in the Pulse overview shortly.
+
+402
+00:35:11.278 --> 00:35:14.231
+Look at the Booking class in the diagram.
+
+403
+00:35:14.231 --> 00:35:25.323
+It has three private attributes, a booking identifier, a status and a created-at time, and four public operations, confirm, waitlist, cancel and check in.
+
+404
+00:35:25.323 --> 00:35:31.590
+That is a complete, readable class, and it took four lines of text, which is the point.
+
+405
+00:35:31.590 --> 00:35:34.759
+A good class diagram says only what matters.
+
+406
+00:35:34.759 --> 00:35:38.877
+Attributes follow a syntax you can read like a sentence.
+
+407
+00:35:38.877 --> 00:35:42.922
+Visibility, then the name, then a colon, then the type.
+
+408
+00:35:42.922 --> 00:35:50.423
+After the type you may add a multiplicity in square brackets and a default value after an equals sign.
+
+409
+00:35:50.423 --> 00:35:58.586
+Only the name is required, but in this course give the type, because assignment four asks for typed attributes.
+
+410
+00:35:58.586 --> 00:36:02.925
+So a Booking's status is written minus status colon String.
+
+411
+00:36:02.925 --> 00:36:14.839
+A member who may have several phone numbers could show phone numbers colon String with zero to many in brackets, which says the attribute holds a list of strings.
+
+412
+00:36:14.839 --> 00:36:24.032
+A derived attribute gets a slash before its name, as in available seats colon Integer, which tells the reader it is computed.
+
+413
+00:36:24.032 --> 00:36:30.136
+Keep the names in lower camel case, with each new word capitalized after the first.
+
+414
+00:36:30.136 --> 00:36:40.138
+It is the convention most of the programming languages you may use will expect, and it keeps your diagram consistent from top to bottom.
+
+415
+00:36:40.138 --> 00:36:42.696
+Operations follow a parallel syntax.
+
+416
+00:36:42.696 --> 00:36:50.088
+Visibility, then the name, then parentheses that carry the parameters, then a colon and the return type.
+
+417
+00:36:50.088 --> 00:37:00.108
+Plus check capacity, empty parentheses, colon Boolean, says that any class may ask a session whether it has room and gets back true or false.
+
+418
+00:37:00.108 --> 00:37:10.769
+Plus add booking, with a member as its parameter, colon Booking, says that you hand the session a member and it gives you back the booking it created.
+
+419
+00:37:10.769 --> 00:37:14.465
+You do not have to show every parameter in analysis.
+
+420
+00:37:14.465 --> 00:37:22.353
+A bare name with empty parentheses is acceptable, and often better, when the exact data is still being decided.
+
+421
+00:37:22.353 --> 00:37:26.049
+Add detail when it clarifies a rule, and not before.
+
+422
+00:37:26.049 --> 00:37:28.110
+Remember the earlier warning.
+
+423
+00:37:28.110 --> 00:37:35.004
+List operations that carry business meaning, and skip the access routines and the screen actions.
+
+424
+00:37:35.004 --> 00:37:43.034
+If an operation has no obvious owner among your classes, that is a signal worth investigating rather than hiding.
+
+425
+00:37:43.034 --> 00:37:48.455
+Visibility is the notation for the encapsulation decision from earlier.
+
+426
+00:37:48.455 --> 00:37:50.210
+There are four markers.
+
+427
+00:37:50.210 --> 00:37:53.875
+Plus is public, so any class may use the member.
+
+428
+00:37:53.875 --> 00:37:58.761
+Minus is private, so only the class that declares it may use it.
+
+429
+00:37:58.761 --> 00:38:03.494
+Hash is protected, so the class and its subclasses may use it.
+
+430
+00:38:03.494 --> 00:38:08.379
+And tilde is package, so classes in the same package may use it.
+
+431
+00:38:08.379 --> 00:38:11.662
+Watch what a reader learns from one symbol.
+
+432
+00:38:11.662 --> 00:38:20.976
+Seeing a minus on status tells you that the only way to change a Booking's status is through the Booking's own operations.
+
+433
+00:38:20.976 --> 00:38:26.472
+Seeing a plus on confirm says other classes are allowed to ask for that.
+
+434
+00:38:26.472 --> 00:38:30.442
+That is a design decision recorded in one character.
+
+435
+00:38:30.442 --> 00:38:32.656
+The two ends are easy to say.
+
+436
+00:38:32.656 --> 00:38:35.328
+Public can be called from anywhere.
+
+437
+00:38:35.328 --> 00:38:38.992
+Private is reachable only inside the same class.
+
+438
+00:38:38.992 --> 00:38:48.000
+Protected and package are the two that students blur, so keep the subclass and the same package straight in your head.
+
+439
+00:38:48.000 --> 00:38:49.916
+What do people actually do?
+
+440
+00:38:49.916 --> 00:38:54.530
+The usual convention is private attributes and public operations.
+
+441
+00:38:54.530 --> 00:38:57.653
+That is the encapsulation rule made visible.
+
+442
+00:38:57.653 --> 00:39:05.531
+The Booking's status is private, so the only way to change it is through confirm, waitlist, cancel or check in.
+
+443
+00:39:05.531 --> 00:39:09.435
+Protected starts to matter once generalization appears.
+
+444
+00:39:09.435 --> 00:39:17.456
+An Instructor is a kind of StaffMember, and it may need data that the StaffMember class keeps from everyone else.
+
+445
+00:39:17.456 --> 00:39:23.347
+Package visibility is uncommon in domain models, so do not worry about it much now.
+
+446
+00:39:23.347 --> 00:39:29.380
+And analysis diagrams often omit visibility completely, adding it when design begins.
+
+447
+00:39:29.380 --> 00:39:31.367
+So how much should you show?
+
+448
+00:39:31.367 --> 00:39:39.317
+For assignment four, the graded requirements are typed attributes and operations that make sense for the domain.
+
+449
+00:39:39.317 --> 00:39:46.982
+Visibility is a nice thing to show if you can do it correctly, but a wrong plus or minus is worse than none.
+
+450
+00:39:46.982 --> 00:39:48.828
+Add it where you are sure.
+
+451
+00:39:48.828 --> 00:39:50.545
+Back to the whiteboard.
+
+452
+00:39:50.545 --> 00:39:57.641
+The six classes from Book a Class are now drawn properly, with typed attributes and operations.
+
+453
+00:39:57.641 --> 00:40:00.628
+Look at what else the notation gives us.
+
+454
+00:40:00.628 --> 00:40:06.528
+A note is a small box with a folded corner, joined to a class by a dotted line.
+
+455
+00:40:06.528 --> 00:40:10.860
+Use one to explain a decision the notation cannot express.
+
+456
+00:40:10.860 --> 00:40:26.171
+For example, a note on Booking could say that the waitlist is the set of bookings whose status is Waitlisted, and that a WaitlistEntry class would be added if joining time or position became a requirement.
+
+457
+00:40:26.171 --> 00:40:37.075
+Keep every class focused, with only the attributes and operations the business needs, and with a name that makes the reason for the class obvious.
+
+458
+00:40:37.075 --> 00:40:40.287
+And treat the diagram as a living artifact.
+
+459
+00:40:40.287 --> 00:40:42.453
+The first version is a draft.
+
+460
+00:40:42.453 --> 00:40:48.502
+You improve it every time a use case, a stakeholder or a cross-check corrects it.
+
+461
+00:40:48.502 --> 00:40:55.448
+A class diagram that never changes after the first sitting was probably never really checked.
+
+462
+00:40:55.448 --> 00:40:56.201
+Quick recap.
+
+463
+00:40:56.201 --> 00:41:02.349
+A class has three compartments, name, attributes and operations, with a singular capitalized name.
+
+464
+00:41:02.349 --> 00:41:05.674
+Attributes are written visibility, name, colon, type.
+
+465
+00:41:05.674 --> 00:41:08.497
+Operations add parentheses and a return type.
+
+466
+00:41:08.497 --> 00:41:13.076
+Plus is public, minus is private, hash is protected and tilde is package.
+
+467
+00:41:13.076 --> 00:41:16.966
+Private attributes and public operations is the usual pattern.
+
+468
+00:41:16.966 --> 00:41:19.096
+Pause the video and try this.
+
+469
+00:41:19.096 --> 00:41:28.647
+At Pulse Fitness, every class session is taught by exactly one instructor, and an instructor may teach many sessions, or none yet.
+
+470
+00:41:28.647 --> 00:41:37.536
+Write the multiplicity at both ends of the line between Instructor and ClassSession, and read it back in both directions.
+
+471
+00:41:37.536 --> 00:41:43.561
+Then say how you would handle the fact that members and sessions are many to many.
+
+472
+00:41:43.561 --> 00:41:45.103
+You have two minutes.
+
+473
+00:43:45.103 --> 00:43:47.602
+Here is the answer to the pause.
+
+474
+00:43:47.602 --> 00:43:55.099
+The number beside the Instructor end is one, and beside the ClassSession end it is zero to many.
+
+475
+00:43:55.099 --> 00:43:56.505
+Read it both ways.
+
+476
+00:43:56.505 --> 00:44:03.533
+One instructor teaches zero or more sessions, and each session has exactly one instructor.
+
+477
+00:44:03.533 --> 00:44:13.451
+If your first instinct was to reverse the numbers, you are in good company, because that is the most common slip in this topic.
+
+478
+00:44:13.451 --> 00:44:16.106
+We will fix the habit in a moment.
+
+479
+00:44:16.106 --> 00:44:18.526
+First, what is the line itself?
+
+480
+00:44:18.526 --> 00:44:20.479
+Classes alone are a list.
+
+481
+00:44:20.479 --> 00:44:23.680
+Relationships turn the list into a model.
+
+482
+00:44:23.680 --> 00:44:32.661
+The basic relationship is an association, a line that says objects of one class are linked to objects of the other.
+
+483
+00:44:32.661 --> 00:44:42.188
+It exists when something in a use case needs to travel from one object to the other, such as from a booking to its member.
+
+484
+00:44:42.188 --> 00:44:51.481
+You may name the association with a verb, like teaches, and name the roles at each end, such as instructor and session.
+
+485
+00:44:51.481 --> 00:44:57.103
+Naming is optional, but worth doing when a bare line would be ambiguous.
+
+486
+00:44:57.103 --> 00:45:04.834
+Multiplicity says how many objects at one end can be linked to a single object at the other end.
+
+487
+00:45:04.834 --> 00:45:10.310
+You write it at the end of the line, next to the class it describes.
+
+488
+00:45:10.310 --> 00:45:12.404
+The common values are few.
+
+489
+00:45:12.404 --> 00:45:14.176
+One means exactly one.
+
+490
+00:45:14.176 --> 00:45:18.202
+Each booking belongs to exactly one class session.
+
+491
+00:45:18.202 --> 00:45:26.980
+Zero to one means optional, at most one, such as a studio having a single acting manager during a hiring gap.
+
+492
+00:45:26.980 --> 00:45:28.993
+That one is illustrative.
+
+493
+00:45:28.993 --> 00:45:36.080
+Zero to many, which you may also write as a plain star, means any number including none.
+
+494
+00:45:36.080 --> 00:45:39.543
+A member may have no bookings yet, or many.
+
+495
+00:45:39.543 --> 00:45:42.039
+One to many means at least one.
+
+496
+00:45:42.039 --> 00:45:46.629
+A team-taught session would have one or more instructors.
+
+497
+00:45:46.629 --> 00:45:53.475
+And you can state a range, such as two to four, if the business has a rule like that.
+
+498
+00:45:53.475 --> 00:45:57.984
+A session might need at least two booked members to run.
+
+499
+00:45:57.984 --> 00:46:02.897
+That, too, is an illustrative rule, not from the case packet.
+
+500
+00:46:02.897 --> 00:46:08.207
+Here is the rule for reading, and I want you to treat it like a habit.
+
+501
+00:46:08.207 --> 00:46:13.974
+Start at one class and look at the number beside the other one, the far end.
+
+502
+00:46:13.974 --> 00:46:15.491
+Look at the diagram.
+
+503
+00:46:15.491 --> 00:46:20.650
+The number beside Booking says how many bookings go with one member.
+
+504
+00:46:20.650 --> 00:46:25.733
+The number beside Member says how many members go with one booking.
+
+505
+00:46:25.733 --> 00:46:36.659
+So with one at Member and zero to many at Booking, we read one member has zero or more bookings, and each booking belongs to exactly one member.
+
+506
+00:46:36.659 --> 00:46:38.252
+Now swap the numbers.
+
+507
+00:46:38.252 --> 00:46:45.460
+The diagram says each booking belongs to many members, and each member has exactly one booking.
+
+508
+00:46:45.460 --> 00:46:52.819
+That is nonsense for a gym, but the line looks identical, so you would not notice from the shape.
+
+509
+00:46:52.819 --> 00:46:55.323
+Only reading it aloud catches it.
+
+510
+00:46:55.323 --> 00:47:05.565
+Assignment four takes points off any pair of multiplicities that contradicts itself, and lab two checks multiplicity tokens by program.
+
+511
+00:47:05.565 --> 00:47:10.345
+So read every association in both directions before you submit.
+
+512
+00:47:10.345 --> 00:47:12.878
+Multiplicity does more than count.
+
+513
+00:47:12.878 --> 00:47:14.814
+It records business rules.
+
+514
+00:47:14.814 --> 00:47:23.083
+Put a one beside Studio on the line to ClassSession, and you have said a session cannot exist without a studio.
+
+515
+00:47:23.083 --> 00:47:29.564
+Put a one beside Instructor, and you have said each session has exactly one instructor.
+
+516
+00:47:29.564 --> 00:47:33.288
+That is a modeling decision, not a fact of nature.
+
+517
+00:47:33.288 --> 00:47:44.835
+If Pulse allows co-teaching or last-minute substitutes, the number becomes one or more, or the model needs a second role, and you should ask a stakeholder.
+
+518
+00:47:44.835 --> 00:47:50.720
+Or consider Member to Membership, which our model draws as one to zero or more.
+
+519
+00:47:50.720 --> 00:47:51.390
+Why zero?
+
+520
+00:47:51.390 --> 00:47:56.977
+A lapsed member has no active membership, and the past ones form a history.
+
+521
+00:47:56.977 --> 00:48:02.638
+If the sponsor says only the current membership matters, the number changes.
+
+522
+00:48:02.638 --> 00:48:07.034
+Every number on your diagram is a claim about the business.
+
+523
+00:48:07.034 --> 00:48:14.483
+When you cannot back one up, write the doubt on a note and carry it to the next stakeholder meeting.
+
+524
+00:48:14.483 --> 00:48:16.733
+Now to the last pause question.
+
+525
+00:48:16.733 --> 00:48:19.492
+Members and sessions are many to many.
+
+526
+00:48:19.492 --> 00:48:24.065
+A member books many sessions, and a session holds many members.
+
+527
+00:48:24.065 --> 00:48:34.664
+A bare many-to-many line has nowhere to put facts about one particular booking, such as when it was made or whether it is Confirmed or Waitlisted.
+
+528
+00:48:34.664 --> 00:48:38.149
+The solution is to make the link itself a class.
+
+529
+00:48:38.149 --> 00:48:45.989
+Booking sits between Member and ClassSession, and splits the many-to-many into two one-to-many associations.
+
+530
+00:48:45.989 --> 00:48:48.675
+One member has zero or more bookings.
+
+531
+00:48:48.675 --> 00:48:51.434
+One session has zero or more bookings.
+
+532
+00:48:51.434 --> 00:49:03.557
+UML also offers an association class, a class attached to an association line, and many analysts simply promote the link to a full class when it has a life of its own.
+
+533
+00:49:03.557 --> 00:49:09.074
+Pulse's Booking does, with its status, its creation time and its operations.
+
+534
+00:49:09.074 --> 00:49:16.552
+This is the reservation pattern from earlier, and now you can see why recognizing a pattern saves time.
+
+535
+00:49:16.552 --> 00:49:20.308
+Three other relationships appear in the Pulse model.
+
+536
+00:49:20.308 --> 00:49:28.470
+Today I only introduce them, because lecture six B teaches how to choose among them and how to defend the choice.
+
+537
+00:49:28.470 --> 00:49:34.971
+Aggregation is a whole and part association, drawn with a hollow diamond at the whole end.
+
+538
+00:49:34.971 --> 00:49:37.572
+Studio and Equipment is our example.
+
+539
+00:49:37.572 --> 00:49:46.529
+Composition is a stronger whole and part relationship, drawn with a filled diamond, where the part cannot outlive the whole.
+
+540
+00:49:46.529 --> 00:49:55.052
+And generalization is an is-a relationship, drawn as a line with a hollow triangle pointing at the more general class.
+
+541
+00:49:55.052 --> 00:49:59.530
+Instructor and PersonalTrainer are each a kind of StaffMember.
+
+542
+00:49:59.530 --> 00:50:00.975
+One warning for now.
+
+543
+00:50:00.975 --> 00:50:03.576
+Do not use these to mean related to.
+
+544
+00:50:03.576 --> 00:50:06.104
+A plain association is the default.
+
+545
+00:50:06.104 --> 00:50:14.483
+Reach for a special relationship only when you can justify it with a reason you could say out loud to a stakeholder.
+
+546
+00:50:14.483 --> 00:50:15.363
+Quick recap.
+
+547
+00:50:15.363 --> 00:50:21.307
+An association is a line that exists because a use case needs to travel along it.
+
+548
+00:50:21.307 --> 00:50:29.451
+Read multiplicity from the far end and in both directions, and treat each number as a claim about the business.
+
+549
+00:50:29.451 --> 00:50:32.753
+Split many to many with a class for the link.
+
+550
+00:50:32.753 --> 00:50:39.724
+Aggregation, composition and generalization are introduced here and developed in lecture six B.
+
+551
+00:50:39.724 --> 00:50:45.584
+Let's pull everything together on the Pulse Fitness whiteboard, one round at a time.
+
+552
+00:50:45.584 --> 00:50:50.187
+Round one is textual analysis of Book a Class, which you just did.
+
+553
+00:50:50.187 --> 00:50:59.744
+It gave us six classes, Member, Membership, ClassSession, Studio, Booking and Instructor, and it gave us typed attributes and operations.
+
+554
+00:50:59.744 --> 00:51:02.115
+It also gave us five associations.
+
+555
+00:51:02.115 --> 00:51:03.232
+Read each aloud.
+
+556
+00:51:03.232 --> 00:51:09.161
+One member has zero or more bookings, and each booking belongs to exactly one member.
+
+557
+00:51:09.161 --> 00:51:14.950
+One class session holds zero or more bookings, and each booking is for one session.
+
+558
+00:51:14.950 --> 00:51:20.042
+One studio runs zero or more sessions, and each session is at one studio.
+
+559
+00:51:20.042 --> 00:51:25.762
+One instructor teaches zero or more sessions, and each session has one instructor.
+
+560
+00:51:25.762 --> 00:51:31.552
+One member has zero or more memberships, and each membership belongs to one member.
+
+561
+00:51:31.552 --> 00:51:38.388
+That last line carries a decision to confirm, the history of past memberships, which we discussed.
+
+562
+00:51:38.388 --> 00:51:46.759
+Everything we set aside, confirmation, schedule, system and the status values, stays set aside, with its reason on file.
+
+563
+00:51:46.759 --> 00:51:53.299
+Round two is textual analysis of a second use case, Schedule a Personal Training Session.
+
+564
+00:51:53.299 --> 00:51:57.782
+Reading it, we find a trainer, one member, and a booked time.
+
+565
+00:51:57.782 --> 00:52:06.013
+That is a one-to-one session, and it is not a ClassSession, because it has a single member and a single trainer.
+
+566
+00:52:06.013 --> 00:52:13.583
+So two classes arrive that round one could not have found, PersonalTrainer and PersonalTrainingSession.
+
+567
+00:52:13.583 --> 00:52:16.816
+A good reviewer will push on the second one.
+
+568
+00:52:16.816 --> 00:52:20.564
+Is it really a ClassSession with a capacity of one?
+
+569
+00:52:20.564 --> 00:52:23.945
+The model keeps them separate for two reasons.
+
+570
+00:52:23.945 --> 00:52:31.882
+Personal training has its own rules, and its link to a trainer differs from a class's link to an instructor.
+
+571
+00:52:31.882 --> 00:52:35.703
+Also, the word session was hiding a real difference.
+
+572
+00:52:35.703 --> 00:52:37.247
+Notice what happened.
+
+573
+00:52:37.247 --> 00:52:40.774
+The shared word almost made us merge two things.
+
+574
+00:52:40.774 --> 00:52:44.596
+Careful reading and a stated reason kept them apart.
+
+575
+00:52:44.596 --> 00:52:51.724
+One member has zero or more personal training sessions, and one trainer has zero or more as well.
+
+576
+00:52:51.724 --> 00:53:00.957
+Round three is the brainstorm with the equipment coordinators, and it brings in the classes that no booking description mentions.
+
+577
+00:53:00.957 --> 00:53:11.549
+Equipment, with an identifier, a name, a status and a purchase date, and MaintenanceRecord, with a description, a time reported and a time resolved.
+
+578
+00:53:11.549 --> 00:53:25.720
+The case packet says each studio has about thirty-five major pieces of equipment, so one studio has zero or more pieces of equipment, and one piece of equipment has zero or more maintenance records.
+
+579
+00:53:25.720 --> 00:53:36.312
+The line from Studio to Equipment carries a hollow diamond, because equipment is administratively tied to a studio, and we call that an aggregation.
+
+580
+00:53:36.312 --> 00:53:43.898
+Why it gets the diamond and not a plain line is exactly the lecture six B question, so hold it until then.
+
+581
+00:53:43.898 --> 00:53:50.483
+The record class is append only, which is why it has no operations of its own beyond access.
+
+582
+00:53:50.483 --> 00:53:53.245
+Round four is a pattern, not a use case.
+
+583
+00:53:53.245 --> 00:54:01.599
+Put Instructor and PersonalTrainer side by side and you notice they share a name, contact details and an employment type.
+
+584
+00:54:01.599 --> 00:54:12.992
+Pulling the shared part up into a superclass gives us the eleventh class, StaffMember, and a generalization, drawn with a hollow triangle pointing at the superclass.
+
+585
+00:54:12.992 --> 00:54:16.582
+Instructor then adds certifications and teach class.
+
+586
+00:54:16.582 --> 00:54:20.241
+PersonalTrainer adds an hourly rate and book session.
+
+587
+00:54:20.241 --> 00:54:21.277
+But be careful.
+
+588
+00:54:21.277 --> 00:54:25.972
+The reason this works is not that two classes share some attributes.
+
+589
+00:54:25.972 --> 00:54:29.493
+Plenty of unrelated classes share a name attribute.
+
+590
+00:54:29.493 --> 00:54:37.157
+It works because each really is a kind of staff member, and could stand in anywhere a staff member is expected.
+
+591
+00:54:37.157 --> 00:54:44.960
+Lecture six B develops that test in depth, and assignment four's generalization needs exactly that justification.
+
+592
+00:54:44.960 --> 00:54:50.069
+For today, notice how a pattern found a class that no use case introduced.
+
+593
+00:54:50.069 --> 00:54:54.919
+Here is the finished overview, with compartments hidden so everything fits.
+
+594
+00:54:54.919 --> 00:54:57.312
+Eleven classes and nine associations.
+
+595
+00:54:57.312 --> 00:55:02.809
+Member sits at the top with lines to Membership, Booking and PersonalTrainingSession.
+
+596
+00:55:02.809 --> 00:55:06.237
+ClassSession links to Booking, Studio and Instructor.
+
+597
+00:55:06.237 --> 00:55:11.604
+Studio links to Equipment by aggregation, and Equipment links to MaintenanceRecord.
+
+598
+00:55:11.604 --> 00:55:14.773
+PersonalTrainer links to PersonalTrainingSession.
+
+599
+00:55:14.773 --> 00:55:18.847
+And Instructor and PersonalTrainer each generalize StaffMember.
+
+600
+00:55:18.847 --> 00:55:24.603
+Every association is one to zero or more, and every one reads cleanly in both directions.
+
+601
+00:55:24.603 --> 00:55:26.090
+One last honest detail.
+
+602
+00:55:26.090 --> 00:55:31.070
+The status attributes are typed as String for now, and that is a placeholder.
+
+603
+00:55:31.070 --> 00:55:38.119
+The state machine in week seven will say exactly which values are legal and how a booking moves between them.
+
+604
+00:55:38.119 --> 00:55:41.417
+The class diagram says that a booking has a status.
+
+605
+00:55:41.417 --> 00:55:45.103
+The state machine says what it can be and how it changes.
+
+606
+00:55:45.103 --> 00:55:48.396
+How does this connect to your work this week?
+
+607
+00:55:48.396 --> 00:55:59.080
+Assignment four asks you to build your own diagram from your own assignment three descriptions, so what we did here is the method, not the answer.
+
+608
+00:55:59.080 --> 00:56:04.203
+The model we built is one good answer, and student diagrams will vary.
+
+609
+00:56:04.203 --> 00:56:16.716
+Lab two asks you to write a checker that finds malformed multiplicity tokens, a generalization that loops back on itself, and aggregations whose whole side is many valued.
+
+610
+00:56:16.716 --> 00:56:21.985
+Each of those is the kind of defect you just learned to spot by reading.
+
+611
+00:56:21.985 --> 00:56:28.132
+For tonight, take your assignment three descriptions, a highlighter and two colours.
+
+612
+00:56:28.132 --> 00:56:32.010
+Underline nouns in one colour and verbs in the other.
+
+613
+00:56:32.010 --> 00:56:38.084
+Triage them with the tests, give every discard a reason, and write down the doubts.
+
+614
+00:56:38.084 --> 00:56:42.621
+You will find that half the diagram is already there, waiting.
+
+615
+00:56:42.621 --> 00:56:45.096
+Let's finish with five mistakes.
+
+616
+00:56:45.096 --> 00:56:48.654
+Number one is turning every noun into a class.
+
+617
+00:56:48.654 --> 00:56:57.086
+Email address, schedule, confirmation and system all appeared in the Book a Class text, and none earns a box.
+
+618
+00:56:57.086 --> 00:56:58.169
+Run the tests.
+
+619
+00:56:58.169 --> 00:57:05.827
+Does it have facts of its own, does it relate to other things, does the system need to remember it?
+
+620
+00:57:05.827 --> 00:57:12.247
+If not, it is an attribute or it is set aside, and you can say why in one sentence.
+
+621
+00:57:12.247 --> 00:57:22.690
+Number two is writing an attribute that points at another class, like member identifier inside Booking, and then also drawing the line.
+
+622
+00:57:22.690 --> 00:57:24.315
+The line is the link.
+
+623
+00:57:24.315 --> 00:57:31.818
+Storing the pointer as an attribute is database thinking, and it belongs to design, not analysis.
+
+624
+00:57:31.818 --> 00:57:39.786
+Both mistakes come from the same instinct, which is to put something in the model because it is nearby.
+
+625
+00:57:39.786 --> 00:57:43.034
+Put it in only when the business needs it.
+
+626
+00:57:43.034 --> 00:57:52.039
+Number three is reading or writing multiplicity from the wrong end, so the diagram says each booking belongs to many members.
+
+627
+00:57:52.039 --> 00:57:54.920
+The shape of the line will not warn you.
+
+628
+00:57:54.920 --> 00:58:01.043
+Read every association aloud in both directions, and put the sentences in your notes.
+
+629
+00:58:01.043 --> 00:58:07.598
+Number four is filling the operations compartment with getters, setters and screen actions.
+
+630
+00:58:07.598 --> 00:58:14.153
+Get status, set status and click book make the class look busy and tell the reader nothing.
+
+631
+00:58:14.153 --> 00:58:21.069
+List the domain operations, confirm, cancel, check capacity, and let access routines be assumed.
+
+632
+00:58:21.069 --> 00:58:26.327
+If you cannot think of a business operation for a class, that is allowed.
+
+633
+00:58:26.327 --> 00:58:32.594
+MaintenanceRecord in the Pulse model has none beyond access, because it is append only.
+
+634
+00:58:32.594 --> 00:58:35.548
+A class with no operations is not a flaw.
+
+635
+00:58:35.548 --> 00:58:38.069
+A class with no reason to exist is.
+
+636
+00:58:38.069 --> 00:58:44.512
+Number five is naming a class after an action or a use case, or using plural names.
+
+637
+00:58:44.512 --> 00:58:50.333
+Book class, booking process and Bookings are all wrong for the same reason.
+
+638
+00:58:50.333 --> 00:58:58.095
+A class names a kind of thing, singular and capitalized, which the business keeps information about.
+
+639
+00:58:58.095 --> 00:59:04.693
+Booking is the thing, and the actions go in operations or live in the use-case model.
+
+640
+00:59:04.693 --> 00:59:12.455
+If you name a class after an action, you will usually find it has no attributes, which is your clue.
+
+641
+00:59:12.455 --> 00:59:14.163
+Look back at all five.
+
+642
+00:59:14.163 --> 00:59:17.346
+Each is a failure of the same few habits.
+
+643
+00:59:17.346 --> 00:59:18.898
+Test before you box.
+
+644
+00:59:18.898 --> 00:59:21.537
+Draw only what the business needs.
+
+645
+00:59:21.537 --> 00:59:25.108
+Read what you drew, aloud, in both directions.
+
+646
+00:59:25.108 --> 00:59:34.345
+Do those three things and your first class diagram will already look like the work of someone who has done this before.
+
+647
+00:59:34.345 --> 00:59:35.899
+Let's pull it together.
+
+648
+00:59:35.899 --> 00:59:40.833
+A structural model shows what a system is made of, not what happens when.
+
+649
+00:59:40.833 --> 00:59:44.618
+An object is one particular thing with its own identity.
+
+650
+00:59:44.618 --> 00:59:57.459
+A class is the description shared by every object of that kind, with typed attributes that hold single facts and operations that name services, and those operations become methods in design.
+
+651
+00:59:57.459 --> 01:00:08.341
+Textual analysis finds candidates in use-case descriptions, nouns for structure and verbs for behavior, and every candidate gets triaged with tests and a reason.
+
+652
+01:00:08.341 --> 01:00:15.640
+Brainstorming brings in the people who know what the text omits, and patterns offer familiar shapes to test.
+
+653
+01:00:15.640 --> 01:00:21.452
+A class is drawn with three compartments, typed attributes, operations and visibility.
+
+654
+01:00:21.452 --> 01:00:31.050
+Associations turn the list into a model, and multiplicity, read from the far end and in both directions, makes every line say something exact.
+
+655
+01:00:31.050 --> 01:00:35.172
+The Pulse model grew to eleven classes and nine associations.
+
+656
+01:00:35.172 --> 01:00:41.817
+Next time, in lecture six B, we move from finding classes to refining and checking them.
+
+657
+01:00:41.817 --> 01:00:52.462
+You will use Class, Responsibility, Collaborator cards, called C R C cards, to discover what each class knows and does and who it works with.
+
+658
+01:00:52.462 --> 01:01:03.788
+You will learn how to choose between aggregation and composition by asking about life cycles, and how to test whether a generalization is a real is-a.
+
+659
+01:01:03.788 --> 01:01:11.791
+We will compare a class diagram with a database diagram, since they look alike and are not the same thing.
+
+660
+01:01:11.791 --> 01:01:18.586
+And you will fix a badly drawn class diagram, before and after, in the class fixer widget.
+
+661
+01:01:18.586 --> 01:01:25.231
+Assignment four and lab two are assigned this week, with due dates on the week overview.
+
+662
+01:01:25.231 --> 01:01:34.744
+Before then, try the class finder again, and bring one noun from your own use cases that you could not decide how to classify.
+
+663
+01:01:34.744 --> 01:01:38.897
+That noun is the best discussion starter you will have.

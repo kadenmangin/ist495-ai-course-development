@@ -92,12 +92,21 @@ Screen shape (for wireframe-coverage checking):
     {"name": str, "states": [str, ...]}
 
 Implement every function below. Run:  pytest labs/lab-06/tests -v
+
+This is the student starter file. Every function body is a placeholder that raises
+NotImplementedError, and its docstring lists the exact rules to apply. The two
+regular expressions below are provided for you. The autograder is
+../tests/test_ui_validation.py.
 """
 from __future__ import annotations
 import re
 from datetime import date
 
+# Provided for you. Simple email pattern: something, one "@", something, a dot,
+# something, with no spaces or extra "@" signs.
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Provided for you. Phone pattern: 7 to 20 characters from digits, "+", "-",
+# parentheses and spaces.
 _PHONE_RE = re.compile(r"^[0-9+\-() ]{7,20}$")
 
 
@@ -261,27 +270,46 @@ def check_error_messages_actionable(error_messages: dict) -&gt; list:
 <li>An optional field's empty-value check applied to <em>all</em> fields regardless of <code>required</code>, silently skipping validation on required-but-empty fields too → autograder tests fail (already counted).</li>
 <li><code>is_actionable_message</code> using <code>len(message) &gt; N</code> characters instead of counting words, incorrectly accepting a long-but-generic message or rejecting a short-but-specific one → autograder tests fail (already counted).</li>
 </ul>
-<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-06/tests -v</code> runs the reference solution (27/27).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>ui_validation.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/ui_validation.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — UI Wireframe &amp; Form Validator (reference solution)."""
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-06/tests -v</code> runs the reference solution (27/27).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>ui_validation.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/ui_validation.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — UI Wireframe &amp; Form Validator (reference solution).
+
+This is the instructor's finished version of ../starter/ui_validation.py. It does two
+jobs for the gym's web forms: it validates the values a user typed into a form and
+returns friendly error messages, and it checks that a wireframe screen design
+covers every state it should (for example default, success and full waitlist).
+"""
 from __future__ import annotations
 import re
 from datetime import date
 
+# Email pattern: something, one "@", something, a dot, something, with no spaces or extra
+# "@" signs anywhere. It is a simple sanity check, not a full email standard.
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Phone pattern: 7 to 20 characters drawn only from digits, "+", "-", parentheses and spaces.
 _PHONE_RE = re.compile(r"^[0-9+\-() ]{7,20}$")
 
 
 def _is_empty(value) -&gt; bool:
+    """Return True for None or a string that is blank once whitespace is removed."""
     return value is None or (isinstance(value, str) and value.strip() == "")
 
 
 def validate_field(value, rule: dict, today: date = None) -&gt; list:
+    # Read the rule; `required` defaults to False when the rule omits it.
+    """Check one value against one rule and return a list of error messages.
+
+    An empty list means the value is valid. A required field that is blank stops with
+    one error. Otherwise the check depends on the rule type: email, date_not_past,
+    enum or phone. `today` can be passed in so tests do not depend on the real date.
+    """
     required = rule.get("required", False)
     field_type = rule.get("type")
 
+    # A required blank field gets one message and we stop (no second, confusing error).
     if required and _is_empty(value):
         return ["This field is required."]
 
     if field_type == "email":
+        # A blank or badly formed email gets the same helpful example message.
         if _is_empty(value) or not _EMAIL_RE.match(value):
             return ["Enter a valid email address (e.g., name@example.com)."]
         return []
@@ -290,10 +318,13 @@ def validate_field(value, rule: dict, today: date = None) -&gt; list:
         if _is_empty(value):
             return ["Enter a date in YYYY-MM-DD format."]
         try:
+            # Parse a "YYYY-MM-DD" string; a bad format (or a non-string) raises, handled below.
             parsed = date.fromisoformat(value)
         except (ValueError, TypeError):
             return ["Enter a date in YYYY-MM-DD format."]
+        # Use the injected date if given, so tests are repeatable; otherwise the real current date.
         ref = today if today is not None else date.today()
+        # Today itself is allowed; only earlier dates are "in the past".
         if parsed &lt; ref:
             return ["Date can't be in the past."]
         return []
@@ -305,6 +336,7 @@ def validate_field(value, rule: dict, today: date = None) -&gt; list:
         return []
 
     if field_type == "phone":
+        # An optional phone number may be left blank: skip the format check.
         if not required and _is_empty(value):
             return []
         if _is_empty(value) or not _PHONE_RE.match(value):
@@ -315,8 +347,13 @@ def validate_field(value, rule: dict, today: date = None) -&gt; list:
 
 
 def validate_form(values: dict, rules: dict, today: date = None) -&gt; dict:
+    """Validate every field named in `rules` and return {field: [errors]}.
+
+    Fields with no errors are left out, so an empty dict means the whole form is valid.
+    """
     errors = {}
     for field, rule in rules.items():
+        # Missing keys come back as None, which the required check then treats as blank.
         field_errors = validate_field(values.get(field), rule, today)
         if field_errors:
             errors[field] = field_errors
@@ -324,29 +361,43 @@ def validate_form(values: dict, rules: dict, today: date = None) -&gt; dict:
 
 
 def is_valid_form(values: dict, rules: dict, today: date = None) -&gt; bool:
+    """Return True when the form has no errors at all."""
     return validate_form(values, rules, today) == {}
 
 
 def missing_states(screen: dict, required_states: set) -&gt; list:
+    # The states the wireframe actually shows.
+    """Return the sorted screen states that are required but not drawn in the wireframe."""
     present = set(screen.get("states", []))
     return sorted(set(required_states) - present)
 
 
 def validate_screen(screen: dict, required_states: set) -&gt; dict:
+    """Report whether a wireframe screen covers all required states.
+
+    Returns {"ok": bool, "missing_states": [...]}.
+    """
     missing = missing_states(screen, required_states)
     return {"ok": len(missing) == 0, "missing_states": missing}
 
 
 def is_actionable_message(message: str) -&gt; bool:
+    """Return True if an error message tells the user something useful.
+
+    It must be more than two words and not just a bare "invalid" or "error".
+    """
     stripped = (message or "").strip()
     if not stripped:
         return False
+    # Bare one-word messages do not tell the user how to fix the problem.
     if stripped.lower() in {"invalid", "error", "invalid input"}:
         return False
+    # "Bad." has one word and is too vague; require at least three words.
     return len(stripped.split()) &gt; 2
 
 
 def check_error_messages_actionable(error_messages: dict) -&gt; list:
+    """Given {field: message}, return the sorted names of fields with unhelpful messages."""
     return sorted(
         field for field, message in error_messages.items()
         if not is_actionable_message(message)

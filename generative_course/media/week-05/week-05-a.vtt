@@ -1,0 +1,2303 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:10.953
+It is a Tuesday afternoon at Pulse Fitness, and the sponsor, Renee Okafor, forwards you a message from the lead instructor at the Harbor studio.
+
+2
+00:00:10.953 --> 00:00:18.787
+The instructor wants her regular students to get first claim on any spot that opens up from a waitlist.
+
+3
+00:00:18.787 --> 00:00:20.004
+It sounds small.
+
+4
+00:00:20.004 --> 00:00:22.133
+Renee asks you one question.
+
+5
+00:00:22.133 --> 00:00:24.643
+If we say yes, what else changes?
+
+6
+00:00:24.643 --> 00:00:26.773
+You have two ways to answer.
+
+7
+00:00:26.773 --> 00:00:36.508
+You can say, let me think and get back to you, and then spend two days rereading documents and cornering colleagues in hallways.
+
+8
+00:00:36.508 --> 00:00:49.819
+Or you can open one table, find the requirement about promoting waitlisted members, and read across its row to see which use cases, which designs and which tests depend on it.
+
+9
+00:00:49.819 --> 00:00:58.185
+The second answer takes five minutes, and it only exists if somebody built the links while the work was fresh.
+
+10
+00:00:58.185 --> 00:01:00.011
+That is today's lecture.
+
+11
+00:01:00.011 --> 00:01:10.963
+We will turn a list of requirements into a controlled, linked body of work for the Pulse Booking and Membership System, which we will call PBMS.
+
+12
+00:01:10.963 --> 00:01:19.862
+Then we will look at the documents around it, and at how to compare the system Pulse has today with the one it needs.
+
+13
+00:01:19.862 --> 00:01:24.045
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:24.045 --> 00:01:37.901
+First, assemble a requirements definition document from raw findings, giving every requirement an identifier, a type, a priority, a source and a status, and explain how change control protects the agreed version.
+
+15
+00:01:37.901 --> 00:01:45.679
+Second, build a traceability matrix from requirements to use cases, and diagnose its gaps, orphans and overloaded rows.
+
+16
+00:01:45.679 --> 00:01:55.221
+Third, tell the system request, the requirements definition and the system proposal apart by purpose, audience and the decision each one supports.
+
+17
+00:01:55.221 --> 00:02:04.567
+Fourth, contrast the as-is and to-be systems, and choose between automation, improvement and reengineering with reasons drawn from the project.
+
+18
+00:02:04.567 --> 00:02:11.887
+Fifth, carry your assignment two requirement identifiers into candidate use cases, and trace three of them back.
+
+19
+00:02:11.887 --> 00:02:22.345
+Assignment two is due at the start of this lecture, and assignment three, the use-case model, is assigned this week, so this session is the bridge between them.
+
+20
+00:02:22.345 --> 00:02:24.714
+Last week ended with raw material.
+
+21
+00:02:24.714 --> 00:02:29.104
+You had quotes, observations and a handful of requirement rows.
+
+22
+00:02:29.104 --> 00:02:34.749
+The requirements definition is where that material becomes a controlled artifact.
+
+23
+00:02:34.749 --> 00:02:44.714
+It is the written statement of what the system must do and how well it must do it, organized so that different readers can find what they need.
+
+24
+00:02:44.714 --> 00:02:46.457
+Think about who opens it.
+
+25
+00:02:46.457 --> 00:02:53.565
+The sponsor reads the business requirements and the priorities, because those decide where money goes.
+
+26
+00:02:53.565 --> 00:03:00.952
+A designer reads the functional and non-functional statements, because those shape the models and screens.
+
+27
+00:03:00.952 --> 00:03:08.060
+A tester reads for anything that could be checked, because every checkable statement is a future test.
+
+28
+00:03:08.060 --> 00:03:14.819
+One document serves all three readers, which is why structure matters more than prose style here.
+
+29
+00:03:14.819 --> 00:03:21.161
+That is also why the usual format is an outline of short numbered statements, not an essay.
+
+30
+00:03:21.161 --> 00:03:27.712
+A statement you can number can be reviewed, ranked, counted and pointed at by other documents.
+
+31
+00:03:27.712 --> 00:03:35.586
+A paragraph of flowing prose can be admired, but nobody can say which sentence a use case is supposed to satisfy.
+
+32
+00:03:35.586 --> 00:03:42.765
+There is no single mandatory template, but a definition for a project like PBMS usually has the same bones.
+
+33
+00:03:42.765 --> 00:03:49.810
+It opens with purpose and scope, one paragraph saying why the system exists and where this release stops.
+
+34
+00:03:49.810 --> 00:03:58.531
+For PBMS, it replaces ClassSpot, FitBill and the paper equipment binder, while payment processing stays with the existing gateway.
+
+35
+00:03:58.531 --> 00:04:06.716
+Next comes a stakeholder list and a glossary, so that booking, Confirmed and Waitlisted mean exactly one thing everywhere.
+
+36
+00:04:06.716 --> 00:04:09.534
+Then the three requirement levels in turn.
+
+37
+00:04:09.534 --> 00:04:11.547
+Business requirements say why.
+
+38
+00:04:11.547 --> 00:04:15.438
+Functional requirements say what the system does or holds.
+
+39
+00:04:15.438 --> 00:04:19.263
+Non-functional requirements say how well, with a measure.
+
+40
+00:04:19.263 --> 00:04:28.991
+After those, constraints and assumptions record the fixed limits, such as the ClassSpot shutdown in eight months and the one-time budget ceiling.
+
+41
+00:04:28.991 --> 00:04:33.016
+Out of scope lists what was heard and deliberately deferred.
+
+42
+00:04:33.016 --> 00:04:41.537
+Open issues holds questions still waiting for an answer, for example whether a guest may book a first class without an account.
+
+43
+00:04:41.537 --> 00:04:47.172
+A reader who finds an open issue knows not to treat the surrounding text as settled.
+
+44
+00:04:47.172 --> 00:04:49.458
+A statement alone is not enough.
+
+45
+00:04:49.458 --> 00:04:56.528
+Each row carries attributes, and the attributes let you sort, filter and defend the document later.
+
+46
+00:04:56.528 --> 00:05:00.885
+The identifier is a stable code, such as F R dash zero three.
+
+47
+00:05:00.885 --> 00:05:09.026
+Never reuse a retired number, and never renumber to tidy up, because other documents already point at the old one.
+
+48
+00:05:09.026 --> 00:05:12.812
+The type says business, functional or non-functional.
+
+49
+00:05:12.812 --> 00:05:16.597
+The priority signals how badly the business needs it.
+
+50
+00:05:16.597 --> 00:05:24.381
+A three-step scale of high, moderate and low works, and many teams use must, should, could and won't instead.
+
+51
+00:05:24.381 --> 00:05:32.309
+The labels matter less than the habit of ranking, and the ranking is the sponsor's judgment, not the analyst's.
+
+52
+00:05:32.309 --> 00:05:36.737
+At Pulse Fitness the fixed ClassSpot date gives a useful test.
+
+53
+00:05:36.737 --> 00:05:42.593
+Anything without which booking cannot go live at all four studios on time is high.
+
+54
+00:05:42.593 --> 00:05:47.378
+The source is the quote, document or meeting that produced the row.
+
+55
+00:05:47.378 --> 00:05:55.448
+And the status says proposed, agreed, deferred or rejected, so the document records decisions and not just hopes.
+
+56
+00:05:55.448 --> 00:06:00.204
+At some point the sponsor reads the definition and signs it off.
+
+57
+00:06:00.204 --> 00:06:03.400
+That agreed version is called the baseline.
+
+58
+00:06:03.400 --> 00:06:06.819
+After that, nobody simply edits a requirement.
+
+59
+00:06:06.819 --> 00:06:14.399
+They raise a change request that says what should change, who asked, why, and what the change touches.
+
+60
+00:06:14.399 --> 00:06:23.019
+A small review group accepts, defers or rejects it, and the document records the outcome under a new version number.
+
+61
+00:06:23.019 --> 00:06:26.066
+This is not bureaucracy for its own sake.
+
+62
+00:06:26.066 --> 00:06:36.545
+A project with a fixed date and a fixed budget cannot absorb every good idea, and the baseline is how the team stays honest about trade-offs.
+
+63
+00:06:36.545 --> 00:06:46.577
+It also protects the analyst from quiet drift, where the system slowly stops matching the document and nobody can say when it happened.
+
+64
+00:06:46.577 --> 00:06:49.773
+Notice the phrase, what the change touches.
+
+65
+00:06:49.773 --> 00:06:53.637
+A request is not judged by how reasonable it sounds.
+
+66
+00:06:53.637 --> 00:07:01.886
+It is judged by what it costs, and you cannot know the cost unless you can see what depends on the requirement.
+
+67
+00:07:01.886 --> 00:07:05.379
+We will build that visibility in a few minutes.
+
+68
+00:07:05.379 --> 00:07:08.674
+Let's put the opening story into the document.
+
+69
+00:07:08.674 --> 00:07:16.194
+F R zero three says that when a spot opens, the system promotes the next waitlisted member automatically.
+
+70
+00:07:16.194 --> 00:07:21.851
+The Harbor instructor wants a different rule, where her regulars jump the line.
+
+71
+00:07:21.851 --> 00:07:23.714
+That is a legitimate wish.
+
+72
+00:07:23.714 --> 00:07:31.592
+It also collides with the requirement as written, because next in line and regulars first are different rules.
+
+73
+00:07:31.592 --> 00:07:34.385
+So the analyst writes a change request.
+
+74
+00:07:34.385 --> 00:07:36.533
+Source, the Harbor instructor.
+
+75
+00:07:36.533 --> 00:07:39.899
+Reason, protect regulars who built a following.
+
+76
+00:07:39.899 --> 00:07:42.549
+Affected requirement, F R zero three.
+
+77
+00:07:42.549 --> 00:07:50.499
+And then comes the line that most beginners cannot fill in, which is the affected use cases, designs and tests.
+
+78
+00:07:50.499 --> 00:07:53.292
+Without links, that line says, unknown.
+
+79
+00:07:53.292 --> 00:08:01.027
+A sponsor who reads unknown will either approve blindly or reject out of caution, and neither is a decision.
+
+80
+00:08:01.027 --> 00:08:11.769
+Good change control makes the cost visible, so the sponsor can say yes with eyes open, or say not in this release and put the idea on the future list.
+
+81
+00:08:11.769 --> 00:08:16.138
+Visibility needs a record of links, and that is traceability.
+
+82
+00:08:16.138 --> 00:08:16.522
+Recap.
+
+83
+00:08:16.522 --> 00:08:23.508
+A requirements definition is an outline of numbered statements that sponsor, designer and tester can all use.
+
+84
+00:08:23.508 --> 00:08:27.802
+Every row carries an identifier, type, priority, source and status.
+
+85
+00:08:27.802 --> 00:08:35.172
+The sponsor's sign-off creates the baseline, and later changes arrive as change requests judged by what they touch.
+
+86
+00:08:35.172 --> 00:08:42.317
+Traceability is the ability to follow an item from where it came from to where it ends up.
+
+87
+00:08:42.317 --> 00:08:58.036
+For requirements, the chain runs from a business need, to a requirement that expresses it, to a use case that delivers it to a user, to a design element that implements it, to a test that proves it.
+
+88
+00:08:58.036 --> 00:09:00.418
+Here is one real Pulse thread.
+
+89
+00:09:00.418 --> 00:09:08.912
+The business need, B R one, says members should start classes on time, so check-in must not create a queue.
+
+90
+00:09:08.912 --> 00:09:19.947
+The requirement, F R twelve, says an associate can find a booking by typing the first letters of the member's name and check the member in.
+
+91
+00:09:19.947 --> 00:09:24.234
+The use case, U C zero six, is Check In at Front Desk.
+
+92
+00:09:24.234 --> 00:09:35.745
+Later, the design will include a check-in operation on the Booking class, and the test will search by first letters and check in under peak load.
+
+93
+00:09:35.745 --> 00:09:41.382
+Each box keeps a stable identifier, so a link never depends on wording.
+
+94
+00:09:41.382 --> 00:09:45.034
+This week you can build the first three links.
+
+95
+00:09:45.034 --> 00:09:49.241
+The last two arrive in the design and testing phases.
+
+96
+00:09:49.241 --> 00:09:55.626
+Traceability runs in two directions, and each direction answers a different question.
+
+97
+00:09:55.626 --> 00:10:01.184
+Forward traceability starts at a need and asks whether it reaches the end.
+
+98
+00:10:01.184 --> 00:10:03.512
+Does B R one have requirements?
+
+99
+00:10:03.512 --> 00:10:06.367
+Does each requirement have a use case?
+
+100
+00:10:06.367 --> 00:10:08.695
+Does each use case have a test?
+
+101
+00:10:08.695 --> 00:10:13.803
+A break in that chain is a gap, which is a promise nobody will keep.
+
+102
+00:10:13.803 --> 00:10:19.962
+Backward traceability starts at something built or planned and asks why it exists.
+
+103
+00:10:19.962 --> 00:10:23.417
+Which requirement does U C zero six answer to?
+
+104
+00:10:23.417 --> 00:10:28.299
+A use case or feature with no requirement behind it is an orphan.
+
+105
+00:10:28.299 --> 00:10:31.904
+An orphan has exactly two possible explanations.
+
+106
+00:10:31.904 --> 00:10:39.040
+Either it is gold plating, which is extra scope that nobody approved and somebody will pay for.
+
+107
+00:10:39.040 --> 00:10:46.776
+Or it reveals that a real requirement is missing from the document, and the use case is the first sign.
+
+108
+00:10:46.776 --> 00:10:50.156
+In both cases someone has to make a decision.
+
+109
+00:10:50.156 --> 00:10:53.536
+That is why orphans are not harmless clutter.
+
+110
+00:10:53.536 --> 00:10:57.517
+They are questions the document has not yet answered.
+
+111
+00:10:57.517 --> 00:11:00.521
+Four practical payoffs justify the effort.
+
+112
+00:11:00.521 --> 00:11:02.095
+The first is coverage.
+
+113
+00:11:02.095 --> 00:11:10.463
+Before design begins you can show the sponsor that every approved requirement is addressed by something in the model.
+
+114
+00:11:10.463 --> 00:11:12.466
+The second is justification.
+
+115
+00:11:12.466 --> 00:11:22.193
+Every use case, class and screen has a reason, so when a stakeholder asks why are we building this, the answer is a row, not an opinion.
+
+116
+00:11:22.193 --> 00:11:24.268
+The third is impact analysis.
+
+117
+00:11:24.268 --> 00:11:30.920
+When a requirement changes, the links tell you which use cases, designs and tests to revisit.
+
+118
+00:11:30.920 --> 00:11:43.222
+The Harbor instructor's request would show up as F R zero three reaching the waitlist use case and the cancel-a-booking use case, and later the Booking class and its tests.
+
+119
+00:11:43.222 --> 00:11:46.297
+The fourth is test planning and acceptance.
+
+120
+00:11:46.297 --> 00:11:53.736
+Testers get a list of what must be demonstrated, and the sponsor can see which requirements have passed.
+
+121
+00:11:53.736 --> 00:11:58.028
+Notice that the third payoff is the one that saves meetings.
+
+122
+00:11:58.028 --> 00:12:00.960
+The other three make the document better.
+
+123
+00:12:00.960 --> 00:12:04.966
+Impact analysis makes it answer questions on a deadline.
+
+124
+00:12:04.966 --> 00:12:09.503
+The chain is not a straight line, and that surprises beginners.
+
+125
+00:12:09.503 --> 00:12:10.871
+It is many-to-many.
+
+126
+00:12:10.871 --> 00:12:13.968
+One requirement can need several use cases.
+
+127
+00:12:13.968 --> 00:12:23.259
+At Pulse, a member always seeing whether a booking is Confirmed or Waitlisted touches booking, joining a waitlist and cancelling.
+
+128
+00:12:23.259 --> 00:12:31.614
+And one use case can serve several requirements, as when check-in serves both the booking list and the speed target.
+
+129
+00:12:31.614 --> 00:12:33.558
+That is normal and healthy.
+
+130
+00:12:33.558 --> 00:12:40.545
+What is not normal is a requirement with zero links, or a use case with no requirement behind it.
+
+131
+00:12:40.545 --> 00:12:44.074
+Another question is how far down the chain to go.
+
+132
+00:12:44.074 --> 00:12:56.678
+For a project the size of PBMS, a spreadsheet with stable identifiers is plenty, and dedicated requirements tools do the same job with more automation when a team grows large.
+
+133
+00:12:56.678 --> 00:12:59.486
+Whatever the tool, the principle holds.
+
+134
+00:12:59.486 --> 00:13:11.586
+The effort belongs where a decision depends on the answer, so trace every requirement to a use case, and extend the chain to design and tests as those artifacts appear.
+
+135
+00:13:11.586 --> 00:13:11.996
+Recap.
+
+136
+00:13:11.996 --> 00:13:18.613
+Traceability follows an item from need to requirement to use case, then later to design and test.
+
+137
+00:13:18.613 --> 00:13:24.822
+Forward tracing exposes gaps, backward tracing exposes orphans, and links are many-to-many.
+
+138
+00:13:24.822 --> 00:13:30.621
+A requirement with no link and a use case with no requirement both demand a decision.
+
+139
+00:13:30.621 --> 00:13:34.795
+The simplest working tool is the traceability matrix.
+
+140
+00:13:34.795 --> 00:13:44.875
+Put the requirements down the side and the use cases across the top, and mark a cell when the use case realizes the requirement.
+
+141
+00:13:44.875 --> 00:13:50.387
+Look closely at that verb, because it is where most matrices go wrong.
+
+142
+00:13:50.387 --> 00:13:54.561
+A mark means this use case delivers that requirement.
+
+143
+00:13:54.561 --> 00:14:03.066
+It does not mean they both involve bookings, or both appear in the same meeting notes, or both feel related.
+
+144
+00:14:03.066 --> 00:14:12.123
+If you cannot finish the sentence, U C zero six delivers F R twelve by, and say how, then the mark does not belong.
+
+145
+00:14:12.123 --> 00:14:24.408
+A matrix that links everything to everything looks thorough and tells you nothing, in the same way that a map with every road highlighted tells you nothing.
+
+146
+00:14:24.408 --> 00:14:29.605
+The test of a good matrix is that it can be wrong in visible ways.
+
+147
+00:14:29.605 --> 00:14:40.552
+When it is wrong, the mistake has a shape you can see before you read a single word, and that shape is what the next few minutes are about.
+
+148
+00:14:40.552 --> 00:14:44.112
+Start with the two defects that matter most.
+
+149
+00:14:44.112 --> 00:14:46.458
+A row with no marks is a gap.
+
+150
+00:14:46.458 --> 00:14:53.659
+It is a requirement that no use case delivers, so nothing will be built or tested for it.
+
+151
+00:14:53.659 --> 00:15:00.699
+The repair is to write or find the use case, or to ask whether the requirement is real.
+
+152
+00:15:00.699 --> 00:15:07.253
+Sometimes the answer is that the statement was a wish that never survived review.
+
+153
+00:15:07.253 --> 00:15:10.165
+A column with no marks is an orphan.
+
+154
+00:15:10.165 --> 00:15:14.049
+It is a use case that answers to no requirement.
+
+155
+00:15:14.049 --> 00:15:17.690
+Here you have to decide between two readings.
+
+156
+00:15:17.690 --> 00:15:27.076
+If the use case is something nobody approved, it is gold plating, and you drop it or log it as a future enhancement.
+
+157
+00:15:27.076 --> 00:15:43.906
+If the use case describes something the business obviously needs, then the requirement list is missing a row, and the repair is to write it, with a source and a priority, before the use case gets any further.
+
+158
+00:15:43.906 --> 00:15:50.136
+The point to remember is that a gap and an orphan often belong to each other.
+
+159
+00:15:50.136 --> 00:15:56.690
+A use case with a slightly different name from a requirement is the classic case.
+
+160
+00:15:56.690 --> 00:16:00.626
+Crowded rows and columns are the other two patterns.
+
+161
+00:16:00.626 --> 00:16:04.866
+A row with many marks is usually a compound requirement.
+
+162
+00:16:04.866 --> 00:16:13.042
+At Pulse, F R zero nine says the system supports membership signup, tier changes, freezes and cancellations.
+
+163
+00:16:13.042 --> 00:16:17.508
+It marks four use cases, because it bundles four behaviors.
+
+164
+00:16:17.508 --> 00:16:24.019
+Split it into singular statements so each can be traced, prioritized and tested alone.
+
+165
+00:16:24.019 --> 00:16:31.287
+A column with many marks signals an oversized use case, a whole subsystem hiding under one name.
+
+166
+00:16:31.287 --> 00:16:40.068
+Manage memberships is the textbook example, and a use case an actor would not recognize as one goal should be split.
+
+167
+00:16:40.068 --> 00:16:44.611
+Then there is a pattern that looks like a defect and is not.
+
+168
+00:16:44.611 --> 00:16:50.894
+N F R zero two says a fifth studio can be added without redesigning the data model.
+
+169
+00:16:50.894 --> 00:17:00.660
+It has no use case, and it should not have one, because scalability is a quality of the whole system, not a goal a user performs.
+
+170
+00:17:00.660 --> 00:17:04.142
+Forcing a mark there would be false precision.
+
+171
+00:17:04.142 --> 00:17:09.517
+You trace it later, to the architecture and data design, and to a test.
+
+172
+00:17:09.517 --> 00:17:15.244
+Now try it yourself with the traceability matrix widget on the lecture page.
+
+173
+00:17:15.244 --> 00:17:23.683
+It starts from a deliberately rough first draft, with fifteen requirements against fourteen candidate use cases.
+
+174
+00:17:23.683 --> 00:17:30.012
+The bottom line reports coverage, and the headers turn red or amber to flag trouble.
+
+175
+00:17:30.012 --> 00:17:34.156
+You will find three red gaps and several amber orphans.
+
+176
+00:17:34.156 --> 00:17:40.335
+Read each orphan's name beside the gaps, and the repairs often suggest themselves.
+
+177
+00:17:40.335 --> 00:17:42.897
+Press a cell to link or unlink it.
+
+178
+00:17:42.897 --> 00:17:46.137
+Then notice a quieter problem in the draft.
+
+179
+00:17:46.137 --> 00:17:54.802
+Check-in has been linked to book a class as well as to the front-desk use case, only because both involve bookings.
+
+180
+00:17:54.802 --> 00:17:58.645
+That is a mention, not a realization, so unlink it.
+
+181
+00:17:58.645 --> 00:18:07.762
+Use the trace menu to pick one requirement and see which use cases it touches, or pick a use case and see what it serves.
+
+182
+00:18:07.762 --> 00:18:13.262
+Try the checkbox that removes the loyalty points use case from the model.
+
+183
+00:18:13.262 --> 00:18:15.749
+When you are done, press compare.
+
+184
+00:18:15.749 --> 00:18:24.414
+It lists links in the reference you missed, and links of yours it would not make, which you must be able to defend.
+
+185
+00:18:24.414 --> 00:18:29.742
+A matrix built once at the end of a phase is a document nobody trusts.
+
+186
+00:18:29.742 --> 00:18:31.797
+A few habits keep it alive.
+
+187
+00:18:31.797 --> 00:18:33.244
+Build it as you go.
+
+188
+00:18:33.244 --> 00:18:46.717
+Add the row when you write the requirement and the column when you name the use case, because reconstructing reasons from memory produces a record of what people think happened.
+
+189
+00:18:46.717 --> 00:18:52.045
+Keep identifiers stable, since the matrix is only as good as its keys.
+
+190
+00:18:52.045 --> 00:18:58.592
+Link to realize, not to mention, and remove any mark you cannot explain in a sentence.
+
+191
+00:18:58.592 --> 00:19:02.093
+Treat a clean matrix as coverage, not quality.
+
+192
+00:19:02.093 --> 00:19:05.823
+Full marks show that each requirement has a home.
+
+193
+00:19:05.823 --> 00:19:14.577
+Whether the use case satisfies it completely is something you check by reading the use case and, later, by testing.
+
+194
+00:19:14.577 --> 00:19:18.155
+And extend the columns as the project advances.
+
+195
+00:19:18.155 --> 00:19:27.670
+The same matrix gains class, design and test columns, so a requirement can be traced all the way to the check that proves it.
+
+196
+00:19:27.670 --> 00:19:35.586
+Used this way, the matrix stops being a deliverable and becomes the working index of the whole analysis.
+
+197
+00:19:35.586 --> 00:19:36.009
+Recap.
+
+198
+00:19:36.009 --> 00:19:39.599
+A mark means the use case realizes the requirement.
+
+199
+00:19:39.599 --> 00:19:47.625
+An empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement to split.
+
+200
+00:19:47.625 --> 00:19:52.764
+Cross-cutting quality requirements trace to architecture and tests later.
+
+201
+00:19:52.764 --> 00:19:55.862
+A clean matrix proves coverage, not quality.
+
+202
+00:19:55.862 --> 00:19:57.990
+Pause the video and try this.
+
+203
+00:19:57.990 --> 00:20:08.558
+A teammate hands you a matrix in which every functional requirement is marked against Book a Class, because every one of them mentions bookings.
+
+204
+00:20:08.558 --> 00:20:13.549
+Name two problems with this matrix, and say how you would repair it.
+
+205
+00:20:13.549 --> 00:20:15.310
+You have ninety seconds.
+
+206
+00:21:55.310 --> 00:21:57.436
+Here is how that comes apart.
+
+207
+00:21:57.436 --> 00:22:01.246
+The first problem is that the marks changed meaning.
+
+208
+00:22:01.246 --> 00:22:08.648
+Once a mark means mentions, it can no longer tell you anything, because everything mentions bookings.
+
+209
+00:22:08.648 --> 00:22:12.972
+The most dangerous effect is a false sense of completeness.
+
+210
+00:22:12.972 --> 00:22:25.211
+Every row has at least one mark, so the coverage figure reads one hundred percent, and the sponsor is told the model is complete when nobody has checked a single link.
+
+211
+00:22:25.211 --> 00:22:27.043
+The gaps are still there.
+
+212
+00:22:27.043 --> 00:22:29.461
+They are simply covered by noise.
+
+213
+00:22:29.461 --> 00:22:32.832
+The second problem is the Book a Class column.
+
+214
+00:22:32.832 --> 00:22:43.092
+With every requirement pointing at it, it looks as if the use case does everything, and any change to it appears to touch the whole project.
+
+215
+00:22:43.092 --> 00:22:46.463
+The repair is mechanical and slightly tedious.
+
+216
+00:22:46.463 --> 00:22:56.137
+Go through each mark and finish the sentence, this use case delivers that requirement by, and delete every mark you cannot complete.
+
+217
+00:22:56.137 --> 00:23:03.172
+When you re-read the result, the empty rows will appear, and those are the findings that matter.
+
+218
+00:23:03.172 --> 00:23:09.986
+Two other documents frame the requirements definition, and students often blur all three together.
+
+219
+00:23:09.986 --> 00:23:13.184
+They differ in purpose, altitude and audience.
+
+220
+00:23:13.184 --> 00:23:15.895
+The system request belongs to planning.
+
+221
+00:23:15.895 --> 00:23:23.543
+It is a page or two for an approval committee that is screening ideas, and the decision it supports is simple.
+
+222
+00:23:23.543 --> 00:23:26.115
+Should we study this project further?
+
+223
+00:23:26.115 --> 00:23:29.452
+The requirements definition belongs to analysis.
+
+224
+00:23:29.452 --> 00:23:39.255
+It is detailed, dozens of numbered statements, written for analysts, designers, testers and the sponsor, and it answers a different question.
+
+225
+00:23:39.255 --> 00:23:41.132
+What exactly must be built?
+
+226
+00:23:41.132 --> 00:23:45.791
+The system proposal also belongs to analysis, but at the end of it.
+
+227
+00:23:45.791 --> 00:23:55.941
+It is a package with an executive summary on top, written for the sponsor and senior decision makers, and it supports the biggest decision so far.
+
+228
+00:23:55.941 --> 00:23:58.166
+Do we continue, reshape or stop?
+
+229
+00:23:58.166 --> 00:24:01.364
+So the three are not versions of one document.
+
+230
+00:24:01.364 --> 00:24:11.862
+They are three altitudes, written for three audiences, in service of three decisions, and a good analyst never hands the wrong one to the wrong reader.
+
+231
+00:24:11.862 --> 00:24:15.294
+Remember the system request from lecture three A.
+
+232
+00:24:15.294 --> 00:24:27.272
+It named five business requirements for PBMS, membership management, class booking with real waitlists, front-desk check-in, equipment tracking and cross-studio reporting.
+
+233
+00:24:27.272 --> 00:24:30.144
+Those five lines are the roots of a tree.
+
+234
+00:24:30.144 --> 00:24:43.943
+Requirements determination is the process of growing detailed branches from them, so every functional requirement should trace back, through a business requirement, to a need stated in the request.
+
+235
+00:24:43.943 --> 00:24:45.974
+That gives you a quick audit.
+
+236
+00:24:45.974 --> 00:24:49.476
+Take any functional requirement and walk backward.
+
+237
+00:24:49.476 --> 00:24:53.959
+If you can reach one of the five roots, the requirement belongs.
+
+238
+00:24:53.959 --> 00:24:56.831
+If you cannot, one of two things is true.
+
+239
+00:24:56.831 --> 00:25:10.770
+Either it belongs to a sixth need nobody has written down, in which case the system request and the sponsor need to hear about it, or it is out of scope and should go to the future enhancements list.
+
+240
+00:25:10.770 --> 00:25:15.813
+Notice that the walk uses the same backward traceability we met earlier.
+
+241
+00:25:15.813 --> 00:25:18.475
+Tracing does not stop at the use case.
+
+242
+00:25:18.475 --> 00:25:23.448
+It reaches all the way back to the document that justified the project.
+
+243
+00:25:23.448 --> 00:25:26.736
+The system proposal is not a pile of new facts.
+
+244
+00:25:26.736 --> 00:25:31.704
+It repackages what the team has learned so that busy people can decide.
+
+245
+00:25:31.704 --> 00:25:51.293
+A typical proposal holds an executive summary, the updated system request, a work plan for the remaining phases, a revised feasibility analysis, the requirements definition and the analysis models that describe how the business works now and how it would work with the new system.
+
+246
+00:25:51.293 --> 00:25:58.219
+The revised feasibility matters because the project is better understood than it was at initiation.
+
+247
+00:25:58.219 --> 00:26:12.001
+Costs, risks and the timeline can be restated with real detail, and sometimes the honest finding is that an assumption from the original business case did not survive contact with the stakeholders.
+
+248
+00:26:12.001 --> 00:26:18.158
+The sponsor usually reads the summary first and the detail only where a question arises.
+
+249
+00:26:18.158 --> 00:26:23.685
+So the summary has to state the recommendation and the key risk in plain words.
+
+250
+00:26:23.685 --> 00:26:31.310
+A proposal whose summary says only that analysis is complete has described the effort and left out the point.
+
+251
+00:26:31.310 --> 00:26:35.379
+The decision at the end has more outcomes than yes and no.
+
+252
+00:26:35.379 --> 00:26:45.482
+The sponsor can approve and move to design, approve with reduced scope, send the team back to resolve open issues, or stop or defer the project.
+
+253
+00:26:45.482 --> 00:26:49.972
+The flow on screen places these documents in the analysis phase.
+
+254
+00:26:49.972 --> 00:26:52.147
+The system request is an input.
+
+255
+00:26:52.147 --> 00:27:01.267
+The team chooses an analysis strategy, gathers requirements, writes the definition, builds the models, and assembles the proposal.
+
+256
+00:27:01.267 --> 00:27:02.460
+Then the diamond.
+
+257
+00:27:02.460 --> 00:27:05.406
+Revise scope loops back to the definition.
+
+258
+00:27:05.406 --> 00:27:07.300
+Approve moves on to design.
+
+259
+00:27:07.300 --> 00:27:13.053
+Stop ends the project, and that is a legitimate result, not a failure of analysis.
+
+260
+00:27:13.053 --> 00:27:23.226
+For PBMS, the case packet places this decision around month four, just before the design-strategy decision about building, buying or outsourcing.
+
+261
+00:27:23.226 --> 00:27:32.416
+The proposal can say what the requirements imply for that choice, such as how much the front-desk speed target narrows the options.
+
+262
+00:27:32.416 --> 00:27:40.414
+But the formal choice is a later week's work, so a good proposal does not pretend the decision is already settled.
+
+263
+00:27:40.414 --> 00:27:40.807
+Recap.
+
+264
+00:27:40.807 --> 00:27:44.351
+The system request screens an idea at a high altitude.
+
+265
+00:27:44.351 --> 00:27:47.304
+The requirements definition holds the detail.
+
+266
+00:27:47.304 --> 00:27:54.915
+The system proposal packages the lot, with a revised feasibility view, so the sponsor can continue, reshape or stop.
+
+267
+00:27:54.915 --> 00:28:00.690
+Every functional requirement should trace back to a business requirement in the request.
+
+268
+00:28:00.690 --> 00:28:08.914
+The as-is system is how the work gets done today, including the tools, forms and workarounds nobody wrote down.
+
+269
+00:28:08.914 --> 00:28:14.545
+The to-be system is how the work should get done once the new system exists.
+
+270
+00:28:14.545 --> 00:28:17.287
+The analysis phase sits between them.
+
+271
+00:28:17.287 --> 00:28:25.067
+It asks what is wrong with the first, what the second should look like, and how far apart they should be.
+
+272
+00:28:25.067 --> 00:28:29.142
+You do not need a museum exhibit of the current system.
+
+273
+00:28:29.142 --> 00:28:32.106
+You need enough of it to do five things.
+
+274
+00:28:32.106 --> 00:28:39.441
+Understand the real process, including the workarounds, so you do not design them away by accident.
+
+275
+00:28:39.441 --> 00:28:42.256
+Find the pain points and their causes.
+
+276
+00:28:42.256 --> 00:28:48.554
+Establish a baseline of volumes and times, so that improvement can be measured later.
+
+277
+00:28:48.554 --> 00:28:55.371
+Identify the data that must move, which feeds the conversion plan in the installation phase.
+
+278
+00:28:55.371 --> 00:28:59.520
+And give stakeholders a shared picture they can correct.
+
+279
+00:28:59.520 --> 00:29:01.595
+That last one is underrated.
+
+280
+00:29:01.595 --> 00:29:16.414
+People who would never read a requirements table will happily point at a diagram of today's process and say, no, that step is wrong, and that correction is worth more than an hour of polite agreement.
+
+281
+00:29:16.414 --> 00:29:22.022
+For Pulse Fitness, the as-is system is three tools that do not talk to each other.
+
+282
+00:29:22.022 --> 00:29:27.631
+ClassSpot handles booking, and it has no real waitlist and no view across studios.
+
+283
+00:29:27.631 --> 00:29:30.025
+FitBill handles membership billing.
+
+284
+00:29:30.025 --> 00:29:37.958
+Equipment condition lives in a paper binder per studio, plus a spreadsheet that gets updated when someone remembers.
+
+285
+00:29:37.958 --> 00:29:42.746
+Front-desk associates retype the same member details into two of them.
+
+286
+00:29:42.746 --> 00:29:44.593
+Now picture the to-be side.
+
+287
+00:29:44.593 --> 00:29:56.972
+Members, front-desk associates, instructors and coordinators all use one system, with one record per member, and it connects to the existing payment gateway instead of replacing it.
+
+288
+00:29:56.972 --> 00:29:59.366
+How do you learn the as-is picture?
+
+289
+00:29:59.366 --> 00:30:01.555
+Lecture four B already told you.
+
+290
+00:30:01.555 --> 00:30:04.838
+Document analysis shows what each tool captures.
+
+291
+00:30:04.838 --> 00:30:14.276
+Observation shows what people actually do around it, such as the associate who calls names across a busy lobby because the tablet is slow.
+
+292
+00:30:14.276 --> 00:30:22.621
+That workaround is a requirement in disguise, and a team that only reads the manuals will design it away without noticing.
+
+293
+00:30:22.621 --> 00:30:28.995
+A gap analysis puts the as-is and to-be systems side by side and lists what has to change.
+
+294
+00:30:28.995 --> 00:30:34.237
+Each gap becomes a requirement, or confirms one already in the definition.
+
+295
+00:30:34.237 --> 00:30:35.582
+Take the first row.
+
+296
+00:30:35.582 --> 00:30:41.886
+As-is observation, ClassSpot has no real waitlist, and popular classes silently overfill.
+
+297
+00:30:41.886 --> 00:30:56.123
+Why it hurts, the case packet puts it at about one hundred fifty booking complaints a month, and a no-show rate near twelve percent, partly because nobody has a reliable cancellation and waitlist flow.
+
+298
+00:30:56.123 --> 00:31:00.939
+To-be intent, enforced capacity, a waitlist and automatic promotion.
+
+299
+00:31:00.939 --> 00:31:14.468
+And the requirements column names F R zero two, the waitlist, F R zero three, the automatic promotion, and F R zero seven, the member always sees whether a booking is Confirmed or Waitlisted.
+
+300
+00:31:14.468 --> 00:31:24.030
+This is where the as-is work earns its keep, because the table converts an observed pain into rows that you can design, build and test.
+
+301
+00:31:24.030 --> 00:31:33.379
+Notice that the first two figures are real case facts, not estimates, so they belong in the baseline you will measure against later.
+
+302
+00:31:33.379 --> 00:31:33.977
+Row two.
+
+303
+00:31:33.977 --> 00:31:41.379
+Associates retype member details into two tools, which wastes time and produces mismatched records.
+
+304
+00:31:41.379 --> 00:31:50.202
+The to-be intent is one member record, with the phone number stored in its own field instead of buried in a notes box.
+
+305
+00:31:50.202 --> 00:31:57.230
+Requirements, F R zero nine for the membership functions and F R thirteen for the phone field.
+
+306
+00:31:57.230 --> 00:31:57.977
+Row three.
+
+307
+00:31:57.977 --> 00:32:05.529
+Equipment condition sits in a paper binder, so corporate cannot see what is broken or under warranty.
+
+308
+00:32:05.529 --> 00:32:09.491
+To-be, one shared status view and fast issue logging.
+
+309
+00:32:09.491 --> 00:32:12.931
+Requirements, F R zero six and F R zero eight.
+
+310
+00:32:12.931 --> 00:32:16.968
+Now apply the same two-way test we used on the matrix.
+
+311
+00:32:16.968 --> 00:32:22.202
+A gap with no requirement is an observation you have not yet acted on.
+
+312
+00:32:22.202 --> 00:32:25.791
+Either write the requirement, or record why not.
+
+313
+00:32:25.791 --> 00:32:32.146
+And a requirement with no gap behind it deserves suspicion, because it may be a wish.
+
+314
+00:32:32.146 --> 00:32:39.473
+Someone may want it, but the as-is evidence does not show that the business is hurting without it.
+
+315
+00:32:39.473 --> 00:32:45.379
+Those requirements are the ones to rank lowest when the baseline gets squeezed.
+
+316
+00:32:45.379 --> 00:32:45.820
+Recap.
+
+317
+00:32:45.820 --> 00:32:52.949
+Study the as-is system enough to see the real process, its pain points, its volumes and its data.
+
+318
+00:32:52.949 --> 00:32:56.697
+Compare it with the to-be vision in a gap analysis.
+
+319
+00:32:56.697 --> 00:33:04.414
+Every gap should name its requirements, and every requirement should have evidence behind it in some gap.
+
+320
+00:33:04.414 --> 00:33:08.643
+How much should the to-be system differ from the as-is system?
+
+321
+00:33:08.643 --> 00:33:12.667
+Textbooks describe three strategies, from cautious to bold.
+
+322
+00:33:12.667 --> 00:33:17.441
+Business process automation computerizes the process largely as it is.
+
+323
+00:33:17.441 --> 00:33:21.056
+You need to know the current process in heavy detail.
+
+324
+00:33:21.056 --> 00:33:24.944
+The risk is low, and the benefit is modest, mostly speed.
+
+325
+00:33:24.944 --> 00:33:32.311
+Business process improvement keeps the purpose of the process but makes it more efficient or more effective.
+
+326
+00:33:32.311 --> 00:33:40.427
+You study it to find the waste, so the emphasis on the as-is system is moderate, with medium risk and moderate benefit.
+
+327
+00:33:40.427 --> 00:33:45.338
+Business process reengineering redesigns the process from a clean sheet.
+
+328
+00:33:45.338 --> 00:33:51.613
+The emphasis on the as-is system is light, deliberately, so that you are not anchored by it.
+
+329
+00:33:51.613 --> 00:33:55.365
+The risk is high, and the benefit is potentially large.
+
+330
+00:33:55.365 --> 00:34:01.435
+For Pulse Fitness, automation would move today's booking steps onto a new tool unchanged.
+
+331
+00:34:01.435 --> 00:34:06.005
+Improvement would add a real waitlist and one shared member record.
+
+332
+00:34:06.005 --> 00:34:12.690
+Reengineering would question the whole booking model, perhaps with open access or dynamic pricing.
+
+333
+00:34:12.690 --> 00:34:15.421
+Each strategy brings its own techniques.
+
+334
+00:34:15.421 --> 00:34:25.255
+These names follow the textbook, and you should confirm the exact grouping in your edition, so treat this as a map to check against the reading.
+
+335
+00:34:25.255 --> 00:34:30.855
+For automation, the usual techniques are problem analysis and root cause analysis.
+
+336
+00:34:30.855 --> 00:34:36.455
+Problem analysis asks stakeholders what is wrong and what they would like instead.
+
+337
+00:34:36.455 --> 00:34:41.304
+Root cause analysis ranks the problems and digs underneath the symptom.
+
+338
+00:34:41.304 --> 00:34:42.806
+Here is a Pulse chain.
+
+339
+00:34:42.806 --> 00:34:45.538
+The symptom is that members double-book.
+
+340
+00:34:45.538 --> 00:34:45.811
+Why?
+
+341
+00:34:45.811 --> 00:34:49.089
+Because capacity is not enforced across studios.
+
+342
+00:34:49.089 --> 00:34:49.362
+Why?
+
+343
+00:34:49.362 --> 00:34:52.913
+Because ClassSpot was built for single-location use.
+
+344
+00:34:52.913 --> 00:35:02.201
+So the root cause is a tool-design mismatch, not careless members, and a fix that reminds members to be careful would have done nothing.
+
+345
+00:35:02.201 --> 00:35:07.050
+Digging below the symptom is the most valuable habit in this technique.
+
+346
+00:35:07.050 --> 00:35:15.586
+It also matters for requirements, because the root cause, not the symptom, tells you what the new system must do differently.
+
+347
+00:35:15.586 --> 00:35:22.537
+For improvement, the textbook lists duration analysis, activity-based costing and informal benchmarking.
+
+348
+00:35:22.537 --> 00:35:28.285
+Duration analysis measures how long each step takes and finds where the waiting hides.
+
+349
+00:35:28.285 --> 00:35:34.969
+Activity-based costing attaches cost to each activity, so you can see which steps drive the expense.
+
+350
+00:35:34.969 --> 00:35:42.722
+Informal benchmarking looks at how other organizations do the same thing, which is cheap and surprisingly revealing.
+
+351
+00:35:42.722 --> 00:35:45.329
+Let's use a clearly labeled assumption.
+
+352
+00:35:45.329 --> 00:35:51.143
+Suppose retyping one new member's details into the second tool takes about two minutes.
+
+353
+00:35:51.143 --> 00:35:54.485
+That is an illustrative figure, not a measurement.
+
+354
+00:35:54.485 --> 00:36:04.377
+An associate who signs up ten members in a shift would spend twenty minutes on duplicate work, and across four studios the waste is no longer small.
+
+355
+00:36:04.377 --> 00:36:09.323
+You would not need a new idea to remove it, only one shared member record.
+
+356
+00:36:09.323 --> 00:36:11.796
+That is the signature of improvement.
+
+357
+00:36:11.796 --> 00:36:20.552
+The process purpose stays the same, the waste goes, and the measurement gives you a baseline you can compare against after go-live.
+
+358
+00:36:20.552 --> 00:36:24.345
+For reengineering, the techniques ask bigger questions.
+
+359
+00:36:24.345 --> 00:36:28.552
+Outcome analysis asks what outcome the customer really wants.
+
+360
+00:36:28.552 --> 00:36:32.690
+Technology analysis asks what new technology makes possible.
+
+361
+00:36:32.690 --> 00:36:36.966
+Activity elimination asks which steps could vanish altogether.
+
+362
+00:36:36.966 --> 00:36:39.655
+Try outcome analysis on a Pulse member.
+
+363
+00:36:39.655 --> 00:36:42.552
+A member does not want to join a waitlist.
+
+364
+00:36:42.552 --> 00:36:47.310
+A member wants a seat in the class they want, and certainty about it.
+
+365
+00:36:47.310 --> 00:36:51.793
+That outcome questions every booking step, not just the waitlist.
+
+366
+00:36:51.793 --> 00:36:54.966
+Why should a member have to check back at all?
+
+367
+00:36:54.966 --> 00:37:01.310
+Perhaps the system could hold a place automatically for people whose habits are predictable.
+
+368
+00:37:01.310 --> 00:37:04.138
+Perhaps some steps could vanish entirely.
+
+369
+00:37:04.138 --> 00:37:10.069
+Whether any of these ideas is wise is another matter, and each one carries large risk.
+
+370
+00:37:10.069 --> 00:37:21.379
+The value of the technique is that it breaks the anchor of the current process, and lets you consider ideas that no amount of studying ClassSpot would ever suggest.
+
+371
+00:37:21.379 --> 00:37:24.191
+Now choose for Pulse Fitness, and say why.
+
+372
+00:37:24.191 --> 00:37:26.870
+Choose from the context, not from taste.
+
+373
+00:37:26.870 --> 00:37:38.453
+PBMS has a hard deadline eight months out, a one-time budget ceiling of three hundred ten thousand dollars, and a rule that active bookings must not be disrupted at go-live.
+
+374
+00:37:38.453 --> 00:37:46.956
+Those constraints argue against bold reengineering, because a clean-sheet redesign multiplies risk when the date does not move.
+
+375
+00:37:46.956 --> 00:37:55.727
+They also argue against pure automation, because copying ClassSpot's weaknesses into a new tool would waste the forced replacement.
+
+376
+00:37:55.727 --> 00:37:59.477
+The best fit is improvement, with a deliberate boundary.
+
+377
+00:37:59.477 --> 00:38:06.039
+Change how waitlists, member records and equipment status work, and leave class programming alone.
+
+378
+00:38:06.039 --> 00:38:07.980
+Two traps await any strategy.
+
+379
+00:38:07.980 --> 00:38:14.207
+One is spending months documenting the as-is system in detail that the to-be will throw away.
+
+380
+00:38:14.207 --> 00:38:21.840
+The other is the reverse, paving the cow path, where you faithfully reproduce today's workarounds as requirements.
+
+381
+00:38:21.840 --> 00:38:28.000
+Study what you need, challenge what you find, and write down which of the two you are doing.
+
+382
+00:38:28.000 --> 00:38:28.394
+Recap.
+
+383
+00:38:28.394 --> 00:38:37.843
+Automation computerizes the current process, improvement fixes its waste while keeping its purpose, and reengineering redesigns it from scratch.
+
+384
+00:38:37.843 --> 00:38:39.614
+Risk rises along that line.
+
+385
+00:38:39.614 --> 00:38:41.452
+Each has its own techniques.
+
+386
+00:38:41.452 --> 00:38:48.276
+Pulse Fitness has a fixed date, a fixed budget and a no-disruption rule, so improvement is the best fit.
+
+387
+00:38:48.276 --> 00:38:50.426
+Pause the video and try this.
+
+388
+00:38:50.426 --> 00:38:59.029
+Suppose the ClassSpot deadline were two years away, and Renee wanted to rethink how members get into classes at all.
+
+389
+00:38:59.029 --> 00:39:07.186
+Name the strategy, the technique you would start with, and one thing you would still keep from an as-is study.
+
+390
+00:39:07.186 --> 00:39:08.966
+You have ninety seconds.
+
+391
+00:40:48.966 --> 00:40:50.595
+Here is the reasoning.
+
+392
+00:40:50.595 --> 00:40:55.631
+The thing that made reengineering a poor fit last time was the date.
+
+393
+00:40:55.631 --> 00:41:01.852
+Take the date away, and add a sponsor who wants a bigger idea, and the balance tips.
+
+394
+00:41:01.852 --> 00:41:05.999
+Time to absorb risk is exactly what reengineering needs.
+
+395
+00:41:05.999 --> 00:41:10.665
+So you start where the technique starts, with outcome analysis.
+
+396
+00:41:10.665 --> 00:41:15.627
+A member wants a seat with certainty, so what would give them that?
+
+397
+00:41:15.627 --> 00:41:24.293
+Technology analysis then asks what is newly possible, and activity elimination asks which booking steps could vanish.
+
+398
+00:41:24.293 --> 00:41:27.699
+But notice what a careful analyst still keeps.
+
+399
+00:41:27.699 --> 00:41:31.699
+Even with a clean sheet, you need a light as-is study.
+
+400
+00:41:31.699 --> 00:41:41.104
+The baseline of volumes, such as the check-ins per studio per day in the case packet, lets you prove the new design did better.
+
+401
+00:41:41.104 --> 00:41:44.733
+The data from today's tools still has to migrate.
+
+402
+00:41:44.733 --> 00:41:50.658
+And the workarounds tell you what real people do when the system lets them down.
+
+403
+00:41:50.658 --> 00:42:00.138
+Finally, the rule about not disrupting active bookings still holds, so any bold new model should be piloted at one studio first.
+
+404
+00:42:00.138 --> 00:42:03.808
+Let's connect all of this to the two assignments.
+
+405
+00:42:03.808 --> 00:42:12.047
+Assignment two, part C, asked for a requirements table with an identifier, a statement and a traces to column.
+
+406
+00:42:12.047 --> 00:42:21.634
+That table is already the first working version of a requirements definition, and the traces to column is backward traceability.
+
+407
+00:42:21.634 --> 00:42:26.877
+It points from each requirement back to a quote or to the case packet.
+
+408
+00:42:26.877 --> 00:42:30.247
+What you do not have yet is the forward link.
+
+409
+00:42:30.247 --> 00:42:41.482
+Assignment three asks you to model the use cases, and then, in part C, to name which of your requirement identifiers three of those use cases satisfy.
+
+410
+00:42:41.482 --> 00:42:47.998
+That means your assignment two table is not a finished piece of work you can file away.
+
+411
+00:42:47.998 --> 00:42:52.942
+It is the key you will look up every time you write a description.
+
+412
+00:42:52.942 --> 00:42:58.484
+If your identifiers change between the two assignments, every link breaks.
+
+413
+00:42:58.484 --> 00:43:02.154
+So the first rule of this bridge is a boring one.
+
+414
+00:43:02.154 --> 00:43:07.172
+Keep your assignment two identifiers exactly as you submitted them.
+
+415
+00:43:07.172 --> 00:43:09.268
+Here is a sensible workflow.
+
+416
+00:43:09.268 --> 00:43:17.129
+After keeping your identifiers, read your functional requirements and group them by the goal of an actor.
+
+417
+00:43:17.129 --> 00:43:18.850
+A member books a class.
+
+418
+00:43:18.850 --> 00:43:21.995
+A front-desk associate checks in a member.
+
+419
+00:43:21.995 --> 00:43:24.240
+A coordinator reports a fault.
+
+420
+00:43:24.240 --> 00:43:30.379
+Each goal is a candidate use case, and the grouping gives you names to start with.
+
+421
+00:43:30.379 --> 00:43:42.805
+The vocabulary of actors and the diagram notation come in lecture five B, so for now think of a use case as one complete goal that an actor can recognize as finished.
+
+422
+00:43:42.805 --> 00:43:48.270
+Then draw a matrix of your requirements against your candidate use cases.
+
+423
+00:43:48.270 --> 00:43:54.109
+Do this before you write a single description, and do it on paper if you like.
+
+424
+00:43:54.109 --> 00:44:02.269
+The matrix costs minutes, and the descriptions cost hours, so you want the matrix to find the problems first.
+
+425
+00:44:02.269 --> 00:44:14.621
+When a requirement has no use case, you have learned something about your model, and when a use case has no requirement, you have learned something about your table.
+
+426
+00:44:14.621 --> 00:44:20.116
+Next, fix gaps, orphans and compound rows before you write descriptions.
+
+427
+00:44:20.116 --> 00:44:24.389
+If a requirement has no use case, a use case is missing.
+
+428
+00:44:24.389 --> 00:44:31.182
+If a use case has no requirement, a use case is invented, or your table is missing a row.
+
+429
+00:44:31.182 --> 00:44:38.508
+If one row maps to four use cases, it bundles four behaviors, and splitting it now saves rework.
+
+430
+00:44:38.508 --> 00:44:41.408
+Then use the matrix to fill in part C.
+
+431
+00:44:41.408 --> 00:44:48.430
+You only need three traces, but if your whole matrix is clean, three credible ones are easy.
+
+432
+00:44:48.430 --> 00:44:50.337
+Make each trace specific.
+
+433
+00:44:50.337 --> 00:45:05.143
+For example, the use case Check In at Front Desk satisfies the requirement for a real-time, authoritative booking list at the front desk, because the associate selects the member from that list.
+
+434
+00:45:05.143 --> 00:45:16.591
+Notice that the justification is a sentence about how the use case realizes the requirement, which is the same test we applied to marks in the matrix.
+
+435
+00:45:16.591 --> 00:45:26.207
+A trace like this use case is related to bookings earns partial credit at best, because it is a mention and not a realization.
+
+436
+00:45:26.207 --> 00:45:27.715
+One more connection.
+
+437
+00:45:27.715 --> 00:45:36.987
+Part C also asks for a short reflection on one use case you first scoped wrong, too big or too small, and how you fixed it.
+
+438
+00:45:36.987 --> 00:45:39.701
+The matrix is where you will notice.
+
+439
+00:45:39.701 --> 00:45:45.581
+A crowded column or a crowded row is the visible symptom of a scoping problem.
+
+440
+00:45:45.581 --> 00:45:50.632
+Suppose you start with a single use case called manage memberships.
+
+441
+00:45:50.632 --> 00:45:56.512
+It will attract the signup, tier change, freeze and cancellation requirements.
+
+442
+00:45:56.512 --> 00:46:07.895
+But a freeze does not end a membership the way a cancellation does, so each has its own preconditions and flow, and the right answer is four use cases.
+
+443
+00:46:07.895 --> 00:46:10.006
+A caution about identifiers.
+
+444
+00:46:10.006 --> 00:46:18.675
+The numbers I used today, such as U C zero one for booking a class and U C zero six for check-in, are illustrative.
+
+445
+00:46:18.675 --> 00:46:22.822
+Your numbering may differ, so long as it is consistent.
+
+446
+00:46:22.822 --> 00:46:32.245
+And when lecture five B introduces include and extend, a use case like joining a waitlist may become an extension of booking.
+
+447
+00:46:32.245 --> 00:46:36.014
+The trace to the waitlist requirement still holds.
+
+448
+00:46:36.014 --> 00:46:41.517
+The relationship changes the diagram, not the reason the use case exists.
+
+449
+00:46:41.517 --> 00:46:41.908
+Recap.
+
+450
+00:46:41.908 --> 00:46:44.972
+Keep your assignment two identifiers unchanged.
+
+451
+00:46:44.972 --> 00:46:52.076
+Group requirements by actor goals to find candidate use cases, then build the matrix before the descriptions.
+
+452
+00:46:52.076 --> 00:46:54.748
+Fix gaps, orphans and bundled rows first.
+
+453
+00:46:54.748 --> 00:46:59.310
+Write three traces that say how the use case realizes the requirement.
+
+454
+00:46:59.310 --> 00:47:03.072
+Let's run one full pass, the way a reviewer would.
+
+455
+00:47:03.072 --> 00:47:05.028
+You are the Pulse analyst.
+
+456
+00:47:05.028 --> 00:47:14.658
+You have your assignment two table, a first set of fourteen candidate use cases, and a draft matrix, the same one in the widget.
+
+457
+00:47:14.658 --> 00:47:19.774
+You will read it in order, and every step uses something from today.
+
+458
+00:47:19.774 --> 00:47:21.580
+Step one, read for gaps.
+
+459
+00:47:21.580 --> 00:47:24.063
+Three requirements have no marks.
+
+460
+00:47:24.063 --> 00:47:31.436
+F R zero five says an instructor sees a live class roster at least twenty-four hours before class.
+
+461
+00:47:31.436 --> 00:47:34.972
+F R ten is the cross-studio utilization report.
+
+462
+00:47:34.972 --> 00:47:43.022
+F R eleven says a member can book a personal training session without clashing with the trainer's schedule.
+
+463
+00:47:43.022 --> 00:47:46.182
+Nothing in the draft delivers any of them.
+
+464
+00:47:46.182 --> 00:48:03.335
+If the model went forward like this, the sponsor would approve a design with no roster for instructors, no report for corporate, and no way to book a personal trainer, and nobody would notice until the build was nearly finished.
+
+465
+00:48:03.335 --> 00:48:07.172
+That is why you read for gaps before anything else.
+
+466
+00:48:07.172 --> 00:48:09.224
+Step two, read for orphans.
+
+467
+00:48:09.224 --> 00:48:12.795
+Four use cases have no requirement behind them.
+
+468
+00:48:12.795 --> 00:48:21.304
+View Class Roster, Generate Utilization Report, Schedule a Personal Training Session, and Redeem Loyalty Points.
+
+469
+00:48:21.304 --> 00:48:26.014
+Now read the names beside the gaps, and the pattern jumps out.
+
+470
+00:48:26.014 --> 00:48:31.029
+View Class Roster is obviously what F R zero five was waiting for.
+
+471
+00:48:31.029 --> 00:48:34.599
+Generate Utilization Report is exactly F R ten.
+
+472
+00:48:34.599 --> 00:48:39.918
+And Schedule a Personal Training Session is what F R eleven describes.
+
+473
+00:48:39.918 --> 00:48:43.868
+Three of the four orphans were simply missing links.
+
+474
+00:48:43.868 --> 00:48:45.844
+Nobody invented new scope.
+
+475
+00:48:45.844 --> 00:48:47.895
+The marks were never drawn.
+
+476
+00:48:47.895 --> 00:48:57.012
+So the repair is three links, U C thirteen to F R zero five, U C zero eight to F R ten, and U C zero five to F R eleven.
+
+477
+00:48:57.012 --> 00:48:59.747
+This is the shape you should expect.
+
+478
+00:48:59.747 --> 00:49:11.523
+Gaps and orphans tend to appear in pairs, because a requirement and its use case were written by different people, on different days, with different words.
+
+479
+00:49:11.523 --> 00:49:16.690
+One orphan is left, and that one needs a different kind of thinking.
+
+480
+00:49:16.690 --> 00:49:19.313
+Step three, judge the last orphan.
+
+481
+00:49:19.313 --> 00:49:23.016
+Redeem Loyalty Points answers to no requirement.
+
+482
+00:49:23.016 --> 00:49:29.343
+And the case packet is explicit that a loyalty or rewards program is out of scope.
+
+483
+00:49:29.343 --> 00:49:31.504
+So this one is gold plating.
+
+484
+00:49:31.504 --> 00:49:43.771
+Somebody liked the idea, perhaps the member who asked for points for attending classes, and a use case appeared in the model before anyone checked the charter.
+
+485
+00:49:43.771 --> 00:49:53.647
+The analyst drops it from the model and logs the idea as future enhancement F E zero one, with the name of the person who asked.
+
+486
+00:49:53.647 --> 00:49:58.431
+In the widget, that is the checkbox that removes the use case.
+
+487
+00:49:58.431 --> 00:49:59.743
+Nothing was lost.
+
+488
+00:49:59.743 --> 00:50:07.458
+The idea is still visible, and it can be revisited when the project reaches its next planning point.
+
+489
+00:50:07.458 --> 00:50:10.853
+There is a quieter finding in the draft too.
+
+490
+00:50:10.853 --> 00:50:19.031
+The check-in requirement, F R twelve, was linked to book a class as well as to check in at the front desk.
+
+491
+00:50:19.031 --> 00:50:26.207
+Both involve bookings, but only one of them realizes the requirement, so the first mark goes.
+
+492
+00:50:26.207 --> 00:50:30.119
+Step four, look for compounds and cross-cutting rows.
+
+493
+00:50:30.119 --> 00:50:36.467
+F R zero nine maps to four use cases, purchase, renew, freeze and cancel a membership.
+
+494
+00:50:36.467 --> 00:50:43.110
+That is a crowded row, and the explanation is that the requirement bundles four behaviors.
+
+495
+00:50:43.110 --> 00:50:49.680
+It should be split into singular statements, so that each can be traced and tested alone.
+
+496
+00:50:49.680 --> 00:50:59.054
+A signup and a freeze have different rules and different tests, and a combined row cannot be marked passed until all four pass.
+
+497
+00:50:59.054 --> 00:51:04.516
+Then N F R zero two, the fifth-studio requirement, has no use case at all.
+
+498
+00:51:04.516 --> 00:51:05.993
+And that is correct.
+
+499
+00:51:05.993 --> 00:51:12.267
+Adding Northside without redesigning the data model is a quality of the architecture.
+
+500
+00:51:12.267 --> 00:51:14.555
+No actor performs it as a goal.
+
+501
+00:51:14.555 --> 00:51:23.191
+Forcing a mark would be false precision, so the analyst records that it traces to architecture and data design later.
+
+502
+00:51:23.191 --> 00:51:29.023
+This is the difference between a defect and a pattern that only looks like one.
+
+503
+00:51:29.023 --> 00:51:36.552
+An empty row is a gap for a functional requirement, and an expected state for a cross-cutting quality.
+
+504
+00:51:36.552 --> 00:51:39.401
+Step five, make the chain explicit.
+
+505
+00:51:39.401 --> 00:51:44.286
+Row one starts at B R one, check-in must not create a queue.
+
+506
+00:51:44.286 --> 00:51:54.543
+It is realized by F R twelve, find a booking by its first letters and check in, and by N F R zero one, the five second target.
+
+507
+00:51:54.543 --> 00:52:05.289
+They are delivered by U C zero six, Check In at Front Desk, and later by the checkIn operation on Booking and a timed check-in test.
+
+508
+00:52:05.289 --> 00:52:10.906
+Row two starts at B R two, booking is reliable, with a real waitlist.
+
+509
+00:52:10.906 --> 00:52:23.932
+F R zero two and F R zero three are delivered by Join Waitlist and Cancel a Booking, and later by the Waitlisted to Confirmed transition and a spot-opened test.
+
+510
+00:52:23.932 --> 00:52:30.119
+Row three starts at B R four, equipment condition is visible across studios.
+
+511
+00:52:30.119 --> 00:52:43.470
+F R zero six and F R zero eight are delivered by Log an Equipment Issue and Update Equipment Status, and later by a MaintenanceRecord class and a logging-time test.
+
+512
+00:52:43.470 --> 00:52:47.948
+Read any row left to right and you get a justification.
+
+513
+00:52:47.948 --> 00:52:51.448
+Read it right to left and you get an audit.
+
+514
+00:52:51.448 --> 00:52:53.297
+Step six, use the chain.
+
+515
+00:52:53.297 --> 00:52:56.762
+Now go back to the Tuesday afternoon message.
+
+516
+00:52:56.762 --> 00:53:02.231
+The Harbor instructor wants regulars to get first claim on freed spots.
+
+517
+00:53:02.231 --> 00:53:10.779
+The analyst looks up F R zero three, and the matrix says it is delivered by Join Waitlist and Cancel a Booking.
+
+518
+00:53:10.779 --> 00:53:20.638
+Behind those, once design exists, sit the transition from Waitlisted to Confirmed and a test for what happens when a spot opens.
+
+519
+00:53:20.638 --> 00:53:23.872
+Notice what has changed about the request.
+
+520
+00:53:23.872 --> 00:53:26.183
+It is no longer a vague favor.
+
+521
+00:53:26.183 --> 00:53:27.954
+It has a visible price.
+
+522
+00:53:27.954 --> 00:53:34.115
+Two use cases need new rules, one transition changes, and a test gets rewritten.
+
+523
+00:53:34.115 --> 00:53:43.511
+It also raises a fairness question the matrix cannot answer, such as how a regular is defined and who maintains that list.
+
+524
+00:53:43.511 --> 00:53:47.439
+The analyst can now go to Renee with a real choice.
+
+525
+00:53:47.439 --> 00:53:53.909
+Accept it into this release, defer it to the future enhancements list, or reject it.
+
+526
+00:53:53.909 --> 00:54:01.379
+And Renee decides with the cost in front of her, which was the whole point of building the links.
+
+527
+00:54:01.379 --> 00:54:04.322
+Five mistakes come up again and again.
+
+528
+00:54:04.322 --> 00:54:10.593
+The first is building the traceability matrix at the end of a phase, from memory.
+
+529
+00:54:10.593 --> 00:54:18.646
+It then records what people think happened, not what was decided, and the reasons behind links are lost.
+
+530
+00:54:18.646 --> 00:54:24.376
+Add rows and columns as you write the requirements and name the use cases.
+
+531
+00:54:24.376 --> 00:54:30.725
+The second is linking a requirement to every use case that mentions the same data.
+
+532
+00:54:30.725 --> 00:54:34.674
+A link means the use case realizes the requirement.
+
+533
+00:54:34.674 --> 00:54:44.275
+If mentioning were enough, every row would be full, every gap would hide, and the coverage figure would be a comforting lie.
+
+534
+00:54:44.275 --> 00:54:50.005
+A matrix with a lot of marks is not more thorough, it is less informative.
+
+535
+00:54:50.005 --> 00:54:57.670
+If someone shows you a matrix with no empty rows or columns, ask to see how they decided each mark.
+
+536
+00:54:57.670 --> 00:55:05.103
+A good matrix often looks a little sparse, and it is honest about the empty spaces it still has.
+
+537
+00:55:05.103 --> 00:55:10.906
+The third mistake is renumbering or reusing identifiers when tidying a document.
+
+538
+00:55:10.906 --> 00:55:17.288
+It feels neat, and it quietly breaks every other artifact that points at the old number.
+
+539
+00:55:17.288 --> 00:55:27.878
+Use cases, tests and change requests all hold a reference, and a renumbered row means they now point at the wrong requirement without any warning.
+
+540
+00:55:27.878 --> 00:55:30.707
+Stable keys matter more than tidy ones.
+
+541
+00:55:30.707 --> 00:55:33.245
+Retire a number and leave the hole.
+
+542
+00:55:33.245 --> 00:55:37.742
+The fourth mistake is treating an orphan use case as harmless.
+
+543
+00:55:37.742 --> 00:55:47.969
+It is either unapproved scope that will cost money to build and test, or it is a signal that a real requirement is missing from the document.
+
+544
+00:55:47.969 --> 00:55:57.833
+In both cases, someone with authority has to decide, and the analyst's job is to make sure the decision happens while it is still cheap.
+
+545
+00:55:57.833 --> 00:56:09.655
+An orphan that nobody questions today becomes a feature that everyone defends tomorrow, because by then it exists, and removing something always feels like a loss.
+
+546
+00:56:09.655 --> 00:56:13.221
+The fifth mistake is blurring the three documents.
+
+547
+00:56:13.221 --> 00:56:25.129
+One version stuffs screens and tables into the system request, which makes a screening document unreadable and commits to design before anyone has studied the problem.
+
+548
+00:56:25.129 --> 00:56:31.761
+The other version hands the sponsor the whole requirements definition in place of a proposal.
+
+549
+00:56:31.761 --> 00:56:41.745
+The sponsor then has to do the analyst's job, which is to find the recommendation, the risk and the decision hidden somewhere on page forty.
+
+550
+00:56:41.745 --> 00:56:43.813
+Remember the three altitudes.
+
+551
+00:56:43.813 --> 00:56:45.809
+The request screens an idea.
+
+552
+00:56:45.809 --> 00:56:48.091
+The definition holds the detail.
+
+553
+00:56:48.091 --> 00:56:53.725
+The proposal gives decision makers what they need to continue, reshape or stop.
+
+554
+00:56:53.725 --> 00:57:03.494
+If a reader can't tell from the first page what they are being asked to decide, you have used the wrong document or buried the right one.
+
+555
+00:57:03.494 --> 00:57:06.489
+Most of these mistakes have the same cure.
+
+556
+00:57:06.489 --> 00:57:10.483
+Ask, who is this for, and what decision does it support?
+
+557
+00:57:10.483 --> 00:57:12.051
+Let's pull it together.
+
+558
+00:57:12.051 --> 00:57:25.207
+The requirements definition turns gathered findings into a controlled document, with an identifier, type, priority, source and status for every row, and a baseline protected by change requests.
+
+559
+00:57:25.207 --> 00:57:32.979
+Traceability links business needs to requirements to use cases, and later to design and tests, in both directions.
+
+560
+00:57:32.979 --> 00:57:35.365
+A matrix makes the defects visible.
+
+561
+00:57:35.365 --> 00:57:43.136
+An empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement to split.
+
+562
+00:57:43.136 --> 00:57:56.429
+The system request opens the analysis story at a high altitude, the definition holds the detail, and the system proposal packages everything for a sponsor's decision to continue, reshape or stop.
+
+563
+00:57:56.429 --> 00:58:04.609
+Comparing the as-is and to-be systems yields a gap analysis, and the size of the change is set by the analysis strategy.
+
+564
+00:58:04.609 --> 00:58:09.927
+For Pulse Fitness, improvement fits a fixed deadline and a no-disruption rule.
+
+565
+00:58:09.927 --> 00:58:15.448
+Keep your identifiers stable as you move from assignment two to assignment three.
+
+566
+00:58:15.448 --> 00:58:21.780
+Next time, in lecture five B, we turn the candidate use cases you found today into diagrams.
+
+567
+00:58:21.780 --> 00:58:28.180
+The lecture is called business modelling and UML, which stands for Unified Modeling Language.
+
+568
+00:58:28.180 --> 00:58:39.949
+We start with why we model at all, and then meet the families of UML diagrams and the core object-oriented ideas, encapsulation, abstraction, inheritance and polymorphism.
+
+569
+00:58:39.949 --> 00:58:53.369
+After that we spend most of the time on use-case diagrams, with their actors and relationships, including the difference between include and extend, which trips up almost everyone the first time.
+
+570
+00:58:53.369 --> 00:58:58.324
+Assignment three, the use-case model, uses both of this week's lectures.
+
+571
+00:58:58.324 --> 00:59:00.526
+So before then, do three things.
+
+572
+00:59:00.526 --> 00:59:04.793
+Keep your assignment two requirement table open and unchanged.
+
+573
+00:59:04.793 --> 00:59:08.097
+Group its functional requirements by actor goal.
+
+574
+00:59:08.097 --> 00:59:19.452
+And sketch a matrix against the candidate use cases you find, because the gaps it shows you now are cheaper to fix than the gaps you will find in a finished diagram.
+
+575
+00:59:19.452 --> 00:59:21.241
+See you in lecture five B.

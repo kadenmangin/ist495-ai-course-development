@@ -1,0 +1,2483 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:02.972
+The Book a Class use case is finished.
+
+2
+00:00:02.972 --> 00:00:08.604
+It is numbered, it is tidy, and the class model behind it is signed off.
+
+3
+00:00:08.604 --> 00:00:11.811
+Two people read it on the same afternoon.
+
+4
+00:00:11.811 --> 00:00:15.488
+The studio manager at Harbor asks one question.
+
+5
+00:00:15.488 --> 00:00:25.969
+When a class is full and a member lands on the waitlist, does the member get told before or after the system has put them on the list?
+
+6
+00:00:25.969 --> 00:00:29.411
+And does the confirmation wait for anything?
+
+7
+00:00:29.411 --> 00:00:32.148
+The developer asks a different one.
+
+8
+00:00:32.148 --> 00:00:36.138
+Which object actually checks whether there is room?
+
+9
+00:00:36.138 --> 00:00:39.892
+Look back at the use case and the class diagram.
+
+10
+00:00:39.892 --> 00:00:42.708
+Neither one answers either question.
+
+11
+00:00:42.708 --> 00:00:46.150
+The use case tells you what the system does.
+
+12
+00:00:46.150 --> 00:00:49.826
+The class diagram tells you what it is made of.
+
+13
+00:00:49.826 --> 00:00:58.978
+Neither tells you how the work unfolds, who does which step, what can happen at once, or which objects talk to which.
+
+14
+00:00:58.978 --> 00:01:07.034
+That is behavior, and today we learn to model it, with two diagrams from the Unified Modeling Language.
+
+15
+00:01:07.034 --> 00:01:11.651
+By the end of this lecture you should be able to do five things.
+
+16
+00:01:11.651 --> 00:01:22.398
+First, draw an activity diagram for a use case, with its start and end nodes, actions, decisions with guards, merges, a fork and join, and swimlanes.
+
+17
+00:01:22.398 --> 00:01:32.929
+Second, choose correctly between a decision and a merge on one side, and a fork and a join on the other, and say what happens to the flow at each.
+
+18
+00:01:32.929 --> 00:01:43.171
+Third, draw a sequence diagram with lifelines, calls, replies, activation bars, object creation, and alternative, optional and loop fragments.
+
+19
+00:01:43.171 --> 00:01:51.033
+Fourth, decide whether a given question calls for an activity diagram, a sequence diagram or a state machine.
+
+20
+00:01:51.033 --> 00:02:01.203
+And fifth, check a use-case description and both diagrams against each other and against the class diagram, and name every mismatch you find.
+
+21
+00:02:01.203 --> 00:02:05.459
+Lab three, the state machine engine, is assigned this week.
+
+22
+00:02:05.459 --> 00:02:09.931
+It builds on the same ideas, and the next lecture goes deeper.
+
+23
+00:02:09.931 --> 00:02:13.659
+Take one sentence a front-desk associate might say.
+
+24
+00:02:13.659 --> 00:02:20.605
+When a class is full, the member goes on the waitlist, and meanwhile the confirmation goes out.
+
+25
+00:02:20.605 --> 00:02:21.774
+It sounds clear.
+
+26
+00:02:21.774 --> 00:02:22.871
+Now pull on it.
+
+27
+00:02:22.871 --> 00:02:29.231
+Does the confirmation wait until the member is on the waitlist, or can it go out first?
+
+28
+00:02:29.231 --> 00:02:31.497
+That is a question about order.
+
+29
+00:02:31.497 --> 00:02:35.591
+Who sends the confirmation, the system or the associate?
+
+30
+00:02:35.591 --> 00:02:38.150
+That is a question about ownership.
+
+31
+00:02:38.150 --> 00:02:42.975
+And must the process wait for the confirmation before it finishes?
+
+32
+00:02:42.975 --> 00:02:45.388
+That is a question about waiting.
+
+33
+00:02:45.388 --> 00:02:54.014
+Prose hides all three, because a sentence can only say one thing after another, and real processes branch and overlap.
+
+34
+00:02:54.014 --> 00:03:04.834
+An analyst who can draw the process answers all three questions on one page, and a stakeholder can put a finger on the exact box they disagree with.
+
+35
+00:03:04.834 --> 00:03:08.416
+That is the first reason behavioral models exist.
+
+36
+00:03:08.416 --> 00:03:13.241
+They make hidden disagreements visible while they are still cheap.
+
+37
+00:03:13.241 --> 00:03:21.569
+Every model in this course answers exactly one question, and a model that tries to answer two answers neither well.
+
+38
+00:03:21.569 --> 00:03:25.841
+The use-case model asks what the system does, and for whom.
+
+39
+00:03:25.841 --> 00:03:31.345
+The class diagram asks what the system is made of, and how the parts relate.
+
+40
+00:03:31.345 --> 00:03:42.859
+It is deliberately static, so it cannot say that the capacity check happens before the booking is confirmed, or that a booking passes through several statuses.
+
+41
+00:03:42.859 --> 00:03:48.507
+For those you need behavior, and the language gives each kind its own diagram.
+
+42
+00:03:48.507 --> 00:03:55.024
+The activity diagram asks what the flow of work is, including branches and parallel steps.
+
+43
+00:03:55.024 --> 00:04:02.048
+The sequence diagram asks which objects exchange which messages, in which order, in one scenario.
+
+44
+00:04:02.048 --> 00:04:12.476
+And the state machine diagram asks how the status of one object changes over its life, for example a Booking moving from Requested to Confirmed.
+
+45
+00:04:12.476 --> 00:04:14.576
+Today is the two middle rows.
+
+46
+00:04:14.576 --> 00:04:16.966
+The last row is the next lecture.
+
+47
+00:04:16.966 --> 00:04:25.322
+These two diagrams describe the same use case from different angles, and the difference tells you when to use each.
+
+48
+00:04:25.322 --> 00:04:28.737
+An activity diagram looks at the whole process.
+
+49
+00:04:28.737 --> 00:04:34.986
+It shows every path at once, who performs each step, and which steps can run together.
+
+50
+00:04:34.986 --> 00:04:38.110
+It does not care which objects do the work.
+
+51
+00:04:38.110 --> 00:04:43.196
+A sequence diagram looks at one scenario and cares about nothing else.
+
+52
+00:04:43.196 --> 00:04:50.027
+Which participants take part, which one sends which message to which other, and in what order.
+
+53
+00:04:50.027 --> 00:04:52.642
+So here is a handy way to hold them.
+
+54
+00:04:52.642 --> 00:04:58.528
+With an activity diagram you ask, what could happen here, and who is responsible?
+
+55
+00:04:58.528 --> 00:05:02.016
+With a sequence diagram you ask, who calls whom?
+
+56
+00:05:02.016 --> 00:05:10.226
+For Book a Class, the activity diagram makes the waitlist branch and the parallel confirmation steps easy to see.
+
+57
+00:05:10.226 --> 00:05:20.690
+The sequence diagram makes it easy to see that the ClassSession answers the capacity question, so ClassSession needs a check capacity operation.
+
+58
+00:05:20.690 --> 00:05:27.658
+Both diagrams are drawn from the same source, the use-case description, so let's read it together.
+
+59
+00:05:27.658 --> 00:05:31.142
+The precondition is that the member is signed in.
+
+60
+00:05:31.142 --> 00:05:35.977
+Step one, the member selects a class session and requests a booking.
+
+61
+00:05:35.977 --> 00:05:40.244
+Step two, the system verifies that the membership is active.
+
+62
+00:05:40.244 --> 00:05:47.496
+Step three, the system creates a booking with the status Requested, and checks the session's capacity.
+
+63
+00:05:47.496 --> 00:05:54.678
+Step four, seats are available, so the system confirms the booking, and its status becomes Confirmed.
+
+64
+00:05:54.678 --> 00:06:01.931
+Step five, the system adds the booking to the session's roster and sends a confirmation to the member.
+
+65
+00:06:01.931 --> 00:06:04.633
+Notice the last sentence of that step.
+
+66
+00:06:04.633 --> 00:06:07.832
+These two actions may happen in either order.
+
+67
+00:06:07.832 --> 00:06:11.672
+That one sentence is what makes a fork possible later.
+
+68
+00:06:11.672 --> 00:06:14.374
+Step six, the member sees the outcome.
+
+69
+00:06:14.374 --> 00:06:20.276
+The numbering here is illustrative, so use your own as long as you stay consistent.
+
+70
+00:06:20.276 --> 00:06:22.016
+Now the alternate flows.
+
+71
+00:06:22.016 --> 00:06:25.350
+Alternate two a, the membership is not active.
+
+72
+00:06:25.350 --> 00:06:31.149
+The system shows a renewal prompt, the use case ends, and no booking is created.
+
+73
+00:06:31.149 --> 00:06:33.831
+Alternate three a, the class is full.
+
+74
+00:06:33.831 --> 00:06:43.690
+The system places the booking on the waitlist, so its status becomes Waitlisted, and sends the member a waitlist notice with a position.
+
+75
+00:06:43.690 --> 00:06:47.024
+The use case ends with the booking waitlisted.
+
+76
+00:06:47.024 --> 00:06:50.141
+So there are three possible postconditions.
+
+77
+00:06:50.141 --> 00:06:56.448
+The booking is Confirmed and on the roster, or Waitlisted, or no booking exists at all.
+
+78
+00:06:56.448 --> 00:06:58.913
+Two connections back to Week five.
+
+79
+00:06:58.913 --> 00:07:07.394
+Alternate three a is the behavior that Join Waitlist extends onto Book a Class, at the extension point class is full.
+
+80
+00:07:07.394 --> 00:07:13.773
+And the membership check in step two is the included use case, Verify Active Membership.
+
+81
+00:07:13.773 --> 00:07:14.788
+One more note.
+
+82
+00:07:14.788 --> 00:07:20.659
+Lecture six A used a condensed version where the member accepts a waitlist offer.
+
+83
+00:07:20.659 --> 00:07:29.793
+We simplify here, and we will come back to that choice, because it shows how a requirement change ripples through every model.
+
+84
+00:07:29.793 --> 00:07:30.627
+Quick recap.
+
+85
+00:07:30.627 --> 00:07:36.467
+Behavior is order, interaction and life history, and a class diagram cannot show it.
+
+86
+00:07:36.467 --> 00:07:42.584
+An activity diagram models the whole process, with every branch and every parallel step.
+
+87
+00:07:42.584 --> 00:07:47.242
+A sequence diagram models one scenario as messages between objects.
+
+88
+00:07:47.242 --> 00:07:55.862
+And both are drawn from the same source, the use-case description, which is why they must agree with it and with each other.
+
+89
+00:07:55.862 --> 00:07:59.520
+An activity diagram models a process as a graph.
+
+90
+00:07:59.520 --> 00:08:07.827
+The boxes are actions, the arrows are flows between them, and a few special nodes decide where the flow goes.
+
+91
+00:08:07.827 --> 00:08:17.811
+If you have drawn flowcharts, the idea is familiar, but the meaning is richer, and the best way to grasp it is to think of a token.
+
+92
+00:08:17.811 --> 00:08:22.460
+A token is created at the start and travels along the arrows.
+
+93
+00:08:22.460 --> 00:08:28.329
+An action runs when a token arrives, and hands the token on when it finishes.
+
+94
+00:08:28.329 --> 00:08:32.292
+A flowchart has one pointer moving through one path.
+
+95
+00:08:32.292 --> 00:08:39.837
+An activity diagram can have several tokens moving at once, and that is how it shows parallel work.
+
+96
+00:08:39.837 --> 00:08:42.962
+Activity diagrams are used at two scales.
+
+97
+00:08:42.962 --> 00:08:56.146
+At the business scale they describe a workflow across several people, like everything the front desk and the system do from a cancellation to a waitlisted member being told.
+
+98
+00:08:56.146 --> 00:09:01.405
+At the use-case scale they describe one use case with its alternates.
+
+99
+00:09:01.405 --> 00:09:03.310
+We start with the second.
+
+100
+00:09:03.310 --> 00:09:06.213
+Start with the nodes you need first.
+
+101
+00:09:06.213 --> 00:09:09.598
+The initial node is a small filled circle.
+
+102
+00:09:09.598 --> 00:09:12.420
+It is where the first token begins.
+
+103
+00:09:12.420 --> 00:09:22.497
+An action is a rounded rectangle, one step of work, and you name it with a verb and an object, like Verify active membership.
+
+104
+00:09:22.497 --> 00:09:27.656
+There are two ways for a flow to end, and they are not the same.
+
+105
+00:09:27.656 --> 00:09:32.251
+The activity final node is a filled circle inside a ring.
+
+106
+00:09:32.251 --> 00:09:39.990
+When a token reaches it, the whole activity ends, and any other tokens still moving are stopped.
+
+107
+00:09:39.990 --> 00:09:43.618
+The flow final node is a circle with a cross.
+
+108
+00:09:43.618 --> 00:09:49.745
+When a token reaches it, only that token ends, and the other flows carry on.
+
+109
+00:09:49.745 --> 00:10:02.402
+In Book a Class, the renewal path uses an activity final node, because once the member has been asked to renew, nothing else in the use case should continue.
+
+110
+00:10:02.402 --> 00:10:08.690
+A flow final would be right only when other paths are still doing useful work.
+
+111
+00:10:08.690 --> 00:10:15.041
+Name actions the way a stakeholder would say them, at the level of the use-case steps.
+
+112
+00:10:15.041 --> 00:10:17.848
+Verify active membership is an action.
+
+113
+00:10:17.848 --> 00:10:20.359
+Query the Membership table is not.
+
+114
+00:10:20.359 --> 00:10:23.978
+That is implementation, and it belongs to design.
+
+115
+00:10:23.978 --> 00:10:29.221
+Click Book is not either, because that is the screen, not the business.
+
+116
+00:10:29.221 --> 00:10:31.289
+Two small notes on notation.
+
+117
+00:10:31.289 --> 00:10:40.965
+First, the arrows between nodes are control flows, drawn with open arrowheads, and they say only one thing, the order of execution.
+
+118
+00:10:40.965 --> 00:10:44.066
+Label a flow only when it carries a guard.
+
+119
+00:10:44.066 --> 00:10:48.941
+Second, an action can be drawn with a small rake symbol inside it.
+
+120
+00:10:48.941 --> 00:10:53.815
+The rake says that this one box stands for a whole other activity.
+
+121
+00:10:53.815 --> 00:11:03.343
+That is how an included use case, such as Verify Active Membership, can appear in many diagrams without being redrawn every time.
+
+122
+00:11:03.343 --> 00:11:09.103
+It is the activity diagram's version of drawing something once and reusing it.
+
+123
+00:11:09.103 --> 00:11:12.644
+Branches in a process are drawn with a diamond.
+
+124
+00:11:12.644 --> 00:11:22.662
+A decision has one flow coming in and two or more going out, and every outgoing flow carries a guard, a condition in square brackets.
+
+125
+00:11:22.662 --> 00:11:29.893
+When a token reaches the decision, exactly one guard is true, and the token leaves by that flow.
+
+126
+00:11:29.893 --> 00:11:36.371
+The capacity decision in Book a Class has two guards, seats available, and class full.
+
+127
+00:11:36.371 --> 00:11:43.677
+Guards follow two rules, and breaking either one is the most common source of confusing diagrams.
+
+128
+00:11:43.677 --> 00:11:50.004
+They must not overlap, because two true guards would send a token in two directions.
+
+129
+00:11:50.004 --> 00:11:57.085
+And together they must cover every case, because a token that meets no true guard is stranded.
+
+130
+00:11:57.085 --> 00:12:04.919
+The language gives you the guard else for the leftover case, which is a safe way to make a set complete.
+
+131
+00:12:04.919 --> 00:12:08.233
+But where you can, write the real condition.
+
+132
+00:12:08.233 --> 00:12:12.828
+A stakeholder understands class full better than a bare else.
+
+133
+00:12:12.828 --> 00:12:17.135
+A merge is the same diamond with the reverse arrangement.
+
+134
+00:12:17.135 --> 00:12:20.989
+Several flows in, one flow out, and it never waits.
+
+135
+00:12:20.989 --> 00:12:24.616
+Whichever token arrives passes straight through.
+
+136
+00:12:24.616 --> 00:12:33.079
+In Book a Class, the confirmed path and the waitlisted path meet at a merge before the member reads the outcome.
+
+137
+00:12:33.079 --> 00:12:40.031
+One diamond serves two purposes, so you tell them apart by counting the arrows on each side.
+
+138
+00:12:40.031 --> 00:12:41.618
+There is a trap here.
+
+139
+00:12:41.618 --> 00:12:50.913
+The specification gives an action with several incoming flows the behavior of a join, which means it waits for all of them.
+
+140
+00:12:50.913 --> 00:12:56.429
+That is not what most people expect when they draw two arrows into a box.
+
+141
+00:12:56.429 --> 00:12:58.092
+So never rely on that.
+
+142
+00:12:58.092 --> 00:13:01.341
+Draw an explicit merge or an explicit join.
+
+143
+00:13:01.341 --> 00:13:04.439
+Two optional symbols finish the notation.
+
+144
+00:13:04.439 --> 00:13:13.205
+An object node is a rectangle showing data passing between actions, and it can name a state, like Booking Requested.
+
+145
+00:13:13.205 --> 00:13:21.517
+A time event is an hourglass, for something that waits for a moment, like a reminder the night before a class.
+
+146
+00:13:21.517 --> 00:13:22.408
+Quick recap.
+
+147
+00:13:22.408 --> 00:13:23.597
+Think in tokens.
+
+148
+00:13:23.597 --> 00:13:33.623
+A diagram starts at one initial node and can end with an activity final, which stops everything, or a flow final, which stops one path.
+
+149
+00:13:33.623 --> 00:13:40.976
+A decision sends the token down exactly one guarded path, so guards must be exclusive and complete.
+
+150
+00:13:40.976 --> 00:13:44.764
+A merge brings paths back together and never waits.
+
+151
+00:13:44.764 --> 00:13:50.483
+And always draw merges and joins explicitly, never as bare arrows into a box.
+
+152
+00:13:50.483 --> 00:13:51.728
+Now concurrency.
+
+153
+00:13:51.728 --> 00:13:57.021
+A fork is a thick bar with one flow coming in and several going out.
+
+154
+00:13:57.021 --> 00:14:06.829
+When the token arrives, a token starts down every outgoing flow, and the actions on those flows are independent of each other.
+
+155
+00:14:06.829 --> 00:14:08.930
+A join is the opposite bar.
+
+156
+00:14:08.930 --> 00:14:18.738
+Several flows in and one out, and it waits until a token has arrived on every incoming flow before it lets one token continue.
+
+157
+00:14:18.738 --> 00:14:26.989
+Together they say that two things happen in parallel and the process does not move on until both are done.
+
+158
+00:14:26.989 --> 00:14:36.174
+In Book a Class, once the booking is confirmed, the system adds it to the session's roster and sends the confirmation.
+
+159
+00:14:36.174 --> 00:14:41.856
+Neither needs the other, so a fork starts both and a join waits for both.
+
+160
+00:14:41.856 --> 00:14:45.125
+And be honest about what you are claiming.
+
+161
+00:14:45.125 --> 00:14:53.843
+If the sponsor asks tomorrow that the email show the roster position, the two actions are no longer independent.
+
+162
+00:14:53.843 --> 00:14:55.322
+The fork has to go.
+
+163
+00:14:55.322 --> 00:15:02.483
+A diagram is a precise statement, and it is wrong the moment the statement stops being true.
+
+164
+00:15:02.483 --> 00:15:09.234
+The four control nodes are easy to mix up, so here is what each one does with tokens.
+
+165
+00:15:09.234 --> 00:15:16.382
+A decision takes one token in and sends one out, down the single flow whose guard is true.
+
+166
+00:15:16.382 --> 00:15:17.732
+It does not wait.
+
+167
+00:15:17.732 --> 00:15:23.610
+A merge takes one token in from whichever branch arrives and passes it on.
+
+168
+00:15:23.610 --> 00:15:25.516
+It does not wait either.
+
+169
+00:15:25.516 --> 00:15:30.837
+A fork takes one token in and sends one out on every outgoing flow.
+
+170
+00:15:30.837 --> 00:15:35.603
+And only the join waits, for a token on every incoming flow.
+
+171
+00:15:35.603 --> 00:15:37.668
+Two classic errors follow.
+
+172
+00:15:37.668 --> 00:15:45.769
+Put a join where two decision branches come together, and the join waits for a token on both branches.
+
+173
+00:15:45.769 --> 00:15:47.675
+Only one will ever come.
+
+174
+00:15:47.675 --> 00:15:49.820
+The activity hangs forever.
+
+175
+00:15:49.820 --> 00:16:01.813
+Put a merge where two forked flows come together, and the first token passes through, and so does the second, so everything after the merge runs twice.
+
+176
+00:16:01.813 --> 00:16:09.517
+When a diagram misbehaves as you trace a token through it, check the diamonds and the bars first.
+
+177
+00:16:09.517 --> 00:16:11.041
+Next, who does what.
+
+178
+00:16:11.041 --> 00:16:19.041
+A swimlane, also called a partition, is a labeled column or row that groups actions by who performs them.
+
+179
+00:16:19.041 --> 00:16:21.860
+Each action sits in exactly one lane.
+
+180
+00:16:21.860 --> 00:16:35.192
+A flow that crosses a lane boundary is a hand-off, and hand-offs are often the most interesting part of a process, because that is where information gets lost and delays hide.
+
+181
+00:16:35.192 --> 00:16:39.078
+Lanes can be actors, roles, departments or systems.
+
+182
+00:16:39.078 --> 00:16:49.668
+Book a Class has two lanes, the Member, who selects the class and reads the outcome, and the Booking system, which does everything between.
+
+183
+00:16:49.668 --> 00:16:59.801
+At Pulse Fitness you would add a front-desk lane the moment a flow involves an associate, such as a walk-in booking made at the desk.
+
+184
+00:16:59.801 --> 00:17:07.801
+Keep the lanes few, three or four at most, and use the same names as the actors in your use-case diagram.
+
+185
+00:17:07.801 --> 00:17:10.239
+An empty lane should be deleted.
+
+186
+00:17:10.239 --> 00:17:15.724
+And if an action seems to belong to two lanes, it is really two actions.
+
+187
+00:17:15.724 --> 00:17:22.970
+Here is a reliable five-step procedure for turning a use-case description into an activity diagram.
+
+188
+00:17:22.970 --> 00:17:24.581
+One, list the actions.
+
+189
+00:17:24.581 --> 00:17:31.168
+Take the verbs in the main flow, one per step, and phrase each as a short verb and object.
+
+190
+00:17:31.168 --> 00:17:39.220
+Two, assign each action to a performer and draw the lanes, using the actors from the use case plus the system.
+
+191
+00:17:39.220 --> 00:17:47.857
+Three, order the actions with flows, and turn each alternate flow into a guarded branch from the step where it starts.
+
+192
+00:17:47.857 --> 00:17:52.175
+Every decision gets guards that are exclusive and complete.
+
+193
+00:17:52.175 --> 00:17:54.737
+Four, look for independent actions.
+
+194
+00:17:54.737 --> 00:18:01.251
+Where two steps do not depend on each other, replace the sequence with a fork and a join.
+
+195
+00:18:01.251 --> 00:18:03.081
+And five, check the ends.
+
+196
+00:18:03.081 --> 00:18:10.913
+Every path must reach a final node, and the final nodes should match the postconditions in the description.
+
+197
+00:18:10.913 --> 00:18:12.962
+Notice what step three says.
+
+198
+00:18:12.962 --> 00:18:15.890
+Alternate flows are not an afterthought.
+
+199
+00:18:15.890 --> 00:18:17.793
+They become the decisions.
+
+200
+00:18:17.793 --> 00:18:24.455
+Here is the finished diagram for Book a Class in the Pulse Booking and Membership System.
+
+201
+00:18:24.455 --> 00:18:32.465
+The Member lane has the first action, select a class and request a booking, and the last, read the outcome.
+
+202
+00:18:32.465 --> 00:18:42.645
+The system lane verifies the membership, and a decision sends a membership that is not active to a renewal prompt and an activity final.
+
+203
+00:18:42.645 --> 00:18:48.783
+Otherwise the system creates a booking in the Requested state and checks capacity.
+
+204
+00:18:48.783 --> 00:18:58.439
+A second decision sends a full class to the waitlist, with a waitlist notice, and sends a class with seats to the confirm action.
+
+205
+00:18:58.439 --> 00:19:04.053
+After confirming, the fork and join handle the roster and the confirmation.
+
+206
+00:19:04.053 --> 00:19:08.844
+The two paths meet at a merge, and the member reads the outcome.
+
+207
+00:19:08.844 --> 00:19:18.949
+Read it once from top to bottom, then trace each of the three endings with your finger, the renewal, the waitlist and the confirmation.
+
+208
+00:19:18.949 --> 00:19:24.414
+If a finger gets stuck, or two fingers are needed, the diagram has a bug.
+
+209
+00:19:24.414 --> 00:19:29.572
+So when do you reach for an activity diagram, and when do you not?
+
+210
+00:19:29.572 --> 00:19:37.856
+Reach for it when the question is about the flow of work, with many branches, parallel steps or hand-offs.
+
+211
+00:19:37.856 --> 00:19:47.234
+It is also the best diagram for showing a stakeholder every alternate flow without making them hop between step numbers.
+
+212
+00:19:47.234 --> 00:19:48.485
+Now when not to.
+
+213
+00:19:48.485 --> 00:19:57.316
+An activity diagram An activity diagram cannot tell you which class owns an operation, because it has no objects.
+
+214
+00:19:57.316 --> 00:20:04.662
+And it cannot tell you the legal statuses of a booking, because it follows a flow, not a life.
+
+215
+00:20:04.662 --> 00:20:09.664
+Those jobs belong to the sequence diagram and the state machine.
+
+216
+00:20:09.664 --> 00:20:12.165
+Also keep it to a readable size.
+
+217
+00:20:12.165 --> 00:20:18.573
+A diagram with more than about fifteen or twenty actions is trying to do too much.
+
+218
+00:20:18.573 --> 00:20:24.434
+When a part of the process has grown its own complexity, do not cram it in.
+
+219
+00:20:24.434 --> 00:20:29.123
+Turn it into a rake action and give it a diagram of its own.
+
+220
+00:20:29.123 --> 00:20:31.468
+That keeps each page one idea.
+
+221
+00:20:31.468 --> 00:20:39.674
+Reviewers read the top-level diagram in a minute, and open the subprocess only if they want to know more.
+
+222
+00:20:39.674 --> 00:20:43.034
+Good analysts draw fewer, clearer diagrams.
+
+223
+00:20:43.034 --> 00:20:43.883
+Quick recap.
+
+224
+00:20:43.883 --> 00:20:49.183
+A fork starts every outgoing flow, and a join waits for every incoming one.
+
+225
+00:20:49.183 --> 00:20:53.212
+A merge is for alternatives, where only one path arrives.
+
+226
+00:20:53.212 --> 00:20:57.876
+Swimlanes put every action in exactly one lane and show hand-offs.
+
+227
+00:20:57.876 --> 00:21:03.036
+Build the diagram in five steps, with alternate flows becoming decisions.
+
+228
+00:21:03.036 --> 00:21:08.690
+And use it for flows of work, not for object collaboration or object lifecycles.
+
+229
+00:21:08.690 --> 00:21:10.722
+Pause the video and try this.
+
+230
+00:21:10.722 --> 00:21:16.259
+In the check-in use case, the associate selects the member from today's roster.
+
+231
+00:21:16.259 --> 00:21:24.739
+The system verifies the booking is Confirmed and the class has not started, marks it CheckedIn, and shows a confirmation.
+
+232
+00:21:24.739 --> 00:21:29.926
+Alternate two a, no booking today, so the system offers a walk-in booking.
+
+233
+00:21:29.926 --> 00:21:35.462
+Alternate two b, the membership is frozen or cancelled, so check-in is blocked.
+
+234
+00:21:35.462 --> 00:21:37.425
+Sketch the activity diagram.
+
+235
+00:21:37.425 --> 00:21:38.897
+You have two minutes.
+
+236
+00:23:38.897 --> 00:23:40.566
+Let's check your work.
+
+237
+00:23:40.566 --> 00:23:45.877
+There is one decision after the member is selected, with three guards.
+
+238
+00:23:45.877 --> 00:23:51.112
+Membership frozen or cancelled leads to a blocked message and an end.
+
+239
+00:23:51.112 --> 00:23:57.333
+No booking today leads to a rake action for Book a Class, the walk-in, and an end.
+
+240
+00:23:57.333 --> 00:24:06.210
+And booking Confirmed with the class not started leads to marking the booking CheckedIn and showing the confirmation.
+
+241
+00:24:06.210 --> 00:24:07.727
+Did you need a fork?
+
+242
+00:24:07.727 --> 00:24:07.955
+No.
+
+243
+00:24:07.955 --> 00:24:14.480
+Every step needs the one before it, and a fork would be a false claim of independence.
+
+244
+00:24:14.480 --> 00:24:17.211
+Not every diagram needs concurrency.
+
+245
+00:24:17.211 --> 00:24:18.577
+Here is the bonus.
+
+246
+00:24:18.577 --> 00:24:22.522
+Try the exclusive and complete rule on those guards.
+
+247
+00:24:22.522 --> 00:24:28.895
+A booking that exists but is for a class that has already started fits none of them.
+
+248
+00:24:28.895 --> 00:24:34.889
+The description is silent, so the guards exposed a gap to take to stakeholders.
+
+249
+00:24:34.889 --> 00:24:37.544
+That is the notation doing its job.
+
+250
+00:24:37.544 --> 00:24:41.793
+Now the same use case as a conversation between objects.
+
+251
+00:24:41.793 --> 00:24:49.501
+A sequence diagram shows how a group of participants cooperates to complete one scenario, in time order.
+
+252
+00:24:49.501 --> 00:24:52.539
+Participants are laid out across the top.
+
+253
+00:24:52.539 --> 00:24:53.948
+Time runs downward.
+
+254
+00:24:53.948 --> 00:25:02.989
+Each message is an arrow between two participants, drawn at the height that places it in order relative to all the others.
+
+255
+00:25:02.989 --> 00:25:04.620
+Read it like a script.
+
+256
+00:25:04.620 --> 00:25:10.178
+The first message at the top happens first, the next one down happens next.
+
+257
+00:25:10.178 --> 00:25:15.514
+How far apart the arrows are has no meaning, and there is no time scale.
+
+258
+00:25:15.514 --> 00:25:17.812
+Only the vertical order counts.
+
+259
+00:25:17.812 --> 00:25:22.777
+Unlike the activity diagram, the sequence diagram is about objects.
+
+260
+00:25:22.777 --> 00:25:30.633
+The participants are instances of the classes in your class diagram, plus the actors who start things off.
+
+261
+00:25:30.633 --> 00:25:33.301
+That is exactly why it is so useful.
+
+262
+00:25:33.301 --> 00:25:41.379
+It tests the class model against a real scenario, and it tells you quickly if the model is missing something.
+
+263
+00:25:41.379 --> 00:25:47.311
+Each participant is a rectangle at the top with a dashed vertical line below it.
+
+264
+00:25:47.311 --> 00:25:49.239
+That line is the lifeline.
+
+265
+00:25:49.239 --> 00:25:53.614
+The label is an optional name, a colon, and the class name.
+
+266
+00:25:53.614 --> 00:26:03.550
+So colon ClassSession means some object of the class ClassSession, while tueSpin colon ClassSession would mean one particular session.
+
+267
+00:26:03.550 --> 00:26:09.185
+An actor can be a stick figure, or a box with the stereotype actor above it.
+
+268
+00:26:09.185 --> 00:26:19.714
+Arrange the participants so the flow reads left to right, the actor first, then the first object it talks to, then the objects that one calls.
+
+269
+00:26:19.714 --> 00:26:31.207
+Book a Class has four, the Member, a BookingService that coordinates the work, a ClassSession that knows its capacity, and a Booking created along the way.
+
+270
+00:26:31.207 --> 00:26:34.173
+Now notice a flag on the BookingService.
+
+271
+00:26:34.173 --> 00:26:38.399
+The eleven classes of the Pulse model do not include one.
+
+272
+00:26:38.399 --> 00:26:42.625
+A coordinator like this is a common shortcut in analysis.
+
+273
+00:26:42.625 --> 00:26:45.517
+Treat it as a question to settle later.
+
+274
+00:26:45.517 --> 00:26:55.757
+A message is an arrow from the sender's lifeline to the receiver's, and the arrow style tells you what kind of communication it is.
+
+275
+00:26:55.757 --> 00:27:00.369
+A synchronous call is a solid line with a filled arrowhead.
+
+276
+00:27:00.369 --> 00:27:03.886
+The sender waits until the receiver finishes.
+
+277
+00:27:03.886 --> 00:27:09.514
+A reply is a dashed line with an open arrowhead, the result coming back.
+
+278
+00:27:09.514 --> 00:27:21.943
+An asynchronous message is a solid line with an open arrowhead, and the sender carries on without waiting, like handing a confirmation email to a mail service.
+
+279
+00:27:21.943 --> 00:27:29.134
+A self message loops back to the same lifeline, an object calling one of its own operations.
+
+280
+00:27:29.134 --> 00:27:41.250
+A create message is a dashed line with an open arrowhead that ends at the box of the new lifeline, and a destroy is a large cross at the end of a lifeline.
+
+281
+00:27:41.250 --> 00:27:42.891
+Two more forms exist.
+
+282
+00:27:42.891 --> 00:27:48.597
+A found message starts from a small filled dot, a lost one ends at a dot.
+
+283
+00:27:48.597 --> 00:27:51.724
+You will rarely need either in analysis.
+
+284
+00:27:51.724 --> 00:27:54.947
+Now the most important rule of the notation.
+
+285
+00:27:54.947 --> 00:28:03.810
+The label on a message is the operation being requested, with arguments if they help, such as add booking with a booking.
+
+286
+00:28:03.810 --> 00:28:07.179
+It names an operation of the receiver's class.
+
+287
+00:28:07.179 --> 00:28:15.090
+If a ClassSession receives check capacity, then the ClassSession class must have a check capacity operation.
+
+288
+00:28:15.090 --> 00:28:18.020
+That is the link between the two models.
+
+289
+00:28:18.020 --> 00:28:26.589
+Replies are labeled with what comes back, like has space, and are often left out when they carry nothing interesting.
+
+290
+00:28:26.589 --> 00:28:34.939
+Show them when the next step depends on the answer, as it does here, because the answer decides which branch runs.
+
+291
+00:28:34.939 --> 00:28:38.016
+And the arrow's direction means something.
+
+292
+00:28:38.016 --> 00:28:46.585
+It points at the object that will carry out the operation, which is not always the object that seems to be in charge.
+
+293
+00:28:46.585 --> 00:28:55.448
+If the arrow points at the wrong lifeline, the operation lands on the wrong class, and the mistake spreads into the code.
+
+294
+00:28:55.448 --> 00:29:08.051
+An activation bar is a thin rectangle on a lifeline marking the time when that participant is executing, from the moment a call arrives until its work and any reply are done.
+
+295
+00:29:08.051 --> 00:29:18.046
+When an object calls itself, a second bar is drawn on top of the first, slightly offset, which shows one operation running inside another.
+
+296
+00:29:18.046 --> 00:29:22.391
+Activation bars show at a glance which object is in control.
+
+297
+00:29:22.391 --> 00:29:29.489
+In the Book a Class diagram the BookingService has a long bar, because it orchestrates everything.
+
+298
+00:29:29.489 --> 00:29:36.442
+The ClassSession has two short ones, one for the capacity check, and one for adding the booking.
+
+299
+00:29:36.442 --> 00:29:41.077
+The Booking has short ones for confirming or waitlisting itself.
+
+300
+00:29:41.077 --> 00:29:51.724
+If you are drawing by hand, activations are optional, but they make long diagrams much easier to read, especially for people who did not draw them.
+
+301
+00:29:51.724 --> 00:29:52.571
+Quick recap.
+
+302
+00:29:52.571 --> 00:29:59.631
+A sequence diagram reads like a script, from top to bottom, with only the order of arrows mattering.
+
+303
+00:29:59.631 --> 00:30:03.937
+Lifelines are objects from the class diagram, plus the actor.
+
+304
+00:30:03.937 --> 00:30:10.926
+Solid filled arrows are calls, dashed open arrows are replies, and creation ends at a new lifeline.
+
+305
+00:30:10.926 --> 00:30:15.162
+Every message label is an operation on the receiver's class.
+
+306
+00:30:15.162 --> 00:30:18.621
+And activation bars show which object is working.
+
+307
+00:30:18.621 --> 00:30:28.046
+A sequence diagram that could only draw one straight line of messages would be too weak, because use cases have alternate flows.
+
+308
+00:30:28.046 --> 00:30:31.654
+The language solves that with combined fragments.
+
+309
+00:30:31.654 --> 00:30:41.005
+A combined fragment is a rectangle drawn over the lifelines it affects, with a small tag at the upper left naming its operator.
+
+310
+00:30:41.005 --> 00:30:51.019
+A fragment with several alternatives is split into operands by dashed horizontal lines, and each operand has a guard in square brackets.
+
+311
+00:30:51.019 --> 00:30:54.259
+At the survey level you need five operators.
+
+312
+00:30:54.259 --> 00:30:56.983
+They are alt, opt, loop, par and ref.
+
+313
+00:30:56.983 --> 00:30:59.118
+Notice how familiar they are.
+
+314
+00:30:59.118 --> 00:31:03.831
+Alt is the decision node of the activity diagram, wearing a box.
+
+315
+00:31:03.831 --> 00:31:05.672
+Par is the fork and join.
+
+316
+00:31:05.672 --> 00:31:10.090
+Ref reaches across to another diagram, much as the rake did.
+
+317
+00:31:10.090 --> 00:31:17.379
+The same ideas appear in both notations, which is part of why checking one against the other works.
+
+318
+00:31:17.379 --> 00:31:19.164
+Alt means alternatives.
+
+319
+00:31:19.164 --> 00:31:24.750
+Exactly one operand runs, chosen by its guard, and else covers the rest.
+
+320
+00:31:24.750 --> 00:31:34.293
+In Book a Class, the guard seats available sends the booking to confirm, and the guard class full sends it to the waitlist.
+
+321
+00:31:34.293 --> 00:31:37.707
+The same rules as for decision guards apply.
+
+322
+00:31:37.707 --> 00:31:40.655
+They should be exclusive and complete.
+
+323
+00:31:40.655 --> 00:31:42.517
+Opt is the small cousin.
+
+324
+00:31:42.517 --> 00:31:50.276
+It has a single operand that runs only if its guard is true, and otherwise the messages are skipped.
+
+325
+00:31:50.276 --> 00:31:53.690
+Think of it as an alt with only one operand.
+
+326
+00:31:53.690 --> 00:32:02.224
+At Pulse Fitness, send a receipt only if the member asked for one is an opt, with the guard receipt requested.
+
+327
+00:32:02.224 --> 00:32:08.741
+When you are choosing between them, ask whether something happens in the other case.
+
+328
+00:32:08.741 --> 00:32:14.328
+If the other case does something too, such as waitlisting, it is an alt.
+
+329
+00:32:14.328 --> 00:32:18.207
+If the other case is simply nothing, it is an opt.
+
+330
+00:32:18.207 --> 00:32:24.883
+Loop repeats its operand while its guard holds, and it can state a minimum and a maximum.
+
+331
+00:32:24.883 --> 00:32:32.010
+Send a reminder for each Confirmed booking in tomorrow's classes, one after another, is a loop.
+
+332
+00:32:32.010 --> 00:32:37.261
+Par runs its operands at the same time, with no ordering between them.
+
+333
+00:32:37.261 --> 00:32:51.215
+In Book a Class, adding the booking to the roster and sending the confirmation can sit in a par, which is the sequence diagram's way of saying what the fork said in the activity diagram.
+
+334
+00:32:51.215 --> 00:32:56.541
+Ref is a reference to another sequence diagram, drawn in its own place.
+
+335
+00:32:56.541 --> 00:33:05.243
+The included use case, Verify Active Membership, can be drawn once and referred to from every diagram that needs it.
+
+336
+00:33:05.243 --> 00:33:14.020
+Other operators exist, such as break, which exits the enclosing fragment, and some for forbidden or critical regions.
+
+337
+00:33:14.020 --> 00:33:18.746
+In analysis you will rarely need them, so do not memorize them.
+
+338
+00:33:18.746 --> 00:33:23.172
+Know the five, and look up the rest when you have a reason.
+
+339
+00:33:23.172 --> 00:33:26.743
+Now walk through the finished diagram from the top.
+
+340
+00:33:26.743 --> 00:33:34.795
+The member sends request booking to the BookingService, a synchronous call, so the service's activation bar begins.
+
+341
+00:33:34.795 --> 00:33:38.576
+The service checks the membership with a self message.
+
+342
+00:33:38.576 --> 00:33:46.839
+Then the outer alt fragment begins, with the operand membership active on top and membership not active at the bottom.
+
+343
+00:33:46.839 --> 00:33:55.171
+In the first operand, the service sends a create message, and the Booking lifeline starts there, lower than the others.
+
+344
+00:33:55.171 --> 00:34:00.282
+That placement tells the reader that the booking did not exist until now.
+
+345
+00:34:00.282 --> 00:34:06.234
+Then the service asks the ClassSession to check capacity and receives has space back.
+
+346
+00:34:06.234 --> 00:34:11.485
+Everything so far is common to the main flow and to the waitlist alternate.
+
+347
+00:34:11.485 --> 00:34:18.207
+The diagram divides only when the answer comes back, and that is where the next fragment begins.
+
+348
+00:34:18.207 --> 00:34:21.633
+A second, nested alt now splits on that answer.
+
+349
+00:34:21.633 --> 00:34:31.038
+If seats are available, the service sends confirm to the booking, add booking to the session, and notify confirmed to the member.
+
+350
+00:34:31.038 --> 00:34:39.714
+If the class is full, it sends waitlist to the booking, receives a position, and sends notify waitlisted to the member.
+
+351
+00:34:39.714 --> 00:34:44.015
+Then the bottom operand of the outer alt, the renewal path.
+
+352
+00:34:44.015 --> 00:34:48.608
+It contains a single message, the prompt renewal to the member.
+
+353
+00:34:48.608 --> 00:34:51.305
+It contains no create message at all.
+
+354
+00:34:51.305 --> 00:34:53.274
+That absence is meaningful.
+
+355
+00:34:53.274 --> 00:35:02.678
+It is the diagram's way of saying that no booking exists in that scenario, which is exactly the postcondition of alternate two a.
+
+356
+00:35:02.678 --> 00:35:12.666
+A careful reader should be able to find every postcondition of the use case in the diagram, including the ones that say nothing happened.
+
+357
+00:35:12.666 --> 00:35:18.207
+If a postcondition has no visible home in the diagram, something is missing.
+
+358
+00:35:18.207 --> 00:35:21.283
+How much should one sequence diagram hold?
+
+359
+00:35:21.283 --> 00:35:31.025
+Strictly, a sequence diagram shows an interaction, and the cleanest way to draw one is a single scenario, one path from start to end.
+
+360
+00:35:31.025 --> 00:35:35.273
+A use case with three flows then has three short diagrams.
+
+361
+00:35:35.273 --> 00:35:40.181
+Fragments let you fold the alternates into one, as our figure does.
+
+362
+00:35:40.181 --> 00:35:43.623
+That is convenient for two or three alternates.
+
+363
+00:35:43.623 --> 00:35:51.680
+It stops being convenient when fragments nest deeper than two levels, or the diagram no longer fits on a page.
+
+364
+00:35:51.680 --> 00:35:59.225
+Then split the scenarios into separate diagrams, and use a ref for any part that several of them share.
+
+365
+00:35:59.225 --> 00:36:01.569
+Two scope rules keep you honest.
+
+366
+00:36:01.569 --> 00:36:11.384
+Draw one use case at a time, never the whole system, because a whole-system sequence diagram is unreadable and is not a real artifact.
+
+367
+00:36:11.384 --> 00:36:17.610
+And in analysis, draw only the actors and the domain classes from your class diagram.
+
+368
+00:36:17.610 --> 00:36:21.931
+Screens, controllers and database classes belong to design.
+
+369
+00:36:21.931 --> 00:36:25.897
+Every message is a small claim about the class diagram.
+
+370
+00:36:25.897 --> 00:36:34.046
+When the BookingService sends check capacity to the ClassSession, it claims that ClassSession has that operation.
+
+371
+00:36:34.046 --> 00:36:39.599
+So walk down the arrows and check each claim against the model from Week six.
+
+372
+00:36:39.599 --> 00:36:44.575
+That check is the main way a sequence diagram improves a class model.
+
+373
+00:36:44.575 --> 00:36:49.984
+It finds operations the model forgot to list, and classes it never created.
+
+374
+00:36:49.984 --> 00:37:00.152
+And it finds the opposite problem too, an operation in the class model that no scenario ever calls, which makes you ask whether it is needed.
+
+375
+00:37:00.152 --> 00:37:07.364
+In our diagram, check capacity, add booking, confirm and waitlist all land on classes that own them.
+
+376
+00:37:07.364 --> 00:37:14.215
+But the self message on the BookingService is a question, and so are the notification messages.
+
+377
+00:37:14.215 --> 00:37:17.316
+We will settle those in the worked example.
+
+378
+00:37:17.316 --> 00:37:19.335
+For now, remember the habit.
+
+379
+00:37:19.335 --> 00:37:21.931
+One arrow, one operation, one class.
+
+380
+00:37:21.931 --> 00:37:22.825
+Quick recap.
+
+381
+00:37:22.825 --> 00:37:28.188
+A combined fragment boxes the messages that are conditional or repeated.
+
+382
+00:37:28.188 --> 00:37:37.572
+Alt chooses one operand, opt runs one or skips it, loop repeats, par runs at the same time, and ref points to another diagram.
+
+383
+00:37:37.572 --> 00:37:43.159
+The absence of a message can mean something, like no booking being created.
+
+384
+00:37:43.159 --> 00:37:47.926
+Keep one scenario per diagram, or at most two levels of nesting.
+
+385
+00:37:47.926 --> 00:37:51.724
+And every message is a claim about the class model.
+
+386
+00:37:51.724 --> 00:37:53.735
+Pause the video and try this.
+
+387
+00:37:53.735 --> 00:37:56.925
+Three phrases from Pulse Fitness requirements.
+
+388
+00:37:56.925 --> 00:38:00.738
+One, send the receipt only if the member asked for one.
+
+389
+00:38:00.738 --> 00:38:05.661
+Two, if seats are available confirm the booking, otherwise waitlist it.
+
+390
+00:38:05.661 --> 00:38:10.792
+Three, for every Confirmed booking in tomorrow's classes, send a reminder.
+
+391
+00:38:10.792 --> 00:38:15.715
+Name the combined fragment for each one, and write its guard or guards.
+
+392
+00:38:15.715 --> 00:38:17.379
+You have ninety seconds.
+
+393
+00:39:47.379 --> 00:39:48.787
+Here is the check.
+
+394
+00:39:48.787 --> 00:39:53.792
+Phrase one is an opt fragment, with the guard receipt requested.
+
+395
+00:39:53.792 --> 00:39:58.875
+Nothing happens in the other case, so there is no second operand.
+
+396
+00:39:58.875 --> 00:40:05.131
+Phrase two is an alt fragment with two operands, seats available and class full.
+
+397
+00:40:05.131 --> 00:40:08.885
+Both cases do something, so both get an operand.
+
+398
+00:40:08.885 --> 00:40:19.911
+Phrase three is a loop, with a guard such as each Confirmed booking in tomorrow's classes, because the same message repeats once per booking.
+
+399
+00:40:19.911 --> 00:40:25.620
+If you chose alt for the first phrase, you were not wrong about the idea.
+
+400
+00:40:25.620 --> 00:40:29.061
+An alt with an empty else does the same job.
+
+401
+00:40:29.061 --> 00:40:35.942
+But opt says it more honestly, and it saves the reader a dashed line that means nothing.
+
+402
+00:40:35.942 --> 00:40:41.807
+Now we have the full toolkit, two diagrams, and a use case that feeds both.
+
+403
+00:40:41.807 --> 00:40:47.594
+The last piece is the one that decides whether any of it is worth drawing.
+
+404
+00:40:47.594 --> 00:40:49.862
+Do the three artifacts agree?
+
+405
+00:40:49.862 --> 00:40:53.385
+You now have three descriptions of Book a Class.
+
+406
+00:40:53.385 --> 00:40:59.403
+The use-case description in prose, the activity diagram, and the sequence diagram.
+
+407
+00:40:59.403 --> 00:41:05.421
+They are three views of one behavior, and each does something the others do badly.
+
+408
+00:41:05.421 --> 00:41:11.073
+The prose carries the exact wording and the preconditions and postconditions.
+
+409
+00:41:11.073 --> 00:41:16.651
+The activity diagram shows every branch and every parallel step at a glance.
+
+410
+00:41:16.651 --> 00:41:21.861
+The sequence diagram shows the objects and the order of their requests.
+
+411
+00:41:21.861 --> 00:41:26.926
+The trace figure shows how one line of the description lands in each.
+
+412
+00:41:26.926 --> 00:41:32.503
+Step one becomes an action in the Member lane and a request booking message.
+
+413
+00:41:32.503 --> 00:41:37.054
+Step two becomes an action and a decision, and a self message.
+
+414
+00:41:37.054 --> 00:41:44.393
+Alternate two a becomes a guard, a renewal action and a final node, and an operand of the outer alt.
+
+415
+00:41:44.393 --> 00:41:50.852
+Alternate three a becomes a guard, two actions, and the second operand of the inner alt.
+
+416
+00:41:50.852 --> 00:41:57.310
+The shaded rows are the ones people forget, and the next section is about catching them.
+
+417
+00:41:57.310 --> 00:42:03.666
+Now try it yourself in the interactive element called the activity sequence stepper.
+
+418
+00:42:03.666 --> 00:42:06.768
+It walks Book a Class one step at a time.
+
+419
+00:42:06.768 --> 00:42:13.124
+Choose a scenario at the top, seats available, class full, or membership not active.
+
+420
+00:42:13.124 --> 00:42:18.875
+Press Next step, and the matching element lights up in the activity diagram.
+
+421
+00:42:18.875 --> 00:42:24.247
+Then switch views, and the same step lights up in the sequence diagram.
+
+422
+00:42:24.247 --> 00:42:35.219
+The three panels above the diagram show the use-case step, the activity element and the sequence messages together, so you never lose your place.
+
+423
+00:42:35.219 --> 00:42:37.715
+Watch step five in the main flow.
+
+424
+00:42:37.715 --> 00:42:41.423
+In the activity view, the fork and join light up.
+
+425
+00:42:41.423 --> 00:42:50.881
+In the sequence view, two messages light up in order, and the explanation tells you why the sequence diagram has to pick one.
+
+426
+00:42:50.881 --> 00:42:52.394
+Now the clever part.
+
+427
+00:42:52.394 --> 00:42:58.675
+Tick the box labeled draft with a gap, choose class full, and step to the waitlist.
+
+428
+00:42:58.675 --> 00:43:01.096
+The sequence view reports a gap.
+
+429
+00:43:01.096 --> 00:43:03.517
+That is check two doing its job.
+
+430
+00:43:03.517 --> 00:43:09.164
+Models drift apart when requirements change and only one of them is updated.
+
+431
+00:43:09.164 --> 00:43:14.589
+The cure is a short, repeatable check, run whenever one artifact changes.
+
+432
+00:43:14.589 --> 00:43:20.310
+Treat the use-case description as the master, and test the others against it.
+
+433
+00:43:20.310 --> 00:43:21.573
+Check one, steps.
+
+434
+00:43:21.573 --> 00:43:31.456
+Every step of the main flow appears as at least one action in the activity diagram, and at least one message in the sequence diagram.
+
+435
+00:43:31.456 --> 00:43:37.549
+A step with no counterpart is either missing from a diagram, or not really a step.
+
+436
+00:43:37.549 --> 00:43:39.555
+Check two, alternate flows.
+
+437
+00:43:39.555 --> 00:43:50.849
+Every alternate flow in the description is a guarded branch in the activity diagram, and an alt operand or a diagram of its own in the sequence diagram.
+
+438
+00:43:50.849 --> 00:43:56.497
+This one finds the most defects, because alternates are what authors forget.
+
+439
+00:43:56.497 --> 00:43:58.726
+Check three, names and actors.
+
+440
+00:43:58.726 --> 00:44:12.621
+The actors in the use case are the swimlanes and the actor lifelines, and the same verbs describe the same step everywhere, so a reader can search for one phrase and find it in all three.
+
+441
+00:44:12.621 --> 00:44:14.609
+Check four, guards and ends.
+
+442
+00:44:14.609 --> 00:44:25.046
+The guards use the same wording in both diagrams, they are exclusive and complete, and the final nodes match the postconditions in the description.
+
+443
+00:44:25.046 --> 00:44:26.679
+Check five, operations.
+
+444
+00:44:26.679 --> 00:44:37.614
+Every message arrives at an object whose class in the class diagram has that operation, and any operation that no message ever calls gets a question mark.
+
+445
+00:44:37.614 --> 00:44:39.034
+Check six, statuses.
+
+446
+00:44:39.034 --> 00:44:47.909
+Every message that changes a booking's status matches a transition in the Booking state machine, which lecture seven B draws.
+
+447
+00:44:47.909 --> 00:44:55.294
+For example, a confirm that follows has space corresponds to the transition from Requested to Confirmed.
+
+448
+00:44:55.294 --> 00:44:58.986
+That makes check six the bridge to the next lecture.
+
+449
+00:44:58.986 --> 00:45:03.459
+Notice that checks two and five go beyond the pair of diagrams.
+
+450
+00:45:03.459 --> 00:45:07.861
+They reach back to the use case and across to the class model.
+
+451
+00:45:07.861 --> 00:45:09.565
+That is the whole point.
+
+452
+00:45:09.565 --> 00:45:11.837
+These are not separate drawings.
+
+453
+00:45:11.837 --> 00:45:15.103
+They are one model, seen from five directions.
+
+454
+00:45:15.103 --> 00:45:17.991
+Some differences are not inconsistencies.
+
+455
+00:45:17.991 --> 00:45:29.470
+The sequence diagram has to draw add booking above notify confirmed, because messages have an order, while the activity diagram says the two steps are independent.
+
+456
+00:45:29.470 --> 00:45:35.244
+The activity diagram has no objects at all, while the sequence diagram names four.
+
+457
+00:45:35.244 --> 00:45:40.456
+Those are differences of detail, and each diagram is true to the use case.
+
+458
+00:45:40.456 --> 00:45:44.470
+An inconsistency is when one diagram contradicts another.
+
+459
+00:45:44.470 --> 00:45:50.526
+A path that exists in one and not the other, or a guard that says something different.
+
+460
+00:45:50.526 --> 00:45:52.921
+So which diagram do you reach for?
+
+461
+00:45:52.921 --> 00:45:58.484
+What can happen, in what order, and what runs in parallel, an activity diagram.
+
+462
+00:45:58.484 --> 00:46:05.386
+Who is responsible for each step, and where are the hand-offs, an activity diagram with swimlanes.
+
+463
+00:46:05.386 --> 00:46:11.935
+Which object asks which other object, and which operation does each need, a sequence diagram.
+
+464
+00:46:11.935 --> 00:46:18.414
+What statuses can one object be in, and what moves it between them, a state machine diagram.
+
+465
+00:46:18.414 --> 00:46:22.557
+The reason all this matters is that requirements change.
+
+466
+00:46:22.557 --> 00:46:29.141
+Suppose the sponsor decides that a member who is offered a waitlist place must accept it.
+
+467
+00:46:29.141 --> 00:46:30.399
+Trace the change.
+
+468
+00:46:30.399 --> 00:46:34.985
+The use-case description gets a new step in alternate three a.
+
+469
+00:46:34.985 --> 00:46:39.942
+The system offers the waitlist, and the member accepts or declines.
+
+470
+00:46:39.942 --> 00:46:50.521
+The activity diagram gains a Member-lane action and a decision with two guards, accepts and declines, and the decline branch needs its own end.
+
+471
+00:46:50.521 --> 00:46:57.401
+The sequence diagram gains an offer message to the member, a reply, and an alt on the answer.
+
+472
+00:46:57.401 --> 00:47:00.878
+The Booking state machine may need a new event.
+
+473
+00:47:00.878 --> 00:47:04.799
+Nothing is finished until all four have been touched.
+
+474
+00:47:04.799 --> 00:47:16.118
+If you update only the description, your diagrams will lie to the next reader, and a lie in a diagram is worse than a gap, because people trust pictures.
+
+475
+00:47:16.118 --> 00:47:20.483
+The six checks are how you know that nothing was forgotten.
+
+476
+00:47:20.483 --> 00:47:21.304
+Quick recap.
+
+477
+00:47:21.304 --> 00:47:30.200
+The description, the activity diagram and the sequence diagram are three views of one behavior, and the description is the master.
+
+478
+00:47:30.200 --> 00:47:37.111
+Six checks keep them honest, steps, alternate flows, names, guards and ends, operations and statuses.
+
+479
+00:47:37.111 --> 00:47:39.233
+A difference of detail is fine.
+
+480
+00:47:39.233 --> 00:47:41.149
+A contradiction is a defect.
+
+481
+00:47:41.149 --> 00:47:46.966
+And when a requirement changes, touch every artifact, or none of them can be trusted.
+
+482
+00:47:46.966 --> 00:47:52.220
+Let's finish by doing what an analyst does the day before a review.
+
+483
+00:47:52.220 --> 00:48:02.179
+You have drafted Book a Class for Pulse Fitness, and tomorrow the studio managers at Riverside and Harbor will walk through it.
+
+484
+00:48:02.179 --> 00:48:05.551
+Before you let anyone see it, you audit it.
+
+485
+00:48:05.551 --> 00:48:13.628
+You have the use-case description, a draft activity diagram and a draft sequence diagram, and a marker.
+
+486
+00:48:13.628 --> 00:48:20.922
+The method is the six checks, run in order, and each defect you find gets a fix and a reason.
+
+487
+00:48:20.922 --> 00:48:26.489
+We will find four issues, and each one is a different kind of mismatch.
+
+488
+00:48:26.489 --> 00:48:29.783
+Three of them are defects in the drawings.
+
+489
+00:48:29.783 --> 00:48:32.528
+The fourth is not a mistake at all.
+
+490
+00:48:32.528 --> 00:48:41.468
+It is the behavioral model finding a hole in the structural model, which is exactly why we build models in layers.
+
+491
+00:48:41.468 --> 00:48:45.310
+Let's start with the one that finds most defects.
+
+492
+00:48:45.310 --> 00:48:48.777
+Issue one comes from check two, alternate flows.
+
+493
+00:48:48.777 --> 00:48:54.482
+The draft activity diagram has the class full branch, with the waitlist action.
+
+494
+00:48:54.482 --> 00:48:58.743
+The draft sequence diagram has no waitlist messages at all.
+
+495
+00:48:58.743 --> 00:49:02.643
+After the capacity check, it goes straight to confirm.
+
+496
+00:49:02.643 --> 00:49:05.387
+It silently dropped alternate three a.
+
+497
+00:49:05.387 --> 00:49:07.193
+Nobody did it on purpose.
+
+498
+00:49:07.193 --> 00:49:11.165
+The author drew the main flow, got tired, and moved on.
+
+499
+00:49:11.165 --> 00:49:15.498
+But think about what a developer would do with that diagram.
+
+500
+00:49:15.498 --> 00:49:22.214
+They would implement booking with no waitlist behavior, and the first full class would break.
+
+501
+00:49:22.214 --> 00:49:33.986
+The fix is to add the second operand to the inner alt fragment, with the guard class full, containing waitlist to the booking, and notify waitlisted to the member.
+
+502
+00:49:33.986 --> 00:49:39.908
+Notice that this is the same defect the widget demonstrates with its gap checkbox.
+
+503
+00:49:39.908 --> 00:49:46.552
+It is the most common one, because the main flow is exciting, and the alternates are chores.
+
+504
+00:49:46.552 --> 00:49:49.860
+Issue two comes from check five, operations.
+
+505
+00:49:49.860 --> 00:49:54.447
+In the draft, the check capacity message goes to the Booking.
+
+506
+00:49:54.447 --> 00:49:57.229
+But look at the Week six class model.
+
+507
+00:49:57.229 --> 00:50:04.222
+The capacity attribute belongs to the ClassSession, and so does the check capacity operation.
+
+508
+00:50:04.222 --> 00:50:09.861
+A booking does not know how many seats a class has, and it should not know.
+
+509
+00:50:09.861 --> 00:50:14.448
+The ClassSession knows its own capacity and its own bookings.
+
+510
+00:50:14.448 --> 00:50:21.666
+So the arrow is pointing at the wrong lifeline, and the operation would land on the wrong class.
+
+511
+00:50:21.666 --> 00:50:24.523
+This is exactly the rule from earlier.
+
+512
+00:50:24.523 --> 00:50:29.561
+Give an operation to the class that holds the information it needs.
+
+513
+00:50:29.561 --> 00:50:37.155
+The fix is to send the message to the ClassSession, so the operation lives where the knowledge lives.
+
+514
+00:50:37.155 --> 00:50:41.441
+Here the diagram was wrong and the class model was right.
+
+515
+00:50:41.441 --> 00:50:47.682
+It could have been the other way around, and then you would change the class model.
+
+516
+00:50:47.682 --> 00:50:50.690
+Either way, the check forces a decision.
+
+517
+00:50:50.690 --> 00:50:56.108
+Issue three comes from check one, though it is really a drawing error.
+
+518
+00:50:56.108 --> 00:51:05.396
+In the draft, a join bar brings the confirmed path and the waitlisted path together before the member reads the outcome.
+
+519
+00:51:05.396 --> 00:51:06.479
+Trace a token.
+
+520
+00:51:06.479 --> 00:51:09.111
+A member books a class with seats.
+
+521
+00:51:09.111 --> 00:51:19.096
+The token goes down the confirmed path, through the fork and join for the roster and confirmation, and arrives at the final join.
+
+522
+00:51:19.096 --> 00:51:23.275
+The join waits for a token on its other incoming flow.
+
+523
+00:51:23.275 --> 00:51:26.913
+That token would come from the waitlisted path.
+
+524
+00:51:26.913 --> 00:51:31.557
+But this booking was not waitlisted, so no token ever comes.
+
+525
+00:51:31.557 --> 00:51:33.028
+The activity hangs.
+
+526
+00:51:33.028 --> 00:51:37.826
+The same would happen in the other direction for a full class.
+
+527
+00:51:37.826 --> 00:51:46.727
+Only one of the two paths is ever taken, so the right node is a merge, which lets whichever token arrives continue.
+
+528
+00:51:46.727 --> 00:51:49.127
+The fix is a one-symbol change.
+
+529
+00:51:49.127 --> 00:51:51.526
+But nobody finds it by reading.
+
+530
+00:51:51.526 --> 00:51:55.241
+You find it by tracing a token with your finger.
+
+531
+00:51:55.241 --> 00:51:57.348
+Issue four is not a mistake.
+
+532
+00:51:57.348 --> 00:51:59.530
+It comes from check five too.
+
+533
+00:51:59.530 --> 00:52:05.097
+The draft has the BookingService calling itself with is membership active.
+
+534
+00:52:05.097 --> 00:52:07.505
+Walk it against the class model.
+
+535
+00:52:07.505 --> 00:52:13.524
+A Membership has a status attribute, but no operation that answers the question.
+
+536
+00:52:13.524 --> 00:52:18.263
+And the BookingService is not one of the eleven classes at all.
+
+537
+00:52:18.263 --> 00:52:24.508
+So the behavioral model has found a place where the structural model is incomplete.
+
+538
+00:52:24.508 --> 00:52:25.636
+What do you do?
+
+539
+00:52:25.636 --> 00:52:31.505
+You do not quietly invent a class, and you do not quietly invent an operation.
+
+540
+00:52:31.505 --> 00:52:36.470
+You log it as an open question for whoever owns the class diagram.
+
+541
+00:52:36.470 --> 00:52:38.125
+There are two answers.
+
+542
+00:52:38.125 --> 00:52:45.875
+Either add an is active operation to Membership, so the check lands on the class that knows the status.
+
+543
+00:52:45.875 --> 00:52:51.292
+Or drop the coordinator and let a domain class answer the first request.
+
+544
+00:52:51.292 --> 00:52:52.796
+Both are legitimate.
+
+545
+00:52:52.796 --> 00:53:00.621
+The point is that the question is now written down, with an owner, instead of living in somebody's head.
+
+546
+00:53:00.621 --> 00:53:08.976
+With the four issues handled, run the last check, statuses, against the Booking state machine that lecture seven B draws.
+
+547
+00:53:08.976 --> 00:53:15.466
+The create message makes the booking, and its status is Requested, which is the initial state.
+
+548
+00:53:15.466 --> 00:53:21.197
+When has space is true and the service sends confirm, the status becomes Confirmed.
+
+549
+00:53:21.197 --> 00:53:29.414
+That matches the transition from Requested to Confirmed, on the event capacity checked, with the guard seats available.
+
+550
+00:53:29.414 --> 00:53:35.283
+When the class is full and the service sends waitlist, the status becomes Waitlisted.
+
+551
+00:53:35.283 --> 00:53:42.326
+That matches the transition from Requested to Waitlisted on the same event, with the guard class full.
+
+552
+00:53:42.326 --> 00:53:44.950
+Look at how neatly the guards line up.
+
+553
+00:53:44.950 --> 00:53:51.579
+The same two phrases appear in the activity diagram, the sequence diagram and the state machine.
+
+554
+00:53:51.579 --> 00:53:54.065
+That is what consistency looks like.
+
+555
+00:53:54.065 --> 00:53:57.724
+One condition, spelled the same way, in three places.
+
+556
+00:53:57.724 --> 00:54:02.579
+The last row repeats a point from Week six that is easy to miss.
+
+557
+00:54:02.579 --> 00:54:06.297
+Not every alternate flow produces a state change.
+
+558
+00:54:06.297 --> 00:54:11.683
+Alternate two a, membership not active, ends before any booking exists.
+
+559
+00:54:11.683 --> 00:54:13.731
+There is no create message.
+
+560
+00:54:13.731 --> 00:54:19.800
+No Booking object ever exists, so the state machine has nothing to say about it.
+
+561
+00:54:19.800 --> 00:54:25.793
+That path is handled entirely by the use-case description and the two diagrams.
+
+562
+00:54:25.793 --> 00:54:31.028
+Trying to force it into the Booking state machine would be a mistake.
+
+563
+00:54:31.028 --> 00:54:33.834
+So here is where the audit leaves us.
+
+564
+00:54:33.834 --> 00:54:38.993
+The sequence diagram has its missing operand and the right receiver.
+
+565
+00:54:38.993 --> 00:54:42.786
+The activity diagram has a merge where a join was.
+
+566
+00:54:42.786 --> 00:54:45.972
+One open question is logged with an owner.
+
+567
+00:54:45.972 --> 00:54:49.614
+And the statuses line up with the state machine.
+
+568
+00:54:49.614 --> 00:54:52.724
+All six checks pass, or are written down.
+
+569
+00:54:52.724 --> 00:54:56.897
+That is a model you can walk managers through tomorrow.
+
+570
+00:54:56.897 --> 00:54:58.643
+Five mistakes to avoid.
+
+571
+00:54:58.643 --> 00:55:04.336
+Number one, joining where a merge belongs, or merging where a join belongs.
+
+572
+00:55:04.336 --> 00:55:13.370
+A join after a decision waits for a token that never comes, and a merge after a fork lets every later action run twice.
+
+573
+00:55:13.370 --> 00:55:19.064
+Trace a token through every diamond and bar before you hand the diagram in.
+
+574
+00:55:19.064 --> 00:55:24.758
+Number two, writing decision guards that overlap or leave a case uncovered.
+
+575
+00:55:24.758 --> 00:55:31.438
+Seats available and capacity below twenty could both be true, and a token goes two ways.
+
+576
+00:55:31.438 --> 00:55:35.765
+Only class full leaves a token stranded when seats exist.
+
+577
+00:55:35.765 --> 00:55:42.142
+Make guards exclusive and complete, and if you must, use else for the leftover case.
+
+578
+00:55:42.142 --> 00:55:45.938
+Both of these mistakes can be caught the same way.
+
+579
+00:55:45.938 --> 00:55:47.760
+Do not read the diagram.
+
+580
+00:55:47.760 --> 00:55:55.655
+Run a token through it, once for every possible ending, and watch where the token gets stuck or doubles.
+
+581
+00:55:55.655 --> 00:56:04.110
+Number three, drawing screens and code in an activity diagram, with actions such as click Book or query the table.
+
+582
+00:56:04.110 --> 00:56:10.488
+Keep actions at the level of the use-case steps, in the words a stakeholder would use.
+
+583
+00:56:10.488 --> 00:56:14.493
+The diagram is for the business, not for the compiler.
+
+584
+00:56:14.493 --> 00:56:20.204
+Number four, sending messages to the wrong lifeline, or inventing operations.
+
+585
+00:56:20.204 --> 00:56:25.321
+A message must name an operation that exists on the receiver's class.
+
+586
+00:56:25.321 --> 00:56:32.590
+If it does not exist, either the diagram or the class diagram is wrong, and you must decide which.
+
+587
+00:56:32.590 --> 00:56:36.520
+Never leave an arrow whose operation you cannot find.
+
+588
+00:56:36.520 --> 00:56:46.310
+The sequence diagram is where you discover that the class model is incomplete, so treat every such arrow as a finding, not as noise.
+
+589
+00:56:46.310 --> 00:56:47.942
+Write it down and ask.
+
+590
+00:56:47.942 --> 00:56:55.655
+That is how a model improves, and it is the difference between drawing a diagram and analyzing a system.
+
+591
+00:56:55.655 --> 00:56:58.514
+Number five, letting the diagrams drift.
+
+592
+00:56:58.514 --> 00:57:11.023
+That can mean leaving an alternate flow out of the sequence diagram, or nesting fragments until nobody can read them, or changing the use case without redrawing both diagrams.
+
+593
+00:57:11.023 --> 00:57:14.168
+It happens slowly, and it is nobody's fault.
+
+594
+00:57:14.168 --> 00:57:21.030
+Someone updates one document in a hurry, and a month later nobody can say which version is true.
+
+595
+00:57:21.030 --> 00:57:23.389
+The defense is dull and it works.
+
+596
+00:57:23.389 --> 00:57:28.249
+Run the six consistency checks after every change, even a small one.
+
+597
+00:57:28.249 --> 00:57:33.396
+Steps, alternate flows, names, guards and ends, operations and statuses.
+
+598
+00:57:33.396 --> 00:57:35.969
+The whole check takes a few minutes.
+
+599
+00:57:35.969 --> 00:57:39.757
+Finding the same mismatch in construction takes days.
+
+600
+00:57:39.757 --> 00:57:48.621
+And finding it after go-live means a member standing at the Harbor front desk with a booking the system says does not exist.
+
+601
+00:57:48.621 --> 00:57:50.159
+Let's pull it together.
+
+602
+00:57:50.159 --> 00:57:54.907
+Behavioral models show how a system acts, which a class diagram cannot.
+
+603
+00:57:54.907 --> 00:57:59.587
+An activity diagram models a process as tokens moving through actions.
+
+604
+00:57:59.587 --> 00:58:05.606
+Decisions send one token down one guarded path, and merges let any arriving token through.
+
+605
+00:58:05.606 --> 00:58:09.819
+A fork starts parallel flows, and a join waits for all of them.
+
+606
+00:58:09.819 --> 00:58:13.162
+Swimlanes show who is responsible for each action.
+
+607
+00:58:13.162 --> 00:58:19.448
+A sequence diagram models one scenario as messages between lifelines, read from top to bottom.
+
+608
+00:58:19.448 --> 00:58:30.348
+Calls, dashed replies, asynchronous messages, self messages, creation and activation bars carry the detail, and alt, opt, loop, par and ref carry the alternatives.
+
+609
+00:58:30.348 --> 00:58:34.226
+Every message claims an operation on the receiver's class.
+
+610
+00:58:34.226 --> 00:58:43.655
+The use-case description, the activity diagram and the sequence diagram are three views of one behavior, and six checks keep them consistent.
+
+611
+00:58:43.655 --> 00:58:47.551
+Next time, lecture seven B, the state machine diagram.
+
+612
+00:58:47.551 --> 00:58:50.075
+It takes the third behavioral view.
+
+613
+00:58:50.075 --> 00:58:58.516
+Instead of following a flow of work, or a conversation between objects, it follows one object through its whole life.
+
+614
+00:58:58.516 --> 00:59:05.369
+You will meet states, events, guards, effects, entry, do and exit actions, and deferred events.
+
+615
+00:59:05.369 --> 00:59:19.796
+And you will draw the Booking life cycle that this lecture has been pointing at, with the transitions from Requested to Confirmed and from Requested to Waitlisted that we just matched to our diagrams.
+
+616
+00:59:19.796 --> 00:59:27.082
+Lab three, the state machine engine, is assigned this week, and its due date is on the week overview.
+
+617
+00:59:27.082 --> 00:59:34.873
+Before the next lecture, reread your Assignment three alternate flows and ask of each one a single question.
+
+618
+00:59:34.873 --> 00:59:37.831
+Does it change the status of some object?
+
+619
+00:59:37.831 --> 00:59:41.294
+The ones that do are where state machines begin.
+
+620
+00:59:41.294 --> 00:59:43.241
+See you in lecture seven B.

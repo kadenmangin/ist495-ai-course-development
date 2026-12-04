@@ -39,7 +39,13 @@ pytest labs/lab-00/tests -v
 </code></pre>
 <p>All tests green = full credit.</p>
 <h2>Submit</h2>
-<p><code>starter/sad_toolkit.py</code> only.</p><h3>Starter: <code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — tiny SAD toolkit. Implement the two TODO functions."""
+<p><code>starter/sad_toolkit.py</code> only.</p><h3>Starter: <code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — tiny SAD toolkit. Implement the two TODO functions.
+
+SAD means Systems Analysis and Design. This is the student starter file: each
+function below has a docstring that states the required behavior and a
+placeholder that raises NotImplementedError. Replace each placeholder with a real
+implementation, then run the autograder in ../tests with pytest.
+"""
 
 
 def is_use_case(is_complete_interaction: bool, delivers_value: bool) -&gt; bool:
@@ -84,20 +90,36 @@ def instability(ce: int, ca: int) -&gt; float:
 </tbody>
 </table></div>
 <p><strong>Credit</strong> = all 6 tests pass. <strong>No-credit</strong> = otherwise. There is no partial credit and no write-up for Lab 00. If your environment will not run the tests, contact the instructor during Week 1 — that is the point of this lab.</p>
-<p>Instructor note: to grade against the reference solution, run <code>GRADE_SOLUTION=1 pytest labs/lab-00/tests -v</code>.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — reference solution."""
+<p>Instructor note: to grade against the reference solution, run <code>GRADE_SOLUTION=1 pytest labs/lab-00/tests -v</code>.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — reference solution.
+
+This is the instructor's finished version of the two small helpers that students
+write in ../starter/sad_toolkit.py. The autograder in ../tests can be pointed at
+this file (set GRADE_SOLUTION=1) to prove the tests themselves are correct.
+"""
 
 
 def is_use_case(is_complete_interaction: bool, delivers_value: bool) -&gt; bool:
+    """Return True only when the interaction is complete AND delivers value to an actor."""
+    # bool() normalizes truthy inputs so the result is always a real True/False.
     return bool(is_complete_interaction) and bool(delivers_value)
 
 
 def instability(ce: int, ca: int) -&gt; float:
+    """Return the instability metric I = Ce / (Ce + Ca) for a module.
+
+    ce is the number of outgoing dependencies (efferent coupling) and ca the number
+    of incoming ones (afferent coupling). Raises ValueError for negative counts or
+    when both are zero, because the ratio is undefined for an isolated module.
+    """
+    # Reject impossible (negative) dependency counts first.
     if ce &lt; 0:
         raise ValueError("ce must be non-negative")
     if ca &lt; 0:
         raise ValueError("ca must be non-negative")
+    # With no dependencies in either direction we would divide by zero.
     if ce + ca == 0:
         raise ValueError("instability is undefined when ce + ca == 0")
+    # "/" is true division in Python 3, so this is always a float in [0, 1].
     return ce / (ce + ca)
 </code></pre></div></div></details><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-01-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
 <footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>

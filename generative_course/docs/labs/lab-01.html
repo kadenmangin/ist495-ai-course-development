@@ -90,9 +90,14 @@ Relationships always connect two use cases (source/target are use-case names).
 Associations always connect an actor to a use case.
 
 Implement every function below. Run:  pytest labs/lab-01/tests -v
+
+This is the student starter file: every function body is a placeholder that raises
+NotImplementedError, and the docstring above each one states what to build.
+The autograder is ../tests/test_usecase_model.py.
 """
 from __future__ import annotations
 
+# The only relationship kinds allowed between use cases (already provided for you).
 RELATIONSHIP_TYPES = {"include", "extend", "generalization"}
 
 
@@ -239,9 +244,15 @@ def validate(model: dict) -&gt; dict:
 <li>Cycle detection that only checks immediate self-loops, not a multi-step cycle → autograder test fails.</li>
 <li>Recomputing the relationship graph separately inside both <code>has_relationship_cycle</code> and elsewhere instead of one shared builder → −5 code quality.</li>
 </ul>
-<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-01/tests -v</code> runs the reference solution (17/17).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>usecase_model.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/usecase_model.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — Use-Case Model Validator (reference solution)."""
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-01/tests -v</code> runs the reference solution (17/17).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>usecase_model.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/usecase_model.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — Use-Case Model Validator (reference solution).
+
+This is the instructor's finished version of ../starter/usecase_model.py. It checks a
+use-case model (actors, use cases, and the links between them) for structural
+mistakes, unlinked use cases and circular relationships.
+"""
 from __future__ import annotations
 
+# The only relationship kinds the UML use-case notation allows between use cases.
 RELATIONSHIP_TYPES = {"include", "extend", "generalization"}
 
 
@@ -250,9 +261,17 @@ class UseCaseError(ValueError):
 
 
 def build_index(model: dict) -&gt; dict:
+    """Validate the raw model dict and return a tidy index of it.
+
+    Input is the model dict described in the starter. Output holds sets of actor and
+    use-case names plus the association and relationship lists. Raises UseCaseError
+    on the first structural problem found (duplicates, unknown names, bad types,
+    self-relationships).
+    """
     actors = list(model.get("actors", []))
     use_cases = list(model.get("use_cases", []))
 
+    # Names must be unique: check actors first, tracking what we have seen.
     seen_actors: set = set()
     for a in actors:
         if a in seen_actors:
@@ -265,10 +284,12 @@ def build_index(model: dict) -&gt; dict:
             raise UseCaseError(f"duplicate use case: {uc!r}")
         seen_uc.add(uc)
 
+    # A name cannot be both an actor and a use case, or the diagram would be ambiguous.
     overlap = seen_actors &amp; seen_uc
     if overlap:
         raise UseCaseError(f"name(s) used as both actor and use case: {sorted(overlap)}")
 
+    # Every association must link a known actor to a known use case.
     associations = list(model.get("associations", []))
     for assoc in associations:
         if assoc["actor"] not in seen_actors:
@@ -276,6 +297,7 @@ def build_index(model: dict) -&gt; dict:
         if assoc["use_case"] not in seen_uc:
             raise UseCaseError(f"association references unknown use case {assoc['use_case']!r}")
 
+    # Relationships connect two known use cases, with a valid type and no self-loops.
     relationships = list(model.get("relationships", []))
     for rel in relationships:
         if rel["type"] not in RELATIONSHIP_TYPES:
@@ -288,6 +310,7 @@ def build_index(model: dict) -&gt; dict:
             raise UseCaseError(f"self-relationship on {rel['source']!r} is not allowed")
 
     return {
+        # Hand back sets for fast membership checks, plus the original lists.
         "actors": seen_actors,
         "use_cases": seen_uc,
         "associations": associations,
@@ -296,6 +319,8 @@ def build_index(model: dict) -&gt; dict:
 
 
 def relationship_type_counts(index: dict) -&gt; dict:
+    # Start every known type at zero so missing types still show up in the result.
+    """Count how many relationships of each kind (include, extend, generalization) exist."""
     counts = {t: 0 for t in RELATIONSHIP_TYPES}
     for rel in index["relationships"]:
         counts[rel["type"]] += 1
@@ -303,30 +328,44 @@ def relationship_type_counts(index: dict) -&gt; dict:
 
 
 def actor_use_case_matrix(index: dict) -&gt; dict:
+    # Seed every actor with an empty list so actors without associations are included.
+    """Map each actor to the sorted list of use cases it is directly associated with.
+
+    Actors with no associations still appear, with an empty list.
+    """
     matrix = {actor: [] for actor in index["actors"]}
     for assoc in index["associations"]:
         matrix[assoc["actor"]].append(assoc["use_case"])
     for actor in matrix:
+        # Sort for a deterministic, easily comparable order.
         matrix[actor] = sorted(matrix[actor])
     return matrix
 
 
 def orphan_use_cases(index: dict) -&gt; list:
+    # Collect every use case that appears in at least one association.
+    """Return the sorted names of use cases that no actor is directly associated with."""
     associated = {assoc["use_case"] for assoc in index["associations"]}
     return sorted(index["use_cases"] - associated)
 
 
 def has_relationship_cycle(index: dict) -&gt; bool:
+    # Build an adjacency list: use case -&gt; use cases it points to.
+    """Return True if following relationships (source to target) can loop back on itself."""
     graph: dict[str, list[str]] = {uc: [] for uc in index["use_cases"]}
     for rel in index["relationships"]:
         graph[rel["source"]].append(rel["target"])
 
+    # Classic three-color depth-first search: WHITE = unvisited, GRAY = on the current
+    # path, BLACK = fully explored. Meeting a GRAY node again means we found a cycle.
     WHITE, GRAY, BLACK = 0, 1, 2
     color = {uc: WHITE for uc in index["use_cases"]}
 
     def visit(node: str) -&gt; bool:
+        """Depth-first visit of one use case; return True if a cycle is reachable from it."""
         color[node] = GRAY
         for neighbor in graph[node]:
+            # Reached a node already on the current path: that is a cycle.
             if color[neighbor] == GRAY:
                 return True
             if color[neighbor] == WHITE and visit(neighbor):
@@ -334,12 +373,20 @@ def has_relationship_cycle(index: dict) -&gt; bool:
         color[node] = BLACK
         return False
 
+    # Start a search from every unvisited node so disconnected parts are also checked.
     return any(color[uc] == WHITE and visit(uc) for uc in index["use_cases"])
 
 
 def validate(model: dict) -&gt; dict:
+    """Run every check and return a report dict; never raises.
+
+    A structural error is reported inside the dict (ok=False) instead of as an
+    exception. Otherwise ok is True only when there are no orphan use cases and no
+    cycle.
+    """
     try:
         index = build_index(model)
+    # Structural problems are reported in the result instead of being raised.
     except UseCaseError as exc:
         return {
             "ok": False,
@@ -352,6 +399,7 @@ def validate(model: dict) -&gt; dict:
     orphans = orphan_use_cases(index)
     cycle = has_relationship_cycle(index)
     return {
+        # The model is "ok" only if it has no orphans and no cycles.
         "ok": len(orphans) == 0 and not cycle,
         "errors": [],
         "orphan_use_cases": orphans,

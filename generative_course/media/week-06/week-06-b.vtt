@@ -1,0 +1,2487 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:08.005
+Picture a developer on the Pulse Fitness project, opening the analysts' class diagram for the first time.
+
+2
+00:00:08.005 --> 00:00:12.884
+She finds two boxes, Booking and ClassSession, joined by a line.
+
+3
+00:00:12.884 --> 00:00:17.153
+Then she finds a second line between the same two boxes.
+
+4
+00:00:17.153 --> 00:00:20.813
+One line says a class session has many bookings.
+
+5
+00:00:20.813 --> 00:00:24.548
+The other says a booking has many class sessions.
+
+6
+00:00:24.548 --> 00:00:26.835
+She asks the obvious question.
+
+7
+00:00:26.835 --> 00:00:28.208
+Which one is true?
+
+8
+00:00:28.208 --> 00:00:39.262
+Nobody in the room can say, because the diagram was drawn on two different afternoons by two different people, and neither one checked the other.
+
+9
+00:00:39.262 --> 00:00:46.276
+The developer has to guess, and a guess in a data model becomes a column, a query and a bug.
+
+10
+00:00:46.276 --> 00:00:51.002
+Today is about making sure that never happens to your diagram.
+
+11
+00:00:51.002 --> 00:00:55.119
+Last time you learned what a class diagram is made of.
+
+12
+00:00:55.119 --> 00:01:11.586
+This time you learn to practice it well, to discover classes by acting them out, to choose the right symbol for each relationship, and to review a diagram the way a good analyst reviews one before anyone else has to.
+
+13
+00:01:11.586 --> 00:01:15.913
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:15.913 --> 00:01:27.070
+First, run a Class, Responsibility, Collaborator walkthrough, usually called a CRC session, and turn the cards into classes, attributes, operations and associations.
+
+15
+00:01:27.070 --> 00:01:35.995
+Second, choose between plain association, aggregation and composition using a lifetime test, and put the diamond on the correct end.
+
+16
+00:01:35.995 --> 00:01:43.432
+Third, decide whether generalization is justified using the is-a test, and put the triangle at the superclass.
+
+17
+00:01:43.432 --> 00:01:52.019
+Fourth, find and repair the seven common defects in a flawed class diagram, including backwards and contradictory multiplicity.
+
+18
+00:01:52.019 --> 00:02:01.282
+Fifth, explain how a class diagram differs from a database diagram, and check a class diagram against the use cases it is meant to serve.
+
+19
+00:02:01.282 --> 00:02:13.655
+All of this feeds directly into lab two, the class diagram checker, which is due in week seven, and assignment four, the class diagram itself, which is due at the start of week eight.
+
+20
+00:02:13.655 --> 00:02:18.566
+In lecture six A you met three ways to find candidate classes.
+
+21
+00:02:18.566 --> 00:02:25.693
+You can underline the nouns in a use case, you can brainstorm, and you can reuse patterns.
+
+22
+00:02:25.693 --> 00:02:28.386
+Those all produce a list of names.
+
+23
+00:02:28.386 --> 00:02:34.960
+A Class, Responsibility, Collaborator card, a CRC card, does something more useful.
+
+24
+00:02:34.960 --> 00:02:37.890
+It tests a name by making it do work.
+
+25
+00:02:37.890 --> 00:02:51.433
+Kent Beck and Ward Cunningham proposed the technique in nineteen eighty-nine as a way to teach object thinking, and it has lasted because it costs one pack of index cards.
+
+26
+00:02:51.433 --> 00:02:53.492
+Each card has three parts.
+
+27
+00:02:53.492 --> 00:02:59.907
+At the top is the class name, one thing from the problem domain, such as Booking.
+
+28
+00:02:59.907 --> 00:03:06.481
+Below it are the responsibilities, which are what the class knows and what it does.
+
+29
+00:03:06.481 --> 00:03:13.134
+And beside them are the collaborators, the other classes this one must ask for help.
+
+30
+00:03:13.134 --> 00:03:17.727
+You hold a card in your hand and you speak for that class.
+
+31
+00:03:17.727 --> 00:03:21.054
+Suddenly a class is not a box on a screen.
+
+32
+00:03:21.054 --> 00:03:27.310
+It is a role you have to play, and roles that cannot be played show up quickly.
+
+33
+00:03:27.310 --> 00:03:30.177
+Let's fill in two cards for Pulse Fitness.
+
+34
+00:03:30.177 --> 00:03:32.906
+The Booking card lists responsibilities.
+
+35
+00:03:32.906 --> 00:03:35.022
+Know its status and timestamps.
+
+36
+00:03:35.022 --> 00:03:37.411
+Confirm, waitlist or cancel itself.
+
+37
+00:03:37.411 --> 00:03:39.390
+Check itself in on class day.
+
+38
+00:03:39.390 --> 00:03:42.529
+Its collaborators are Member and ClassSession.
+
+39
+00:03:42.529 --> 00:03:50.992
+The ClassSession card says know its capacity and start time, say whether a seat is free, and know its studio and instructor.
+
+40
+00:03:50.992 --> 00:03:54.609
+Its collaborators are Studio, Instructor and Booking.
+
+41
+00:03:54.609 --> 00:03:57.884
+Now look at what the cards have already told us.
+
+42
+00:03:57.884 --> 00:04:05.869
+Booking needs to know whether a seat is free, but only the ClassSession knows that, so Booking asks the ClassSession.
+
+43
+00:04:05.869 --> 00:04:11.602
+That request is a collaboration, and every collaboration is a candidate association.
+
+44
+00:04:11.602 --> 00:04:14.741
+Responsibilities convert just as mechanically.
+
+45
+00:04:14.741 --> 00:04:18.563
+A responsibility to know something becomes an attribute.
+
+46
+00:04:18.563 --> 00:04:22.248
+A responsibility to do something becomes an operation.
+
+47
+00:04:22.248 --> 00:04:26.479
+So the cards are not a separate technique that you throw away.
+
+48
+00:04:26.479 --> 00:04:32.690
+They are a rough draft of the class diagram, written in a form that is easy to argue about.
+
+49
+00:04:32.690 --> 00:04:34.848
+Now the walkthrough itself.
+
+50
+00:04:34.848 --> 00:04:41.803
+It turns a use case into a short play, with three to six people and one card per class.
+
+51
+00:04:41.803 --> 00:04:47.239
+First, pick one scenario, which means one path through one use case.
+
+52
+00:04:47.239 --> 00:04:54.114
+A member books a spot in a full cycling class and goes on the waitlist is a good size.
+
+53
+00:04:54.114 --> 00:04:58.671
+Do not try to walk a whole use case model in one sitting.
+
+54
+00:04:58.671 --> 00:05:10.103
+Second, seed the cards with the classes you already have from your textual analysis or brainstorming, and give each card to a different person.
+
+55
+00:05:10.103 --> 00:05:13.061
+That person now speaks for the class.
+
+56
+00:05:13.061 --> 00:05:17.058
+Third, read the scenario aloud one step at a time.
+
+57
+00:05:17.058 --> 00:05:23.054
+When a step needs something done, say it as a request addressed to a class.
+
+58
+00:05:23.054 --> 00:05:25.452
+Booking, are there seats left?
+
+59
+00:05:25.452 --> 00:05:26.811
+Notice the habit.
+
+60
+00:05:26.811 --> 00:05:30.009
+You are not saying what the system does.
+
+61
+00:05:30.009 --> 00:05:38.483
+You are saying which class is being asked, and that forces you to decide who owns each piece of knowledge.
+
+62
+00:05:38.483 --> 00:05:41.509
+Fourth, the holder answers or delegates.
+
+63
+00:05:41.509 --> 00:05:47.940
+If the card already has a responsibility that covers the request, the holder says so.
+
+64
+00:05:47.940 --> 00:05:50.663
+If not, the group has three options.
+
+65
+00:05:50.663 --> 00:05:53.387
+Add the responsibility to this card.
+
+66
+00:05:53.387 --> 00:05:55.656
+Create a new class to hold it.
+
+67
+00:05:55.656 --> 00:05:58.758
+Or pass the request on to a collaborator.
+
+68
+00:05:58.758 --> 00:06:07.080
+Whatever you choose, write the change on the card, and add the collaborator to the card that made the request.
+
+69
+00:06:07.080 --> 00:06:14.721
+Fifth, pass a token, a pen or a coin, along each request so everyone can see the path the work takes.
+
+70
+00:06:14.721 --> 00:06:20.395
+Sixth, when the scenario ends, review the stack and look for three signals.
+
+71
+00:06:20.395 --> 00:06:27.961
+A card with only one responsibility and no collaborators is probably an attribute of something else.
+
+72
+00:06:27.961 --> 00:06:35.451
+A card with a long list of unrelated responsibilities is probably two classes pretending to be one.
+
+73
+00:06:35.451 --> 00:06:40.368
+And a card that no request ever reached may not be needed at all.
+
+74
+00:06:40.368 --> 00:06:42.411
+None of these are verdicts.
+
+75
+00:06:42.411 --> 00:06:46.345
+They are questions to take back to the stakeholders.
+
+76
+00:06:46.345 --> 00:06:48.841
+Here is why walking beats listing.
+
+77
+00:06:48.841 --> 00:07:00.659
+Imagine a team that has Member, Membership, ClassSession and Booking, and walks the scenario of a member scheduling a one-to-one session with a personal trainer.
+
+78
+00:07:00.659 --> 00:07:05.725
+Somebody asks, who knows when the trainer and the member are meeting?
+
+79
+00:07:05.725 --> 00:07:13.065
+The ClassSession card says, I am a group class, I have a capacity and an instructor, that is not me.
+
+80
+00:07:13.065 --> 00:07:16.662
+The Booking card says, I point at a ClassSession.
+
+81
+00:07:16.662 --> 00:07:24.297
+The Member card could store one time, but then a member with two sessions has nowhere to put the second.
+
+82
+00:07:24.297 --> 00:07:25.618
+Nobody can answer.
+
+83
+00:07:25.618 --> 00:07:27.820
+That silence is the discovery.
+
+84
+00:07:27.820 --> 00:07:37.877
+The team needs a class for the session itself, and that is exactly how the self-discovered class in assignment four is meant to be found.
+
+85
+00:07:37.877 --> 00:07:47.494
+Good cards stay at the domain level, confirm itself rather than set status field, with roughly three to five responsibilities each.
+
+86
+00:07:47.494 --> 00:07:51.017
+And each class should have one reason to change.
+
+87
+00:07:51.017 --> 00:07:55.862
+If two cards ask each other for everything, they may be one class.
+
+88
+00:07:55.862 --> 00:07:56.607
+Quick recap.
+
+89
+00:07:56.607 --> 00:08:00.579
+CRC cards test a candidate class by making someone speak for it.
+
+90
+00:08:00.579 --> 00:08:06.476
+Responsibilities that are things to know become attributes, and things to do become operations.
+
+91
+00:08:06.476 --> 00:08:09.207
+Collaborators become candidate associations.
+
+92
+00:08:09.207 --> 00:08:14.483
+Walk one scenario, and treat silence, thin cards and overloaded cards as discoveries.
+
+93
+00:08:14.483 --> 00:08:18.015
+Plain association says two classes are related.
+
+94
+00:08:18.015 --> 00:08:21.622
+Sometimes the relationship means more than that.
+
+95
+00:08:21.622 --> 00:08:26.356
+One object is a part, and the other is the whole it belongs to.
+
+96
+00:08:26.356 --> 00:08:31.466
+The Unified Modeling Language, UML, gives you two diamonds for this.
+
+97
+00:08:31.466 --> 00:08:34.021
+Aggregation uses a hollow diamond.
+
+98
+00:08:34.021 --> 00:08:36.576
+Composition uses a filled diamond.
+
+99
+00:08:36.576 --> 00:08:41.161
+And here is the rule that matters most in this whole section.
+
+100
+00:08:41.161 --> 00:08:45.519
+Both diamonds go at the end of the line next to the whole.
+
+101
+00:08:45.519 --> 00:08:46.496
+Not the part.
+
+102
+00:08:46.496 --> 00:08:47.248
+The whole.
+
+103
+00:08:47.248 --> 00:08:53.785
+This is the placement rule students get backwards more than any other, so say it again.
+
+104
+00:08:53.785 --> 00:08:57.618
+The diamond touches the class that holds the parts.
+
+105
+00:08:57.618 --> 00:09:01.977
+The difference between the two diamonds is about lifetime.
+
+106
+00:09:01.977 --> 00:09:09.492
+In aggregation the part can exist without the whole, and it could belong to a different whole later.
+
+107
+00:09:09.492 --> 00:09:16.931
+In composition the part belongs to exactly one whole at a time, and its life depends on that whole.
+
+108
+00:09:16.931 --> 00:09:19.862
+Delete the whole, and its parts go too.
+
+109
+00:09:19.862 --> 00:09:21.542
+Do not choose by feel.
+
+110
+00:09:21.542 --> 00:09:25.666
+Run a lifetime test on the part, with three questions.
+
+111
+00:09:25.666 --> 00:09:29.027
+First, does the part have a life of its own?
+
+112
+00:09:29.027 --> 00:09:36.435
+If it still means something when the whole is gone, lean toward aggregation or plain association.
+
+113
+00:09:36.435 --> 00:09:39.031
+Second, can it be shared or moved?
+
+114
+00:09:39.031 --> 00:09:48.807
+If the part can move to a different whole, it is not a composition, because a composition's part belongs to one whole at a time.
+
+115
+00:09:48.807 --> 00:09:52.091
+Third, should it be deleted with the whole?
+
+116
+00:09:52.091 --> 00:09:56.138
+If your model's rule says yes, then composition fits.
+
+117
+00:09:56.138 --> 00:10:04.539
+Notice that these are questions about rules in the business, and the answers can differ between organizations.
+
+118
+00:10:04.539 --> 00:10:10.191
+That is why the textbook example of a diamond is rarely the same as yours.
+
+119
+00:10:10.191 --> 00:10:15.613
+The goal is not to memorize a correct answer for every pair of classes.
+
+120
+00:10:15.613 --> 00:10:22.181
+The goal is to reason explicitly about lifecycle dependence and write the reason down.
+
+121
+00:10:22.181 --> 00:10:28.138
+In assignment four, part B three, the reason is the part that earns the marks.
+
+122
+00:10:28.138 --> 00:10:31.006
+Apply the test to Studio and Equipment.
+
+123
+00:10:31.006 --> 00:10:39.537
+The case packet says a studio holds roughly thirty-five major equipment items, treadmills, bikes, racks and benches.
+
+124
+00:10:39.537 --> 00:10:45.862
+Now make an assumption, and call it an assumption, because the packet does not say it.
+
+125
+00:10:45.862 --> 00:10:53.216
+Suppose Pulse can move a treadmill from one studio to another when a studio is refitted, or sell it.
+
+126
+00:10:53.216 --> 00:10:59.762
+Then the treadmill has a life independent of any single studio, and it can change wholes.
+
+127
+00:10:59.762 --> 00:11:01.747
+That points to aggregation.
+
+128
+00:11:01.747 --> 00:11:03.586
+Hollow diamond at Studio.
+
+129
+00:11:03.586 --> 00:11:15.279
+One at the Studio end, because an item sits in exactly one studio at a time, and zero or more at the Equipment end, because a new studio might start with none.
+
+130
+00:11:15.279 --> 00:11:23.222
+This is the choice in the assignment four solution key, and notice what the key's justification is built on.
+
+131
+00:11:23.222 --> 00:11:36.828
+Not that the classes are related, which would be true of any association, but that ownership is weak, and the equipment record does not have to disappear if the studio association ends.
+
+132
+00:11:36.828 --> 00:11:40.483
+Now the harder pair, Equipment and MaintenanceRecord.
+
+133
+00:11:40.483 --> 00:11:51.103
+A maintenance record, reported on this date, resolved on that date, means nothing without the machine it describes, and it belongs to exactly one machine.
+
+134
+00:11:51.103 --> 00:11:55.517
+That reads like composition, with a filled diamond at Equipment.
+
+135
+00:11:55.517 --> 00:12:01.862
+Yet the canonical Pulse model draws a plain association here, and you should understand why.
+
+136
+00:12:01.862 --> 00:12:08.069
+The lifetime test is about the model's rule, not about what happens to rows in a database.
+
+137
+00:12:08.069 --> 00:12:09.931
+Pulse wants an audit trail.
+
+138
+00:12:09.931 --> 00:12:16.414
+When a bike is retired, its repair history should stay available, perhaps for warranty claims.
+
+139
+00:12:16.414 --> 00:12:24.414
+If the records survive the equipment's retirement, then deleted with the whole is false, and composition overclaims.
+
+140
+00:12:24.414 --> 00:12:28.828
+So both answers are defensible, as long as you state the reason.
+
+141
+00:12:28.828 --> 00:12:34.345
+A filled diamond because records never outlive the item and are removed with it.
+
+142
+00:12:34.345 --> 00:12:37.655
+A plain association because the history is kept.
+
+143
+00:12:37.655 --> 00:12:42.207
+What is not defensible is picking a diamond with no reason at all.
+
+144
+00:12:42.207 --> 00:12:43.414
+Two last points.
+
+145
+00:12:43.414 --> 00:12:46.658
+First, the multiplicity at the whole's end.
+
+146
+00:12:46.658 --> 00:12:52.768
+In a composition it is one, or zero or one if the part can briefly be unattached.
+
+147
+00:12:52.768 --> 00:12:57.596
+It is never many, because a part belongs to one whole at a time.
+
+148
+00:12:57.596 --> 00:13:02.424
+In an aggregation you will also normally see one in this course.
+
+149
+00:13:02.424 --> 00:13:20.151
+The Unified Modeling Language does technically allow a part to be shared between several wholes, but a many-valued whole is nearly always a sign that the line was drawn backwards, or that the relationship is really a plain association.
+
+150
+00:13:20.151 --> 00:13:23.244
+Lab two encodes that review rule in code.
+
+151
+00:13:23.244 --> 00:13:29.279
+Its checker flags any aggregation or composition whose whole end is many-valued.
+
+152
+00:13:29.279 --> 00:13:31.391
+Second, when to use neither.
+
+153
+00:13:31.391 --> 00:13:36.747
+A Booking is not a part of a Member, even though a member has bookings.
+
+154
+00:13:36.747 --> 00:13:44.140
+Most associations in a domain model are plain, and many experienced modelers use only composition.
+
+155
+00:13:44.140 --> 00:13:52.966
+Use a diamond when you can say in one sentence which end is the whole and what happens to the parts if it disappears.
+
+156
+00:13:52.966 --> 00:13:53.410
+Recap.
+
+157
+00:13:53.410 --> 00:13:56.150
+The diamond always goes at the whole.
+
+158
+00:13:56.150 --> 00:13:59.261
+Hollow means the part can live on or move.
+
+159
+00:13:59.261 --> 00:14:03.705
+Filled means the part belongs to one whole and goes with it.
+
+160
+00:14:03.705 --> 00:14:12.000
+Choose with the lifetime test and write the reason, and remember that most relationships are plain associations.
+
+161
+00:14:12.000 --> 00:14:13.981
+Pause the video and try this.
+
+162
+00:14:13.981 --> 00:14:16.373
+Imagine Pulse Fitness adds lockers.
+
+163
+00:14:16.373 --> 00:14:21.360
+Each locker is bolted to one studio and is scrapped if the studio closes.
+
+164
+00:14:21.360 --> 00:14:29.149
+For each of three pairs, choose plain association, aggregation or composition, and say which end gets the diamond.
+
+165
+00:14:29.149 --> 00:14:30.721
+One, Studio and Locker.
+
+166
+00:14:30.721 --> 00:14:32.361
+Two, Member and Booking.
+
+167
+00:14:32.361 --> 00:14:39.398
+Three, Equipment and MaintenanceRecord, if the company keeps repair history after a machine is retired.
+
+168
+00:14:39.398 --> 00:14:41.379
+You have one hundred seconds.
+
+169
+00:16:21.379 --> 00:16:23.574
+Here is how that comes apart.
+
+170
+00:16:23.574 --> 00:16:29.325
+Studio and Locker is composition, with the filled diamond at the Studio end.
+
+171
+00:16:29.325 --> 00:16:39.465
+A locker is bolted to exactly one studio, it cannot be shared with another, and if the studio closes the lockers are scrapped with it.
+
+172
+00:16:39.465 --> 00:16:46.049
+So the multiplicity at the Studio end is one, and at the Locker end it is zero or more.
+
+173
+00:16:46.049 --> 00:16:49.227
+Member and Booking is a plain association.
+
+174
+00:16:49.227 --> 00:16:57.778
+A booking is something a member makes, and it is also tied to a class session, so it is not a part of the member.
+
+175
+00:16:57.778 --> 00:17:08.145
+If you put a diamond there, you are claiming that cancelling a membership deletes the booking history, which is rarely what anyone wants.
+
+176
+00:17:08.145 --> 00:17:11.929
+Equipment and MaintenanceRecord depends on a rule.
+
+177
+00:17:11.929 --> 00:17:24.112
+If the repair history is kept after the machine is retired, the records outlive their equipment item, so composition overclaims and a plain association is right.
+
+178
+00:17:24.112 --> 00:17:28.501
+Notice that I never asked which answer you felt was right.
+
+179
+00:17:28.501 --> 00:17:32.966
+I asked what happens to the part when the whole disappears.
+
+180
+00:17:32.966 --> 00:17:36.744
+Generalization is a different idea from the diamonds.
+
+181
+00:17:36.744 --> 00:17:43.159
+Instead of one object being part of another, one class is a more specific kind of another.
+
+182
+00:17:43.159 --> 00:17:51.072
+The common attributes and operations move up to a superclass, and each subclass inherits them and adds its own.
+
+183
+00:17:51.072 --> 00:17:56.347
+The notation is a solid line with a hollow triangle at the superclass end.
+
+184
+00:17:56.347 --> 00:18:02.334
+A good way to remember it is that the arrow points from the specific to the general.
+
+185
+00:18:02.334 --> 00:18:07.538
+Instructor is a kind of StaffMember, so the triangle touches StaffMember.
+
+186
+00:18:07.538 --> 00:18:11.316
+At Pulse Fitness that is exactly the canonical model.
+
+187
+00:18:11.316 --> 00:18:17.660
+StaffMember holds a staff identifier, a name, contact information and an employment type.
+
+188
+00:18:17.660 --> 00:18:21.225
+Instructor and PersonalTrainer both generalize it.
+
+189
+00:18:21.225 --> 00:18:23.791
+Notice what generalization buys you.
+
+190
+00:18:23.791 --> 00:18:32.131
+Anywhere the system needs a person who works for Pulse, it can ask for a StaffMember and not care which kind it gets.
+
+191
+00:18:32.131 --> 00:18:33.913
+And notice what it costs.
+
+192
+00:18:33.913 --> 00:18:40.828
+Every attribute you put in the superclass is a promise made on behalf of every subclass, forever.
+
+193
+00:18:40.828 --> 00:18:44.661
+Before you draw a triangle, say the sentence out loud.
+
+194
+00:18:44.661 --> 00:18:46.862
+An Instructor is a StaffMember.
+
+195
+00:18:46.862 --> 00:18:47.714
+That passes.
+
+196
+00:18:47.714 --> 00:18:50.838
+Now try it on a pair people draw by mistake.
+
+197
+00:18:50.838 --> 00:18:53.394
+A MaintenanceRecord is an Equipment.
+
+198
+00:18:53.394 --> 00:18:55.595
+A repair note is not a machine.
+
+199
+00:18:55.595 --> 00:18:57.299
+And the other way round.
+
+200
+00:18:57.299 --> 00:18:59.855
+An Equipment is a MaintenanceRecord.
+
+201
+00:18:59.855 --> 00:19:02.695
+A treadmill is not a repair note either.
+
+202
+00:19:02.695 --> 00:19:09.511
+The test fails in both directions, so generalization is wrong whichever way you point the arrow.
+
+203
+00:19:09.511 --> 00:19:11.712
+The real relationship is has a.
+
+204
+00:19:11.712 --> 00:19:16.682
+An equipment item has maintenance records, and that is an association.
+
+205
+00:19:16.682 --> 00:19:25.272
+Always say the sentence in both directions, because it is easy to talk yourself into the direction that sounds plausible.
+
+206
+00:19:25.272 --> 00:19:35.283
+This single check, which takes a few seconds, catches the most common misuse in student diagrams, and assignment four grades for it directly.
+
+207
+00:19:35.283 --> 00:19:48.276
+A justification that says they have a similar attribute earns only partial credit, and a justification that says it is a genuine is-a relationship, with the reason, earns full credit.
+
+208
+00:19:48.276 --> 00:19:54.819
+The sentence is necessary but not sufficient, so apply a stronger test, called substitutability.
+
+209
+00:19:54.819 --> 00:20:01.976
+Wherever the system expects a StaffMember, an Instructor or a PersonalTrainer must work without surprise.
+
+210
+00:20:01.976 --> 00:20:10.564
+A StaffMember has a name, contact information and an employment type, and every instructor and every trainer really has those.
+
+211
+00:20:10.564 --> 00:20:24.060
+If the superclass held an attribute that one subclass cannot meaningfully have, such as a certification number that trainers never hold, the hierarchy is wrong, or that attribute belongs lower down.
+
+212
+00:20:24.060 --> 00:20:26.786
+Then apply a third check on your motive.
+
+213
+00:20:26.786 --> 00:20:29.649
+Sharing an attribute name is not a reason.
+
+214
+00:20:29.649 --> 00:20:31.080
+Equipment has a name.
+
+215
+00:20:31.080 --> 00:20:32.443
+A Studio has a name.
+
+216
+00:20:32.443 --> 00:20:44.371
+Nobody wants a superclass called NamedThing, because it would let the system treat a treadmill and a studio as interchangeable, and nothing in the business ever asks for that.
+
+217
+00:20:44.371 --> 00:20:48.120
+Finally, each subclass should add something of its own.
+
+218
+00:20:48.120 --> 00:20:52.414
+If a subclass adds nothing, it probably does not need to exist.
+
+219
+00:20:52.414 --> 00:20:55.869
+Look at what the Pulse hierarchy actually contains.
+
+220
+00:20:55.869 --> 00:21:02.508
+The shared part holds the staff identifier, the name, contact information and the employment type.
+
+221
+00:21:02.508 --> 00:21:15.923
+That matters, because the case packet describes instructors who are mostly part-time or contract and personal trainers who book one-to-one sessions, and both are paid staff the company must contact.
+
+222
+00:21:15.923 --> 00:21:20.326
+Instructor adds certifications and an operation to teach a class.
+
+223
+00:21:20.326 --> 00:21:25.136
+PersonalTrainer adds an hourly rate and an operation to book a session.
+
+224
+00:21:25.136 --> 00:21:35.841
+Each subclass has attributes and operations the other lacks, and that is the reason to keep two classes, rather than one StaffMember with a field called kind.
+
+225
+00:21:35.841 --> 00:21:39.499
+If the only difference were a label, a field would do.
+
+226
+00:21:39.499 --> 00:21:52.642
+When the differences include their own data and their own behavior, and each has its own relationships, as the personal trainer does with training sessions, separate subclasses earn their place.
+
+227
+00:21:52.642 --> 00:21:58.740
+Some modelers also mark StaffMember as abstract, if no real person is just a staff member.
+
+228
+00:21:58.740 --> 00:22:01.517
+Italic text on the class name shows that.
+
+229
+00:22:01.517 --> 00:22:04.379
+Two cautions keep generalization honest.
+
+230
+00:22:04.379 --> 00:22:07.240
+First, roles that change are a poor fit.
+
+231
+00:22:07.240 --> 00:22:17.184
+Suppose, hypothetically, that the same person can teach classes this term and take personal training clients next term, or do both at once.
+
+232
+00:22:17.184 --> 00:22:26.912
+A hierarchy that makes each person exactly one subclass for life is a trap, because in most languages an object cannot change its class.
+
+233
+00:22:26.912 --> 00:22:34.281
+A model for that situation would give each person one StaffMember object and attach role objects to it.
+
+234
+00:22:34.281 --> 00:22:39.789
+So before you commit, check with the stakeholders whether overlap is allowed.
+
+235
+00:22:39.789 --> 00:22:42.793
+Second, do not generalize for convenience.
+
+236
+00:22:42.793 --> 00:22:51.878
+A hierarchy deeper than two or three levels in a domain model usually means the analyst is organizing words rather than things.
+
+237
+00:22:51.878 --> 00:22:54.883
+And one more point that we will use later.
+
+238
+00:22:54.883 --> 00:23:01.035
+Generalization shows up in the use case model too, where actors can generalize actors.
+
+239
+00:23:01.035 --> 00:23:07.044
+That is a different model with its own diagram, and it needs to agree with this one.
+
+240
+00:23:07.044 --> 00:23:10.621
+We will check that agreement later in the lecture.
+
+241
+00:23:10.621 --> 00:23:11.033
+Recap.
+
+242
+00:23:11.033 --> 00:23:17.974
+Generalization is for a genuine is-a relationship, tested in both directions and by substitutability.
+
+243
+00:23:17.974 --> 00:23:23.953
+The triangle goes at the superclass, and each subclass should add something of its own.
+
+244
+00:23:23.953 --> 00:23:30.069
+Similar attribute names are not a reason, and roles that change over time are a poor fit.
+
+245
+00:23:30.069 --> 00:23:35.279
+Now let's put all of this to work on the thing that earns the marks.
+
+246
+00:23:35.279 --> 00:23:42.940
+Seven defects account for most of what goes wrong in class diagrams, student and professional alike.
+
+247
+00:23:42.940 --> 00:23:46.157
+One, contradictory duplicate associations.
+
+248
+00:23:46.157 --> 00:23:48.302
+Two, backwards multiplicity.
+
+249
+00:23:48.302 --> 00:23:51.137
+Three, generalization used for has a.
+
+250
+00:23:51.137 --> 00:23:53.665
+Four, a diamond on the wrong end.
+
+251
+00:23:53.665 --> 00:23:56.883
+Five, an attribute that is really a class.
+
+252
+00:23:56.883 --> 00:23:59.411
+Six, a missing association class.
+
+253
+00:23:59.411 --> 00:24:02.552
+And seven, a redundant derived attribute.
+
+254
+00:24:02.552 --> 00:24:13.431
+Treat them as a checklist, and run it before you submit, the same way you run a spell check, except that nobody else will catch these for you.
+
+255
+00:24:13.431 --> 00:24:27.144
+Some are about the numbers on the line, some are about the symbol on the line, and some are about things that should be on the diagram and are not, or are on it and should not be.
+
+256
+00:24:27.144 --> 00:24:37.103
+We will take them in that order, and then you will get to practice on a flawed Pulse Fitness diagram with all seven planted in it.
+
+257
+00:24:37.103 --> 00:24:41.433
+Start with multiplicity, because it causes the most damage.
+
+258
+00:24:41.433 --> 00:24:48.478
+A multiplicity counts the objects at the end where you read it, for one object at the other end.
+
+259
+00:24:48.478 --> 00:24:52.148
+So take the line between ClassSession and Booking.
+
+260
+00:24:52.148 --> 00:24:56.037
+Zero or more beside Booking, one beside ClassSession.
+
+261
+00:24:56.037 --> 00:24:59.560
+Read it as two sentences, one in each direction.
+
+262
+00:24:59.560 --> 00:25:03.229
+One class session goes with zero or more bookings.
+
+263
+00:25:03.229 --> 00:25:06.752
+One booking goes with exactly one class session.
+
+264
+00:25:06.752 --> 00:25:08.513
+Both match the business.
+
+265
+00:25:08.513 --> 00:25:10.054
+Now swap the numbers.
+
+266
+00:25:10.054 --> 00:25:25.538
+One class session goes with exactly one booking, which says a class could hold a single reservation, and one booking goes with many class sessions, which says one reservation could cover several classes at once.
+
+267
+00:25:25.538 --> 00:25:28.547
+Neither is what Pulse means by a booking.
+
+268
+00:25:28.547 --> 00:25:37.941
+The habit that protects you is to read every line aloud from both ends and compare each sentence with a real rule from the case.
+
+269
+00:25:37.941 --> 00:25:40.509
+Do the same for Member and Booking.
+
+270
+00:25:40.509 --> 00:25:43.225
+One member has zero or more bookings.
+
+271
+00:25:43.225 --> 00:25:45.793
+Each booking belongs to one member.
+
+272
+00:25:45.793 --> 00:25:47.954
+Defect one is the close cousin.
+
+273
+00:25:47.954 --> 00:25:57.225
+An author draws the correct association, and later someone adds a second line between the same two classes with the numbers reversed.
+
+274
+00:25:57.225 --> 00:26:03.080
+Now the diagram disagrees with itself, and a reader cannot tell which line to trust.
+
+275
+00:26:03.080 --> 00:26:14.721
+In assignment four, a contradictory multiplicity pair costs a flat five points, whatever else is right, because it signals that the diagram does not agree with itself.
+
+276
+00:26:14.721 --> 00:26:19.461
+The repair is to keep the one true association and delete the other.
+
+277
+00:26:19.461 --> 00:26:24.898
+There is one legitimate reason for two lines between the same pair of classes.
+
+278
+00:26:24.898 --> 00:26:28.941
+They mean different things and carry different role names.
+
+279
+00:26:28.941 --> 00:26:35.633
+Suppose a class has a regular instructor, exactly one, and a substitute instructor, zero or one.
+
+280
+00:26:35.633 --> 00:26:44.206
+Those are two associations between ClassSession and Instructor, each labeled with its role, each with its own multiplicity.
+
+281
+00:26:44.206 --> 00:26:50.759
+If you cannot give the two lines different role names, you probably have one fact drawn twice.
+
+282
+00:26:50.759 --> 00:26:54.465
+Defects three and four are about the wrong symbol.
+
+283
+00:26:54.465 --> 00:26:59.506
+Defect three is generalization where the real relationship is has a.
+
+284
+00:26:59.506 --> 00:27:08.401
+The triangle at the MaintenanceRecord end claims Equipment is a kind of MaintenanceRecord, and the reverse is false too.
+
+285
+00:27:08.401 --> 00:27:16.258
+The repair is an association, with one at the Equipment end and zero or more at the MaintenanceRecord end.
+
+286
+00:27:16.258 --> 00:27:21.002
+Composition is a defensible stronger reading, as we saw earlier.
+
+287
+00:27:21.002 --> 00:27:24.857
+Defect four is the mirror problem inside whole-part.
+
+288
+00:27:24.857 --> 00:27:30.490
+Imagine the hollow diamond drawn at the Equipment end of the line to Studio.
+
+289
+00:27:30.490 --> 00:27:36.643
+That says Equipment is the whole and a Studio is one of its parts, which is absurd.
+
+290
+00:27:36.643 --> 00:27:39.237
+A treadmill is not made of studios.
+
+291
+00:27:39.237 --> 00:27:46.205
+A reader who trusts the diamond will build the ownership backwards in code or in the database.
+
+292
+00:27:46.205 --> 00:27:52.061
+The repair is simply to move the diamond to the Studio end, where the whole is.
+
+293
+00:27:52.061 --> 00:27:56.138
+It stays hollow, because a machine can move or be sold.
+
+294
+00:27:56.138 --> 00:27:59.466
+Defects five and six are about things hiding.
+
+295
+00:27:59.466 --> 00:28:03.238
+Suppose ClassSession stores instructor as a string.
+
+296
+00:28:03.238 --> 00:28:16.255
+It works, until someone has to correct a spelling in every session that person teaches, or asks which classes this instructor teaches, or wants the instructor's certifications.
+
+297
+00:28:16.255 --> 00:28:29.198
+An instructor has data and behavior of their own, and teaches many sessions, so Instructor is a class, with one at the Instructor end and zero or more at the ClassSession end.
+
+298
+00:28:29.198 --> 00:28:31.269
+The rule of thumb is simple.
+
+299
+00:28:31.269 --> 00:28:36.742
+If a thing has its own attributes or its own relationships, it is a class.
+
+300
+00:28:36.742 --> 00:28:43.398
+If it is a plain fact about one thing, like a start time on a session, it is an attribute.
+
+301
+00:28:43.398 --> 00:28:45.025
+Defect six is subtler.
+
+302
+00:28:45.025 --> 00:28:54.788
+Suppose Member and PersonalTrainer are linked many to many, and the session time is stored on Member as next personal training time.
+
+303
+00:28:54.788 --> 00:28:59.373
+A member with two trainers has nowhere to put the second time.
+
+304
+00:28:59.373 --> 00:29:03.441
+The time belongs to the pair, so the pair needs a home.
+
+305
+00:29:03.441 --> 00:29:07.731
+UML offers a dashed association class hanging on the line.
+
+306
+00:29:07.731 --> 00:29:16.828
+When the link has its own status and relationships, promote it to a full class, as Pulse does with PersonalTrainingSession.
+
+307
+00:29:16.828 --> 00:29:20.195
+Defect seven is the attribute you can compute.
+
+308
+00:29:20.195 --> 00:29:23.344
+Suppose ClassSession stores a booked count.
+
+309
+00:29:23.344 --> 00:29:31.836
+Now every cancellation, every promotion from the waitlist, and every no-show has to remember to update that counter.
+
+310
+00:29:31.836 --> 00:29:41.940
+Forget once and the stored number disagrees with the actual bookings, and nobody notices until a class turns people away with seats empty.
+
+311
+00:29:41.940 --> 00:29:49.627
+A value that can be derived from other model data should not be a stored attribute in the analysis model.
+
+312
+00:29:49.627 --> 00:30:02.659
+If it helps readers to see it, mark it as derived with a leading slash, slash booked count, and let the check capacity operation compute it from the session's Confirmed bookings.
+
+313
+00:30:02.659 --> 00:30:07.711
+Later, in database design, you may choose to store a count for speed.
+
+314
+00:30:07.711 --> 00:30:13.934
+That is a deliberate design decision with a cost, made by someone who knows the cost.
+
+315
+00:30:13.934 --> 00:30:16.936
+It does not belong in the analysis model.
+
+316
+00:30:16.936 --> 00:30:22.207
+Seven defects, and each has a question you can ask a diagram to find it.
+
+317
+00:30:22.207 --> 00:30:23.649
+Now it's your turn.
+
+318
+00:30:23.649 --> 00:30:32.528
+The class fixer on the lecture page shows an excerpt of the Pulse Fitness model with all seven defects planted in it.
+
+319
+00:30:32.528 --> 00:30:38.296
+You will see numbered markers on the diagram and a matching list underneath.
+
+320
+00:30:38.296 --> 00:30:42.318
+Before you click anything, try to find them yourself.
+
+321
+00:30:42.318 --> 00:30:50.894
+Read each line aloud from both ends, say the is-a sentence for every triangle, and check where each diamond sits.
+
+322
+00:30:50.894 --> 00:30:52.488
+Then select a marker.
+
+323
+00:30:52.488 --> 00:30:57.876
+The panel tells you what is wrong, why it matters, and what the fix is.
+
+324
+00:30:57.876 --> 00:31:10.778
+You can apply one fix at a time and watch the diagram change, or use the Show fixed version button to flip the whole diagram between the flawed and the corrected version.
+
+325
+00:31:10.778 --> 00:31:17.684
+The counter tracks how many defects you have inspected and how many fixes you have applied.
+
+326
+00:31:17.684 --> 00:31:27.322
+When all seven are fixed, compare the result with the canonical model that appears in the worked example later in this lecture.
+
+327
+00:31:27.322 --> 00:31:31.724
+Aim to spot at least five before you open any explanation.
+
+328
+00:31:31.724 --> 00:31:32.145
+Recap.
+
+329
+00:31:32.145 --> 00:31:34.737
+Seven defects fall into three groups.
+
+330
+00:31:34.737 --> 00:31:38.661
+Numbers, where you read every line aloud from both ends.
+
+331
+00:31:38.661 --> 00:31:44.056
+Symbols, where you test is-a against has-a and keep the diamond at the whole.
+
+332
+00:31:44.056 --> 00:31:53.655
+And hidden or redundant things, which means classes hiding as attributes, links hiding as fields, and stored values that can be computed.
+
+333
+00:31:53.655 --> 00:32:03.433
+Students often ask why the same facts get drawn twice, once as a class diagram during analysis and again as a database diagram during design.
+
+334
+00:32:03.433 --> 00:32:09.327
+The answer is that the two diagrams answer different questions for different readers.
+
+335
+00:32:09.327 --> 00:32:13.349
+A class diagram models the objects of the business domain.
+
+336
+00:32:13.349 --> 00:32:17.094
+What they know, what they can do, and how they relate.
+
+337
+00:32:17.094 --> 00:32:19.244
+It is neutral about technology.
+
+338
+00:32:19.244 --> 00:32:24.999
+It shows operations and visibility, and it supports generalization and composition.
+
+339
+00:32:24.999 --> 00:32:29.091
+An entity-relationship diagram, or ERD, models stored data.
+
+340
+00:32:29.091 --> 00:32:39.631
+Tables, which an ERD calls entities, their columns with data types, primary keys and foreign keys, and the relationships implemented through those keys.
+
+341
+00:32:39.631 --> 00:32:44.208
+It has no operations at all, because a table does not do anything.
+
+342
+00:32:44.208 --> 00:32:45.872
+A table just holds rows.
+
+343
+00:32:45.872 --> 00:32:51.489
+If you keep that division clear, most of the confusion between the two goes away.
+
+344
+00:32:51.489 --> 00:32:56.552
+An analyst needs both, and needs to know which question each one answers.
+
+345
+00:32:56.552 --> 00:33:00.621
+Here are the same Pulse Fitness facts drawn both ways.
+
+346
+00:33:00.621 --> 00:33:02.957
+On the left, the class diagram.
+
+347
+00:33:02.957 --> 00:33:16.295
+ClassSession has a session identifier, a start time and a capacity, with domain types such as String and DateTime, and it has operations, such as check capacity and add booking.
+
+348
+00:33:16.295 --> 00:33:21.796
+Booking has its own attributes and operations such as confirm and cancel.
+
+349
+00:33:21.796 --> 00:33:26.920
+A single line says one ClassSession goes with zero or more Bookings.
+
+350
+00:33:26.920 --> 00:33:30.839
+On the right is the database view of the same facts.
+
+351
+00:33:30.839 --> 00:33:31.668
+Two tables.
+
+352
+00:33:31.668 --> 00:33:47.267
+The CLASS SESSION table has a primary key, the column that identifies each row, and the BOOKING table has its own primary key plus a foreign key column that stores the key of the class session it belongs to.
+
+353
+00:33:47.267 --> 00:33:52.014
+The columns carry database types such as VARCHAR and TIMESTAMP.
+
+354
+00:33:52.014 --> 00:33:57.440
+The relationship ends in a crow's foot at the Booking end, meaning many.
+
+355
+00:33:57.440 --> 00:34:02.112
+There are no operations on the right, and no keys on the left.
+
+356
+00:34:02.112 --> 00:34:06.483
+Each picture is missing exactly what the other one is for.
+
+357
+00:34:06.483 --> 00:34:17.738
+Much carries over from one diagram to the other, and it is worth knowing the mapping, because the data layer lectures later in the course will use it.
+
+358
+00:34:17.738 --> 00:34:20.364
+Each class tends to become a table.
+
+359
+00:34:20.364 --> 00:34:23.365
+Each attribute tends to become a column.
+
+360
+00:34:23.365 --> 00:34:29.293
+And each one-to-many association becomes a foreign key column on the many side.
+
+361
+00:34:29.293 --> 00:34:33.945
+Booking gets a column that stores the key of its ClassSession.
+
+362
+00:34:33.945 --> 00:34:35.521
+Notice the direction.
+
+363
+00:34:35.521 --> 00:34:43.474
+The foreign key goes in the table at the zero-or-more end of the line, because many rows can point to one.
+
+364
+00:34:43.474 --> 00:34:45.800
+A many-to-many link needs more.
+
+365
+00:34:45.800 --> 00:34:54.204
+A database cannot store a list in one column, so the link becomes a third table with a foreign key to each side.
+
+366
+00:34:54.204 --> 00:34:58.856
+That is one more reason an association class is worth knowing.
+
+367
+00:34:58.856 --> 00:35:04.408
+It already says the link has its own attributes and needs a place to live.
+
+368
+00:35:04.408 --> 00:35:16.414
+In the Pulse model, PersonalTrainingSession becomes a table with a foreign key to Member and another to PersonalTrainer, plus its own scheduled time and status.
+
+369
+00:35:16.414 --> 00:35:19.183
+Some things do not carry over directly.
+
+370
+00:35:19.183 --> 00:35:22.520
+Operations disappear, because a table has none.
+
+371
+00:35:22.520 --> 00:35:24.650
+They live in application code.
+
+372
+00:35:24.650 --> 00:35:26.922
+Generalization needs a decision.
+
+373
+00:35:26.922 --> 00:35:41.050
+A hierarchy can be stored as one table for the whole family with a type column, as one table per class, or as one table per concrete class, and each has trade-offs that the data layer lectures cover.
+
+374
+00:35:41.050 --> 00:35:46.730
+So a clean generalization in the class diagram is not the end of the discussion.
+
+375
+00:35:46.730 --> 00:35:49.073
+And here is the mistake to avoid.
+
+376
+00:35:49.073 --> 00:35:52.410
+Foreign keys never appear in the class diagram.
+
+377
+00:35:52.410 --> 00:35:58.090
+Do not put a session identifier inside Booking to show the link to ClassSession.
+
+378
+00:35:58.090 --> 00:36:00.717
+The association line already says it.
+
+379
+00:36:00.717 --> 00:36:13.283
+A stray key attribute duplicates the relationship, and when the two disagree, as duplicates always eventually do, you have created a contradiction without drawing a second line.
+
+380
+00:36:13.283 --> 00:36:18.608
+The reverse mistake is to put behavior into an entity-relationship diagram.
+
+381
+00:36:18.608 --> 00:36:23.862
+Keep each model to its own job, and the mapping between them stays simple.
+
+382
+00:36:23.862 --> 00:36:24.256
+Recap.
+
+383
+00:36:24.256 --> 00:36:28.915
+A class diagram carries behavior and domain structure, and has no keys.
+
+384
+00:36:28.915 --> 00:36:34.361
+An entity-relationship diagram carries tables, keys and types, and has no behavior.
+
+385
+00:36:34.361 --> 00:36:41.513
+Classes map to tables, attributes to columns, and one-to-many associations to a foreign key on the many side.
+
+386
+00:36:41.513 --> 00:36:44.138
+Many-to-many links become a third table.
+
+387
+00:36:44.138 --> 00:36:45.997
+Pause the video and try this.
+
+388
+00:36:45.997 --> 00:36:54.459
+A teammate's class diagram shows Booking with four attributes: booking identifier, session identifier, member identifier and status.
+
+389
+00:36:54.459 --> 00:36:59.011
+It also has one association line to ClassSession and another to Member.
+
+390
+00:36:59.011 --> 00:37:05.037
+What is redundant here, why does it matter, and where would those identifiers properly belong?
+
+391
+00:37:05.037 --> 00:37:06.897
+You have one hundred seconds.
+
+392
+00:38:46.897 --> 00:38:48.957
+Here is how that comes apart.
+
+393
+00:38:48.957 --> 00:38:53.079
+Session identifier and member identifier are foreign keys.
+
+394
+00:38:53.079 --> 00:39:03.881
+They are how a database implements the two association lines, and the association lines already say which session and which member a booking belongs to.
+
+395
+00:39:03.881 --> 00:39:06.937
+So the attributes say the same thing twice.
+
+396
+00:39:06.937 --> 00:39:08.287
+Why does it matter?
+
+397
+00:39:08.287 --> 00:39:11.698
+Because two statements of one fact can disagree.
+
+398
+00:39:11.698 --> 00:39:18.947
+Imagine a later edit changes the line to a different multiplicity but leaves the key attributes alone.
+
+399
+00:39:18.947 --> 00:39:28.896
+Now the picture says one thing and the attributes say another, and a developer has to guess, which is exactly where we started this lecture.
+
+400
+00:39:28.896 --> 00:39:31.383
+Remove them from the class diagram.
+
+401
+00:39:31.383 --> 00:39:41.829
+They belong in the BOOKING table of the entity-relationship diagram, as foreign key columns, and they will be added when you design the data layer.
+
+402
+00:39:41.829 --> 00:39:44.388
+The booking identifier is different.
+
+403
+00:39:44.388 --> 00:39:52.276
+It is the business identifier for the booking itself, a fact about the Booking, so it can stay as an attribute.
+
+404
+00:39:52.276 --> 00:39:59.059
+A class diagram can be perfectly consistent inside itself and still be wrong for the project.
+
+405
+00:39:59.059 --> 00:40:08.978
+Every multiplicity can read correctly, every symbol can be justified, and the diagram can still fail to support what the system must do.
+
+406
+00:40:08.978 --> 00:40:19.044
+That is why the last review step is a coverage check, comparing the diagram with the use case descriptions you wrote for assignment three.
+
+407
+00:40:19.044 --> 00:40:21.086
+You check in two directions.
+
+408
+00:40:21.086 --> 00:40:27.723
+Forward, you ask whether every step of every use case has somewhere to live in the diagram.
+
+409
+00:40:27.723 --> 00:40:33.485
+Backward, you ask whether every class and attribute is needed by some use case.
+
+410
+00:40:33.485 --> 00:40:37.861
+Both directions find problems, and they find different ones.
+
+411
+00:40:37.861 --> 00:40:41.143
+A missing home means the model is incomplete.
+
+412
+00:40:41.143 --> 00:40:48.364
+A class with no use case behind it means either the class is speculation, or a use case is missing.
+
+413
+00:40:48.364 --> 00:40:54.345
+Either way, you have learned something about your analysis, and that is the point.
+
+414
+00:40:54.345 --> 00:40:59.854
+Let's do the forward walk on a real Pulse use case, Check In at Front Desk.
+
+415
+00:40:59.854 --> 00:41:11.166
+Walk it one step at a time, and for each step name the class that holds the data, the class that performs the action, and the association that links them.
+
+416
+00:41:11.166 --> 00:41:17.998
+The precondition says the member has a Confirmed booking for a class session happening today.
+
+417
+00:41:17.998 --> 00:41:26.299
+So Booking needs a status that includes Confirmed, and it needs a path to its ClassSession, to find today's date.
+
+418
+00:41:26.299 --> 00:41:27.841
+The diagram has both.
+
+419
+00:41:27.841 --> 00:41:33.497
+Step two verifies the booking is Confirmed and the class has not yet started.
+
+420
+00:41:33.497 --> 00:41:38.199
+That needs the start time on ClassSession, reached from Booking.
+
+421
+00:41:38.199 --> 00:41:38.786
+Present.
+
+422
+00:41:38.786 --> 00:41:46.720
+Step three marks the booking checked in, an operation on Booking, and the status attribute holds the result.
+
+423
+00:41:46.720 --> 00:41:53.110
+Alternate flow two b says check-in is blocked if the membership is frozen or cancelled.
+
+424
+00:41:53.110 --> 00:41:58.767
+That means check-in must reach a Membership's status starting from a Booking.
+
+425
+00:41:58.767 --> 00:42:01.999
+The path is Booking to Member to Membership.
+
+426
+00:42:01.999 --> 00:42:04.276
+It exists, so this step passes.
+
+427
+00:42:04.276 --> 00:42:07.111
+Now a harder case from the case packet.
+
+428
+00:42:07.111 --> 00:42:11.110
+The Elite membership tier includes a priority waitlist.
+
+429
+00:42:11.110 --> 00:42:19.615
+When a Confirmed booking is cancelled, the system must promote the next member in line, and Elite members move ahead.
+
+430
+00:42:19.615 --> 00:42:21.796
+Does the diagram support that?
+
+431
+00:42:21.796 --> 00:42:24.268
+Promoting someone needs two facts.
+
+432
+00:42:24.268 --> 00:42:27.612
+First, an order among the Waitlisted bookings.
+
+433
+00:42:27.612 --> 00:42:33.501
+Booking's created at timestamp can supply first come, first served within a tier.
+
+434
+00:42:33.501 --> 00:42:35.391
+Second, the member's tier.
+
+435
+00:42:35.391 --> 00:42:41.135
+Membership has a tier attribute, and it is reached from Booking through Member.
+
+436
+00:42:41.135 --> 00:42:42.370
+Both are present.
+
+437
+00:42:42.370 --> 00:42:45.351
+But the walk also raises a real question.
+
+438
+00:42:45.351 --> 00:42:52.112
+A member can have zero or more Membership objects over time, because the model keeps history.
+
+439
+00:42:52.112 --> 00:42:54.439
+So which one is the current one?
+
+440
+00:42:54.439 --> 00:42:59.164
+The status attribute can answer, since only one should be active.
+
+441
+00:42:59.164 --> 00:43:00.836
+That is a good outcome.
+
+442
+00:43:00.836 --> 00:43:03.163
+The check did not find a defect.
+
+443
+00:43:03.163 --> 00:43:10.069
+It found a rule that must be written down, and the analyst now knows exactly where to write it.
+
+444
+00:43:10.069 --> 00:43:11.351
+Now go backward.
+
+445
+00:43:11.351 --> 00:43:15.917
+For each class, name at least one use case that needs it.
+
+446
+00:43:15.917 --> 00:43:19.601
+A class that no use case touches is an orphan.
+
+447
+00:43:19.601 --> 00:43:24.648
+It is either speculation, or a sign that a use case is missing.
+
+448
+00:43:24.648 --> 00:43:27.692
+A coverage matrix makes this concrete.
+
+449
+00:43:27.692 --> 00:43:42.111
+Put the classes down the side and the use cases across the top, and in each cell write C if the use case creates objects of that class, R if it reads them and U if it updates them.
+
+450
+00:43:42.111 --> 00:43:45.555
+Read down a column to see forward coverage.
+
+451
+00:43:45.555 --> 00:43:49.000
+Read across a row to see backward coverage.
+
+452
+00:43:49.000 --> 00:43:52.284
+An empty row is an orphan to investigate.
+
+453
+00:43:52.284 --> 00:43:59.974
+A column with very few filled cells may be a use case too thin to matter, or a class you forgot.
+
+454
+00:43:59.974 --> 00:44:05.341
+Look at the last column here, Schedule a Personal Training Session.
+
+455
+00:44:05.341 --> 00:44:11.349
+Without a PersonalTrainingSession class, that column has nothing to create.
+
+456
+00:44:11.349 --> 00:44:17.517
+It is the same discovery the CRC walkthrough made, found from the other side.
+
+457
+00:44:17.517 --> 00:44:19.624
+One more check crosses models.
+
+458
+00:44:19.624 --> 00:44:25.875
+In the assignment three solution, the actor Personal Trainer generalizes from Instructor.
+
+459
+00:44:25.875 --> 00:44:32.758
+In the assignment four class model, Instructor and PersonalTrainer are siblings under StaffMember.
+
+460
+00:44:32.758 --> 00:44:34.514
+Those two views disagree.
+
+461
+00:44:34.514 --> 00:44:39.500
+A careful analyst notices that and asks the stakeholders which is true.
+
+462
+00:44:39.500 --> 00:44:46.804
+If a trainer is not an instructor, then the sibling view is right and the actor hierarchy should change.
+
+463
+00:44:46.804 --> 00:44:57.831
+That is exactly the kind of gap or inconsistency in your use case model that assignment four, part C two, asks you to report, along with how you resolved it.
+
+464
+00:44:57.831 --> 00:44:59.165
+A related question.
+
+465
+00:44:59.165 --> 00:45:06.610
+The use cases name an Equipment Coordinator as an actor, yet no class in the model represents that person.
+
+466
+00:45:06.610 --> 00:45:10.965
+Actors are not automatically classes, so this is not an error.
+
+467
+00:45:10.965 --> 00:45:18.339
+It becomes one only if the system must record who did something, such as who logged a maintenance record.
+
+468
+00:45:18.339 --> 00:45:22.483
+Raise the question, and write down the decision either way.
+
+469
+00:45:22.483 --> 00:45:22.929
+Recap.
+
+470
+00:45:22.929 --> 00:45:25.901
+A coverage check runs in two directions.
+
+471
+00:45:25.901 --> 00:45:30.136
+Forward, every use case step needs a home in the diagram.
+
+472
+00:45:30.136 --> 00:45:34.372
+Backward, every class needs a use case that justifies it.
+
+473
+00:45:34.372 --> 00:45:43.586
+And across models, the use case model and the class model should agree, and a disagreement is something to report, not hide.
+
+474
+00:45:43.586 --> 00:45:54.586
+Let's put the whole lecture to work on one example, the path that assignment four expects you to follow for the self-discovered class in part A.
+
+475
+00:45:54.586 --> 00:45:58.634
+The use case is Schedule a Personal Training Session.
+
+476
+00:45:58.634 --> 00:46:08.641
+The flow I am about to read is an illustrative one, written for this lecture, not a copy of anyone's use case, so yours can differ.
+
+477
+00:46:08.641 --> 00:46:13.758
+A member asks to book a one-to-one session with a personal trainer.
+
+478
+00:46:13.758 --> 00:46:18.418
+The system confirms that the member has an active membership.
+
+479
+00:46:18.418 --> 00:46:22.161
+The member chooses a trainer and a date and time.
+
+480
+00:46:22.161 --> 00:46:26.438
+The system checks that the trainer is free at that time.
+
+481
+00:46:26.438 --> 00:46:32.931
+And the system records the session, and both the member and the trainer are notified.
+
+482
+00:46:32.931 --> 00:46:33.771
+Five steps.
+
+483
+00:46:33.771 --> 00:46:45.000
+We will walk it with cards, discover a class, draw the relationships, test the symbols, run the defect checklist, and finish with a coverage check.
+
+484
+00:46:45.000 --> 00:46:51.034
+That is the full routine, and it is the routine you will use on your own model.
+
+485
+00:46:51.034 --> 00:46:52.872
+Step one, seed the cards.
+
+486
+00:46:52.872 --> 00:47:02.205
+We start with the classes we already have, Member, Membership, PersonalTrainer, ClassSession and Booking, one card to a person.
+
+487
+00:47:02.205 --> 00:47:03.821
+Now walk the scenario.
+
+488
+00:47:03.821 --> 00:47:08.892
+At step two, the Member card asks the Membership card for its status.
+
+489
+00:47:08.892 --> 00:47:11.832
+Fine, Membership has a status attribute.
+
+490
+00:47:11.832 --> 00:47:18.298
+At step three the member picks a trainer and a time, and somebody has to hold that time.
+
+491
+00:47:18.298 --> 00:47:19.548
+Try ClassSession.
+
+492
+00:47:19.548 --> 00:47:22.928
+But a one-to-one session is not a group class.
+
+493
+00:47:22.928 --> 00:47:25.647
+It has no capacity and no instructor.
+
+494
+00:47:25.647 --> 00:47:26.529
+Try Booking.
+
+495
+00:47:26.529 --> 00:47:30.791
+A Booking points at a ClassSession, so that does not help.
+
+496
+00:47:30.791 --> 00:47:31.600
+Try Member.
+
+497
+00:47:31.600 --> 00:47:38.508
+We could add a single field, next personal training time, but that is defect six from earlier.
+
+498
+00:47:38.508 --> 00:47:44.166
+A member with two trainers or two sessions has nowhere to put the second one.
+
+499
+00:47:44.166 --> 00:47:49.604
+Try PersonalTrainer, and the same problem appears from the trainer's side.
+
+500
+00:47:49.604 --> 00:47:50.927
+Nobody can answer.
+
+501
+00:47:50.927 --> 00:47:55.630
+None of the existing cards fits, and the silence is the finding.
+
+502
+00:47:55.630 --> 00:47:59.084
+The model needs a class for the session itself.
+
+503
+00:47:59.084 --> 00:48:04.743
+Lecture six A found this same class by textual analysis of the use case text.
+
+504
+00:48:04.743 --> 00:48:11.724
+Reaching it again by role play is a useful cross-check, because two different techniques agree.
+
+505
+00:48:11.724 --> 00:48:13.460
+Step two, create the card.
+
+506
+00:48:13.460 --> 00:48:15.062
+PersonalTrainingSession.
+
+507
+00:48:15.062 --> 00:48:23.139
+Its responsibilities are to know its scheduled time, to know its trainer and its member, and to confirm or cancel itself.
+
+508
+00:48:23.139 --> 00:48:26.410
+Its collaborators are Member and PersonalTrainer.
+
+509
+00:48:26.410 --> 00:48:27.879
+Now continue the walk.
+
+510
+00:48:27.879 --> 00:48:32.752
+At step four the system must check that the trainer is free at that time.
+
+511
+00:48:32.752 --> 00:48:33.419
+Who knows?
+
+512
+00:48:33.419 --> 00:48:40.562
+The PersonalTrainer card asks the PersonalTrainingSession cards that belong to it for their existing times.
+
+513
+00:48:40.562 --> 00:48:42.765
+The request has a clear path now.
+
+514
+00:48:42.765 --> 00:48:44.767
+Step five records the session.
+
+515
+00:48:44.767 --> 00:48:52.311
+A new PersonalTrainingSession is created, with a status, and the notification goes to the member and the trainer.
+
+516
+00:48:52.311 --> 00:48:55.715
+Look at what the new card gives us for the diagram.
+
+517
+00:48:55.715 --> 00:49:01.456
+Responsibilities that are things to know become attributes, scheduled time and status.
+
+518
+00:49:01.456 --> 00:49:06.596
+Responsibilities that are things to do become operations, confirm and cancel.
+
+519
+00:49:06.596 --> 00:49:10.268
+And the two collaborators will become two associations.
+
+520
+00:49:10.268 --> 00:49:18.345
+This is how the self-discovered class in your own assignment will emerge, from a specific step that nothing could answer.
+
+521
+00:49:18.345 --> 00:49:23.447
+Step three, draw the relationships and read them aloud from both ends.
+
+522
+00:49:23.447 --> 00:49:25.926
+Member to PersonalTrainingSession.
+
+523
+00:49:25.926 --> 00:49:28.623
+One member has zero or more sessions.
+
+524
+00:49:28.623 --> 00:49:31.247
+Each session has exactly one member.
+
+525
+00:49:31.247 --> 00:49:35.474
+So one at the Member end, zero or more at the session end.
+
+526
+00:49:35.474 --> 00:49:38.973
+Then PersonalTrainer to PersonalTrainingSession.
+
+527
+00:49:38.973 --> 00:49:41.743
+One trainer has zero or more sessions.
+
+528
+00:49:41.743 --> 00:49:44.440
+Each session has exactly one trainer.
+
+529
+00:49:44.440 --> 00:49:49.105
+One at the PersonalTrainer end, zero or more at the session end.
+
+530
+00:49:49.105 --> 00:49:50.782
+Notice what we avoided.
+
+531
+00:49:50.782 --> 00:49:55.957
+We did not draw a many-to-many line between Member and PersonalTrainer.
+
+532
+00:49:55.957 --> 00:50:08.713
+That line would have been correct in a loose sense, since a member can see many trainers and a trainer many members, but it hides the thing that matters, which is the session.
+
+533
+00:50:08.713 --> 00:50:14.836
+Making the link a class gives it a home for its time, its status and its operations.
+
+534
+00:50:14.836 --> 00:50:26.207
+This is the full class version of an association class, and it is the right choice here, because a training session has its own status and its own behavior.
+
+535
+00:50:26.207 --> 00:50:28.197
+Step four, test the symbols.
+
+536
+00:50:28.197 --> 00:50:31.609
+Is a PersonalTrainingSession a part of a Member?
+
+537
+00:50:31.609 --> 00:50:31.822
+No.
+
+538
+00:50:31.822 --> 00:50:41.489
+It involves a member, but it is equally tied to a trainer, and the trainer's record of the session does not vanish if the member's does.
+
+539
+00:50:41.489 --> 00:50:42.484
+So no diamond.
+
+540
+00:50:42.484 --> 00:50:43.763
+Plain association.
+
+541
+00:50:43.763 --> 00:50:46.677
+Is PersonalTrainer a kind of StaffMember?
+
+542
+00:50:46.677 --> 00:50:46.962
+Yes.
+
+543
+00:50:46.962 --> 00:50:59.614
+It shares the name, contact information and employment type, and it adds an hourly rate and an operation to book a session, so the generalization from the canonical model stands.
+
+544
+00:50:59.614 --> 00:51:02.172
+Step five, run the defect checklist.
+
+545
+00:51:02.172 --> 00:51:07.290
+Both multiplicities read correctly from both ends, so defect two passes.
+
+546
+00:51:07.290 --> 00:51:11.484
+Only one association joins each pair, so defect one passes.
+
+547
+00:51:11.484 --> 00:51:17.596
+The scheduled time lives on the session, not stuck on Member, which clears defect six.
+
+548
+00:51:17.596 --> 00:51:21.221
+No stored count appears, which clears defect seven.
+
+549
+00:51:21.221 --> 00:51:27.050
+And the trainer and the member are classes, not strings, which clears defect five.
+
+550
+00:51:27.050 --> 00:51:31.172
+A checklist is boring, and that is what makes it reliable.
+
+551
+00:51:31.172 --> 00:51:33.152
+Step six, the coverage check.
+
+552
+00:51:33.152 --> 00:51:36.905
+Step two of the flow reaches Membership through Member.
+
+553
+00:51:36.905 --> 00:51:40.454
+Step four asks the trainer's sessions for conflicts.
+
+554
+00:51:40.454 --> 00:51:43.457
+Step five creates a PersonalTrainingSession.
+
+555
+00:51:43.457 --> 00:51:44.959
+Every step has a home.
+
+556
+00:51:44.959 --> 00:51:49.736
+And the new class has a use case that needs it, so it earns its place.
+
+557
+00:51:49.736 --> 00:51:50.624
+Now zoom out.
+
+558
+00:51:50.624 --> 00:51:58.404
+This fragment sits inside the canonical Pulse Fitness class model, which has eleven classes and nine associations.
+
+559
+00:51:58.404 --> 00:52:00.315
+Read it as you now know how.
+
+560
+00:52:00.315 --> 00:52:04.615
+Member, Booking, ClassSession and Studio form the booking core.
+
+561
+00:52:04.615 --> 00:52:10.962
+Studio has a hollow diamond to Equipment, which has a plain association to MaintenanceRecord.
+
+562
+00:52:10.962 --> 00:52:14.648
+Instructor and PersonalTrainer generalize StaffMember.
+
+563
+00:52:14.648 --> 00:52:19.220
+And the personal training session joins Member and PersonalTrainer.
+
+564
+00:52:19.220 --> 00:52:29.936
+This is the model that lab two validates, that assignment four asks you to build your own version of, and that the data layer lectures will turn into tables.
+
+565
+00:52:29.936 --> 00:52:32.734
+Your model will differ, and that is fine.
+
+566
+00:52:32.734 --> 00:52:36.966
+Grade yourself on the checklist, not on matching this picture.
+
+567
+00:52:36.966 --> 00:52:41.148
+Let's close the loop on the mistakes that cost the most marks.
+
+568
+00:52:41.148 --> 00:52:42.429
+First, the numbers.
+
+569
+00:52:42.429 --> 00:52:56.595
+Putting the multiplicity on the wrong ends, or leaving a second, reversed association on the diagram, makes the diagram disagree with itself, and in assignment four a contradictory pair is an automatic penalty.
+
+570
+00:52:56.595 --> 00:52:58.146
+The cure costs nothing.
+
+571
+00:52:58.146 --> 00:53:03.813
+Read every line aloud from both ends and compare each sentence with a business rule.
+
+572
+00:53:03.813 --> 00:53:05.904
+Second, generalization misused.
+
+573
+00:53:05.904 --> 00:53:13.661
+Students reach for the triangle because two classes share an attribute name, or because one thing contains another.
+
+574
+00:53:13.661 --> 00:53:15.010
+Neither is a reason.
+
+575
+00:53:15.010 --> 00:53:23.307
+Say the is-a sentence in both directions, and test whether every subclass can stand in wherever the superclass is expected.
+
+576
+00:53:23.307 --> 00:53:32.414
+If the sentence sounds wrong, the relationship is probably has a, and you want an association, an aggregation or a composition instead.
+
+577
+00:53:32.414 --> 00:53:33.907
+Third, the diamond.
+
+578
+00:53:33.907 --> 00:53:41.296
+A hollow or filled diamond at the part's end says the part owns the whole, which is backwards.
+
+579
+00:53:41.296 --> 00:53:47.662
+And a diamond with no justification earns weak credit even when the end is right.
+
+580
+00:53:47.662 --> 00:53:55.522
+Always be ready to say which end is the whole and what happens to the parts if the whole disappears.
+
+581
+00:53:55.522 --> 00:53:57.252
+Fourth, things hiding.
+
+582
+00:53:57.252 --> 00:54:02.989
+A class hiding as an attribute, such as an instructor stored as a string.
+
+583
+00:54:02.989 --> 00:54:07.077
+A fact about a link stuck on one of its two classes.
+
+584
+00:54:07.077 --> 00:54:12.657
+A value that could be computed, such as a booked count, stored by hand.
+
+585
+00:54:12.657 --> 00:54:25.783
+Each one looks harmless in the diagram and costs you later, when someone has to correct a name in forty places or discovers that the counter and the bookings disagree.
+
+586
+00:54:25.783 --> 00:54:28.927
+The cure is the same question each time.
+
+587
+00:54:28.927 --> 00:54:36.552
+Does this thing have its own data or relationships, and can it be worked out from something else?
+
+588
+00:54:36.552 --> 00:54:40.633
+Fifth, treating the class diagram as a database diagram.
+
+589
+00:54:40.633 --> 00:54:45.661
+Adding foreign key attributes, which duplicate the association lines.
+
+590
+00:54:45.661 --> 00:54:53.896
+And skipping the coverage check, so classes exist that no use case needs and use case steps have nowhere to live.
+
+591
+00:54:53.896 --> 00:54:55.791
+Put it all into a routine.
+
+592
+00:54:55.791 --> 00:54:57.103
+Pass one, numbers.
+
+593
+00:54:57.103 --> 00:54:59.362
+Read every line from both ends.
+
+594
+00:54:59.362 --> 00:55:00.674
+Pass two, symbols.
+
+595
+00:55:00.674 --> 00:55:04.973
+Say the is-a sentence, and keep every diamond at the whole.
+
+596
+00:55:04.973 --> 00:55:07.888
+Pass three, hidden and redundant things.
+
+597
+00:55:07.888 --> 00:55:15.321
+Look for classes pretending to be attributes, links with no home, and stored values you could compute.
+
+598
+00:55:15.321 --> 00:55:16.779
+Pass four, coverage.
+
+599
+00:55:16.779 --> 00:55:21.006
+Walk the use cases forward and check every class backward.
+
+600
+00:55:21.006 --> 00:55:28.366
+A diagram that survives four passes is a diagram you can hand to a developer with a clear conscience.
+
+601
+00:55:28.366 --> 00:55:36.966
+And if you run the passes on your own work before submitting, you will find most of the problems before a grader does.
+
+602
+00:55:36.966 --> 00:55:38.560
+Let's pull it together.
+
+603
+00:55:38.560 --> 00:55:42.791
+CRC cards discover and test classes by acting out a scenario.
+
+604
+00:55:42.791 --> 00:55:48.962
+Responsibilities become attributes and operations, and collaborators become associations.
+
+605
+00:55:48.962 --> 00:56:01.583
+Aggregation and composition are whole-part claims with the diamond at the whole's end, hollow when the part can live on or move, filled when it belongs to one whole and goes with it.
+
+606
+00:56:01.583 --> 00:56:05.536
+You choose with a lifetime test and you state the reason.
+
+607
+00:56:05.536 --> 00:56:12.748
+Generalization needs a true is-a relationship and substitutability, with the triangle at the superclass.
+
+608
+00:56:12.748 --> 00:56:16.354
+It is wrong for has a and wrong for mere similarity.
+
+609
+00:56:16.354 --> 00:56:22.318
+Seven defects recur, in three groups, numbers, symbols and hidden or redundant things.
+
+610
+00:56:22.318 --> 00:56:29.113
+A class diagram carries behavior and no keys, and a database diagram carries keys and no behavior.
+
+611
+00:56:29.113 --> 00:56:39.862
+And every class diagram should be checked against the use cases, forward and backward, so that every step has a home and every class has a reason to exist.
+
+612
+00:56:39.862 --> 00:56:44.892
+Next time, in lecture seven A, we move from structure to behavior.
+
+613
+00:56:44.892 --> 00:56:51.675
+Activity diagrams show the flow of a process, with decisions, forks, joins and swimlanes.
+
+614
+00:56:51.675 --> 00:56:59.220
+Sequence diagrams show objects collaborating, one message at a time, to complete a single use case.
+
+615
+00:56:59.220 --> 00:57:02.040
+And here is why today matters for it.
+
+616
+00:57:02.040 --> 00:57:08.289
+A sequence diagram uses your classes as lifelines and your operations as messages.
+
+617
+00:57:08.289 --> 00:57:19.721
+If a class is missing an operation, the sequence diagram will show it as a message with nowhere to go, so the work you did today pays off immediately.
+
+618
+00:57:19.721 --> 00:57:29.248
+Before then, lab two, the class diagram checker, is due in week seven, and assignment four is due at the start of week eight.
+
+619
+00:57:29.248 --> 00:57:34.201
+Both ask you to apply the checklist from today to your own model.
+
+620
+00:57:34.201 --> 00:57:43.042
+Run the four passes, ask a teammate to read your lines aloud, and trace three of your classes back to the use cases.
+
+621
+00:57:43.042 --> 00:57:44.414
+See you next time.

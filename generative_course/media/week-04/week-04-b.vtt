@@ -1,0 +1,2523 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:06.490
+It is nine fifteen on a Saturday morning at the Uptown studio, and the lobby is full.
+
+2
+00:00:06.490 --> 00:00:09.620
+Two cycling classes start in ten minutes.
+
+3
+00:00:09.620 --> 00:00:20.614
+A front-desk associate is standing behind a tablet that takes ages to find each member, so she does what people do when software lets them down.
+
+4
+00:00:20.614 --> 00:00:25.805
+She calls names across the room and ticks them off on a sticky note.
+
+5
+00:00:25.805 --> 00:00:33.516
+Now imagine you are the systems analyst, and you ask her what the new Pulse Fitness system should do.
+
+6
+00:00:33.516 --> 00:00:37.715
+She sighs and says, just make it fast and make it work.
+
+7
+00:00:37.715 --> 00:00:41.380
+That answer is honest, and it is nearly useless.
+
+8
+00:00:41.380 --> 00:00:48.175
+You cannot build it, you cannot test it, and two people would read it two different ways.
+
+9
+00:00:48.175 --> 00:00:54.894
+Today is about the craft of turning that sigh into statements a team can design against.
+
+10
+00:00:54.894 --> 00:01:06.727
+We will learn what a requirement is, how to write one that survives scrutiny, five techniques for gathering them, and how to choose among those techniques.
+
+11
+00:01:06.727 --> 00:01:14.897
+We will also see where storyboards, prototypes and AI assistants help, and where they can quietly hurt you.
+
+12
+00:01:14.897 --> 00:01:19.217
+By the end of this lecture you should be able to do five things.
+
+13
+00:01:19.217 --> 00:01:27.790
+First, sort a requirement statement into functional, non-functional or mixed, and rewrite a vague one so that it can be tested.
+
+14
+00:01:27.790 --> 00:01:35.688
+Second, plan and run each of the five gathering techniques, including the habits that guard against its typical bias.
+
+15
+00:01:35.688 --> 00:01:44.329
+Third, compare the techniques on depth, breadth, integration, user involvement and cost, and defend an order for a real project.
+
+16
+00:01:44.329 --> 00:01:51.350
+Fourth, explain what storyboarding, prototyping and AI assistance add, and what cautions come with them.
+
+17
+00:01:51.350 --> 00:02:00.260
+Fifth, take a raw stakeholder quote and derive business, functional and non-functional requirements that trace back to their source.
+
+18
+00:02:00.260 --> 00:02:09.103
+Assignment two, your requirements determination plan and findings, uses all five of these, and it is due at the start of week five.
+
+19
+00:02:09.103 --> 00:02:11.222
+Let's start with a definition.
+
+20
+00:02:11.222 --> 00:02:21.250
+A requirement is a statement about the system that says what it must do, or what quality it must have, written so that someone could check it.
+
+21
+00:02:21.250 --> 00:02:33.608
+Requirements determination is the work of gathering, analyzing and documenting those statements from the people who use the system, pay for it, run it, and are affected by it.
+
+22
+00:02:33.608 --> 00:02:35.091
+Notice the word what.
+
+23
+00:02:35.091 --> 00:02:38.904
+Requirements answer what questions, not how questions.
+
+24
+00:02:38.904 --> 00:02:40.458
+Compare two sentences.
+
+25
+00:02:40.458 --> 00:02:44.554
+The front desk can see who is on the waitlist for a class.
+
+26
+00:02:44.554 --> 00:02:47.732
+And, a dropdown lists the waitlisted members.
+
+27
+00:02:47.732 --> 00:02:49.427
+The first states a need.
+
+28
+00:02:49.427 --> 00:02:53.946
+The second is a screen decision that somebody smuggled in early.
+
+29
+00:02:53.946 --> 00:03:01.149
+If you write the dropdown, you have spent a design choice that the design team might have made better.
+
+30
+00:03:01.149 --> 00:03:03.692
+There is also a larger purpose here.
+
+31
+00:03:03.692 --> 00:03:10.047
+At the start of the project you wrote a charter and a system request in business language.
+
+32
+00:03:10.047 --> 00:03:19.793
+Requirements determination converts that high-level need into detailed statements, precise enough to feed models, screens, code and tests.
+
+33
+00:03:19.793 --> 00:03:22.759
+Everything downstream stands on this list.
+
+34
+00:03:22.759 --> 00:03:25.944
+The first kind is the functional requirement.
+
+35
+00:03:25.944 --> 00:03:30.617
+It describes something the system does, or something it must hold.
+
+36
+00:03:30.617 --> 00:03:36.209
+It names an action, a calculation, a rule, an output or a piece of information.
+
+37
+00:03:36.209 --> 00:03:37.696
+Here is a quick test.
+
+38
+00:03:37.696 --> 00:03:42.156
+Could you demonstrate it by walking someone through the system?
+
+39
+00:03:42.156 --> 00:03:45.837
+A member can join the waitlist when a class is full.
+
+40
+00:03:45.837 --> 00:03:47.607
+You can demonstrate that.
+
+41
+00:03:47.607 --> 00:03:55.040
+When a Confirmed booking is cancelled, the system promotes the first Waitlisted member and notifies them.
+
+42
+00:03:55.040 --> 00:03:57.093
+You can demonstrate that too.
+
+43
+00:03:57.093 --> 00:04:04.314
+An equipment coordinator can record that a treadmill is out of service and add a note about the fault.
+
+44
+00:04:04.314 --> 00:04:10.119
+A studio manager can produce a report of class fill rates across all four studios.
+
+45
+00:04:10.119 --> 00:04:16.702
+Each of these gives a user a task, or gives the organization a piece of information it needs.
+
+46
+00:04:16.702 --> 00:04:26.897
+Functional requirements are usually the ones stakeholders volunteer first, because they describe the work they already picture themselves doing.
+
+47
+00:04:26.897 --> 00:04:30.329
+The second kind is the non-functional requirement.
+
+48
+00:04:30.329 --> 00:04:35.545
+It describes how well the system must do its work, or under what conditions.
+
+49
+00:04:35.545 --> 00:04:43.645
+Textbooks sort these into families, and the families are useful because they give you a checklist of questions to ask.
+
+50
+00:04:43.645 --> 00:04:46.940
+Performance asks how fast, and how many at once.
+
+51
+00:04:46.940 --> 00:04:53.598
+At Pulse Fitness, check-in takes five seconds or less for ninety-five percent of members at peak.
+
+52
+00:04:53.598 --> 00:04:56.138
+Usability asks how easy and for whom.
+
+53
+00:04:56.138 --> 00:05:02.247
+A new front-desk associate completes a check-in unaided after thirty minutes of training.
+
+54
+00:05:02.247 --> 00:05:13.161
+Accessibility belongs here too, and a published standard such as the Web Content Accessibility Guidelines, level double A, gives you something to test against.
+
+55
+00:05:13.161 --> 00:05:15.358
+Reliability asks how dependable.
+
+56
+00:05:15.358 --> 00:05:19.339
+Security asks who may see what, and how data is protected.
+
+57
+00:05:19.339 --> 00:05:26.341
+Scalability asks whether Northside, the fifth studio, can be added without redesigning the data model.
+
+58
+00:05:26.341 --> 00:05:32.381
+And constraints say what the system must fit into, such as the existing payment gateway.
+
+59
+00:05:32.381 --> 00:05:35.402
+Every number here is an illustrative target.
+
+60
+00:05:35.402 --> 00:05:40.138
+In a real project you agree it with the people who will live with it.
+
+61
+00:05:40.138 --> 00:05:44.786
+Assignment two asks for three levels, so let's keep them straight.
+
+62
+00:05:44.786 --> 00:05:47.180
+A business requirement states why.
+
+63
+00:05:47.180 --> 00:05:52.814
+Members should start classes on time, so check-in must not form a queue at peak.
+
+64
+00:05:52.814 --> 00:05:57.885
+A functional requirement states what the system does to serve that goal.
+
+65
+00:05:57.885 --> 00:06:06.406
+The system lets an associate find a member's booking by typing the first letters of the member's name, and check them in.
+
+66
+00:06:06.406 --> 00:06:12.321
+A non-functional requirement states the quality that makes that function acceptable.
+
+67
+00:06:12.321 --> 00:06:19.927
+From search to confirmation, check-in takes five seconds or less for ninety-five percent of members at peak.
+
+68
+00:06:19.927 --> 00:06:22.251
+Look at where they all came from.
+
+69
+00:06:22.251 --> 00:06:27.181
+One complaint about calling names across the lobby produced all three.
+
+70
+00:06:27.181 --> 00:06:32.392
+The business requirement tells you whether the solution is worth building.
+
+71
+00:06:32.392 --> 00:06:35.420
+The functional one tells you what to build.
+
+72
+00:06:35.420 --> 00:06:39.857
+The non-functional one tells you when the build is good enough.
+
+73
+00:06:39.857 --> 00:06:46.759
+If you write only the middle level, you will get a system that works and that nobody wants to use.
+
+74
+00:06:46.759 --> 00:06:51.719
+Now try it yourself with the requirement sorter on the lecture page.
+
+75
+00:06:51.719 --> 00:06:55.803
+It shows fifteen Pulse Fitness statements one at a time.
+
+76
+00:06:55.803 --> 00:07:01.274
+Press functional, non-functional, or mixed, or drag the card onto a button.
+
+77
+00:07:01.274 --> 00:07:03.535
+A member can join the waitlist.
+
+78
+00:07:03.535 --> 00:07:04.921
+That is a function.
+
+79
+00:07:04.921 --> 00:07:08.933
+Booking screens must meet the accessibility guidelines.
+
+80
+00:07:08.933 --> 00:07:10.246
+That is a quality.
+
+81
+00:07:10.246 --> 00:07:12.142
+Then come the tricky ones.
+
+82
+00:07:12.142 --> 00:07:18.415
+The system lets a member book a class and shows the confirmation in under two seconds.
+
+83
+00:07:18.415 --> 00:07:21.114
+Is that functional or non-functional?
+
+84
+00:07:21.114 --> 00:07:25.053
+It is both, and that is the point of the mixed button.
+
+85
+00:07:25.053 --> 00:07:27.241
+Booking a class is a function.
+
+86
+00:07:27.241 --> 00:07:31.107
+The two second response is a performance requirement.
+
+87
+00:07:31.107 --> 00:07:39.860
+When both ride in one sentence, a failure of either one fails the whole statement, and nobody can tell which half broke.
+
+88
+00:07:39.860 --> 00:07:48.175
+Notice that the sorter also gives better wording for vague statements, such as the system should be user-friendly.
+
+89
+00:07:48.175 --> 00:07:52.552
+Try all fifteen, and read the feedback on the ones you miss.
+
+90
+00:07:52.552 --> 00:07:53.324
+Quick recap.
+
+91
+00:07:53.324 --> 00:07:55.511
+Requirements answer what, not how.
+
+92
+00:07:55.511 --> 00:07:59.243
+Functional requirements say what the system does or holds.
+
+93
+00:07:59.243 --> 00:08:03.360
+Non-functional ones say how well, with a number and a condition.
+
+94
+00:08:03.360 --> 00:08:05.290
+Business requirements say why.
+
+95
+00:08:05.290 --> 00:08:10.759
+One stakeholder complaint can produce all three, and mixed sentences should be split.
+
+96
+00:08:10.759 --> 00:08:13.643
+Gathering statements is only half the job.
+
+97
+00:08:13.643 --> 00:08:17.626
+Each one has to be good enough to design and test against.
+
+98
+00:08:17.626 --> 00:08:29.302
+Standards for requirements engineering, such as the ISO IEC IEEE twenty-nine one forty-eight standard, describe the same handful of qualities in slightly different words.
+
+99
+00:08:29.302 --> 00:08:32.323
+Here is a practical version for this course.
+
+100
+00:08:32.323 --> 00:08:37.337
+A good requirement is necessary, meaning someone with authority needs it.
+
+101
+00:08:37.337 --> 00:08:43.037
+It is unambiguous, meaning two readers cannot reasonably understand it differently.
+
+102
+00:08:43.037 --> 00:08:47.295
+It is singular, meaning one statement carries one requirement.
+
+103
+00:08:47.295 --> 00:08:54.850
+It is verifiable, meaning you can describe a test, a measurement or a demonstration that would show it is met.
+
+104
+00:08:54.850 --> 00:08:59.451
+It is feasible within the budget, schedule and technology you have.
+
+105
+00:08:59.451 --> 00:09:00.893
+It is free of design.
+
+106
+00:09:00.893 --> 00:09:05.632
+And it is traceable, meaning it has an identifier and a known source.
+
+107
+00:09:05.632 --> 00:09:08.791
+Of these seven, verifiable does the most work.
+
+108
+00:09:08.791 --> 00:09:12.637
+When you are unsure about a statement, imagine the test.
+
+109
+00:09:12.637 --> 00:09:16.552
+If you cannot picture one, the statement is not finished.
+
+110
+00:09:16.552 --> 00:09:19.044
+Let's rewrite four weak statements.
+
+111
+00:09:19.044 --> 00:09:20.895
+The system should be fast.
+
+112
+00:09:20.895 --> 00:09:22.176
+Fast is a feeling.
+
+113
+00:09:22.176 --> 00:09:32.428
+Rewrite it with a measure and a condition: class search results appear within two seconds for ninety-five percent of searches during peak hours.
+
+114
+00:09:32.428 --> 00:09:34.920
+Next, the system handles waitlists.
+
+115
+00:09:34.920 --> 00:09:37.341
+The verb is far too broad to test.
+
+116
+00:09:37.341 --> 00:09:50.440
+Rewrite it as behavior: when a Confirmed booking is cancelled and the class has Waitlisted bookings, the system moves the first Waitlisted booking to Confirmed and notifies the member.
+
+117
+00:09:50.440 --> 00:09:58.272
+Notice that this matches the waitlist behavior you will model later as a transition in the booking life cycle.
+
+118
+00:09:58.272 --> 00:10:04.110
+Third, the front desk can check members in quickly and the screen is easy to read.
+
+119
+00:10:04.110 --> 00:10:07.242
+That is two requirements, one of them vague.
+
+120
+00:10:07.242 --> 00:10:07.883
+Split it.
+
+121
+00:10:07.883 --> 00:10:10.945
+Fourth, use a dropdown to choose the class.
+
+122
+00:10:10.945 --> 00:10:14.932
+That is a design decision wearing a requirement costume.
+
+123
+00:10:14.932 --> 00:10:19.630
+Say the need instead: a member can select a class session to book.
+
+124
+00:10:19.630 --> 00:10:24.828
+Each rewrite makes the statement something a tester could actually check.
+
+125
+00:10:24.828 --> 00:10:27.300
+Two habits make quality practical.
+
+126
+00:10:27.300 --> 00:10:36.898
+First, write every non-functional requirement with a number and a condition, because how well can only be checked against a measure.
+
+127
+00:10:36.898 --> 00:10:41.769
+Second, give each statement an identifier, a priority and a source.
+
+128
+00:10:41.769 --> 00:10:46.568
+The identifier is how everything downstream will point back to it.
+
+129
+00:10:46.568 --> 00:10:53.040
+The priority, high, moderate or low, tells the team what to protect when time runs short.
+
+130
+00:10:53.040 --> 00:11:01.183
+The source tells you who to ask when the statement is unclear, and it is what makes traceability possible later.
+
+131
+00:11:01.183 --> 00:11:03.074
+Here is the minimal table.
+
+132
+00:11:03.074 --> 00:11:08.527
+F R dash zero three promotes the first Waitlisted member and notifies them.
+
+133
+00:11:08.527 --> 00:11:10.708
+Its source is the case packet.
+
+134
+00:11:10.708 --> 00:11:17.616
+N F R dash zero one gives the five second check-in target, sourced to the front-desk interview.
+
+135
+00:11:17.616 --> 00:11:26.996
+Use the word shall for statements that are mandatory, and use it consistently, so a reader can tell a requirement from a comment.
+
+136
+00:11:26.996 --> 00:11:33.103
+A table like this is also exactly what part C of assignment two asks you to produce.
+
+137
+00:11:33.103 --> 00:11:36.808
+Now a best practice for the gathering stage itself.
+
+138
+00:11:36.808 --> 00:11:43.199
+Know the difference between the two kinds, but do not make stakeholders wrestle with it.
+
+139
+00:11:43.199 --> 00:11:50.244
+Suppose you interrupt a studio manager mid-sentence to ask, is that functional or non-functional?
+
+140
+00:11:50.244 --> 00:11:56.127
+The flow of ideas stops, and the manager has no reason to care about your answer.
+
+141
+00:11:56.127 --> 00:11:58.524
+Collect first and classify later.
+
+142
+00:11:58.524 --> 00:12:05.423
+Write the statement in their words, record the source, and sort it afterward in your own notes.
+
+143
+00:12:05.423 --> 00:12:13.049
+The same logic lets you split mixed statements after the meeting instead of arguing about them during it.
+
+144
+00:12:13.049 --> 00:12:14.938
+Think of it as two passes.
+
+145
+00:12:14.938 --> 00:12:19.368
+The first pass is generous and fast, and captures everything.
+
+146
+00:12:19.368 --> 00:12:29.100
+The second pass is where the discipline lives, and that is where you apply the quality checklist, split the sentences and add numbers.
+
+147
+00:12:29.100 --> 00:12:32.514
+The sorter you just used is a second-pass tool.
+
+148
+00:12:32.514 --> 00:12:36.000
+It is for you, not for the people you interview.
+
+149
+00:12:36.000 --> 00:12:40.813
+Requirements gathering does not end with the first round of meetings.
+
+150
+00:12:40.813 --> 00:12:45.905
+It continues through analysis, because every answer raises new questions.
+
+151
+00:12:45.905 --> 00:12:47.789
+That openness has a danger.
+
+152
+00:12:47.789 --> 00:12:55.392
+Every conversation can add wishes, and a project with a fixed budget and a fixed date cannot absorb them all.
+
+153
+00:12:55.392 --> 00:12:58.252
+The defense is the scope in your charter.
+
+154
+00:12:58.252 --> 00:13:03.135
+For Pulse Fitness, the case packet already lists what is out of scope.
+
+155
+00:13:03.135 --> 00:13:12.971
+Rebuilding payment processing, a public marketing website, a loyalty or rewards program, support for multiple owners, and nutrition tracking.
+
+156
+00:13:12.971 --> 00:13:20.435
+So when a member says, I would love points for attending classes, the right response is neither no nor yes.
+
+157
+00:13:20.435 --> 00:13:25.318
+Record it, note who asked, and place it on a future enhancements list.
+
+158
+00:13:25.318 --> 00:13:32.293
+A valid need outside the current scope stays visible, and gets revisited at the next planning point.
+
+159
+00:13:32.293 --> 00:13:36.828
+The member knows they were heard, and the project boundary holds.
+
+160
+00:13:36.828 --> 00:13:37.227
+Recap.
+
+161
+00:13:37.227 --> 00:13:44.342
+A good requirement is singular, verifiable and free of design, with an identifier, a priority and a source.
+
+162
+00:13:44.342 --> 00:13:46.670
+Non-functional ones carry a number.
+
+163
+00:13:46.670 --> 00:13:49.862
+While gathering, collect now and classify later.
+
+164
+00:13:49.862 --> 00:13:55.448
+Hold the scope, and park valid but out-of-scope ideas on a future enhancements list.
+
+165
+00:13:55.448 --> 00:13:57.521
+Pause the video and try this.
+
+166
+00:13:57.521 --> 00:14:05.528
+A studio manager says, the system must let instructors see their class roster, and it needs to be really secure.
+
+167
+00:14:05.528 --> 00:14:15.250
+Split that into separate requirements, label each as functional or non-functional, and rewrite the vague one so a tester could check it.
+
+168
+00:14:15.250 --> 00:14:16.966
+You have ninety seconds.
+
+169
+00:15:56.966 --> 00:15:59.154
+Here is how that comes apart.
+
+170
+00:15:59.154 --> 00:16:02.476
+There are two requirements in that sentence.
+
+171
+00:16:02.476 --> 00:16:04.287
+The first is functional.
+
+172
+00:16:04.287 --> 00:16:08.740
+An instructor can view the roster of each class they teach.
+
+173
+00:16:08.740 --> 00:16:12.892
+You can demonstrate it, and it names a user and a task.
+
+174
+00:16:12.892 --> 00:16:18.326
+The second is non-functional, and the word really secure is the problem.
+
+175
+00:16:18.326 --> 00:16:20.893
+Secure for whom, and against what?
+
+176
+00:16:20.893 --> 00:16:30.328
+When you probe, the manager might say that members would be upset if other instructors browsed their names and phone numbers.
+
+177
+00:16:30.328 --> 00:16:32.743
+Now you have something testable.
+
+178
+00:16:32.743 --> 00:16:43.084
+Only the assigned instructor, front-desk staff and the studio manager at that studio can open a class roster, and every access is logged.
+
+179
+00:16:43.084 --> 00:16:49.198
+A tester can try to open a roster as an unassigned instructor and see the result.
+
+180
+00:16:49.198 --> 00:16:58.784
+If your answer to the first part was a screen layout, or if you left the word secure alone, check which quality trait it fails.
+
+181
+00:16:58.784 --> 00:17:06.483
+Probing a vague quality until a test appears is a skill you will use all the way through this lecture.
+
+182
+00:17:06.483 --> 00:17:11.337
+Now to the five gathering techniques, starting with the most familiar.
+
+183
+00:17:11.337 --> 00:17:13.764
+An interview is simple to describe.
+
+184
+00:17:13.764 --> 00:17:17.024
+You ask a stakeholder questions and you listen.
+
+185
+00:17:17.024 --> 00:17:21.670
+It is flexible, it produces depth, and it lets you chase surprises.
+
+186
+00:17:21.670 --> 00:17:29.090
+It also costs real hours, because you schedule people, talk with them one at a time and write the notes up.
+
+187
+00:17:29.090 --> 00:17:31.587
+A good interview follows five steps.
+
+188
+00:17:31.587 --> 00:17:34.291
+Select the people and build a schedule.
+
+189
+00:17:34.291 --> 00:17:35.748
+Design the questions.
+
+190
+00:17:35.748 --> 00:17:36.302
+Prepare.
+
+191
+00:17:36.302 --> 00:17:37.828
+Conduct the interview.
+
+192
+00:17:37.828 --> 00:17:38.522
+Follow up.
+
+193
+00:17:38.522 --> 00:17:40.810
+Step one is where bias creeps in.
+
+194
+00:17:40.810 --> 00:17:43.861
+Cover the hierarchy, not just the top of it.
+
+195
+00:17:43.861 --> 00:17:54.264
+At Pulse Fitness that means front-desk associates, instructors, personal trainers, equipment coordinators and studio managers, as well as the sponsor.
+
+196
+00:17:54.264 --> 00:17:57.107
+Managers see the problem from a distance.
+
+197
+00:17:57.107 --> 00:17:59.673
+Associates fight with it every shift.
+
+198
+00:17:59.673 --> 00:18:08.966
+If your schedule contains only the people who were easy to book, your requirements will quietly describe their view and nobody else's.
+
+199
+00:18:08.966 --> 00:18:13.976
+Steps two and three are design and preparation, and they go together.
+
+200
+00:18:13.976 --> 00:18:20.438
+First decide what this particular interview is for, and choose how structured it will be.
+
+201
+00:18:20.438 --> 00:18:24.795
+An unstructured interview has goals but few fixed questions.
+
+202
+00:18:24.795 --> 00:18:29.514
+It suits early exploration, when you do not yet know what to ask.
+
+203
+00:18:29.514 --> 00:18:34.307
+A structured interview follows a prepared list in a logical order.
+
+204
+00:18:34.307 --> 00:18:39.825
+It suits the later stage, when you need comparable answers from many people.
+
+205
+00:18:39.825 --> 00:18:40.769
+Then prepare.
+
+206
+00:18:40.769 --> 00:18:42.584
+Read the documents first.
+
+207
+00:18:42.584 --> 00:18:56.525
+If a ClassSpot export already shows how many bookings are cancelled in the last hour before class, do not spend ten minutes of a busy associate's time asking for something you could have read.
+
+208
+00:18:56.525 --> 00:18:58.196
+Prepare the person too.
+
+209
+00:18:58.196 --> 00:19:05.892
+Tell them what the interview is for and how long it will take, so they can think ahead and bring examples.
+
+210
+00:19:05.892 --> 00:19:09.232
+People who feel ambushed give guarded answers.
+
+211
+00:19:09.232 --> 00:19:17.655
+People who understand the purpose often arrive with a list of their own pain points, which is exactly what you want.
+
+212
+00:19:17.655 --> 00:19:20.474
+Step four is conducting the interview.
+
+213
+00:19:20.474 --> 00:19:23.219
+Open by explaining why you are there.
+
+214
+00:19:23.219 --> 00:19:25.593
+Then listen more than you speak.
+
+215
+00:19:25.593 --> 00:19:28.783
+Take notes, or record if the person agrees.
+
+216
+00:19:28.783 --> 00:19:34.792
+Keep the conversation on the person's work rather than on the system you imagine.
+
+217
+00:19:34.792 --> 00:19:39.391
+Step five is the follow-up, and it is the step beginners skip.
+
+218
+00:19:39.391 --> 00:19:44.139
+Write up your notes while memory is fresh, ideally the same day.
+
+219
+00:19:44.139 --> 00:19:51.261
+Send a short summary back to the interviewee and ask them to correct anything you misunderstood.
+
+220
+00:19:51.261 --> 00:19:53.412
+That summary does three jobs.
+
+221
+00:19:53.412 --> 00:20:05.133
+It catches your errors, it shows the person they were heard, and it often prompts a second thought, such as, oh, I forgot to say that Saturdays are different.
+
+222
+00:20:05.133 --> 00:20:08.026
+Corrections at this stage cost minutes.
+
+223
+00:20:08.026 --> 00:20:12.626
+The same corrections after the design is drawn can cost weeks.
+
+224
+00:20:12.626 --> 00:20:21.379
+Treat the written summary as a draft of your requirements, because it is, and keep each statement tied to who said it.
+
+225
+00:20:21.379 --> 00:20:24.288
+Let's look at the questions themselves.
+
+226
+00:20:24.288 --> 00:20:25.928
+There are three kinds.
+
+227
+00:20:25.928 --> 00:20:30.030
+A closed question asks for a specific fact or a choice.
+
+228
+00:20:30.030 --> 00:20:33.982
+How many classes at Uptown fill up in a typical week?
+
+229
+00:20:33.982 --> 00:20:38.904
+It gives exact answers and nothing beyond what you thought to ask.
+
+230
+00:20:38.904 --> 00:20:43.826
+An open question invites a broad answer in the person's own words.
+
+231
+00:20:43.826 --> 00:20:47.853
+What parts of your shift take longer than they should?
+
+232
+00:20:47.853 --> 00:20:55.161
+It surfaces things you did not expect, but answers can wander, and you must steer without leading.
+
+233
+00:20:55.161 --> 00:20:59.039
+A probing question follows up on what was just said.
+
+234
+00:20:59.039 --> 00:21:01.053
+Can you give me an example?
+
+235
+00:21:01.053 --> 00:21:02.395
+What happens next?
+
+236
+00:21:02.395 --> 00:21:09.181
+It needs a listener who is paying attention rather than reading the next line of the guide.
+
+237
+00:21:09.181 --> 00:21:11.642
+A good interview mixes all three.
+
+238
+00:21:11.642 --> 00:21:21.337
+Open questions to discover, closed questions to pin down numbers, probing questions to reach the reason beneath an offhand remark.
+
+239
+00:21:21.337 --> 00:21:25.960
+Avoid leading questions such as, wouldn't a waitlist fix this?
+
+240
+00:21:25.960 --> 00:21:29.241
+They teach the person what you want to hear.
+
+241
+00:21:29.241 --> 00:21:32.644
+One more design choice is the order of questions.
+
+242
+00:21:32.644 --> 00:21:38.756
+In a top-down interview you begin with broad, general questions and narrow to specifics.
+
+243
+00:21:38.756 --> 00:21:41.464
+How could booking work better at Pulse?
+
+244
+00:21:41.464 --> 00:21:44.103
+Then, how could we cut class no-shows?
+
+245
+00:21:44.103 --> 00:21:48.062
+Then, what reminder would have stopped your last no-show?
+
+246
+00:21:48.062 --> 00:21:53.062
+In a bottom-up interview you run the same ladder in the other direction.
+
+247
+00:21:53.062 --> 00:21:57.298
+You begin with the concrete, and work toward the big picture.
+
+248
+00:21:57.298 --> 00:22:04.868
+Top-down suits someone who has a clear view of goals and enjoys talking about them, such as a studio manager.
+
+249
+00:22:04.868 --> 00:22:15.007
+Bottom-up suits someone who lives in the details, such as a front-desk associate who would rather describe yesterday's rush than discuss strategy.
+
+250
+00:22:15.007 --> 00:22:20.355
+It also suits someone nervous, because concrete questions are easy to answer.
+
+251
+00:22:20.355 --> 00:22:27.300
+Plenty of good interviews start one way and switch partway through when the person's energy changes.
+
+252
+00:22:27.300 --> 00:22:28.828
+Watch for that energy.
+
+253
+00:22:28.828 --> 00:22:29.256
+Recap.
+
+254
+00:22:29.256 --> 00:22:34.892
+Interviews run in five steps, from selecting people to following up in writing.
+
+255
+00:22:34.892 --> 00:22:41.455
+Mix closed, open and probing questions, and choose top-down or bottom-up to suit the person.
+
+256
+00:22:41.455 --> 00:22:47.448
+Above all, cover the hierarchy, so the loudest voice is not the only voice you hear.
+
+257
+00:22:47.448 --> 00:22:51.695
+The second technique is Joint Application Development, or JAD.
+
+258
+00:22:51.695 --> 00:23:02.243
+Instead of a string of separate interviews, you hold one structured, facilitated meeting in which analysts and stakeholders work on requirements together.
+
+259
+00:23:02.243 --> 00:23:04.161
+Its strength is integration.
+
+260
+00:23:04.161 --> 00:23:14.162
+Imagine an instructor who wants flexible booking rules, and a front-desk lead who knows what flexibility costs at the desk during a Saturday rush.
+
+261
+00:23:14.162 --> 00:23:22.655
+In separate interviews you would hear two reasonable positions, and the conflict would reach you as a puzzle to solve alone.
+
+262
+00:23:22.655 --> 00:23:26.012
+In a JAD session the two of them hear each other.
+
+263
+00:23:26.012 --> 00:23:35.875
+The conflict is surfaced and negotiated in the room, and everyone present hears the same debate, so nobody later claims they were not consulted.
+
+264
+00:23:35.875 --> 00:23:39.643
+That shared understanding is hard to get any other way.
+
+265
+00:23:39.643 --> 00:23:47.862
+The price is that JAD demands careful planning and skilled facilitation, and it uses a lot of people-hours in one place.
+
+266
+00:23:47.862 --> 00:23:49.940
+What makes a JAD session work?
+
+267
+00:23:49.940 --> 00:23:58.804
+First, a trained facilitator who stays neutral, keeps to the agenda, draws out quiet people and stops one voice from dominating.
+
+268
+00:23:58.804 --> 00:24:08.154
+This is the hardest skill in the technique, and a session without it turns into the loudest voice again, now with more people watching.
+
+269
+00:24:08.154 --> 00:24:13.486
+Second, about ten to twenty users, chosen to represent the roles that matter.
+
+270
+00:24:13.486 --> 00:24:15.702
+Fewer and you miss perspectives.
+
+271
+00:24:15.702 --> 00:24:18.126
+Many more and nobody gets to speak.
+
+272
+00:24:18.126 --> 00:24:26.367
+Third, one or two scribes who record decisions and open issues, so the facilitator can concentrate on the conversation.
+
+273
+00:24:26.367 --> 00:24:29.207
+Fourth, ground rules agreed at the start.
+
+274
+00:24:29.207 --> 00:24:37.725
+Stay on the agenda, one conversation at a time, criticize ideas rather than people, record decisions, and park open issues.
+
+275
+00:24:37.725 --> 00:24:39.387
+Fifth, careful planning.
+
+276
+00:24:39.387 --> 00:24:46.382
+A clear purpose, an agenda sent in advance, and participants who bring the documents they really use.
+
+277
+00:24:46.382 --> 00:24:54.069
+If people cannot gather in one place, video sessions work, but the facilitator must work harder on turn-taking.
+
+278
+00:24:54.069 --> 00:25:02.029
+The third technique is the questionnaire, a written set of questions given to many people, on paper or online.
+
+279
+00:25:02.029 --> 00:25:06.227
+Its great strengths are reach and low cost per respondent.
+
+280
+00:25:06.227 --> 00:25:14.838
+You can ask all twenty or so front-desk associates, or a sample of the roughly nine thousand members, at the same time.
+
+281
+00:25:14.838 --> 00:25:20.700
+It suits the situation where you need both facts and opinions from a large group.
+
+282
+00:25:20.700 --> 00:25:26.707
+And it is often the only practical way to hear from users outside the organization.
+
+283
+00:25:26.707 --> 00:25:28.805
+Members are the obvious case.
+
+284
+00:25:28.805 --> 00:25:35.318
+You cannot put nine thousand customers into a JAD room, and you cannot interview them all.
+
+285
+00:25:35.318 --> 00:25:38.430
+The weaknesses are shallowness and silence.
+
+286
+00:25:38.430 --> 00:25:44.943
+You cannot ask a respondent what they meant, and respondents read questions their own way.
+
+287
+00:25:44.943 --> 00:25:50.298
+A questionnaire also cannot surface something nobody thought to put on it.
+
+288
+00:25:50.298 --> 00:25:58.621
+That makes it excellent for measuring how widespread a need is, and weak for discovering a need in the first place.
+
+289
+00:25:58.621 --> 00:26:01.585
+A few habits make questionnaires useful.
+
+290
+00:26:01.585 --> 00:26:13.959
+Write mostly closed questions, such as multiple choice, rating scales and rankings, so answers can be tallied, and add one or two open comment boxes for the surprises.
+
+291
+00:26:13.959 --> 00:26:17.293
+Keep it short and ask one thing per question.
+
+292
+00:26:17.293 --> 00:26:24.703
+Pilot it with a handful of people before you send it, because ambiguity is easy to see from outside.
+
+293
+00:26:24.703 --> 00:26:27.148
+Then think about who will answer.
+
+294
+00:26:27.148 --> 00:26:29.742
+Self-selection is the bias to fear.
+
+295
+00:26:29.742 --> 00:26:44.561
+If you email all members and only the most annoyed ones reply, the results will overstate the pain, and you might conclude that waitlists are the number one problem when they are only the loudest one.
+
+296
+00:26:44.561 --> 00:26:54.268
+Decide in advance how you will sample, how you will follow up with people who did not reply, and what you will do with the numbers.
+
+297
+00:26:54.268 --> 00:27:02.345
+Used well, a questionnaire tells you how many of the people behind your interview quotes actually share them.
+
+298
+00:27:02.345 --> 00:27:02.740
+Recap.
+
+299
+00:27:02.740 --> 00:27:13.004
+A JAD session brings ten to twenty stakeholders together with a facilitator, scribes and ground rules, and it is the best technique for resolving conflicts.
+
+300
+00:27:13.004 --> 00:27:20.966
+A questionnaire gives breadth at low cost, works for outside users, and needs piloting and a plan against self-selection.
+
+301
+00:27:20.966 --> 00:27:23.921
+The fourth technique is document analysis.
+
+302
+00:27:23.921 --> 00:27:29.903
+You study the artifacts of the current system to learn how work is really done today.
+
+303
+00:27:29.903 --> 00:27:33.210
+That current system is called the as-is system.
+
+304
+00:27:33.210 --> 00:27:36.447
+At Pulse Fitness the candidates are plentiful.
+
+305
+00:27:36.447 --> 00:27:39.262
+The ClassSpot configuration and exports.
+
+306
+00:27:39.262 --> 00:27:41.162
+FitBill's report templates.
+
+307
+00:27:41.162 --> 00:27:44.469
+The paper equipment binder and its spreadsheet.
+
+308
+00:27:44.469 --> 00:27:45.736
+The complaint log.
+
+309
+00:27:45.736 --> 00:27:47.988
+Any written cancellation policy.
+
+310
+00:27:47.988 --> 00:27:49.747
+What should you look for?
+
+311
+00:27:49.747 --> 00:27:51.154
+Fields people added.
+
+312
+00:27:51.154 --> 00:28:01.921
+A note scrawled in a margin, a sticky note on a form, or an extra column in the equipment spreadsheet shows a need that the official system never served.
+
+313
+00:28:01.921 --> 00:28:12.125
+If associates type phone numbers into a free-text notes field, there is a requirement hiding there: the system needs a proper phone number field.
+
+314
+00:28:12.125 --> 00:28:14.447
+Look also for fields nobody uses.
+
+315
+00:28:14.447 --> 00:28:19.725
+A box that is always blank may reflect a requirement that no longer exists.
+
+316
+00:28:19.725 --> 00:28:21.836
+And look for rules in writing.
+
+317
+00:28:21.836 --> 00:28:26.621
+Does the policy say members can cancel up to two hours before class?
+
+318
+00:28:26.621 --> 00:28:30.069
+Check whether the front desk actually follows it.
+
+319
+00:28:30.069 --> 00:28:34.382
+Documents also show you the data you will need to migrate.
+
+320
+00:28:34.382 --> 00:28:45.538
+They reveal what information exists, how it is formatted, and how clean it really is, which matters for the data migration line in the project budget.
+
+321
+00:28:45.538 --> 00:28:52.974
+Document analysis needs no one's calendar and no special training, which makes it a good first step.
+
+322
+00:28:52.974 --> 00:28:55.949
+You can do it on a Sunday with a laptop.
+
+323
+00:28:55.949 --> 00:29:04.725
+It also sharpens everything that follows, because your interview questions get better when you already know the forms.
+
+324
+00:29:04.725 --> 00:29:10.302
+Its limit is that documents record the designed process, not the lived one.
+
+325
+00:29:10.302 --> 00:29:12.385
+They tell you what, not why.
+
+326
+00:29:12.385 --> 00:29:21.606
+They can be out of date, and the most important rules, the unwritten ones, are exactly the ones that never reach a document.
+
+327
+00:29:21.606 --> 00:29:25.399
+So treat documents as a set of hypotheses to check.
+
+328
+00:29:25.399 --> 00:29:34.621
+Pair them with observation, which is what we turn to next, and with interviews that ask people about the oddities you found.
+
+329
+00:29:34.621 --> 00:29:37.067
+The fifth technique is observation.
+
+330
+00:29:37.067 --> 00:29:43.496
+You watch people do the work, either from the side or by shadowing them for part of a shift.
+
+331
+00:29:43.496 --> 00:29:46.082
+People forget parts of their routine.
+
+332
+00:29:46.082 --> 00:29:48.527
+They describe the official version.
+
+333
+00:29:48.527 --> 00:29:53.140
+They do some things so automatically that they never mention them.
+
+334
+00:29:53.140 --> 00:30:03.203
+Observation catches the gap between what people say and what they do, and it is a valuable check on what interviews and questionnaires told you.
+
+335
+00:30:03.203 --> 00:30:13.056
+Sit through a Saturday morning rush at one studio, and you may see a shouted head count or a sticky note that nobody would think to describe.
+
+336
+00:30:13.056 --> 00:30:17.180
+But observation has a famous problem, the Hawthorne effect.
+
+337
+00:30:17.180 --> 00:30:27.802
+People who know they are being watched often change their behavior, usually by working more carefully or following the official procedure to the letter.
+
+338
+00:30:27.802 --> 00:30:36.467
+The name comes from productivity studies at the Hawthorne Works, a Western Electric factory, in the early twentieth century.
+
+339
+00:30:36.467 --> 00:30:42.897
+How those studies should be interpreted is still debated, but the practical lesson is sound.
+
+340
+00:30:42.897 --> 00:30:45.719
+How do you reduce the Hawthorne effect?
+
+341
+00:30:45.719 --> 00:30:54.837
+Explain your purpose, stay in the background, observe for long enough that people relax, and do not interrupt or correct them.
+
+342
+00:30:54.837 --> 00:30:58.238
+Then there is a second trap, periodic activity.
+
+343
+00:30:58.238 --> 00:31:03.231
+A single shift misses whatever happens weekly, monthly or seasonally.
+
+344
+00:31:03.231 --> 00:31:04.896
+Month-end billing runs.
+
+345
+00:31:04.896 --> 00:31:06.994
+The January membership surge.
+
+346
+00:31:06.994 --> 00:31:09.527
+The quarterly equipment inspection.
+
+347
+00:31:09.527 --> 00:31:12.494
+None of these appear on a random Tuesday.
+
+348
+00:31:12.494 --> 00:31:20.237
+So ask people what happens at other times, and schedule observation to catch the rare but important events.
+
+349
+00:31:20.237 --> 00:31:22.046
+A third limit is breadth.
+
+350
+00:31:22.046 --> 00:31:29.138
+You can only be in one place at a time, so a day at Uptown does not tell you how Eastgate differs.
+
+351
+00:31:29.138 --> 00:31:33.190
+Because of that, treat observation as a validation step.
+
+352
+00:31:33.190 --> 00:31:37.677
+It confirms or challenges what the other techniques suggested.
+
+353
+00:31:37.677 --> 00:31:44.552
+It is rarely enough on its own, and it is at its best when you arrive knowing what to look for.
+
+354
+00:31:44.552 --> 00:31:44.959
+Recap.
+
+355
+00:31:44.959 --> 00:31:53.241
+Document analysis is cheap and shows the designed as-is system, so look for added fields, unused fields and written rules.
+
+356
+00:31:53.241 --> 00:32:01.931
+Observation shows what people actually do, but beware of the Hawthorne effect and of periodic activity that one shift will miss.
+
+357
+00:32:01.931 --> 00:32:05.626
+No technique does everything, so let's compare them.
+
+358
+00:32:05.626 --> 00:32:10.033
+To compare, ask five questions about how each technique works.
+
+359
+00:32:10.033 --> 00:32:10.459
+Depth.
+
+360
+00:32:10.459 --> 00:32:14.723
+How much detail and reasoning does it give about each topic?
+
+361
+00:32:14.723 --> 00:32:15.291
+Breadth.
+
+362
+00:32:15.291 --> 00:32:19.840
+How many people, or how much of the organization, does it reach?
+
+363
+00:32:19.840 --> 00:32:20.692
+Integration.
+
+364
+00:32:20.692 --> 00:32:29.220
+Does it bring different views together and resolve their conflicts, or leave you to reconcile separate pieces afterward?
+
+365
+00:32:29.220 --> 00:32:30.428
+User involvement.
+
+366
+00:32:30.428 --> 00:32:35.190
+Do users shape the requirements, or are they only asked or watched?
+
+367
+00:32:35.190 --> 00:32:35.829
+And cost.
+
+368
+00:32:35.829 --> 00:32:40.378
+How much analyst and stakeholder time and money does it consume?
+
+369
+00:32:40.378 --> 00:32:43.575
+I want you to hold on to something important.
+
+370
+00:32:43.575 --> 00:32:48.692
+The ratings you are about to see are not facts handed down from a table.
+
+371
+00:32:48.692 --> 00:32:51.677
+They follow from how each technique works.
+
+372
+00:32:51.677 --> 00:33:00.276
+If you understand the mechanism, you can rebuild any cell yourself, and you can adjust it when your project is different.
+
+373
+00:33:00.276 --> 00:33:01.844
+Start with interviews.
+
+374
+00:33:01.844 --> 00:33:08.829
+They are deep, because you can probe, and narrow, because each takes an hour of one person's time.
+
+375
+00:33:08.829 --> 00:33:15.815
+Notes from separate interviews are not reconciled until you do it yourself, so integration is low.
+
+376
+00:33:15.815 --> 00:33:22.301
+User involvement is medium, because people answer your questions but do not set the agenda.
+
+377
+00:33:22.301 --> 00:33:24.939
+Cost is medium, mostly analyst hours.
+
+378
+00:33:24.939 --> 00:33:25.509
+Now JAD.
+
+379
+00:33:25.509 --> 00:33:33.136
+It is deep, and it has the highest user involvement, because the users work on the requirements themselves.
+
+380
+00:33:33.136 --> 00:33:37.840
+It is the best at integration, because disagreements surface live.
+
+381
+00:33:37.840 --> 00:33:45.467
+Breadth is medium, because you reach more people than one interview, but only the ten to twenty who attend.
+
+382
+00:33:45.467 --> 00:33:46.536
+Cost is medium.
+
+383
+00:33:46.536 --> 00:33:57.371
+It is many people-hours at once, plus a facilitator, but it can replace a long run of separate interviews, so the real cost depends on what it replaces.
+
+384
+00:33:57.371 --> 00:34:01.078
+Notice that no row is simply better than the others.
+
+385
+00:34:01.078 --> 00:34:04.000
+Each trades something for something else.
+
+386
+00:34:04.000 --> 00:34:13.250
+Questionnaires have the widest reach for the lowest cost per respondent, but depth is low and users are answering, not collaborating.
+
+387
+00:34:13.250 --> 00:34:20.971
+Document analysis covers the whole formal process, often years of history across all four studios, at low cost.
+
+388
+00:34:20.971 --> 00:34:25.839
+It is shallow about people's reasons, and it involves no users at all.
+
+389
+00:34:25.839 --> 00:34:36.342
+Observation gives fairly rich insight into actual behavior, so I rate its depth medium, but only for whatever happens to occur in the window you watch.
+
+390
+00:34:36.342 --> 00:34:37.385
+Breadth is low.
+
+391
+00:34:37.385 --> 00:34:43.784
+Cost is medium, once you count the hours spent waiting for the interesting moment to happen.
+
+392
+00:34:43.784 --> 00:34:46.983
+Where the information comes from also differs.
+
+393
+00:34:46.983 --> 00:34:51.157
+Document analysis and observation describe the as-is system.
+
+394
+00:34:51.157 --> 00:35:02.633
+Interviews, JAD and questionnaires can also ask about problems and improvements, and interviews and JAD can explore the to-be system, the one you are about to build.
+
+395
+00:35:02.633 --> 00:35:05.554
+You might disagree with one of my ratings.
+
+396
+00:35:05.554 --> 00:35:09.379
+That is fine, if you can explain it from the mechanism.
+
+397
+00:35:09.379 --> 00:35:19.624
+A plan combines techniques so the strengths of one cover the weaknesses of another, and the order matters because early steps make later ones cheaper.
+
+398
+00:35:19.624 --> 00:35:22.902
+Here is a defensible sequence for Pulse Fitness.
+
+399
+00:35:22.902 --> 00:35:24.882
+One, document analysis first.
+
+400
+00:35:24.882 --> 00:35:32.190
+It costs the least, needs no one's calendar, and gives you the vocabulary and the questions for interviews.
+
+401
+00:35:32.190 --> 00:35:36.083
+Two, interviews, for depth by role, across the hierarchy.
+
+402
+00:35:36.083 --> 00:35:43.869
+Three, a JAD session to bring the conflicts into one room, such as instructor flexibility versus front-desk speed.
+
+403
+00:35:43.869 --> 00:35:49.469
+Four, a questionnaire to test how widespread each need is among members and staff.
+
+404
+00:35:49.469 --> 00:35:55.479
+Five, observation to confirm what you now believe against real behavior at a peak shift.
+
+405
+00:35:55.479 --> 00:35:57.186
+Each step feeds the next.
+
+406
+00:35:57.186 --> 00:36:08.046
+The documents shape the interviews, the interviews decide the JAD agenda, the JAD results become questionnaire items, and observation checks the whole picture.
+
+407
+00:36:08.046 --> 00:36:12.690
+That chain of reasons, not the list itself, is what makes it a plan.
+
+408
+00:36:12.690 --> 00:36:15.528
+There are good arguments for other orders.
+
+409
+00:36:15.528 --> 00:36:20.665
+You might observe earlier if you suspect the documents are far from reality.
+
+410
+00:36:20.665 --> 00:36:26.139
+You might run the questionnaire first, to decide where the interviews should dig.
+
+411
+00:36:26.139 --> 00:36:34.722
+What matters is that your order is reasoned, mentions cost, speed, depth or breadth, and says what each step hands to the next.
+
+412
+00:36:34.722 --> 00:36:38.033
+The right plan also depends on who the users are.
+
+413
+00:36:38.033 --> 00:36:47.833
+For a system that customers use from outside the organization, as members do, a questionnaire or a prototype test with real members matters more.
+
+414
+00:36:47.833 --> 00:36:55.808
+Finally, every technique carries a specific bias risk, and in part A one of assignment two you must name one for each.
+
+415
+00:36:55.808 --> 00:36:59.322
+Interviews risk the loudest voice or hierarchy bias.
+
+416
+00:36:59.322 --> 00:37:03.445
+JAD risks facilitator dependence and dominance by one person.
+
+417
+00:37:03.445 --> 00:37:05.810
+Questionnaires risk self-selection.
+
+418
+00:37:05.810 --> 00:37:11.082
+Document analysis risks showing designed behavior rather than actual behavior.
+
+419
+00:37:11.082 --> 00:37:15.677
+Observation risks the Hawthorne effect and missed periodic activity.
+
+420
+00:37:15.677 --> 00:37:20.138
+Generic risks, such as it might not work well, earn little credit.
+
+421
+00:37:20.138 --> 00:37:20.544
+Recap.
+
+422
+00:37:20.544 --> 00:37:28.997
+Compare techniques on depth, breadth, integration, involvement and cost, and derive each rating from how the technique works.
+
+423
+00:37:28.997 --> 00:37:37.517
+Combine them in a reasoned order where each step feeds the next, and name a specific bias risk for every technique you choose.
+
+424
+00:37:37.517 --> 00:37:39.642
+Pause the video and try this.
+
+425
+00:37:39.642 --> 00:37:51.803
+Pulse Fitness wants to know whether front-desk associates at all four studios share the slow member lookup problem, and what a better lookup screen should show first.
+
+426
+00:37:51.803 --> 00:37:57.225
+Choose two techniques, put them in order, and name one bias risk for each.
+
+427
+00:37:57.225 --> 00:37:59.862
+You have a little under two minutes.
+
+428
+00:39:49.862 --> 00:39:52.679
+Look at what the two questions ask for.
+
+429
+00:39:52.679 --> 00:39:55.713
+The first is a question of how widespread.
+
+430
+00:39:55.713 --> 00:39:58.891
+Does every studio's desk share this problem?
+
+431
+00:39:58.891 --> 00:40:07.560
+That needs breadth, and about twenty associates is a small, reachable group, so a short questionnaire is cheap and fast.
+
+432
+00:40:07.560 --> 00:40:09.871
+Its bias risk is self-selection.
+
+433
+00:40:09.871 --> 00:40:16.084
+The associates who are most annoyed will reply first, and the answers will be shallow.
+
+434
+00:40:16.084 --> 00:40:18.756
+The second question is about content.
+
+435
+00:40:18.756 --> 00:40:21.718
+What should the lookup screen show first?
+
+436
+00:40:21.718 --> 00:40:31.975
+That needs depth and a way to settle disagreements, because an associate at a busy studio and one at a quiet studio may want different things.
+
+437
+00:40:31.975 --> 00:40:37.537
+A JAD session fits, or a paper prototype session, which we will meet shortly.
+
+438
+00:40:37.537 --> 00:40:43.605
+The risk is that one confident voice dominates, which is why you want a facilitator.
+
+439
+00:40:43.605 --> 00:40:48.517
+You could also have started with interviews, then the questionnaire.
+
+440
+00:40:48.517 --> 00:40:52.418
+That is fine, provided the reasons name the trade-off.
+
+441
+00:40:52.418 --> 00:40:54.441
+The order is not the answer.
+
+442
+00:40:54.441 --> 00:40:56.897
+The reasoning behind the order is.
+
+443
+00:40:56.897 --> 00:41:03.152
+Beyond the five core techniques, there are two others worth adding to your toolkit.
+
+444
+00:41:03.152 --> 00:41:05.187
+The first is storyboarding.
+
+445
+00:41:05.187 --> 00:41:14.458
+A storyboard is a short sequence of sketches or screens that shows a user moving through a task, rather like a comic strip.
+
+446
+00:41:14.458 --> 00:41:18.528
+It makes a requirement visible before any code exists.
+
+447
+00:41:18.528 --> 00:41:32.320
+A Pulse Fitness storyboard might show a member opening the app, finding a full cycling class, tapping to join the waitlist, receiving a notification when a spot opens, and confirming.
+
+448
+00:41:32.320 --> 00:41:38.727
+Show those four frames to a few members and instructors and something useful happens.
+
+449
+00:41:38.727 --> 00:41:42.570
+Someone says, I would want to see my place in line.
+
+450
+00:41:42.570 --> 00:41:49.203
+That is a requirement you did not have an hour ago, found at the cost of a few sketches.
+
+451
+00:41:49.203 --> 00:41:51.539
+Storyboards are cheap and fast.
+
+452
+00:41:51.539 --> 00:42:00.207
+Their limit is that they show only the path you drew, so they are weaker at finding the paths you did not think of.
+
+453
+00:42:00.207 --> 00:42:01.996
+The second is prototyping.
+
+454
+00:42:01.996 --> 00:42:10.461
+A prototype is an early, partial version of the system, anything from paper sketches and wireframes to a clickable mock-up.
+
+455
+00:42:10.461 --> 00:42:18.444
+People who cannot describe what they want can usually tell you what is wrong with something placed in front of them.
+
+456
+00:42:18.444 --> 00:42:30.006
+A paper prototype of the front-desk check-in screen, tried by two associates in a quiet hour, can expose layout and wording problems that an interview would never find.
+
+457
+00:42:30.006 --> 00:42:34.204
+Lecture four A treated prototyping as a development approach.
+
+458
+00:42:34.204 --> 00:42:36.062
+Here the point is narrower.
+
+459
+00:42:36.062 --> 00:42:38.471
+A prototype is a requirements tool.
+
+460
+00:42:38.471 --> 00:42:40.054
+It comes with cautions.
+
+461
+00:42:40.054 --> 00:42:45.422
+A polished prototype makes stakeholders believe the system is nearly finished.
+
+462
+00:42:45.422 --> 00:42:49.069
+People react to colors and fonts instead of function.
+
+463
+00:42:49.069 --> 00:42:53.130
+And every reaction can sneak a new feature past your scope.
+
+464
+00:42:53.130 --> 00:43:05.586
+So use the lowest fidelity that answers your question, say plainly what the prototype does not do, and record every request on the requirements list or the future enhancements list.
+
+465
+00:43:05.586 --> 00:43:07.981
+Now artificial intelligence, or AI.
+
+466
+00:43:07.981 --> 00:43:15.234
+Generative AI tools can help with several gathering techniques, particularly where there is a lot of text.
+
+467
+00:43:15.234 --> 00:43:18.929
+They can summarize an interview or meeting transcript.
+
+468
+00:43:18.929 --> 00:43:25.497
+They can pull out the questions that were asked, the questions still open, and the action items.
+
+469
+00:43:25.497 --> 00:43:34.871
+They can organize findings into tables, for example a candidate requirements table with columns for statement, type, priority and source.
+
+470
+00:43:34.871 --> 00:43:42.740
+They can support traceability, by linking each draft requirement to the passage in the transcript that produced it.
+
+471
+00:43:42.740 --> 00:43:49.924
+And they can draft documents, such as a first version of a requirements definition or an interview guide.
+
+472
+00:43:49.924 --> 00:43:53.140
+Used well, this removes hours of clerical work.
+
+473
+00:43:53.140 --> 00:43:56.835
+Picture a long JAD session with pages of scribe notes.
+
+474
+00:43:56.835 --> 00:44:06.414
+An assistant can sort them into an issue list in minutes, and you spend your own time on the judgment calls, such as which conflicts matter.
+
+475
+00:44:06.414 --> 00:44:11.517
+The same tools create new risks, and you remain accountable for the result.
+
+476
+00:44:11.517 --> 00:44:13.423
+The first caution is verify.
+
+477
+00:44:13.423 --> 00:44:21.724
+An AI summary can drop a qualification, smooth a disagreement into false consensus, or invent a requirement nobody stated.
+
+478
+00:44:21.724 --> 00:44:32.135
+Imagine an assistant summarizing a front-desk interview and adding, the system shall support wallet-pass check-in, when the associate never mentioned it.
+
+479
+00:44:32.135 --> 00:44:35.129
+It sounds plausible, and that is the danger.
+
+480
+00:44:35.129 --> 00:44:38.259
+Plausible inventions are the hardest to catch.
+
+481
+00:44:38.259 --> 00:44:44.656
+So treat each AI-drafted requirement as unconfirmed until you can point to the source passage.
+
+482
+00:44:44.656 --> 00:44:47.514
+If you cannot find the passage, delete it.
+
+483
+00:44:47.514 --> 00:44:50.508
+The second caution is the flattening effect.
+
+484
+00:44:50.508 --> 00:44:57.720
+A tool that produces a tidy summary may erase the minority view, such as the one instructor who disagreed.
+
+485
+00:44:57.720 --> 00:45:02.143
+In a JAD session the minority view is often the one that matters.
+
+486
+00:45:02.143 --> 00:45:07.655
+Read the summary against the transcript, and look specifically for what was lost.
+
+487
+00:45:07.655 --> 00:45:09.184
+Third, protect privacy.
+
+488
+00:45:09.184 --> 00:45:13.771
+Transcripts contain names, opinions and sometimes member information.
+
+489
+00:45:13.771 --> 00:45:24.674
+Use only tools your organization or course approves, remove or mask identifying details where you can, and get consent before recording or uploading anyone's words.
+
+490
+00:45:24.674 --> 00:45:27.200
+Fourth, beware of hallucinated detail.
+
+491
+00:45:27.200 --> 00:45:35.177
+Numbers, standards and technical claims in AI output need checking against real sources, especially performance targets.
+
+492
+00:45:35.177 --> 00:45:38.435
+An invented number looks exactly like a real one.
+
+493
+00:45:38.435 --> 00:45:39.498
+Fifth, disclose.
+
+494
+00:45:39.498 --> 00:45:45.814
+Assignment two requires an AI-use note, describing what you used it for and how you checked it.
+
+495
+00:45:45.814 --> 00:45:47.276
+That is not a penalty.
+
+496
+00:45:47.276 --> 00:45:50.334
+It is how you show your reasoning is your own.
+
+497
+00:45:50.334 --> 00:45:52.196
+Hold on to the larger point.
+
+498
+00:45:52.196 --> 00:45:55.320
+AI speeds up the clerical work of requirements.
+
+499
+00:45:55.320 --> 00:46:01.968
+It does not replace talking to stakeholders, watching real work, or the judgment about what matters.
+
+500
+00:46:01.968 --> 00:46:08.483
+The person who signs the requirements table owns every line of it, whoever or whatever drafted it.
+
+501
+00:46:08.483 --> 00:46:08.867
+Recap.
+
+502
+00:46:08.867 --> 00:46:15.401
+Storyboards and prototypes let stakeholders react to something concrete, and each needs a scope guard.
+
+503
+00:46:15.401 --> 00:46:23.793
+AI can summarize, extract and draft, but you must verify against the source, protect privacy, check numbers, and disclose your use.
+
+504
+00:46:23.793 --> 00:46:27.069
+Let's run one full pass through the workflow.
+
+505
+00:46:27.069 --> 00:46:35.585
+Suppose you shadow a front-desk associate at Uptown on a Saturday morning, and then follow up with a short interview.
+
+506
+00:46:35.585 --> 00:46:44.174
+The associate says, when the rush hits I call names across the lobby, because the tablet takes forever to find anyone.
+
+507
+00:46:44.174 --> 00:46:52.763
+Later you open the ClassSpot export, and you notice a free-text notes field where associates have typed phone numbers.
+
+508
+00:46:52.763 --> 00:46:54.364
+Here is what you have.
+
+509
+00:46:54.364 --> 00:46:57.203
+A quote from observation and interview.
+
+510
+00:46:57.203 --> 00:46:59.750
+A workaround visible in a document.
+
+511
+00:46:59.750 --> 00:47:02.953
+And a vague feeling that the system is slow.
+
+512
+00:47:02.953 --> 00:47:14.017
+Notice that you have used three techniques already, and they are telling you consistent things from different angles, which is how you build confidence.
+
+513
+00:47:14.017 --> 00:47:24.207
+Your job now is to turn this raw material into statements a team can build and test, and to keep every statement tied to where it came from.
+
+514
+00:47:24.207 --> 00:47:25.923
+Step one is to capture.
+
+515
+00:47:25.923 --> 00:47:38.084
+Record the quote verbatim as Q one, with its source, which is the front-desk associate at Uptown, its technique, which is observation plus interview, and the date.
+
+516
+00:47:38.084 --> 00:47:39.800
+Do not classify it yet.
+
+517
+00:47:39.800 --> 00:47:46.366
+Resist the urge to polish it into a requirement while you are still in the conversation.
+
+518
+00:47:46.366 --> 00:47:49.873
+A verbatim record serves you later in two ways.
+
+519
+00:47:49.873 --> 00:47:55.096
+It lets you check that a requirement still says what the person meant.
+
+520
+00:47:55.096 --> 00:48:01.064
+And it gives you the evidence when a stakeholder asks, where did this come from?
+
+521
+00:48:01.064 --> 00:48:11.659
+Assignment two asks you to write five original quotes, each plausible for a named role, and to say which technique most plausibly produced it.
+
+522
+00:48:11.659 --> 00:48:13.524
+Practice that habit here.
+
+523
+00:48:13.524 --> 00:48:21.358
+A quote about calling names across a lobby is a thing you hear in an interview or see during observation.
+
+524
+00:48:21.358 --> 00:48:27.103
+A quote about how many members feel the same would come from a questionnaire.
+
+525
+00:48:27.103 --> 00:48:29.649
+Step two is to derive and classify.
+
+526
+00:48:29.649 --> 00:48:32.413
+From Q one we derive three statements.
+
+527
+00:48:32.413 --> 00:48:35.104
+B R dash one, a business requirement.
+
+528
+00:48:35.104 --> 00:48:40.559
+Members start classes on time, so check-in must not create a queue at peak.
+
+529
+00:48:40.559 --> 00:48:42.596
+Priority high, source Q one.
+
+530
+00:48:42.596 --> 00:48:45.650
+F R dash twelve, a functional requirement.
+
+531
+00:48:45.650 --> 00:48:54.015
+An associate can find a member's booking by typing the first letters of the member's name, and check the member in.
+
+532
+00:48:54.015 --> 00:48:56.051
+Priority high, source Q one.
+
+533
+00:48:56.051 --> 00:48:59.761
+N F R dash zero four, a non-functional requirement.
+
+534
+00:48:59.761 --> 00:49:07.616
+From search to confirmation, check-in takes five seconds or less for ninety-five percent of members at peak.
+
+535
+00:49:07.616 --> 00:49:12.562
+Priority high, source Q one plus the case packet's check-in volumes.
+
+536
+00:49:12.562 --> 00:49:14.016
+Look at that number.
+
+537
+00:49:14.016 --> 00:49:15.980
+The associate said forever.
+
+538
+00:49:15.980 --> 00:49:22.890
+Five seconds is your proposal, so mark it provisional, and confirm it with the studio managers.
+
+539
+00:49:22.890 --> 00:49:28.345
+A number the stakeholders have not agreed to is a guess with an identifier.
+
+540
+00:49:28.345 --> 00:49:30.214
+Now the document finding.
+
+541
+00:49:30.214 --> 00:49:39.786
+Associates typing phone numbers into a notes field is a workaround, and it leads to F R dash thirteen, a functional requirement.
+
+542
+00:49:39.786 --> 00:49:44.199
+The system stores a member's phone number as its own field.
+
+543
+00:49:44.199 --> 00:49:48.087
+Priority moderate, source the ClassSpot notes field.
+
+544
+00:49:48.087 --> 00:49:52.873
+Notice this came from a document, not from anyone saying a word.
+
+545
+00:49:52.873 --> 00:49:55.790
+That is the value of document analysis.
+
+546
+00:49:55.790 --> 00:50:02.670
+And suppose a member, in a hallway comment, says, I would love points for attending classes.
+
+547
+00:50:02.670 --> 00:50:07.605
+That one is real, and it is useful, and it is outside the charter.
+
+548
+00:50:07.605 --> 00:50:11.793
+Do not add it to the requirements table as a build item.
+
+549
+00:50:11.793 --> 00:50:19.047
+Record it as F E dash zero one on the future enhancements list, with its source and low priority.
+
+550
+00:50:19.047 --> 00:50:22.113
+The member was heard, and the scope held.
+
+551
+00:50:22.113 --> 00:50:30.414
+Notice that you made that call without arguing with anyone, because the charter had already drawn the boundary.
+
+552
+00:50:30.414 --> 00:50:32.799
+Step three is to check quality.
+
+553
+00:50:32.799 --> 00:50:34.414
+Take F R dash twelve.
+
+554
+00:50:34.414 --> 00:50:35.568
+Is it singular?
+
+555
+00:50:35.568 --> 00:50:40.107
+It does two things, find a booking and check the member in.
+
+556
+00:50:40.107 --> 00:50:49.338
+A careful analyst might split it into a find requirement and a check-in requirement, and you could defend either choice.
+
+557
+00:50:49.338 --> 00:50:50.646
+Is it verifiable?
+
+558
+00:50:50.646 --> 00:50:50.954
+Yes.
+
+559
+00:50:50.954 --> 00:50:53.646
+Type three letters, see the member.
+
+560
+00:50:53.646 --> 00:50:55.262
+Is it free of design?
+
+561
+00:50:55.262 --> 00:50:58.339
+It mentions typing, which is borderline.
+
+562
+00:50:58.339 --> 00:51:02.955
+Perhaps the need is simply to find a member quickly by name.
+
+563
+00:51:02.955 --> 00:51:04.878
+Now N F R dash zero four.
+
+564
+00:51:04.878 --> 00:51:08.494
+It has a measure, a percentage and a condition.
+
+565
+00:51:08.494 --> 00:51:23.033
+It could still be improved by stating the lookup volume, since case packet figures put weekday check-ins around one hundred eighty per studio per day, and weekends around two hundred fifty.
+
+566
+00:51:23.033 --> 00:51:26.495
+Quality checking is not a pass or fail stamp.
+
+567
+00:51:26.495 --> 00:51:37.034
+It is a second reading that finds the sentences you can sharpen, and the habit of asking, what would the test be, will keep finding them.
+
+568
+00:51:37.034 --> 00:51:39.986
+Step four is to choose the next technique.
+
+569
+00:51:39.986 --> 00:51:43.008
+One associate at one studio is a thin base.
+
+570
+00:51:43.008 --> 00:51:50.387
+A short questionnaire to all front-desk staff would test whether slow lookup is common, which is breadth.
+
+571
+00:51:50.387 --> 00:51:58.328
+A JAD session with associates and instructors would settle what a roster should show first, which is integration.
+
+572
+00:51:58.328 --> 00:52:03.107
+The numbers and wording from this pass become questions in the next.
+
+573
+00:52:03.107 --> 00:52:04.864
+Now notice what happened.
+
+574
+00:52:04.864 --> 00:52:08.448
+One complaint produced three levels of requirement.
+
+575
+00:52:08.448 --> 00:52:12.172
+A data requirement came out of a document workaround.
+
+576
+00:52:12.172 --> 00:52:16.389
+A nice idea went to the future list without derailing scope.
+
+577
+00:52:16.389 --> 00:52:19.200
+And every row can be traced to a source.
+
+578
+00:52:19.200 --> 00:52:22.573
+This is exactly the skill assignment two grades.
+
+579
+00:52:22.573 --> 00:52:39.931
+Part A asks for your technique plan, part B for quotes and derived requirements at three levels, and part C for a table of at least ten functional requirements with identifiers and sources, plus three non-functional requirements with real numbers.
+
+580
+00:52:39.931 --> 00:52:42.218
+Let's finish with five mistakes.
+
+581
+00:52:42.218 --> 00:52:50.863
+Number one is writing non-functional requirements with vague quality words, such as fast, easy or secure, and no measure.
+
+582
+00:52:50.863 --> 00:52:55.651
+If you cannot imagine the test, you have not written a requirement.
+
+583
+00:52:55.651 --> 00:53:00.938
+Add a number and a condition, and probe the stakeholder until one appears.
+
+584
+00:53:00.938 --> 00:53:09.084
+Number two is stopping stakeholders to classify what they say, or arguing about labels in the middle of a meeting.
+
+585
+00:53:09.084 --> 00:53:15.444
+You pay for that in lost momentum and a stakeholder who now feels they are being quizzed.
+
+586
+00:53:15.444 --> 00:53:17.802
+Collect first and classify later.
+
+587
+00:53:17.802 --> 00:53:22.303
+Some people worry that the label matters more than the content.
+
+588
+00:53:22.303 --> 00:53:23.161
+It does not.
+
+589
+00:53:23.161 --> 00:53:27.376
+A statement filed under the wrong heading is a small error.
+
+590
+00:53:27.376 --> 00:53:35.379
+A statement never captured because the conversation stalled is a lost requirement, and nobody knows it was lost.
+
+591
+00:53:35.379 --> 00:53:43.401
+Number three is putting a design decision into a requirement, or packing two requirements into one sentence.
+
+592
+00:53:43.401 --> 00:53:46.891
+Use a dropdown to choose the class is a design.
+
+593
+00:53:46.891 --> 00:53:50.902
+A member can select a class session to book is a need.
+
+594
+00:53:50.902 --> 00:54:01.671
+And a sentence that asks for booking and a two second response cannot be accepted or rejected cleanly, because you cannot tell which half failed.
+
+595
+00:54:01.671 --> 00:54:04.568
+State the need, and split the sentence.
+
+596
+00:54:04.568 --> 00:54:10.732
+Number four is relying on a single technique or a single level of the organization.
+
+597
+00:54:10.732 --> 00:54:17.714
+If you only interview managers, you will hear a tidy view of the work and miss how it is done.
+
+598
+00:54:17.714 --> 00:54:22.838
+If you only send questionnaires, you will get breadth and no reasons.
+
+599
+00:54:22.838 --> 00:54:28.186
+Use a combination, in an order you can justify, and cover the hierarchy.
+
+600
+00:54:28.186 --> 00:54:36.207
+Document analysis and observation often surface requirements that no one thought to mention in an interview.
+
+601
+00:54:36.207 --> 00:54:48.749
+Number five is pasting AI-generated requirements into a document without checking each one against a source, or uploading transcripts that identify people to a tool nobody approved.
+
+602
+00:54:48.749 --> 00:54:54.362
+The statements will read fluently, and that fluency is what makes them dangerous.
+
+603
+00:54:54.362 --> 00:55:00.182
+A fabricated requirement that sounds sensible can survive all the way into a design.
+
+604
+00:55:00.182 --> 00:55:02.053
+The fix is simple but dull.
+
+605
+00:55:02.053 --> 00:55:05.795
+Keep the source passage next to every AI-drafted line.
+
+606
+00:55:05.795 --> 00:55:08.082
+Delete anything you cannot trace.
+
+607
+00:55:08.082 --> 00:55:10.091
+Mask names before you upload.
+
+608
+00:55:10.091 --> 00:55:11.893
+And write the AI-use note.
+
+609
+00:55:11.893 --> 00:55:24.158
+If you remember only one thing from this segment, remember that every one of these mistakes is a failure to be specific, a failure to cover enough voices, or a failure to check.
+
+610
+00:55:24.158 --> 00:55:34.552
+Those three habits, being specific, being broad, and checking, are what separate a requirements list that helps a project from one that merely exists.
+
+611
+00:55:34.552 --> 00:55:35.945
+Let's pull it together.
+
+612
+00:55:35.945 --> 00:55:42.184
+Requirements determination turns organizational pain into statements a team can design, build and test.
+
+613
+00:55:42.184 --> 00:55:46.001
+Functional requirements describe what the system does or holds.
+
+614
+00:55:46.001 --> 00:55:51.816
+Non-functional requirements describe how well and under what conditions, and they carry numbers.
+
+615
+00:55:51.816 --> 00:55:53.876
+Business requirements explain why.
+
+616
+00:55:53.876 --> 00:55:58.177
+Good statements are singular, verifiable, free of design and traceable.
+
+617
+00:55:58.177 --> 00:56:05.385
+While gathering, collect first and classify later, and protect the project with a scope and a future enhancements list.
+
+618
+00:56:05.385 --> 00:56:06.718
+Interviews give depth.
+
+619
+00:56:06.718 --> 00:56:08.051
+JAD gives integration.
+
+620
+00:56:08.051 --> 00:56:09.747
+Questionnaires give breadth.
+
+621
+00:56:09.747 --> 00:56:19.076
+Document analysis shows the as-is system cheaply, and observation shows what people actually do, subject to the Hawthorne effect and to periodic activity.
+
+622
+00:56:19.076 --> 00:56:21.923
+A plan combines techniques in a reasoned order.
+
+623
+00:56:21.923 --> 00:56:30.828
+Storyboards and prototypes let people react to something concrete, and AI can speed the clerical work, if you verify, protect privacy and disclose.
+
+624
+00:56:30.828 --> 00:56:37.230
+Next time, in lecture five A, we take the raw findings from this week and follow them through.
+
+625
+00:56:37.230 --> 00:56:53.783
+You will assemble a requirements definition document, develop traceability so every statement links forward to the models and tests that satisfy it, and look closely at how today's way of working differs from the system you are about to build.
+
+626
+00:56:53.783 --> 00:56:58.278
+Before then, finish assignment two, due at the start of week five.
+
+627
+00:56:58.278 --> 00:57:14.422
+That means your plan for the five techniques with a reasoned order, five original stakeholder quotes with derived requirements at three levels, and a table with at least ten functional requirements and three testable non-functional ones.
+
+628
+00:57:14.422 --> 00:57:22.596
+Try the requirement sorter again, and use the in-class activity to practice writing statements with numbers and sources.
+
+629
+00:57:22.596 --> 00:57:26.206
+Bring one quote that bothers you to the next session.
+
+630
+00:57:26.206 --> 00:57:31.655
+The best requirements usually start with a sentence somebody almost did not say.

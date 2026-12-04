@@ -1,0 +1,2615 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.427
+It is ninety days after the Riverside go-live of the Pulse Booking and Membership System, the PBMS.
+
+2
+00:00:07.427 --> 00:00:09.228
+Everything went to plan.
+
+3
+00:00:09.228 --> 00:00:14.779
+The conversion was smooth, the tests passed, and no member lost a booking.
+
+4
+00:00:14.779 --> 00:00:19.055
+You walk up to the front desk and notice something small.
+
+5
+00:00:19.055 --> 00:00:26.332
+Taped beside the new console is a paper note, handwritten, listing regulars who need a seat held.
+
+6
+00:00:26.332 --> 00:00:27.833
+Nobody asked for it.
+
+7
+00:00:27.833 --> 00:00:29.783
+Nobody is breaking a rule.
+
+8
+00:00:29.783 --> 00:00:33.459
+So why is there paper beside a system that works?
+
+9
+00:00:33.459 --> 00:00:35.785
+That note is the whole lecture.
+
+10
+00:00:35.785 --> 00:00:45.988
+A system is a technical object and a social object at the same time, and the second kind is the one that keeps changing after you leave.
+
+11
+00:00:45.988 --> 00:00:50.339
+This is lecture fifteen B, the last lecture of the course.
+
+12
+00:00:50.339 --> 00:00:54.240
+First we finish social informatics, all seven ideas.
+
+13
+00:00:54.240 --> 00:01:05.793
+Then we use them to tie everything you have learned into one picture, following a single Pulse Fitness requirement from the first complaint to the review.
+
+14
+00:01:05.793 --> 00:01:10.364
+By the end of this lecture you should be able to do five things.
+
+15
+00:01:10.364 --> 00:01:19.078
+One, explain each of the seven social informatics ideas in your own words, and apply each to a situation at Pulse Fitness.
+
+16
+00:01:19.078 --> 00:01:30.221
+Two, analyze how configurability, trajectories and co-evolution turn early design decisions into later constraints, and say what an analyst can do about it.
+
+17
+00:01:30.221 --> 00:01:38.792
+Three, predict the ripple of a change across the lifecycle artifacts, and name the earliest artifact that has to change.
+
+18
+00:01:38.792 --> 00:01:49.149
+Four, trace one requirement through every phase of the lifecycle, saying what artifact it becomes, what checks it, and which question it answers.
+
+19
+00:01:49.149 --> 00:01:59.362
+And five, choose the right tool for a lifecycle question, and plan the review that compares what happened with what the business case promised.
+
+20
+00:01:59.362 --> 00:02:04.576
+Notice that the second half of this list is a review of the whole course.
+
+21
+00:02:04.576 --> 00:02:06.648
+Nothing in it is new content.
+
+22
+00:02:06.648 --> 00:02:07.862
+It is connection.
+
+23
+00:02:07.862 --> 00:02:11.090
+Social informatics starts from a plain claim.
+
+24
+00:02:11.090 --> 00:02:16.255
+An information and communication technology, an ICT, never exists alone.
+
+25
+00:02:16.255 --> 00:02:33.473
+The culture around it, the institutions around it and the daily practice around it affect how it gets developed, which configurations are workable, how it gets put into use, and what happens to the people and organizations who live with it.
+
+26
+00:02:33.473 --> 00:02:39.570
+Put more simply, an information system is a social object as well as a technical one.
+
+27
+00:02:39.570 --> 00:02:42.225
+You have already met this idea twice.
+
+28
+00:02:42.225 --> 00:02:51.551
+In week one it was the socio-technical view, the habit of holding the technological view and the social view of a system together.
+
+29
+00:02:51.551 --> 00:02:59.298
+In lecture two B it was mutual shaping, the loop in which a system and its setting keep changing each other.
+
+30
+00:02:59.298 --> 00:03:04.966
+Today that loop becomes a working checklist, and the checklist has seven items.
+
+31
+00:03:04.966 --> 00:03:08.724
+Here is the puzzle that social informatics answers.
+
+32
+00:03:08.724 --> 00:03:15.945
+Two fitness chains buy exactly the same booking package, with the same version and the same price.
+
+33
+00:03:15.945 --> 00:03:16.829
+One thrives.
+
+34
+00:03:16.829 --> 00:03:20.219
+The other quietly drifts back to spreadsheets.
+
+35
+00:03:20.219 --> 00:03:23.240
+The software did not change between them.
+
+36
+00:03:23.240 --> 00:03:25.083
+Everything around it did.
+
+37
+00:03:25.083 --> 00:03:30.609
+One chain paired it with a different payment gateway and different tablets.
+
+38
+00:03:30.609 --> 00:03:35.252
+One set its waitlist rule one way and the other set it another.
+
+39
+00:03:35.252 --> 00:03:43.358
+One has a front desk that turns over every semester, and one has staff who have worked together for ten years.
+
+40
+00:03:43.358 --> 00:03:45.126
+The package is the same.
+
+41
+00:03:45.126 --> 00:03:52.569
+The system, meaning the package plus the settings, the hardware, the routines and the people, is not.
+
+42
+00:03:52.569 --> 00:04:04.138
+So when somebody tells you that a competitor uses the same tool, and so you will get the same results, you now know exactly what is wrong with that sentence.
+
+43
+00:04:04.138 --> 00:04:11.172
+Social informatics studies begin with three observations about what ICTs do inside organizations.
+
+44
+00:04:11.172 --> 00:04:14.581
+One, people interpret and use them differently.
+
+45
+00:04:14.581 --> 00:04:28.070
+The same check-in console is a speed tool to a part-time associate, a window into operations to a studio manager, and possibly a form of watching to an instructor with a loyal following.
+
+46
+00:04:28.070 --> 00:04:30.318
+Two, they enable and constrain.
+
+47
+00:04:30.318 --> 00:04:40.761
+A booking system lets a member reserve a seat from a phone, and it also limits that member to the capacity and cancellation rules built into it.
+
+48
+00:04:40.761 --> 00:04:43.444
+Three, they change who controls what.
+
+49
+00:04:43.444 --> 00:04:52.146
+Whoever can see a roster, override a booking or read a report holds a different kind of power after PBMS than before it.
+
+50
+00:04:52.146 --> 00:04:54.902
+Hold these three observations in mind.
+
+51
+00:04:54.902 --> 00:04:56.208
+They are the lens.
+
+52
+00:04:56.208 --> 00:05:00.414
+The seven ideas are what you see when you look through it.
+
+53
+00:05:00.414 --> 00:05:03.217
+Here are the seven ideas as one picture.
+
+54
+00:05:03.217 --> 00:05:06.020
+Idea one is the frame, the big boundary.
+
+55
+00:05:06.020 --> 00:05:11.556
+The context of use directly affects what a system means and what role it plays.
+
+56
+00:05:11.556 --> 00:05:14.429
+Everything else happens inside a setting.
+
+57
+00:05:14.429 --> 00:05:17.373
+The left group is about what use produces.
+
+58
+00:05:17.373 --> 00:05:22.769
+Idea two, technology is not value-neutral, so use creates winners and losers.
+
+59
+00:05:22.769 --> 00:05:27.043
+Idea three, use has multiple effects, often paradoxical ones.
+
+60
+00:05:27.043 --> 00:05:31.458
+Idea four, building and using systems raises ethical questions.
+
+61
+00:05:31.458 --> 00:05:36.294
+The right group is about the system itself and its life through time.
+
+62
+00:05:36.294 --> 00:05:44.002
+Idea five, systems are configurable, assembled from components into a unique collection for each organization.
+
+63
+00:05:44.002 --> 00:05:50.029
+Idea six, components follow trajectories, series of versions with a past and a future.
+
+64
+00:05:50.029 --> 00:05:53.533
+Idea seven, design, development and use co-evolve.
+
+65
+00:05:53.533 --> 00:05:56.756
+You practiced the first four in lecture two B.
+
+66
+00:05:56.756 --> 00:06:01.241
+Today you get the last three, and then we put all seven to work.
+
+67
+00:06:01.241 --> 00:06:03.734
+One caution before we go deeper.
+
+68
+00:06:03.734 --> 00:06:08.875
+These seven ideas are findings from studies of real organizations.
+
+69
+00:06:08.875 --> 00:06:12.614
+They are not laws that predict what will happen.
+
+70
+00:06:12.614 --> 00:06:22.196
+Nothing in social informatics says that every system will create paradoxes, or that every rule will unfairly favor someone.
+
+71
+00:06:22.196 --> 00:06:24.533
+What it says is where to look.
+
+72
+00:06:24.533 --> 00:06:29.674
+Each idea comes down to a question you can carry into any project.
+
+73
+00:06:29.674 --> 00:06:32.556
+Where will this be used, and by whom.
+
+74
+00:06:32.556 --> 00:06:35.672
+Who benefits, who pays, and who decided.
+
+75
+00:06:35.672 --> 00:06:40.190
+What will a reasonable person do in response to this rule.
+
+76
+00:06:40.190 --> 00:06:43.150
+Do we need this data, and who sees it.
+
+77
+00:06:43.150 --> 00:06:47.201
+Think of them the way a pilot thinks of a checklist.
+
+78
+00:06:47.201 --> 00:06:52.966
+The list does not fly the plane, but it stops you from forgetting to look.
+
+79
+00:06:52.966 --> 00:06:53.638
+To recap.
+
+80
+00:06:53.638 --> 00:06:57.598
+An ICT is a social object as well as a technical one.
+
+81
+00:06:57.598 --> 00:07:05.667
+It has three consequences: people interpret it differently, it enables and constrains, and it moves control.
+
+82
+00:07:05.667 --> 00:07:10.224
+The seven ideas follow from those, with context as the frame.
+
+83
+00:07:10.224 --> 00:07:14.483
+They are findings and not laws, so use them as questions.
+
+84
+00:07:14.483 --> 00:07:22.870
+Lecture two B built these first four ideas with the priority waitlist, the fill-rate report and the downtime loop.
+
+85
+00:07:22.870 --> 00:07:27.506
+Now each gets a fresh situation, so that you hold it as a tool.
+
+86
+00:07:27.506 --> 00:07:30.890
+Idea one, context changes what a system means.
+
+87
+00:07:30.890 --> 00:07:36.114
+Picture the same check-in console on a Saturday morning at two studios.
+
+88
+00:07:36.114 --> 00:07:43.766
+At Riverside, a part-time student at the desk needs an answer in two seconds because a queue is forming.
+
+89
+00:07:43.766 --> 00:07:55.611
+At Harbor, the case packet warns that the Wi-Fi was never built for a business-critical system, so the same screen is a source of worry, because it might freeze.
+
+90
+00:07:55.611 --> 00:07:57.524
+The software is identical.
+
+91
+00:07:57.524 --> 00:07:58.922
+The meaning is not.
+
+92
+00:07:58.922 --> 00:08:12.828
+Context has a physical layer, like Wi-Fi and room layout, a social layer, like turnover and who trusts whom, and an institutional layer, like contract status and who may override a booking.
+
+93
+00:08:12.828 --> 00:08:15.148
+Here is a quick test for context.
+
+94
+00:08:15.148 --> 00:08:20.775
+Describe one feature three times, once for each of three roles or three studios.
+
+95
+00:08:20.775 --> 00:08:27.316
+If the three descriptions disagree about what the feature is for, you have a context problem.
+
+96
+00:08:27.316 --> 00:08:35.263
+Requirements gathered from only one of those roles describe a different system from the one the others will meet.
+
+97
+00:08:35.263 --> 00:08:39.764
+Observation helps, and it comes with the caution from week four.
+
+98
+00:08:39.764 --> 00:08:44.265
+People behave differently when they know they are being watched.
+
+99
+00:08:44.265 --> 00:08:46.305
+That is the Hawthorne effect.
+
+100
+00:08:46.305 --> 00:08:52.424
+So pair observation with interviews and with a look at the documents people really use.
+
+101
+00:08:52.424 --> 00:08:55.588
+Notice also something about instructors here.
+
+102
+00:08:55.588 --> 00:09:01.637
+Most are part-time or on contract, and several built personal followings on ClassSpot.
+
+103
+00:09:01.637 --> 00:09:04.450
+For them the console is not only a tool.
+
+104
+00:09:04.450 --> 00:09:08.107
+It is a statement about who controls their regulars.
+
+105
+00:09:08.107 --> 00:09:13.241
+The same screen carries a different meaning, and that meaning is context.
+
+106
+00:09:13.241 --> 00:09:15.946
+Idea two, design is not value-neutral.
+
+107
+00:09:15.946 --> 00:09:18.152
+Lecture two B gave you a table.
+
+108
+00:09:18.152 --> 00:09:24.842
+In practice you need something quicker, so ask three questions of any rule, default or report.
+
+109
+00:09:24.842 --> 00:09:25.767
+Who benefits.
+
+110
+00:09:25.767 --> 00:09:26.408
+Who pays.
+
+111
+00:09:26.408 --> 00:09:27.546
+And who decided.
+
+112
+00:09:27.546 --> 00:09:29.325
+Add one for the long run.
+
+113
+00:09:29.325 --> 00:09:31.959
+Can it be changed later, and by whom.
+
+114
+00:09:31.959 --> 00:09:33.596
+Try it on cancellation.
+
+115
+00:09:33.596 --> 00:09:41.424
+In the canonical Booking state machine, a Confirmed booking can be cancelled by the member before class start.
+
+116
+00:09:41.424 --> 00:09:48.185
+Suppose the sponsor wants a stricter cutoff, two hours before class, as an illustrative change.
+
+117
+00:09:48.185 --> 00:09:53.451
+Studios gain fewer empty bikes, and waitlisted members gain seats earlier.
+
+118
+00:09:53.451 --> 00:09:58.362
+Members with unpredictable days, like shift workers and parents, pay.
+
+119
+00:09:58.362 --> 00:09:59.999
+Neither side is wicked.
+
+120
+00:09:59.999 --> 00:10:06.191
+The decision encodes whose uncertainty counts, and it lives in a guard on a transition.
+
+121
+00:10:06.191 --> 00:10:11.172
+That is why it belongs in the requirements, not in a developer's head.
+
+122
+00:10:11.172 --> 00:10:13.416
+Idea three, paradoxical effects.
+
+123
+00:10:13.416 --> 00:10:15.869
+They have a recognizable mechanism.
+
+124
+00:10:15.869 --> 00:10:18.603
+A rule changes what is cheap or costly.
+
+125
+00:10:18.603 --> 00:10:20.285
+People respond sensibly.
+
+126
+00:10:20.285 --> 00:10:23.440
+The response defeats the purpose of the rule.
+
+127
+00:10:23.440 --> 00:10:36.268
+Take automatic promotion from the waitlist, the heart of requirement F R zero three, which exists to bring the no-show rate down from about twelve percent toward six to eight percent.
+
+128
+00:10:36.268 --> 00:10:39.142
+Suppose joining a waitlist costs nothing.
+
+129
+00:10:39.142 --> 00:10:48.886
+A member who wants a six o'clock class joins the waitlists for three classes that evening, intending to take whichever offer arrives first.
+
+130
+00:10:48.886 --> 00:10:56.106
+The other two promotions go to someone who has already made other plans, and that person does not show.
+
+131
+00:10:56.106 --> 00:11:00.732
+The feature built to cut no-shows manufactures a new kind of them.
+
+132
+00:11:00.732 --> 00:11:03.677
+This is an illustration, not a prediction.
+
+133
+00:11:03.677 --> 00:11:06.621
+But look at how reasonable the member was.
+
+134
+00:11:06.621 --> 00:11:08.884
+Two habits catch these effects.
+
+135
+00:11:08.884 --> 00:11:11.294
+Before go-live, run a pre-mortem.
+
+136
+00:11:11.294 --> 00:11:17.428
+Assume it is six months later, the no-show rate has not moved, and list the reasons.
+
+137
+00:11:17.428 --> 00:11:28.089
+After go-live, hold a post-implementation review that compares the measured result with the business case, instead of assuming the case came true.
+
+138
+00:11:28.089 --> 00:11:30.061
+And keep three words apart.
+
+139
+00:11:30.061 --> 00:11:33.201
+An intended effect is in the business case.
+
+140
+00:11:33.201 --> 00:11:40.284
+An unintended effect is a side effect nobody planned, and it can be harmless, helpful or harmful.
+
+141
+00:11:40.284 --> 00:11:47.805
+A paradoxical effect is the special case where the outcome works against the purpose of the technology.
+
+142
+00:11:47.805 --> 00:11:55.619
+When you see a number go the wrong way after launch, ask which of the three it is, because the fix differs.
+
+143
+00:11:55.619 --> 00:12:01.241
+A paradox calls for a change in the incentive, not a scolding of the members.
+
+144
+00:12:01.241 --> 00:12:05.992
+Idea four, ethics, and the thing to add at the end of a course.
+
+145
+00:12:05.992 --> 00:12:08.330
+Ethics is not a separate phase.
+
+146
+00:12:08.330 --> 00:12:11.799
+It is a property you can build into artifacts.
+
+147
+00:12:11.799 --> 00:12:20.472
+PBMS will hold attendance and lateness, which associate checked whom in, and equipment logs that name coordinators.
+
+148
+00:12:20.472 --> 00:12:24.167
+The six questions from lecture two B still apply.
+
+149
+00:12:24.167 --> 00:12:27.711
+What matters now is where each gets its answer.
+
+150
+00:12:27.711 --> 00:12:31.407
+Need and purpose are settled in the requirements.
+
+151
+00:12:31.407 --> 00:12:36.459
+Who may see data is settled in the architecture and on the screens.
+
+152
+00:12:36.459 --> 00:12:40.155
+How long to keep it is settled in the data layer.
+
+153
+00:12:40.155 --> 00:12:43.850
+Fairness is settled in business rules and guards.
+
+154
+00:12:43.850 --> 00:12:48.148
+Explaining it plainly is settled in screens and training.
+
+155
+00:12:48.148 --> 00:12:51.542
+The data layer work gives a simple principle.
+
+156
+00:12:51.542 --> 00:12:55.011
+A column that is never created can never leak.
+
+157
+00:12:55.011 --> 00:13:04.966
+Law is a floor, not a ceiling, and the Association for Computing Machinery code asks you to avoid harm, be fair and respect privacy.
+
+158
+00:13:04.966 --> 00:13:06.972
+To recap ideas one to four.
+
+159
+00:13:06.972 --> 00:13:12.619
+Context changes what a system means, so describe a feature from three roles.
+
+160
+00:13:12.619 --> 00:13:15.814
+Ask who benefits, who pays and who decided.
+
+161
+00:13:15.814 --> 00:13:21.090
+A paradox is an incentive, a sensible response, and a defeated purpose.
+
+162
+00:13:21.090 --> 00:13:26.069
+And ethics is built into artifacts, so ask where each answer lives.
+
+163
+00:13:26.069 --> 00:13:28.127
+Pause the video and try this.
+
+164
+00:13:28.127 --> 00:13:36.360
+A studio manager asks that the instructor's roster show a red flag beside any member who no-showed twice last month.
+
+165
+00:13:36.360 --> 00:13:45.445
+Name one value the feature encodes, who pays for it, one plausible paradoxical effect, and one ethical question you would raise.
+
+166
+00:13:45.445 --> 00:13:48.000
+You have one hundred twenty seconds.
+
+167
+00:15:48.000 --> 00:15:50.425
+Here is how that one comes apart.
+
+168
+00:15:50.425 --> 00:15:57.994
+The value is reliability, and the studio's interest in full rooms placed ahead of members' flexibility.
+
+169
+00:15:57.994 --> 00:16:08.282
+The payers are members with illness, caregiving duties or irregular shifts, plus anyone whose instructor now sees a label beside their name.
+
+170
+00:16:08.282 --> 00:16:10.487
+The paradox could go two ways.
+
+171
+00:16:10.487 --> 00:16:15.043
+Flagged members may stop booking or leave, so fill rates fall.
+
+172
+00:16:15.043 --> 00:16:25.846
+Or members may avoid cancelling in advance, because a late no-show and an early cancellation look different on the roster only if the rule says so.
+
+173
+00:16:25.846 --> 00:16:29.814
+And the ethical questions are the ones from the table.
+
+174
+00:16:29.814 --> 00:16:37.015
+What is the purpose, who else sees the flag, how long does it last, and can the member contest it.
+
+175
+00:16:37.015 --> 00:16:42.527
+If you named even three of those, you are using ideas one to four fluently.
+
+176
+00:16:42.527 --> 00:16:49.655
+Now we turn to the three ideas about the system itself, starting with idea five, configurability.
+
+177
+00:16:49.655 --> 00:16:52.145
+The first four ideas are about use.
+
+178
+00:16:52.145 --> 00:16:54.706
+The fifth is about what a system is.
+
+179
+00:16:54.706 --> 00:16:57.125
+An ICT system is rarely one thing.
+
+180
+00:16:57.125 --> 00:17:07.086
+It is a collection of distinct components, many of them nearly commodities, assembled into a collection that is unique to each organization.
+
+181
+00:17:07.086 --> 00:17:10.358
+Remember the two chains with the same package.
+
+182
+00:17:10.358 --> 00:17:13.845
+The difference was everything around the package.
+
+183
+00:17:13.845 --> 00:17:19.465
+Social informatics gives the whole assembly a name, the sociotechnical network.
+
+184
+00:17:19.465 --> 00:17:32.556
+It includes the technical parts and also the practices and people that make them work, the desk routine, the manager's Monday review, the instructor who always arrives early to set up.
+
+185
+00:17:32.556 --> 00:17:39.955
+If you draw only the technical parts, you have drawn a diagram of something that does not run by itself.
+
+186
+00:17:39.955 --> 00:17:45.931
+The unit that matters for success is the network, and each organization has its own.
+
+187
+00:17:45.931 --> 00:17:47.144
+Apply it to Pulse.
+
+188
+00:17:47.144 --> 00:17:50.649
+Suppose Pulse follows the week eight worked example.
+
+189
+00:17:50.649 --> 00:17:57.793
+It buys a packaged booking and membership platform, and it builds equipment tracking and reporting itself.
+
+190
+00:17:57.793 --> 00:18:14.574
+The technical part of the configuration then includes the platform, the custom equipment module, the existing payment gateway, which the case packet says Pulse keeps, a notification provider, a cloud host, tablets at four desks and the studio Wi-Fi.
+
+191
+00:18:14.574 --> 00:18:24.145
+The people part includes the desk routine, a super-user on each shift, the managers' weekly review, and instructors' habits for holding seats.
+
+192
+00:18:24.145 --> 00:18:29.267
+Put them together and you have a configuration nobody else in the world has.
+
+193
+00:18:29.267 --> 00:18:36.276
+Notice that the old configuration, ClassSpot, FitBill and a paper binder, had exactly the same property.
+
+194
+00:18:36.276 --> 00:18:39.848
+Nobody ever ran a fitness chain on a standard system.
+
+195
+00:18:39.848 --> 00:18:42.207
+Every one runs on its own assembly.
+
+196
+00:18:42.207 --> 00:18:43.586
+Options appear twice.
+
+197
+00:18:43.586 --> 00:18:48.970
+Before the build you choose components, which platform, which gateway, which host.
+
+198
+00:18:48.970 --> 00:18:51.531
+After the build you configure settings.
+
+199
+00:18:51.531 --> 00:19:00.856
+The waitlist ordering rule, the cancellation cutoff, the notification timing, the tier priorities, the definition of a no-show in the reports.
+
+200
+00:19:00.856 --> 00:19:07.160
+Each setting is a small design decision with its own winners and losers, so each needs an owner.
+
+201
+00:19:07.160 --> 00:19:15.499
+Imagine, as an illustration, that the Eastgate manager sets a six-hour cancellation cutoff, while the other studios use twelve.
+
+202
+00:19:15.499 --> 00:19:21.737
+A member who trains at two studios discovers the difference by being refused at the wrong desk.
+
+203
+00:19:21.737 --> 00:19:23.050
+The tension is real.
+
+204
+00:19:23.050 --> 00:19:28.501
+Local flexibility pleases managers, and a cross-studio system promises consistency.
+
+205
+00:19:28.501 --> 00:19:30.077
+Neither answer is wrong.
+
+206
+00:19:30.077 --> 00:19:34.345
+But someone must decide it on purpose, and write the answer down.
+
+207
+00:19:34.345 --> 00:19:37.684
+An option is a way of keeping a future open.
+
+208
+00:19:37.684 --> 00:19:47.776
+Put an adapter around the payment gateway, the adapter pattern from week ten, and Pulse could switch providers by changing one class.
+
+209
+00:19:47.776 --> 00:19:52.860
+That is the low-coupling principle from week eight doing real work.
+
+210
+00:19:52.860 --> 00:19:54.908
+But the option is not free.
+
+211
+00:19:54.908 --> 00:19:57.868
+It costs design and testing effort now.
+
+212
+00:19:57.868 --> 00:20:04.090
+So the practical rule is to pay for options at the boundaries most likely to move.
+
+213
+00:20:04.090 --> 00:20:09.477
+The gateway, the notification provider and hosting are good candidates.
+
+214
+00:20:09.477 --> 00:20:12.513
+The inside of your booking logic is not.
+
+215
+00:20:12.513 --> 00:20:18.887
+A system with an option at every joint is expensive to build and hard to understand.
+
+216
+00:20:18.887 --> 00:20:25.336
+Choose a few joints where a change would hurt, wrap those, and leave the rest simple.
+
+217
+00:20:25.336 --> 00:20:31.862
+Spending a small known cost now to avoid a large unknown cost later is the whole idea.
+
+218
+00:20:31.862 --> 00:20:34.624
+What does an analyst do with this idea.
+
+219
+00:20:34.624 --> 00:20:43.121
+Keep a configuration inventory, a list of every component, its version, its owner, and every setting someone can change.
+
+220
+00:20:43.121 --> 00:20:50.627
+Give each setting a named owner and a change process, so that local tuning does not quietly become policy.
+
+221
+00:20:50.627 --> 00:21:00.257
+Draw the configuration honestly, including nodes that other parties run, which is exactly what the deployment diagram workshop required.
+
+222
+00:21:00.257 --> 00:21:06.134
+And distrust the sentence, they use the same package, so we will get their results.
+
+223
+00:21:06.134 --> 00:21:16.330
+That inventory also pays off in the next idea, because you cannot ask where a component is heading if you do not know which components you have.
+
+224
+00:21:16.330 --> 00:21:18.809
+Nobody enjoys keeping an inventory.
+
+225
+00:21:18.809 --> 00:21:24.828
+Everybody who has ever lost a weekend to an unlisted setting is glad when one exists.
+
+226
+00:21:24.828 --> 00:21:26.152
+Recap of idea five.
+
+227
+00:21:26.152 --> 00:21:33.609
+A system is an assembly of components and practices, a sociotechnical network, unique to each organization.
+
+228
+00:21:33.609 --> 00:21:38.557
+Options appear when you choose parts and again when you configure them.
+
+229
+00:21:38.557 --> 00:21:40.578
+Every setting needs an owner.
+
+230
+00:21:40.578 --> 00:21:44.690
+Pay for options only at the boundaries most likely to move.
+
+231
+00:21:44.690 --> 00:21:48.129
+Idea six says every component follows a trajectory.
+
+232
+00:21:48.129 --> 00:21:52.310
+It is a series of versions with a past and an expected future.
+
+233
+00:21:52.310 --> 00:21:57.705
+Vendors publish roadmaps, announce end-of-support dates and change their prices.
+
+234
+00:21:57.705 --> 00:22:01.414
+Pulse is already living inside a trajectory that ended.
+
+235
+00:22:01.414 --> 00:22:10.990
+ClassSpot is discontinuing its small-business tier in eight months, and that fact, not a strategy workshop, is the reason this project exists.
+
+236
+00:22:10.990 --> 00:22:12.878
+Think about what that means.
+
+237
+00:22:12.878 --> 00:22:16.183
+A component's trajectory can become your project.
+
+238
+00:22:16.183 --> 00:22:23.061
+The analyst who treats the vendor roadmap as background reading discovers it is actually the schedule.
+
+239
+00:22:23.061 --> 00:22:26.096
+And the trajectory is not only about the end.
+
+240
+00:22:26.096 --> 00:22:33.042
+Versions add features, change interfaces and alter prices along the way, each on the vendor's calendar.
+
+241
+00:22:33.042 --> 00:22:36.414
+Your plan is a small boat, and these are currents.
+
+242
+00:22:36.414 --> 00:22:38.131
+Read the figure by rows.
+
+243
+00:22:38.131 --> 00:22:47.288
+The top row is Pulse's own decisions, kickoff, the build or buy choice, conversion and the Northside opening at about month ten.
+
+244
+00:22:47.288 --> 00:22:50.436
+Under it is ClassSpot ending at month eight.
+
+245
+00:22:50.436 --> 00:22:57.876
+Then three releases of an illustrative booking platform, arriving on the vendor's calendar, not Pulse's.
+
+246
+00:22:57.876 --> 00:23:08.035
+And last, an illustrative payment gateway interface where version two is retired at month fourteen, after version three appears at month nine.
+
+247
+00:23:08.035 --> 00:23:14.545
+Only two dates here come from the case packet, the ClassSpot end and the Northside opening.
+
+248
+00:23:14.545 --> 00:23:17.264
+The rest are made up for the exercise.
+
+249
+00:23:17.264 --> 00:23:19.768
+But look at what the picture shows.
+
+250
+00:23:19.768 --> 00:23:28.138
+Northside opens in the middle of platform release five, so the test plan has to expect an upgrade in the same window.
+
+251
+00:23:28.138 --> 00:23:30.276
+Now look at the gateway bar.
+
+252
+00:23:30.276 --> 00:23:35.393
+Between month nine and month fourteen both interface versions work.
+
+253
+00:23:35.393 --> 00:23:37.685
+That overlap window is a gift.
+
+254
+00:23:37.685 --> 00:23:48.988
+Migration can happen at a calm moment, with testing and a rollback plan, and an analyst who asked about support dates in advance can plan to use it.
+
+255
+00:23:48.988 --> 00:23:53.417
+The red wall at the end is a deadline set by someone else.
+
+256
+00:23:53.417 --> 00:24:00.215
+Without the question, the same wall arrives unannounced in the middle of a Saturday rush.
+
+257
+00:24:00.215 --> 00:24:03.728
+The lesson is not that vendors are unreliable.
+
+258
+00:24:03.728 --> 00:24:18.621
+The lesson is that their calendars are real inputs to your plan, and that the cheapest time to learn them is during design, when you are choosing a vendor, not during operation, when you are not.
+
+259
+00:24:18.621 --> 00:24:21.903
+Trajectories are not only outside the project.
+
+260
+00:24:21.903 --> 00:24:28.112
+Each decision you make narrows later ones, and the narrowing grows as data accumulates.
+
+261
+00:24:28.112 --> 00:24:29.825
+This is path dependence.
+
+262
+00:24:29.825 --> 00:24:31.181
+Two Pulse examples.
+
+263
+00:24:31.181 --> 00:24:35.034
+First, you model booking status as seven named states.
+
+264
+00:24:35.034 --> 00:24:44.954
+That choice then shapes screen messages, reports, notifications and test cases, so you keep one list of states and derive the rest from it.
+
+265
+00:24:44.954 --> 00:24:51.519
+Second, you store waitlist order as tier and time of joining, rather than a position number.
+
+266
+00:24:51.519 --> 00:24:59.226
+If you stored a position number, every Elite member who joined would force a rewrite of everyone else's row.
+
+267
+00:24:59.226 --> 00:25:03.651
+With tier and time, you compute the position when you need it.
+
+268
+00:25:03.651 --> 00:25:12.000
+A choice that cost an afternoon on paper in week six costs a migration once nine thousand members' bookings are live.
+
+269
+00:25:12.000 --> 00:25:14.879
+Three more entries from the same table.
+
+270
+00:25:14.879 --> 00:25:22.262
+The payment gateway behind an adapter, from week ten, limits any future gateway change to one place.
+
+271
+00:25:22.262 --> 00:25:35.404
+The hybrid strategy from week eight means the custom equipment module stays with Pulse for as long as the system runs, so its upkeep belongs in the operating budget from day one.
+
+272
+00:25:35.404 --> 00:25:45.297
+And cloud hosting with a standby database from week thirteen brings recurring cost, a backup routine and an answer to who restores it.
+
+273
+00:25:45.297 --> 00:25:55.117
+Assignment six asks you to name one decision from your own work that later constrained you, and to say what you would do differently.
+
+274
+00:25:55.117 --> 00:25:57.627
+Do not treat that as a confession.
+
+275
+00:25:57.627 --> 00:26:05.379
+It is the practice of seeing your own path dependence, and good analysts get better at spotting it early.
+
+276
+00:26:05.379 --> 00:26:08.571
+So what does an analyst do about trajectories.
+
+277
+00:26:08.571 --> 00:26:14.747
+Ask each vendor for its roadmap, its support dates and its terms for exporting your data.
+
+278
+00:26:14.747 --> 00:26:23.768
+The conditions in the week eight demonstration, data export and a price for a fifth studio, were trajectory questions in disguise.
+
+279
+00:26:23.768 --> 00:26:27.862
+Wrap outside components so a new version touches one place.
+
+280
+00:26:27.862 --> 00:26:34.315
+Record versions and end-of-support dates in the decision log and the configuration inventory.
+
+281
+00:26:34.315 --> 00:26:35.911
+Budget for maintenance.
+
+282
+00:26:35.911 --> 00:26:48.471
+The case packet's three hundred ten thousand dollars is a one-time ceiling, with hosting and subscriptions on a separate operating line, and trajectories live on the operating line.
+
+283
+00:26:48.471 --> 00:26:51.108
+And do not treat a roadmap as destiny.
+
+284
+00:26:51.108 --> 00:26:56.312
+Vendors change their minds, so hedge with exit rights and clean interfaces.
+
+285
+00:26:56.312 --> 00:26:59.018
+The point is not to predict the future.
+
+286
+00:26:59.018 --> 00:27:01.655
+It is to be ready for several of them.
+
+287
+00:27:01.655 --> 00:27:02.872
+Recap of idea six.
+
+288
+00:27:02.872 --> 00:27:09.225
+Components are series of versions, and a trajectory can become your project, as ClassSpot did.
+
+289
+00:27:09.225 --> 00:27:12.537
+Early choices narrow later ones as data piles up.
+
+290
+00:27:12.537 --> 00:27:18.621
+So ask for roadmaps, wrap outside components, record versions, and budget for maintenance.
+
+291
+00:27:18.621 --> 00:27:24.236
+Idea seven says the first six keep interacting for the whole life of a system.
+
+292
+00:27:24.236 --> 00:27:27.547
+Design, development and use shape one another.
+
+293
+00:27:27.547 --> 00:27:35.322
+What results is technology-in-use, which is what the system becomes in daily practice, workarounds included.
+
+294
+00:27:35.322 --> 00:27:36.690
+Follow it at Pulse.
+
+295
+00:27:36.690 --> 00:27:45.832
+A week after the Riverside go-live, the front desk keeps a paper note beside the console listing regulars who need a seat held.
+
+296
+00:27:45.832 --> 00:27:51.519
+That is a workaround, and a workaround is a requirement nobody has written yet.
+
+297
+00:27:51.519 --> 00:28:00.374
+Two months later, instructors ask for a way to pin seats for their regulars, the worry the case packet recorded on day one.
+
+298
+00:28:00.374 --> 00:28:06.061
+Six months later, managers redefine what the weekly report counts as a no-show.
+
+299
+00:28:06.061 --> 00:28:09.012
+None of this means the analysis was poor.
+
+300
+00:28:09.012 --> 00:28:12.828
+It means use taught something the analysis could not.
+
+301
+00:28:12.828 --> 00:28:16.932
+Social informatics makes three claims about how this happens.
+
+302
+00:28:16.932 --> 00:28:24.603
+Design is an ongoing conversation among developers, and between developers and the people who will use the system.
+
+303
+00:28:24.603 --> 00:28:26.487
+It does not end at sign-off.
+
+304
+00:28:26.487 --> 00:28:30.053
+Project selection is shaped by politics and strategy.
+
+305
+00:28:30.053 --> 00:28:37.455
+Who sponsors, which problem gets funded, and what the sponsor must show the owner all influence what is built.
+
+306
+00:28:37.455 --> 00:28:41.021
+Even the budget ceiling carries someone's priorities.
+
+307
+00:28:41.021 --> 00:28:43.645
+And implementation is a social process.
+
+308
+00:28:43.645 --> 00:28:48.221
+It is people learning, resisting, adapting and teaching one another.
+
+309
+00:28:48.221 --> 00:28:58.987
+If you treat implementation as installing software, you miss that the people are installing the system into their work at the same time, and they will shape it.
+
+310
+00:28:58.987 --> 00:29:05.379
+Technology-in-use is the product of that shaping, and it is never quite the system you shipped.
+
+311
+00:29:05.379 --> 00:29:07.396
+It helps to see three loops.
+
+312
+00:29:07.396 --> 00:29:09.340
+First, use to requirements.
+
+313
+00:29:09.340 --> 00:29:14.093
+Workarounds and requests reveal needs, so treat them as discovery.
+
+314
+00:29:14.093 --> 00:29:15.750
+Second, use to context.
+
+315
+00:29:15.750 --> 00:29:26.552
+Once members get automatic promotion at Riverside, they expect it at Eastgate, so the setting itself changes and the next requirement arrives from it.
+
+316
+00:29:26.552 --> 00:29:28.065
+Third, design to use.
+
+317
+00:29:28.065 --> 00:29:33.322
+Rules teach people how to behave, as the waitlist hedging example showed.
+
+318
+00:29:33.322 --> 00:29:37.859
+Join any waitlist for free, and members learn to join them all.
+
+319
+00:29:37.859 --> 00:29:46.501
+Together the three loops mean you cannot freeze the context and design against it, because the design moves the context.
+
+320
+00:29:46.501 --> 00:29:54.207
+That is why a system that was right at launch can be wrong a year later, with nobody having made a mistake.
+
+321
+00:29:54.207 --> 00:30:00.015
+Change after launch is certain, so the real question is whether it is governed.
+
+322
+00:30:00.015 --> 00:30:03.618
+A useful triage question for any request is this.
+
+323
+00:30:03.618 --> 00:30:11.559
+Does it serve a goal in the business case, or does it reveal a goal we missed, and who loses if we grant it.
+
+324
+00:30:11.559 --> 00:30:16.338
+Calling every request scope creep ignores the second possibility.
+
+325
+00:30:16.338 --> 00:30:19.132
+Four practices make change governable.
+
+326
+00:30:19.132 --> 00:30:23.102
+A channel for requests with a named owner who decides.
+
+327
+00:30:23.102 --> 00:30:28.323
+A cadence, a review at about ninety days and then at regular intervals.
+
+328
+00:30:28.323 --> 00:30:37.366
+Living artifacts, meaning you keep the traceability matrix and the models current, so you can judge a change by its ripple.
+
+329
+00:30:37.366 --> 00:30:38.837
+And tests as memory.
+
+330
+00:30:38.837 --> 00:30:47.586
+An automated test records what was agreed, so a change that breaks agreed behavior is noticed before members notice it.
+
+331
+00:30:47.586 --> 00:30:51.391
+You can connect this to the methodologies from week four.
+
+332
+00:30:51.391 --> 00:30:58.201
+Adaptive methods build co-evolution into the process, through short cycles and constant user feedback.
+
+333
+00:30:58.201 --> 00:31:06.346
+A predictive plan has to do the same job some other way, with an explicit change-control process and maintenance releases.
+
+334
+00:31:06.346 --> 00:31:17.828
+Either way, once the system is live, the project becomes operation, and the work looks like the support, maintenance and assessment activities you saw in lecture fifteen A.
+
+335
+00:31:17.828 --> 00:31:22.301
+The methodology label matters less than the question underneath it.
+
+336
+00:31:22.301 --> 00:31:27.375
+After go-live, who hears what use is teaching, and who decides what changes.
+
+337
+00:31:27.375 --> 00:31:35.586
+A team that cannot answer has an unmanaged co-evolution, which is just another way of saying a growing pile of workarounds.
+
+338
+00:31:35.586 --> 00:31:38.203
+What does the review actually compare.
+
+339
+00:31:38.203 --> 00:31:45.572
+For Pulse, booking complaints against the target of under forty a month, down from about one hundred fifty.
+
+340
+00:31:45.572 --> 00:31:49.842
+No-shows against six to eight percent, down from about twelve.
+
+341
+00:31:49.842 --> 00:31:56.454
+And members retained, the assumption on which most of the lecture three A payback figure rested.
+
+342
+00:31:56.454 --> 00:31:58.658
+Co-evolution adds one more duty.
+
+343
+00:31:58.658 --> 00:32:05.407
+Suppose member behavior has changed so much that a metric no longer measures what it was meant to.
+
+344
+00:32:05.407 --> 00:32:11.261
+Maybe cross-studio booking means a no-show at one studio now has a different meaning.
+
+345
+00:32:11.261 --> 00:32:16.151
+Then say so, and revise the metric, instead of forcing the data to fit.
+
+346
+00:32:16.151 --> 00:32:19.732
+Honest reviewing includes questioning the yardstick.
+
+347
+00:32:19.732 --> 00:32:25.655
+A review that always confirms the business case is probably measuring the wrong thing.
+
+348
+00:32:25.655 --> 00:32:27.034
+Recap of idea seven.
+
+349
+00:32:27.034 --> 00:32:30.207
+The system in use is not the system delivered.
+
+350
+00:32:30.207 --> 00:32:34.207
+Three loops connect use, requirements, context and design.
+
+351
+00:32:34.207 --> 00:32:38.897
+Govern change with triage, a channel, a cadence and tests as memory.
+
+352
+00:32:38.897 --> 00:32:42.207
+And when behavior changes, revise the yardstick.
+
+353
+00:32:42.207 --> 00:32:44.269
+Pause the video and try this.
+
+354
+00:32:44.269 --> 00:32:46.830
+Northside opens as the fifth studio.
+
+355
+00:32:46.830 --> 00:32:53.942
+Think of the course as fourteen artifacts, from the business case to the post-implementation review.
+
+356
+00:32:53.942 --> 00:33:00.983
+Predict which artifacts must change, which only need a look, and which is the earliest one touched.
+
+357
+00:33:00.983 --> 00:33:02.405
+Be ready to say why.
+
+358
+00:33:02.405 --> 00:33:04.966
+You have one hundred twenty seconds.
+
+359
+00:35:04.966 --> 00:35:07.335
+Here is the answer to the pause.
+
+360
+00:35:07.335 --> 00:35:15.332
+Only two artifacts must change for Northside, the conversion plan and operations, and a handful need a look.
+
+361
+00:35:15.332 --> 00:35:22.663
+The requirements, use cases, class model, behaviors and method specifications do not change at all.
+
+362
+00:35:22.663 --> 00:35:22.959
+Why.
+
+363
+00:35:22.959 --> 00:35:26.143
+Because earlier design choices absorbed it.
+
+364
+00:35:26.143 --> 00:35:29.031
+A studio is an object, not a new class.
+
+365
+00:35:29.031 --> 00:35:35.103
+The growth requirement already said a fifth studio must arrive without a redesign.
+
+366
+00:35:35.103 --> 00:35:37.102
+A short ripple is not luck.
+
+367
+00:35:37.102 --> 00:35:42.211
+It is the payoff for decisions made in weeks six, eight and thirteen.
+
+368
+00:35:42.211 --> 00:35:45.988
+Contrast that with instructors asking to pin seats.
+
+369
+00:35:45.988 --> 00:35:54.281
+A new requirement, a new use case, a new guard in the state machine, a new data column, a new screen, new tests.
+
+370
+00:35:54.281 --> 00:35:56.354
+Almost everything lights up.
+
+371
+00:35:56.354 --> 00:36:01.241
+A change that begins in use is another lap of the whole lifecycle.
+
+372
+00:36:01.241 --> 00:36:05.101
+Now put the ideas to work as a pass over the lifecycle.
+
+373
+00:36:05.101 --> 00:36:07.487
+They are not a phase of their own.
+
+374
+00:36:07.487 --> 00:36:10.926
+In planning, ideas one, two and six bite hardest.
+
+375
+00:36:10.926 --> 00:36:17.101
+Who surrounds the system, who gains or loses, and which components have fixed end dates.
+
+376
+00:36:17.101 --> 00:36:23.066
+You record the answers in the stakeholder analysis and the business case assumptions.
+
+377
+00:36:23.066 --> 00:36:25.662
+In analysis, ideas one, two and four.
+
+378
+00:36:25.662 --> 00:36:31.417
+Have we heard the groups that lose, and why do we need each item of personal data.
+
+379
+00:36:31.417 --> 00:36:34.855
+Record in requirements and use case descriptions.
+
+380
+00:36:34.855 --> 00:36:37.733
+In design, ideas two, four, five and six.
+
+381
+00:36:37.733 --> 00:36:42.575
+Which defaults encode values, and where are the component boundaries.
+
+382
+00:36:42.575 --> 00:36:50.013
+Record in the strategy recommendation, method specifications, the deployment diagram and the decision log.
+
+383
+00:36:50.013 --> 00:36:54.996
+In implementation and operation, ideas one, three, four, six and seven.
+
+384
+00:36:54.996 --> 00:37:01.241
+Reasonable misuse in tests, training that fits each setting, reviews, and a change queue.
+
+385
+00:37:01.241 --> 00:37:08.335
+Before each sign-off, you can run a five-minute pass with seven questions, one per idea.
+
+386
+00:37:08.335 --> 00:37:11.318
+Where will this be used, and by whom.
+
+387
+00:37:11.318 --> 00:37:14.542
+Who benefits, who pays, and who decided.
+
+388
+00:37:14.542 --> 00:37:18.169
+What will a reasonable person do in response.
+
+389
+00:37:18.169 --> 00:37:21.232
+Do we need this data, and who sees it.
+
+390
+00:37:21.232 --> 00:37:25.988
+What did we choose, what did we configure, and who owns it.
+
+391
+00:37:25.988 --> 00:37:28.568
+Where is each component heading.
+
+392
+00:37:28.568 --> 00:37:31.873
+And how will we hear what use teaches us.
+
+393
+00:37:31.873 --> 00:37:38.805
+If you cannot answer one of them, that is the finding, and it is cheap to find it now.
+
+394
+00:37:38.805 --> 00:37:40.740
+Notice what this is not.
+
+395
+00:37:40.740 --> 00:37:47.833
+It is not a separate social report added at the end, or a meeting with a different team.
+
+396
+00:37:47.833 --> 00:37:57.103
+It is the same analyst, at the same desk, asking seven extra questions of the artifacts you were already producing.
+
+397
+00:37:57.103 --> 00:37:59.971
+Now step back and look at the whole course.
+
+398
+00:37:59.971 --> 00:38:05.106
+The system development life cycle, the SDLC, from week three has four phases.
+
+399
+00:38:05.106 --> 00:38:08.174
+Planning, analysis, design and implementation.
+
+400
+00:38:08.174 --> 00:38:11.375
+Foundations in weeks one and two sit underneath.
+
+401
+00:38:11.375 --> 00:38:19.378
+Every week of the course produced an artifact that belongs somewhere on this map, and the artifacts are not independent.
+
+402
+00:38:19.378 --> 00:38:23.179
+Each is built from earlier ones and checked against them.
+
+403
+00:38:23.179 --> 00:38:32.249
+Planning produces a decision to proceed, checked by the three feasibility lenses, a payback calculation and an honest do-nothing option.
+
+404
+00:38:32.249 --> 00:38:40.319
+Analysis produces requirements, use cases, a class model and behavioral models, checked by traceability and by balancing.
+
+405
+00:38:40.319 --> 00:38:49.655
+Every use case traces to a requirement, every state machine event shows up as a message somewhere, and every class is used by some behavior.
+
+406
+00:38:49.655 --> 00:38:57.133
+Design turns the models into a buildable plan, strategy, layers, method specifications, data, screens and architecture.
+
+407
+00:38:57.133 --> 00:39:07.250
+It is checked by comparing it back to analysis, by coupling, cohesion and instability, and by tracing each nonfunctional requirement to an architecture decision.
+
+408
+00:39:07.250 --> 00:39:09.889
+Implementation builds, tests and delivers.
+
+409
+00:39:09.889 --> 00:39:14.036
+The four levels of testing each point back to something specified.
+
+410
+00:39:14.036 --> 00:39:24.907
+Unit tests to method specifications, integration tests to the architecture, system tests to requirements and nonfunctional targets, and acceptance tests to the users' needs.
+
+411
+00:39:24.907 --> 00:39:29.117
+Then conversion and change management move the people and the data.
+
+412
+00:39:29.117 --> 00:39:30.185
+Notice two words.
+
+413
+00:39:30.185 --> 00:39:32.950
+Verification asks whether we built it right.
+
+414
+00:39:32.950 --> 00:39:36.029
+Validation asks whether we built the right thing.
+
+415
+00:39:36.029 --> 00:39:37.977
+The checks so far include both.
+
+416
+00:39:37.977 --> 00:39:45.517
+And the social informatics pass is mostly validation, because it asks whether the right thing is right for these people.
+
+417
+00:39:45.517 --> 00:39:49.272
+Three threads run through every phase of that map.
+
+418
+00:39:49.272 --> 00:39:51.149
+Thread one, traceability.
+
+419
+00:39:51.149 --> 00:40:04.216
+If you can follow a requirement from its source to its test and its rollout, you can judge any change by its ripple, and you can find orphans and gaps before a reviewer does.
+
+420
+00:40:04.216 --> 00:40:06.920
+Thread two, trade-offs written down.
+
+421
+00:40:06.920 --> 00:40:20.136
+The strategy matrix with constraints screened before scores, the decision log with serve and strain marks, and the named owner of every accepted tension are all the same habit.
+
+422
+00:40:20.136 --> 00:40:22.690
+Do not hide the price of a choice.
+
+423
+00:40:22.690 --> 00:40:28.547
+Thread three, social context, the seven ideas applied as a pass at each phase.
+
+424
+00:40:28.547 --> 00:40:31.851
+Pull any one thread and the others tug back.
+
+425
+00:40:31.851 --> 00:40:35.156
+Traceability tells you where a change lands.
+
+426
+00:40:35.156 --> 00:40:38.985
+The log tells you what it costs and who accepts it.
+
+427
+00:40:38.985 --> 00:40:42.440
+And the social pass tells you who will notice.
+
+428
+00:40:42.440 --> 00:40:46.345
+Keep all three together, and the map stays readable.
+
+429
+00:40:46.345 --> 00:40:48.520
+Try the widget on this page.
+
+430
+00:40:48.520 --> 00:40:55.513
+In the plain map, select a few artifacts and read what each one answers and what feeds it.
+
+431
+00:40:55.513 --> 00:40:57.610
+Then choose Apply a change.
+
+432
+00:40:57.610 --> 00:41:07.322
+Pick a change before you look at any answer, mark the artifacts you expect to be rewritten, and then press Reveal the ripple.
+
+433
+00:41:07.322 --> 00:41:15.014
+The tool compares your marks with a model answer, and names the earliest artifact that must change.
+
+434
+00:41:15.014 --> 00:41:23.560
+Try the Northside change and the instructor request back to back, and notice how many cells light up for each.
+
+435
+00:41:23.560 --> 00:41:26.590
+Finally switch to the seven ideas view.
+
+436
+00:41:26.590 --> 00:41:34.671
+Pick an idea and the artifacts where it bites hardest are shaded, with one move for the analyst at each.
+
+437
+00:41:34.671 --> 00:41:42.207
+There is also a box that marks the late weeks the final emphasizes, which is a handy study guide.
+
+438
+00:41:42.207 --> 00:41:42.852
+To recap.
+
+439
+00:41:42.852 --> 00:41:47.084
+The seven ideas are a pass over the lifecycle, not a phase.
+
+440
+00:41:47.084 --> 00:41:50.168
+Seven short questions before each sign-off.
+
+441
+00:41:50.168 --> 00:41:57.197
+Four phases, each checked against the one before, and tests that point back to what was specified.
+
+442
+00:41:57.197 --> 00:42:00.353
+Verification asks whether we built it right.
+
+443
+00:42:00.353 --> 00:42:03.724
+Validation asks whether it was the right thing.
+
+444
+00:42:03.724 --> 00:42:10.562
+The best way to see the course as one thing is to follow one requirement all the way through.
+
+445
+00:42:10.562 --> 00:42:13.504
+Take F R zero three from assignment two.
+
+446
+00:42:13.504 --> 00:42:19.018
+The system shall auto-promote the next waitlisted member when a spot opens.
+
+447
+00:42:19.018 --> 00:42:20.636
+Step one, the problem.
+
+448
+00:42:20.636 --> 00:42:26.592
+About one hundred fifty booking complaints a month, with a target of under forty.
+
+449
+00:42:26.592 --> 00:42:34.606
+Step two, the requirement itself, with its source in the case packet and an entry in the traceability matrix.
+
+450
+00:42:34.606 --> 00:42:36.445
+Step three, the use case.
+
+451
+00:42:36.445 --> 00:42:42.548
+Join Waitlist extends Book a Class, at the extension point where the class is full.
+
+452
+00:42:42.548 --> 00:42:44.533
+Step four, the class model.
+
+453
+00:42:44.533 --> 00:42:48.871
+A class session holds bookings, and a booking has a status.
+
+454
+00:42:48.871 --> 00:42:51.004
+Step five, the state machine.
+
+455
+00:42:51.004 --> 00:42:56.665
+Waitlisted goes to Confirmed on spot opened, when the member is next in line.
+
+456
+00:42:56.665 --> 00:42:58.062
+Step six, strategy.
+
+457
+00:42:58.062 --> 00:43:03.724
+A scripted demonstration of the Elite priority waitlist, before any contract.
+
+458
+00:43:03.724 --> 00:43:06.202
+Step seven, the method specification.
+
+459
+00:43:06.202 --> 00:43:14.373
+Promote next has a precondition, a seat has opened, and a postcondition, exactly one waitlisted booking becomes confirmed.
+
+460
+00:43:14.373 --> 00:43:15.511
+Step eight, data.
+
+461
+00:43:15.511 --> 00:43:20.132
+Tier and join time are stored, and the order is computed when needed.
+
+462
+00:43:20.132 --> 00:43:21.606
+Step nine, the screen.
+
+463
+00:43:21.606 --> 00:43:29.642
+A class-full screen with a join-waitlist button and the member's position, audited against the six interface principles.
+
+464
+00:43:29.642 --> 00:43:31.183
+Step ten, architecture.
+
+465
+00:43:31.183 --> 00:43:39.286
+Promotion runs on the server, and notices go out through an outside provider, which the failure walkthrough has to cover.
+
+466
+00:43:39.286 --> 00:43:40.760
+Step eleven, the test.
+
+467
+00:43:40.760 --> 00:43:46.519
+Cancel a booking in a full class and check that the first member in line is confirmed.
+
+468
+00:43:46.519 --> 00:43:48.663
+Step twelve, rollout and review.
+
+469
+00:43:48.663 --> 00:43:54.288
+Phased by studio, with the no-show rate watched against the twelve percent baseline.
+
+470
+00:43:54.288 --> 00:44:01.655
+Twelve artifacts, one requirement, and every one of them is something you have drawn or written this semester.
+
+471
+00:44:01.655 --> 00:44:04.734
+Three observations make this table useful.
+
+472
+00:44:04.734 --> 00:44:10.159
+First, the phrase next in line appears in at least six of these artifacts.
+
+473
+00:44:10.159 --> 00:44:14.558
+If each author defines it separately, the definitions drift.
+
+474
+00:44:14.558 --> 00:44:24.235
+That is exactly what the week eight review log found, when it showed that nothing in the models said how the waitlist order was set.
+
+475
+00:44:24.235 --> 00:44:28.926
+A single definition, written once and traced, removes the drift.
+
+476
+00:44:28.926 --> 00:44:33.838
+Here that definition is Elite priority first, then time of joining.
+
+477
+00:44:33.838 --> 00:44:38.603
+Second, look at the idea column in the page version of the table.
+
+478
+00:44:38.603 --> 00:44:39.923
+It is never empty.
+
+479
+00:44:39.923 --> 00:44:41.976
+No step is purely technical.
+
+480
+00:44:41.976 --> 00:44:52.092
+Third, a change to the rule touches every shaded box, and the traceability matrix is what tells you which ones before you start rewriting.
+
+481
+00:44:52.092 --> 00:44:54.292
+Traceability is not paperwork.
+
+482
+00:44:54.292 --> 00:44:57.517
+It is the map you use when the rule changes.
+
+483
+00:44:57.517 --> 00:45:04.069
+Now the final review, organized the way the midterm review was, by decision and not by chapter.
+
+484
+00:45:04.069 --> 00:45:07.034
+Learn to hear a question and name the tool.
+
+485
+00:45:07.034 --> 00:45:08.414
+Is this worth doing.
+
+486
+00:45:08.414 --> 00:45:13.241
+Feasibility lenses, the business case, payback and its key assumption.
+
+487
+00:45:13.241 --> 00:45:15.517
+What do users need, and how well.
+
+488
+00:45:15.517 --> 00:45:21.034
+The five gathering techniques, and functional versus nonfunctional requirements.
+
+489
+00:45:21.034 --> 00:45:22.621
+What can each actor do.
+
+490
+00:45:22.621 --> 00:45:23.310
+Use cases.
+
+491
+00:45:23.310 --> 00:45:25.103
+What must the system know.
+
+492
+00:45:25.103 --> 00:45:26.207
+A class diagram.
+
+493
+00:45:26.207 --> 00:45:30.483
+What happens in what order, and how does an object's life run.
+
+494
+00:45:30.483 --> 00:45:33.103
+Activity, sequence and state diagrams.
+
+495
+00:45:33.103 --> 00:45:34.759
+Build, buy or outsource.
+
+496
+00:45:34.759 --> 00:45:38.414
+A strategy matrix with hard-constraint screens first.
+
+497
+00:45:38.414 --> 00:45:39.931
+Is the design tangled.
+
+498
+00:45:39.931 --> 00:45:43.241
+Coupling, cohesion, connascence and instability.
+
+499
+00:45:43.241 --> 00:45:46.414
+Where does it run, and what does failure cost.
+
+500
+00:45:46.414 --> 00:45:49.655
+Nonfunctional targets and a deployment diagram.
+
+501
+00:45:49.655 --> 00:45:50.552
+Does it work.
+
+502
+00:45:50.552 --> 00:45:52.138
+Four levels of testing.
+
+503
+00:45:52.138 --> 00:45:54.207
+The full table is on the page.
+
+504
+00:45:54.207 --> 00:45:57.118
+Some distinctions are worth saying aloud.
+
+505
+00:45:57.118 --> 00:46:01.450
+Include is mandatory, reusable behavior of the base use case.
+
+506
+00:46:01.450 --> 00:46:06.492
+Extend is optional or conditional behavior added at an extension point.
+
+507
+00:46:06.492 --> 00:46:10.256
+Verify Active Membership is included in Book a Class.
+
+508
+00:46:10.256 --> 00:46:12.031
+Join Waitlist extends it.
+
+509
+00:46:12.031 --> 00:46:18.635
+Aggregation is a whole-part link where the part can outlive the whole, with a hollow diamond.
+
+510
+00:46:18.635 --> 00:46:23.535
+Composition ties the part's life to one whole, with a filled diamond.
+
+511
+00:46:23.535 --> 00:46:30.281
+A class diagram models what the business knows and does, and a database diagram models storage.
+
+512
+00:46:30.281 --> 00:46:38.234
+A precondition must hold before a call, a postcondition is guaranteed after it, and an invariant is always true.
+
+513
+00:46:38.234 --> 00:46:42.566
+A deferred event waits in a pool until a state can handle it.
+
+514
+00:46:42.566 --> 00:46:49.241
+And instability is Ce divided by Ca plus Ce, while coupling should stay low and cohesion high.
+
+515
+00:46:49.241 --> 00:46:49.948
+A few more.
+
+516
+00:46:49.948 --> 00:46:54.249
+Architectures come as server-based, client-based and client-server.
+
+517
+00:46:54.249 --> 00:47:01.889
+In client-based, clients do the presentation, application and data-access logic, and the file server only stores files.
+
+518
+00:47:01.889 --> 00:47:10.492
+Client-server comes as two-tier, three-tier and n-tier, and three-tier or n-tier, often in the cloud, is the mainstream pattern today.
+
+519
+00:47:10.492 --> 00:47:13.895
+MongoDB is a document store with JSON-like documents.
+
+520
+00:47:13.895 --> 00:47:17.490
+It is a NoSQL database, not an object-oriented database.
+
+521
+00:47:17.490 --> 00:47:25.964
+Scrum is a lightweight framework with defined roles and self-managing teams, and it is one Agile framework, not a synonym for Agile.
+
+522
+00:47:25.964 --> 00:47:30.459
+On the hype cycle, after the peak comes the Trough of Disillusionment.
+
+523
+00:47:30.459 --> 00:47:40.474
+Conversion has a style, direct or parallel, a location, pilot, phased or simultaneous, and a scope, whole or modular, and the document is a conversion plan.
+
+524
+00:47:40.474 --> 00:47:45.931
+And the Hawthorne effect is people changing their behavior because they are observed.
+
+525
+00:47:45.931 --> 00:47:48.185
+Five habits sum up the course.
+
+526
+00:47:48.185 --> 00:47:48.861
+Trace it.
+
+527
+00:47:48.861 --> 00:47:53.067
+Know where each requirement came from and where it went.
+
+528
+00:47:53.067 --> 00:47:57.725
+Check each artifact against its neighbors before you trust it.
+
+529
+00:47:57.725 --> 00:48:03.734
+Put constraints before scores, so a hard limit cannot be bought off with points.
+
+530
+00:48:03.734 --> 00:48:08.993
+Write the trade-off down with an owner, including the ones you accept.
+
+531
+00:48:08.993 --> 00:48:16.054
+And plan to look after go-live, because the system will keep changing and so will its setting.
+
+532
+00:48:16.054 --> 00:48:24.317
+To study, take the map and tell the story of one requirement from F R zero three to the review, without notes.
+
+533
+00:48:24.317 --> 00:48:31.679
+Then tell it again for a second requirement, such as equipment issue logging in under two minutes.
+
+534
+00:48:31.679 --> 00:48:34.759
+Wherever you stall is the week to reread.
+
+535
+00:48:34.759 --> 00:48:35.394
+To recap.
+
+536
+00:48:35.394 --> 00:48:43.236
+One requirement crosses twelve artifacts, and a term like next in line must mean the same thing in all of them.
+
+537
+00:48:43.236 --> 00:48:46.557
+In review, hear the question and name the tool.
+
+538
+00:48:46.557 --> 00:48:55.034
+And keep five habits: trace, check neighbors, constraints before scores, trade-offs with owners, and look after go-live.
+
+539
+00:48:55.034 --> 00:48:58.218
+Now one worked example that uses everything.
+
+540
+00:48:58.218 --> 00:49:12.328
+At Pulse Fitness, a quarter after launch, the sponsor, Renee Okafor, asks to extend the priority waitlist from Elite members to Premium members, so Premium members also go ahead of Basic members.
+
+541
+00:49:12.328 --> 00:49:13.775
+You are the analyst.
+
+542
+00:49:13.775 --> 00:49:17.755
+Step one, make the rule concrete, with an illustration.
+
+543
+00:49:17.755 --> 00:49:21.879
+A full class has six people waiting, in order of joining.
+
+544
+00:49:21.879 --> 00:49:22.675
+Ana, Basic.
+
+545
+00:49:22.675 --> 00:49:23.616
+Ben, Premium.
+
+546
+00:49:23.616 --> 00:49:24.484
+Chen, Elite.
+
+547
+00:49:24.484 --> 00:49:25.280
+Dee, Basic.
+
+548
+00:49:25.280 --> 00:49:26.220
+Eli, Premium.
+
+549
+00:49:26.220 --> 00:49:27.016
+Fay, Elite.
+
+550
+00:49:27.016 --> 00:49:30.996
+These names and the queue are made up for the exercise.
+
+551
+00:49:30.996 --> 00:49:35.627
+The tier names and the Elite priority come from the case packet.
+
+552
+00:49:35.627 --> 00:49:41.126
+The current rule puts Elite first and then everyone else by time of joining.
+
+553
+00:49:41.126 --> 00:49:48.000
+The proposed rule ranks Elite, then Premium, then Basic, with time of joining inside each tier.
+
+554
+00:49:48.000 --> 00:49:50.248
+Work out the promotion order.
+
+555
+00:49:50.248 --> 00:49:54.821
+Under the current rule it is Chen, Fay, Ana, Ben, Dee, Eli.
+
+556
+00:49:54.821 --> 00:49:59.472
+Under the proposed rule it is Chen, Fay, Ben, Eli, Ana, Dee.
+
+557
+00:49:59.472 --> 00:50:06.370
+Suppose two or three seats typically open before a full class, as an illustrative figure.
+
+558
+00:50:06.370 --> 00:50:13.579
+Under the current rule, Ana, who joined first of everyone, is promoted when three seats open.
+
+559
+00:50:13.579 --> 00:50:18.230
+Under the proposed rule she is promoted only when five open.
+
+560
+00:50:18.230 --> 00:50:22.493
+In this queue a Basic member would almost never get in.
+
+561
+00:50:22.493 --> 00:50:28.074
+That is the winners and losers pattern from lecture two B, in six lines.
+
+562
+00:50:28.074 --> 00:50:33.112
+Notice also that I did not need a stakeholder workshop to see it.
+
+563
+00:50:33.112 --> 00:50:41.793
+A small worked queue, drawn before anything is built, makes the cost visible to the person who has to accept it.
+
+564
+00:50:41.793 --> 00:50:44.589
+Step two, find the ripple, using the map.
+
+565
+00:50:44.589 --> 00:50:46.431
+Four artifacts must change.
+
+566
+00:50:46.431 --> 00:50:50.318
+The requirement itself, its wording and every trace link.
+
+567
+00:50:50.318 --> 00:50:55.979
+The Booking state machine, because the guard, next in line, needs a new definition.
+
+568
+00:50:55.979 --> 00:51:02.390
+The promote next method specification, because the ordering rule and its postcondition change.
+
+569
+00:51:02.390 --> 00:51:07.573
+And the test plan, which needs mixed-tier cases like the queue we just drew.
+
+570
+00:51:07.573 --> 00:51:09.279
+Several more need review.
+
+571
+00:51:09.279 --> 00:51:14.666
+The vendor demonstration, because the platform must support two priority tiers.
+
+572
+00:51:14.666 --> 00:51:19.304
+The data layer, because queries now sort by tier rank and then time.
+
+573
+00:51:19.304 --> 00:51:26.261
+The screens, because the position a member sees means something new, and the communication to members.
+
+574
+00:51:26.261 --> 00:51:30.967
+The architecture needs no change at all, and that is information too.
+
+575
+00:51:30.967 --> 00:51:37.241
+The earliest artifact that must change is the requirement, so that is where the work starts.
+
+576
+00:51:37.241 --> 00:51:42.321
+Here is how the traceability matrix earns its keep in this example.
+
+577
+00:51:42.321 --> 00:51:44.747
+Open the row for F R zero three.
+
+578
+00:51:44.747 --> 00:51:55.663
+It lists every artifact downstream of the requirement, the use case, the class model, the state machine, the method specification and the tests.
+
+579
+00:51:55.663 --> 00:51:59.681
+Walk along the row and ask one question of each cell.
+
+580
+00:51:59.681 --> 00:52:04.609
+Does this artifact state the ordering rule, or only depend on it.
+
+581
+00:52:04.609 --> 00:52:07.489
+If it states the rule, it must change.
+
+582
+00:52:07.489 --> 00:52:11.128
+If it only depends on the rule, it needs review.
+
+583
+00:52:11.128 --> 00:52:13.857
+That distinction matters for effort.
+
+584
+00:52:13.857 --> 00:52:17.648
+A must-change item gets edited and verified again.
+
+585
+00:52:17.648 --> 00:52:25.153
+A needs-review item gets read by someone who knows the rule, and most of the time it is left alone.
+
+586
+00:52:25.153 --> 00:52:36.828
+Without the matrix, you would search documents for the word waitlist, and you would miss the sequence diagram that says next in line in one message label.
+
+587
+00:52:36.828 --> 00:52:39.290
+Step three, run the seven-idea pass.
+
+588
+00:52:39.290 --> 00:52:40.179
+One, context.
+
+589
+00:52:40.179 --> 00:52:47.157
+Instructors whose regulars are Basic members will hear about the rule at the desk, not from corporate.
+
+590
+00:52:47.157 --> 00:52:47.977
+Two, values.
+
+591
+00:52:47.977 --> 00:52:54.544
+The rule moves access toward higher-paying members and away from Basic members who joined first.
+
+592
+00:52:54.544 --> 00:52:55.570
+Three, paradox.
+
+593
+00:52:55.570 --> 00:53:03.847
+If Basic members stop trusting the waitlist, they may hedge across many classes or leave, which raises no-shows or churn.
+
+594
+00:53:03.847 --> 00:53:04.736
+Four, ethics.
+
+595
+00:53:04.736 --> 00:53:11.098
+Treating members by tier is lawful, and it still needs a plain explanation they would accept.
+
+596
+00:53:11.098 --> 00:53:12.603
+Five, configurability.
+
+597
+00:53:12.603 --> 00:53:18.075
+The tier order should be a setting with an owner and a change process, not code.
+
+598
+00:53:18.075 --> 00:53:19.306
+Six, trajectories.
+
+599
+00:53:19.306 --> 00:53:27.104
+Decide whether a member who upgrades while waiting moves up, and check whether the platform's roadmap supports it.
+
+600
+00:53:27.104 --> 00:53:28.472
+Seven, co-evolution.
+
+601
+00:53:28.472 --> 00:53:35.586
+This is one of many rule changes to come, so a governed channel and a ninety-day review make it routine.
+
+602
+00:53:35.586 --> 00:53:37.115
+Step four, recommend.
+
+603
+00:53:37.115 --> 00:53:39.444
+Do not ship the change as asked.
+
+604
+00:53:39.444 --> 00:53:46.577
+Present the arithmetic to Renee and recommend a one-studio pilot with a measure agreed in advance.
+
+605
+00:53:46.577 --> 00:53:54.220
+For example, Basic member cancellations and complaints at the pilot studio compared with the other three.
+
+606
+00:53:54.220 --> 00:53:59.533
+Define next in line once, in one named rule, and reference it everywhere.
+
+607
+00:53:59.533 --> 00:54:07.394
+Record the upgrade-while-waiting decision, the owner of the setting and the review date in the decision log.
+
+608
+00:54:07.394 --> 00:54:15.255
+If the pilot shows a cost that the sponsor still accepts, the change goes ahead with that cost written down.
+
+609
+00:54:15.255 --> 00:54:18.021
+That is what deciding knowingly means.
+
+610
+00:54:18.021 --> 00:54:20.204
+You did not block the sponsor.
+
+611
+00:54:20.204 --> 00:54:26.973
+You gave her the arithmetic, the ripple and the risks, and you left with an owner and a date.
+
+612
+00:54:26.973 --> 00:54:28.138
+That is the job.
+
+613
+00:54:28.138 --> 00:54:31.006
+Let me close with five common mistakes.
+
+614
+00:54:31.006 --> 00:54:36.082
+One, treating social informatics as a stakeholder meeting at the end.
+
+615
+00:54:36.082 --> 00:54:44.393
+The ideas are a pass you make at every phase, and the cheapest time to find a loser is before the design hardens.
+
+616
+00:54:44.393 --> 00:54:50.719
+Two, reading not value-neutral as technology decides, or as every choice is a villain.
+
+617
+00:54:50.719 --> 00:54:54.249
+The same waitlist can be run fairly or unfairly.
+
+618
+00:54:54.249 --> 00:55:02.340
+The claim is only that design choices favor someone, and that the analyst should notice and make them visible.
+
+619
+00:55:02.340 --> 00:55:06.238
+Three, calling every post-launch request scope creep.
+
+620
+00:55:06.238 --> 00:55:09.033
+Use teaches things analysis could not.
+
+621
+00:55:09.033 --> 00:55:17.271
+Triage by asking whether the request serves a goal in the business case or reveals a missing one, and who loses.
+
+622
+00:55:17.271 --> 00:55:19.404
+A quick check on mistake two.
+
+623
+00:55:19.404 --> 00:55:25.877
+If you catch yourself saying the system decides, or the designer is to blame, step back.
+
+624
+00:55:25.877 --> 00:55:32.276
+The useful question is which choice was made, by whom, and whether it can be revisited.
+
+625
+00:55:32.276 --> 00:55:36.830
+Four, choosing a component without looking at its trajectory.
+
+626
+00:55:36.830 --> 00:55:46.086
+Ask for the roadmap, the support dates and the export terms, and wrap the component so that a new version touches one place.
+
+627
+00:55:46.086 --> 00:55:48.400
+ClassSpot is the case in point.
+
+628
+00:55:48.400 --> 00:55:58.777
+Its small-business tier ending in eight months is now the reason for the project deadline, and nobody on the Pulse team controls that date.
+
+629
+00:55:58.777 --> 00:56:02.136
+Five, studying the course as separate topics.
+
+630
+00:56:02.136 --> 00:56:11.841
+If you cannot follow one requirement across the artifacts, the models will drift apart in practice, and the exam will find it too.
+
+631
+00:56:11.841 --> 00:56:14.901
+A final warning that applies to all five.
+
+632
+00:56:14.901 --> 00:56:18.783
+Most of these mistakes feel responsible at the time.
+
+633
+00:56:18.783 --> 00:56:25.427
+A meeting at the end, a firm refusal of a request, a trusted vendor, a tidy chapter list.
+
+634
+00:56:25.427 --> 00:56:34.759
+They are mistakes of timing and connection, not of effort, and the cure in each case is to look earlier and to look sideways.
+
+635
+00:56:34.759 --> 00:56:36.960
+Here is the lecture in one minute.
+
+636
+00:56:36.960 --> 00:56:42.918
+Social informatics says an information system is a social object as well as a technical one.
+
+637
+00:56:42.918 --> 00:57:02.670
+Its seven ideas are that context affects meaning, that design is not value-neutral, that use has multiple and sometimes paradoxical effects, that systems raise ethical questions, that systems are configurable assemblies, that components follow trajectories, and that design, development and use co-evolve.
+
+638
+00:57:02.670 --> 00:57:05.455
+The last three are structural and temporal.
+
+639
+00:57:05.455 --> 00:57:16.140
+Each organization ends up with a unique configuration, every component has a history that narrows later choices, and the system in use keeps changing with its users.
+
+640
+00:57:16.140 --> 00:57:22.486
+The whole course is one chain of artifacts, each built from earlier ones and checked against them.
+
+641
+00:57:22.486 --> 00:57:31.034
+A change enters at its earliest affected artifact, which is why traceability matters, and why you plan a post-implementation review.
+
+642
+00:57:31.034 --> 00:57:34.028
+This is the last lecture of the course.
+
+643
+00:57:34.028 --> 00:57:44.621
+Finish assignment six, which asks you to synthesize your interface design, your conversion plan and your change risks across the semester.
+
+644
+00:57:44.621 --> 00:57:47.461
+The week overview shows the due date.
+
+645
+00:57:47.461 --> 00:57:56.519
+Then use the map and the distinctions list to prepare for the final exam, whose format and rules are on the exam page.
+
+646
+00:57:56.519 --> 00:58:02.276
+And after the course, the same habits apply to every project you will meet.
+
+647
+00:58:02.276 --> 00:58:02.967
+Trace it.
+
+648
+00:58:02.967 --> 00:58:05.347
+Check it against its neighbors.
+
+649
+00:58:05.347 --> 00:58:07.266
+Write the trade-off down.
+
+650
+00:58:07.266 --> 00:58:09.415
+And look again after launch.
+
+651
+00:58:09.415 --> 00:58:15.863
+Somewhere there is a front desk with a paper note taped beside a console that works.
+
+652
+00:58:15.863 --> 00:58:21.697
+When you see it, you will know what it means, and you will know what to ask.
+
+653
+00:58:21.697 --> 00:58:24.000
+Thank you for a good semester.

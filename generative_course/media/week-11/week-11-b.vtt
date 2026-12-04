@@ -1,0 +1,2431 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:03.332
+Picture the Pulse Fitness project in month five.
+
+2
+00:00:03.332 --> 00:00:05.067
+The booking system works.
+
+3
+00:00:05.067 --> 00:00:10.273
+Then a decision comes down from the steering group: the database is moving.
+
+4
+00:00:10.273 --> 00:00:15.687
+Maybe to a cloud service, maybe because the fifth studio, Northside, needs it.
+
+5
+00:00:15.687 --> 00:00:20.268
+A developer opens the code to make the switch and finds a problem.
+
+6
+00:00:20.268 --> 00:00:28.944
+The query that loads a member's bookings, written in Structured Query Language, or SQL, is pasted into four different places.
+
+7
+00:00:28.944 --> 00:00:34.011
+The booking screen, the check-in console, a report, and the waitlist job.
+
+8
+00:00:34.011 --> 00:00:43.867
+Worse, the rule that Basic members may book only off-peak classes sits in the middle of one of those queries, tangled up with the table names.
+
+9
+00:00:43.867 --> 00:00:47.685
+Changing the database now means editing business rules.
+
+10
+00:00:47.685 --> 00:00:51.364
+Changing a business rule means touching storage code.
+
+11
+00:00:51.364 --> 00:00:55.112
+Everything gets retested, and every change is nervous.
+
+12
+00:00:55.112 --> 00:01:04.552
+This lecture is about how to prevent that situation, with one idea, called separation of concerns, and one layer, the data access layer.
+
+13
+00:01:04.552 --> 00:01:09.209
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:09.209 --> 00:01:21.945
+One, explain separation of concerns and list the five jobs of a data access layer, the DAL, saying what belongs in the business rules and what belongs at the storage boundary.
+
+15
+00:01:21.945 --> 00:01:31.479
+Two, tell an entity from a data transfer object, a DTO, from a row in a table, and design a persistence class for a business class.
+
+16
+00:01:31.479 --> 00:01:43.050
+Three, turn a class diagram into tables, including foreign keys, junction tables, the three ways to store a generalization, and the rule for cascading deletes.
+
+17
+00:01:43.050 --> 00:01:50.982
+Four, compare writing SQL by hand with using an object-relational mapper, an ORM, and name what it costs you.
+
+18
+00:01:50.982 --> 00:02:04.155
+And five, translate the four operations create, read, update and delete into parameterized SQL, explain how injection works, and put connections and transactions in the right layer.
+
+19
+00:02:04.155 --> 00:02:09.103
+Lab five and the schema part of Assignment five lean on all of this.
+
+20
+00:02:09.103 --> 00:02:11.458
+Start with a simple observation.
+
+21
+00:02:11.458 --> 00:02:18.153
+Every piece of a program has reasons to change, and a well-built piece has one main reason.
+
+22
+00:02:18.153 --> 00:02:20.140
+Take two facts about Pulse.
+
+23
+00:02:20.140 --> 00:02:26.614
+A Basic member may book only off-peak classes while a Premium member may book any class.
+
+24
+00:02:26.614 --> 00:02:32.059
+That is a business concern, and it changes when Pulse changes its pricing.
+
+25
+00:02:32.059 --> 00:02:36.841
+Now the fact that bookings are stored in a table called bookings.
+
+26
+00:02:36.841 --> 00:02:43.242
+That is a storage concern, and it changes when Pulse changes database or adds a studio.
+
+27
+00:02:43.242 --> 00:02:50.967
+Separation of concerns means keeping those two apart, so that each can change without the other noticing.
+
+28
+00:02:50.967 --> 00:02:53.027
+Here is an everyday picture.
+
+29
+00:02:53.027 --> 00:03:01.194
+A lamp does not know whether the electricity behind the wall socket comes from the sun or from a power station.
+
+30
+00:03:01.194 --> 00:03:06.638
+The socket is a stable interface, and everything behind it can be swapped.
+
+31
+00:03:06.638 --> 00:03:10.759
+Your business classes should treat storage the same way.
+
+32
+00:03:10.759 --> 00:03:21.678
+In the layered design from Week eight, the problem domain layer holds the classes that model Pulse, Member, Booking, ClassSession and the rest.
+
+33
+00:03:21.678 --> 00:03:32.216
+Below it sits the data management layer, and the part of that layer that the rest of the program touches is the data access layer, or DAL.
+
+34
+00:03:32.216 --> 00:03:33.667
+Look at the figure.
+
+35
+00:03:33.667 --> 00:03:42.677
+A request starts at a screen, passes through the domain, reaches the data access layer, and finally hits the database.
+
+36
+00:03:42.677 --> 00:03:45.503
+The answer travels back the same way.
+
+37
+00:03:45.503 --> 00:03:48.557
+At every boundary the data changes form.
+
+38
+00:03:48.557 --> 00:03:54.742
+On the way in it is a request object, then a business object, then a SQL command.
+
+39
+00:03:54.742 --> 00:04:01.920
+On the way back it is rows, then a business object again, then a summary built for the screen.
+
+40
+00:04:01.920 --> 00:04:12.000
+The data access layer is the translator in the middle, and its whole value is that nobody else has to speak the database's language.
+
+41
+00:04:12.000 --> 00:04:16.623
+The DAL has five jobs, and it helps to know all five by name.
+
+42
+00:04:16.623 --> 00:04:20.336
+The first is connecting and managing connections.
+
+43
+00:04:20.336 --> 00:04:28.294
+Before any data moves, the layer has to open a link to the storage system, keep it healthy, and close it.
+
+44
+00:04:28.294 --> 00:04:31.326
+We will give that a whole section later.
+
+45
+00:04:31.326 --> 00:04:34.963
+The second job is building and running commands.
+
+46
+00:04:34.963 --> 00:04:40.192
+For a relational database that means generating SQL and executing it.
+
+47
+00:04:40.192 --> 00:04:54.440
+When the domain says, give me the bookings for member twelve, the DAL turns that sentence into a select statement, with the right table, the right filter and the right order, and sends it.
+
+48
+00:04:54.440 --> 00:04:57.169
+The domain never sees the statement.
+
+49
+00:04:57.169 --> 00:04:59.215
+It sees a list of bookings.
+
+50
+00:04:59.215 --> 00:05:09.370
+If the storage were a document store instead, the same sentence would become a different command, and again the domain would not know.
+
+51
+00:05:09.370 --> 00:05:14.069
+The command language is a storage detail, and the DAL owns it.
+
+52
+00:05:14.069 --> 00:05:15.642
+Job three is mapping.
+
+53
+00:05:15.642 --> 00:05:20.809
+A row has columns, and a business object has attributes and behavior.
+
+54
+00:05:20.809 --> 00:05:26.800
+On the way in, the DAL reads a bookings row and builds a Booking object from it.
+
+55
+00:05:26.800 --> 00:05:32.792
+On the way out, it takes a Booking and writes its status into the status column.
+
+56
+00:05:32.792 --> 00:05:36.012
+Job four is handling errors and exceptions.
+
+57
+00:05:36.012 --> 00:05:52.638
+Databases fail in particular ways, a duplicate email, a missing key, a dropped connection, and the DAL translates those into something the rest of the program can act on, like the message, that email is already registered.
+
+58
+00:05:52.638 --> 00:05:55.334
+Job five is supporting transactions.
+
+59
+00:05:55.334 --> 00:06:04.320
+Cancelling a booking and promoting the next waitlisted member are two writes, and they must succeed or fail as one unit.
+
+60
+00:06:04.320 --> 00:06:09.039
+The DAL is where the code asks the database for that guarantee.
+
+61
+00:06:09.039 --> 00:06:11.360
+Notice what is not on the list.
+
+62
+00:06:11.360 --> 00:06:15.629
+Nothing here decides whether a member is allowed to book.
+
+63
+00:06:15.629 --> 00:06:17.876
+The DAL moves data faithfully.
+
+64
+00:06:17.876 --> 00:06:19.448
+It does not judge it.
+
+65
+00:06:19.448 --> 00:06:23.816
+Here is where students argue, so let me give you a test.
+
+66
+00:06:23.816 --> 00:06:26.078
+There are two kinds of rules.
+
+67
+00:06:26.078 --> 00:06:29.589
+A business policy rule says what Pulse wants.
+
+68
+00:06:29.589 --> 00:06:33.099
+A full class means the booking is waitlisted.
+
+69
+00:06:33.099 --> 00:06:36.141
+Elite members go first on the waitlist.
+
+70
+00:06:36.141 --> 00:06:43.473
+Those live in the domain, where they can be read, tested and changed without touching storage.
+
+71
+00:06:43.473 --> 00:06:48.777
+A data integrity rule says what the stored data must always satisfy.
+
+72
+00:06:48.777 --> 00:06:52.209
+A booking must point at a member who exists.
+
+73
+00:06:52.209 --> 00:06:54.081
+An email must be unique.
+
+74
+00:06:54.081 --> 00:06:57.903
+A status must be one of the seven Booking states.
+
+75
+00:06:57.903 --> 00:07:08.590
+Those live at the storage boundary, in the schema and the DAL, because every caller, including next year's report script, must obey them.
+
+76
+00:07:08.590 --> 00:07:16.390
+When you are unsure, ask whether the rule would still be true if Pulse changed its pricing tomorrow.
+
+77
+00:07:16.390 --> 00:07:18.262
+If yes, it is integrity.
+
+78
+00:07:18.262 --> 00:07:20.368
+Lab five sits on this line.
+
+79
+00:07:20.368 --> 00:07:27.310
+It has no separate domain, so its DAL plays both roles, and that is fine for a small lab.
+
+80
+00:07:27.310 --> 00:07:30.509
+One more design move makes the separation real.
+
+81
+00:07:30.509 --> 00:07:40.035
+The domain owns an interface, call it BookingStore, that lists what it needs: find a booking, add a booking, list the bookings for a member.
+
+82
+00:07:40.035 --> 00:07:44.186
+The data access class, BookingDal, implements that interface.
+
+83
+00:07:44.186 --> 00:07:45.888
+The picture matters here.
+
+84
+00:07:45.888 --> 00:07:58.136
+Calls flow toward the database, but the source-code dependency points the other way, at the domain, which is exactly the arrow direction you drew on the Week eight package diagram.
+
+85
+00:07:58.136 --> 00:07:59.769
+The payoff is practical.
+
+86
+00:07:59.769 --> 00:08:09.228
+Because the domain only knows the interface, you can write a second implementation, a FakeBookingStore that keeps bookings in a plain list.
+
+87
+00:08:09.228 --> 00:08:14.536
+Now the booking rules can be tested in milliseconds, with no database running.
+
+88
+00:08:14.536 --> 00:08:20.388
+And when the database changes, you rewrite BookingDal and nothing in the domain moves.
+
+89
+00:08:20.388 --> 00:08:23.586
+That is separation of concerns paying you back.
+
+90
+00:08:23.586 --> 00:08:24.400
+Quick recap.
+
+91
+00:08:24.400 --> 00:08:29.891
+Keep business rules and storage mechanics apart so each has one reason to change.
+
+92
+00:08:29.891 --> 00:08:37.349
+The data access layer has five jobs: connect, run commands, map data, handle errors, and support transactions.
+
+93
+00:08:37.349 --> 00:08:47.586
+Policy rules live in the domain, integrity rules live at the storage boundary, and the domain owns the interface that the data access class implements.
+
+94
+00:08:47.586 --> 00:08:49.075
+Now the mapping step.
+
+95
+00:08:49.075 --> 00:08:51.060
+The starting rule is simple.
+
+96
+00:08:51.060 --> 00:09:01.481
+Every concrete problem domain class gets a matching persistence class, which your textbook calls a data access and manipulation class, a DAM class.
+
+97
+00:09:01.481 --> 00:09:03.182
+Booking gets BookingDal.
+
+98
+00:09:03.182 --> 00:09:04.742
+Member gets MemberDal.
+
+99
+00:09:04.742 --> 00:09:06.798
+ClassSession gets SessionDal.
+
+100
+00:09:06.798 --> 00:09:10.697
+The domain class knows its attributes and its behavior.
+
+101
+00:09:10.697 --> 00:09:13.532
+It can confirm itself and cancel itself.
+
+102
+00:09:13.532 --> 00:09:17.786
+The DAM class knows how to find one, save one and list some.
+
+103
+00:09:17.786 --> 00:09:23.386
+Neither knows the other's inner workings, and that independence buys you reuse.
+
+104
+00:09:23.386 --> 00:09:29.979
+The Booking class could be reused with a different storage format by writing a new DAM class.
+
+105
+00:09:29.979 --> 00:09:35.508
+And the DAM class can be replaced without a single edit to the business rules.
+
+106
+00:09:35.508 --> 00:09:43.448
+If a domain class ever starts to contain the word select or connection, that is the sign the mapping has leaked.
+
+107
+00:09:43.448 --> 00:09:47.034
+Let's define the first of two words people mix up.
+
+108
+00:09:47.034 --> 00:09:51.983
+An entity is an object with an identity that persists through change.
+
+109
+00:09:51.983 --> 00:10:01.092
+Booking four one seven two is still booking four one seven two after its status moves from Requested to Confirmed to Completed.
+
+110
+00:10:01.092 --> 00:10:07.978
+If two Booking objects carry the same id, they describe the same booking, whatever else differs.
+
+111
+00:10:07.978 --> 00:10:12.855
+Entities are what the domain reasons about, and they carry behavior.
+
+112
+00:10:12.855 --> 00:10:22.036
+The rule that a Requested booking becomes Confirmed or Waitlisted when the capacity check completes lives on the Booking entity.
+
+113
+00:10:22.036 --> 00:10:35.018
+The collection of entity classes and their relationships is the entity model, and for Pulse that is simply the problem domain part of the class diagram you built in Assignment four.
+
+114
+00:10:35.018 --> 00:10:36.452
+Notice the identity.
+
+115
+00:10:36.452 --> 00:10:40.756
+In memory, an object's identity is its place in the machine.
+
+116
+00:10:40.756 --> 00:10:44.199
+In a table, a row's identity is its primary key.
+
+117
+00:10:44.199 --> 00:10:48.000
+The mapping has to carry that key in both directions.
+
+118
+00:10:48.000 --> 00:10:51.604
+The second word is data transfer object, or DTO.
+
+119
+00:10:51.604 --> 00:10:56.108
+A DTO is a plain bundle of data created to cross a boundary.
+
+120
+00:10:56.108 --> 00:10:59.036
+It has fields and no business behavior.
+
+121
+00:10:59.036 --> 00:11:01.589
+There are four reasons to use one.
+
+122
+00:11:01.589 --> 00:11:05.568
+First, the consumer's view is not the entity's shape.
+
+123
+00:11:05.568 --> 00:11:11.949
+The My Bookings screen needs a class title, a studio name, a start time and a status.
+
+124
+00:11:11.949 --> 00:11:15.403
+Those live in three tables and three entities.
+
+125
+00:11:15.403 --> 00:11:25.388
+A BookingSummaryDto flattens them into exactly what the screen wants, so the screen does not have to know how the data is spread out.
+
+126
+00:11:25.388 --> 00:11:29.517
+Second, entities hold more than the outside should see.
+
+127
+00:11:29.517 --> 00:11:37.100
+An instructor's roster should show first names and check-in status, not every member's email address.
+
+128
+00:11:37.100 --> 00:11:41.379
+A DTO carries only what is allowed to leave the building.
+
+129
+00:11:41.379 --> 00:11:42.370
+Third reason.
+
+130
+00:11:42.370 --> 00:11:44.429
+A DTO is a stable contract.
+
+131
+00:11:44.429 --> 00:11:51.595
+If the database team renames a column, the DAL and its mapper change, and the screen does not.
+
+132
+00:11:51.595 --> 00:11:55.102
+Fourth, fewer and fatter requests are cheaper.
+
+133
+00:11:55.102 --> 00:12:07.605
+One DTO assembled from one well-aimed query beats a screen that walks relationships and triggers a query at every step, which we will see go wrong in a few minutes.
+
+134
+00:12:07.605 --> 00:12:09.435
+DTOs also travel inward.
+
+135
+00:12:09.435 --> 00:12:15.382
+A BookingRequest holding a member id and a session id arrives from the screen.
+
+136
+00:12:15.382 --> 00:12:24.759
+The domain validates it, loads or builds the entity it needs, applies the rules, and only then hands the entity to the DAL.
+
+137
+00:12:24.759 --> 00:12:26.055
+The rule is firm.
+
+138
+00:12:26.055 --> 00:12:30.248
+Never let raw request data write straight into a table.
+
+139
+00:12:30.248 --> 00:12:41.379
+It must pass through the domain, because the domain is where the rules live, and a request that skips them has skipped the point of having layers.
+
+140
+00:12:41.379 --> 00:12:48.739
+Let's hold the three things apart, because muddling them is the most common source of messy layers.
+
+141
+00:12:48.739 --> 00:12:55.206
+An entity lives in the domain layer, has behavior, and is shaped by the business model.
+
+142
+00:12:55.206 --> 00:12:58.626
+Booking, with its status rules, is an example.
+
+143
+00:12:58.626 --> 00:13:04.647
+A DTO lives at boundaries, the screen, the interface to another system, a report.
+
+144
+00:13:04.647 --> 00:13:09.404
+It has no behavior, and it is shaped by what the consumer needs.
+
+145
+00:13:09.404 --> 00:13:11.858
+BookingSummaryDto is the example.
+
+146
+00:13:11.858 --> 00:13:19.366
+A table row lives in the database, has no behavior, and is shaped by the schema and by normalization.
+
+147
+00:13:19.366 --> 00:13:22.711
+One row of the bookings table is the example.
+
+148
+00:13:22.711 --> 00:13:26.502
+Same fact, three shapes, each with a different job.
+
+149
+00:13:26.502 --> 00:13:40.552
+A team that returns entities straight to the screen finds, sooner or later, that someone changed an entity for a business reason and broke a screen, or exposed a field nobody meant to show.
+
+150
+00:13:40.552 --> 00:13:40.987
+Recap.
+
+151
+00:13:40.987 --> 00:13:47.085
+Each domain class gets a persistence class that moves it between memory and storage.
+
+152
+00:13:47.085 --> 00:13:49.699
+An entity has identity and behavior.
+
+153
+00:13:49.699 --> 00:13:55.071
+A data transfer object carries data across a boundary and has no behavior.
+
+154
+00:13:55.071 --> 00:14:01.241
+A table row is a third shape, and the data access layer translates between all three.
+
+155
+00:14:01.241 --> 00:14:03.390
+Now the big practical choice.
+
+156
+00:14:03.390 --> 00:14:06.947
+How do you actually write the data access layer?
+
+157
+00:14:06.947 --> 00:14:08.948
+There are three broad ways.
+
+158
+00:14:08.948 --> 00:14:12.579
+The first is plain SQL through a database driver.
+
+159
+00:14:12.579 --> 00:14:20.657
+Your code holds the SQL text, sends it through the driver, and builds objects from the returned rows by hand.
+
+160
+00:14:20.657 --> 00:14:30.809
+The second is a query builder or light mapper, a small library that helps assemble statements and map rows, but leaves the design to you.
+
+161
+00:14:30.809 --> 00:14:34.737
+The third is a full object-relational mapper, an ORM.
+
+162
+00:14:34.737 --> 00:14:40.295
+You declare once how classes map to tables, and the tool generates the SQL.
+
+163
+00:14:40.295 --> 00:14:51.633
+Well-known examples are Hibernate for Java, SQLAlchemy and the Django framework's built-in ORM for Python, and Entity Framework for the dot net platform.
+
+164
+00:14:51.633 --> 00:14:58.747
+As you move up the stack you write less code and see less of what actually reaches the database.
+
+165
+00:14:58.747 --> 00:15:02.897
+Keep that trade in mind, because it is the whole debate.
+
+166
+00:15:02.897 --> 00:15:05.703
+What does an ORM actually do for you?
+
+167
+00:15:05.703 --> 00:15:06.840
+Several things.
+
+168
+00:15:06.840 --> 00:15:14.046
+You declare the mapping once, class to table, attribute to column, relationship to foreign key.
+
+169
+00:15:14.046 --> 00:15:16.624
+The tool generates the statements.
+
+170
+00:15:16.624 --> 00:15:25.953
+It tracks which loaded objects you changed, so when you commit, it writes only the changes, and not the whole object graph.
+
+171
+00:15:25.953 --> 00:15:35.131
+It keeps one object per row within a session, so you do not end up with two objects that disagree about the same booking.
+
+172
+00:15:35.131 --> 00:15:46.128
+It loads related objects on demand, which is called lazy loading, meaning a member's bookings are fetched only when your code first touches them.
+
+173
+00:15:46.128 --> 00:15:53.030
+And many ORMs come with tooling for migrations, the scripted changes to a schema over time.
+
+174
+00:15:53.030 --> 00:15:56.974
+All of that removes a great deal of repetitive code.
+
+175
+00:15:56.974 --> 00:16:03.724
+It also moves the SQL out of your sight, and that is the part you have to keep an eye on.
+
+176
+00:16:03.724 --> 00:16:05.382
+Compare them honestly.
+
+177
+00:16:05.382 --> 00:16:14.575
+For routine create, read, update and delete code, plain SQL means a lot of repetitive typing and an ORM means very little.
+
+178
+00:16:14.575 --> 00:16:23.995
+For visibility, plain SQL shows you every statement, while an ORM hides them unless you turn on logging of the generated SQL.
+
+179
+00:16:23.995 --> 00:16:28.139
+The learning curve for plain SQL is SQL and the driver.
+
+180
+00:16:28.139 --> 00:16:34.620
+For an ORM it is SQL plus the ORM's own vocabulary and rules, which is more, not less.
+
+181
+00:16:34.620 --> 00:16:45.772
+Switching database products is often a configuration change with an ORM, within limits, and a rewrite of dialect-specific statements with plain SQL.
+
+182
+00:16:45.772 --> 00:16:57.151
+For reports and bulk updates across many rows, plain SQL is natural and an ORM is awkward, and most ORMs let you drop down to raw SQL for exactly that.
+
+183
+00:16:57.151 --> 00:16:58.734
+The risks differ too.
+
+184
+00:16:58.734 --> 00:17:06.495
+An ORM can quietly generate far more queries than you expected, and we will see an example in a moment.
+
+185
+00:17:06.495 --> 00:17:14.483
+On injection, ORMs are safe by default for ordinary calls, plain SQL is safe only if you use placeholders.
+
+186
+00:17:14.483 --> 00:17:18.023
+Lecture eleven A named the impedance mismatch.
+
+187
+00:17:18.023 --> 00:17:24.796
+Mapping is where you pay for it, so let's look at the first three differences in detail.
+
+188
+00:17:24.796 --> 00:17:25.488
+Identity.
+
+189
+00:17:25.488 --> 00:17:31.876
+An object is identified by where it lives in memory, a row by the value of its key.
+
+190
+00:17:31.876 --> 00:17:39.727
+The mapper has to connect those and avoid loading the same row into two objects that then drift apart.
+
+191
+00:17:39.727 --> 00:17:40.650
+Inheritance.
+
+192
+00:17:40.650 --> 00:17:43.036
+Objects have it, tables do not.
+
+193
+00:17:43.036 --> 00:17:56.120
+Instructor and PersonalTrainer are kinds of StaffMember, and a table has no is-a relationship at all, so there are three standard workarounds, which we will meet shortly.
+
+194
+00:17:56.120 --> 00:17:57.428
+And associations.
+
+195
+00:17:57.428 --> 00:18:05.971
+In memory, a Member holds a collection of Bookings and you walk from one to the other by following a reference.
+
+196
+00:18:05.971 --> 00:18:14.591
+In a table, the link is a foreign key stored on the other side, in the booking row, pointing back at the member.
+
+197
+00:18:14.591 --> 00:18:21.517
+Going from a member to her bookings is a pointer hop in one world and a join in the other.
+
+198
+00:18:21.517 --> 00:18:23.164
+Three more differences.
+
+199
+00:18:23.164 --> 00:18:24.023
+Granularity.
+
+200
+00:18:24.023 --> 00:18:34.117
+One object can span several rows or tables, while several small objects, like a Money value or an address, may fit in two columns of one row.
+
+201
+00:18:34.117 --> 00:18:36.050
+Behavior and encapsulation.
+
+202
+00:18:36.050 --> 00:18:45.571
+Objects hide state behind operations, rows are open columns, and an operation like confirm or cancel corresponds to no column at all.
+
+203
+00:18:45.571 --> 00:18:47.146
+It stays in the class.
+
+204
+00:18:47.146 --> 00:18:47.576
+Types.
+
+205
+00:18:47.576 --> 00:19:04.041
+A programming language has its own decimal, date-and-time and enumeration types, the database has its own, and the two do not line up one for one, so every mapping includes decisions about precision, time zones and allowed values.
+
+206
+00:19:04.041 --> 00:19:07.978
+None of these six differences is a flaw you can remove.
+
+207
+00:19:07.978 --> 00:19:14.135
+They are the price of the relational model's strengths, which Lecture eleven A listed.
+
+208
+00:19:14.135 --> 00:19:17.858
+An ORM reduces the manual work of paying that price.
+
+209
+00:19:17.858 --> 00:19:19.862
+It does not cancel the bill.
+
+210
+00:19:19.862 --> 00:19:23.818
+Now the classic trap, called the N plus one problem.
+
+211
+00:19:23.818 --> 00:19:30.666
+Suppose a screen shows the roster for one class, twenty bookings, with each member's name.
+
+212
+00:19:30.666 --> 00:19:33.024
+The code asks for the bookings.
+
+213
+00:19:33.024 --> 00:19:34.394
+That is one query.
+
+214
+00:19:34.394 --> 00:19:45.426
+Then, for each booking, it touches booking dot member dot name, and because relationships load lazily, each touch fetches that member on its own.
+
+215
+00:19:45.426 --> 00:19:46.948
+Twenty more queries.
+
+216
+00:19:46.948 --> 00:19:52.654
+Twenty-one round trips to the database for what a single join could return.
+
+217
+00:19:52.654 --> 00:19:53.643
+Now scale it.
+
+218
+00:19:53.643 --> 00:20:01.708
+A schedule screen for one studio shows about forty classes a week, with the instructor's name on each one.
+
+219
+00:20:01.708 --> 00:20:04.827
+Loaded lazily, that is forty-one queries.
+
+220
+00:20:04.827 --> 00:20:06.653
+Nobody wrote a bad loop.
+
+221
+00:20:06.653 --> 00:20:09.468
+The ORM did exactly what it was told.
+
+222
+00:20:09.468 --> 00:20:24.000
+The fixes are to ask the ORM to load the related rows in the same query, often called eager loading or a join, or to bypass the ORM for that read with a hand-written query that returns a DTO.
+
+223
+00:20:24.000 --> 00:20:26.149
+So which should Pulse choose?
+
+224
+00:20:26.149 --> 00:20:30.522
+There is no universal winner, but there is a sensible plan.
+
+225
+00:20:30.522 --> 00:20:50.013
+If Pulse builds the system, use an ORM for the routine entity work, the dozens of simple reads and writes where it saves the most typing, and keep hand-written SQL for the utilization reports, where you join and aggregate across studios and want complete control.
+
+226
+00:20:50.013 --> 00:20:52.607
+And look at what the ORM generates.
+
+227
+00:20:52.607 --> 00:20:58.240
+That habit alone catches most N plus one problems before they reach members.
+
+228
+00:20:58.240 --> 00:21:16.249
+If the build or buy decision from Week eight goes to a packaged product, the vendor has already made this choice, and your job becomes understanding it well enough to ask good questions about performance and about how to extract your own data.
+
+229
+00:21:16.249 --> 00:21:18.843
+Lab five uses plain SQL on purpose.
+
+230
+00:21:18.843 --> 00:21:23.586
+You learn what the layer really does by writing it once by hand.
+
+231
+00:21:23.586 --> 00:21:24.019
+Recap.
+
+232
+00:21:24.019 --> 00:21:27.990
+Plain SQL gives you control at the price of repetition.
+
+233
+00:21:27.990 --> 00:21:32.538
+An ORM saves code at the price of hidden SQL and its own rules.
+
+234
+00:21:32.538 --> 00:21:40.262
+The impedance mismatch has six sides: identity, inheritance, associations, granularity, behavior and types.
+
+235
+00:21:40.262 --> 00:21:46.759
+And an abstraction that hides SQL does not hide its cost, so watch for N plus one queries.
+
+236
+00:21:46.759 --> 00:21:49.578
+Time to do the mapping step for real.
+
+237
+00:21:49.578 --> 00:21:56.209
+Here are three Pulse classes from the canonical model and the three tables they become.
+
+238
+00:21:56.209 --> 00:22:04.287
+The rules are short, and if you apply them in order you can derive a schema from almost any class diagram.
+
+239
+00:22:04.287 --> 00:22:08.860
+A concrete class becomes a table, so Member becomes members.
+
+240
+00:22:08.860 --> 00:22:15.185
+Each attribute becomes a column, and you must choose a database type for every one.
+
+241
+00:22:15.185 --> 00:22:20.291
+Email, a string, becomes a text column that is not null and unique.
+
+242
+00:22:20.291 --> 00:22:26.541
+The class's identity becomes a primary key, usually a generated integer called id.
+
+243
+00:22:26.541 --> 00:22:31.723
+A natural key such as email is a poor choice, because emails change.
+
+244
+00:22:31.723 --> 00:22:34.543
+And operations become nothing at all.
+
+245
+00:22:34.543 --> 00:22:37.363
+Confirm and cancel stay in the class.
+
+246
+00:22:37.363 --> 00:22:45.517
+This is the schema derivation that Part C of Assignment five asks for, so keep these rules in front of you.
+
+247
+00:22:45.517 --> 00:22:49.987
+The rule people get backwards is where the foreign key goes.
+
+248
+00:22:49.987 --> 00:22:52.819
+Read the association from the one end.
+
+249
+00:22:52.819 --> 00:22:58.630
+One Member has zero or many Bookings, and each Booking has exactly one Member.
+
+250
+00:22:58.630 --> 00:23:00.716
+A column can hold one value.
+
+251
+00:23:00.716 --> 00:23:06.900
+So the booking row holds member id, and the member row cannot hold all my bookings.
+
+252
+00:23:06.900 --> 00:23:09.954
+Foreign key on the many side, every time.
+
+253
+00:23:09.954 --> 00:23:13.977
+The multiplicity at the one end also sets nullability.
+
+254
+00:23:13.977 --> 00:23:19.044
+Because every booking has exactly one member, member id is not null.
+
+255
+00:23:19.044 --> 00:23:23.365
+If the end were zero to one, the column would allow nulls.
+
+256
+00:23:23.365 --> 00:23:29.325
+The classic mistake is a booking ids column on the members table holding a list.
+
+257
+00:23:29.325 --> 00:23:39.457
+That breaks first normal form, which says a cell holds one value, and it leaves the database unable to enforce anything about those ids.
+
+258
+00:23:39.457 --> 00:23:46.759
+Assignment five grades foreign key direction directly, so check each one against its multiplicity.
+
+259
+00:23:46.759 --> 00:23:48.794
+Now the many-to-many case.
+
+260
+00:23:48.794 --> 00:23:54.040
+One member books many sessions, and one session holds many members.
+
+261
+00:23:54.040 --> 00:24:02.732
+A foreign key on either side cannot express that, so the link gets a table of its own, called a junction table.
+
+262
+00:24:02.732 --> 00:24:10.953
+In the Pulse model the analysis already did the work, because the link was given a name and made a class.
+
+263
+00:24:10.953 --> 00:24:21.210
+Booking is a full class with a status and a state machine, sitting between Member and ClassSession with a one-to-many on each side.
+
+264
+00:24:21.210 --> 00:24:30.450
+So the bookings table is the junction table, holding two foreign keys plus the columns that belong to the link itself.
+
+265
+00:24:30.450 --> 00:24:36.714
+When you derive your own schema, test every association for a star at both ends.
+
+266
+00:24:36.714 --> 00:24:49.241
+If you find one with no class in the middle, you need a junction table, with a primary key that is either the pair of foreign keys or a generated id of its own.
+
+267
+00:24:49.241 --> 00:24:54.729
+A design decision hides in that table, and it is the kind that earns marks.
+
+268
+00:24:54.729 --> 00:25:00.729
+The Booking state machine lets a member cancel and then book the same class again.
+
+269
+00:25:00.729 --> 00:25:08.485
+Now suppose you declare a unique constraint on member id and session id together, to stop double bookings.
+
+270
+00:25:08.485 --> 00:25:13.388
+The second booking fails, because the cancelled row is still there.
+
+271
+00:25:13.388 --> 00:25:15.876
+So what rule do you actually want?
+
+272
+00:25:15.876 --> 00:25:20.266
+Probably, at most one active booking per member per session.
+
+273
+00:25:20.266 --> 00:25:28.754
+Some databases can enforce that with a partial unique index that applies only to rows whose status is not Cancelled.
+
+274
+00:25:28.754 --> 00:25:35.924
+Others cannot, and then the rule has to be enforced in the domain, with a check before the insert.
+
+275
+00:25:35.924 --> 00:25:37.973
+Either answer is defensible.
+
+276
+00:25:37.973 --> 00:25:42.071
+A silent unique constraint that breaks rebooking is not.
+
+277
+00:25:42.071 --> 00:25:49.241
+The skill here is reading a state machine and a schema together, and noticing where they disagree.
+
+278
+00:25:49.241 --> 00:25:51.771
+The status column deserves care.
+
+279
+00:25:51.771 --> 00:25:56.513
+The seven Booking states are a closed list, so enforce them.
+
+280
+00:25:56.513 --> 00:26:02.126
+A check constraint is short and keeps the list in the table definition.
+
+281
+00:26:02.126 --> 00:26:15.642
+A lookup table with a foreign key keeps the list as data, which suits lists that will grow, and it is one of the five file roles from Lecture eleven A turned into a table.
+
+282
+00:26:15.642 --> 00:26:19.436
+Lab five's given schema has no check constraint.
+
+283
+00:26:19.436 --> 00:26:28.052
+The allowed statuses are a set in the starter file, and your functions raise a value error for anything else.
+
+284
+00:26:28.052 --> 00:26:34.929
+Holding the rule in the DAL, and optionally in the table too, is good defense in depth.
+
+285
+00:26:34.929 --> 00:26:37.933
+Keep three views of one fact separate.
+
+286
+00:26:37.933 --> 00:26:40.778
+The class has member id as a string.
+
+287
+00:26:40.778 --> 00:26:45.363
+The full design has an id column with a generated integer.
+
+288
+00:26:45.363 --> 00:26:52.635
+Lab five has the same id, but stores the session as plain text and leaves out the join date.
+
+289
+00:26:52.635 --> 00:26:57.931
+Lab five is a simplification of the design, not a different design.
+
+290
+00:26:57.931 --> 00:26:59.403
+Next, generalization.
+
+291
+00:26:59.403 --> 00:27:06.972
+A table has no is-a, so Instructor and PersonalTrainer need a workaround, and there are three standard ones.
+
+292
+00:27:06.972 --> 00:27:14.891
+The names here follow Martin Fowler's catalog, and your textbook or ORM may use others, so check your vocabulary.
+
+293
+00:27:14.891 --> 00:27:16.713
+The first is single-table.
+
+294
+00:27:16.713 --> 00:27:27.295
+One table for the whole hierarchy, a discriminator column such as role to say which kind each row is, and nullable columns for the subclass attributes.
+
+295
+00:27:27.295 --> 00:27:38.088
+For Pulse staff that is staff members with a role column, plus certifications, which is null for trainers, and hourly rate, which is null for instructors.
+
+296
+00:27:38.088 --> 00:27:38.999
+It is simple.
+
+297
+00:27:38.999 --> 00:27:44.536
+One read gets any staff member, no joins, and a query across all staff is easy.
+
+298
+00:27:44.536 --> 00:27:54.207
+The costs are nulls in unused columns, and the fact that the database cannot easily say, certifications are required for instructors only.
+
+299
+00:27:54.207 --> 00:27:56.682
+The second strategy is class-table.
+
+300
+00:27:56.682 --> 00:28:05.170
+A table for the superclass and one for each subclass, with each subclass table keyed by a foreign key to the superclass.
+
+301
+00:28:05.170 --> 00:28:16.345
+No nulls, and clean constraints, but you need a join to assemble one object, and inserting an instructor writes two tables, so it should run in a transaction.
+
+302
+00:28:16.345 --> 00:28:18.326
+The third is concrete-table.
+
+303
+00:28:18.326 --> 00:28:25.399
+One table per concrete class, each repeating the inherited columns, and no table for the superclass.
+
+304
+00:28:25.399 --> 00:28:37.282
+That suits an abstract superclass you rarely query across, but you repeat columns, listing all staff needs a union, and nothing else can point at just any staff member.
+
+305
+00:28:37.282 --> 00:28:39.121
+Which should Pulse choose?
+
+306
+00:28:39.121 --> 00:28:44.213
+Single-table is defensible, two subclasses and one extra attribute each.
+
+307
+00:28:44.213 --> 00:28:46.335
+But the figure shows its cost.
+
+308
+00:28:46.335 --> 00:28:54.823
+A class session's instructor id must refer to an instructor, and a plain foreign key to the staff table cannot say that.
+
+309
+00:28:54.823 --> 00:28:58.218
+The DAL has to check, or you choose class-table.
+
+310
+00:28:58.218 --> 00:29:03.310
+Assignment five wants you to state your choice, so make it deliberately.
+
+311
+00:29:03.310 --> 00:29:07.442
+Last mapping rule, and the one with the biggest consequences.
+
+312
+00:29:07.442 --> 00:29:12.184
+Composition and aggregation tell you what to do when a row is deleted.
+
+313
+00:29:12.184 --> 00:29:17.467
+In composition the part cannot outlive the whole, so the database can cascade.
+
+314
+00:29:17.467 --> 00:29:20.041
+Delete the whole and its parts go too.
+
+315
+00:29:20.041 --> 00:29:27.763
+In aggregation the parts exist independently, so deleting the whole should be refused, or should detach the parts.
+
+316
+00:29:27.763 --> 00:29:30.811
+The canonical Pulse model has no composition.
+
+317
+00:29:30.811 --> 00:29:37.584
+Studio to Equipment is aggregation, so removing a studio must not silently delete equipment records.
+
+318
+00:29:37.584 --> 00:29:43.477
+Maintenance records are append-only history and must never vanish with their equipment.
+
+319
+00:29:43.477 --> 00:29:46.593
+A retired machine gets a status, not a delete.
+
+320
+00:29:46.593 --> 00:29:52.893
+To see cascade done right, imagine a hypothetical NotificationPreference owned by one member.
+
+321
+00:29:52.893 --> 00:29:56.483
+It means nothing without its member, so cascade fits.
+
+322
+00:29:56.483 --> 00:29:57.363
+Now Lab five.
+
+323
+00:29:57.363 --> 00:30:00.208
+Delete member refuses when bookings exist.
+
+324
+00:30:00.208 --> 00:30:07.862
+Think about the audit and history file roles, and about what Pulse could no longer answer if those rows vanished.
+
+325
+00:30:07.862 --> 00:30:08.263
+Recap.
+
+326
+00:30:08.263 --> 00:30:11.606
+A class becomes a table and an attribute a column.
+
+327
+00:30:11.606 --> 00:30:19.496
+The foreign key goes on the many side, and a many-to-many needs a junction table, which in Pulse is the Booking table.
+
+328
+00:30:19.496 --> 00:30:24.979
+Generalization has three strategies, single-table, class-table and concrete-table.
+
+329
+00:30:24.979 --> 00:30:29.793
+And cascade deletes belong only where the part cannot outlive the whole.
+
+330
+00:30:29.793 --> 00:30:31.780
+Pause the video and try this.
+
+331
+00:30:31.780 --> 00:30:33.766
+Pulse adds personal training.
+
+332
+00:30:33.766 --> 00:30:41.233
+One member has many personal training sessions, and one personal trainer has many personal training sessions.
+
+333
+00:30:41.233 --> 00:30:44.453
+Each session has a scheduled time and a status.
+
+334
+00:30:44.453 --> 00:30:50.549
+Write the table for personal training sessions with its primary key and its foreign keys.
+
+335
+00:30:50.549 --> 00:30:57.948
+Say which columns are not null, and whether you need a separate junction table between members and trainers.
+
+336
+00:30:57.948 --> 00:31:00.414
+You have one hundred twenty seconds.
+
+337
+00:33:00.414 --> 00:33:02.610
+Here is how that comes apart.
+
+338
+00:33:02.610 --> 00:33:05.866
+The table needs its own primary key, an id.
+
+339
+00:33:05.866 --> 00:33:11.620
+It needs two foreign keys, because it is the many side of both associations.
+
+340
+00:33:11.620 --> 00:33:16.542
+Member id points at members and trainer id points at the trainer.
+
+341
+00:33:16.542 --> 00:33:23.659
+Both are not null, because the multiplicity at the one end of each association is exactly one.
+
+342
+00:33:23.659 --> 00:33:28.581
+A session without a member or without a trainer is not a session.
+
+343
+00:33:28.581 --> 00:33:38.122
+Scheduled time and status are ordinary columns, and the status gets the same check constraint or lookup treatment as bookings.
+
+344
+00:33:38.122 --> 00:33:40.318
+Did you add a junction table?
+
+345
+00:33:40.318 --> 00:33:41.832
+You do not need one.
+
+346
+00:33:41.832 --> 00:33:52.735
+The session is itself the link between a member and a trainer, with attributes of its own, exactly like Booking between Member and ClassSession.
+
+347
+00:33:52.735 --> 00:33:59.853
+A junction table would only be needed if there were a star at both ends with no class between.
+
+348
+00:33:59.853 --> 00:34:01.973
+Where does trainer id point?
+
+349
+00:34:01.973 --> 00:34:07.425
+Under single-table, at the staff table, and the DAL must check the role.
+
+350
+00:34:07.425 --> 00:34:12.574
+Under class-table, at the personal trainers table, which is precise.
+
+351
+00:34:12.574 --> 00:34:16.966
+That is a decision you state, not a detail you drift into.
+
+352
+00:34:16.966 --> 00:34:20.250
+Now the first DAL job in depth, connections.
+
+353
+00:34:20.250 --> 00:34:22.713
+Opening a connection is not free.
+
+354
+00:34:22.713 --> 00:34:32.642
+It takes a network round trip, authentication, and memory on the database server, and a server accepts only a limited number at once.
+
+355
+00:34:32.642 --> 00:34:35.105
+Think of the front desk at Pulse.
+
+356
+00:34:35.105 --> 00:34:49.811
+The case packet says a studio sees about one hundred eighty check-ins on a weekday and about two hundred fifty on a weekend, and it is reasonable to assume they bunch up just before a class starts.
+
+357
+00:34:49.811 --> 00:34:54.290
+The shape on screen is an illustrative assumption, not data.
+
+358
+00:34:54.290 --> 00:35:09.817
+A data access layer that opens a fresh connection for every statement wastes time during the rush, and one that never closes them eventually uses up the server's supply, and then the front desk stops working.
+
+359
+00:35:09.817 --> 00:35:14.445
+Two practices handle this, and the first has a memorable name.
+
+360
+00:35:14.445 --> 00:35:16.162
+Open late, close early.
+
+361
+00:35:16.162 --> 00:35:24.000
+Acquire the connection at the last moment before you need it, and release it the moment the work is done.
+
+362
+00:35:24.000 --> 00:35:27.281
+The second practice is the connection pool.
+
+363
+00:35:27.281 --> 00:35:30.868
+A pool keeps a set of connections already open.
+
+364
+00:35:30.868 --> 00:35:39.186
+Code borrows one, uses it, and returns it, so open and close become cheap, and the total stays under a limit.
+
+365
+00:35:39.186 --> 00:35:42.391
+The size of the pool is a tuning decision.
+
+366
+00:35:42.391 --> 00:35:47.046
+A small pool shared well beats a large pool of idle sessions.
+
+367
+00:35:47.046 --> 00:35:48.878
+Now the failure to fear.
+
+368
+00:35:48.878 --> 00:35:49.412
+A leak.
+
+369
+00:35:49.412 --> 00:35:55.593
+A code path, very often an error path, borrows a connection and never returns it.
+
+370
+00:35:55.593 --> 00:36:01.927
+Do that enough times and the pool is empty, and every new request waits in a queue.
+
+371
+00:36:01.927 --> 00:36:12.077
+A close cousin is holding a connection while the program waits for something slow, like a member deciding whether to confirm payment.
+
+372
+00:36:12.077 --> 00:36:16.274
+That connection is doing nothing, and others needed it.
+
+373
+00:36:16.274 --> 00:36:30.621
+The cure is to use the language's construct that guarantees release, the with block in Python, try and finally, or using in dot net, so the connection goes back even when something throws.
+
+374
+00:36:30.621 --> 00:36:31.900
+Now transactions.
+
+375
+00:36:31.900 --> 00:36:37.697
+Cancelling a booking and promoting the next waitlisted member are two writes.
+
+376
+00:36:37.697 --> 00:36:44.623
+If the server stops between them, a seat is empty and a waiting member never hears about it.
+
+377
+00:36:44.623 --> 00:36:52.904
+A transaction wraps both so that either both persist, which is a commit, or neither does, which is a rollback.
+
+378
+00:36:52.904 --> 00:37:01.787
+That is atomicity, the first of the ACID properties from Lecture eleven A, and the DAL is where your code asks for it.
+
+379
+00:37:01.787 --> 00:37:07.357
+In Python's sqlite3 library, using the connection in a with block does it.
+
+380
+00:37:07.357 --> 00:37:10.519
+If the block finishes, the changes commit.
+
+381
+00:37:10.519 --> 00:37:13.154
+If anything raises, they roll back.
+
+382
+00:37:13.154 --> 00:37:14.885
+One detail to remember.
+
+383
+00:37:14.885 --> 00:37:20.607
+That with block commits or rolls back, but it does not close the connection.
+
+384
+00:37:20.607 --> 00:37:22.564
+Closing is a separate job.
+
+385
+00:37:22.564 --> 00:37:26.027
+Here the code is on screen as an illustration.
+
+386
+00:37:26.027 --> 00:37:33.931
+What matters is the shape, two statements, one boundary around them, and no way to leave only half of it.
+
+387
+00:37:33.931 --> 00:37:36.434
+Who owns the transaction boundary?
+
+388
+00:37:36.434 --> 00:37:48.434
+A single DAL method like update booking status is one statement, so it can commit by itself, and Lab five requires each write function to commit before it returns.
+
+389
+00:37:48.434 --> 00:38:03.230
+But a use case that spans several DAL calls, like cancel and promote, needs one boundary around all of them, and that boundary belongs to the service that knows the use case, not to any one DAL method.
+
+390
+00:38:03.230 --> 00:38:11.623
+Part of designing a DAL is deciding whether its methods commit themselves or join a transaction someone else owns.
+
+391
+00:38:11.623 --> 00:38:13.905
+One more property matters here.
+
+392
+00:38:13.905 --> 00:38:14.641
+Isolation.
+
+393
+00:38:14.641 --> 00:38:20.678
+Two members who both read, one seat left, at the same moment must not both get it.
+
+394
+00:38:20.678 --> 00:38:31.794
+The check and the insert have to sit inside one transaction, and how the database keeps the second request out depends on the product and its settings.
+
+395
+00:38:31.794 --> 00:38:35.990
+So read your database's documentation for that guarantee.
+
+396
+00:38:35.990 --> 00:38:37.241
+Do not assume it.
+
+397
+00:38:37.241 --> 00:38:38.406
+Finally, errors.
+
+398
+00:38:38.406 --> 00:38:48.087
+Databases fail in specific ways, a unique constraint is violated, a foreign key points nowhere, a connection drops, a lock times out.
+
+399
+00:38:48.087 --> 00:38:52.673
+The DAL translates those into meaning the layers above can use.
+
+400
+00:38:52.673 --> 00:39:00.679
+In Lab five an integrity error from the unique constraint on email becomes a value error with a clear message.
+
+401
+00:39:00.679 --> 00:39:02.863
+Four habits keep this healthy.
+
+402
+00:39:02.863 --> 00:39:08.104
+Roll back on any failure, so a half-finished unit of work never commits.
+
+403
+00:39:08.104 --> 00:39:09.996
+Let the constraint decide.
+
+404
+00:39:09.996 --> 00:39:21.861
+Checking, does this email exist, and then inserting leaves a gap where another request can insert the same email, so insert and catch the constraint error instead.
+
+405
+00:39:21.861 --> 00:39:23.462
+Do not leak internals.
+
+406
+00:39:23.462 --> 00:39:28.412
+The member sees, that email is already registered, not a table name.
+
+407
+00:39:28.412 --> 00:39:30.232
+Log the detail for staff.
+
+408
+00:39:30.232 --> 00:39:38.020
+And retry only what is safe to retry, like a read, never a blind repeat of a write that may have succeeded.
+
+409
+00:39:38.020 --> 00:39:39.257
+One SQLite quirk.
+
+410
+00:39:39.257 --> 00:39:45.517
+Foreign key enforcement is off by default and must be switched on for each connection.
+
+411
+00:39:45.517 --> 00:39:45.952
+Recap.
+
+412
+00:39:45.952 --> 00:39:52.987
+Open connections late and close them early, and use a pool with a construct that always releases.
+
+413
+00:39:52.987 --> 00:40:00.021
+A transaction is a unit of work, and its boundary belongs to the service that knows the use case.
+
+414
+00:40:00.021 --> 00:40:06.621
+And the DAL translates database errors, rolls back on failure, and lets constraints decide.
+
+415
+00:40:06.621 --> 00:40:08.665
+Pause the video and try this.
+
+416
+00:40:08.665 --> 00:40:17.054
+A service cancels a booking, promotes the next waitlisted member, and then writes an audit row recording who cancelled.
+
+417
+00:40:17.054 --> 00:40:20.368
+The server crashes right after the second step.
+
+418
+00:40:20.368 --> 00:40:25.796
+First, what does the database contain if each statement committed on its own?
+
+419
+00:40:25.796 --> 00:40:30.379
+Second, what does it contain if all three ran in one transaction?
+
+420
+00:40:30.379 --> 00:40:33.480
+Third, which layer should own that boundary?
+
+421
+00:40:33.480 --> 00:40:35.172
+You have ninety seconds.
+
+422
+00:42:05.172 --> 00:42:06.905
+Here is the walkthrough.
+
+423
+00:42:06.905 --> 00:42:13.546
+If each statement committed on its own, the first two are safe on disk when the crash comes.
+
+424
+00:42:13.546 --> 00:42:20.404
+The booking is cancelled, the waitlisted member is confirmed, and the audit row never happened.
+
+425
+00:42:20.404 --> 00:42:31.955
+Nothing is inconsistent in the sense that a constraint was violated, but Pulse has lost the one record that would settle a dispute about who cancelled and when.
+
+426
+00:42:31.955 --> 00:42:38.452
+Silent gaps like that are worse than loud failures, because nobody knows to look for them.
+
+427
+00:42:38.452 --> 00:42:47.764
+With one transaction around all three statements, the crash happens before the commit, so the database rolls the whole unit back.
+
+428
+00:42:47.764 --> 00:42:50.941
+No cancellation, no promotion, no audit row.
+
+429
+00:42:50.941 --> 00:42:58.304
+Everything is as it was, the service can retry, and the audit trail never disagrees with the bookings.
+
+430
+00:42:58.304 --> 00:43:05.018
+The boundary belongs to the service, the layer that knows these three steps are one use case.
+
+431
+00:43:05.018 --> 00:43:08.483
+A DAL method sees one statement and cannot know.
+
+432
+00:43:08.483 --> 00:43:11.322
+Now the part you will code in Lab five.
+
+433
+00:43:11.322 --> 00:43:19.404
+Every persistent operation is one of four kinds, create, read, update and delete, which people shorten to CRUD.
+
+434
+00:43:19.404 --> 00:43:21.224
+Each has a SQL statement.
+
+435
+00:43:21.224 --> 00:43:26.539
+Create is insert, read is select, update is update, and delete is delete.
+
+436
+00:43:26.539 --> 00:43:30.907
+In Lab five, create member and create booking run an insert.
+
+437
+00:43:30.907 --> 00:43:36.877
+Get member, list bookings for a member, and count bookings by status run a select.
+
+438
+00:43:36.877 --> 00:43:41.246
+Update member email and update booking status run an update.
+
+439
+00:43:41.246 --> 00:43:43.576
+And delete member runs a delete.
+
+440
+00:43:43.576 --> 00:43:57.991
+In object-oriented programs, these operations are implemented as methods in the data access layer, or in a service layer sitting above it, which then deal with the database on behalf of the objects.
+
+441
+00:43:57.991 --> 00:44:06.000
+A few details turn those four statements into working code, and they are the details that cost students marks.
+
+442
+00:44:06.000 --> 00:44:06.861
+Detail one.
+
+443
+00:44:06.861 --> 00:44:08.976
+Create returns the new key.
+
+444
+00:44:08.976 --> 00:44:19.939
+The database generates the id, so after the insert your function reads it back, in sqlite3 that is the cursor's last row id, and returns it.
+
+445
+00:44:19.939 --> 00:44:23.385
+The caller needs it to refer to the new row.
+
+446
+00:44:23.385 --> 00:44:24.247
+Detail two.
+
+447
+00:44:24.247 --> 00:44:29.258
+Read has two kinds of empty, and you must decide which is which.
+
+448
+00:44:29.258 --> 00:44:35.837
+Looking up one member by id and finding nothing means none, there is no such member.
+
+449
+00:44:35.837 --> 00:44:46.330
+Listing the bookings of a member who has no bookings means an empty list, because the answer is a collection that happens to be empty.
+
+450
+00:44:46.330 --> 00:44:51.107
+Mixing those up creates bugs that surface far from the cause.
+
+451
+00:44:51.107 --> 00:45:00.191
+Lab five's docstrings already tell you which to return for each function, so read them as part of the specification.
+
+452
+00:45:00.191 --> 00:45:03.950
+Also look at how list bookings is ordered by id.
+
+453
+00:45:03.950 --> 00:45:13.034
+A select without an order by gives rows in no promised order, and a test that expects an order will eventually fail.
+
+454
+00:45:13.034 --> 00:45:13.980
+Detail three.
+
+455
+00:45:13.980 --> 00:45:17.983
+Update and delete need a where clause, and a row count.
+
+456
+00:45:17.983 --> 00:45:26.860
+An update of bookings, setting status to Cancelled, with no where clause, cancels every booking at all four Pulse studios.
+
+457
+00:45:26.860 --> 00:45:30.935
+Always aim the statement at one row, usually by its key.
+
+458
+00:45:30.935 --> 00:45:35.082
+And after a targeted update, check how many rows changed.
+
+459
+00:45:35.082 --> 00:45:46.943
+Zero means the target did not exist, and your function should say so, which is exactly what the lab's value errors for missing members and bookings are asking for.
+
+460
+00:45:46.943 --> 00:45:47.816
+Detail four.
+
+461
+00:45:47.816 --> 00:45:50.363
+Delete does not always mean delete.
+
+462
+00:45:50.363 --> 00:45:58.076
+When a member cancels a booking, the business meaning is Cancelled, and the Booking state machine says so.
+
+463
+00:45:58.076 --> 00:46:06.735
+The right SQL is an update of the status column, which keeps the history Pulse needs for no-show and billing questions.
+
+464
+00:46:06.735 --> 00:46:15.103
+Real delete statements are for rows that should genuinely cease to exist, and for people and bookings that is rare.
+
+465
+00:46:15.103 --> 00:46:18.894
+Now the most important safety rule in this lecture.
+
+466
+00:46:18.894 --> 00:46:22.461
+Never build SQL by pasting values into a string.
+
+467
+00:46:22.461 --> 00:46:24.468
+Build it with placeholders.
+
+468
+00:46:24.468 --> 00:46:28.184
+Here is the widget from this page, in unsafe mode.
+
+469
+00:46:28.184 --> 00:46:35.987
+The data access layer takes whatever the member typed into the email box and joins it into the statement.
+
+470
+00:46:35.987 --> 00:46:42.082
+A member types an apostrophe, the letters OR, and a condition that is always true.
+
+471
+00:46:42.082 --> 00:46:44.088
+Watch the highlighted text.
+
+472
+00:46:44.088 --> 00:46:48.473
+It was meant to be data, and the database parses it as SQL.
+
+473
+00:46:48.473 --> 00:46:59.026
+The where clause becomes true for every row, and every member comes back, names and emails, which at Pulse means roughly nine thousand people.
+
+474
+00:46:59.026 --> 00:47:00.661
+That is SQL injection.
+
+475
+00:47:00.661 --> 00:47:08.837
+The database cannot tell which part of the string was the programmer's SQL and which part was somebody's text.
+
+476
+00:47:08.837 --> 00:47:19.241
+A comment marker can cut off the rest of the statement, and an attacker can supply a condition that replaces your own where clause entirely.
+
+477
+00:47:19.241 --> 00:47:24.024
+A parameterized query fixes this by structure, not by cleverness.
+
+478
+00:47:24.024 --> 00:47:31.824
+The database parses the statement first, with a placeholder where each value goes, and so fixes its shape.
+
+479
+00:47:31.824 --> 00:47:37.343
+The values arrive afterwards as data and can never be reinterpreted as SQL.
+
+480
+00:47:37.343 --> 00:47:42.493
+So that same attack text is just a strange email that matches nothing.
+
+481
+00:47:42.493 --> 00:47:43.818
+Three more points.
+
+482
+00:47:43.818 --> 00:47:55.297
+Placeholders stand for values, not for table or column names, so if a name must vary, such as a sort column, choose it from a fixed allow-list in your code.
+
+483
+00:47:55.297 --> 00:48:00.080
+Second, the quote that breaks an attack also breaks honest input.
+
+484
+00:48:00.080 --> 00:48:08.468
+A member named O'Neil crashes the unsafe version, so unsafe SQL is a correctness bug before it is a security hole.
+
+485
+00:48:08.468 --> 00:48:18.549
+Third, an ORM binds parameters for ordinary calls, but its raw-SQL escape is as vulnerable as anything else if you paste strings into it.
+
+486
+00:48:18.549 --> 00:48:24.141
+Add validation in the domain and a database account that cannot drop tables.
+
+487
+00:48:24.141 --> 00:48:29.586
+In Lab five, an f-string query costs you points even if every test passes.
+
+488
+00:48:29.586 --> 00:48:31.169
+Where does CRUD live?
+
+489
+00:48:31.169 --> 00:48:36.295
+CRUD methods live in the data access layer, each with one clear job.
+
+490
+00:48:36.295 --> 00:48:38.557
+Create member runs one insert.
+
+491
+00:48:38.557 --> 00:48:40.592
+Get member runs one select.
+
+492
+00:48:40.592 --> 00:48:46.698
+The service layer sits above and holds the use cases, and use cases are not CRUD.
+
+493
+00:48:46.698 --> 00:48:48.884
+Book a class is not a create.
+
+494
+00:48:48.884 --> 00:49:01.548
+It reads the member and the session, counts the seats taken, applies the tier and capacity rules, inserts the booking in the right state, and maybe writes an audit row.
+
+495
+00:49:01.548 --> 00:49:08.332
+The service orchestrates several CRUD calls inside one transaction and applies the policy.
+
+496
+00:49:08.332 --> 00:49:15.041
+The screen talks to the service, never directly to the DAL, so no screen can skip a rule.
+
+497
+00:49:15.041 --> 00:49:18.584
+In a small application the service can be thin.
+
+498
+00:49:18.584 --> 00:49:27.931
+But this separation is what lets you test the rules without a database, and replace the database without touching the rules.
+
+499
+00:49:27.931 --> 00:49:28.370
+Recap.
+
+500
+00:49:28.370 --> 00:49:33.705
+Create, read, update and delete map to insert, select, update and delete.
+
+501
+00:49:33.705 --> 00:49:43.938
+Return the key on create, always aim updates and deletes with a where clause and check the row count, and remember that cancel is an update.
+
+502
+00:49:43.938 --> 00:49:47.885
+Use placeholders for every value to prevent injection.
+
+503
+00:49:47.885 --> 00:49:53.586
+And let the service layer own use cases while the data access layer owns CRUD.
+
+504
+00:49:53.586 --> 00:49:55.821
+Let's put the lecture to work.
+
+505
+00:49:55.821 --> 00:50:01.483
+We follow one request through every layer, then derive the tables behind it.
+
+506
+00:50:01.483 --> 00:50:05.878
+Priya is member two, and her Premium tier allows any class.
+
+507
+00:50:05.878 --> 00:50:11.018
+She taps Book on Tuesday at six in the evening for Cycling at Uptown.
+
+508
+00:50:11.018 --> 00:50:20.479
+The case packet gives an average class capacity of twenty, and for this walkthrough we assume nineteen seats are already taken.
+
+509
+00:50:20.479 --> 00:50:22.937
+The identifiers are illustrative.
+
+510
+00:50:22.937 --> 00:50:25.097
+As we go, track three things.
+
+511
+00:50:25.097 --> 00:50:26.736
+Which layer is acting.
+
+512
+00:50:26.736 --> 00:50:32.398
+What artifact is travelling, a request, an entity, a statement or a summary.
+
+513
+00:50:32.398 --> 00:50:46.552
+And which promise the design is keeping, because by the end you should see that every constraint in the case packet that touches data is met by a specific decision in this flow, not by luck.
+
+514
+00:50:46.552 --> 00:50:47.222
+Step one.
+
+515
+00:50:47.222 --> 00:50:57.271
+The screen builds a BookingRequest, a data transfer object holding member id two and session id forty-one, and sends it to the service.
+
+516
+00:50:57.271 --> 00:50:57.941
+Step two.
+
+517
+00:50:57.941 --> 00:51:05.981
+BookingService book class starts one unit of work and validates the request, both ids must be whole numbers.
+
+518
+00:51:05.981 --> 00:51:09.554
+A request that fails here never reaches storage.
+
+519
+00:51:09.554 --> 00:51:10.373
+Step three.
+
+520
+00:51:10.373 --> 00:51:13.574
+The service asks the DAL for what it needs.
+
+521
+00:51:13.574 --> 00:51:20.869
+A select of id, name and email from members where id equals a placeholder returns a Member entity.
+
+522
+00:51:20.869 --> 00:51:26.155
+A similar select returns the ClassSession, with its capacity of twenty.
+
+523
+00:51:26.155 --> 00:51:28.016
+Notice who is doing what.
+
+524
+00:51:28.016 --> 00:51:30.696
+The service says, get me member two.
+
+525
+00:51:30.696 --> 00:51:32.929
+It never writes the statement.
+
+526
+00:51:32.929 --> 00:51:41.564
+The DAL builds the SQL with a placeholder, binds the value two separately, runs it, and maps the row into an entity.
+
+527
+00:51:41.564 --> 00:51:46.552
+The domain receives an object and has no idea a table was involved.
+
+528
+00:51:46.552 --> 00:51:47.295
+Step four.
+
+529
+00:51:47.295 --> 00:51:59.035
+The service needs to know how many seats are taken, so the DAL runs a count of bookings where the session id matches and the status is Confirmed or CheckedIn.
+
+530
+00:51:59.035 --> 00:52:04.534
+Which statuses hold a seat is a domain rule, and it is worth writing down.
+
+531
+00:52:04.534 --> 00:52:07.061
+The answer comes back as nineteen.
+
+532
+00:52:07.061 --> 00:52:11.593
+Step five happens in the domain, and the DAL is not involved.
+
+533
+00:52:11.593 --> 00:52:15.606
+The service checks that Priya's tier allows the class.
+
+534
+00:52:15.606 --> 00:52:19.099
+Then it compares nineteen with capacity twenty.
+
+535
+00:52:19.099 --> 00:52:26.455
+Seats are available, so the Booking state machine moves Requested to Confirmed on capacity checked.
+
+536
+00:52:26.455 --> 00:52:36.635
+If the count had been twenty, the same event would have taken the other branch, to Waitlisted, and nothing else in the flow would change.
+
+537
+00:52:36.635 --> 00:52:39.087
+That is the payoff of separation.
+
+538
+00:52:39.087 --> 00:52:49.862
+The rule that decides between the two branches lives in one place, readable from the state diagram, and the storage code does not know it exists.
+
+539
+00:52:49.862 --> 00:52:50.511
+Step six.
+
+540
+00:52:50.511 --> 00:52:59.741
+The DAL inserts the booking, member id, session id, status and created time, with all four values bound, and returns the new id.
+
+541
+00:52:59.741 --> 00:53:00.535
+Step seven.
+
+542
+00:53:00.535 --> 00:53:03.203
+The service commits the unit of work.
+
+543
+00:53:03.203 --> 00:53:03.996
+Step eight.
+
+544
+00:53:03.996 --> 00:53:13.875
+The domain builds a BookingSummaryDto with the class title, the studio, the start time and the status Confirmed, and the screen shows it.
+
+545
+00:53:13.875 --> 00:53:16.976
+Two variations are worth reasoning through.
+
+546
+00:53:16.976 --> 00:53:24.403
+If the server crashes after step six but before step seven, the rollback leaves no half-booking behind.
+
+547
+00:53:24.403 --> 00:53:38.393
+And if two members tap Book at the same moment, both seeing nineteen, steps four to seven must run as one isolated transaction, so only one of them is told Confirmed and the other is waitlisted.
+
+548
+00:53:38.393 --> 00:53:44.234
+How the database enforces that isolation depends on the product and its settings.
+
+549
+00:53:44.234 --> 00:53:51.517
+That is a question you take to the database documentation, or to the vendor, rather than assume away.
+
+550
+00:53:51.517 --> 00:53:55.619
+Now the tables behind that flow, using the mapping rules.
+
+551
+00:53:55.619 --> 00:54:04.111
+Members has an id primary key, and its email is unique, so a duplicate registration is refused by the database itself.
+
+552
+00:54:04.111 --> 00:54:07.277
+Studios has an id, and that is all it needs.
+
+553
+00:54:07.277 --> 00:54:16.777
+Class sessions has its own id, a foreign key to studios, because one studio has many sessions, and a foreign key for the instructor.
+
+554
+00:54:16.777 --> 00:54:26.276
+Its booking count is derived, so we compute it with a count instead of storing it, and we never have to keep a stored count correct.
+
+555
+00:54:26.276 --> 00:54:28.507
+Bookings is the junction table.
+
+556
+00:54:28.507 --> 00:54:34.696
+It has two foreign keys, a status constrained to the seven states, and a created time.
+
+557
+00:54:34.696 --> 00:54:41.100
+Deleting a member or a session is restricted, not cascaded, because a booking is history.
+
+558
+00:54:41.100 --> 00:54:51.103
+Membership, Equipment, MaintenanceRecord and PersonalTrainingSession follow the same rules, and deriving them is your Assignment five work.
+
+559
+00:54:51.103 --> 00:54:54.631
+Finally, check the design against the case packet.
+
+560
+00:54:54.631 --> 00:55:06.908
+The requirement that the model add the fifth studio, Northside, without a redesign is met because the studio is a foreign key, so Northside is a new row, not a schema change.
+
+561
+00:55:06.908 --> 00:55:16.503
+No lost bookings during conversion is met by restrict rules and a status column that records a cancelled booking instead of deleting it.
+
+562
+00:55:16.503 --> 00:55:24.476
+The complaint about classes that silently overfill is met by running the count and the insert in one transaction.
+
+563
+00:55:24.476 --> 00:55:34.636
+And for staff, we chose single-table with a role column, accepting that the DAL must check that an instructor id really refers to an instructor.
+
+564
+00:55:34.636 --> 00:55:39.716
+That cost is written down, with the alternative, class-table, beside it.
+
+565
+00:55:39.716 --> 00:55:44.231
+Every requirement that touches data was met by a named decision.
+
+566
+00:55:44.231 --> 00:55:52.345
+For Lab five, begin with connect, init schema, and the member functions, and use placeholders from your first line.
+
+567
+00:55:52.345 --> 00:55:57.236
+Let's close with the mistakes that cost marks and cost projects.
+
+568
+00:55:57.236 --> 00:56:02.357
+The first is writing SQL inside a domain class or a screen handler.
+
+569
+00:56:02.357 --> 00:56:10.841
+Then changing the database means editing business rules, which is the nightmare from the start of this lecture.
+
+570
+00:56:10.841 --> 00:56:16.191
+Keep SQL in the DAL and reach it through an interface the domain owns.
+
+571
+00:56:16.191 --> 00:56:19.707
+The second is building SQL by joining strings.
+
+572
+00:56:19.707 --> 00:56:25.744
+That is the cause of injection and also of crashes on honest names like O'Neil.
+
+573
+00:56:25.744 --> 00:56:31.553
+Use placeholders for every value, and an allow-list when a name has to vary.
+
+574
+00:56:31.553 --> 00:56:39.731
+In Lab five this is a flat deduction from the code quality score, and in real systems it is how data leaks.
+
+575
+00:56:39.731 --> 00:56:45.310
+If you remember one thing from today's mistakes, make it this second one.
+
+576
+00:56:45.310 --> 00:56:53.496
+Third, putting the foreign key on the wrong side of a one-to-many, or storing a list of ids in one column.
+
+577
+00:56:53.496 --> 00:56:59.133
+The key goes on the many side, and a many-to-many needs a junction table.
+
+578
+00:56:59.133 --> 00:57:04.693
+Read each association from the one end and check your column against it.
+
+579
+00:57:04.693 --> 00:57:11.488
+Fourth, holding connections open across slow work, or leaving one open on an error path.
+
+580
+00:57:11.488 --> 00:57:23.843
+Open late, close early, and use a construct that guarantees release, because the failure shows up under load, at the worst moment, on the Saturday morning rush.
+
+581
+00:57:23.843 --> 00:57:27.781
+Neither of these mistakes shows up in a quick demo.
+
+582
+00:57:27.781 --> 00:57:30.484
+Both of them show up in production.
+
+583
+00:57:30.484 --> 00:57:33.110
+That is why they appear on a list.
+
+584
+00:57:33.110 --> 00:57:45.310
+They are the errors that pass casual testing and fail when real traffic arrives, so you have to catch them by design review, with the diagram in front of you.
+
+585
+00:57:45.310 --> 00:57:51.175
+Fifth, returning entities straight to the screen, and treating an ORM as magic.
+
+586
+00:57:51.175 --> 00:57:59.639
+Shape a DTO for each consumer, so a change to an entity does not break a screen and nothing leaks that should not.
+
+587
+00:57:59.639 --> 00:58:07.211
+And look at the SQL your ORM generates, because the abstraction hides the cost but does not remove it.
+
+588
+00:58:07.211 --> 00:58:12.854
+A page that quietly runs forty-one queries is a design defect, not bad luck.
+
+589
+00:58:12.854 --> 00:58:15.155
+All five mistakes share a root.
+
+590
+00:58:15.155 --> 00:58:21.169
+Someone let one layer reach across a boundary because it was convenient that day.
+
+591
+00:58:21.169 --> 00:58:38.690
+The layers, the interfaces, the placeholders and the transaction boundaries are all ways of keeping each concern in its own place, and every shortcut across them borrows against a future change that will come due when you least want it.
+
+592
+00:58:38.690 --> 00:58:40.240
+Let's pull it together.
+
+593
+00:58:40.240 --> 00:58:52.438
+Separation of concerns keeps business rules independent of storage, and the data access layer has five jobs, connect, run commands, map data, handle errors and support transactions.
+
+594
+00:58:52.438 --> 00:58:59.515
+Each domain class gets a persistence class, and entities, DTOs and table rows are three different shapes.
+
+595
+00:58:59.515 --> 00:59:06.322
+Plain SQL gives control, an ORM saves code at the price of hidden queries and the impedance mismatch.
+
+596
+00:59:06.322 --> 00:59:20.273
+A class diagram becomes tables by rule, foreign keys on the many side, a junction table for many-to-many, one of three strategies for generalization, and cascade only where the part cannot outlive the whole.
+
+597
+00:59:20.273 --> 00:59:25.732
+Open connections late, close them early, and wrap each use case in a transaction.
+
+598
+00:59:25.732 --> 00:59:34.966
+And CRUD becomes insert, select, update and delete, where delete often means a status update, and every value goes through a placeholder.
+
+599
+00:59:34.966 --> 00:59:44.161
+Next time is lecture twelve A, the human-computer interaction layer, covering interface principles, navigation, and input and output.
+
+600
+00:59:44.161 --> 00:59:46.650
+Today's work feeds straight into it.
+
+601
+00:59:46.650 --> 00:59:56.745
+The DTOs you shaped are what the screens will display and collect, and the validation you placed in the domain is what keeps those screens honest.
+
+602
+00:59:56.745 --> 00:59:59.372
+Two pieces of your own work start now.
+
+603
+00:59:59.372 --> 01:00:07.254
+Lab five, the CRUD and DAL prototype with SQLite, is assigned this week, and its due date is on the week overview.
+
+604
+01:00:07.254 --> 01:00:13.753
+Begin with connect, init schema and the member functions, and use placeholders from the start.
+
+605
+01:00:13.753 --> 01:00:18.869
+Assignment five, Architecture and Data Design, is also assigned this week.
+
+606
+01:00:18.869 --> 01:00:28.342
+Start with Part C, the schema and normalization questions, using the mapping rules from today and your own Assignment four class diagram.
+
+607
+01:00:28.342 --> 01:00:29.586
+See you next time.

@@ -1,0 +1,2491 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.092
+It is Saturday morning at the Harbor studio, and the line at the front desk is out the door.
+
+2
+00:00:07.092 --> 00:00:12.026
+Cycling at nine, yoga at nine fifteen, and then the Wi-Fi drops.
+
+3
+00:00:12.026 --> 00:00:14.030
+Nothing exotic has failed.
+
+4
+00:00:14.030 --> 00:00:22.124
+It is just the kind of Wi-Fi a boutique studio has, the kind nobody built for a business-critical system.
+
+5
+00:00:22.124 --> 00:00:24.128
+The check-in screen spins.
+
+6
+00:00:24.128 --> 00:00:30.450
+A member holds up her phone and says, I booked this last night, it says confirmed.
+
+7
+00:00:30.450 --> 00:00:33.225
+Now the desk associate has a choice.
+
+8
+00:00:33.225 --> 00:00:38.544
+Turn people away, or let them in and hope the paper trail catches up.
+
+9
+00:00:38.544 --> 00:00:48.565
+Which of those is even possible depends on a decision made months earlier, when someone chose where Pulse Fitness data would live.
+
+10
+00:00:48.565 --> 00:00:50.724
+Where is the booking stored?
+
+11
+00:00:50.724 --> 00:00:52.728
+Is there a copy at Harbor?
+
+12
+00:00:52.728 --> 00:00:57.276
+What happens to a check-in recorded while the link is down?
+
+13
+00:00:57.276 --> 00:00:59.666
+Today is about those decisions.
+
+14
+00:00:59.666 --> 00:01:10.073
+We will tour every common way a system keeps its data, from plain files to cloud databases, and learn to choose among them for reasons.
+
+15
+00:01:10.073 --> 00:01:12.000
+This is lecture eleven A.
+
+16
+00:01:12.000 --> 00:01:16.257
+By the end of this lecture you should be able to do five things.
+
+17
+00:01:16.257 --> 00:01:27.233
+One, explain what object persistence is and the three steps of designing the data management layer, and say why business classes should not know how they are stored.
+
+18
+00:01:27.233 --> 00:01:35.813
+Two, compare sequential and random-access files, and spot the five jobs files do: master, lookup, transaction, audit and history.
+
+19
+00:01:35.813 --> 00:01:47.055
+Three, describe relational, object-oriented, object-relational and NoSQL stores, including keys, transactions and the difference between strict and eventual consistency.
+
+20
+00:01:47.055 --> 00:01:54.771
+Four, tell cloud, distributed and fog deployments apart, and say what each means when a studio loses its connection.
+
+21
+00:01:54.771 --> 00:02:01.822
+And five, choose a storage format for a Pulse Fitness data item and defend the choice using six questions.
+
+22
+00:02:01.822 --> 00:02:04.682
+Two things from this week connect directly.
+
+23
+00:02:04.682 --> 00:02:15.724
+Lab five builds a small data access layer on a relational database, and Assignment five asks you to design a relational schema, so today is the reasoning behind both.
+
+24
+00:02:15.724 --> 00:02:17.513
+Start with a simple fact.
+
+25
+00:02:17.513 --> 00:02:24.884
+When a program creates a Booking object, that object lives in random-access memory, usually called RAM.
+
+26
+00:02:24.884 --> 00:02:26.029
+RAM is volatile.
+
+27
+00:02:26.029 --> 00:02:31.682
+Close the app, crash the process or lose power, and every object in it is gone.
+
+28
+00:02:31.682 --> 00:02:35.404
+Think of a whiteboard that wipes itself every night.
+
+29
+00:02:35.404 --> 00:02:42.417
+Non-volatile storage is the notebook beside it: files on disk, a database server, a cloud service.
+
+30
+00:02:42.417 --> 00:02:55.369
+Object persistence is the work of copying an object's state, its attribute values, from the whiteboard into the notebook, and later rebuilding the object from what was written down.
+
+31
+00:02:55.369 --> 00:02:57.588
+Not every object deserves that.
+
+32
+00:02:57.588 --> 00:03:05.245
+A booking, a member and a maintenance record must persist, because the business would be lost without them.
+
+33
+00:03:05.245 --> 00:03:10.683
+The row a front desk associate has highlighted on screen right now does not.
+
+34
+00:03:10.683 --> 00:03:16.337
+Persistence is therefore the first design question for any class in your model.
+
+35
+00:03:16.337 --> 00:03:20.487
+Does this object need to outlive the program that made it?
+
+36
+00:03:20.487 --> 00:03:26.069
+If yes, something has to store it, and that something is the subject of today.
+
+37
+00:03:26.069 --> 00:03:29.000
+The data management layer has two halves.
+
+38
+00:03:29.000 --> 00:03:36.935
+The storage itself, and the data access and manipulation classes that the rest of the program uses to reach it.
+
+39
+00:03:36.935 --> 00:03:39.151
+Designing it takes three steps.
+
+40
+00:03:39.151 --> 00:03:41.510
+First, select the storage format.
+
+41
+00:03:41.510 --> 00:03:45.370
+Second, map the problem domain classes to that format.
+
+42
+00:03:45.370 --> 00:03:48.086
+Third, design the data access classes.
+
+43
+00:03:48.086 --> 00:03:49.373
+Today is step one.
+
+44
+00:03:49.373 --> 00:03:52.518
+Lecture eleven B covers steps two and three.
+
+45
+00:03:52.518 --> 00:03:56.307
+Holding the steps together is one rule, independence.
+
+46
+00:03:56.307 --> 00:04:02.741
+The business classes, the ones that model Pulse, should not know what format they live in.
+
+47
+00:04:02.741 --> 00:04:09.675
+Suppose the Booking class builds its own Structured Query Language statements, which we call SQL.
+
+48
+00:04:09.675 --> 00:04:16.323
+Now the day Pulse changes databases, every class with SQL inside has to be opened and edited.
+
+49
+00:04:16.323 --> 00:04:22.113
+If only the data access classes talk to storage, the change happens in one place.
+
+50
+00:04:22.113 --> 00:04:26.759
+Pulse already knows what a system welded to its store feels like.
+
+51
+00:04:26.759 --> 00:04:34.551
+ClassSpot is shutting down its small business tier, and everything built tightly around it has to be rebuilt.
+
+52
+00:04:34.551 --> 00:04:38.483
+Design so that your own storage choice can be replaced.
+
+53
+00:04:38.483 --> 00:04:42.289
+Three words get mixed up, so let me pin them down.
+
+54
+00:04:42.289 --> 00:04:49.443
+A file is an organized list of records kept for one kind of processing, like a file of orders.
+
+55
+00:04:49.443 --> 00:04:56.142
+A database is a collection of related data organized so that many programs can share it.
+
+56
+00:04:56.142 --> 00:05:03.068
+And a database management system, or DBMS, is the software that creates and runs databases.
+
+57
+00:05:03.068 --> 00:05:06.265
+That last one is the important difference.
+
+58
+00:05:06.265 --> 00:05:19.814
+A DBMS stores the data, answers questions about it, controls who can see and change it, lets several people work at once without trampling each other, and recovers after a crash.
+
+59
+00:05:19.814 --> 00:05:22.097
+A bare file does none of that.
+
+60
+00:05:22.097 --> 00:05:27.806
+Your program has to do every one of those jobs itself, and does them badly.
+
+61
+00:05:27.806 --> 00:05:35.722
+This is why a business of Pulse's size usually starts with files and spreadsheets and ends up on a DBMS.
+
+62
+00:05:35.722 --> 00:05:43.790
+There are small DBMS products meant for one person, and enterprise products meant for whole organizations.
+
+63
+00:05:43.790 --> 00:05:46.759
+The ideas we cover today apply to both.
+
+64
+00:05:46.759 --> 00:05:51.436
+Now we start a whiteboard that grows for the rest of the lecture.
+
+65
+00:05:51.436 --> 00:05:54.747
+What does Pulse Fitness actually need to keep?
+
+66
+00:05:54.747 --> 00:05:56.906
+Members and their memberships.
+
+67
+00:05:56.906 --> 00:06:05.685
+Class sessions, and the bookings made against them, whose status moves through the Booking state machine you already know.
+
+68
+00:06:05.685 --> 00:06:06.981
+Studios and staff.
+
+69
+00:06:06.981 --> 00:06:09.427
+Equipment and maintenance records.
+
+70
+00:06:09.427 --> 00:06:10.147
+Check-ins.
+
+71
+00:06:10.147 --> 00:06:12.378
+A record of every cancellation.
+
+72
+00:06:12.378 --> 00:06:24.684
+And two pieces that are not really business records: the class schedule shown on the app home screen, and a queue of check-ins held at the front desk when the Wi-Fi drops.
+
+73
+00:06:24.684 --> 00:06:25.979
+Look at that list.
+
+74
+00:06:25.979 --> 00:06:29.289
+Members are related records with strict rules.
+
+75
+00:06:29.289 --> 00:06:32.384
+The schedule is a copy that can be rebuilt.
+
+76
+00:06:32.384 --> 00:06:35.622
+The cancellation record must never be edited.
+
+77
+00:06:35.622 --> 00:06:39.436
+The queue has to work even when the network does not.
+
+78
+00:06:39.436 --> 00:06:46.417
+Each has a different shape, a different tolerance for mistakes and a different way of being read.
+
+79
+00:06:46.417 --> 00:06:54.621
+That is the whole reason more than one storage format exists, and the whole reason this lecture is about choosing.
+
+80
+00:06:54.621 --> 00:06:55.424
+Quick recap.
+
+81
+00:06:55.424 --> 00:07:01.049
+Persistence means saving object state from volatile memory to storage that survives.
+
+82
+00:07:01.049 --> 00:07:09.150
+The data management layer is designed in three steps: select the format, map the classes, design the data access classes.
+
+83
+00:07:09.150 --> 00:07:15.310
+And the business classes stay independent of the format, so storage can change in one place.
+
+84
+00:07:15.310 --> 00:07:23.813
+Let's begin with the oldest storage format there is, the file, and the two ways of reaching a record in one.
+
+85
+00:07:23.813 --> 00:07:31.134
+A sequential-access file is read or written from the front to the back, like a cassette tape.
+
+86
+00:07:31.134 --> 00:07:40.345
+Records can be any length, which is convenient, and the file can be unordered, in arrival order, or ordered by a key.
+
+87
+00:07:40.345 --> 00:07:45.541
+When a job needs every record anyway, a sequential file is superb.
+
+88
+00:07:45.541 --> 00:07:53.099
+A nightly report that prints every booking streams through the data once, with no wasted effort.
+
+89
+00:07:53.099 --> 00:07:57.035
+But ask it to find one record and it becomes slow.
+
+90
+00:07:57.035 --> 00:08:02.310
+The program has to read everything in front of the record it wants.
+
+91
+00:08:02.310 --> 00:08:12.308
+In an unsorted file of ten thousand booking records, finding a random one means reading about five thousand of them on average.
+
+92
+00:08:12.308 --> 00:08:23.172
+If the file is sorted by key, you can at least stop as soon as you pass the place the record should be, but you still read from the start.
+
+93
+00:08:23.172 --> 00:08:27.829
+A random-access file solves that by letting the program jump.
+
+94
+00:08:27.829 --> 00:08:32.180
+The usual trick is that every record has the same length.
+
+95
+00:08:32.180 --> 00:08:37.752
+Suppose, as an illustration, every booking record takes sixty-four bytes.
+
+96
+00:08:37.752 --> 00:08:42.104
+Then booking number six does not need to be searched for.
+
+97
+00:08:42.104 --> 00:08:48.287
+It starts at byte six minus one, times sixty-four, which is three hundred twenty.
+
+98
+00:08:48.287 --> 00:08:53.172
+The program moves there, reads sixty-four bytes, and it is done.
+
+99
+00:08:53.172 --> 00:08:56.531
+In Python that is a seek followed by a read.
+
+100
+00:08:56.531 --> 00:09:01.722
+Updating works the same way, you overwrite that one record in place.
+
+101
+00:09:01.722 --> 00:09:02.714
+Two cautions.
+
+102
+00:09:02.714 --> 00:09:08.821
+Random access does not forbid reading in order, it just adds the option to jump.
+
+103
+00:09:08.821 --> 00:09:10.958
+And fixed length has a cost.
+
+104
+00:09:10.958 --> 00:09:16.760
+Short values waste space, and adding a field means rewriting the whole file.
+
+105
+00:09:16.760 --> 00:09:26.454
+When you want to find a record by its key instead of its number, you keep a second file, an index, that maps keys to positions.
+
+106
+00:09:26.454 --> 00:09:31.034
+That index is the first step on the road to a real database.
+
+107
+00:09:31.034 --> 00:09:36.969
+Files are simple, fast for the jobs they suit and available in every language.
+
+108
+00:09:36.969 --> 00:09:40.470
+They also leave almost everything else to you.
+
+109
+00:09:40.470 --> 00:09:46.328
+There is no query language, so every question is a program you have to write.
+
+110
+00:09:46.328 --> 00:09:50.133
+The same fact tends to be stored in several files.
+
+111
+00:09:50.133 --> 00:09:58.655
+A member's address sits in the sign-up file and again in the billing file, and sooner or later the two disagree.
+
+112
+00:09:58.655 --> 00:10:04.285
+There is no locking, so two programs writing at once can corrupt the file.
+
+113
+00:10:04.285 --> 00:10:08.851
+Nothing checks that a booking refers to a member who exists.
+
+114
+00:10:08.851 --> 00:10:14.862
+And apart from what the operating system gives you, there is no access control.
+
+115
+00:10:14.862 --> 00:10:18.210
+Pulse is living a version of this right now.
+
+116
+00:10:18.210 --> 00:10:25.590
+Equipment condition is a paper binder plus a spreadsheet that someone updates when they remember.
+
+117
+00:10:25.590 --> 00:10:29.395
+Member details are typed into two systems by hand.
+
+118
+00:10:29.395 --> 00:10:32.438
+None of that is a failure of the people.
+
+119
+00:10:32.438 --> 00:10:38.069
+It is what happens when data lives in places that cannot enforce anything.
+
+120
+00:10:38.069 --> 00:10:42.794
+Now to five jobs that data plays in nearly every business system.
+
+121
+00:10:42.794 --> 00:10:53.336
+The names come from file-based systems, but the roles survive when the data moves into a database, where each becomes a table or group of tables.
+
+122
+00:10:53.336 --> 00:10:55.008
+First, the master file.
+
+123
+00:10:55.008 --> 00:10:58.934
+It holds the core, long-lived records of the business.
+
+124
+00:10:58.934 --> 00:11:06.422
+At Pulse that is the members file, one record per member, kept for as long as the person is a customer.
+
+125
+00:11:06.422 --> 00:11:08.167
+Second, the lookup file.
+
+126
+00:11:08.167 --> 00:11:13.547
+It holds fixed values used to validate and display, and it rarely changes.
+
+127
+00:11:13.547 --> 00:11:22.343
+The list of class types, the four studios, and the seven valid statuses of the Booking state machine are all lookup data.
+
+128
+00:11:22.343 --> 00:11:33.030
+When the app checks that a status is one of Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled or NoShow, it is consulting a lookup.
+
+129
+00:11:33.030 --> 00:11:38.483
+These are small, read everywhere, and a mistake in them spreads everywhere.
+
+130
+00:11:38.483 --> 00:11:40.575
+Third, the transaction file.
+
+131
+00:11:40.575 --> 00:11:50.735
+It holds changes waiting to be applied to a master, and it may be thrown away afterward or kept in case someone needs the changes again.
+
+132
+00:11:50.735 --> 00:11:54.694
+Picture the day's sign-ups, plan changes and freezes.
+
+133
+00:11:54.694 --> 00:11:57.234
+Here is the classic way to use it.
+
+134
+00:11:57.234 --> 00:12:04.182
+At night the old master file and the sorted transaction file are read side by side, in order.
+
+135
+00:12:04.182 --> 00:12:08.963
+Member one thousand one has no transaction, so is copied across.
+
+136
+00:12:08.963 --> 00:12:15.163
+Member one thousand two has an upgrade to Premium, so the new master shows Premium.
+
+137
+00:12:15.163 --> 00:12:20.467
+Member one thousand three has a freeze, so the new master shows Frozen.
+
+138
+00:12:20.467 --> 00:12:26.892
+Because both files are read straight through, sequential access is exactly right here.
+
+139
+00:12:26.892 --> 00:12:28.461
+Notice a naming trap.
+
+140
+00:12:28.461 --> 00:12:32.122
+A transaction file is a list of changes to apply.
+
+141
+00:12:32.122 --> 00:12:39.742
+A database transaction, which we meet shortly, is a group of operations that succeed or fail together.
+
+142
+00:12:39.742 --> 00:12:42.207
+They share a word, not a meaning.
+
+143
+00:12:42.207 --> 00:12:43.918
+Fourth, the audit file.
+
+144
+00:12:43.918 --> 00:12:51.805
+It records data that has changed over time: who changed what, when, and often the values before and after.
+
+145
+00:12:51.805 --> 00:12:59.543
+Its value is that the record exists, cannot be quietly rewritten, and can be searched when someone asks.
+
+146
+00:12:59.543 --> 00:13:04.008
+At Pulse the natural example is a log of every cancellation.
+
+147
+00:13:04.008 --> 00:13:08.547
+Member, booking, time, and which screen the change came from.
+
+148
+00:13:08.547 --> 00:13:13.978
+When a member says, I never cancelled that, the audit file is the answer.
+
+149
+00:13:13.978 --> 00:13:17.550
+Fifth, the history file, also called an archive.
+
+150
+00:13:17.550 --> 00:13:29.008
+It holds past records the daily system no longer needs but the business is not ready to throw away, such as completed bookings older than a chosen period.
+
+151
+00:13:29.008 --> 00:13:30.794
+How long is that period?
+
+152
+00:13:30.794 --> 00:13:32.952
+The case packet does not say.
+
+153
+00:13:32.952 --> 00:13:41.508
+It is a business decision, so treat any number as an assumption until the studio managers and the bookkeeper agree.
+
+154
+00:13:41.508 --> 00:13:46.345
+Moving old rows out also keeps the working tables small and fast.
+
+155
+00:13:46.345 --> 00:13:46.740
+Recap.
+
+156
+00:13:46.740 --> 00:13:50.365
+Sequential files are read in order and suit batch work.
+
+157
+00:13:50.365 --> 00:13:56.362
+Random-access files jump straight to a record, usually because records have a fixed length.
+
+158
+00:13:56.362 --> 00:14:04.138
+And data plays five roles in any system: master, lookup, transaction, audit and history, whatever technology holds it.
+
+159
+00:14:04.138 --> 00:14:05.460
+Now the workhorse.
+
+160
+00:14:05.460 --> 00:14:08.472
+A relational database is a set of tables.
+
+161
+00:14:08.472 --> 00:14:13.907
+Each table has rows, which are records, and columns, which are attributes.
+
+162
+00:14:13.907 --> 00:14:19.783
+Each table has a primary key, a column whose value identifies each row uniquely.
+
+163
+00:14:19.783 --> 00:14:25.586
+One table links to another by storing the other's primary key as a foreign key.
+
+164
+00:14:25.586 --> 00:14:32.931
+Pulse's bookings table stores a member id, and that member id must match a row in the members table.
+
+165
+00:14:32.931 --> 00:14:34.620
+The DBMS enforces that.
+
+166
+00:14:34.620 --> 00:14:49.898
+This guarantee is called referential integrity, and it means you cannot create a booking for a member who does not exist, and you cannot delete a member who still has bookings without dealing with them first.
+
+167
+00:14:49.898 --> 00:14:55.260
+The language for working with all this is Structured Query Language, SQL.
+
+168
+00:14:55.260 --> 00:14:57.831
+It is declarative and set-oriented.
+
+169
+00:14:57.831 --> 00:15:01.430
+You do not write a loop that visits each booking.
+
+170
+00:15:01.430 --> 00:15:10.759
+You describe the set of rows you want, such as confirmed bookings grouped by studio, and the database decides how to find them.
+
+171
+00:15:10.759 --> 00:15:15.023
+Here is a slice of the Pulse system in relational form.
+
+172
+00:15:15.023 --> 00:15:18.667
+Members, studios, class sessions, and bookings.
+
+173
+00:15:18.667 --> 00:15:22.000
+One studio has zero or many class sessions.
+
+174
+00:15:22.000 --> 00:15:24.869
+One member has zero or many bookings.
+
+175
+00:15:24.869 --> 00:15:28.668
+One class session also has zero or many bookings.
+
+176
+00:15:28.668 --> 00:15:31.226
+But look at the shape underneath.
+
+177
+00:15:31.226 --> 00:15:37.351
+One member books many class sessions, and one class session holds many members.
+
+178
+00:15:37.351 --> 00:15:42.778
+A single column cannot hold many, so the link gets a table of its own.
+
+179
+00:15:42.778 --> 00:15:46.654
+That is a junction table, and here it is bookings.
+
+180
+00:15:46.654 --> 00:15:49.058
+It does more than link, though.
+
+181
+00:15:49.058 --> 00:15:58.129
+It carries facts of its own: the status, moving through the Booking state machine, and the time the booking was made.
+
+182
+00:15:58.129 --> 00:16:06.114
+When you build your schema for Assignment five, this is the question to ask about every pair of tables.
+
+183
+00:16:06.114 --> 00:16:20.690
+Is the relationship one to many, in which case a foreign key on the many side is enough, or many to many, in which case you need a junction table, and what facts belong to the link itself?
+
+184
+00:16:20.690 --> 00:16:25.048
+Now the idea that makes a database more than a clever file.
+
+185
+00:16:25.048 --> 00:16:29.111
+Consider a member cancelling a booking in a full class.
+
+186
+00:16:29.111 --> 00:16:30.810
+Two things must happen.
+
+187
+00:16:30.810 --> 00:16:37.090
+Her booking becomes Cancelled, and the next member on the waitlist becomes Confirmed.
+
+188
+00:16:37.090 --> 00:16:42.408
+Suppose the server crashes after the first change and before the second.
+
+189
+00:16:42.408 --> 00:16:47.801
+The class has an empty seat, a member is still waiting, and nobody knows.
+
+190
+00:16:47.801 --> 00:16:51.643
+The fix is to treat both changes as one transaction.
+
+191
+00:16:51.643 --> 00:16:55.632
+Either every change in the group is saved, or none is.
+
+192
+00:16:55.632 --> 00:17:08.264
+In Python's sqlite3 module you wrap the two statements in a with block on the connection, and the library commits if the block finishes and rolls back if an error escapes.
+
+193
+00:17:08.264 --> 00:17:11.884
+Whatever the language, the principle is the same.
+
+194
+00:17:11.884 --> 00:17:19.862
+Group the changes that belong together, so that the database can never show the world a half-finished state.
+
+195
+00:17:19.862 --> 00:17:24.484
+Transactions come with four promises, known by the acronym ACID.
+
+196
+00:17:24.484 --> 00:17:27.733
+Atomicity: all the changes happen or none do.
+
+197
+00:17:27.733 --> 00:17:39.938
+Consistency: the database moves from one valid state to another, so rules such as the allowed status values, a unique email and valid foreign keys hold before and after.
+
+198
+00:17:39.938 --> 00:17:46.581
+Isolation: transactions running at the same time do not see each other's half-finished work.
+
+199
+00:17:46.581 --> 00:17:51.997
+Picture two members tapping Book on the last seat of the Riverside six a.m.
+
+200
+00:17:51.997 --> 00:17:54.453
+cycling class at the same instant.
+
+201
+00:17:54.453 --> 00:17:59.002
+Without isolation both can read one seat left and both book it.
+
+202
+00:17:59.002 --> 00:18:05.718
+With isolation they are handled as if one after the other, so the second sees the class full.
+
+203
+00:18:05.718 --> 00:18:10.340
+How that is done depends on the product and its isolation level.
+
+204
+00:18:10.340 --> 00:18:15.251
+A common tool is to lock the class row while checking and inserting.
+
+205
+00:18:15.251 --> 00:18:21.822
+And durability: once the database says committed, the work survives a crash or a power cut.
+
+206
+00:18:21.822 --> 00:18:27.310
+Those four, together, are why business records live in relational databases.
+
+207
+00:18:27.310 --> 00:18:33.749
+A design that stores the same fact in two places will eventually disagree with itself.
+
+208
+00:18:33.749 --> 00:18:43.033
+Normalization is the discipline of arranging columns so each fact lives once, and for Assignment five you need three levels.
+
+209
+00:18:43.033 --> 00:18:46.701
+First normal form says each cell holds one value.
+
+210
+00:18:46.701 --> 00:18:53.739
+A member row with two phone numbers in one cell breaks it, so phones get a table of their own.
+
+211
+00:18:53.739 --> 00:18:58.980
+Second normal form says every non-key column depends on the whole key.
+
+212
+00:18:58.980 --> 00:19:04.744
+Imagine bookings with a key of member and session, plus a member name column.
+
+213
+00:19:04.744 --> 00:19:09.386
+The name depends only on the member, so it belongs in members.
+
+214
+00:19:09.386 --> 00:19:15.001
+Third normal form says no non-key column depends on another non-key column.
+
+215
+00:19:15.001 --> 00:19:24.510
+A class sessions table holding the studio address depends on the studio, not on the session, so the address belongs in studios.
+
+216
+00:19:24.510 --> 00:19:29.451
+For your assignment, pick a table from your own schema, not these.
+
+217
+00:19:29.451 --> 00:19:36.414
+What is being tested is whether you can see which fact is stored more than once, and say why.
+
+218
+00:19:36.414 --> 00:19:41.111
+A word about Lab five, because it uses everything in this segment.
+
+219
+00:19:41.111 --> 00:19:50.720
+The lab builds a small data access layer on SQLite, a relational engine that runs inside your program and keeps a database in one file.
+
+220
+00:19:50.720 --> 00:19:55.204
+It uses two tables from this very schema, members and bookings.
+
+221
+00:19:55.204 --> 00:19:57.339
+There is a trap worth knowing.
+
+222
+00:19:57.339 --> 00:20:07.446
+SQLite reads foreign key declarations but does not enforce them unless every connection runs the pragma command that switches foreign keys on.
+
+223
+00:20:07.446 --> 00:20:11.787
+So the lab asks your layer to enforce a business rule itself.
+
+224
+00:20:11.787 --> 00:20:15.346
+A member who still has bookings cannot be deleted.
+
+225
+00:20:15.346 --> 00:20:21.681
+The write-up asks you to explain why refusing is better than quietly deleting everything.
+
+226
+00:20:21.681 --> 00:20:25.097
+Think about what disappears with those bookings.
+
+227
+00:20:25.097 --> 00:20:26.236
+Billing history.
+
+228
+00:20:26.236 --> 00:20:27.375
+No-show records.
+
+229
+00:20:27.375 --> 00:20:29.154
+Evidence of who attended.
+
+230
+00:20:29.154 --> 00:20:31.005
+The rule is not fussiness.
+
+231
+00:20:31.005 --> 00:20:36.414
+It is how the data layer protects the business from its own tidy-up scripts.
+
+232
+00:20:36.414 --> 00:20:36.765
+Recap.
+
+233
+00:20:36.765 --> 00:20:41.151
+Relational databases link tables by keys and enforce referential integrity.
+
+234
+00:20:41.151 --> 00:20:47.351
+Transactions group changes under the four ACID promises, atomicity, consistency, isolation and durability.
+
+235
+00:20:47.351 --> 00:20:52.966
+And normalization keeps each fact in exactly one place, so the data cannot disagree with itself.
+
+236
+00:20:52.966 --> 00:20:55.112
+Pause the video and try this.
+
+237
+00:20:55.112 --> 00:20:57.481
+Four things went wrong at Pulse.
+
+238
+00:20:57.481 --> 00:21:04.514
+One, the server crashed after a cancellation was saved but before the next member was promoted.
+
+239
+00:21:04.514 --> 00:21:09.029
+Two, two members both saw one seat left and both received it.
+
+240
+00:21:09.029 --> 00:21:14.730
+Three, a booking was confirmed and acknowledged, then lost after a power cut.
+
+241
+00:21:14.730 --> 00:21:18.283
+Four, a booking was saved with the status Maybe.
+
+242
+00:21:18.283 --> 00:21:23.465
+Match each failure to the ACID property that should have prevented it.
+
+243
+00:21:23.465 --> 00:21:25.241
+You have ninety seconds.
+
+244
+00:22:55.241 --> 00:22:57.543
+Here is how that comes apart.
+
+245
+00:22:57.543 --> 00:22:59.527
+Failure one is atomicity.
+
+246
+00:22:59.527 --> 00:23:06.671
+The cancellation and the promotion were meant to be a single unit, and a crash split them.
+
+247
+00:23:06.671 --> 00:23:08.655
+Failure two is isolation.
+
+248
+00:23:08.655 --> 00:23:20.958
+Both members read the same state because their transactions overlapped, so the fix is to make the check and the insert behave as if they ran one at a time.
+
+249
+00:23:20.958 --> 00:23:23.180
+Failure three is durability.
+
+250
+00:23:23.180 --> 00:23:34.292
+Once the database has said committed, a power cut must not erase the work, and that is why a DBMS writes to a log on disk before it answers.
+
+251
+00:23:34.292 --> 00:23:36.514
+Failure four is consistency.
+
+252
+00:23:36.514 --> 00:23:43.896
+A rule said a status must be one of seven values, and the database should have refused Maybe.
+
+253
+00:23:43.896 --> 00:23:51.595
+If you matched two of these by looking for the word, a good habit is to ask a different question.
+
+254
+00:23:51.595 --> 00:23:55.087
+What would the member or the front desk see?
+
+255
+00:23:55.087 --> 00:24:00.325
+Half a change, a double seat, a lost booking, or a nonsense value.
+
+256
+00:24:00.325 --> 00:24:03.103
+Each symptom points at one promise.
+
+257
+00:24:03.103 --> 00:24:05.252
+Relational databases store rows.
+
+258
+00:24:05.252 --> 00:24:10.758
+An object-oriented database management system, or OODBMS, stores objects directly.
+
+259
+00:24:10.758 --> 00:24:16.264
+Every class has an extent, which is the set of all stored instances of that class.
+
+260
+00:24:16.264 --> 00:24:19.487
+The extent is roughly the equivalent of a table.
+
+261
+00:24:19.487 --> 00:24:27.477
+The system gives each object an identifier, the object identifier or OID, that never changes however its values change.
+
+262
+00:24:27.477 --> 00:24:38.623
+Inheritance, references between objects and nested structures are supported natively, so a program can store a whole graph of linked objects and fetch it back intact.
+
+263
+00:24:38.623 --> 00:24:41.174
+ObjectDB and ObjectStore are examples.
+
+264
+00:24:41.174 --> 00:24:43.591
+Why isn't everything built this way?
+
+265
+00:24:43.591 --> 00:24:47.620
+Most of these products are tied to one programming language.
+
+266
+00:24:47.620 --> 00:24:52.857
+Their reporting tools are thin, because the world's reporting tools speak SQL.
+
+267
+00:24:52.857 --> 00:24:55.207
+And skilled staff are hard to find.
+
+268
+00:24:55.207 --> 00:25:00.713
+They live in niches with complex data, such as engineering designs and multimedia.
+
+269
+00:25:00.713 --> 00:25:07.226
+For Pulse, whose people know SQL and whose managers want reports, an OODBMS would be a hard sell.
+
+270
+00:25:07.226 --> 00:25:14.276
+In short, an OODBMS removes the translation step, and pays for that with portability, tooling and people.
+
+271
+00:25:14.276 --> 00:25:19.548
+Between the two worlds sits the object-relational database management system.
+
+272
+00:25:19.548 --> 00:25:24.957
+It is a relational DBMS with extensions that make richer values fit in a table.
+
+273
+00:25:24.957 --> 00:25:37.899
+User-defined types, arrays, composite values, in some products table inheritance, and in many, columns that hold JavaScript Object Notation, or JSON, which is a text format for nested data.
+
+274
+00:25:37.899 --> 00:25:42.281
+You keep SQL, the permissions model and the concurrency control.
+
+275
+00:25:42.281 --> 00:25:45.362
+You gain somewhere to put object-shaped data.
+
+276
+00:25:45.362 --> 00:25:47.827
+PostgreSQL is a widely used example.
+
+277
+00:25:47.827 --> 00:25:49.128
+Do not oversell it.
+
+278
+00:25:49.128 --> 00:25:55.359
+The data is still in tables, so the gap between objects and tables is reduced, not removed.
+
+279
+00:25:55.359 --> 00:25:58.988
+For Pulse the practical meaning is modest and useful.
+
+280
+00:25:58.988 --> 00:26:08.026
+If class-type notes vary by class, a JSON column on a relational table may be enough, without bringing in a second kind of database.
+
+281
+00:26:08.026 --> 00:26:11.929
+Ask what the extra feature buys before you add a product.
+
+282
+00:26:11.929 --> 00:26:14.120
+Also notice what stays the same.
+
+283
+00:26:14.120 --> 00:26:23.090
+Constraints, transactions and joins all still work, which is why teams already running a relational database like these extensions.
+
+284
+00:26:23.090 --> 00:26:30.828
+Many well-known relational products now carry some object features, so the line between the two groups is blurry.
+
+285
+00:26:30.828 --> 00:26:36.192
+The friction between objects and tables has a name, the impedance mismatch.
+
+286
+00:26:36.192 --> 00:26:38.910
+Look at where the two models disagree.
+
+287
+00:26:38.910 --> 00:26:40.054
+Objects inherit.
+
+288
+00:26:40.054 --> 00:26:50.354
+Instructor and PersonalTrainer are both StaffMember, and a table has no is-a relationship, so you must decide how a hierarchy turns into tables.
+
+289
+00:26:50.354 --> 00:26:55.575
+One table with a type column, a table per subclass, or a table per class.
+
+290
+00:26:55.575 --> 00:26:58.436
+Objects hold references and collections.
+
+291
+00:26:58.436 --> 00:27:05.946
+A Member holds a list of Bookings, while a table stores the link as a foreign key in the other direction.
+
+292
+00:27:05.946 --> 00:27:12.812
+Objects have an identity in memory whatever their values, and rows are identified by key values.
+
+293
+00:27:12.812 --> 00:27:19.249
+And navigating from a member to her bookings is a pointer hop in memory but a join in SQL.
+
+294
+00:27:19.249 --> 00:27:29.549
+This is the price of the relational model's strengths, and tools called object-relational mappers reduce the work without removing the mismatch.
+
+295
+00:27:29.549 --> 00:27:31.981
+Here is a concrete cost for Pulse.
+
+296
+00:27:31.981 --> 00:27:41.779
+If bookings lived as objects inside an OODBMS, the no-show rate by membership tier would mean writing a program that walks every booking.
+
+297
+00:27:41.779 --> 00:27:45.284
+In the relational design it is one grouped query.
+
+298
+00:27:45.284 --> 00:27:48.789
+How to map the Pulse classes is Lecture eleven B.
+
+299
+00:27:48.789 --> 00:27:55.655
+One correction before we move on: MongoDB, which comes next, is not an object-oriented database.
+
+300
+00:27:55.655 --> 00:27:56.012
+Recap.
+
+301
+00:27:56.012 --> 00:28:02.679
+An object-oriented database stores objects directly, with extents and identifiers, usually tied to one language.
+
+302
+00:28:02.679 --> 00:28:06.370
+An object-relational database is relational with richer types.
+
+303
+00:28:06.370 --> 00:28:12.621
+And the impedance mismatch is the friction between objects and tables, which mapping work has to resolve.
+
+304
+00:28:12.621 --> 00:28:17.722
+The next family is NoSQL, and the name causes most of the confusion.
+
+305
+00:28:17.722 --> 00:28:19.522
+Read it as not only SQL.
+
+306
+00:28:19.522 --> 00:28:30.699
+These stores appeared to cope with very large amounts of data spread across many machines, and with data whose shape does not fit neatly into tables.
+
+307
+00:28:30.699 --> 00:28:40.225
+Typical traits are flexible or missing schemas, growing by adding machines, and in many designs a relaxed model of consistency.
+
+308
+00:28:40.225 --> 00:28:42.776
+Notice the words typical and many.
+
+309
+00:28:42.776 --> 00:28:46.976
+Some NoSQL products offer query languages very like SQL.
+
+310
+00:28:46.976 --> 00:28:50.502
+Some offer transactions across several records.
+
+311
+00:28:50.502 --> 00:28:54.027
+And there is no rule that says they are faster.
+
+312
+00:28:54.027 --> 00:29:00.704
+The label hides a lot of variety, so the useful way to learn the family is by data model.
+
+313
+00:29:00.704 --> 00:29:06.780
+Five of them matter today: key-value, document, graph, time-series and in-memory.
+
+314
+00:29:06.780 --> 00:29:09.555
+For each, ask the same two questions.
+
+315
+00:29:09.555 --> 00:29:15.931
+What is the shape of the data it is built for, and what does it give up to get there?
+
+316
+00:29:15.931 --> 00:29:19.176
+A key-value store is the simplest model.
+
+317
+00:29:19.176 --> 00:29:26.640
+It holds pairs, a unique key and a value, and the database often treats the value as opaque.
+
+318
+00:29:26.640 --> 00:29:31.588
+You ask for the value by its key, and that is all you can do.
+
+319
+00:29:31.588 --> 00:29:34.914
+That limit is the source of its strength.
+
+320
+00:29:34.914 --> 00:29:42.378
+With only one way in, the store can be extremely fast and can be spread across many servers.
+
+321
+00:29:42.378 --> 00:29:45.542
+Redis and Amazon DynamoDB are examples.
+
+322
+00:29:45.542 --> 00:29:53.492
+At Pulse, a lookup from member id to a cached profile, or a login session, has exactly that shape.
+
+323
+00:29:53.492 --> 00:29:58.116
+What it cannot do is answer a question across the values.
+
+324
+00:29:58.116 --> 00:30:07.689
+Every member who joined in March has no key to ask for, so that question becomes your own program scanning everything.
+
+325
+00:30:07.689 --> 00:30:17.586
+A key-value store is a fine tool when you always know the key, and a poor one when you only know what you are looking for.
+
+326
+00:30:17.586 --> 00:30:23.667
+A document database stores self-contained documents, usually JSON-like, in collections.
+
+327
+00:30:23.667 --> 00:30:31.634
+Different documents in the same collection can carry different fields, which is why the schema is called flexible.
+
+328
+00:30:31.634 --> 00:30:34.080
+MongoDB and Couchbase are examples.
+
+329
+00:30:34.080 --> 00:30:36.037
+MongoDB is a document store.
+
+330
+00:30:36.037 --> 00:30:40.719
+It is not an object-oriented database, whatever you may have heard.
+
+331
+00:30:40.719 --> 00:30:44.004
+Picture one class session as a single document.
+
+332
+00:30:44.004 --> 00:30:49.386
+Its topic, its capacity, its studio, and a list of bookings nested inside it.
+
+333
+00:30:49.386 --> 00:30:53.789
+The roster for that class comes back in one read, with no join.
+
+334
+00:30:53.789 --> 00:30:55.256
+That is the strength.
+
+335
+00:30:55.256 --> 00:30:56.934
+The cost is duplication.
+
+336
+00:30:56.934 --> 00:31:08.675
+The studio name and the member names are copied into documents, and renaming a studio now means updating every document that carries it, with a risk that one is missed.
+
+337
+00:31:08.675 --> 00:31:13.777
+Documents suit content read and written as a unit, and whose fields vary.
+
+338
+00:31:13.777 --> 00:31:25.448
+The description page for each class type is a good fit, because yoga has a props list, cycling has bike setup notes, and high intensity interval training has circuits.
+
+339
+00:31:25.448 --> 00:31:33.015
+A graph database stores nodes, which are things, edges, which are relationships, and properties on both.
+
+340
+00:31:33.015 --> 00:31:39.127
+Questions are answered by following edges, and the query language is built for that.
+
+341
+00:31:39.127 --> 00:31:44.730
+Neo4j and Amazon Neptune are examples, and Neo4j's language is called Cypher.
+
+342
+00:31:44.730 --> 00:31:46.913
+Pulse does not need one today.
+
+343
+00:31:46.913 --> 00:31:51.424
+The case packet puts social and rewards features out of scope.
+
+344
+00:31:51.424 --> 00:31:58.772
+But as a thought experiment, suppose marketing wanted to suggest classes using who attends with whom.
+
+345
+00:31:58.772 --> 00:32:00.446
+The question is a walk.
+
+346
+00:32:00.446 --> 00:32:08.086
+From this member, to the classes she attends, to the other members in them, to what those members attend.
+
+347
+00:32:08.086 --> 00:32:14.343
+In SQL that is a self-join, and each extra hop is another join, which gets heavy fast.
+
+348
+00:32:14.343 --> 00:32:19.582
+In a graph the links are stored directly, so following them stays cheap.
+
+349
+00:32:19.582 --> 00:32:24.020
+When the relationships are the data, a graph earns its place.
+
+350
+00:32:24.020 --> 00:32:26.276
+When they are not, it does not.
+
+351
+00:32:26.276 --> 00:32:33.817
+A time-series database is built for timestamped data that arrives continuously and is asked about by time range.
+
+352
+00:32:33.817 --> 00:32:38.800
+Averages over the last six hours, the maximum today, the trend this month.
+
+353
+00:32:38.800 --> 00:32:43.110
+It compresses, partitions by time, and expires old data cheaply.
+
+354
+00:32:43.110 --> 00:32:48.497
+InfluxDB is an example, and TimescaleDB adds time-series features to PostgreSQL.
+
+355
+00:32:48.497 --> 00:32:50.719
+Now test whether Pulse needs one.
+
+356
+00:32:50.719 --> 00:33:03.378
+Check-ins run about one hundred eighty a weekday per studio, and two hundred fifty on weekends, which is roughly fourteen hundred a week per studio and about fifty-six hundred across four.
+
+357
+00:33:03.378 --> 00:33:06.475
+That is a trivial load for a relational table.
+
+358
+00:33:06.475 --> 00:33:10.044
+Now imagine, hypothetically, sensors on the machines.
+
+359
+00:33:10.044 --> 00:33:26.204
+If each of about thirty-five machines per studio reported every ten seconds, that is eight thousand six hundred forty readings per machine per day, around three hundred two thousand per studio, and about one point two million a day overall.
+
+360
+00:33:26.204 --> 00:33:30.716
+Those are illustrative assumptions, and the contrast is the lesson.
+
+361
+00:33:30.716 --> 00:33:35.497
+Both are called events, yet they differ by more than a thousand to one.
+
+362
+00:33:35.497 --> 00:33:37.247
+Check-ins stay relational.
+
+363
+00:33:37.247 --> 00:33:40.345
+Sensor streams would earn a time-series store.
+
+364
+00:33:40.345 --> 00:33:46.700
+An in-memory database keeps its working data in RAM, which is far faster than disk.
+
+365
+00:33:46.700 --> 00:33:49.534
+Redis and Apache Ignite are examples.
+
+366
+00:33:49.534 --> 00:33:56.425
+The most common use is a cache, a fast copy of data that permanently lives somewhere else.
+
+367
+00:33:56.425 --> 00:34:01.326
+At Pulse the class schedule on the home screen is a natural fit.
+
+368
+00:34:01.326 --> 00:34:05.538
+Many members read it, and it changes a few times a day.
+
+369
+00:34:05.538 --> 00:34:07.222
+The pattern is simple.
+
+370
+00:34:07.222 --> 00:34:08.983
+The app asks the cache.
+
+371
+00:34:08.983 --> 00:34:17.560
+On a miss, it reads the relational database, stores the answer in the cache with an expiry time, and returns it.
+
+372
+00:34:17.560 --> 00:34:18.555
+Two cautions.
+
+373
+00:34:18.555 --> 00:34:27.055
+A cached copy can be stale, so when a class is cancelled or moved, the entry must be removed or expire quickly.
+
+374
+00:34:27.055 --> 00:34:30.807
+And a cache never decides whether a seat is free.
+
+375
+00:34:30.807 --> 00:34:35.172
+That check happens in the database, inside a transaction.
+
+376
+00:34:35.172 --> 00:34:44.897
+Memory is also volatile, so anything that must persist is stored elsewhere, or the product's persistence option is switched on.
+
+377
+00:34:44.897 --> 00:34:54.426
+Many NoSQL and distributed designs keep copies of data on several machines and accept that the copies may disagree for a short time.
+
+378
+00:34:54.426 --> 00:35:00.707
+Eventual consistency is the promise that if updates stop, all the copies will converge.
+
+379
+00:35:00.707 --> 00:35:03.883
+Until then a read can return an older value.
+
+380
+00:35:03.883 --> 00:35:09.514
+A practical way to see the trade-off, often called the CAP trade-off, is this.
+
+381
+00:35:09.514 --> 00:35:14.062
+When the network between copies is cut, a system must pick one.
+
+382
+00:35:14.062 --> 00:35:21.642
+Refuse some requests so that everything stays consistent, or answer from what it has and reconcile later.
+
+383
+00:35:21.642 --> 00:35:22.870
+Neither is wrong.
+
+384
+00:35:22.870 --> 00:35:27.490
+A bank transfer and the last seat in a class call for the first.
+
+385
+00:35:27.490 --> 00:35:32.110
+A count of how many people liked a post is fine with the second.
+
+386
+00:35:32.110 --> 00:35:34.276
+Do not turn this into slogans.
+
+387
+00:35:34.276 --> 00:35:43.805
+Not all NoSQL lacks transactions, not every relational setup is strictly consistent, and many products let you choose per operation.
+
+388
+00:35:43.805 --> 00:35:46.043
+The honest version is narrower.
+
+389
+00:35:46.043 --> 00:35:58.966
+Strict ACID across many records is the relational default, while eventual consistency buys availability and distance, at the price of a disagreement someone must write a rule for.
+
+390
+00:35:58.966 --> 00:35:59.323
+Recap.
+
+391
+00:35:59.323 --> 00:36:01.704
+NoSQL is a family defined by data model.
+
+392
+00:36:01.704 --> 00:36:12.717
+Key-value stores fetch by key, document stores hold nested JSON-like documents, graphs follow relationships, time-series stores take timestamped streams, and in-memory stores buy speed.
+
+393
+00:36:12.717 --> 00:36:15.931
+Each one gives something up, often strict consistency.
+
+394
+00:36:15.931 --> 00:36:18.254
+Pause the video and try this.
+
+395
+00:36:18.254 --> 00:36:27.624
+Many members open the Pulse app each morning and read the same class schedule, and it changes only a few times a day.
+
+396
+00:36:27.624 --> 00:36:31.789
+One, which storage format would you use to serve it?
+
+397
+00:36:31.789 --> 00:36:35.152
+Two, what could go wrong with that choice?
+
+398
+00:36:35.152 --> 00:36:40.358
+Three, where must the decision that a seat is free still be made?
+
+399
+00:36:40.358 --> 00:36:43.241
+You have one hundred twenty seconds.
+
+400
+00:38:43.241 --> 00:38:45.477
+Here is how that comes apart.
+
+401
+00:38:45.477 --> 00:38:50.335
+For one, a cache in memory in front of the relational database.
+
+402
+00:38:50.335 --> 00:38:58.740
+The database stays the source of truth, and the cache holds a rebuildable copy that serves the heavy reading.
+
+403
+00:38:58.740 --> 00:39:10.229
+I would add that at Pulse's scale, a well-indexed relational query might serve the screen without any cache, and starting there is a good answer too.
+
+404
+00:39:10.229 --> 00:39:13.467
+Add a cache when you can measure the load.
+
+405
+00:39:13.467 --> 00:39:16.012
+For two, the danger is staleness.
+
+406
+00:39:16.012 --> 00:39:22.720
+If a class is cancelled and the cache still shows it, members tap a class that is gone.
+
+407
+00:39:22.720 --> 00:39:34.903
+So each entry needs a short expiry, or must be removed when the schedule changes, and a restart empties the cache, so the database must be able to rebuild it.
+
+408
+00:39:34.903 --> 00:39:42.306
+For three, the seat decision is made in the database inside a transaction, never from the cache.
+
+409
+00:39:42.306 --> 00:39:49.862
+A cache answers the question what should I show, and the database answers the question may I book.
+
+410
+00:39:49.862 --> 00:39:52.888
+Now the question of where the data lives.
+
+411
+00:39:52.888 --> 00:39:58.201
+A cloud database is a database in any format run by an outside provider.
+
+412
+00:39:58.201 --> 00:40:06.318
+In a managed service, the provider looks after hardware, backups, patching and failover, and you pay by usage.
+
+413
+00:40:06.318 --> 00:40:08.900
+For Pulse the attractions are real.
+
+414
+00:40:08.900 --> 00:40:21.740
+The staff list in the case packet has no database administrator, hosting is already a separate operating cost line, and a fifth studio adds load without adding a server room.
+
+415
+00:40:21.740 --> 00:40:24.101
+The trade-offs are just as real.
+
+416
+00:40:24.101 --> 00:40:27.201
+The cost keeps running and grows with use.
+
+417
+00:40:27.201 --> 00:40:30.669
+You have less control over tuning and upgrades.
+
+418
+00:40:30.669 --> 00:40:34.285
+There are rules about where data physically sits.
+
+419
+00:40:34.285 --> 00:40:45.058
+And you depend on the network, which matters, because the case packet warns that studio Wi-Fi was never built to carry a business-critical system.
+
+420
+00:40:45.058 --> 00:40:55.241
+A managed cloud database is a good home for the central records, and a poor one for anything the front desk must do when the link is down.
+
+421
+00:40:55.241 --> 00:41:02.776
+A distributed database is a collection of logically related databases spread across a network and managed as one.
+
+422
+00:41:02.776 --> 00:41:04.910
+Two techniques do the spreading.
+
+423
+00:41:04.910 --> 00:41:11.178
+Replication keeps copies of the same data on several nodes, for availability and faster reads.
+
+424
+00:41:11.178 --> 00:41:15.846
+Sharding splits the data by key, so each node holds a part, for scale.
+
+425
+00:41:15.846 --> 00:41:24.581
+A distributed system can be homogeneous, with the same DBMS everywhere, or heterogeneous, with different products working together.
+
+426
+00:41:24.581 --> 00:41:33.850
+Its nodes can be active-active, where several accept writes, or active-passive, where one takes writes and a standby takes over on failure.
+
+427
+00:41:33.850 --> 00:41:36.984
+Each choice buys something and costs something.
+
+428
+00:41:36.984 --> 00:41:40.585
+Active-active needs a rule for two conflicting writes.
+
+429
+00:41:40.585 --> 00:41:47.320
+Sharding by studio would work, but about nine thousand members is far too small a load to justify it.
+
+430
+00:41:47.320 --> 00:41:55.655
+For Pulse the sensible subset is replication for resilience, and sharding stays on the shelf until the numbers say otherwise.
+
+431
+00:41:55.655 --> 00:41:59.994
+Fog computing extends the cloud to the edge of the network.
+
+432
+00:41:59.994 --> 00:42:07.201
+Computing and storage sit on nodes near where data is produced, between the devices and the cloud.
+
+433
+00:42:07.201 --> 00:42:13.600
+A nearby node handles what it can, filters the rest, and forwards what the cloud needs.
+
+434
+00:42:13.600 --> 00:42:23.087
+Its selling points are proximity, decentralization and scale, and sensor networks and the Internet of Things are its home ground.
+
+435
+00:42:23.087 --> 00:42:24.999
+Here is the Pulse picture.
+
+436
+00:42:24.999 --> 00:42:33.309
+A central cloud holds the relational database, the cache, the audit log and, if ever needed, a time-series store.
+
+437
+00:42:33.309 --> 00:42:38.383
+Each studio has a small node with a local store and a check-in queue.
+
+438
+00:42:38.383 --> 00:42:48.753
+When the link drops, the Harbor desk keeps checking members in against its local copy, because a check-in uses a booking that already exists.
+
+439
+00:42:48.753 --> 00:42:51.989
+When the link returns, the queue is sent up.
+
+440
+00:42:51.989 --> 00:42:55.519
+And when Northside opens, you add one more node.
+
+441
+00:42:55.519 --> 00:42:57.652
+You do not redesign anything.
+
+442
+00:42:57.652 --> 00:43:01.034
+That is exactly what the case packet asks for.
+
+443
+00:43:01.034 --> 00:43:04.700
+That design is not free, and the cost has a name.
+
+444
+00:43:04.700 --> 00:43:15.321
+Suppose at five minutes to ten a member cancels online, and at ten the desk, still offline, checks her in because its copy says she is booked.
+
+445
+00:43:15.321 --> 00:43:21.978
+When the link returns, the cloud sees a cancellation and a check-in for the same booking.
+
+446
+00:43:21.978 --> 00:43:22.801
+Which wins?
+
+447
+00:43:22.801 --> 00:43:25.344
+No storage format can answer that.
+
+448
+00:43:25.344 --> 00:43:32.450
+It is a business rule, so the analyst has to ask the studio managers and write the answer down.
+
+449
+00:43:32.450 --> 00:43:39.930
+One option to propose for discussion is that a check-in at the door wins once the class has started.
+
+450
+00:43:39.930 --> 00:43:41.875
+Walk-ins are harder still.
+
+451
+00:43:41.875 --> 00:43:48.906
+The desk cannot see seats taken elsewhere, so the studio must decide what it may sell offline.
+
+452
+00:43:48.906 --> 00:43:53.469
+And remember there is a lighter alternative for four studios.
+
+453
+00:43:53.469 --> 00:44:01.547
+A check-in app that caches the day's bookings and queues the check-ins, without a full distributed database.
+
+454
+00:44:01.547 --> 00:44:05.586
+Choose the lightest design that meets the requirement.
+
+455
+00:44:05.586 --> 00:44:06.016
+Recap.
+
+456
+00:44:06.016 --> 00:44:10.028
+A cloud database is run by a provider and billed by use.
+
+457
+00:44:10.028 --> 00:44:16.548
+Distributed databases spread data by replication, which copies, and sharding, which splits.
+
+458
+00:44:16.548 --> 00:44:25.862
+Fog nodes put storage near the studio so work continues offline, and the price is a conflict rule that the business has to define.
+
+459
+00:44:25.862 --> 00:44:27.007
+No format is best.
+
+460
+00:44:27.007 --> 00:44:33.816
+Each is good at something and costs something else, so a decision needs questions, and these six work well.
+
+461
+00:44:33.816 --> 00:44:37.442
+Ask them of each data item, not of the system as a whole.
+
+462
+00:44:37.442 --> 00:44:38.588
+First, data shape.
+
+463
+00:44:38.588 --> 00:44:46.350
+Are these related records with strict rules, self-contained nested records, links between things, or timestamped readings?
+
+464
+00:44:46.350 --> 00:44:51.250
+Those lean toward relational, document, graph and time-series, in that order.
+
+465
+00:44:51.250 --> 00:44:52.522
+Second, consistency.
+
+466
+00:44:52.522 --> 00:44:57.040
+Must two actions never conflict, or is a brief disagreement acceptable?
+
+467
+00:44:57.040 --> 00:45:02.639
+The first leans toward ACID transactions, and the second can allow eventual consistency.
+
+468
+00:45:02.639 --> 00:45:04.039
+Third, query patterns.
+
+469
+00:45:04.039 --> 00:45:11.993
+Ad hoc questions across tables, lookups by key, walks along relationships, time-range summaries, or read everything in order?
+
+470
+00:45:11.993 --> 00:45:16.765
+Relational, key-value or in-memory, graph, time-series and sequential file.
+
+471
+00:45:16.765 --> 00:45:17.656
+Fourth, scale.
+
+472
+00:45:17.656 --> 00:45:21.155
+How much data, how fast it arrives, how many locations.
+
+473
+00:45:21.155 --> 00:45:22.937
+Be honest about the numbers.
+
+474
+00:45:22.937 --> 00:45:29.172
+A single relational server comfortably handles most business systems, and Pulse's volume is small.
+
+475
+00:45:29.172 --> 00:45:30.235
+Fifth, skills.
+
+476
+00:45:30.235 --> 00:45:33.952
+Who can build it, run it, back it up and tune it?
+
+477
+00:45:33.952 --> 00:45:46.167
+The best database on paper is the wrong one if nobody on staff can operate it, and the Pulse corporate team has an owner, two operations people and a bookkeeper.
+
+478
+00:45:46.167 --> 00:45:52.161
+That pushes toward a product people already know, or one a vendor runs for you.
+
+479
+00:45:52.161 --> 00:45:53.072
+Sixth, cost.
+
+480
+00:45:53.072 --> 00:45:59.445
+Not only the licence, but hosting, operations, training and the cost of being wrong.
+
+481
+00:45:59.445 --> 00:46:01.948
+Two more factors often decide it.
+
+482
+00:46:01.948 --> 00:46:08.322
+What format is the data in today, and what do the systems it must connect to expect?
+
+483
+00:46:08.322 --> 00:46:13.177
+Migrating from ClassSpot already costs money in the case packet.
+
+484
+00:46:13.177 --> 00:46:20.233
+And maturity, meaning how long the technology has been proven and how easy it is to hire for.
+
+485
+00:46:20.233 --> 00:46:32.069
+Newer is not automatically better, and claims that a technology is still maturing go out of date quickly, so check the current picture before you recommend.
+
+486
+00:46:32.069 --> 00:46:33.864
+Here is the working rule.
+
+487
+00:46:33.864 --> 00:46:42.981
+For most business records, which are related, rule-bound and edited by several people at once, relational is the sound default.
+
+488
+00:46:42.981 --> 00:46:51.740
+Every extra store adds something to back up, secure, monitor and learn, and adds a new consistency problem between stores.
+
+489
+00:46:51.740 --> 00:46:59.924
+Using several stores, each for what it does best, has a name, polyglot persistence, and real systems end up there.
+
+490
+00:46:59.924 --> 00:47:04.016
+The discipline is that every addition has a named reason.
+
+491
+00:47:04.016 --> 00:47:09.328
+This cache, because the home screen is read constantly and changes rarely.
+
+492
+00:47:09.328 --> 00:47:12.990
+This audit table, because disputes need the record.
+
+493
+00:47:12.990 --> 00:47:18.087
+This local node, because the Harbor desk must work when the link drops.
+
+494
+00:47:18.087 --> 00:47:22.179
+A reason such as it is fashionable is not a named reason.
+
+495
+00:47:22.179 --> 00:47:31.655
+When you write your design in Assignment five, show the reason next to each choice, and say what condition would make you change it.
+
+496
+00:47:31.655 --> 00:47:38.358
+Now try it yourself with the persistence chooser, an interactive tool on this lecture page.
+
+497
+00:47:38.358 --> 00:47:39.611
+It has four tabs.
+
+498
+00:47:39.611 --> 00:47:51.839
+In the comparison table, tick the needs of a feature, for example multi-record transactions plus ad hoc joins, and watch the formats that are weak at either drop out.
+
+499
+00:47:51.839 --> 00:47:55.890
+In scenario mode, you get nine Pulse Fitness decisions.
+
+500
+00:47:55.890 --> 00:48:00.604
+Choose a format and the deciding factor, then read the feedback.
+
+501
+00:48:00.604 --> 00:48:08.634
+Defensible alternatives earn credit with a caveat, because real choices have more than one reasonable answer.
+
+502
+00:48:08.634 --> 00:48:20.567
+The SQL versus NoSQL tab shows one class session as tables and as a document, then asks four questions of both, and the shape that wins changes with the question.
+
+503
+00:48:20.567 --> 00:48:28.817
+And the consistency tab lets you cut the Harbor link and book the last seat in strong mode and in eventual mode.
+
+504
+00:48:28.817 --> 00:48:30.217
+Try each mode once.
+
+505
+00:48:30.217 --> 00:48:33.310
+You will feel the trade, not just read it.
+
+506
+00:48:33.310 --> 00:48:33.703
+Recap.
+
+507
+00:48:33.703 --> 00:48:39.787
+Choose per data item with six questions: shape, consistency, queries, scale, skills and cost.
+
+508
+00:48:39.787 --> 00:48:43.320
+Default to relational for related, rule-bound records.
+
+509
+00:48:43.320 --> 00:48:49.862
+And add another store only for a named reason, because each one adds cost and a consistency problem.
+
+510
+00:48:49.862 --> 00:48:53.891
+Time to put the whole lecture to work on Pulse Fitness.
+
+511
+00:48:53.891 --> 00:48:59.093
+The task is a storage plan for the Pulse Booking and Membership System.
+
+512
+00:48:59.093 --> 00:49:04.514
+For each kind of data, name a format and say why, using the six questions.
+
+513
+00:49:04.514 --> 00:49:11.987
+First, size the problem, because scale is the question people answer by feeling instead of arithmetic.
+
+514
+00:49:11.987 --> 00:49:20.412
+The case packet says about one hundred sixty classes a week across all studios, with an average capacity of twenty.
+
+515
+00:49:20.412 --> 00:49:26.346
+If every class were full, that is three thousand two hundred booking rows a week.
+
+516
+00:49:26.346 --> 00:49:34.184
+Multiply by fifty-two weeks and the upper bound is one hundred sixty-six thousand four hundred rows a year.
+
+517
+00:49:34.184 --> 00:49:38.580
+Real numbers are lower, because classes are not always full.
+
+518
+00:49:38.580 --> 00:49:41.584
+For any relational server, that is small.
+
+519
+00:49:41.584 --> 00:49:46.565
+Write it on the whiteboard, because it drives a lot of what follows.
+
+520
+00:49:46.565 --> 00:49:49.862
+Nothing in the volume forces anything exotic.
+
+521
+00:49:49.862 --> 00:49:53.098
+Row one, members, memberships, studios and staff.
+
+522
+00:49:53.098 --> 00:49:59.307
+These are related records with rules, such as a unique email, and they must not be duplicated.
+
+523
+00:49:59.307 --> 00:50:01.750
+Format: relational, as master tables.
+
+524
+00:50:01.750 --> 00:50:06.902
+Keys and constraints enforce uniqueness and integrity, and everyone knows SQL.
+
+525
+00:50:06.902 --> 00:50:09.345
+Row two, class sessions and bookings.
+
+526
+00:50:09.345 --> 00:50:14.035
+The shape is linked records, and the consistency need is the last seat.
+
+527
+00:50:14.035 --> 00:50:23.545
+The capacity check and the insert must be atomic and isolated, and the seven statuses of the Booking state machine are enforced by a constraint.
+
+528
+00:50:23.545 --> 00:50:26.715
+Format: relational, written inside transactions.
+
+529
+00:50:26.715 --> 00:50:29.687
+Row three, equipment and maintenance records.
+
+530
+00:50:29.687 --> 00:50:37.415
+Each machine has a condition status and a history, edited by coordinators, read by corporate in cross-studio reports.
+
+531
+00:50:37.415 --> 00:50:40.915
+Related, edited and reported on, so relational again.
+
+532
+00:50:40.915 --> 00:50:43.293
+This also replaces the paper binder.
+
+533
+00:50:43.293 --> 00:50:44.812
+Three rows, one answer.
+
+534
+00:50:44.812 --> 00:50:46.199
+That is not laziness.
+
+535
+00:50:46.199 --> 00:50:50.690
+Most business data really is relational, and the plan should say so.
+
+536
+00:50:50.690 --> 00:50:52.474
+Now the rows that differ.
+
+537
+00:50:52.474 --> 00:50:54.971
+Row four, the home-screen schedule.
+
+538
+00:50:54.971 --> 00:50:58.967
+Read constantly, changed a few times a day, rebuildable.
+
+539
+00:50:58.967 --> 00:51:07.459
+An in-memory cache over the relational database, with a short expiry, and the seat count still checked in the database.
+
+540
+00:51:07.459 --> 00:51:10.242
+Row five, the cancellation audit trail.
+
+541
+00:51:10.242 --> 00:51:14.453
+It is append-only, and disputes need it by member and date.
+
+542
+00:51:14.453 --> 00:51:22.944
+An audit table in the same relational database, where the application has insert rights only, with no update or delete.
+
+543
+00:51:22.944 --> 00:51:28.082
+That is durable and searchable, and a flat file would be hard to search.
+
+544
+00:51:28.082 --> 00:51:32.007
+Row six, the status codes, class types and studio list.
+
+545
+00:51:32.007 --> 00:51:34.148
+Small, fixed, read everywhere.
+
+546
+00:51:34.148 --> 00:51:37.573
+Lookup tables, loaded into the app or the cache.
+
+547
+00:51:37.573 --> 00:51:41.427
+Row seven, completed bookings past a retention period.
+
+548
+00:51:41.427 --> 00:51:52.345
+Rarely read and must not be lost, so a history table or archive, with the period marked as an assumption until the managers and the bookkeeper choose it.
+
+549
+00:51:52.345 --> 00:51:55.356
+Row eight, the check-in during an outage.
+
+550
+00:51:55.356 --> 00:52:01.451
+These are writes against a booking that already exists, and the desk must not stop.
+
+551
+00:52:01.451 --> 00:52:08.354
+A local store and queue at each studio, a fog node, synced to the cloud when the link is back.
+
+552
+00:52:08.354 --> 00:52:14.523
+Remember it also needs the conflict rule we raised, and an agreement about walk-ins.
+
+553
+00:52:14.523 --> 00:52:16.946
+Row nine is the hypothetical one.
+
+554
+00:52:16.946 --> 00:52:23.996
+Equipment sensor readings, about one point two million a day under our illustrative assumptions.
+
+555
+00:52:23.996 --> 00:52:30.973
+If Pulse ever adds sensors, that volume and its time-range queries justify a time-series store.
+
+556
+00:52:30.973 --> 00:52:33.029
+Today it is not in the plan.
+
+557
+00:52:33.029 --> 00:52:35.012
+Notice what that row shows.
+
+558
+00:52:35.012 --> 00:52:37.876
+A plan is not only what you choose now.
+
+559
+00:52:37.876 --> 00:52:42.356
+It also records the condition that would add something later.
+
+560
+00:52:42.356 --> 00:52:51.682
+Add a Northside node, and the design gets one more studio without a redesign, because each node holds only what its desk needs.
+
+561
+00:52:51.682 --> 00:52:56.897
+Today's bookings for that studio, member status and the check-in queue.
+
+562
+00:52:56.897 --> 00:53:00.361
+A good plan also lists what it left out, and why.
+
+563
+00:53:00.361 --> 00:53:05.804
+No graph database, because nothing in scope depends on walking relationships.
+
+564
+00:53:05.804 --> 00:53:09.904
+Reverse that if a recommendation feature is ever approved.
+
+565
+00:53:09.904 --> 00:53:14.429
+No document store, because no data varies from record to record.
+
+566
+00:53:14.429 --> 00:53:25.033
+If class-type content pages are added, a JSON column in the relational database would do the job first, and a document store would be the second step.
+
+567
+00:53:25.033 --> 00:53:34.718
+No object-oriented database, because staff skills and reporting needs point to SQL, and the product would tie the system to one language.
+
+568
+00:53:34.718 --> 00:53:37.192
+Writing these down does two things.
+
+569
+00:53:37.192 --> 00:53:42.635
+It shows the steering group that the omissions are decisions, not oversights.
+
+570
+00:53:42.635 --> 00:53:50.341
+And it stops the next person from adding a fashionable store, because the reversing condition is on the page.
+
+571
+00:53:50.341 --> 00:53:55.148
+This is the same habit as the hard constraints from design strategy.
+
+572
+00:53:55.148 --> 00:53:58.966
+Say what you decided, and what would change your mind.
+
+573
+00:53:58.966 --> 00:54:03.778
+The plan ends with a question that no storage format can answer.
+
+574
+00:54:03.778 --> 00:54:12.500
+If a booking is cancelled online while the desk is offline and has already checked the member in, which action wins?
+
+575
+00:54:12.500 --> 00:54:22.575
+The analyst writes it down, proposes an option such as door check-in wins once class has started, and takes it to the studio managers.
+
+576
+00:54:22.575 --> 00:54:25.432
+Now connect the plan to your own work.
+
+577
+00:54:25.432 --> 00:54:38.966
+Lab five builds the relational core, the members and bookings tables, as a data access layer on SQLite, and its write-up is about why a member with bookings cannot just be deleted.
+
+578
+00:54:38.966 --> 00:54:48.816
+Assignment five, Part C, asks for a schema of at least six tables with keys, a normalization example and a junction table decision.
+
+579
+00:54:48.816 --> 00:54:57.989
+Part B asks for a physical architecture tied to the case constraints, so use the cloud and fog reasoning from today there.
+
+580
+00:54:57.989 --> 00:55:00.621
+Due dates are on the week overview.
+
+581
+00:55:00.621 --> 00:55:06.530
+Let's close the technical content with the mistakes that cost marks and cost projects.
+
+582
+00:55:06.530 --> 00:55:11.958
+The first is treating NoSQL as the modern replacement for relational databases.
+
+583
+00:55:11.958 --> 00:55:19.791
+Most Pulse data is related, rule-bound and updated at the same time by many people, which is relational territory.
+
+584
+00:55:19.791 --> 00:55:25.012
+Pick a NoSQL model for a named need, such as timestamped streams or caching.
+
+585
+00:55:25.012 --> 00:55:28.998
+The second is calling MongoDB an object-oriented database.
+
+586
+00:55:28.998 --> 00:55:32.708
+It is a document store that holds JSON-like documents.
+
+587
+00:55:32.708 --> 00:55:40.747
+An object-oriented database stores objects with identity, extents and inheritance, and is usually tied to a language.
+
+588
+00:55:40.747 --> 00:55:45.488
+If you write that in an exam, be precise about which family you mean.
+
+589
+00:55:45.488 --> 00:55:49.679
+A related slip is saying NoSQL never has SQL or transactions.
+
+590
+00:55:49.679 --> 00:55:56.069
+Many products have both, in some form, and the honest claim is about defaults and trade-offs.
+
+591
+00:55:56.069 --> 00:56:00.215
+Third mistake, choosing one format for the whole system.
+
+592
+00:56:00.215 --> 00:56:16.651
+Members, a schedule cache, an audit trail and a sensor stream have different shapes and different tolerances, so decide data item by data item, and expect the answer to be mostly relational with a few justified exceptions.
+
+593
+00:56:16.651 --> 00:56:23.684
+Fourth, using a cache as the source of truth, or checking seat availability from a cached copy.
+
+594
+00:56:23.684 --> 00:56:25.831
+A cache can be stale or lost.
+
+595
+00:56:25.831 --> 00:56:31.532
+Whether a seat is free must be decided in the database, inside a transaction.
+
+596
+00:56:31.532 --> 00:56:38.861
+If your design says the booking service reads the cache to decide, it is wrong, even if it is fast.
+
+597
+00:56:38.861 --> 00:56:49.448
+Fast and wrong is still wrong, and a double-booked class is a visible failure for a boutique studio that lives on its reputation with regulars.
+
+598
+00:56:49.448 --> 00:56:59.103
+Fifth, confusing a transaction file with a database transaction, or assuming the five file types vanish once you have a database.
+
+599
+00:56:59.103 --> 00:57:03.743
+A transaction file is a list of changes waiting to be applied.
+
+600
+00:57:03.743 --> 00:57:09.580
+A database transaction is a group of operations that succeed or fail together.
+
+601
+00:57:09.580 --> 00:57:12.574
+And the roles survive inside a database.
+
+602
+00:57:12.574 --> 00:57:22.977
+The master data becomes tables, lookups become small tables, an audit trail becomes an append-only table, and old data moves to an archive.
+
+603
+00:57:22.977 --> 00:57:29.862
+Naming those roles on a design is a quick way to show you understand what each piece is for.
+
+604
+00:57:29.862 --> 00:57:32.257
+One last habit to take with you.
+
+605
+00:57:32.257 --> 00:57:38.693
+When you propose a store, write the reason beside it, and write what would reverse it.
+
+606
+00:57:38.693 --> 00:57:46.552
+A design that can explain itself is much easier to defend, and much easier to change when the facts move.
+
+607
+00:57:46.552 --> 00:57:48.032
+Let's pull it together.
+
+608
+00:57:48.032 --> 00:57:59.105
+Persistence saves object state to storage that survives, and the data management layer is designed in three steps, with the business classes kept independent of the format.
+
+609
+00:57:59.105 --> 00:58:06.638
+Files come in sequential and random-access forms and play five roles, master, lookup, transaction, audit and history.
+
+610
+00:58:06.638 --> 00:58:16.101
+Relational databases add keys, referential integrity, SQL and ACID transactions, which is why they are the default for related, rule-bound records.
+
+611
+00:58:16.101 --> 00:58:26.208
+Object-oriented databases store objects directly, object-relational ones extend tables, and the impedance mismatch explains why objects in tables takes work.
+
+612
+00:58:26.208 --> 00:58:33.290
+NoSQL is a family of data models, with MongoDB a document store, and eventual consistency is the common trade.
+
+613
+00:58:33.290 --> 00:58:39.856
+Cloud, distributed and fog decide where data lives, and a fog node lets a studio keep working offline.
+
+614
+00:58:39.856 --> 00:58:46.552
+Choose per data item with six questions, default to relational, and add a store only for a named reason.
+
+615
+00:58:46.552 --> 00:58:50.185
+Next time is lecture eleven B, the data access layer.
+
+616
+00:58:50.185 --> 00:58:52.105
+Today you chose the storage.
+
+617
+00:58:52.105 --> 00:59:03.965
+Next lecture covers the other two steps of the data management layer: mapping the Pulse classes onto that storage, and designing the classes that do the reading and writing.
+
+618
+00:59:03.965 --> 00:59:22.476
+We will cover separation of concerns, what a data access layer is responsible for, entity models and data transfer objects, object-relational mapping compared with writing SQL by hand, connection management, and how create, read, update and delete become SQL statements.
+
+619
+00:59:22.476 --> 00:59:30.360
+That is the direct preparation for Lab five, which is assigned this week, and its due date is on the week overview.
+
+620
+00:59:30.360 --> 00:59:35.433
+Assignment five, Architecture and Data Design, is also assigned this week.
+
+621
+00:59:35.433 --> 00:59:43.249
+Start with Part C, the schema, because it follows straight from today and from your Assignment four class diagram.
+
+622
+00:59:43.249 --> 00:59:44.483
+See you next time.

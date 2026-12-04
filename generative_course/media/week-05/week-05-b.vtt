@@ -1,0 +1,2523 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:11.388
+It is a Tuesday evening at the Harbor studio, and Renee Okafor, the owner of Pulse Fitness, is reading a twelve page requirements summary at the front desk.
+
+2
+00:00:11.388 --> 00:00:16.060
+She looks up and asks you, the systems analyst, a fair question.
+
+3
+00:00:16.060 --> 00:00:20.221
+If I sign this, what exactly will a member be able to do?
+
+4
+00:00:20.221 --> 00:00:21.754
+You start explaining.
+
+5
+00:00:21.754 --> 00:00:30.368
+Members book classes, and there is a waitlist, and the front desk checks people in, and equipment problems get logged.
+
+6
+00:00:30.368 --> 00:00:33.215
+Then you notice her attention drifting.
+
+7
+00:00:33.215 --> 00:00:36.719
+So you flip the page over and draw three things.
+
+8
+00:00:36.719 --> 00:00:38.909
+A stick figure labeled Member.
+
+9
+00:00:38.909 --> 00:00:41.026
+An oval labeled Book a Class.
+
+10
+00:00:41.026 --> 00:00:42.486
+A line between them.
+
+11
+00:00:42.486 --> 00:00:50.662
+You add an oval for the waitlist, and then a box around everything, labeled Pulse Booking and Membership System.
+
+12
+00:00:50.662 --> 00:00:54.823
+Renee taps the box and asks, so payments are not in here?
+
+13
+00:00:54.823 --> 00:00:59.932
+Exactly right, and that is the moment the project becomes real to her.
+
+14
+00:00:59.932 --> 00:01:03.290
+Today you learn to draw that picture properly.
+
+15
+00:01:03.290 --> 00:01:17.379
+We will cover why analysts build models, the Unified Modeling Language, the ideas behind object-oriented thinking, and the use case diagram, including the difference between include and extend.
+
+16
+00:01:17.379 --> 00:01:21.687
+By the end of this lecture you should be able to do five things.
+
+17
+00:01:21.687 --> 00:01:33.198
+First, explain what a model keeps and what it leaves out, and keep two questions apart that students often blur, structure versus behavior, and black box versus white box.
+
+18
+00:01:33.198 --> 00:01:37.641
+Second, pick the right diagram for a question about Pulse Fitness.
+
+19
+00:01:37.641 --> 00:01:47.872
+Third, define encapsulation, abstraction, inheritance and polymorphism with real classes, and compare object-oriented, procedural and functional styles.
+
+20
+00:01:47.872 --> 00:01:55.479
+Fourth, draw a use case diagram with actors, a system boundary, and the four relationships, and defend every one.
+
+21
+00:01:55.479 --> 00:02:01.335
+Fifth, use the five step method to produce the material that Assignment three asks for.
+
+22
+00:02:01.335 --> 00:02:08.874
+Assignment three, your use case model, and Lab one, a program that checks use case models, both start this week.
+
+23
+00:02:08.874 --> 00:02:10.759
+Everything today feeds them.
+
+24
+00:02:10.759 --> 00:02:13.634
+Let's begin with the plain question.
+
+25
+00:02:13.634 --> 00:02:15.471
+Why do we model at all?
+
+26
+00:02:15.471 --> 00:02:17.309
+A model does four jobs.
+
+27
+00:02:17.309 --> 00:02:22.660
+It helps you understand something too tangled to hold in your head.
+
+28
+00:02:22.660 --> 00:02:28.651
+It helps you explain that thing to people who do not share your vocabulary.
+
+29
+00:02:28.651 --> 00:02:34.562
+It helps you predict what a change would do before you pay for the change.
+
+30
+00:02:34.562 --> 00:02:42.390
+And it helps you communicate what everyone agreed to, to the people who must build it and test it.
+
+31
+00:02:42.390 --> 00:02:46.065
+Pulse Fitness is a good example of the tangle.
+
+32
+00:02:46.065 --> 00:02:47.103
+Four studios.
+
+33
+00:02:47.103 --> 00:02:50.538
+Three tools that do not talk to each other.
+
+34
+00:02:50.538 --> 00:02:59.404
+A dozen groups of stakeholders, from instructors who love the old booking app to a sponsor watching the budget.
+
+35
+00:02:59.404 --> 00:03:04.756
+Nobody can keep all of that in mind at once, and nobody should try.
+
+36
+00:03:04.756 --> 00:03:16.338
+A model is the place where the tangle gets put down on a page, where you can point at it, argue about it, and fix it while fixing is still cheap.
+
+37
+00:03:16.338 --> 00:03:19.054
+That last part is the real payoff.
+
+38
+00:03:19.054 --> 00:03:23.288
+A misunderstanding found on paper costs an afternoon.
+
+39
+00:03:23.288 --> 00:03:26.483
+Found in production, it costs a release.
+
+40
+00:03:26.483 --> 00:03:30.153
+Here is the idea that everything else rests on.
+
+41
+00:03:30.153 --> 00:03:32.496
+A model never matches reality.
+
+42
+00:03:32.496 --> 00:03:34.136
+It always reduces it.
+
+43
+00:03:34.136 --> 00:03:35.933
+Think of a transit map.
+
+44
+00:03:35.933 --> 00:03:42.415
+It shows lines and stops and almost nothing else, and that is exactly why it works.
+
+45
+00:03:42.415 --> 00:03:49.678
+A photograph of the same city holds far more detail, and you could not use it to plan a trip.
+
+46
+00:03:49.678 --> 00:03:55.301
+Modelling always means choosing what to emphasize and what to leave out.
+
+47
+00:03:55.301 --> 00:04:02.018
+A model of Pulse Fitness for a booking discussion shows members, classes and bookings.
+
+48
+00:04:02.018 --> 00:04:05.532
+It leaves out the paint color of the studios.
+
+49
+00:04:05.532 --> 00:04:07.641
+There are two ways to fail.
+
+50
+00:04:07.641 --> 00:04:17.247
+If you include everything, you have built a copy of the business, and a copy is just as hard to understand as the original.
+
+51
+00:04:17.247 --> 00:04:24.041
+If you leave out the wrong things, you build a system that solves a problem nobody had.
+
+52
+00:04:24.041 --> 00:04:29.352
+That is why modelling is done with stakeholders and not around them.
+
+53
+00:04:29.352 --> 00:04:37.006
+The front desk associate knows which details matter, and the owner knows which ones are expensive.
+
+54
+00:04:37.006 --> 00:04:41.379
+You decide what to keep by asking what the model is for.
+
+55
+00:04:41.379 --> 00:04:46.732
+Now the first of two questions that run through every modelling effort.
+
+56
+00:04:46.732 --> 00:04:52.160
+Structure asks, what is the system made of, and how do the parts relate?
+
+57
+00:04:52.160 --> 00:05:00.905
+At Pulse Fitness there are members, memberships, class sessions and bookings, and one member can hold many bookings.
+
+58
+00:05:00.905 --> 00:05:04.448
+A structural model is a snapshot of the pieces.
+
+59
+00:05:04.448 --> 00:05:07.313
+Behavior asks, what happens over time?
+
+60
+00:05:07.313 --> 00:05:09.046
+A member books a class.
+
+61
+00:05:09.046 --> 00:05:10.253
+The class fills.
+
+62
+00:05:10.253 --> 00:05:16.284
+Someone cancels, a spot opens, and the first person on the waitlist is promoted.
+
+63
+00:05:16.284 --> 00:05:21.636
+A behavioral model shows actions, order, messages and changes of state.
+
+64
+00:05:21.636 --> 00:05:25.104
+Notice that the same thing can appear in both.
+
+65
+00:05:25.104 --> 00:05:33.020
+The booking is a piece in the structural model, and it is the subject of the story in the behavioral one.
+
+66
+00:05:33.020 --> 00:05:41.011
+This whiteboard will grow through the lecture, so I want you to remember the left side and the right side.
+
+67
+00:05:41.011 --> 00:05:44.856
+Left is the things, and the way they hold together.
+
+68
+00:05:44.856 --> 00:05:47.117
+Right is the things happening.
+
+69
+00:05:47.117 --> 00:05:55.862
+Those two columns are the two big families of diagram that UML gives us, and we meet them properly in a few minutes.
+
+70
+00:05:55.862 --> 00:05:58.876
+The second question is about visibility.
+
+71
+00:05:58.876 --> 00:06:05.357
+A black box view treats the system as closed and describes only what crosses its edge.
+
+72
+00:06:05.357 --> 00:06:09.576
+A white box view opens the box and shows what is inside.
+
+73
+00:06:09.576 --> 00:06:16.660
+Now, some course notes pair these up, saying structure is white box and behavior is black box.
+
+74
+00:06:16.660 --> 00:06:23.442
+That pairing is not accurate, and I want to fix it now, because it will confuse you later.
+
+75
+00:06:23.442 --> 00:06:29.093
+Structure versus behavior is about which aspect of the system you describe.
+
+76
+00:06:29.093 --> 00:06:34.368
+Black box versus white box is about how much of the inside you reveal.
+
+77
+00:06:34.368 --> 00:06:38.437
+They are separate axes, and any combination can exist.
+
+78
+00:06:38.437 --> 00:06:47.178
+A use case diagram is behavioral and black box, because it shows what the system does for people and never opens it.
+
+79
+00:06:47.178 --> 00:06:54.487
+A sequence diagram showing messages between a member and the system as a whole is also black box.
+
+80
+00:06:54.487 --> 00:07:00.742
+A sequence diagram showing messages among the system's internal parts is white box.
+
+81
+00:07:00.742 --> 00:07:02.927
+Same family, different level.
+
+82
+00:07:02.927 --> 00:07:07.448
+When you name a diagram, name both its family and its level.
+
+83
+00:07:07.448 --> 00:07:08.372
+Quick recap.
+
+84
+00:07:08.372 --> 00:07:12.527
+A model reduces reality to what matters for a purpose.
+
+85
+00:07:12.527 --> 00:07:19.607
+Structure describes what a system is made of, and behavior describes what happens over time.
+
+86
+00:07:19.607 --> 00:07:29.379
+Black box and white box are a separate question about how much of the inside is shown, so never use one pair to mean the other.
+
+87
+00:07:29.379 --> 00:07:38.708
+The Unified Modeling Language, or UML, is a standard visual notation for describing software systems with words and pictures.
+
+88
+00:07:38.708 --> 00:07:48.931
+It is maintained by the Object Management Group, an international consortium that promotes open standards for object-oriented technology.
+
+89
+00:07:48.931 --> 00:07:59.827
+The point of a standard is that a diagram drawn by an analyst in one company can be read by a developer in another, with no translator in between.
+
+90
+00:07:59.827 --> 00:08:01.916
+Two things to keep straight.
+
+91
+00:08:01.916 --> 00:08:04.304
+UML is a notation, not a method.
+
+92
+00:08:04.304 --> 00:08:09.752
+It tells you how to draw an oval or an arrow, not what process to follow.
+
+93
+00:08:09.752 --> 00:08:12.065
+And it is not a single diagram.
+
+94
+00:08:12.065 --> 00:08:19.677
+Version two defines fourteen diagram types, which fall into two families that match what we just said.
+
+95
+00:08:19.677 --> 00:08:23.334
+Structure diagrams show what a system is made of.
+
+96
+00:08:23.334 --> 00:08:26.767
+Behavior diagrams show what happens over time.
+
+97
+00:08:26.767 --> 00:08:38.483
+This course draws a handful of them, and I will tell you where each one lands in the schedule as we go, so that you always know how today fits into the rest.
+
+98
+00:08:38.483 --> 00:08:43.347
+Here are the families, with the diagrams this course draws shaded.
+
+99
+00:08:43.347 --> 00:08:56.317
+On the structure side you will meet the class diagram in week six, the package diagram when we discuss design, and the deployment diagram when we discuss physical architecture.
+
+100
+00:08:56.317 --> 00:09:00.444
+On the behavior side the use case diagram arrives today.
+
+101
+00:09:00.444 --> 00:09:12.309
+The activity diagram and the state machine diagram come in week seven, and so does the sequence diagram, which belongs to a subgroup called interaction diagrams.
+
+102
+00:09:12.309 --> 00:09:21.447
+There are other diagram types we will not draw, but they sit in the same tree, so you will recognize them when you see them.
+
+103
+00:09:21.447 --> 00:09:26.458
+Notice the footnote at the bottom, which repeats what we just fixed.
+
+104
+00:09:26.458 --> 00:09:32.723
+Black box and white box is a different question from the family a diagram belongs to.
+
+105
+00:09:32.723 --> 00:09:39.724
+A use case diagram sits in the behavior family and treats the system as a black box on purpose.
+
+106
+00:09:39.724 --> 00:09:45.103
+Keep that sentence in mind, because the next scene is about exactly that.
+
+107
+00:09:45.103 --> 00:09:49.343
+UML also lets you look at one system through several views.
+
+108
+00:09:49.343 --> 00:09:56.313
+A structure view, a behavior view, and a deployment view that shows where software actually runs.
+
+109
+00:09:56.313 --> 00:10:02.062
+Each diagram is a window onto the system, and no single window shows everything.
+
+110
+00:10:02.062 --> 00:10:07.451
+Compare that to a database design, which gives you one view only, the data.
+
+111
+00:10:07.451 --> 00:10:12.193
+A system is more than its data, and the views are how UML says so.
+
+112
+00:10:12.193 --> 00:10:16.864
+Which diagrams you draw also depends on the phase of the project.
+
+113
+00:10:16.864 --> 00:10:24.481
+During analysis, diagrams stay at the business level and answer, what must the system do for the business?
+
+114
+00:10:24.481 --> 00:10:30.876
+During design, the same diagrams gain technology detail and answer, how will we build it?
+
+115
+00:10:30.876 --> 00:10:37.343
+So a class diagram in week six is mostly about business things, like members and bookings.
+
+116
+00:10:37.343 --> 00:10:43.666
+A class diagram later in the project will carry types, visibility and database concerns.
+
+117
+00:10:43.666 --> 00:10:46.109
+Same notation, different altitude.
+
+118
+00:10:46.109 --> 00:10:51.355
+Beginners sometimes think each diagram type belongs to exactly one phase.
+
+119
+00:10:51.355 --> 00:10:57.103
+In practice, you refine the same models as you move from analysis toward design.
+
+120
+00:10:57.103 --> 00:11:01.281
+One model can be looked at from outside or from inside.
+
+121
+00:11:01.281 --> 00:11:08.269
+The external view is how a customer, a business partner or another system sees the business.
+
+122
+00:11:08.269 --> 00:11:15.257
+We take the role of the member, or of the payment gateway, and the system stays a black box.
+
+123
+00:11:15.257 --> 00:11:19.510
+You describe it only by what goes in and what comes out.
+
+124
+00:11:19.510 --> 00:11:30.144
+Here, a member sends a request to book a class, and the Pulse Booking and Membership System, or PBMS, sends a charge request to the gateway.
+
+125
+00:11:30.144 --> 00:11:33.106
+You do not see how it decides anything.
+
+126
+00:11:33.106 --> 00:11:35.537
+The internal view opens the box.
+
+127
+00:11:35.537 --> 00:11:45.563
+Now you see the booking records, the capacity rules, the membership records, and the front desk console that associates use all day.
+
+128
+00:11:45.563 --> 00:11:52.931
+Employees and tools appear as parts of the business, and the way work flows between them matters.
+
+129
+00:11:52.931 --> 00:11:55.361
+An analyst moves back and forth.
+
+130
+00:11:55.361 --> 00:12:00.906
+Starting outside keeps you honest about what the business actually needs.
+
+131
+00:12:00.906 --> 00:12:04.552
+Moving inside lets you decide how to deliver it.
+
+132
+00:12:04.552 --> 00:12:12.573
+Business analysts tend to ask five questions about an organization, and UML gives one diagram type for each.
+
+133
+00:12:12.573 --> 00:12:14.950
+The first is business structure.
+
+134
+00:12:14.950 --> 00:12:20.149
+What things does the business keep track of, and how are they related?
+
+135
+00:12:20.149 --> 00:12:22.080
+That is the class diagram.
+
+136
+00:12:22.080 --> 00:12:30.101
+At Pulse Fitness it holds members, class sessions and bookings, with a member holding zero or more bookings.
+
+137
+00:12:30.101 --> 00:12:32.552
+The second is business functions.
+
+138
+00:12:32.552 --> 00:12:36.414
+What does the system do for whom, seen from outside?
+
+139
+00:12:36.414 --> 00:12:40.424
+That is the use case diagram, and it is today's focus.
+
+140
+00:12:40.424 --> 00:12:42.133
+A member books a class.
+
+141
+00:12:42.133 --> 00:12:44.509
+An associate checks a member in.
+
+142
+00:12:44.509 --> 00:12:46.886
+The third is business processes.
+
+143
+00:12:46.886 --> 00:12:51.268
+In what order does the work happen, and who does each step?
+
+144
+00:12:51.268 --> 00:13:00.849
+That is the activity diagram, and it shows the path from choosing a class to being checked in, with swim lanes for who does what.
+
+145
+00:13:00.849 --> 00:13:03.225
+Three questions, three diagrams.
+
+146
+00:13:03.225 --> 00:13:08.276
+Notice the first is structure and the second and third are behavior.
+
+147
+00:13:08.276 --> 00:13:12.564
+The fourth question is the life cycle of one kind of object.
+
+148
+00:13:12.564 --> 00:13:17.852
+Which states does it pass through, and what moves it from one to the next?
+
+149
+00:13:17.852 --> 00:13:20.282
+That is the state machine diagram.
+
+150
+00:13:20.282 --> 00:13:30.287
+A Pulse Fitness booking goes from requested to confirmed or waitlisted, then on to checked in and completed, or to cancelled, or to no show.
+
+151
+00:13:30.287 --> 00:13:33.146
+The fifth question is information flows.
+
+152
+00:13:33.146 --> 00:13:37.076
+Which messages pass between parties, and in what order?
+
+153
+00:13:37.076 --> 00:13:45.438
+That is the sequence diagram, for example the messages among the member, the booking service and the payment gateway.
+
+154
+00:13:45.438 --> 00:13:47.224
+Here is why this matters.
+
+155
+00:13:47.224 --> 00:13:50.369
+These five models are not separate chapters.
+
+156
+00:13:50.369 --> 00:13:55.014
+They describe one business from five angles, and they must agree.
+
+157
+00:13:55.014 --> 00:14:11.022
+The operation named cancel on the Booking class, the cancel step in the booking activity, the transition to cancelled on the state machine, and the cancel message in a sequence diagram are the same behavior, drawn four ways.
+
+158
+00:14:11.022 --> 00:14:15.310
+If your pictures disagree, a requirement is wrong somewhere.
+
+159
+00:14:15.310 --> 00:14:16.152
+Quick recap.
+
+160
+00:14:16.152 --> 00:14:21.270
+UML is a standard notation with a structure family and a behavior family.
+
+161
+00:14:21.270 --> 00:14:26.459
+One model has an external, black box view and an internal, white box view.
+
+162
+00:14:26.459 --> 00:14:29.403
+Five business models map to five diagrams.
+
+163
+00:14:29.403 --> 00:14:40.552
+Class for structure, use case for functions, activity for processes, state machine for life cycles and sequence for information flows, and all five must agree.
+
+164
+00:14:40.552 --> 00:14:42.910
+Pause the video and try this.
+
+165
+00:14:42.910 --> 00:14:47.303
+A studio manager asks four questions about the system.
+
+166
+00:14:47.303 --> 00:14:52.996
+For each, name the business model and the UML diagram that answers it.
+
+167
+00:14:52.996 --> 00:14:58.689
+One, which states can a booking be in, and what moves it between them?
+
+168
+00:14:58.689 --> 00:15:01.699
+Two, who can do what with the system?
+
+169
+00:15:01.699 --> 00:15:06.416
+Three, what does a booking hold, and what is it linked to?
+
+170
+00:15:06.416 --> 00:15:11.947
+Four, in what order do the member and the associate act at check in?
+
+171
+00:15:11.947 --> 00:15:13.655
+You have two minutes.
+
+172
+00:17:13.655 --> 00:17:15.807
+Here is how that comes apart.
+
+173
+00:17:15.807 --> 00:17:20.927
+Question one asks about states and what moves a booking between them.
+
+174
+00:17:20.927 --> 00:17:25.304
+That is an object life cycle, so the state machine diagram.
+
+175
+00:17:25.304 --> 00:17:27.827
+Question two asks who can do what.
+
+176
+00:17:27.827 --> 00:17:33.614
+That is business functions, so the use case diagram, which is today's subject.
+
+177
+00:17:33.614 --> 00:17:38.511
+Question three asks what a booking holds and what it is linked to.
+
+178
+00:17:38.511 --> 00:17:41.331
+That is structure, so a class diagram.
+
+179
+00:17:41.331 --> 00:17:43.705
+Question four is the tricky one.
+
+180
+00:17:43.705 --> 00:17:54.019
+Order of actions, by two different people, suggests an activity diagram with swim lanes, one lane for the member and one for the associate.
+
+181
+00:17:54.019 --> 00:18:01.587
+Some of you may have said sequence diagram, and that is a reasonable thought, because both show order.
+
+182
+00:18:01.587 --> 00:18:04.406
+The difference is what they emphasize.
+
+183
+00:18:04.406 --> 00:18:08.858
+An activity diagram follows the work and who does each step.
+
+184
+00:18:08.858 --> 00:18:13.384
+A sequence diagram follows messages between specific parties.
+
+185
+00:18:13.384 --> 00:18:22.214
+If the manager had asked, which messages go to the payment gateway and in what order, that would be a sequence diagram.
+
+186
+00:18:22.214 --> 00:18:24.514
+Read the question for its verb.
+
+187
+00:18:24.514 --> 00:18:28.966
+States, who can do what, what it holds, and what comes next.
+
+188
+00:18:28.966 --> 00:18:35.798
+Most UML models describe a system as a collection of cooperating objects, so we need the vocabulary.
+
+189
+00:18:35.798 --> 00:18:44.611
+An object is one self-contained thing that holds data, which we call attributes, and holds the operations that work on that data.
+
+190
+00:18:44.611 --> 00:18:46.251
+A class is the template.
+
+191
+00:18:46.251 --> 00:18:53.629
+It says what attributes and operations every object of one kind has, while each object holds its own values.
+
+192
+00:18:53.629 --> 00:19:04.902
+The class Booking says that every booking has an identifier, a status and a creation time, and that a booking can be confirmed, waitlisted, cancelled and checked in.
+
+193
+00:19:04.902 --> 00:19:08.797
+Maria's booking for Tuesday's cycling class is Confirmed.
+
+194
+00:19:08.797 --> 00:19:12.008
+Dev's booking for the same class is Waitlisted.
+
+195
+00:19:12.008 --> 00:19:14.467
+Ana's, from last week, is Cancelled.
+
+196
+00:19:14.467 --> 00:19:16.175
+Three objects, one class.
+
+197
+00:19:16.175 --> 00:19:21.094
+This pairing is why object-oriented analysis maps so well onto business.
+
+198
+00:19:21.094 --> 00:19:27.858
+The things a business keeps track of, members, classes, bookings, equipment, are naturally objects.
+
+199
+00:19:27.858 --> 00:19:34.759
+The promised benefits are reuse, the ability to grow, and a structure that mirrors the real business.
+
+200
+00:19:34.759 --> 00:19:36.502
+Now the four principles.
+
+201
+00:19:36.502 --> 00:19:38.463
+The first is encapsulation.
+
+202
+00:19:38.463 --> 00:19:46.672
+An object's data and the operations that act on it live together, and outsiders may not change the data directly.
+
+203
+00:19:46.672 --> 00:19:51.684
+In the Booking class, the status is private, shown by the minus sign.
+
+204
+00:19:51.684 --> 00:20:00.110
+The only way to change it is through confirm, waitlist, cancel and check in, and those operations enforce the rules.
+
+205
+00:20:00.110 --> 00:20:07.738
+Nobody can mark a booking as checked in without the system confirming that the class has not yet started.
+
+206
+00:20:07.738 --> 00:20:09.771
+The rules live in one place.
+
+207
+00:20:09.771 --> 00:20:12.387
+The second principle is abstraction.
+
+208
+00:20:12.387 --> 00:20:16.672
+A caller sees what an object offers and not how it does it.
+
+209
+00:20:16.672 --> 00:20:24.590
+The front desk screen asks a booking to check in and never learns about capacity checks and date comparisons.
+
+210
+00:20:24.590 --> 00:20:29.602
+People often swap these two ideas, so here is a way to separate them.
+
+211
+00:20:29.602 --> 00:20:33.162
+Encapsulation protects the data from the outside.
+
+212
+00:20:33.162 --> 00:20:36.649
+Abstraction simplifies the view for the outside.
+
+213
+00:20:36.649 --> 00:20:44.276
+And abstraction is what lets you change the inside without disturbing everyone who relies on the outside.
+
+214
+00:20:44.276 --> 00:20:46.658
+The third principle is inheritance.
+
+215
+00:20:46.658 --> 00:20:52.306
+A subclass receives the attributes and operations of a superclass and adds its own.
+
+216
+00:20:52.306 --> 00:20:58.363
+StaffMember holds a staff identifier, a name, contact information and an employment type.
+
+217
+00:20:58.363 --> 00:21:03.331
+Instructor and PersonalTrainer inherit all four, and then each adds more.
+
+218
+00:21:03.331 --> 00:21:05.645
+An instructor adds certifications.
+
+219
+00:21:05.645 --> 00:21:08.299
+A personal trainer adds an hourly rate.
+
+220
+00:21:08.299 --> 00:21:10.817
+The test is a real is-a relationship.
+
+221
+00:21:10.817 --> 00:21:13.676
+An instructor genuinely is a staff member.
+
+222
+00:21:13.676 --> 00:21:22.319
+Two classes that merely share an attribute called name are not a family, and forcing them into one is a classic design mistake.
+
+223
+00:21:22.319 --> 00:21:24.837
+The fourth principle is polymorphism.
+
+224
+00:21:24.837 --> 00:21:28.852
+Different classes answer the same message in their own way.
+
+225
+00:21:28.852 --> 00:21:32.731
+Suppose we ask any staff member for upcoming commitments.
+
+226
+00:21:32.731 --> 00:21:37.291
+This is an illustrative operation, not part of the canonical model.
+
+227
+00:21:37.291 --> 00:21:40.694
+An instructor answers with the classes they teach.
+
+228
+00:21:40.694 --> 00:21:44.641
+A personal trainer answers with their one to one sessions.
+
+229
+00:21:44.641 --> 00:21:48.044
+The caller does not care which kind it is holding.
+
+230
+00:21:48.044 --> 00:21:51.310
+It just asks, and each object answers correctly.
+
+231
+00:21:51.310 --> 00:21:54.656
+Object oriented is one way to organize logic.
+
+232
+00:21:54.656 --> 00:22:00.529
+There are two others worth recognizing, because modern languages mix all three.
+
+233
+00:22:00.529 --> 00:22:02.982
+Let's use one Pulse Fitness rule.
+
+234
+00:22:02.982 --> 00:22:07.294
+Cancel a booking, and promote the first waitlisted member.
+
+235
+00:22:07.294 --> 00:22:11.234
+In the procedural style, one routine does everything.
+
+236
+00:22:11.234 --> 00:22:23.278
+It sets the booking's status to cancelled in a shared list, looks up the waiting list for that session, and if anyone is waiting, sets their booking to confirmed.
+
+237
+00:22:23.278 --> 00:22:28.556
+It is short and direct, and for a small linear task that is a strength.
+
+238
+00:22:28.556 --> 00:22:31.455
+The cost shows up as the program grows.
+
+239
+00:22:31.455 --> 00:22:41.789
+Every caller that touches a status has to remember the rules, and the data is shared by everyone, so a mistake in one place breaks another.
+
+240
+00:22:41.789 --> 00:22:49.074
+In the object oriented style, the booking cancels itself and tells its session that a spot opened.
+
+241
+00:22:49.074 --> 00:22:51.453
+The session decides who is next.
+
+242
+00:22:51.453 --> 00:22:57.103
+The rule sits beside the data it protects, so a new caller cannot forget it.
+
+243
+00:22:57.103 --> 00:23:00.325
+The functional style does it differently again.
+
+244
+00:23:00.325 --> 00:23:07.728
+Its building block is a function that takes input and returns output, and it changes nothing outside itself.
+
+245
+00:23:07.728 --> 00:23:17.187
+Cancel and promote takes the list of bookings, and returns a new list, with one booking cancelled and the first waiting booking confirmed.
+
+246
+00:23:17.187 --> 00:23:19.106
+Nothing is changed in place.
+
+247
+00:23:19.106 --> 00:23:24.590
+That makes it easy to test, because the same input always gives the same output.
+
+248
+00:23:24.590 --> 00:23:32.198
+The cost is that modelling things that change over time, like a booking moving through states, needs more care.
+
+249
+00:23:32.198 --> 00:23:37.134
+Be wary of tables that call a style secure, or insecure, or unintuitive.
+
+250
+00:23:37.134 --> 00:23:39.259
+Those judgments miss the point.
+
+251
+00:23:39.259 --> 00:23:44.262
+Each style organizes the same work differently, with different strengths.
+
+252
+00:23:44.262 --> 00:23:47.004
+Python and JavaScript support all three.
+
+253
+00:23:47.004 --> 00:23:49.883
+Most modern Java uses functional features.
+
+254
+00:23:49.883 --> 00:23:54.750
+So the sensible question is, which style fits this part of the problem?
+
+255
+00:23:54.750 --> 00:24:04.552
+UML and this course lean on the object view, because business things with life cycles, like bookings and memberships, map naturally to classes.
+
+256
+00:24:04.552 --> 00:24:05.283
+Quick recap.
+
+257
+00:24:05.283 --> 00:24:09.186
+Objects hold data and operations, and classes are the templates.
+
+258
+00:24:09.186 --> 00:24:11.321
+Encapsulation bundles and protects.
+
+259
+00:24:11.321 --> 00:24:13.577
+Abstraction hides how and shows what.
+
+260
+00:24:13.577 --> 00:24:16.748
+Inheritance reuses through a real is-a relationship.
+
+261
+00:24:16.748 --> 00:24:21.138
+Polymorphism lets different classes answer the same message differently.
+
+262
+00:24:21.138 --> 00:24:27.724
+Procedural, functional and object oriented are three ways to organize one piece of logic, and none is wrong.
+
+263
+00:24:27.724 --> 00:24:32.016
+Now to the model that fills the rest of this lecture.
+
+264
+00:24:32.016 --> 00:24:37.279
+A use case is a goal that an actor can reach by using the system.
+
+265
+00:24:37.279 --> 00:24:53.230
+More formally, the system performs a defined set of actions, and the outcome is something an actor can observe and typically values, whether that actor is a person, another system or a stakeholder.
+
+266
+00:24:53.230 --> 00:25:00.679
+Take the part about value seriously, because it is how you decide what counts as a use case.
+
+267
+00:25:00.679 --> 00:25:02.541
+Book a Class qualifies.
+
+268
+00:25:02.541 --> 00:25:10.800
+A member does it, it takes several steps, and it ends with a Confirmed booking the member cares about.
+
+269
+00:25:10.800 --> 00:25:13.310
+Click the Book button does not.
+
+270
+00:25:13.310 --> 00:25:18.412
+It is a step inside Book a Class, and nobody's goal is a click.
+
+271
+00:25:18.412 --> 00:25:28.776
+A good test is to ask, would the actor describe this as something they wanted done, in one sitting, that leaves them better off?
+
+272
+00:25:28.776 --> 00:25:32.177
+If the answer is yes, you have a use case.
+
+273
+00:25:32.177 --> 00:25:35.172
+If the answer is no, you have a step.
+
+274
+00:25:35.172 --> 00:25:40.793
+A use case diagram is a picture of how actors can interact with a system.
+
+275
+00:25:40.793 --> 00:25:46.106
+It describes the functional behavior of the system as a user sees it.
+
+276
+00:25:46.106 --> 00:25:52.650
+It shows three things, the actors, the use cases, and the relationships between them.
+
+277
+00:25:52.650 --> 00:25:56.962
+It gives a good overview of what a business system does.
+
+278
+00:25:56.962 --> 00:26:03.276
+And it is a black box view, as we said earlier, because it never opens the system.
+
+279
+00:26:03.276 --> 00:26:06.279
+Here is the part students tend to miss.
+
+280
+00:26:06.279 --> 00:26:09.974
+A use case diagram does not describe procedures.
+
+281
+00:26:09.974 --> 00:26:18.059
+The oval for Book a Class tells you nothing about the order of the steps, the alternatives, or the rules.
+
+282
+00:26:18.059 --> 00:26:29.531
+Those go in a separate written description, which we call a fully dressed use case description, and you will write five of them for Assignment three.
+
+283
+00:26:29.531 --> 00:26:31.841
+So hold two artifacts in mind.
+
+284
+00:26:31.841 --> 00:26:34.305
+The diagram is the map of goals.
+
+285
+00:26:34.305 --> 00:26:38.078
+The descriptions are the detail behind each goal.
+
+286
+00:26:38.078 --> 00:26:42.621
+You need both, and they should never contradict each other.
+
+287
+00:26:42.621 --> 00:26:43.473
+Now actors.
+
+288
+00:26:43.473 --> 00:26:48.201
+An actor is a role outside the system that interacts with it.
+
+289
+00:26:48.201 --> 00:26:50.990
+Three rules keep your actors honest.
+
+290
+00:26:50.990 --> 00:26:54.168
+First, actors are roles, not individuals.
+
+291
+00:26:54.168 --> 00:26:55.873
+Maria is not an actor.
+
+292
+00:26:55.873 --> 00:26:56.648
+Member is.
+
+293
+00:26:56.648 --> 00:26:59.670
+A single person can play several roles.
+
+294
+00:26:59.670 --> 00:27:14.085
+An instructor at Pulse Fitness may also be a member who takes classes on her day off, and she is the Instructor actor when she views a roster and the Member actor when she books a class.
+
+295
+00:27:14.085 --> 00:27:17.960
+And one role can be played by thousands of people.
+
+296
+00:27:17.960 --> 00:27:21.060
+Second, actors can be people or systems.
+
+297
+00:27:21.060 --> 00:27:31.367
+The payment gateway is an actor, even though it is software, because it sits outside the Pulse system and exchanges messages with it.
+
+298
+00:27:31.367 --> 00:27:40.047
+That is why this week's discussion prompt asks you to say which of your actors is a system rather than a person.
+
+299
+00:27:40.047 --> 00:27:43.069
+Third, actors are outside the boundary.
+
+300
+00:27:43.069 --> 00:27:46.092
+If Pulse builds it, it is not an actor.
+
+301
+00:27:46.092 --> 00:27:49.269
+The booking rules live inside the system.
+
+302
+00:27:49.269 --> 00:27:50.897
+The gateway does not.
+
+303
+00:27:50.897 --> 00:27:52.698
+Actors come in two kinds.
+
+304
+00:27:52.698 --> 00:27:58.248
+A primary actor starts a use case because they have a goal the system serves.
+
+305
+00:27:58.248 --> 00:28:06.609
+A supporting actor, which some books call a secondary actor, provides a service the system needs in order to finish.
+
+306
+00:28:06.609 --> 00:28:34.287
+For Pulse Fitness the primary actors are the Member, who books and cancels and manages a membership, the Front-Desk Associate, who checks members in, the Instructor, who views the roster for a class, the Personal Trainer, who schedules a one to one session, the Studio Manager, who asks for the utilization report, and the Equipment Coordinator, who logs and updates equipment issues.
+
+307
+00:28:34.287 --> 00:28:42.504
+The supporting actor is the Payment Gateway, which processes the charge when a membership is purchased or renewed.
+
+308
+00:28:42.504 --> 00:28:45.747
+It never has a goal of its own in our system.
+
+309
+00:28:45.747 --> 00:28:47.838
+It helps others reach theirs.
+
+310
+00:28:47.838 --> 00:28:59.586
+By convention, you put primary actors on the left of the diagram and supporting actors on the right, so a reader sees who wants something and who helps deliver it.
+
+311
+00:28:59.586 --> 00:29:04.380
+The system boundary is the box with the system's name on it.
+
+312
+00:29:04.380 --> 00:29:08.135
+Use cases go inside it and actors stay outside.
+
+313
+00:29:08.135 --> 00:29:15.246
+The boundary is a scope decision, and it is one of the most important things on the page.
+
+314
+00:29:15.246 --> 00:29:23.156
+The case packet says PBMS integrates with Pulse's existing payment gateway and does not replace it.
+
+315
+00:29:23.156 --> 00:29:32.984
+So the gateway is drawn outside, and there is no use case called Process a Card Payment, because that is the gateway's job.
+
+316
+00:29:32.984 --> 00:29:40.574
+The packet also lists a loyalty program as out of scope, so no loyalty use case appears either.
+
+317
+00:29:40.574 --> 00:29:47.605
+Every oval you put inside the box is a commitment, and the boundary is where you say no.
+
+318
+00:29:47.605 --> 00:29:52.798
+The plain line between an actor and a use case is an association.
+
+319
+00:29:52.798 --> 00:29:57.912
+It says the actor takes part in that use case, and nothing more.
+
+320
+00:29:57.912 --> 00:30:01.827
+It carries no direction of time and no ownership.
+
+321
+00:30:01.827 --> 00:30:06.621
+It is the only link allowed between an actor and a use case.
+
+322
+00:30:06.621 --> 00:30:07.564
+Quick recap.
+
+323
+00:30:07.564 --> 00:30:15.269
+A use case is a goal that ends in a result of value, and its steps live in a separate description.
+
+324
+00:30:15.269 --> 00:30:21.559
+Actors are roles outside the boundary, people or systems, primary or supporting.
+
+325
+00:30:21.559 --> 00:30:24.153
+The boundary is a scope decision.
+
+326
+00:30:24.153 --> 00:30:30.207
+An association is the plain line that says an actor takes part in a use case.
+
+327
+00:30:30.207 --> 00:30:34.420
+Now the relationships, and the most important one first.
+
+328
+00:30:34.420 --> 00:30:40.213
+Include links a base use case to another use case that the base always needs.
+
+329
+00:30:40.213 --> 00:30:44.652
+It marks mandatory, reusable behavior of the base use case.
+
+330
+00:30:44.652 --> 00:30:46.307
+Look at Pulse Fitness.
+
+331
+00:30:46.307 --> 00:30:54.809
+Every time a member books a class, the system checks that the membership is active before it creates the booking.
+
+332
+00:30:54.809 --> 00:31:00.828
+Every time a trainer schedules a personal training session, the same check runs.
+
+333
+00:31:00.828 --> 00:31:05.643
+It is required, it is the same check, and two use cases need it.
+
+334
+00:31:05.643 --> 00:31:11.812
+So we pull it out as its own use case, Verify Active Membership, and draw it once.
+
+335
+00:31:11.812 --> 00:31:17.680
+The dashed arrow runs from the base to the included use case, labeled include.
+
+336
+00:31:17.680 --> 00:31:23.473
+The base needs the included behavior, which is why the arrow points that way.
+
+337
+00:31:23.473 --> 00:31:29.041
+If you removed Verify Active Membership, Book a Class would be incomplete.
+
+338
+00:31:29.041 --> 00:31:31.298
+And notice the practical gain.
+
+339
+00:31:31.298 --> 00:31:42.207
+If Pulse changes the rule, say a frozen membership can still book classes for seven more days, you change it in one place, and both flows follow.
+
+340
+00:31:42.207 --> 00:31:44.371
+Extend is the opposite idea.
+
+341
+00:31:44.371 --> 00:31:52.175
+An extending use case adds optional or conditional behavior to a base use case at an extension point.
+
+342
+00:31:52.175 --> 00:31:54.107
+Think about the waitlist.
+
+343
+00:31:54.107 --> 00:31:58.202
+A member tries to book a class and the class is full.
+
+344
+00:31:58.202 --> 00:32:03.843
+At that moment, and only then, the system offers a place on the waitlist.
+
+345
+00:32:03.843 --> 00:32:06.625
+Book a Class is complete without it.
+
+346
+00:32:06.625 --> 00:32:11.416
+Most bookings find a seat and never touch the waitlist at all.
+
+347
+00:32:11.416 --> 00:32:20.766
+So Join Waitlist extends Book a Class, and the extension point is the moment the system discovers that the class is full.
+
+348
+00:32:20.766 --> 00:32:27.179
+The arrow is dashed and labeled extend, and it runs from the extension to the base.
+
+349
+00:32:27.179 --> 00:32:35.370
+The extension needs the base, because there is nothing to join a waitlist for if no booking was attempted.
+
+350
+00:32:35.370 --> 00:32:38.229
+The base does not need the extension.
+
+351
+00:32:38.229 --> 00:32:47.115
+When you write the diagram, write the condition beside the arrow, or note the extension point on the base use case.
+
+352
+00:32:47.115 --> 00:32:52.138
+That condition is what separates a real extend from a vague wish.
+
+353
+00:32:52.138 --> 00:32:57.160
+Here is the test I want you to carry into every diagram you draw.
+
+354
+00:32:57.160 --> 00:33:03.109
+Ask whether the base use case can reach its goal without the second use case.
+
+355
+00:33:03.109 --> 00:33:06.277
+If it cannot, you are looking at include.
+
+356
+00:33:06.277 --> 00:33:10.912
+Book a Class cannot finish without verifying the membership.
+
+357
+00:33:10.912 --> 00:33:17.866
+If it can, and the second use case only runs under a condition, you are looking at extend.
+
+358
+00:33:17.866 --> 00:33:21.651
+Book a Class finishes fine without Join Waitlist.
+
+359
+00:33:21.651 --> 00:33:23.351
+Then ask when it runs.
+
+360
+00:33:23.351 --> 00:33:26.519
+Every time, or only if something is true.
+
+361
+00:33:26.519 --> 00:33:28.759
+Then ask who depends on whom.
+
+362
+00:33:28.759 --> 00:33:33.086
+With include, the base depends on the included use case.
+
+363
+00:33:33.086 --> 00:33:36.717
+With extend, the extension depends on the base.
+
+364
+00:33:36.717 --> 00:33:46.684
+That is why the arrows point in opposite directions, and why getting the direction wrong is a real error and not a drawing quirk.
+
+365
+00:33:46.684 --> 00:33:56.419
+A reversed arrow says that the shared membership check depends on booking, or that booking depends on its own waitlist add on.
+
+366
+00:33:56.419 --> 00:33:59.586
+Both claim the opposite of what you mean.
+
+367
+00:33:59.586 --> 00:34:02.477
+The fourth relationship is generalization.
+
+368
+00:34:02.477 --> 00:34:08.121
+It connects two elements of the same kind, one more general and one more specific.
+
+369
+00:34:08.121 --> 00:34:13.834
+You draw it as a solid line with a hollow triangle pointing at the general element.
+
+370
+00:34:13.834 --> 00:34:15.211
+It works for actors.
+
+371
+00:34:15.211 --> 00:34:24.709
+In the Pulse diagram, Personal Trainer is drawn as a specialization of Instructor, which says a trainer can do whatever an instructor can.
+
+372
+00:34:24.709 --> 00:34:26.430
+Be careful with this one.
+
+373
+00:34:26.430 --> 00:34:34.758
+The class model makes both Instructor and PersonalTrainer subclasses of StaffMember, which is a slightly different claim.
+
+374
+00:34:34.758 --> 00:34:41.848
+Both are defensible, and a Staff Member parent actor is the other natural choice, so decide on purpose.
+
+375
+00:34:41.848 --> 00:34:47.767
+The test is whether every personal trainer really performs the instructor's use cases.
+
+376
+00:34:47.767 --> 00:34:52.929
+Generalization also works for use cases, and it is the rarest relationship.
+
+377
+00:34:52.929 --> 00:35:04.630
+If checking in for a class and checking in for a personal training session grew different enough to separate, they could become two specializations of a general Check In.
+
+378
+00:35:04.630 --> 00:35:09.517
+Today Pulse keeps one use case, because the flows are nearly identical.
+
+379
+00:35:09.517 --> 00:35:13.658
+Two uses of these arrows are wrong, however tempting.
+
+380
+00:35:13.658 --> 00:35:18.268
+The first is using include or extend to mean happens after.
+
+381
+00:35:18.268 --> 00:35:24.284
+A member books a class on Monday and checks in at the front desk on Thursday.
+
+382
+00:35:24.284 --> 00:35:31.394
+It feels as if check in belongs to booking, so students draw an include arrow between them.
+
+383
+00:35:31.394 --> 00:35:37.254
+But the two are separate goals, done days apart, often by different people.
+
+384
+00:35:37.254 --> 00:35:41.786
+Booking can finish without check in, so it is not include.
+
+385
+00:35:41.786 --> 00:35:47.021
+Check in is not an optional add on to booking, so it is not extend.
+
+386
+00:35:47.021 --> 00:35:58.271
+They are linked through the Booking record, and that link is shown by the booking's life cycle, which the state machine will show in week seven.
+
+387
+00:35:58.271 --> 00:36:06.866
+The second wrong use is chopping a big use case into steps with arrows, as if include were a way to decompose.
+
+388
+00:36:06.866 --> 00:36:13.351
+A step with no value to an actor belongs in the flow of events, not on the diagram.
+
+389
+00:36:13.351 --> 00:36:16.242
+Assignment three grades exactly this.
+
+390
+00:36:16.242 --> 00:36:23.586
+A relationship that only means happens after earns no credit, even if it is labeled correctly.
+
+391
+00:36:23.586 --> 00:36:29.130
+Now try it yourself with the include extend widget on the lecture page.
+
+392
+00:36:29.130 --> 00:36:32.410
+It gives you ten Pulse Fitness candidates.
+
+393
+00:36:32.410 --> 00:36:36.079
+Each one shows a short scenario and four facts.
+
+394
+00:36:36.079 --> 00:36:39.984
+Does it run every time, or only under a condition?
+
+395
+00:36:39.984 --> 00:36:42.482
+Is it reused by other use cases?
+
+396
+00:36:42.482 --> 00:36:45.762
+Is it a result an actor values on its own?
+
+397
+00:36:45.762 --> 00:36:52.086
+Then you choose how to draw the link, include, extend, or no relationship at all.
+
+398
+00:36:52.086 --> 00:37:00.441
+The widget draws the arrow and writes out the sentence that your diagram would then claim about the system.
+
+399
+00:37:00.441 --> 00:37:08.015
+Try the waitlist and choose extend, then press Flip arrow, and read what the reversed arrow says.
+
+400
+00:37:08.015 --> 00:37:14.262
+The sentence will not match what you meant, and seeing it in words is the point.
+
+401
+00:37:14.262 --> 00:37:24.569
+Look for the candidates where no relationship is the right answer, for example choosing a membership tier while buying a membership.
+
+402
+00:37:24.569 --> 00:37:27.770
+That is a step in a flow, not a use case.
+
+403
+00:37:27.770 --> 00:37:32.690
+Work through all ten, and read the explanation on any you miss.
+
+404
+00:37:32.690 --> 00:37:33.502
+Quick recap.
+
+405
+00:37:33.502 --> 00:37:40.203
+Include is mandatory, reusable behavior of the base use case, with the arrow from base to included.
+
+406
+00:37:40.203 --> 00:37:47.649
+Extend is optional or conditional behavior added at an extension point, with the arrow from extension to base.
+
+407
+00:37:47.649 --> 00:37:51.101
+Generalization links two elements of the same kind.
+
+408
+00:37:51.101 --> 00:37:54.621
+Neither include nor extend ever means happens after.
+
+409
+00:37:54.621 --> 00:37:56.660
+Pause the video and try this.
+
+410
+00:37:56.660 --> 00:38:05.869
+When a member cancels a Confirmed booking and other members are waiting, the system moves the first waitlisted member to Confirmed.
+
+411
+00:38:05.869 --> 00:38:07.627
+Three teammates disagree.
+
+412
+00:38:07.627 --> 00:38:14.587
+One says include, one says extend, one says draw no relationship and write it as an alternate flow.
+
+413
+00:38:14.587 --> 00:38:22.110
+Decide which readings are defensible, and for the one you pick, name the arrow direction and the condition.
+
+414
+00:38:22.110 --> 00:38:23.586
+You have two minutes.
+
+415
+00:40:23.586 --> 00:40:25.538
+Let's check the reasoning.
+
+416
+00:40:25.538 --> 00:40:27.340
+Teammate A said include.
+
+417
+00:40:27.340 --> 00:40:28.466
+Apply the test.
+
+418
+00:40:28.466 --> 00:40:32.220
+Can Cancel a Booking finish without the promotion?
+
+419
+00:40:32.220 --> 00:40:32.520
+Yes.
+
+420
+00:40:32.520 --> 00:40:39.352
+Plenty of cancellations happen with nobody waiting, and the cancellation is still complete.
+
+421
+00:40:39.352 --> 00:40:41.904
+Does the promotion run every time?
+
+422
+00:40:41.904 --> 00:40:42.130
+No.
+
+423
+00:40:42.130 --> 00:40:44.307
+Only when someone is waiting.
+
+424
+00:40:44.307 --> 00:40:46.709
+So include fails on both counts.
+
+425
+00:40:46.709 --> 00:40:49.712
+Teammate B said extend, and that passes.
+
+426
+00:40:49.712 --> 00:41:00.748
+The promotion is conditional, the base is complete without it, and the extension point is the moment the system sees that the class has a waitlist.
+
+427
+00:41:00.748 --> 00:41:06.153
+The arrow runs from Promote First Waitlisted Member to Cancel a Booking.
+
+428
+00:41:06.153 --> 00:41:14.111
+Teammate C proposed writing it as an alternate flow of the cancellation, with no separate use case at all.
+
+429
+00:41:14.111 --> 00:41:16.138
+That is a sound choice too.
+
+430
+00:41:16.138 --> 00:41:26.649
+A promoted member's seat is a result of value to that member, so the extend version is reasonable, but many teams would not give it an oval.
+
+431
+00:41:26.649 --> 00:41:28.751
+Both B and C are defensible.
+
+432
+00:41:28.751 --> 00:41:33.931
+A is not, and the reason is the test, not a rule you had to memorize.
+
+433
+00:41:33.931 --> 00:41:40.498
+A use case model is built in steps, and the steps are also the outline of your assignment.
+
+434
+00:41:40.498 --> 00:41:43.052
+Step one is to describe the system.
+
+435
+00:41:43.052 --> 00:41:49.474
+Write one short statement of purpose and a first line around what is in and what is out.
+
+436
+00:41:49.474 --> 00:42:01.076
+For PBMS, the system manages membership, class booking, front desk check in, equipment tracking and reporting, and it leaves payment processing to the gateway.
+
+437
+00:42:01.076 --> 00:42:05.454
+Step two is to identify the actors, individuals and systems.
+
+438
+00:42:05.454 --> 00:42:06.986
+The method is simple.
+
+439
+00:42:06.986 --> 00:42:16.400
+Walk the stakeholder roster in the case packet and ask of each one, does this person or system interact directly with the system?
+
+440
+00:42:16.400 --> 00:42:18.735
+Some stakeholders fail the test.
+
+441
+00:42:18.735 --> 00:42:25.521
+The sponsor cares enormously about PBMS but never touches it, so the sponsor is not an actor.
+
+442
+00:42:25.521 --> 00:42:29.023
+The same goes for a vendor bidding on the build.
+
+443
+00:42:29.023 --> 00:42:32.672
+Then separate primary actors from supporting ones.
+
+444
+00:42:32.672 --> 00:42:38.218
+If you are unsure whether something is inside or outside, ask who builds it.
+
+445
+00:42:38.218 --> 00:42:41.793
+That one question settles most boundary disputes.
+
+446
+00:42:41.793 --> 00:42:44.968
+Step three is to define the actors' goals.
+
+447
+00:42:44.968 --> 00:42:49.956
+For each actor, ask, what do you want to achieve with this system?
+
+448
+00:42:49.956 --> 00:42:56.608
+Each goal that finishes in one sitting, with a result of value, is a candidate use case.
+
+449
+00:42:56.608 --> 00:42:59.178
+Name it with a verb and an object.
+
+450
+00:42:59.178 --> 00:43:04.317
+The member wants to book a class, cancel a booking, join a waitlist.
+
+451
+00:43:04.317 --> 00:43:08.248
+The front desk associate wants to check a member in.
+
+452
+00:43:08.248 --> 00:43:15.806
+The equipment coordinator wants to log an equipment issue, and sometimes to update an item's status.
+
+453
+00:43:15.806 --> 00:43:17.620
+Scope is the skill here.
+
+454
+00:43:17.620 --> 00:43:23.743
+Too small, and you get clicks and fragments, like select class or confirm button.
+
+455
+00:43:23.743 --> 00:43:32.813
+Too big, and you get subsystems, like manage memberships, which hides purchase, renew, freeze and cancel under one oval.
+
+456
+00:43:32.813 --> 00:43:41.278
+A freeze pauses a membership and a cancellation ends it, and they have different conditions and different flows.
+
+457
+00:43:41.278 --> 00:43:43.621
+So they are separate use cases.
+
+458
+00:43:43.621 --> 00:43:50.121
+If you find you cannot say what result the actor gets, the goal is probably too small.
+
+459
+00:43:50.121 --> 00:43:55.034
+If you cannot describe it in one sitting, it is probably too big.
+
+460
+00:43:55.034 --> 00:43:57.483
+Step four is to create scenarios.
+
+461
+00:43:57.483 --> 00:44:03.865
+For each use case, write the main success flow as numbered steps, then the alternates.
+
+462
+00:44:03.865 --> 00:44:10.024
+What if the class is full, the membership has lapsed, or the member has no booking?
+
+463
+00:44:10.024 --> 00:44:15.886
+Step five is to identify the preconditions, the trigger and the postconditions.
+
+464
+00:44:15.886 --> 00:44:20.784
+A precondition is what must be true before the use case can start.
+
+465
+00:44:20.784 --> 00:44:23.752
+The trigger is the event that starts it.
+
+466
+00:44:23.752 --> 00:44:27.091
+A postcondition is what is true when it ends.
+
+467
+00:44:27.091 --> 00:44:33.547
+For Check In at Front Desk, the member must have a Confirmed booking for a class today.
+
+468
+00:44:33.547 --> 00:44:37.035
+The trigger is the member arriving at the desk.
+
+469
+00:44:37.035 --> 00:44:44.307
+The main flow runs through selecting the member, verifying the booking, and marking it checked in.
+
+470
+00:44:44.307 --> 00:44:48.463
+An alternate flow branches off a specific numbered step.
+
+471
+00:44:48.463 --> 00:44:54.696
+If at step two the member has no booking today, the system offers a walk in booking.
+
+472
+00:44:54.696 --> 00:45:02.859
+The postcondition is that the booking is checked in, or that nothing changed and the associate was redirected.
+
+473
+00:45:02.859 --> 00:45:08.276
+Steps four and five are where the includes and extends reveal themselves.
+
+474
+00:45:08.276 --> 00:45:11.851
+Now the habits that keep a use case model useful.
+
+475
+00:45:11.851 --> 00:45:13.165
+Name consistently.
+
+476
+00:45:13.165 --> 00:45:18.856
+Choose one pattern, verb plus object, and use the same actor names everywhere.
+
+477
+00:45:18.856 --> 00:45:20.972
+Keep the level of detail low.
+
+478
+00:45:20.972 --> 00:45:28.634
+Too much detail is confusing, because the diagram is an overview and the steps belong in the description.
+
+479
+00:45:28.634 --> 00:45:34.983
+Review every association and ask whether this actor really takes part in this use case.
+
+480
+00:45:34.983 --> 00:45:39.798
+A diagram with a line from every actor to everything says nothing.
+
+481
+00:45:39.798 --> 00:45:45.125
+Show the boundary on purpose, and leave a note for anything you left out.
+
+482
+00:45:45.125 --> 00:45:49.795
+Focus on functions and interactions, not screens and technology.
+
+483
+00:45:49.795 --> 00:45:58.916
+Understand the dynamics of the system before you draw, because use cases come from what people do, not from what a menu says.
+
+484
+00:45:58.916 --> 00:46:07.819
+Iterate, because use cases change as the system changes, so version the diagram and keep it in step with the requirements.
+
+485
+00:46:07.819 --> 00:46:08.548
+And trace.
+
+486
+00:46:08.548 --> 00:46:14.897
+Every use case should answer to a requirement, which is the matrix from lecture five A.
+
+487
+00:46:14.897 --> 00:46:17.790
+Let's connect all this to your coursework.
+
+488
+00:46:17.790 --> 00:46:27.299
+Assignment three asks for at least six actors and at least ten use cases, across membership, booking, front desk, equipment and reporting.
+
+489
+00:46:27.299 --> 00:46:37.910
+It wants at least two includes and two extends, each modelling genuinely shared or conditional behavior, plus a generalization if your model supports one.
+
+490
+00:46:37.910 --> 00:46:48.383
+Then come five fully dressed descriptions, each with an alternate flow branching off a numbered step, and a short trace to your requirement identifiers.
+
+491
+00:46:48.383 --> 00:46:50.863
+See the week overview for due dates.
+
+492
+00:46:50.863 --> 00:46:54.584
+Lab one approaches the same ideas from the other side.
+
+493
+00:46:54.584 --> 00:46:58.167
+You write a program that validates a use case model.
+
+494
+00:46:58.167 --> 00:47:09.949
+It checks that associations connect actors to use cases, that relationships connect use cases, and that there are no duplicate names, no self relationships, and no cycles.
+
+495
+00:47:09.949 --> 00:47:16.977
+It also reports orphans, which the lab defines strictly as use cases with no direct actor association.
+
+496
+00:47:16.977 --> 00:47:23.454
+In a real diagram, an included use case like Verify Active Membership has no actor of its own.
+
+497
+00:47:23.454 --> 00:47:29.793
+Follow the lab's definition for the autograder, and mention the difference in your write up.
+
+498
+00:47:29.793 --> 00:47:30.568
+Quick recap.
+
+499
+00:47:30.568 --> 00:47:39.098
+Describe the system, identify actors, define their goals, write scenarios, then pin down preconditions, triggers and postconditions.
+
+500
+00:47:39.098 --> 00:47:44.913
+The flows are where you discover includes and extends, so draw them after you write flows.
+
+501
+00:47:44.913 --> 00:47:51.310
+Keep names consistent, detail low and the model current, and trace every use case to a requirement.
+
+502
+00:47:51.310 --> 00:47:59.042
+Let's put the method to work on one slice of Pulse Fitness, the booking area, and watch the diagram grow.
+
+503
+00:47:59.042 --> 00:48:01.251
+Step one, describe the system.
+
+504
+00:48:01.251 --> 00:48:10.750
+PBMS lets members book classes across four studios with real waitlists, and it leaves payment processing to the existing gateway.
+
+505
+00:48:10.750 --> 00:48:15.536
+Everything about the gateway's internals is outside the boundary.
+
+506
+00:48:15.536 --> 00:48:17.745
+Step two, identify the actors.
+
+507
+00:48:17.745 --> 00:48:19.880
+The member books and cancels.
+
+508
+00:48:19.880 --> 00:48:23.046
+The front desk associate checks members in.
+
+509
+00:48:23.046 --> 00:48:26.286
+The instructor views the roster for a class.
+
+510
+00:48:26.286 --> 00:48:29.968
+Which of these is primary and which is supporting?
+
+511
+00:48:29.968 --> 00:48:34.754
+All three are primary, because each has a goal the system serves.
+
+512
+00:48:34.754 --> 00:48:42.412
+The payment gateway is a supporting actor, but notice that it does not appear in booking a class at all.
+
+513
+00:48:42.412 --> 00:48:47.861
+It appears only in the use cases for purchasing and renewing a membership.
+
+514
+00:48:47.861 --> 00:48:58.759
+Drawing it into the booking area would be a mistake, because a line from an actor to a use case should mean that this actor really takes part in it.
+
+515
+00:48:58.759 --> 00:49:00.627
+Step three, define goals.
+
+516
+00:49:00.627 --> 00:49:05.933
+From the member's side the goals are Book a Class and Cancel a Booking.
+
+517
+00:49:05.933 --> 00:49:09.670
+From the associate's side, Check In at Front Desk.
+
+518
+00:49:09.670 --> 00:49:13.108
+From the instructor's side, View Class Roster.
+
+519
+00:49:13.108 --> 00:49:19.760
+Each is one actor's goal, completed in one sitting, with a result that actor cares about.
+
+520
+00:49:19.760 --> 00:49:23.871
+We draw an association from each actor to its use case.
+
+521
+00:49:23.871 --> 00:49:25.889
+Now consider Join Waitlist.
+
+522
+00:49:25.889 --> 00:49:26.935
+Who does that?
+
+523
+00:49:26.935 --> 00:49:31.569
+A member, but only because a booking attempt hit a full class.
+
+524
+00:49:31.569 --> 00:49:38.220
+We do not know yet whether it deserves its own oval or whether it belongs inside booking.
+
+525
+00:49:38.220 --> 00:49:48.983
+That is not a problem, it is exactly the kind of question the next step answers, because scenarios show where behavior is shared or conditional.
+
+526
+00:49:48.983 --> 00:49:53.915
+So we leave Join Waitlist on the board as a candidate and move on.
+
+527
+00:49:53.915 --> 00:49:55.933
+Notice the discipline here.
+
+528
+00:49:55.933 --> 00:50:02.136
+We have a first diagram after only three steps, and it is deliberately provisional.
+
+529
+00:50:02.136 --> 00:50:06.621
+The relationships come after we write the flows, not before.
+
+530
+00:50:06.621 --> 00:50:08.603
+Step four, create scenarios.
+
+531
+00:50:08.603 --> 00:50:11.223
+Write the main flow for Book a Class.
+
+532
+00:50:11.223 --> 00:50:14.055
+One, the member selects a class session.
+
+533
+00:50:14.055 --> 00:50:17.949
+Two, the system verifies that the membership is active.
+
+534
+00:50:17.949 --> 00:50:22.269
+Three, the system checks the remaining capacity of the class.
+
+535
+00:50:22.269 --> 00:50:25.455
+Four, the system creates a Confirmed booking.
+
+536
+00:50:25.455 --> 00:50:28.287
+Five, the system shows the confirmation.
+
+537
+00:50:28.287 --> 00:50:33.314
+Now the alternates, and each must branch from a specific numbered step.
+
+538
+00:50:33.314 --> 00:50:34.447
+Alternate two a.
+
+539
+00:50:34.447 --> 00:50:36.500
+The membership is not active.
+
+540
+00:50:36.500 --> 00:50:40.961
+The booking is refused at step two, and the member is told why.
+
+541
+00:50:40.961 --> 00:50:42.235
+Alternate three a.
+
+542
+00:50:42.235 --> 00:50:43.510
+The class is full.
+
+543
+00:50:43.510 --> 00:50:47.263
+The system offers the member a place on the waitlist.
+
+544
+00:50:47.263 --> 00:50:50.236
+Read these flows and two things stand out.
+
+545
+00:50:50.236 --> 00:50:56.963
+Step two, the membership check, will be needed by every other use case that reserves something.
+
+546
+00:50:56.963 --> 00:51:00.149
+And alternate three a only happens sometimes.
+
+547
+00:51:00.149 --> 00:51:10.345
+Those two observations, one about shared behavior and one about conditional behavior, are exactly what include and extend were invented to name.
+
+548
+00:51:10.345 --> 00:51:12.037
+Step five is conditions.
+
+549
+00:51:12.037 --> 00:51:16.762
+For Book a Class, the precondition is that the member is signed in.
+
+550
+00:51:16.762 --> 00:51:20.430
+The trigger is the member selecting a class session.
+
+551
+00:51:20.430 --> 00:51:27.200
+The postcondition is that a Confirmed or Waitlisted booking exists, or that nothing has changed.
+
+552
+00:51:27.200 --> 00:51:29.104
+Now test the relationships.
+
+553
+00:51:29.104 --> 00:51:40.176
+The membership check at step two is mandatory, because every booking has it, and shared, because scheduling a personal training session needs the same check.
+
+554
+00:51:40.176 --> 00:51:49.133
+So it becomes its own use case, Verify Active Membership, and both bases include it, with arrows running from base to included.
+
+555
+00:51:49.133 --> 00:51:59.852
+The waitlist offer in alternate three a is optional and conditional, because it happens only when the class is full, and booking is complete without it.
+
+556
+00:51:59.852 --> 00:52:10.149
+So Join Waitlist extends Book a Class, with the arrow running from the extension to the base and the extension point written as the class is full.
+
+557
+00:52:10.149 --> 00:52:12.758
+Apply the include test one more time.
+
+558
+00:52:12.758 --> 00:52:15.861
+Remove the check, and booking is incomplete.
+
+559
+00:52:15.861 --> 00:52:19.034
+Remove the waitlist, and booking still works.
+
+560
+00:52:19.034 --> 00:52:21.490
+Now look at what we did not link.
+
+561
+00:52:21.490 --> 00:52:26.625
+Check In at Front Desk is not connected to Book a Class by any arrow.
+
+562
+00:52:26.625 --> 00:52:29.974
+It happens days later, for a different actor.
+
+563
+00:52:29.974 --> 00:52:32.653
+It is neither included nor extended.
+
+564
+00:52:32.653 --> 00:52:44.784
+It is a separate use case, and the booking connects to it through the Booking record, which the state machine in week seven will track from Confirmed to CheckedIn.
+
+565
+00:52:44.784 --> 00:52:49.100
+That is the discipline: leaving a link out is a claim too.
+
+566
+00:52:49.100 --> 00:52:52.003
+This is the full Pulse Fitness diagram.
+
+567
+00:52:52.003 --> 00:52:58.626
+Seven actors, fourteen use cases, two includes, two extends and one actor generalization.
+
+568
+00:52:58.626 --> 00:53:00.635
+Read it as a set of claims.
+
+569
+00:53:00.635 --> 00:53:14.105
+Update Equipment Status extends Log an Equipment Issue because a minor report is only a note, and the coordinator changes the status only after confirming that the fault is serious.
+
+570
+00:53:14.105 --> 00:53:20.654
+Personal Trainer specializes Instructor, so a trainer can do whatever an instructor can.
+
+571
+00:53:20.654 --> 00:53:27.724
+Every line is a sentence you can defend, and that is the standard I expect in Assignment three.
+
+572
+00:53:27.724 --> 00:53:31.502
+Let's finish with the mistakes I see most often.
+
+573
+00:53:31.502 --> 00:53:36.225
+Number one is using include or extend to mean happens after.
+
+574
+00:53:36.225 --> 00:53:43.624
+A member books on Monday and checks in on Thursday, and a student draws an arrow between them.
+
+575
+00:53:43.624 --> 00:53:50.157
+Include and extend describe behavior inside a use case, not order across use cases.
+
+576
+00:53:50.157 --> 00:53:51.889
+Ask the test question.
+
+577
+00:53:51.889 --> 00:53:56.533
+Can the base finish without it, and does it run every time?
+
+578
+00:53:56.533 --> 00:54:02.437
+If the two use cases simply happen one after the other, leave the link out.
+
+579
+00:54:02.437 --> 00:54:05.034
+Number two is the reversed arrow.
+
+580
+00:54:05.034 --> 00:54:09.285
+Include points from the base to the included use case.
+
+581
+00:54:09.285 --> 00:54:12.827
+Extend points from the extension to the base.
+
+582
+00:54:12.827 --> 00:54:22.902
+A reversed arrow says the opposite thing, that the shared check depends on booking, or that booking depends on its own waitlist.
+
+583
+00:54:22.902 --> 00:54:26.523
+Number three is making a step into a use case.
+
+584
+00:54:26.523 --> 00:54:29.671
+Choose a membership tier, or click Book.
+
+585
+00:54:29.671 --> 00:54:33.843
+These are steps in a flow with no value on their own.
+
+586
+00:54:33.843 --> 00:54:41.793
+A use case ends in a result an actor cares about, so write steps into the flow, not onto the diagram.
+
+587
+00:54:41.793 --> 00:54:44.604
+Number four is getting actors wrong.
+
+588
+00:54:44.604 --> 00:54:47.571
+An actor is a role outside the system.
+
+589
+00:54:47.571 --> 00:54:56.082
+If you draw the booking rules as an actor, you have put something Pulse builds on the wrong side of the line.
+
+590
+00:54:56.082 --> 00:55:05.999
+If you draw Maria, you have drawn a person instead of a role, and the diagram will not survive the day another member walks in.
+
+591
+00:55:05.999 --> 00:55:11.543
+Ask who builds it, and ask whether the name would apply to many people.
+
+592
+00:55:11.543 --> 00:55:15.134
+Number five is linking everyone to everything.
+
+593
+00:55:15.134 --> 00:55:27.315
+A diagram with a line from every actor to every use case says nothing, and a use case with no actor and no relationship is a sign that something is missing.
+
+594
+00:55:27.315 --> 00:55:33.328
+Every use case should be reachable by an actor, directly or through its base.
+
+595
+00:55:33.328 --> 00:55:43.556
+Every association should be defensible when someone asks, and there is a variant of this mistake in the way we talk about diagrams.
+
+596
+00:55:43.556 --> 00:55:47.226
+A use case diagram is behavioral and black box.
+
+597
+00:55:47.226 --> 00:55:51.833
+It is not structural, and black box does not mean behavior.
+
+598
+00:55:51.833 --> 00:55:55.034
+Name the family and the level separately.
+
+599
+00:55:55.034 --> 00:55:58.932
+Here is a way to avoid all five before you submit.
+
+600
+00:55:58.932 --> 00:56:02.985
+Walk your diagram with a pencil and check each line.
+
+601
+00:56:02.985 --> 00:56:06.025
+For every dashed arrow, apply the test.
+
+602
+00:56:06.025 --> 00:56:08.441
+Can the base finish without it?
+
+603
+00:56:08.441 --> 00:56:10.234
+Does it run every time?
+
+604
+00:56:10.234 --> 00:56:14.521
+Is the arrow direction right for include or for extend?
+
+605
+00:56:14.521 --> 00:56:18.185
+For every oval, ask what result the actor gets.
+
+606
+00:56:18.185 --> 00:56:23.095
+For every actor, ask whether it is a role outside the boundary.
+
+607
+00:56:23.095 --> 00:56:32.059
+Then read your five descriptions against the diagram, and make sure the steps in the flow match the lines you drew.
+
+608
+00:56:32.059 --> 00:56:40.556
+If the description says the membership check is optional while the diagram includes it, one of them is wrong.
+
+609
+00:56:40.556 --> 00:56:42.738
+A word about the assignment.
+
+610
+00:56:42.738 --> 00:56:54.820
+Generative AI is permitted with an AI use note, but the actors, the use cases and the relationship choices must be yours and defensible, in your own words.
+
+611
+00:56:54.820 --> 00:57:02.069
+A reviewer can ask why you drew an arrow, and the answer has to come from your own reasoning.
+
+612
+00:57:02.069 --> 00:57:03.653
+Let's pull it together.
+
+613
+00:57:03.653 --> 00:57:08.751
+Models earn their place by reducing reality to what matters for a purpose.
+
+614
+00:57:08.751 --> 00:57:20.256
+Structure describes what a system is made of and behavior describes what happens over time, and black box and white box is a separate question about how much is shown.
+
+615
+00:57:20.256 --> 00:57:27.834
+UML gives one diagram for each of five business models, class, use case, activity, state machine and sequence.
+
+616
+00:57:27.834 --> 00:57:39.063
+Object oriented thinking rests on objects and classes with encapsulation, abstraction, inheritance and polymorphism, and it is one of three ways to organize logic.
+
+617
+00:57:39.063 --> 00:57:45.401
+A use case diagram shows actors, who are roles outside a boundary, and the goals they reach.
+
+618
+00:57:45.401 --> 00:57:48.226
+Association links an actor to a use case.
+
+619
+00:57:48.226 --> 00:57:51.808
+Include is mandatory, reusable behavior of the base.
+
+620
+00:57:51.808 --> 00:57:56.699
+Extend is optional or conditional behavior added at an extension point.
+
+621
+00:57:56.699 --> 00:57:59.937
+Generalization links elements of the same kind.
+
+622
+00:57:59.937 --> 00:58:05.793
+The five step method takes you from a system description to scenarios and conditions.
+
+623
+00:58:05.793 --> 00:58:14.041
+Next time, in lecture six A, we move from the left column of the whiteboard to the right one, from goals to things.
+
+624
+00:58:14.041 --> 00:58:28.888
+You will take the nouns hiding in your use case descriptions, such as member, booking, class session and equipment item, and turn them into classes with attributes, operations, associations and multiplicity.
+
+625
+00:58:28.888 --> 00:58:37.854
+The descriptions you write for Assignment three are its raw material, so write them carefully, with specific alternate flows.
+
+626
+00:58:37.854 --> 00:58:47.537
+Before then, work through the include extend widget, start Lab one, and begin your actor and use case list from the stakeholder roster.
+
+627
+00:58:47.537 --> 00:58:55.570
+Bring one use case you are unsure how to scope, and one pair where you cannot decide between include and extend.
+
+628
+00:58:55.570 --> 00:58:58.726
+Those are the questions that teach the most.
+
+629
+00:58:58.726 --> 00:59:02.168
+This week's discussion prompt is a good warm up.
+
+630
+00:59:02.168 --> 00:59:10.345
+Pick an everyday service, list two actors and three use cases, and say which one is a system rather than a person.

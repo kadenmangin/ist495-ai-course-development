@@ -1,0 +1,2747 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.503
+The steering group is meeting about the Pulse Booking and Membership System, which everyone calls PBMS.
+
+2
+00:00:07.503 --> 00:00:09.615
+The analysis models are done.
+
+3
+00:00:09.615 --> 00:00:17.337
+The class diagram is signed off, the booking state machine is signed off, and the screens have wireframes.
+
+4
+00:00:17.337 --> 00:00:23.310
+Then Renee Okafor, the owner, asks the question that none of those models answers.
+
+5
+00:00:23.310 --> 00:00:26.442
+Where is this thing actually going to live?
+
+6
+00:00:26.442 --> 00:00:28.263
+Do I have to buy servers?
+
+7
+00:00:28.263 --> 00:00:30.376
+Do I put one in every studio?
+
+8
+00:00:30.376 --> 00:00:38.024
+What happens at Harbor when the Wi-Fi drops, and what happens when we open Northside in about ten months?
+
+9
+00:00:38.024 --> 00:00:40.428
+She is not asking about features.
+
+10
+00:00:40.428 --> 00:00:51.282
+She is asking about machines, networks and money, with a hard deadline eight months away and a one-time budget of three hundred ten thousand dollars.
+
+11
+00:00:51.282 --> 00:00:57.619
+Answering her is the job of the physical architecture layer, and it is today's lecture.
+
+12
+00:00:57.619 --> 00:00:59.586
+This is lecture thirteen A.
+
+13
+00:00:59.586 --> 00:01:03.823
+By the end of this lecture you should be able to do five things.
+
+14
+00:01:03.823 --> 00:01:15.939
+One, name the four jobs every application does and the three kinds of hardware, and place each job on a machine in server-based, client-based, two-tier, three-tier and n-tier designs.
+
+15
+00:01:15.939 --> 00:01:25.010
+Two, compare those architectures on cost, development effort, interface, security and scalability, and choose one for a described system.
+
+16
+00:01:25.010 --> 00:01:34.610
+Three, explain cloud computing, the Internet of Things and green information technology, with one benefit and one risk of each for Pulse Fitness.
+
+17
+00:01:34.610 --> 00:01:43.680
+Four, write operational, performance, security and cultural requirements that are measurable, and say what each does to the architecture.
+
+18
+00:01:43.680 --> 00:01:48.844
+And five, read and draw a deployment diagram in the Unified Modeling Language.
+
+19
+00:01:48.844 --> 00:02:02.483
+Assignment five asks you to recommend a physical architecture and defend it against case constraints, so this lecture is the toolkit for that answer, and lecture thirteen B is the workshop where you use it.
+
+20
+00:02:02.483 --> 00:02:05.259
+You have already designed three layers.
+
+21
+00:02:05.259 --> 00:02:08.746
+The problem domain layer says what the system is.
+
+22
+00:02:08.746 --> 00:02:12.234
+The data management layer says how data persists.
+
+23
+00:02:12.234 --> 00:02:16.504
+The human-computer interaction layer says how people use it.
+
+24
+00:02:16.504 --> 00:02:20.775
+The physical architecture layer says where all of that runs.
+
+25
+00:02:20.775 --> 00:02:28.034
+Formally, its job is to decide which parts of the application software are assigned to which hardware.
+
+26
+00:02:28.034 --> 00:02:30.312
+That job produces three outputs.
+
+27
+00:02:30.312 --> 00:02:34.725
+An architecture design, which is the pattern, like three-tier.
+
+28
+00:02:34.725 --> 00:02:40.276
+A hardware and software specification, which says what each machine must have.
+
+29
+00:02:40.276 --> 00:02:46.540
+And a deployment diagram, which draws the result so that other people can argue with it.
+
+30
+00:02:46.540 --> 00:02:49.529
+A good way to think of it is a floor plan.
+
+31
+00:02:49.529 --> 00:02:53.728
+The class diagram describes the rooms and what each is for.
+
+32
+00:02:53.728 --> 00:03:02.483
+The physical architecture decides which building they go in, how thick the walls are and where the doors to the street are.
+
+33
+00:03:02.483 --> 00:03:04.658
+Where does the answer come from?
+
+34
+00:03:04.658 --> 00:03:08.397
+Not from taste, and not from whatever the vendor sells.
+
+35
+00:03:08.397 --> 00:03:11.932
+It comes mainly from the nonfunctional requirements.
+
+36
+00:03:11.932 --> 00:03:17.915
+Functional requirements say what the system does, such as let a member cancel a booking.
+
+37
+00:03:17.915 --> 00:03:23.558
+Nonfunctional requirements say how well, where and under what limits it must do it.
+
+38
+00:03:23.558 --> 00:03:25.869
+Four groups matter for this layer.
+
+39
+00:03:25.869 --> 00:03:30.900
+Operational requirements describe the environment the system must work in.
+
+40
+00:03:30.900 --> 00:03:35.795
+Performance requirements say how fast, how many and how often available.
+
+41
+00:03:35.795 --> 00:03:40.622
+Security requirements say who may do what and how well it is protected.
+
+42
+00:03:40.622 --> 00:03:48.780
+And cultural and political requirements capture local customs, laws and the power relationships inside the organization.
+
+43
+00:03:48.780 --> 00:03:53.878
+We will look at each group properly later, once we know what choices exist.
+
+44
+00:03:53.878 --> 00:03:55.442
+For now, remember this.
+
+45
+00:03:55.442 --> 00:04:04.552
+You can have a perfect class diagram and still fail on a Saturday morning, because nobody asked what happens when the network is slow.
+
+46
+00:04:04.552 --> 00:04:06.042
+Now the raw material.
+
+47
+00:04:06.042 --> 00:04:10.441
+Every application, from a spreadsheet to PBMS, does four jobs.
+
+48
+00:04:10.441 --> 00:04:15.478
+Presentation logic shows information to the user and takes their input.
+
+49
+00:04:15.478 --> 00:04:19.735
+On the member app, it is the class list and the Book button.
+
+50
+00:04:19.735 --> 00:04:24.773
+Application logic applies the business rules from your analysis models.
+
+51
+00:04:24.773 --> 00:04:30.591
+Does her membership allow this class, are seats left, who is next on the waitlist.
+
+52
+00:04:30.591 --> 00:04:37.473
+Data access logic reaches stored data on request, usually with Structured Query Language, or SQL.
+
+53
+00:04:37.473 --> 00:04:42.369
+Count the confirmed and checked in bookings for session eight twelve.
+
+54
+00:04:42.369 --> 00:04:43.859
+Insert a new booking.
+
+55
+00:04:43.859 --> 00:04:50.883
+And data storage keeps the data durably, with backups, so that a crash does not erase last Tuesday.
+
+56
+00:04:50.883 --> 00:04:52.302
+Memorize these four.
+
+57
+00:04:52.302 --> 00:04:55.921
+The whole lecture is one question asked four times.
+
+58
+00:04:55.921 --> 00:04:58.759
+On which machine does each of these run?
+
+59
+00:04:58.759 --> 00:05:00.874
+Hardware comes in three kinds.
+
+60
+00:05:00.874 --> 00:05:05.317
+Client computers are what people touch to get input and output.
+
+61
+00:05:05.317 --> 00:05:07.997
+Desktops, laptops, tablets and phones.
+
+62
+00:05:07.997 --> 00:05:15.472
+Servers are larger or shared computers that store software and data and answer requests from many clients.
+
+63
+00:05:15.472 --> 00:05:27.038
+And the network is what connects them, which varies enormously, from a wired gigabit link in a server room, to a studio's Wi-Fi, to a member's phone on mobile data.
+
+64
+00:05:27.038 --> 00:05:30.211
+Read the case packet carefully on this point.
+
+65
+00:05:30.211 --> 00:05:37.193
+It says Wi-Fi exists at every studio, but it was not built with a business-critical system in mind.
+
+66
+00:05:37.193 --> 00:05:42.200
+Architecture decisions should not assume enterprise-grade connectivity.
+
+67
+00:05:42.200 --> 00:05:48.264
+That one sentence is going to decide several things for us before the lecture is over.
+
+68
+00:05:48.264 --> 00:05:49.745
+Keep it in your head.
+
+69
+00:05:49.745 --> 00:05:55.034
+The weakest link in the network is part of the design, not an afterthought.
+
+70
+00:05:55.034 --> 00:06:00.053
+Let's start a whiteboard that will grow for the rest of the lecture.
+
+71
+00:06:00.053 --> 00:06:02.636
+Across the top, our four functions.
+
+72
+00:06:02.636 --> 00:06:06.842
+Down the side, the places a function could run for Pulse.
+
+73
+00:06:06.842 --> 00:06:12.377
+A member's phone, which Pulse does not own, cannot update and cannot trust.
+
+74
+00:06:12.377 --> 00:06:18.207
+A front-desk tablet, which Pulse buys, but which sits behind a weak Wi-Fi link.
+
+75
+00:06:18.207 --> 00:06:25.365
+And a server somewhere that Pulse controls, in a studio back room or in a provider's data center.
+
+76
+00:06:25.365 --> 00:06:28.465
+Now we can phrase today's problem exactly.
+
+77
+00:06:28.465 --> 00:06:29.719
+Fill in the grid.
+
+78
+00:06:29.719 --> 00:06:32.155
+For each function, pick a column.
+
+79
+00:06:32.155 --> 00:06:49.940
+Server-based, client-based and client-server are just three different ways to fill it in, and each has a different effect on cost, on how quickly rules change, on what travels over the network, and on what survives when the network does not.
+
+80
+00:06:49.940 --> 00:06:52.966
+Let's see them, starting with the oldest.
+
+81
+00:06:52.966 --> 00:06:53.325
+Recap.
+
+82
+00:06:53.325 --> 00:07:01.223
+The physical architecture layer assigns software to hardware and produces an architecture, a specification and a deployment diagram.
+
+83
+00:07:01.223 --> 00:07:03.796
+It is driven by nonfunctional requirements.
+
+84
+00:07:03.796 --> 00:07:13.251
+Every application has four functions, presentation, application logic, data access and storage, and three kinds of hardware, clients, servers and the network.
+
+85
+00:07:13.251 --> 00:07:17.379
+Architectures are just different ways to place the four on the three.
+
+86
+00:07:17.379 --> 00:07:20.529
+The first architecture is server-based.
+
+87
+00:07:20.529 --> 00:07:23.679
+The server performs all four functions.
+
+88
+00:07:23.679 --> 00:07:29.413
+The client is a terminal, a screen and a keyboard with no logic at all.
+
+89
+00:07:29.413 --> 00:07:38.297
+When a user presses a key, only the keystroke travels to the server, and what comes back is a finished screen.
+
+90
+00:07:38.297 --> 00:07:48.716
+The server might be a mainframe, or any central computer, and a web site that builds every page on the server is a modern cousin.
+
+91
+00:07:48.716 --> 00:07:50.977
+Look at what this gives you.
+
+92
+00:07:50.977 --> 00:07:51.866
+Simplicity.
+
+93
+00:07:51.866 --> 00:08:01.557
+One place to secure, one place to back up, and one place to change a rule, so a change is made once and everyone has it.
+
+94
+00:08:01.557 --> 00:08:04.869
+It works very well when demand is modest.
+
+95
+00:08:04.869 --> 00:08:06.969
+Now look at what it costs.
+
+96
+00:08:06.969 --> 00:08:18.276
+Every user makes the server do all the work, so response time degrades as demand grows, and the only way to scale is to buy a bigger server.
+
+97
+00:08:18.276 --> 00:08:24.414
+It is also a single point of failure, and every tap needs a live connection.
+
+98
+00:08:24.414 --> 00:08:26.939
+Imagine Pulse built PBMS this way.
+
+99
+00:08:26.939 --> 00:08:32.805
+One big machine in a back room at Riverside, with every studio connected to it.
+
+100
+00:08:32.805 --> 00:08:35.033
+At the start it might be fine.
+
+101
+00:08:35.033 --> 00:08:39.414
+About nine thousand members, a few hundred check-ins a day.
+
+102
+00:08:39.414 --> 00:08:43.498
+But think about what has been concentrated in that box.
+
+103
+00:08:43.498 --> 00:08:47.582
+Every screen for every member, every rule, every query.
+
+104
+00:08:47.582 --> 00:08:54.116
+Add a fifth studio and the only lever is a bigger machine, which gets expensive quickly.
+
+105
+00:08:54.116 --> 00:09:00.651
+And when the Riverside power fails, or the link to Harbor does, that studio has nothing.
+
+106
+00:09:00.651 --> 00:09:02.805
+Not a slow system, no system.
+
+107
+00:09:02.805 --> 00:09:09.710
+The case packet says growth is blocked on a design that scales to a fifth and sixth location.
+
+108
+00:09:09.710 --> 00:09:15.799
+Server-based has real uses, where central control matters more than anything else.
+
+109
+00:09:15.799 --> 00:09:21.517
+For Pulse, scalability is a requirement, and this architecture is weak at it.
+
+110
+00:09:21.517 --> 00:09:26.636
+When desktop computers became cheap, designers flipped the pattern.
+
+111
+00:09:26.636 --> 00:09:34.657
+In a client-based architecture, the client computers do the screens, the rules and the reaching for data.
+
+112
+00:09:34.657 --> 00:09:40.539
+The server has exactly one job, storing files, so it is called a file server.
+
+113
+00:09:40.539 --> 00:09:41.914
+Here is the catch.
+
+114
+00:09:41.914 --> 00:09:45.352
+The file server does not understand the data.
+
+115
+00:09:45.352 --> 00:09:47.032
+It cannot run a query.
+
+116
+00:09:47.032 --> 00:09:55.970
+So when a client needs to know how many seats are left in session eight twelve, it asks for the entire bookings file.
+
+117
+00:09:55.970 --> 00:09:58.797
+All of it travels across the network.
+
+118
+00:09:58.797 --> 00:10:04.603
+The client counts, and if it adds a booking, it sends the changed file back.
+
+119
+00:10:04.603 --> 00:10:11.784
+Notice that the network traffic grows with the size of the file, not the size of the question.
+
+120
+00:10:11.784 --> 00:10:16.138
+A question that needs one number can move the whole file.
+
+121
+00:10:16.138 --> 00:10:19.031
+Now watch what happens with two users.
+
+122
+00:10:19.031 --> 00:10:24.818
+Priya and Marcus both open the cycling class on Saturday at the same moment.
+
+123
+00:10:24.818 --> 00:10:27.482
+Nineteen of twenty seats are taken.
+
+124
+00:10:27.482 --> 00:10:35.629
+Each client downloads the file, each sees one seat free, each adds a booking, and each sends its copy back.
+
+125
+00:10:35.629 --> 00:10:38.599
+The second upload overwrites the first.
+
+126
+00:10:38.599 --> 00:10:46.669
+Depending on who wins, one booking is lost or the class holds twenty-one people, and nobody has been told.
+
+127
+00:10:46.669 --> 00:10:57.481
+You can fix this by locking the file while someone uses it, but then everyone else waits, which makes the system slow just when it is busiest.
+
+128
+00:10:57.481 --> 00:10:59.232
+There is a second cost.
+
+129
+00:10:59.232 --> 00:11:02.810
+The rules live in the software on every client.
+
+130
+00:11:02.810 --> 00:11:13.241
+To change a rule, you must install a new version on every computer, and any computer that misses the update quietly applies the old rule.
+
+131
+00:11:13.241 --> 00:11:16.198
+Does that make client-based a bad idea?
+
+132
+00:11:16.198 --> 00:11:16.426
+No.
+
+133
+00:11:16.426 --> 00:11:18.852
+It makes it a tool with a range.
+
+134
+00:11:18.852 --> 00:11:31.439
+A shared spreadsheet on a network drive is client-based, and for one equipment coordinator at one studio, tracking a few hundred items, it is a perfectly good answer.
+
+135
+00:11:31.439 --> 00:11:40.007
+The data is small, there is one user at a time, and nothing terrible happens if two people occasionally disagree.
+
+136
+00:11:40.007 --> 00:11:51.987
+The problem arrives when the number of users and the size of the data grow, or when the data has rules that must hold under concurrent use, like a seat limit.
+
+137
+00:11:51.987 --> 00:12:00.934
+For nine thousand members across four studios, with a booking that must never be double-given, it is the wrong answer.
+
+138
+00:12:00.934 --> 00:12:06.621
+The skill is matching the architecture to the load, the rules and the risk.
+
+139
+00:12:06.621 --> 00:12:10.717
+One warning before we move on, because labels get tangled.
+
+140
+00:12:10.717 --> 00:12:21.027
+Some course material calls the arrangement with a database server answering queries client-based, and calls it the most common architecture today.
+
+141
+00:12:21.027 --> 00:12:23.075
+Both parts of that are wrong.
+
+142
+00:12:23.075 --> 00:12:24.417
+The test is simple.
+
+143
+00:12:24.417 --> 00:12:26.182
+Ask what the server does.
+
+144
+00:12:26.182 --> 00:12:30.137
+If it only stores and ships files, that is client-based.
+
+145
+00:12:30.137 --> 00:12:40.800
+If it receives a question, runs it against the data and returns an answer, that is client-server, even when there are only two machines in the picture.
+
+146
+00:12:40.800 --> 00:12:44.755
+And the most common modern pattern is not even two-tier.
+
+147
+00:12:44.755 --> 00:12:50.051
+It is three-tier or n-tier client-server, increasingly hosted in the cloud.
+
+148
+00:12:50.051 --> 00:12:56.690
+If a diagram shows a database server running queries and says client-based, say so in an exam.
+
+149
+00:12:56.690 --> 00:12:57.129
+Recap.
+
+150
+00:12:57.129 --> 00:13:00.867
+Server-based puts all four functions on the server.
+
+151
+00:13:00.867 --> 00:13:07.976
+It is simple and controlled, but it scales only by buying a bigger machine and fails all at once.
+
+152
+00:13:07.976 --> 00:13:19.995
+Client-based puts three on the client and uses a file server only to store files, so whole files travel, concurrent changes collide and rules sit on every computer.
+
+153
+00:13:19.995 --> 00:13:23.586
+Both have a place, and neither fits four studios.
+
+154
+00:13:23.586 --> 00:13:26.622
+Here is the whole family on one picture.
+
+155
+00:13:26.622 --> 00:13:32.315
+Five columns, four rows, and a last row that says what crosses the network.
+
+156
+00:13:32.315 --> 00:13:35.883
+The first two columns are the ones we just saw.
+
+157
+00:13:35.883 --> 00:13:38.008
+Now look at the other three.
+
+158
+00:13:38.008 --> 00:13:50.457
+Client-server means the work is split between clients and one or more servers, and the crucial difference from client-based is that the server understands the data.
+
+159
+00:13:50.457 --> 00:13:55.239
+It receives a question and returns an answer, not a whole file.
+
+160
+00:13:55.239 --> 00:14:00.325
+How many kinds of server there are is what gives us the tier count.
+
+161
+00:14:00.325 --> 00:14:04.196
+Two-tier has one kind of server, a database server.
+
+162
+00:14:04.196 --> 00:14:08.143
+Three-tier adds an application server in the middle.
+
+163
+00:14:08.143 --> 00:14:13.305
+N-tier spreads the application logic across several kinds of server.
+
+164
+00:14:13.305 --> 00:14:19.681
+Blue cells in the picture run on the user's own device, plain cells run on a server.
+
+165
+00:14:19.681 --> 00:14:23.172
+Watch the blue shrink as we move to the right.
+
+166
+00:14:23.172 --> 00:14:32.933
+In a two-tier design, the client runs presentation and application logic, and a database server runs the data access logic and storage.
+
+167
+00:14:32.933 --> 00:14:37.127
+This is the classic desktop program talking to a database.
+
+168
+00:14:37.127 --> 00:14:39.875
+Compare the traffic with client-based.
+
+169
+00:14:39.875 --> 00:14:46.310
+A query goes out, count the bookings for session eight twelve, and one number comes back.
+
+170
+00:14:46.310 --> 00:14:48.117
+Not the file, one number.
+
+171
+00:14:48.117 --> 00:14:54.842
+That is a huge improvement, and the database can lock a single row instead of the whole file.
+
+172
+00:14:54.842 --> 00:14:58.529
+But the application logic still runs on the client.
+
+173
+00:14:58.529 --> 00:15:06.266
+A client that holds the rules is called a thick client, or fat client, and the rule change problem returns.
+
+174
+00:15:06.266 --> 00:15:13.568
+Every client also needs a network path to the database, with credentials, which is awkward to secure.
+
+175
+00:15:13.568 --> 00:15:18.557
+It suits an internal program on a modest number of managed computers.
+
+176
+00:15:18.557 --> 00:15:24.414
+It does not suit thousands of member phones that Pulse neither owns nor controls.
+
+177
+00:15:24.414 --> 00:15:27.675
+Three-tier fixes this by adding a middle tier.
+
+178
+00:15:27.675 --> 00:15:32.993
+The client runs only the presentation logic and is therefore a thin client.
+
+179
+00:15:32.993 --> 00:15:36.468
+An application server runs the application logic.
+
+180
+00:15:36.468 --> 00:15:40.438
+A separate database server runs data access and storage.
+
+181
+00:15:40.438 --> 00:15:41.786
+Follow one booking.
+
+182
+00:15:41.786 --> 00:15:43.842
+Priya taps Book on her phone.
+
+183
+00:15:43.842 --> 00:15:48.167
+The phone sends one short request, book session eight twelve.
+
+184
+00:15:48.167 --> 00:15:51.003
+It holds no rules and no database login.
+
+185
+00:15:51.003 --> 00:15:58.732
+The application server receives it, applies the tier and capacity rules, and asks the database what it needs.
+
+186
+00:15:58.732 --> 00:16:04.405
+The database counts, inserts the booking and commits it as a single transaction.
+
+187
+00:16:04.405 --> 00:16:07.950
+A short answer, Confirmed, goes back to the phone.
+
+188
+00:16:07.950 --> 00:16:10.290
+The phone never touched the data.
+
+189
+00:16:10.290 --> 00:16:19.862
+Because only the application server talks to the database, the database can sit on a private link where clients cannot reach it at all.
+
+190
+00:16:19.862 --> 00:16:22.244
+Why do designers love three-tier?
+
+191
+00:16:22.244 --> 00:16:23.544
+Start with change.
+
+192
+00:16:23.544 --> 00:16:28.525
+Suppose Pulse revises the Elite waitlist rule before the spring term.
+
+193
+00:16:28.525 --> 00:16:40.653
+In three-tier, you install the change on the application server, once, and every phone, tablet and browser follows it instantly because none of them contained the rule.
+
+194
+00:16:40.653 --> 00:16:45.273
+In two-tier, you must reach every client, and some will miss it.
+
+195
+00:16:45.273 --> 00:16:46.212
+Then variety.
+
+196
+00:16:46.212 --> 00:16:52.709
+A client in a three-tier design can be anything that can show a screen and make a request.
+
+197
+00:16:52.709 --> 00:16:54.803
+A phone, a tablet, a browser.
+
+198
+00:16:54.803 --> 00:16:56.680
+Then security and scaling.
+
+199
+00:16:56.680 --> 00:17:00.217
+Each tier can be protected and scaled on its own.
+
+200
+00:17:00.217 --> 00:17:06.787
+If bookings surge on Sunday evening, add application servers without touching the database.
+
+201
+00:17:06.787 --> 00:17:14.294
+The price is more machines to run, more layers to build and test, and more places for something to fail.
+
+202
+00:17:14.294 --> 00:17:16.966
+That is why development cost is high.
+
+203
+00:17:16.966 --> 00:17:18.373
+N-tier goes further.
+
+204
+00:17:18.373 --> 00:17:26.115
+It uses more than three sets of computers by spreading the application logic over two or more kinds of server.
+
+205
+00:17:26.115 --> 00:17:28.437
+The usual case splits the middle.
+
+206
+00:17:28.437 --> 00:17:35.968
+A web server handles the web itself, sessions, routing requests and shaping the reply for a browser or app.
+
+207
+00:17:35.968 --> 00:17:39.276
+An application server holds the business rules.
+
+208
+00:17:39.276 --> 00:17:41.739
+A database server sits behind both.
+
+209
+00:17:41.739 --> 00:17:43.710
+The benefit is independence.
+
+210
+00:17:43.710 --> 00:17:51.592
+Web-facing changes and business-rule changes can be released and scaled separately, possibly by different teams.
+
+211
+00:17:51.592 --> 00:18:00.390
+The cost is another hop for every request, another machine to monitor, and another set of settings that must stay consistent.
+
+212
+00:18:00.390 --> 00:18:04.050
+Let me say this plainly, because students overdo it.
+
+213
+00:18:04.050 --> 00:18:06.654
+More tiers are not better by default.
+
+214
+00:18:06.654 --> 00:18:09.469
+Each tier adds a hop and a failure mode.
+
+215
+00:18:09.469 --> 00:18:15.310
+Add a tier for a named reason, like independent scaling or release, and not before.
+
+216
+00:18:15.310 --> 00:18:19.767
+One more piece, because it appears in every client-server design.
+
+217
+00:18:19.767 --> 00:18:29.502
+In real systems the software on the client and the software on the server are rarely written by the same people or built on the same products.
+
+218
+00:18:29.502 --> 00:18:33.684
+Middleware is software that sits between them and translates.
+
+219
+00:18:33.684 --> 00:18:45.064
+It hides differences in operating systems, communication protocols and database products, so that the application can ask for data without caring which brand answers.
+
+220
+00:18:45.064 --> 00:18:48.492
+A database connectivity driver is a small example.
+
+221
+00:18:48.492 --> 00:19:00.215
+Middleware is a big reason client-server designs can mix operating systems and vendors, which is why a phone running one system and a server running another can cooperate.
+
+222
+00:19:00.215 --> 00:19:09.402
+It is also one more thing to configure, version and test, and it is part of why client-server costs more to develop than client-based.
+
+223
+00:19:09.402 --> 00:19:13.241
+Nothing here is free, which brings us to the comparison.
+
+224
+00:19:13.241 --> 00:19:17.318
+Textbooks compare the three families on six characteristics.
+
+225
+00:19:17.318 --> 00:19:26.832
+Scalability, hardware and network spend, development cost, how easy the build is, richness of the screens, and central control and security.
+
+226
+00:19:26.832 --> 00:19:28.802
+Read the table as trade-offs.
+
+227
+00:19:28.802 --> 00:19:41.101
+Client-server wins on spend and scalability, because ordinary servers can be added as demand grows, but it costs the most to develop because several pieces must be built and joined.
+
+228
+00:19:41.101 --> 00:19:46.334
+Client-based is cheapest and easiest to build and weak on control and growth.
+
+229
+00:19:46.334 --> 00:19:51.022
+Server-based gives the most control and the least interface richness.
+
+230
+00:19:51.022 --> 00:19:53.672
+These are typical tendencies, not laws.
+
+231
+00:19:53.672 --> 00:19:59.041
+A clever team can build a bad client-server system and a good client-based one.
+
+232
+00:19:59.041 --> 00:20:05.972
+The useful step is to say which row your requirements care about most, and then see which column wins.
+
+233
+00:20:05.972 --> 00:20:08.690
+The next scene lets you do exactly that.
+
+234
+00:20:08.690 --> 00:20:12.034
+Here is the tier explorer widget on the site.
+
+235
+00:20:12.034 --> 00:20:13.372
+It has three tabs.
+
+236
+00:20:13.372 --> 00:20:20.582
+On the first, Layers and one request, you pick an architecture and press Start a booking request.
+
+237
+00:20:20.582 --> 00:20:25.487
+Each step lights the machines involved and tells you what travels.
+
+238
+00:20:25.487 --> 00:20:29.426
+Try it on client-based and watch the whole file move.
+
+239
+00:20:29.426 --> 00:20:35.372
+Try it on three-tier and watch a short request go in and a short reply come out.
+
+240
+00:20:35.372 --> 00:20:41.170
+You can also click a function inside a machine to read what it does for Pulse.
+
+241
+00:20:41.170 --> 00:20:51.501
+On the second tab, Compare architectures, you set how much each characteristic matters from zero to five and the widget ranks the families.
+
+242
+00:20:51.501 --> 00:20:58.710
+Load the equipment list preset and client-based wins, which is exactly right for one coordinator.
+
+243
+00:20:58.710 --> 00:21:01.980
+Load the PBMS preset and client-server wins.
+
+244
+00:21:01.980 --> 00:21:07.034
+Change the sliders until you can predict the winner before it moves.
+
+245
+00:21:07.034 --> 00:21:07.431
+Recap.
+
+246
+00:21:07.431 --> 00:21:10.869
+Client-server means the server understands the data.
+
+247
+00:21:10.869 --> 00:21:14.174
+Two-tier has a thick client and a database server.
+
+248
+00:21:14.174 --> 00:21:21.711
+Three-tier has a thin client, an application server and a database server, and a rule change happens in one place.
+
+249
+00:21:21.711 --> 00:21:24.619
+N-tier splits the application logic further.
+
+250
+00:21:24.619 --> 00:21:26.933
+Middleware translates between them.
+
+251
+00:21:26.933 --> 00:21:29.379
+Each extra tier needs a named reason.
+
+252
+00:21:29.379 --> 00:21:31.564
+Pause the video and try this.
+
+253
+00:21:31.564 --> 00:21:34.200
+Pulse is using a three-tier design.
+
+254
+00:21:34.200 --> 00:21:35.857
+Four jobs need a home.
+
+255
+00:21:35.857 --> 00:21:38.945
+One, drawing the class list on the phone.
+
+256
+00:21:38.945 --> 00:21:43.841
+Two, deciding that an Elite member gets priority on the waitlist.
+
+257
+00:21:43.841 --> 00:21:47.833
+Three, counting the confirmed bookings for a session.
+
+258
+00:21:47.833 --> 00:21:51.524
+Four, keeping a booking safe through a power cut.
+
+259
+00:21:51.524 --> 00:21:56.119
+For each, say which function it is and which machine runs it.
+
+260
+00:21:56.119 --> 00:22:00.261
+Then say what would change if the design were two-tier.
+
+261
+00:22:00.261 --> 00:22:02.069
+You have ninety seconds.
+
+262
+00:23:32.069 --> 00:23:34.500
+Here is the answer to the pause.
+
+263
+00:23:34.500 --> 00:23:39.893
+Drawing the class list is presentation logic, and it runs on the phone.
+
+264
+00:23:39.893 --> 00:23:48.400
+Deciding that an Elite member has waitlist priority is application logic, and it runs on the application server.
+
+265
+00:23:48.400 --> 00:23:57.288
+Counting confirmed bookings is data access logic, and storing the booking safely through a power cut is data storage.
+
+266
+00:23:57.288 --> 00:24:05.339
+Both run on the database server, the first through a query and the second with a transaction and a backup.
+
+267
+00:24:05.339 --> 00:24:06.403
+Now the twist.
+
+268
+00:24:06.403 --> 00:24:14.606
+In a two-tier design, the second job moves to the client, so the Elite rule would be copied to every device.
+
+269
+00:24:14.606 --> 00:24:25.468
+If you put the Elite rule on the phone, you hit the same problem you saw with client-based, a rule that changes on some devices and not others.
+
+270
+00:24:25.468 --> 00:24:27.671
+The habit to build is simple.
+
+271
+00:24:27.671 --> 00:24:31.241
+Name the function first, then name the machine.
+
+272
+00:24:31.241 --> 00:24:35.473
+Now the biggest change in physical architecture in twenty years.
+
+273
+00:24:35.473 --> 00:24:39.706
+Cloud computing treats computing as a utility, like electricity.
+
+274
+00:24:39.706 --> 00:24:44.401
+You do not build a power station, you plug in and pay for what you use.
+
+275
+00:24:44.401 --> 00:24:54.055
+In architecture terms, it is the latest form of client-server in which the servers live in a provider's data centers and the clients are anywhere.
+
+276
+00:24:54.055 --> 00:24:59.015
+It rests on virtualization, which lets one physical machine behave as many.
+
+277
+00:24:59.015 --> 00:25:05.561
+The National Institute of Standards and Technology, NIST, describes five essential characteristics.
+
+278
+00:25:05.561 --> 00:25:12.306
+On-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+
+279
+00:25:12.306 --> 00:25:14.885
+Elasticity is the one an analyst feels.
+
+280
+00:25:14.885 --> 00:25:25.862
+Capacity can grow for a busy Sunday evening, when bookings open, and shrink on Tuesday afternoon, and you pay for the difference rather than owning the peak all year.
+
+281
+00:25:25.862 --> 00:25:32.837
+Cloud comes in three service models, and the difference is how much of the stack the provider runs.
+
+282
+00:25:32.837 --> 00:25:38.967
+On premises, you run everything yourself, from the building's power to the application.
+
+283
+00:25:38.967 --> 00:25:45.096
+Infrastructure as a service, or IaaS, rents you virtual machines, storage and networks.
+
+284
+00:25:45.096 --> 00:25:50.521
+You install and manage the operating system, the runtime and the application.
+
+285
+00:25:50.521 --> 00:25:58.482
+Platform as a service, PaaS, adds the operating system and runtime, so you deploy your application and your data.
+
+286
+00:25:58.482 --> 00:26:07.078
+Software as a service, SaaS, hands you a complete application, and you configure it and manage your own content and users.
+
+287
+00:26:07.078 --> 00:26:14.475
+One correction, since a slide you may have seen describes IaaS as the provider supplying all IT services.
+
+288
+00:26:14.475 --> 00:26:15.321
+It does not.
+
+289
+00:26:15.321 --> 00:26:18.421
+It supplies the hardware layer as a service.
+
+290
+00:26:18.421 --> 00:26:20.887
+Running the rest is still your job.
+
+291
+00:26:20.887 --> 00:26:24.621
+Moving right, you do less work and have less control.
+
+292
+00:26:24.621 --> 00:26:25.903
+Apply it to Pulse.
+
+293
+00:26:25.903 --> 00:26:29.606
+Option one, put a server in each studio's back room.
+
+294
+00:26:29.606 --> 00:26:40.502
+That is four purchases, four rooms with power and cooling, four backup routines, and, per the case packet, nobody on staff whose job is to run any of it.
+
+295
+00:26:40.502 --> 00:26:44.562
+Option two, rent virtual machines in a data center, IaaS.
+
+296
+00:26:44.562 --> 00:26:53.678
+Pulse installs and patches the operating system and the booking software, which suits a vendor or a developer who wants control.
+
+297
+00:26:53.678 --> 00:27:03.862
+Option three, a platform service, where the provider also runs the operating system and the database engine, and Pulse deploys its application.
+
+298
+00:27:03.862 --> 00:27:11.411
+Hosting then appears as an operating cost, which the case packet keeps separate from the one-time ceiling.
+
+299
+00:27:11.411 --> 00:27:16.183
+A new studio is a configuration change, not a construction project.
+
+300
+00:27:16.183 --> 00:27:21.310
+For a short deadline and a small team, the platform end looks strongest.
+
+301
+00:27:21.310 --> 00:27:23.906
+Cloud also comes in deployment models.
+
+302
+00:27:23.906 --> 00:27:27.663
+A public cloud is run by a provider for many customers.
+
+303
+00:27:27.663 --> 00:27:33.128
+A private cloud is dedicated to one organization, on its own premises or hosted.
+
+304
+00:27:33.128 --> 00:27:41.120
+A hybrid cloud combines the two, for example keeping sensitive records private and renting public capacity for peaks.
+
+305
+00:27:41.120 --> 00:27:43.443
+Now the honest list of challenges.
+
+306
+00:27:43.443 --> 00:27:51.230
+Performance depends on the provider and on the studio's internet link, and the link is the thing we said was weak.
+
+307
+00:27:51.230 --> 00:27:52.323
+Lock-in is real.
+
+308
+00:27:52.323 --> 00:27:58.471
+If your design uses a provider's special database service, leaving later means rebuilding.
+
+309
+00:27:58.471 --> 00:28:01.545
+And security becomes a shared responsibility.
+
+310
+00:28:01.545 --> 00:28:04.824
+The provider secures its buildings and platform.
+
+311
+00:28:04.824 --> 00:28:10.904
+You are still responsible for your accounts, your settings, your data and who may see it.
+
+312
+00:28:10.904 --> 00:28:18.828
+Members' personal and payment data do not become someone else's problem because they sit in someone else's building.
+
+313
+00:28:18.828 --> 00:28:19.226
+Recap.
+
+314
+00:28:19.226 --> 00:28:23.282
+Cloud computing rents shared, elastic computing as a utility.
+
+315
+00:28:23.282 --> 00:28:29.132
+Infrastructure, platform and software as a service differ in how much the provider runs.
+
+316
+00:28:29.132 --> 00:28:32.921
+Public, private and hybrid describe who shares the cloud.
+
+317
+00:28:32.921 --> 00:28:39.103
+The risks are the network link, vendor lock-in, and security that is shared, not handed over.
+
+318
+00:28:39.103 --> 00:28:41.414
+Next, small computers everywhere.
+
+319
+00:28:41.414 --> 00:28:48.065
+The Internet of Things, IoT, means objects that have computing and network capability built in.
+
+320
+00:28:48.065 --> 00:28:49.885
+There are two broad kinds.
+
+321
+00:28:49.885 --> 00:28:57.166
+General-purpose devices, like phones and tablets, run many applications and you already design for them.
+
+322
+00:28:57.166 --> 00:29:01.506
+Specialized devices are built to do one job in the background.
+
+323
+00:29:01.506 --> 00:29:04.587
+Wearables, smart locks, sensors on machines.
+
+324
+00:29:04.587 --> 00:29:08.017
+For architecture, IoT adds a new class of client.
+
+325
+00:29:08.017 --> 00:29:13.198
+It is small, numerous, often battery powered and sometimes hard to update.
+
+326
+00:29:13.198 --> 00:29:19.009
+A deployment diagram has to show it, and the design has to say where its data goes.
+
+327
+00:29:19.009 --> 00:29:26.009
+Does the device filter data itself, does a nearby gateway do it, or does everything go to the cloud?
+
+328
+00:29:26.009 --> 00:29:30.000
+That echoes the fog computing idea from the data lecture.
+
+329
+00:29:30.000 --> 00:29:35.639
+None of this is in the PBMS scope today, but let's test the idea on Pulse.
+
+330
+00:29:35.639 --> 00:29:40.820
+A heart-rate strap in a cycling class could show effort on a screen.
+
+331
+00:29:40.820 --> 00:29:43.335
+The privacy question comes first.
+
+332
+00:29:43.335 --> 00:29:46.306
+A member's heart rate is personal data.
+
+333
+00:29:46.306 --> 00:29:51.107
+Who may see it, how long is it kept, and does the member agree?
+
+334
+00:29:51.107 --> 00:29:56.974
+A door reader could record check-in without the front desk touching anything.
+
+335
+00:29:56.974 --> 00:29:58.574
+The benefit is speed.
+
+336
+00:29:58.574 --> 00:30:05.508
+The question is the member who forgot the card, or a reader failing during a Saturday rush.
+
+337
+00:30:05.508 --> 00:30:14.956
+A sensor on a treadmill could report running hours straight into the equipment record, which could replace the paper binder.
+
+338
+00:30:14.956 --> 00:30:18.309
+The question is how it reaches a weak Wi-Fi.
+
+339
+00:30:18.309 --> 00:30:21.662
+Each device brings the same three questions.
+
+340
+00:30:21.662 --> 00:30:23.186
+How does it connect?
+
+341
+00:30:23.186 --> 00:30:25.243
+Where is its data filtered?
+
+342
+00:30:25.243 --> 00:30:26.386
+Who may see it?
+
+343
+00:30:26.386 --> 00:30:29.586
+Ask them before the technology, not after.
+
+344
+00:30:29.586 --> 00:30:34.476
+A useful lens for any new technology is its affordances and constraints.
+
+345
+00:30:34.476 --> 00:30:38.007
+An affordance is what the technology lets people do.
+
+346
+00:30:38.007 --> 00:30:41.335
+A constraint is what it prevents or makes harder.
+
+347
+00:30:41.335 --> 00:30:47.719
+The Technology Affordances and Constraints Theory, TACT, frames digital technologies this way.
+
+348
+00:30:47.719 --> 00:30:50.571
+A door reader affords hands-free check-in.
+
+349
+00:30:50.571 --> 00:30:58.177
+It constrains the member who forgot the card, and it constrains the associate who used to wave regulars through.
+
+350
+00:30:58.177 --> 00:31:03.475
+Outcomes follow behavior, and behavior follows what the technology makes easy.
+
+351
+00:31:03.475 --> 00:31:10.470
+So when you propose a device, ask what behavior it enables, what it limits, and who carries the limits.
+
+352
+00:31:10.470 --> 00:31:14.476
+The people who carry the limits usually have the least say.
+
+353
+00:31:14.476 --> 00:31:22.966
+That is why this question belongs in the design conversation, before the devices are bought, and not in an apology afterward.
+
+354
+00:31:22.966 --> 00:31:30.591
+Green IT covers anything that reduces the environmental impact of IT, and anything IT does to reduce impact elsewhere.
+
+355
+00:31:30.591 --> 00:31:37.505
+Topics include electronic waste, energy-efficient data centers, smart power grids and paperless operations.
+
+356
+00:31:37.505 --> 00:31:39.314
+Architecture choices matter.
+
+357
+00:31:39.314 --> 00:31:46.293
+Shared cloud infrastructure can run at higher utilization than four small server rooms that sit mostly idle.
+
+358
+00:31:46.293 --> 00:31:54.112
+Devices with longer useful lives create less waste, so a specification should consider repair and update, not only price.
+
+359
+00:31:54.112 --> 00:31:59.670
+And Pulse's paper equipment binder disappears when maintenance records move into PBMS.
+
+360
+00:31:59.670 --> 00:32:04.581
+It is fair to claim a direction, not a number, unless you have measurements.
+
+361
+00:32:04.581 --> 00:32:10.138
+Name what you would measure, and do not invent a percentage to make a slide look good.
+
+362
+00:32:10.138 --> 00:32:16.003
+Once the architecture is chosen, the analyst turns it into a specification, in four steps.
+
+363
+00:32:16.003 --> 00:32:19.196
+First, decide the software each machine will run.
+
+364
+00:32:19.196 --> 00:32:22.715
+Second, list the hardware needed to run that software.
+
+365
+00:32:22.715 --> 00:32:26.038
+Third, write down the least each machine must have.
+
+366
+00:32:26.038 --> 00:32:29.557
+Fourth, judge vendor proposals against those minimums.
+
+367
+00:32:29.557 --> 00:32:32.489
+The organization needs a metric at each step.
+
+368
+00:32:32.489 --> 00:32:36.660
+Otherwise, the evaluation turns into whoever gave the best demo.
+
+369
+00:32:36.660 --> 00:32:40.048
+A specification is written once per type of machine.
+
+370
+00:32:40.048 --> 00:32:47.542
+A standard front-desk tablet, a standard manager laptop, a standard application server, a standard database server.
+
+371
+00:32:47.542 --> 00:32:54.059
+It states the operating system, special software, memory, storage, processor and network connection.
+
+372
+00:32:54.059 --> 00:32:59.793
+Describe the machine once, buy it many times, and check the vendor's offer line by line.
+
+373
+00:32:59.793 --> 00:33:05.263
+Here is a specification for Pulse, with illustrative assumptions for an exercise.
+
+374
+00:33:05.263 --> 00:33:14.244
+The front-desk tablet runs a current tablet operating system with four gigabytes of memory and sixty-four gigabytes of flash storage.
+
+375
+00:33:14.244 --> 00:33:23.428
+The manager laptop has an Intel Core i five processor, sixteen gigabytes of memory and a five hundred twelve gigabyte solid state drive.
+
+376
+00:33:23.428 --> 00:33:30.519
+The application server is a virtual machine with four virtual processors and sixteen gigabytes of memory.
+
+377
+00:33:30.519 --> 00:33:40.310
+The database server has eight virtual processors, thirty-two gigabytes of memory and a five hundred gigabyte solid state drive with daily backup.
+
+378
+00:33:40.310 --> 00:33:41.931
+Realistic values matter.
+
+379
+00:33:41.931 --> 00:33:50.440
+Material you may see lists a processor called a Core i six, which does not exist, and memory sizes that no machine ships with.
+
+380
+00:33:50.440 --> 00:33:55.032
+A bad number in a specification is a bad number in a purchase order.
+
+381
+00:33:55.032 --> 00:33:58.138
+Check every value against what actually ships.
+
+382
+00:33:58.138 --> 00:34:00.916
+Specifications tell you what is acceptable.
+
+383
+00:34:00.916 --> 00:34:03.436
+Selection chooses among the acceptable.
+
+384
+00:34:03.436 --> 00:34:05.116
+Seven factors do the work.
+
+385
+00:34:05.116 --> 00:34:09.380
+Functions and features, whether it does what the requirements say.
+
+386
+00:34:09.380 --> 00:34:13.968
+Performance, how fast, for example how many database writes per second.
+
+387
+00:34:13.968 --> 00:34:21.204
+Legacy systems, how well it works with what Pulse already has, like the payment gateway and the data in FitBill.
+
+388
+00:34:21.204 --> 00:34:27.019
+Hardware and operating system strategy, whether it fits where the organization is heading.
+
+389
+00:34:27.019 --> 00:34:34.320
+Cost of ownership, which is everything beyond the purchase price, licenses, maintenance, training and staff time.
+
+390
+00:34:34.320 --> 00:34:41.750
+Political preferences, because people are creatures of habit and the choice that changes least is easiest to adopt.
+
+391
+00:34:41.750 --> 00:34:47.953
+And vendor performance, because a vendor's prospects may differ from the product it sells today.
+
+392
+00:34:47.953 --> 00:34:54.414
+Weigh cost of ownership most carefully, because it is invisible at purchase and large in year three.
+
+393
+00:34:54.414 --> 00:34:54.806
+Recap.
+
+394
+00:34:54.806 --> 00:35:01.869
+The Internet of Things adds small, specialized clients that raise questions of connection, data and privacy.
+
+395
+00:35:01.869 --> 00:35:05.596
+Affordances and constraints show who gains and who loses.
+
+396
+00:35:05.596 --> 00:35:08.147
+Green IT is judged by what you measure.
+
+397
+00:35:08.147 --> 00:35:18.414
+Specify each machine type with realistic minimums in four steps, and select among options using seven factors, with cost of ownership weighed most carefully.
+
+398
+00:35:18.414 --> 00:35:24.453
+We said the architecture flows from nonfunctional requirements, and now we can say how.
+
+399
+00:35:24.453 --> 00:35:31.879
+Each requirement is stated as a type, a definition and a measurable example, and each pushes on the design.
+
+400
+00:35:31.879 --> 00:35:35.419
+Think of them as four funnels feeding one decision.
+
+401
+00:35:35.419 --> 00:35:38.890
+Operational requirements describe the environment.
+
+402
+00:35:38.890 --> 00:35:42.777
+Performance requirements say how fast and how available.
+
+403
+00:35:42.777 --> 00:35:45.692
+Security requirements say who may do what.
+
+404
+00:35:45.692 --> 00:35:49.996
+Cultural and political requirements capture the human setting.
+
+405
+00:35:49.996 --> 00:35:52.286
+A good requirement can be tested.
+
+406
+00:35:52.286 --> 00:35:53.674
+A bad one is a wish.
+
+407
+00:35:53.674 --> 00:35:58.672
+The system should be fast gives a vendor nothing to be measured against.
+
+408
+00:35:58.672 --> 00:36:05.127
+A check-in lookup returns within two seconds at the Saturday peak gives a tester a stopwatch.
+
+409
+00:36:05.127 --> 00:36:12.207
+As we go through the groups, listen for what is measurable and what each one does to the architecture.
+
+410
+00:36:12.207 --> 00:36:15.081
+Operational requirements come in four types.
+
+411
+00:36:15.081 --> 00:36:20.697
+Technical environment, the special hardware, software or network the business imposes.
+
+412
+00:36:20.697 --> 00:36:29.645
+Members book from their own phones and browsers, so the clients are devices Pulse does not control, and that pushes rules off the client.
+
+413
+00:36:29.645 --> 00:36:33.106
+System integration, how the system works with others.
+
+414
+00:36:33.106 --> 00:36:38.069
+PBMS must call the payment gateway, and migration must read FitBill records.
+
+415
+00:36:38.069 --> 00:36:41.792
+Portability, the need to run in other environments later.
+
+416
+00:36:41.792 --> 00:36:49.433
+A fifth studio, Northside, must not require a redesign, so the design must be central and studio-aware, not per-site.
+
+417
+00:36:49.433 --> 00:36:53.091
+And maintainability, the changes the system must absorb.
+
+418
+00:36:53.091 --> 00:36:58.969
+Booking rules and class types change each term, which argues for one place to change them.
+
+419
+00:36:58.969 --> 00:37:03.736
+Notice that every operational example led to an architecture consequence.
+
+420
+00:37:03.736 --> 00:37:06.414
+That is the purpose of writing them down.
+
+421
+00:37:06.414 --> 00:37:09.320
+Performance requirements have three types.
+
+422
+00:37:09.320 --> 00:37:12.987
+Speed, the time within which the system must respond.
+
+423
+00:37:12.987 --> 00:37:21.912
+A check-in lookup returns in under two seconds for ninety-five percent of requests, which is a target we assume for the exercise.
+
+424
+00:37:21.912 --> 00:37:26.617
+Capacity, the number of users and volume of data, total and at peak.
+
+425
+00:37:26.617 --> 00:37:33.536
+About nine thousand members, and roughly two hundred fifty check-ins at one studio on a weekend day.
+
+426
+00:37:33.536 --> 00:37:38.379
+And availability and reliability, how often the system must be usable.
+
+427
+00:37:38.379 --> 00:37:40.316
+Be careful with percentages.
+
+428
+00:37:40.316 --> 00:37:45.298
+Availability of ninety-nine percent allows one percent of the year down.
+
+429
+00:37:45.298 --> 00:37:53.462
+One percent of eight thousand seven hundred sixty hours is eighty-seven point six hours, nearly three and a half days.
+
+430
+00:37:53.462 --> 00:38:01.211
+Ninety-nine point nine percent allows about eight point seven six hours, and each extra nine usually costs more.
+
+431
+00:38:01.211 --> 00:38:05.155
+For Pulse the better question is which function needs it.
+
+432
+00:38:05.155 --> 00:38:07.161
+The seat count must be right.
+
+433
+00:38:07.161 --> 00:38:10.552
+Check-in must keep working when the link is down.
+
+434
+00:38:10.552 --> 00:38:13.388
+Security requirements have four types too.
+
+435
+00:38:13.388 --> 00:38:20.546
+System value, the estimated worth of the system and its data, which sets how much protection is justified.
+
+436
+00:38:20.546 --> 00:38:27.569
+An outage on a Saturday morning costs lost bookings and complaints, and the managers should estimate it.
+
+437
+00:38:27.569 --> 00:38:30.540
+Access control, who may see and change what.
+
+438
+00:38:30.540 --> 00:38:38.306
+The front desk sees today's bookings at their studio, managers see reports, and only the system writes seat counts.
+
+439
+00:38:38.306 --> 00:38:44.249
+Encryption and authentication, what is encrypted where and how users prove who they are.
+
+440
+00:38:44.249 --> 00:38:54.108
+All traffic uses Hypertext Transfer Protocol Secure, HTTPS, staff sign in, and the app never stores card numbers because the payment gateway does.
+
+441
+00:38:54.108 --> 00:38:58.430
+And malware control, how harmful files and messages are stopped.
+
+442
+00:38:58.430 --> 00:38:59.780
+Each affects layout.
+
+443
+00:38:59.780 --> 00:39:06.533
+Access control lives in the application tier, never in the client, because a client can be modified.
+
+444
+00:39:06.533 --> 00:39:08.897
+The database sits behind that tier.
+
+445
+00:39:08.897 --> 00:39:11.731
+The last group is the one analysts forget.
+
+446
+00:39:11.731 --> 00:39:17.467
+Cultural and political requirements cover customization, what local users may change.
+
+447
+00:39:17.467 --> 00:39:25.499
+Legal requirements, the laws and regulations that bind the system, such as privacy rules for personal and payment data.
+
+448
+00:39:25.499 --> 00:39:29.008
+Multilingual needs, if members read other languages.
+
+449
+00:39:29.008 --> 00:39:37.039
+And unstated norms, the habits an organization takes for granted, like date formats or how formal screens should sound.
+
+450
+00:39:37.039 --> 00:39:39.199
+At Pulse, the politics is vivid.
+
+451
+00:39:39.199 --> 00:39:47.972
+Instructors are loyal to the brand but skeptical of corporate software, and some built personal followings on the old booking app.
+
+452
+00:39:47.972 --> 00:39:52.899
+Front-desk staff turn over often and need software that is fast to learn.
+
+453
+00:39:52.899 --> 00:39:58.230
+A design that makes instructors feel watched or replaced is a risk to adoption.
+
+454
+00:39:58.230 --> 00:40:05.586
+A browser dashboard for managers, with nothing to install, is a cultural decision as much as a technical one.
+
+455
+00:40:05.586 --> 00:40:05.955
+Recap.
+
+456
+00:40:05.955 --> 00:40:10.507
+Four groups of nonfunctional requirements drive the physical architecture.
+
+457
+00:40:10.507 --> 00:40:14.382
+Operational, performance, security, and cultural and political.
+
+458
+00:40:14.382 --> 00:40:20.964
+State each as a type, a definition and a measurable example, and trace each to an architecture consequence.
+
+459
+00:40:20.964 --> 00:40:23.793
+A requirement you cannot test is still a wish.
+
+460
+00:40:23.793 --> 00:40:25.856
+Pause the video and try this.
+
+461
+00:40:25.856 --> 00:40:28.773
+Four statements about PBMS are on screen.
+
+462
+00:40:28.773 --> 00:40:35.461
+Name the group each belongs to: operational, performance, security, or cultural and political.
+
+463
+00:40:35.461 --> 00:40:42.575
+Then take a fifth statement, the system must be reliable, and rewrite it so a tester could check it.
+
+464
+00:40:42.575 --> 00:40:44.069
+You have two minutes.
+
+465
+00:42:44.069 --> 00:42:46.436
+Here is how the pause comes apart.
+
+466
+00:42:46.436 --> 00:42:57.645
+Statement one, working on member phones and in a browser, is operational, a technical environment requirement, because it says what devices the business imposes.
+
+467
+00:42:57.645 --> 00:43:01.056
+Statement two is performance, specifically speed.
+
+468
+00:43:01.056 --> 00:43:06.834
+Statement three is security, access control, because it limits who may change what.
+
+469
+00:43:06.834 --> 00:43:09.132
+Statement four is the sneaky one.
+
+470
+00:43:09.132 --> 00:43:18.043
+It is cultural and political, because it comes from staff turnover and limited training time, a fact about people, not machines.
+
+471
+00:43:18.043 --> 00:43:19.157
+Now the rewrite.
+
+472
+00:43:19.157 --> 00:43:22.708
+The system must be reliable gives a tester nothing.
+
+473
+00:43:22.708 --> 00:43:23.334
+Try this.
+
+474
+00:43:23.334 --> 00:43:33.986
+Booking and check-in are available at least ninety-nine point nine percent of each month, and check-in continues at a studio whose internet link is down.
+
+475
+00:43:33.986 --> 00:43:37.815
+Now there is a number, a period and a behavior to test.
+
+476
+00:43:37.815 --> 00:43:39.555
+Hold on to that standard.
+
+477
+00:43:39.555 --> 00:43:42.828
+In the next lecture you will use it constantly.
+
+478
+00:43:42.828 --> 00:43:46.410
+Now we need a way to record all these decisions.
+
+479
+00:43:46.410 --> 00:43:54.396
+The deployment diagram, from the Unified Modeling Language, UML, is the one diagram where hardware appears.
+
+480
+00:43:54.396 --> 00:44:02.979
+It shows which hardware nodes exist, which software artifacts are installed on them, and how the nodes communicate.
+
+481
+00:44:02.979 --> 00:44:05.144
+Teams use it for four things.
+
+482
+00:44:05.144 --> 00:44:12.608
+To check that every piece of software has somewhere to run, with enough memory and processing power.
+
+483
+00:44:12.608 --> 00:44:15.966
+To see which networks and devices are needed.
+
+484
+00:44:15.966 --> 00:44:20.818
+To find dependencies, such as what stops if the database is down.
+
+485
+00:44:20.818 --> 00:44:27.983
+And to talk to the people who will buy and operate the hardware, who do not read class diagrams.
+
+486
+00:44:27.983 --> 00:44:30.371
+Draw it early and draw it rough.
+
+487
+00:44:30.371 --> 00:44:39.103
+It is much cheaper to hear the question, why is the database not on the tablet, in week thirteen than in month seven.
+
+488
+00:44:39.103 --> 00:44:42.507
+Here is the notation, starting with the boxes.
+
+489
+00:44:42.507 --> 00:44:46.649
+A node is any computing resource that can host software.
+
+490
+00:44:46.649 --> 00:44:49.535
+It is drawn as a three-dimensional box.
+
+491
+00:44:49.535 --> 00:45:00.706
+A device is a node that is physical hardware, such as a phone, a tablet, a laptop or a server, and a stereotype in angle brackets shows the difference.
+
+492
+00:45:00.706 --> 00:45:10.249
+An execution environment is a node that is itself software, hosting other software, such as an operating system or a web browser.
+
+493
+00:45:10.249 --> 00:45:13.726
+An artifact is a physical piece of information.
+
+494
+00:45:13.726 --> 00:45:19.348
+An executable, a library, a script, a configuration file or a database file.
+
+495
+00:45:19.348 --> 00:45:27.560
+Artifacts are drawn as rectangles marked with the artifact stereotype, and they go inside the node they run on.
+
+496
+00:45:27.560 --> 00:45:29.336
+Remember the difference.
+
+497
+00:45:29.336 --> 00:45:31.333
+A node is where things run.
+
+498
+00:45:31.333 --> 00:45:34.366
+An artifact is the thing that runs there.
+
+499
+00:45:34.366 --> 00:45:41.172
+The Pulse tablet is a node, and the check-in console program installed on it is an artifact.
+
+500
+00:45:41.172 --> 00:45:42.924
+Next, how things relate.
+
+501
+00:45:42.924 --> 00:45:47.085
+A component is a modular, replaceable part of the system.
+
+502
+00:45:47.085 --> 00:45:55.406
+Artifacts realize components, so the component is the design idea and the artifact is the file that implements it.
+
+503
+00:45:55.406 --> 00:45:57.377
+An interface is a contract.
+
+504
+00:45:57.377 --> 00:46:05.917
+A small circle, a lollipop, shows an interface a component provides, and a half circle, a socket, shows one it needs.
+
+505
+00:46:05.917 --> 00:46:08.399
+Then the two lines people confuse.
+
+506
+00:46:08.399 --> 00:46:12.122
+A communication path is a solid line between nodes.
+
+507
+00:46:12.122 --> 00:46:18.399
+It carries traffic, and you label it with the protocol, such as HTTPS or SQL over TLS.
+
+508
+00:46:18.399 --> 00:46:25.114
+Where there are many, add a multiplicity at the end, one application server and many phones.
+
+509
+00:46:25.114 --> 00:46:27.377
+A dependency is a dashed arrow.
+
+510
+00:46:27.377 --> 00:46:34.458
+It says one element depends on another, like an artifact depending on the node it is deployed to.
+
+511
+00:46:34.458 --> 00:46:38.180
+Some slides describe dashed lines as communication.
+
+512
+00:46:38.180 --> 00:46:39.129
+They are not.
+
+513
+00:46:39.129 --> 00:46:42.414
+Solid means traffic, dashed means depends on.
+
+514
+00:46:42.414 --> 00:46:46.005
+A deployment diagram can be drawn at two levels.
+
+515
+00:46:46.005 --> 00:46:55.059
+At the type level, a node is named for its kind, front-desk tablet, and you add a note saying how many there usually are.
+
+516
+00:46:55.059 --> 00:47:03.589
+At the instance level, each machine is named, like harbor desk one, a front-desk tablet, with the name underlined.
+
+517
+00:47:03.589 --> 00:47:15.934
+Architecture work almost always stays at the type level, because the question is what kinds of machine exist and how they connect, not which tablet is on which desk.
+
+518
+00:47:15.934 --> 00:47:27.457
+Instance diagrams earn their place later, when a team plans an actual installation or a network engineer needs to know what lives in each studio's closet.
+
+519
+00:47:27.457 --> 00:47:28.729
+A practical rule.
+
+520
+00:47:28.729 --> 00:47:37.034
+If the diagram would have to change when you add the fifth studio, you drew it at the instance level too early.
+
+521
+00:47:37.034 --> 00:47:40.011
+There is a simple routine for drawing one.
+
+522
+00:47:40.011 --> 00:47:43.343
+Step one, identify the nodes and the artifacts.
+
+523
+00:47:43.343 --> 00:47:47.595
+List every device, every server and every piece of software.
+
+524
+00:47:47.595 --> 00:47:52.344
+Step two, understand the relationships, who talks to whom, and why.
+
+525
+00:47:52.344 --> 00:47:59.574
+Step three, gather the requirements, the hardware needs, the network conditions and any special rules.
+
+526
+00:47:59.574 --> 00:48:03.968
+Step four, draw the nodes and place the artifacts inside them.
+
+527
+00:48:03.968 --> 00:48:10.135
+Step five, connect the nodes with communication paths and label each with its protocol.
+
+528
+00:48:10.135 --> 00:48:14.104
+Step six, add detail, such as specifications and counts.
+
+529
+00:48:14.104 --> 00:48:21.617
+And step seven, document the assumptions and decisions the picture cannot show, like why this tier exists.
+
+530
+00:48:21.617 --> 00:48:28.634
+The seventh step is the one people skip, and it is the one that makes the diagram useful in a year.
+
+531
+00:48:28.634 --> 00:48:32.178
+A picture without its reasons can only be admired.
+
+532
+00:48:32.178 --> 00:48:35.793
+A picture with them can be changed with confidence.
+
+533
+00:48:35.793 --> 00:48:36.228
+Recap.
+
+534
+00:48:36.228 --> 00:48:42.241
+A deployment diagram shows nodes, the artifacts on them and the paths between them.
+
+535
+00:48:42.241 --> 00:48:46.226
+A solid line carries traffic and gets a protocol label.
+
+536
+00:48:46.226 --> 00:48:48.544
+A dashed arrow means depends on.
+
+537
+00:48:48.544 --> 00:48:57.310
+Draw it at the type level for architecture work, follow the seven steps, and write down the reasoning behind each choice.
+
+538
+00:48:57.310 --> 00:48:59.730
+Time to use everything on one case.
+
+539
+00:48:59.730 --> 00:49:00.352
+The task.
+
+540
+00:49:00.352 --> 00:49:07.197
+Choose a physical architecture for PBMS, place the software, and draw the first deployment diagram.
+
+541
+00:49:07.197 --> 00:49:09.894
+We use only facts from the case packet.
+
+542
+00:49:09.894 --> 00:49:14.111
+Four studios now and a fifth, Northside, in about ten months.
+
+543
+00:49:14.111 --> 00:49:16.669
+Roughly nine thousand active members.
+
+544
+00:49:16.669 --> 00:49:22.408
+About one hundred sixty classes a week across the studios, average capacity twenty.
+
+545
+00:49:22.408 --> 00:49:29.736
+Front-desk check-ins around one hundred eighty per studio on a weekday and two hundred fifty on a weekend.
+
+546
+00:49:29.736 --> 00:49:33.608
+Wi-Fi that was not built for a business-critical system.
+
+547
+00:49:33.608 --> 00:49:38.655
+Booking live before ClassSpot's small-business tier ends in eight months.
+
+548
+00:49:38.655 --> 00:49:45.085
+And a one-time budget of three hundred ten thousand dollars, with hosting counted separately.
+
+549
+00:49:45.085 --> 00:49:52.345
+Anything I add beyond those facts I will call an assumption, and you should do the same in your own work.
+
+550
+00:49:52.345 --> 00:49:55.710
+Step one, read each requirement for what it signals.
+
+551
+00:49:55.710 --> 00:49:57.845
+Members book on their own phones.
+
+552
+00:49:57.845 --> 00:50:05.675
+That is a technical environment requirement, and it signals clients Pulse does not control, so keep rules off the client.
+
+553
+00:50:05.675 --> 00:50:08.134
+Add a fifth studio without a redesign.
+
+554
+00:50:08.134 --> 00:50:08.911
+Portability.
+
+555
+00:50:08.911 --> 00:50:13.182
+That signals central, studio-aware services, not per-site servers.
+
+556
+00:50:13.182 --> 00:50:14.735
+Rules change every term.
+
+557
+00:50:14.735 --> 00:50:15.770
+Maintainability.
+
+558
+00:50:15.770 --> 00:50:19.717
+That signals one place to change a rule, an application tier.
+
+559
+00:50:19.717 --> 00:50:22.306
+Check-in must work when the Wi-Fi drops.
+
+560
+00:50:22.306 --> 00:50:23.147
+Availability.
+
+561
+00:50:23.147 --> 00:50:26.900
+That signals a small local cache on the front-desk tablet.
+
+562
+00:50:26.900 --> 00:50:29.359
+Seat counts must never be given twice.
+
+563
+00:50:29.359 --> 00:50:30.006
+Integrity.
+
+564
+00:50:30.006 --> 00:50:34.277
+Booking decisions are made centrally, in one database transaction.
+
+565
+00:50:34.277 --> 00:50:35.765
+Roles and payment data.
+
+566
+00:50:35.765 --> 00:50:36.348
+Security.
+
+567
+00:50:36.348 --> 00:50:41.978
+The database sits behind the application tier and card handling stays with the gateway.
+
+568
+00:50:41.978 --> 00:50:44.954
+Instructors skeptical and front desk turnover.
+
+569
+00:50:44.954 --> 00:50:45.537
+Cultural.
+
+570
+00:50:45.537 --> 00:50:48.772
+Familiar, fast clients and a browser for managers.
+
+571
+00:50:48.772 --> 00:50:53.172
+And the deadline and budget favor rented capacity over server rooms.
+
+572
+00:50:53.172 --> 00:50:57.644
+Before choosing, test the instinct that this is a big system.
+
+573
+00:50:57.644 --> 00:51:03.876
+At most one hundred sixty classes of twenty seats is thirty-two hundred seats a week.
+
+574
+00:51:03.876 --> 00:51:06.149
+Now an illustrative assumption.
+
+575
+00:51:06.149 --> 00:51:14.360
+Suppose booking for the week opens on Sunday evening, and six hundred members tap Book in the first two minutes.
+
+576
+00:51:14.360 --> 00:51:20.371
+That is six hundred over one hundred twenty seconds, about five requests a second.
+
+577
+00:51:20.371 --> 00:51:24.403
+One modest application server handles that comfortably.
+
+578
+00:51:24.403 --> 00:51:26.016
+Check-ins are similar.
+
+579
+00:51:26.016 --> 00:51:31.734
+A thousand on a busy weekend day across four studios is nothing to a database.
+
+580
+00:51:31.734 --> 00:51:34.887
+So raw load is not what drives this design.
+
+581
+00:51:34.887 --> 00:51:46.983
+What drives it is availability when the Wi-Fi drops, control over a rule that must hold at the last seat, speed of change, and a team that has no one to run servers.
+
+582
+00:51:46.983 --> 00:51:54.828
+Do the arithmetic before you argue about hardware, because sometimes the numbers say it is not the problem.
+
+583
+00:51:54.828 --> 00:51:58.195
+Step two, choose the architecture by elimination.
+
+584
+00:51:58.195 --> 00:52:06.509
+Server-based fails on scalability and on the weak Wi-Fi, because every tap would need a live link to one central machine.
+
+585
+00:52:06.509 --> 00:52:16.405
+Client-based fails because a shared file cannot enforce a seat limit for concurrent users, and the rules would need installing on member phones.
+
+586
+00:52:16.405 --> 00:52:24.994
+Two-tier fails because the rules would live on devices Pulse does not own, and every phone would need a path to the database.
+
+587
+00:52:24.994 --> 00:52:28.980
+That leaves three-tier client-server, hosted in the cloud.
+
+588
+00:52:28.980 --> 00:52:35.989
+Clients present, an application server holds the booking rules, and a database server stores the data.
+
+589
+00:52:35.989 --> 00:52:44.166
+And it can become n-tier later, by splitting web handling from business rules, if traffic or team size ever justify it.
+
+590
+00:52:44.166 --> 00:52:51.931
+This matches the model answer for Assignment five, but notice that the reasoning, not the label, earns the marks.
+
+591
+00:52:51.931 --> 00:52:54.759
+Step three, place the software and draw.
+
+592
+00:52:54.759 --> 00:52:56.739
+On the left are the clients.
+
+593
+00:52:56.739 --> 00:52:59.426
+The member phone holds the member app.
+
+594
+00:52:59.426 --> 00:53:04.729
+The front-desk tablet holds the front-desk console and a small local cache.
+
+595
+00:53:04.729 --> 00:53:07.840
+The manager laptop needs only a web browser.
+
+596
+00:53:07.840 --> 00:53:17.740
+In the middle, inside a node for the cloud hosting provider, sits the application server, holding pbms web, pbms services and pbms gateways.
+
+597
+00:53:17.740 --> 00:53:28.487
+Those are the physical-architecture classes from week eight, such as the notification gateway and the payment gateway client, now given a place to live.
+
+598
+00:53:28.487 --> 00:53:32.800
+Below it sits the database server holding the Pulse database.
+
+599
+00:53:32.800 --> 00:53:40.578
+On the right are two external nodes, the payment gateway and a message provider, which Pulse does not control.
+
+600
+00:53:40.578 --> 00:53:47.013
+Pulse integrates with the gateway and does not rebuild it, exactly as the case packet says.
+
+601
+00:53:47.013 --> 00:53:50.690
+Every box here came from a requirement we just read.
+
+602
+00:53:50.690 --> 00:53:54.422
+Now read the lines, because the labels carry decisions.
+
+603
+00:53:54.422 --> 00:54:00.055
+Every client reaches the application server over HTTPS, the encrypted web protocol.
+
+604
+00:54:00.055 --> 00:54:05.689
+There is no line from any client to the database, which is the point of three-tier.
+
+605
+00:54:05.689 --> 00:54:11.661
+The only path into the database comes from the application server, labeled SQL over TLS.
+
+606
+00:54:11.661 --> 00:54:20.687
+TLS is Transport Layer Security, the encryption that protects the connection, and the link is private inside the hosting environment.
+
+607
+00:54:20.687 --> 00:54:27.406
+Two more HTTPS lines leave the application server for the payment gateway and the message provider.
+
+608
+00:54:27.406 --> 00:54:32.089
+Those are calls to their application programming interfaces, or APIs.
+
+609
+00:54:32.089 --> 00:54:34.397
+Notice what a solid line promises.
+
+610
+00:54:34.397 --> 00:54:40.437
+Traffic crosses it, so it has a protocol, a security setting and something that can fail.
+
+611
+00:54:40.437 --> 00:54:46.138
+Count the lines and you have counted the network dependencies the team must monitor.
+
+612
+00:54:46.138 --> 00:54:48.966
+Step four, test the design with failures.
+
+613
+00:54:48.966 --> 00:54:50.483
+The Harbor link drops.
+
+614
+00:54:50.483 --> 00:55:00.000
+The tablet keeps checking members in from its cache, which holds today's bookings for that studio, and queues each check-in to send later.
+
+615
+00:55:00.000 --> 00:55:06.690
+New bookings and cancellations from the desk wait, because seat counts must be decided centrally.
+
+616
+00:55:06.690 --> 00:55:11.931
+Members on mobile data still reach the application server from their phones.
+
+617
+00:55:11.931 --> 00:55:19.310
+The manager's dashboard is unavailable, which is acceptable, because a report is not needed to run a class.
+
+618
+00:55:19.310 --> 00:55:21.517
+Now fail the application server.
+
+619
+00:55:21.517 --> 00:55:29.793
+Every client loses booking, so this is the node worth running as more than one copy, which a cloud platform makes cheap.
+
+620
+00:55:29.793 --> 00:55:31.517
+Fail the payment gateway.
+
+621
+00:55:31.517 --> 00:55:36.069
+Sign-ups and renewals queue, and existing bookings are unaffected.
+
+622
+00:55:36.069 --> 00:55:39.586
+Each answer is a sentence the owner can understand.
+
+623
+00:55:39.586 --> 00:55:42.414
+That is what a deployment diagram is for.
+
+624
+00:55:42.414 --> 00:55:48.744
+You can run the same test yourself in the tier explorer, on the Pulse deployment tab.
+
+625
+00:55:48.744 --> 00:56:02.149
+Click a node, such as the front-desk tablet, and the page tells you what artifacts it holds, which tier it belongs to, which requirement put it there, and what happens if it fails.
+
+626
+00:56:02.149 --> 00:56:06.691
+Then tick the box that says the studio internet link is down.
+
+627
+00:56:06.691 --> 00:56:11.979
+The paths from the studio devices turn red and the explanation changes.
+
+628
+00:56:11.979 --> 00:56:20.990
+The tablet keeps going from its cache, the laptop loses its dashboard, and the member phone keeps working on mobile data.
+
+629
+00:56:20.990 --> 00:56:29.628
+Select the application server with the link down and you see that it is unaffected, but unreachable from the studio.
+
+630
+00:56:29.628 --> 00:56:33.724
+Assignment five asks you to reason in exactly this way.
+
+631
+00:56:33.724 --> 00:56:37.493
+Step five, write the specification and the open items.
+
+632
+00:56:37.493 --> 00:56:40.286
+The specification table sizes each node.
+
+633
+00:56:40.286 --> 00:56:42.938
+One sanity check on the hardware line.
+
+634
+00:56:42.938 --> 00:56:49.639
+The case packet gives eighteen thousand dollars for front-desk hardware across the four studios.
+
+635
+00:56:49.639 --> 00:57:02.064
+If, as an illustrative assumption, one complete station costs about a thousand dollars with tablet, stand and reader, that buys eighteen stations, four per studio and two spares.
+
+636
+00:57:02.064 --> 00:57:08.416
+That is plausible, and it tells you not to design for more devices than the budget can buy.
+
+637
+00:57:08.416 --> 00:57:11.627
+Then the open items, written for the managers.
+
+638
+00:57:11.627 --> 00:57:15.885
+How long may a queued check-in wait before staff are alerted?
+
+639
+00:57:15.885 --> 00:57:23.074
+If a member cancels online while the desk is offline and has already checked her in, which action wins?
+
+640
+00:57:23.074 --> 00:57:25.238
+And what changes for Northside?
+
+641
+00:57:25.238 --> 00:57:31.241
+The next lecture takes this diagram further and traces each requirement to a decision.
+
+642
+00:57:31.241 --> 00:57:35.919
+Let's close with the mistakes that cost marks and cost projects.
+
+643
+00:57:35.919 --> 00:57:39.646
+First, calling two-tier client-server client-based.
+
+644
+00:57:39.646 --> 00:57:42.058
+The test is what the server does.
+
+645
+00:57:42.058 --> 00:57:45.274
+If it only stores files, it is client-based.
+
+646
+00:57:45.274 --> 00:57:51.779
+Once a database server answers queries, it is client-server, even with just two machines.
+
+647
+00:57:51.779 --> 00:57:55.214
+Second, believing more tiers are always better.
+
+648
+00:57:55.214 --> 00:57:58.941
+Each tier adds a machine, a hop and a failure mode.
+
+649
+00:57:58.941 --> 00:58:09.612
+A small system with a four-tier design is not sophisticated, it is expensive, and it gives the team more to keep running with less to show for it.
+
+650
+00:58:09.612 --> 00:58:16.775
+Add a tier because you can name what it buys you, like independent scaling or independent release.
+
+651
+00:58:16.775 --> 00:58:19.406
+If you cannot name it, leave it out.
+
+652
+00:58:19.406 --> 00:58:26.276
+A strong architecture answer says why the tiers are there, and equally why the others are not.
+
+653
+00:58:26.276 --> 00:58:31.706
+Third, treating the cloud as a place that solves security and availability.
+
+654
+00:58:31.706 --> 00:58:40.900
+The service model decides who manages each layer, and in every model your data, your accounts and your access rules stay yours.
+
+655
+00:58:40.900 --> 00:58:48.213
+An audit will ask who can read the member table, and answering the provider does it is not an answer.
+
+656
+00:58:48.213 --> 00:58:51.833
+Fourth, getting deployment diagram notation wrong.
+
+657
+00:58:51.833 --> 00:59:00.303
+Drawing classes where nodes belong, using a dashed line for a communication path, or leaving protocols off the paths.
+
+658
+00:59:00.303 --> 00:59:01.824
+Nodes host artifacts.
+
+659
+00:59:01.824 --> 00:59:05.227
+A solid line carries traffic and needs a label.
+
+660
+00:59:05.227 --> 00:59:07.543
+A dashed arrow means depends on.
+
+661
+00:59:07.543 --> 00:59:17.172
+A diagram whose lines have no labels says that the team has not decided how the machines talk, and that is the part that fails first.
+
+662
+00:59:17.172 --> 00:59:25.761
+Fifth, writing vague or impossible specifications, and picking hardware before the nonfunctional requirements are written.
+
+663
+00:59:25.761 --> 00:59:29.985
+A fast server gives a vendor nothing to be measured against.
+
+664
+00:59:29.985 --> 00:59:37.799
+A processor that does not exist, or memory that no machine ships with, gives a purchasing department a problem.
+
+665
+00:59:37.799 --> 00:59:49.133
+State measurable values, use real products such as an Intel Core i five or i seven when you name processors, and check the numbers against what is actually sold.
+
+666
+00:59:49.133 --> 00:59:51.457
+And write the requirements first.
+
+667
+00:59:51.457 --> 00:59:56.877
+If you choose the hardware first, you will find the requirements that fit it.
+
+668
+00:59:56.877 --> 00:59:59.834
+One habit ties all five mistakes together.
+
+669
+00:59:59.834 --> 01:00:06.311
+For every box and every line in your design, be ready to say which requirement put it there.
+
+670
+01:00:06.311 --> 01:00:11.379
+If you cannot, the box is decoration, and decoration costs money to run.
+
+671
+01:00:11.379 --> 01:00:12.745
+Let's pull it together.
+
+672
+01:00:12.745 --> 01:00:27.590
+The physical architecture layer assigns the four software functions, presentation, application logic, data access and storage, to clients, servers and the network, driven by operational, performance, security, and cultural and political requirements.
+
+673
+01:00:27.590 --> 01:00:30.144
+Server-based puts everything on one server.
+
+674
+01:00:30.144 --> 01:00:34.835
+Client-based puts the logic on the clients and a file server only stores files.
+
+675
+01:00:34.835 --> 01:00:45.286
+Client-server splits the work among machines that understand the data, as two-tier, three-tier or n-tier, and three-tier or n-tier is the mainstream choice, often in the cloud.
+
+676
+01:00:45.286 --> 01:00:50.333
+Cloud computing rents infrastructure, platform or software and shares responsibility.
+
+677
+01:00:50.333 --> 01:00:56.390
+The Internet of Things adds many small clients, and green IT asks what a design costs the environment.
+
+678
+01:00:56.390 --> 01:01:01.556
+Specifications give realistic, measurable minimums, and selection weighs seven factors.
+
+679
+01:01:01.556 --> 01:01:03.931
+A deployment diagram records the result.
+
+680
+01:01:03.931 --> 01:01:06.859
+Next time is lecture thirteen B, a workshop.
+
+681
+01:01:06.859 --> 01:01:23.359
+You will draw a complete deployment diagram for PBMS, including Northside, and practice the other half of today's skill, mapping each nonfunctional requirement to a specific architecture decision and writing the justification an owner would accept.
+
+682
+01:01:23.359 --> 01:01:31.543
+Bring your sketch and your eight requirements from today's activity, because you will improve them rather than start again.
+
+683
+01:01:31.543 --> 01:01:38.662
+Assignment five, Architecture and Data Design, includes the physical architecture recommendation in part B.
+
+684
+01:01:38.662 --> 01:01:47.444
+Read part B two now, note the case constraints it asks you to cite, and compare them with the signals table from the worked example.
+
+685
+01:01:47.444 --> 01:01:49.906
+Its due date is on the week overview.
+
+686
+01:01:49.906 --> 01:01:51.103
+See you next time.

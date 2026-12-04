@@ -1,0 +1,2403 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:04.260
+Picture a Tuesday in month six of the Pulse Fitness project.
+
+2
+00:00:04.260 --> 00:00:06.178
+The developers are pleased.
+
+3
+00:00:06.178 --> 00:00:13.420
+Every unit test for the Booking and ClassSession classes passes, and the dashboard is a wall of green.
+
+4
+00:00:13.420 --> 00:00:22.509
+Then the team runs its first dry run at the Riverside studio, and a front-desk associate taps Check in for a member named Priya.
+
+5
+00:00:22.509 --> 00:00:24.284
+The confirmation appears.
+
+6
+00:00:24.284 --> 00:00:33.089
+But Priya's row on the roster still says Confirmed, and when the associate taps again, the system records a second check-in.
+
+7
+00:00:33.089 --> 00:00:34.367
+The cause is tiny.
+
+8
+00:00:34.367 --> 00:00:38.698
+The booking service writes the status as CheckedIn, one word.
+
+9
+00:00:38.698 --> 00:00:42.604
+The notification code writes it as Checked, hyphen, In.
+
+10
+00:00:42.604 --> 00:00:48.568
+Each piece was perfectly consistent with itself, so each piece passed its own tests.
+
+11
+00:00:48.568 --> 00:00:51.053
+Nobody had tested the two together.
+
+12
+00:00:51.053 --> 00:01:00.994
+This lecture is about construction, the stage where a design becomes a working system, and about the tests that find problems like this one.
+
+13
+00:01:00.994 --> 00:01:06.888
+We will cover programming, documentation, the four stages of testing, and security.
+
+14
+00:01:06.888 --> 00:01:12.000
+By the end you will know exactly where that bug should have been caught.
+
+15
+00:01:12.000 --> 00:01:16.379
+By the end of this lecture you should be able to do five things.
+
+16
+00:01:16.379 --> 00:01:26.848
+One, describe what construction covers, what the analyst does during programming, how a language gets chosen, and how culture affects a distributed team.
+
+17
+00:01:26.848 --> 00:01:34.853
+Two, tell system documentation from user documentation, and pick reference, procedure or tutorial for a given reader.
+
+18
+00:01:34.853 --> 00:01:45.116
+Three, classify a testing situation by its stage, unit, integration, system or acceptance, and by its type, naming the model the test plan comes from.
+
+19
+00:01:45.116 --> 00:01:54.354
+Four, plan unit tests for a class using black-box and white-box techniques, and explain why object-oriented systems are harder to test.
+
+20
+00:01:54.354 --> 00:02:02.427
+Five, name the administrative, technical and physical controls a system needs, and the tests that show each one works.
+
+21
+00:02:02.427 --> 00:02:12.828
+The in-class activity applies all five to a new Pulse Fitness feature, and the next lecture builds on the test plan template you will meet near the end.
+
+22
+00:02:12.828 --> 00:02:18.020
+Let us begin with a word that is easy to say and easy to misunderstand.
+
+23
+00:02:18.020 --> 00:02:22.554
+Construction is the work of building every part of the system.
+
+24
+00:02:22.554 --> 00:02:24.601
+The software is one of them.
+
+25
+00:02:24.601 --> 00:02:26.722
+The documentation is another.
+
+26
+00:02:26.722 --> 00:02:35.131
+And the third is the new operating procedures, the way people will actually work with the system on Monday morning.
+
+27
+00:02:35.131 --> 00:02:41.567
+Imagine the Pulse Booking and Membership System, or PBMS, with code that runs perfectly.
+
+28
+00:02:41.567 --> 00:02:53.048
+If the front-desk associates have no written procedure for what to do when a check-in fails, the system has been programmed, but it has not been constructed.
+
+29
+00:02:53.048 --> 00:03:00.799
+Programming and testing are the two heaviest activities inside construction, and they are tightly coupled.
+
+30
+00:03:00.799 --> 00:03:05.625
+A program is not considered finished when its author stops typing.
+
+31
+00:03:05.625 --> 00:03:08.185
+It is finished when its tests pass.
+
+32
+00:03:08.185 --> 00:03:15.571
+So a plan that says programming in month five and testing in month six has described the wrong shape.
+
+33
+00:03:15.571 --> 00:03:20.690
+The real shape is a loop: write a little, test it, fix it, test again.
+
+34
+00:03:20.690 --> 00:03:30.633
+Running alongside that loop is a second one that people forget, called configuration management, together with its partner, change management.
+
+35
+00:03:30.633 --> 00:03:34.624
+Together they record what state the growing system is in.
+
+36
+00:03:34.624 --> 00:03:39.455
+Which version of the booking service is on the test server right now?
+
+37
+00:03:39.455 --> 00:03:42.396
+Which tests were run against that version?
+
+38
+00:03:42.396 --> 00:03:49.258
+Who approved the change to the cancellation rule on Thursday, and which documents changed with it?
+
+39
+00:03:49.258 --> 00:03:53.109
+Suppose a tester reports that waitlist promotion works.
+
+40
+00:03:53.109 --> 00:04:03.332
+Without configuration management you cannot say which build she tested, and a passing result for a build nobody can identify is worth very little.
+
+41
+00:04:03.332 --> 00:04:10.054
+Now suppose a developer fixes a defect and, without telling anyone, also tidies a second method.
+
+42
+00:04:10.054 --> 00:04:15.445
+If every change goes through a recorded request, the team can see what moved.
+
+43
+00:04:15.445 --> 00:04:20.347
+If it does not, the next failing test has two suspects instead of one.
+
+44
+00:04:20.347 --> 00:04:29.379
+On our running whiteboard we start with a small loop labeled write, test, fix, and a version tag stamped on every pass around it.
+
+45
+00:04:29.379 --> 00:04:37.597
+Programming is time-consuming and costly, yet for the analyst it is usually the most predictable part of the project.
+
+46
+00:04:37.597 --> 00:04:42.865
+The hard uncertainty lived earlier, in deciding what to build and for whom.
+
+47
+00:04:42.865 --> 00:04:48.274
+Once the models are sound, turning them into code is a well-understood craft.
+
+48
+00:04:48.274 --> 00:04:54.174
+That has a consequence worth remembering: weak models are expensive in construction.
+
+49
+00:04:54.174 --> 00:04:59.863
+A vague requirement costs a few minutes to repair on a whiteboard in month three.
+
+50
+00:04:59.863 --> 00:05:08.222
+The same vagueness discovered in month six costs code that has been written, reviewed and tested around the wrong idea.
+
+51
+00:05:08.222 --> 00:05:10.329
+Now, who does the programming?
+
+52
+00:05:10.329 --> 00:05:15.948
+The usual answer is that programmers write programs and systems analysts do not.
+
+53
+00:05:15.948 --> 00:05:19.039
+Treat that as a typical emphasis, not a law.
+
+54
+00:05:19.039 --> 00:05:22.761
+On a small agile team an analyst may well write code.
+
+55
+00:05:22.761 --> 00:05:30.207
+What matters is that somebody carries four responsibilities, and the analyst is the natural owner of them.
+
+56
+00:05:30.207 --> 00:05:37.631
+The first job is assigning programmers, which means matching work packages to people with the right skills.
+
+57
+00:05:37.631 --> 00:05:47.899
+At Pulse, the booking logic goes to the developer who understands the Booking state machine, and the tablet console goes to the front-end developer.
+
+58
+00:05:47.899 --> 00:05:50.813
+The second job is coordinating activities.
+
+59
+00:05:50.813 --> 00:06:04.620
+When the member app and the booking service are built in parallel, they must agree on one written interface, including the exact spelling of status values such as Confirmed, Waitlisted and CheckedIn.
+
+60
+00:06:04.620 --> 00:06:10.309
+The story you heard at the start was a coordination failure, not a coding failure.
+
+61
+00:06:10.309 --> 00:06:13.015
+The third job is managing the schedule.
+
+62
+00:06:13.015 --> 00:06:26.267
+The case packet puts construction and testing in months five to seven of an eight-month plan, and the ClassSpot sunset date cannot move, so every slipped week has to come from somewhere else.
+
+63
+00:06:26.267 --> 00:06:29.250
+The fourth job is keeping the models alive.
+
+64
+00:06:29.250 --> 00:06:34.731
+A developer asks whether a booking cancelled exactly at class start is allowed.
+
+65
+00:06:34.731 --> 00:06:39.310
+The analyst checks the guard, before class start, and rules on it.
+
+66
+00:06:39.310 --> 00:06:43.614
+Construction is also where every earlier artifact gets used.
+
+67
+00:06:43.614 --> 00:06:47.847
+Look at this figure, which we will return to several times.
+
+68
+00:06:47.847 --> 00:06:55.092
+On the left are the sources of test plans, and on the right are the thirteen kinds of test they feed.
+
+69
+00:06:55.092 --> 00:06:58.966
+The class diagram and the contracts become unit tests.
+
+70
+00:06:58.966 --> 00:07:03.198
+The use cases become use case tests and acceptance scripts.
+
+71
+00:07:03.198 --> 00:07:07.287
+The class and sequence diagrams become interaction tests.
+
+72
+00:07:07.287 --> 00:07:15.035
+The use-case diagram, which shows outside systems, and the deployment diagram become system interface tests.
+
+73
+00:07:15.035 --> 00:07:24.073
+The nonfunctional requirements you tied to architecture in lecture thirteen B become performance, security and recovery tests.
+
+74
+00:07:24.073 --> 00:07:25.723
+Nothing is thrown away.
+
+75
+00:07:25.723 --> 00:07:29.956
+And the chain gives you a quality check in both directions.
+
+76
+00:07:29.956 --> 00:07:35.264
+A test with no ancestor in the models suggests that a model is incomplete.
+
+77
+00:07:35.264 --> 00:07:39.640
+A model element with no test is a promise nobody has checked.
+
+78
+00:07:39.640 --> 00:07:42.868
+You do not need to memorize the thirteen yet.
+
+79
+00:07:42.868 --> 00:07:47.172
+We will meet them one at a time, and the figure is your map.
+
+80
+00:07:47.172 --> 00:07:54.243
+To recap: construction builds software, documentation and procedures, and programming and testing form a tight loop.
+
+81
+00:07:54.243 --> 00:07:57.596
+Configuration management says which version was tested.
+
+82
+00:07:57.596 --> 00:08:03.874
+The analyst assigns work, coordinates parallel streams, manages the schedule and keeps the models true.
+
+83
+00:08:03.874 --> 00:08:08.690
+And every test plan descends from a model, so good models make testing cheaper.
+
+84
+00:08:08.690 --> 00:08:19.534
+Analysts are often asked to help choose the programming language, because the choice shapes cost, staffing and risk long after the analyst has moved on.
+
+85
+00:08:19.534 --> 00:08:26.454
+The sound approach is to treat it as a decision with criteria rather than a contest of favorites.
+
+86
+00:08:26.454 --> 00:08:28.809
+Here are the first four of eight.
+
+87
+00:08:28.809 --> 00:08:31.520
+First, fit to the platform and domain.
+
+88
+00:08:31.520 --> 00:08:45.218
+A page that runs in a browser must run JavaScript, directly or compiled from a language such as TypeScript, so the architecture choices from lecture thirteen A have already narrowed the field.
+
+89
+00:08:45.218 --> 00:08:48.856
+Second, the skills of the team and the hiring pool.
+
+90
+00:08:48.856 --> 00:09:04.409
+The best language on paper is a poor choice if nobody on the project can maintain it, and the Pulse staff roster lists no developers at all, so the language is partly decided by which development partner wins the work.
+
+91
+00:09:04.409 --> 00:09:13.184
+Third, the ecosystem: libraries, frameworks, testing tools and an SDK, a software development kit, for the payment gateway.
+
+92
+00:09:13.184 --> 00:09:15.039
+Fourth, performance needs.
+
+93
+00:09:15.039 --> 00:09:23.172
+Pulse expects about one hundred eighty check-ins per studio on a weekday, so raw speed is not the deciding factor.
+
+94
+00:09:23.172 --> 00:09:25.103
+The remaining four criteria.
+
+95
+00:09:25.103 --> 00:09:28.138
+Fifth, integration with what already exists.
+
+96
+00:09:28.138 --> 00:09:41.931
+The relational database from week eleven is queried in Structured Query Language, or SQL, and the payment gateway is reached through its web interface, so the language must work comfortably with both.
+
+97
+00:09:41.931 --> 00:09:44.483
+Sixth, maintainability and longevity.
+
+98
+00:09:44.483 --> 00:09:49.379
+Will the language still be supported, patched and taught in five years?
+
+99
+00:09:49.379 --> 00:10:02.828
+Pulse plans a fifth studio and perhaps a sixth, so this system will be maintained for a long time, and a niche language that only one contractor knows is a risk the sponsor should see in writing.
+
+100
+00:10:02.828 --> 00:10:04.828
+Seventh, security properties.
+
+101
+00:10:04.828 --> 00:10:12.138
+Some languages prevent whole families of memory errors by design, and others leave that to the programmer.
+
+102
+00:10:12.138 --> 00:10:19.586
+That does not make one good and the other bad, but it changes how much testing and review the team must buy.
+
+103
+00:10:19.586 --> 00:10:27.310
+Eighth, cost: licenses, tools, and the time a team spends learning a new language during an eight-month project.
+
+104
+00:10:27.310 --> 00:10:32.120
+A shortlist by domain can get you started, and it is only a start.
+
+105
+00:10:32.120 --> 00:10:39.626
+Web front ends usually run JavaScript or TypeScript, with server code in Java, Python, C sharp or Ruby.
+
+106
+00:10:39.626 --> 00:10:44.071
+Mobile apps use Swift on Apple devices and Kotlin on Android.
+
+107
+00:10:44.071 --> 00:10:46.986
+Data science leans on Python, R and SQL.
+
+108
+00:10:46.986 --> 00:10:53.544
+Cloud services are written in many languages, with Java, Python, JavaScript and Go common.
+
+109
+00:10:53.544 --> 00:10:59.957
+Security tooling and low-level work often use C, C plus plus, Rust or assembly language.
+
+110
+00:10:59.957 --> 00:11:03.236
+Treat these as typical candidates, not rules.
+
+111
+00:11:03.236 --> 00:11:05.495
+Now apply the criteria to PBMS.
+
+112
+00:11:05.495 --> 00:11:12.782
+The member and front-desk screens run in a browser, so they are written in TypeScript or JavaScript.
+
+113
+00:11:12.782 --> 00:11:25.462
+The booking service is a server, and the shortlist is whatever the chosen partner already does well, with the payment gateway kit and the testing tools deciding between them.
+
+114
+00:11:25.462 --> 00:11:27.357
+The data layer speaks SQL.
+
+115
+00:11:27.357 --> 00:11:29.251
+Nobody decides on fashion.
+
+116
+00:11:29.251 --> 00:11:38.069
+The analyst's contribution is to ask for the decision in writing, with criteria, so a later team can see why it was made.
+
+117
+00:11:38.069 --> 00:11:50.273
+Software today is built by teams spread across cities, vendors and continents, and different cultures hold different assumptions about authority, disagreement, deadlines and documentation.
+
+118
+00:11:50.273 --> 00:11:55.726
+Geert Hofstede's cultural dimensions are a widely used lens for thinking about this.
+
+119
+00:11:55.726 --> 00:11:57.285
+There are six contrasts.
+
+120
+00:11:57.285 --> 00:12:02.867
+The first is power distance: how readily people accept that power is unequally shared.
+
+121
+00:12:02.867 --> 00:12:12.475
+On a project, a junior programmer in a high power distance setting may not challenge a senior designer's decision, even when she can see the defect.
+
+122
+00:12:12.475 --> 00:12:17.993
+The second is individualism versus collectivism: personal goals versus group loyalty.
+
+123
+00:12:17.993 --> 00:12:20.525
+That changes how a defect report lands.
+
+124
+00:12:20.525 --> 00:12:23.316
+In one setting it is a fact about the code.
+
+125
+00:12:23.316 --> 00:12:26.367
+In another it feels like a verdict on a person.
+
+126
+00:12:26.367 --> 00:12:35.066
+The third, which Hofstede calls masculinity versus femininity, contrasts competition and results with cooperation and quality of life.
+
+127
+00:12:35.066 --> 00:12:38.897
+It shows up in attitudes toward overtime before a deadline.
+
+128
+00:12:38.897 --> 00:12:43.779
+The fourth contrast is uncertainty avoidance, or comfort with ambiguity.
+
+129
+00:12:43.779 --> 00:12:47.645
+One team may want a written specification for everything.
+
+130
+00:12:47.645 --> 00:12:54.223
+Another is happy to start from a sketch and adapt, which affects how well an agile approach fits.
+
+131
+00:12:54.223 --> 00:13:02.021
+The fifth is long-term versus short-term orientation: patience for future payoff versus a focus on present results.
+
+132
+00:13:02.021 --> 00:13:08.260
+It decides whether a team will invest in tests and documentation that pay off after release.
+
+133
+00:13:08.260 --> 00:13:17.619
+The sixth is indulgence versus restraint, which touches norms about humor, informality and how openly people express feelings in meetings.
+
+134
+00:13:17.619 --> 00:13:19.653
+Now a caution, and it matters.
+
+135
+00:13:19.653 --> 00:13:27.249
+These are national averages, and the original survey data came from employees of a single multinational company.
+
+136
+00:13:27.249 --> 00:13:30.775
+An average describes a pattern across a large group.
+
+137
+00:13:30.775 --> 00:13:34.166
+It does not describe the person in the next chair.
+
+138
+00:13:34.166 --> 00:13:40.405
+So use the six dimensions as questions to ask when something goes wrong, not as predictions.
+
+139
+00:13:40.405 --> 00:13:48.000
+Their practical value is to make you ask whether a misunderstanding might be cultural before you blame a person.
+
+140
+00:13:48.000 --> 00:13:50.561
+Here is how that works in practice.
+
+141
+00:13:50.561 --> 00:13:55.244
+Suppose Pulse's development partner works eight time zones away.
+
+142
+00:13:55.244 --> 00:14:02.561
+You spend an hour on a call explaining the cancellation rule, and at the end you ask, any questions?
+
+143
+00:14:02.561 --> 00:14:03.146
+Silence.
+
+144
+00:14:03.146 --> 00:14:06.220
+It is tempting to treat that as agreement.
+
+145
+00:14:06.220 --> 00:14:14.195
+In a setting with high power distance, silence may mean that the team does not wish to contradict the client.
+
+146
+00:14:14.195 --> 00:14:15.878
+So change the question.
+
+147
+00:14:15.878 --> 00:14:23.927
+Ask them to write down, in their own words, what happens when a member cancels a Confirmed booking at six a.m.
+
+148
+00:14:23.927 --> 00:14:24.951
+for a six a.m.
+
+149
+00:14:24.951 --> 00:14:25.390
+class.
+
+150
+00:14:25.390 --> 00:14:30.732
+A written answer exposes a misunderstanding on day one, not in month six.
+
+151
+00:14:30.732 --> 00:14:33.512
+The same pattern gives other remedies.
+
+152
+00:14:33.512 --> 00:14:36.512
+Use written specifications with examples.
+
+153
+00:14:36.512 --> 00:14:41.488
+Share the test cases early, so that the meaning of done is concrete.
+
+154
+00:14:41.488 --> 00:14:46.024
+Rotate meeting times so one side does not always stay up late.
+
+155
+00:14:46.024 --> 00:14:49.610
+And keep one glossary of names and status values.
+
+156
+00:14:49.610 --> 00:14:52.024
+Culture matters inside Pulse too.
+
+157
+00:14:52.024 --> 00:15:00.000
+Instructors are loyal to the brand but skeptical of corporate software, and front-desk staff turn over often.
+
+158
+00:15:00.000 --> 00:15:10.107
+To recap: choose a language by criteria, namely platform fit, team skills, ecosystem, performance, integration, longevity, security and cost, and write the decision down.
+
+159
+00:15:10.107 --> 00:15:14.982
+Hofstede's six dimensions are prompts for questions, not predictions about people.
+
+160
+00:15:14.982 --> 00:15:20.690
+And when a distributed team goes quiet, ask for something written, because silence is ambiguous.
+
+161
+00:15:20.690 --> 00:15:22.169
+Now to documentation.
+
+162
+00:15:22.169 --> 00:15:29.215
+The first principle is that documentation is developed throughout the project, not in the last week.
+
+163
+00:15:29.215 --> 00:15:34.148
+For many users, the documentation is the system, in a practical sense.
+
+164
+00:15:34.148 --> 00:15:41.476
+The help page, the quick-reference card and the training video are all they will ever see of the design.
+
+165
+00:15:41.476 --> 00:15:48.311
+You may know the Agile Manifesto, which values working software over comprehensive documentation.
+
+166
+00:15:48.311 --> 00:15:59.937
+Read the manifesto closely and you find that its authors say there is value in the items on the right as well, and that they simply value the items on the left more.
+
+167
+00:15:59.937 --> 00:16:07.335
+So the right reading is to document what someone will actually need, and to keep it true, not to skip it.
+
+168
+00:16:07.335 --> 00:16:10.435
+There are two fundamentally different kinds.
+
+169
+00:16:10.435 --> 00:16:14.170
+System documentation is for programmers and analysts.
+
+170
+00:16:14.170 --> 00:16:18.398
+User documentation is for the people who operate the system.
+
+171
+00:16:18.398 --> 00:16:25.655
+They have different readers, different moments of use and different lifetimes, so we take them in turn.
+
+172
+00:16:25.655 --> 00:16:34.154
+System documentation helps programmers and analysts understand the application and build or maintain it after installation.
+
+173
+00:16:34.154 --> 00:16:39.613
+The encouraging news is that most of it is a by-product of analysis and design.
+
+174
+00:16:39.613 --> 00:16:42.238
+It accumulates as the project unfolds.
+
+175
+00:16:42.238 --> 00:17:08.979
+For PBMS it includes the use cases and their descriptions, the class diagram and the Booking state machine, the data schema, the deployment diagram and the architecture decision log from lecture thirteen B, the interface contracts between the app and the booking service, the build instructions, and a runbook that tells an operator what to do when the standby database must be promoted.
+
+176
+00:17:08.979 --> 00:17:14.230
+The people who maintain the system will differ from the people who built it.
+
+177
+00:17:14.230 --> 00:17:20.241
+The Northside studio will be added by someone who may never have met the original team.
+
+178
+00:17:20.241 --> 00:17:31.020
+System documentation stored with the code, under configuration management, and updated in the same change as the code, is what lets that person work safely.
+
+179
+00:17:31.020 --> 00:17:38.483
+A diagram that was correct in month four and wrong in month eight is worse than none, because it is trusted.
+
+180
+00:17:38.483 --> 00:17:42.232
+User documentation helps people operate the system.
+
+181
+00:17:42.232 --> 00:17:55.025
+Most projects also provide training, but written or recorded material is still needed, because people forget, new staff arrive, and nobody wants to phone for help at six a.m.
+
+182
+00:17:55.025 --> 00:18:02.818
+The trend is toward online help and video, and in that setting two properties matter more than the format.
+
+183
+00:18:02.818 --> 00:18:07.303
+The material must be searchable, and it must be easy to skim.
+
+184
+00:18:07.303 --> 00:18:12.891
+User documentation comes in three types, and each serves a different moment.
+
+185
+00:18:12.891 --> 00:18:16.714
+A reference document is for looking up one function.
+
+186
+00:18:16.714 --> 00:18:21.052
+The reader usually opens it after she has tried and failed.
+
+187
+00:18:21.052 --> 00:18:25.389
+At Pulse that is the help entry for change a member's tier.
+
+188
+00:18:25.389 --> 00:18:32.153
+A procedure document describes how to complete a business task that spans several functions.
+
+189
+00:18:32.153 --> 00:18:35.903
+Close out the day at the front desk is a procedure.
+
+190
+00:18:35.903 --> 00:18:43.034
+It is ordered by task, in numbered steps, and it matches the way work is described in a use case.
+
+191
+00:18:43.034 --> 00:18:45.322
+The third type is the tutorial.
+
+192
+00:18:45.322 --> 00:18:57.348
+A tutorial teaches a person how to use a major component of the system, and it is the longest of the three, because it is meant to be read in order, with practice.
+
+193
+00:18:57.348 --> 00:19:02.144
+At Pulse, your first shift on the check-in console is a tutorial.
+
+194
+00:19:02.144 --> 00:19:04.800
+These three are not interchangeable.
+
+195
+00:19:04.800 --> 00:19:13.801
+A long tutorial makes a poor reference, because the associate with thirty seconds between check-ins cannot dig through it.
+
+196
+00:19:13.801 --> 00:19:22.728
+A bare reference entry makes a poor first-day introduction, because it assumes she already knows what she is looking for.
+
+197
+00:19:22.728 --> 00:19:27.229
+The front-desk team, with its high turnover, needs all three.
+
+198
+00:19:27.229 --> 00:19:36.378
+And often the most valuable single item is a one-page procedure card at the desk, which costs little and is read many times.
+
+199
+00:19:36.378 --> 00:19:39.550
+Notice what the three types have in common.
+
+200
+00:19:39.550 --> 00:19:46.117
+Each is organized around the reader's question, not around the structure of the software.
+
+201
+00:19:46.117 --> 00:19:51.724
+A help page that mirrors the class diagram is easy to write and hard to use.
+
+202
+00:19:51.724 --> 00:19:55.012
+Now, how do you structure a documentation set?
+
+203
+00:19:55.012 --> 00:19:56.227
+It has two parts.
+
+204
+00:19:56.227 --> 00:19:59.443
+The topics are the material the reader wants.
+
+205
+00:19:59.443 --> 00:20:12.665
+The navigation controls are the ways the reader finds and reaches a topic: a contents page, an index, a search box, links between related topics, and a help button on the screen itself.
+
+206
+00:20:12.665 --> 00:20:16.238
+Excellent content with poor navigation is useless.
+
+207
+00:20:16.238 --> 00:20:20.169
+Build the structure from the same models as the system.
+
+208
+00:20:20.169 --> 00:20:30.532
+Start with a realistic scenario for each reader, such as a new associate, a manager reviewing the week, or a coordinator with a broken treadmill.
+
+209
+00:20:30.532 --> 00:20:33.534
+Then gather three kinds of topic material.
+
+210
+00:20:33.534 --> 00:20:38.322
+The commands and menus of the interface, from the interface design.
+
+211
+00:20:38.322 --> 00:20:42.110
+How to perform each set of tasks, from the use cases.
+
+212
+00:20:42.110 --> 00:20:45.970
+And definitions of important terms, from the glossary.
+
+213
+00:20:45.970 --> 00:20:48.543
+Use the same words as the interface.
+
+214
+00:20:48.543 --> 00:20:52.902
+If the screen says Waitlisted, the help must not say on hold.
+
+215
+00:20:52.902 --> 00:20:54.117
+Finally, test it.
+
+216
+00:20:54.117 --> 00:20:59.763
+Documentation testing means someone follows every procedure exactly as written.
+
+217
+00:20:59.763 --> 00:21:04.552
+A step that names a button renamed during construction is a defect.
+
+218
+00:21:04.552 --> 00:21:07.912
+To recap: documentation is built throughout the project.
+
+219
+00:21:07.912 --> 00:21:12.593
+System documentation serves programmers and analysts and must be kept current.
+
+220
+00:21:12.593 --> 00:21:18.293
+User documentation comes as reference, procedure and tutorial, chosen by the reader's question.
+
+221
+00:21:18.293 --> 00:21:24.414
+A documentation set needs topics and navigation controls, and it is tested like any other deliverable.
+
+222
+00:21:24.414 --> 00:21:26.711
+Pause the video and try this.
+
+223
+00:21:26.711 --> 00:21:29.721
+Three Pulse Fitness readers need help.
+
+224
+00:21:29.721 --> 00:21:36.217
+One is a part-time associate who tried twice to change a member's tier and failed.
+
+225
+00:21:36.217 --> 00:21:39.148
+One is a new hire on her first shift.
+
+226
+00:21:39.148 --> 00:21:45.010
+One is a manager who must close out the day and wants every step in order.
+
+227
+00:21:45.010 --> 00:21:53.010
+Name the type of user documentation for each, and one navigation control that would help her find it.
+
+228
+00:21:53.010 --> 00:21:55.862
+You have one hundred twenty seconds.
+
+229
+00:23:55.862 --> 00:23:57.316
+Here is the answer.
+
+230
+00:23:57.316 --> 00:24:04.664
+The associate who tried and failed needs a reference document, a short entry on changing a tier.
+
+231
+00:24:04.664 --> 00:24:14.385
+A search box is the best control for her, because she arrives with words in her head, change tier, and wants the entry at once.
+
+232
+00:24:14.385 --> 00:24:22.422
+The new hire needs a tutorial, your first shift on the console, read in order and practiced on test data.
+
+233
+00:24:22.422 --> 00:24:29.694
+Her best control is a contents page that shows the order and lets her see how far she has come.
+
+234
+00:24:29.694 --> 00:24:35.817
+The manager closing out the day needs a procedure, numbered and ordered by task.
+
+235
+00:24:35.817 --> 00:24:42.936
+The best control is a help button on the end-of-day screen that opens the procedure directly.
+
+236
+00:24:42.936 --> 00:24:48.064
+If you matched them differently, check the reader's question again.
+
+237
+00:24:48.064 --> 00:24:52.580
+Is she looking something up, learning, or finishing a task?
+
+238
+00:24:52.580 --> 00:24:56.484
+That one question picks the type nearly every time.
+
+239
+00:24:56.484 --> 00:25:04.138
+We will use the same style of reasoning on tests, where the question you ask picks the type of test.
+
+240
+00:25:04.138 --> 00:25:08.751
+Now we come to testing, and we start with what testing is for.
+
+241
+00:25:08.751 --> 00:25:13.290
+Testing does not demonstrate that a system is free of errors.
+
+242
+00:25:13.290 --> 00:25:20.955
+A finite number of tests cannot prove that a system with a nearly infinite range of inputs is flawless.
+
+243
+00:25:20.955 --> 00:25:28.544
+A team that says, all tests passed, so there are no bugs, is claiming more than its evidence supports.
+
+244
+00:25:28.544 --> 00:25:34.944
+Testing exists to expose gaps between how the system behaves and how it should behave.
+
+245
+00:25:34.944 --> 00:25:41.417
+A good tester hunts for the case that breaks the system, not the case that flatters it.
+
+246
+00:25:41.417 --> 00:25:44.022
+And where does should do come from?
+
+247
+00:25:44.022 --> 00:25:53.397
+From specific places: the functional requirements and use cases, the nonfunctional requirements, the models and the contracts.
+
+248
+00:25:53.397 --> 00:26:00.913
+A test case compares an expected result, written down before the test runs, with the observed result.
+
+249
+00:26:00.913 --> 00:26:05.303
+A test with no predetermined expected result is not a test.
+
+250
+00:26:05.303 --> 00:26:06.866
+It is an observation.
+
+251
+00:26:06.866 --> 00:26:12.000
+Keep that in mind, because it comes back when we write the test plan.
+
+252
+00:26:12.000 --> 00:26:21.545
+Testing is harder in object-oriented development than in older styles, because the features that make a design flexible also hide defects.
+
+253
+00:26:21.545 --> 00:26:22.237
+Take four.
+
+254
+00:26:22.237 --> 00:26:23.482
+Inheritance first.
+
+255
+00:26:23.482 --> 00:26:27.356
+Instructor and PersonalTrainer inherit from StaffMember.
+
+256
+00:26:27.356 --> 00:26:38.838
+A method that works for StaffMember may misbehave once a subclass overrides something nearby or adds a field, so inherited behavior must be retested in each subclass.
+
+257
+00:26:38.838 --> 00:26:40.359
+Second, encapsulation.
+
+258
+00:26:40.359 --> 00:26:47.069
+An object keeps its data private, so a tester cannot just look at an attribute to check a result.
+
+259
+00:26:47.069 --> 00:26:53.640
+She must ask through the object's public operations, and a defect can hide in the private part.
+
+260
+00:26:53.640 --> 00:26:55.023
+Third, polymorphism.
+
+261
+00:26:55.023 --> 00:27:05.606
+The same message can run different code depending on the receiving object's actual class, chosen at run time, so one test per message name is not enough.
+
+262
+00:27:05.606 --> 00:27:06.574
+Fourth, state.
+
+263
+00:27:06.574 --> 00:27:12.108
+The same message to the same object gives different results in different states.
+
+264
+00:27:12.108 --> 00:27:19.578
+Cancel on a Booking works when it is Confirmed before class start and must be rejected when it is Completed.
+
+265
+00:27:19.578 --> 00:27:22.345
+So a test has to set up the state first.
+
+266
+00:27:22.345 --> 00:27:29.372
+Testing runs in four stages, each with a different scope and a different source of expected results.
+
+267
+00:27:29.372 --> 00:27:32.604
+Unit testing checks one class or method alone.
+
+268
+00:27:32.604 --> 00:27:36.609
+Integration testing checks that the pieces work together.
+
+269
+00:27:36.609 --> 00:27:42.441
+System testing checks the whole assembled system against the original requirements.
+
+270
+00:27:42.441 --> 00:27:47.500
+Acceptance testing lets the users decide whether they accept the system.
+
+271
+00:27:47.500 --> 00:27:52.068
+A common way to picture a healthy test suite is the test pyramid.
+
+272
+00:27:52.068 --> 00:27:58.813
+The wide base is many unit tests, which are fast, cheap and precise about where a failure lives.
+
+273
+00:27:58.813 --> 00:28:09.494
+Above them sit fewer integration tests, then fewer system tests, and at the top a small number of acceptance tests, which are slow, expensive and broad.
+
+274
+00:28:09.494 --> 00:28:10.407
+Two cautions.
+
+275
+00:28:10.407 --> 00:28:15.396
+The pyramid is a heuristic from practice, not a rule from the textbook.
+
+276
+00:28:15.396 --> 00:28:19.612
+And it describes how many tests, not how important they are.
+
+277
+00:28:19.612 --> 00:28:33.103
+The pyramid warns against one failure: a project that tests everything at the top, by clicking through the whole system, gets slow tests that say something is wrong and almost never say where.
+
+278
+00:28:33.103 --> 00:28:35.492
+Why do we need all four levels?
+
+279
+00:28:35.492 --> 00:28:40.730
+Because each one can see defects that the others cannot see cheaply.
+
+280
+00:28:40.730 --> 00:28:43.581
+Return to the bug from the cold open.
+
+281
+00:28:43.581 --> 00:28:50.360
+The booking service wrote CheckedIn and the notification code wrote Checked, hyphen, In.
+
+282
+00:28:50.360 --> 00:28:55.445
+Each class was consistent with itself, so no unit test could fail.
+
+283
+00:28:55.445 --> 00:28:59.374
+Only a test that put the two together could notice.
+
+284
+00:28:59.374 --> 00:29:06.846
+Going the other way, a system test can show that something is wrong but cannot cheaply say where.
+
+285
+00:29:06.846 --> 00:29:10.852
+So the useful question is never which level is best.
+
+286
+00:29:10.852 --> 00:29:15.398
+It is which level can see this kind of defect most cheaply.
+
+287
+00:29:15.398 --> 00:29:18.710
+To test a unit alone, you must surround it.
+
+288
+00:29:18.710 --> 00:29:24.334
+A driver is a small piece of code that calls the unit with chosen inputs.
+
+289
+00:29:24.334 --> 00:29:28.186
+A stub is a stand-in for something the unit calls.
+
+290
+00:29:28.186 --> 00:29:42.207
+To test checkCapacity on ClassSession, a driver creates a session with capacity twenty and calls the operation, and a stub supplies a fake list of bookings, so no database is needed.
+
+291
+00:29:42.207 --> 00:29:44.048
+Unit testing has two styles.
+
+292
+00:29:44.048 --> 00:29:48.912
+Black-box testing treats the unit as a closed box with inputs and outputs.
+
+293
+00:29:48.912 --> 00:29:55.749
+The tester knows only the specification: what the class promises, what it requires, and what it returns.
+
+294
+00:29:55.749 --> 00:30:03.901
+The test plan comes from the Class-Responsibility-Collaborator cards, called CRC cards, the class diagram and the contracts.
+
+295
+00:30:03.901 --> 00:30:06.136
+Two techniques make it systematic.
+
+296
+00:30:06.136 --> 00:30:12.315
+Equivalence partitioning groups inputs that should behave alike and tests one from each group.
+
+297
+00:30:12.315 --> 00:30:18.166
+Boundary-value analysis tests at the edges between groups, because defects cluster there.
+
+298
+00:30:18.166 --> 00:30:19.218
+Work an example.
+
+299
+00:30:19.218 --> 00:30:22.768
+ClassSession checkCapacity, with a capacity of twenty.
+
+300
+00:30:22.768 --> 00:30:33.286
+The partitions are fewer than twenty booked, so a seat is available, and exactly twenty booked, so the class is full, with more than twenty as an invalid state.
+
+301
+00:30:33.286 --> 00:30:35.850
+The boundaries are nineteen and twenty.
+
+302
+00:30:35.850 --> 00:30:41.372
+A good black-box set therefore tests zero, nineteen, twenty and twenty-one bookings.
+
+303
+00:30:41.372 --> 00:30:46.697
+A test at ten would pass for almost any implementation and teach you very little.
+
+304
+00:30:46.697 --> 00:30:49.655
+Notice that the tester never opened the code.
+
+305
+00:30:49.655 --> 00:30:51.834
+White-box testing looks inside.
+
+306
+00:30:51.834 --> 00:30:59.985
+The tester reads the code or the method specification and designs cases so that the internal structure is exercised.
+
+307
+00:30:59.985 --> 00:31:02.445
+It is used when complexity is high.
+
+308
+00:31:02.445 --> 00:31:09.683
+The usual goal is coverage: every statement run at least once, every decision taken in both directions.
+
+309
+00:31:09.683 --> 00:31:11.159
+Take a cancel method.
+
+310
+00:31:11.159 --> 00:31:21.349
+If the booking is Confirmed, then if the time is at or after the class start, reject; otherwise set the status to Cancelled and release the seat.
+
+311
+00:31:21.349 --> 00:31:24.160
+Else if it is Waitlisted, set Cancelled.
+
+312
+00:31:24.160 --> 00:31:28.025
+Else reject, saying you cannot cancel from this status.
+
+313
+00:31:28.025 --> 00:31:33.998
+A black-box tester working from the state machine writes the two legal cancellations.
+
+314
+00:31:33.998 --> 00:31:37.161
+A white-box tester notices three more things.
+
+315
+00:31:37.161 --> 00:31:42.291
+The Confirmed branch has an inner decision, so both outcomes need a test.
+
+316
+00:31:42.291 --> 00:31:51.637
+The comparison rejects a cancellation exactly at start time, which agrees with the guard before class start, but is worth confirming.
+
+317
+00:31:51.637 --> 00:31:59.648
+And the last branch catches five different statuses with one line, so a later edit could change one of them alone.
+
+318
+00:31:59.648 --> 00:32:03.724
+Together the two styles give a fuller picture than either.
+
+319
+00:32:03.724 --> 00:32:10.468
+To recap: testing exists to uncover differences between what the system does and what it should do.
+
+320
+00:32:10.468 --> 00:32:13.330
+Object-oriented features make that harder.
+
+321
+00:32:13.330 --> 00:32:19.461
+The four stages form a pyramid, and each stage sees defects the others cannot see cheaply.
+
+322
+00:32:19.461 --> 00:32:26.069
+At the unit level, black-box tests come from the specification and white-box tests from the code.
+
+323
+00:32:26.069 --> 00:32:32.234
+Once classes pass their unit tests, integration testing checks that they work together.
+
+324
+00:32:32.234 --> 00:32:42.509
+This is where interface mismatches appear: two classes that are each correct disagree about a status name, a time zone or the order of arguments.
+
+325
+00:32:42.509 --> 00:32:47.045
+The textbook by Dennis, Wixom and Tegarden describes four kinds.
+
+326
+00:32:47.045 --> 00:32:49.667
+The first is the user interface test.
+
+327
+00:32:49.667 --> 00:32:58.454
+The tester moves through every menu item, screen and control, top-down or bottom-up, using the interface design as the plan.
+
+328
+00:32:58.454 --> 00:33:11.776
+At Pulse, that means Roster, Walk-in and personal training sessions on the check-in console, and at each Booking state checking that the Check in button is enabled only on a Confirmed row.
+
+329
+00:33:11.776 --> 00:33:14.044
+The second is the use case test.
+
+330
+00:33:14.044 --> 00:33:19.075
+The tester walks each use case, the main flow and every alternate flow.
+
+331
+00:33:19.075 --> 00:33:25.807
+For Check In at Front Desk, that includes the alternate flow in which the membership is frozen.
+
+332
+00:33:25.807 --> 00:33:35.586
+A use case test is usually combined with the interface test, because an interface test alone does not cover every path through the system.
+
+333
+00:33:35.586 --> 00:33:41.666
+The third kind is the interaction test, drawn from the class and sequence diagrams.
+
+334
+00:33:41.666 --> 00:33:46.427
+It is how you integrate systems that do a lot of data processing.
+
+335
+00:33:46.427 --> 00:33:49.504
+The whole system begins as a set of stubs.
+
+336
+00:33:49.504 --> 00:33:57.561
+You add one real class at a time, compare its results with known-good test data, and rerun every earlier test.
+
+337
+00:33:57.561 --> 00:34:00.344
+When a class passes, you add the next.
+
+338
+00:34:00.344 --> 00:34:06.351
+The reward is precision: when a test fails, the newest class is the prime suspect.
+
+339
+00:34:06.351 --> 00:34:16.532
+The fourth kind is the system interface test, which checks the exchange of data with other systems, and it is the one teams underinvest in.
+
+340
+00:34:16.532 --> 00:34:24.150
+Data exchanged with another system is often automated and unmonitored, so nobody notices when it breaks.
+
+341
+00:34:24.150 --> 00:34:28.692
+PBMS depends on a payment gateway and a notification provider.
+
+342
+00:34:28.692 --> 00:34:38.947
+Each exchange needs cases for approved, declined, timeout and a repeated message, using the gateway's test mode, so no real card is touched.
+
+343
+00:34:38.947 --> 00:34:46.345
+And requirement N four from lecture thirteen B, no card numbers stored in PBMS, is verified here too.
+
+344
+00:34:46.345 --> 00:34:47.629
+Integration passes.
+
+345
+00:34:47.629 --> 00:34:54.926
+Now system testing checks the finished system against the business requirements, and it comes in five types.
+
+346
+00:34:54.926 --> 00:34:57.291
+The first is the requirements test.
+
+347
+00:34:57.291 --> 00:35:04.453
+Does each business requirement hold, and did the changes made after integration testing create new errors?
+
+348
+00:35:04.453 --> 00:35:11.682
+Rerunning earlier tests after a change is called regression testing, and it is a discipline, not a one-off.
+
+349
+00:35:11.682 --> 00:35:26.006
+Requirements testing has one habit worth copying: testers pretend to be uninformed users and do improper things, such as typing a letter where a number belongs, to confirm that the system rejects invalid actions.
+
+350
+00:35:26.006 --> 00:35:31.006
+The fifth type, documentation testing, is the one that surprises students.
+
+351
+00:35:31.006 --> 00:35:37.425
+A tester follows every procedure and every tutorial exactly as written and tries every example.
+
+352
+00:35:37.425 --> 00:35:44.654
+It is the cheapest way to find that the help page still mentions a button that was renamed three weeks ago.
+
+353
+00:35:44.654 --> 00:35:51.073
+The plan source is the documentation itself: the help system, the procedures and the tutorials.
+
+354
+00:35:51.073 --> 00:35:56.276
+In between sit three types that are chosen when the situation calls for them.
+
+355
+00:35:56.276 --> 00:35:59.734
+Those three are usability, security and performance.
+
+356
+00:35:59.734 --> 00:36:03.857
+A usability test measures how convenient the system is to use.
+
+357
+00:36:03.857 --> 00:36:13.567
+Pulse's requirement N seven, that a new associate checks in unaided after a fifteen-minute walkthrough, is a usability test waiting to be written.
+
+358
+00:36:13.567 --> 00:36:18.022
+A security test examines disaster recovery and unauthorized access.
+
+359
+00:36:18.022 --> 00:36:26.401
+It is a specialized skill, usually carried out by an infrastructure analyst, and for an important system, a professional firm.
+
+360
+00:36:26.401 --> 00:36:35.446
+A performance test generates high volumes of transactions, usually with special-purpose tools, to see how the system behaves under load.
+
+361
+00:36:35.446 --> 00:36:37.906
+Pulse should test beyond its average.
+
+362
+00:36:37.906 --> 00:36:44.224
+A weekday brings about one hundred eighty check-ins per studio, but they are not spread evenly.
+
+363
+00:36:44.224 --> 00:36:45.022
+The six a.m.
+
+364
+00:36:45.022 --> 00:36:54.333
+rush squeezes many of them into a few minutes, and requirement N one, ninety-five percent of check-ins within two seconds, has to hold then.
+
+365
+00:36:54.333 --> 00:36:59.586
+Performance and security tests are chosen when the load or the stakes are high.
+
+366
+00:36:59.586 --> 00:37:02.199
+The last stage is acceptance testing.
+
+367
+00:37:02.199 --> 00:37:04.177
+This is the users' decision.
+
+368
+00:37:04.177 --> 00:37:16.960
+The sponsor and the people who will use the system confirm that it solves the problem it was chartered to solve, usually by repeating earlier tests, now run by the users themselves.
+
+369
+00:37:16.960 --> 00:37:18.373
+There are two forms.
+
+370
+00:37:18.373 --> 00:37:22.469
+Alpha testing is performed by internal users on test data.
+
+371
+00:37:22.469 --> 00:37:30.803
+At Pulse, that might be two front-desk associates and a studio manager working through a scripted Friday at Riverside.
+
+372
+00:37:30.803 --> 00:37:39.420
+Beta testing is performed by real users on real data, who watch the system closely for errors and for useful improvements.
+
+373
+00:37:39.420 --> 00:37:44.999
+At Pulse, that might be one studio running the new system for a defined period.
+
+374
+00:37:44.999 --> 00:37:53.050
+Beta testing usually has no formal test plan, because its value lies in discovering what the plan did not foresee.
+
+375
+00:37:53.050 --> 00:37:58.489
+One rule applies to both: agree on acceptance criteria before testing begins.
+
+376
+00:37:58.489 --> 00:38:01.243
+The sponsor is happy cannot be audited.
+
+377
+00:38:01.243 --> 00:38:07.034
+The front-desk team completes the Friday full-class script with no workaround can.
+
+378
+00:38:07.034 --> 00:38:12.420
+Thirteen types is a lot to carry, so let us practice recognizing them.
+
+379
+00:38:12.420 --> 00:38:16.729
+On screen is the test-type finder from the lecture page.
+
+380
+00:38:16.729 --> 00:38:21.499
+The first tab, Name that test, shows a Pulse Fitness scenario.
+
+381
+00:38:21.499 --> 00:38:25.346
+You pick the stage first, then the type within it.
+
+382
+00:38:25.346 --> 00:38:26.731
+Watch how I think.
+
+383
+00:38:26.731 --> 00:38:34.272
+A tester follows the main flow and the frozen-membership alternate flow of Check In at Front Desk.
+
+384
+00:38:34.272 --> 00:38:36.965
+How much of the system is involved?
+
+385
+00:38:36.965 --> 00:38:40.119
+A whole use case, several parts together.
+
+386
+00:38:40.119 --> 00:38:41.889
+So that is integration.
+
+387
+00:38:41.889 --> 00:38:42.812
+Who runs it?
+
+388
+00:38:42.812 --> 00:38:44.120
+The project team.
+
+389
+00:38:44.120 --> 00:38:46.274
+What is the plan drawn from?
+
+390
+00:38:46.274 --> 00:38:47.352
+The use cases.
+
+391
+00:38:47.352 --> 00:38:49.891
+So the type is the use case test.
+
+392
+00:38:49.891 --> 00:38:56.662
+Those three questions, how much, who, and which model, settle most scenarios in seconds.
+
+393
+00:38:56.662 --> 00:38:59.431
+Now the second tab, Cover a feature.
+
+394
+00:38:59.431 --> 00:39:09.434
+I pick waitlist promotion, and the pyramid shows four tests, one per level, each with a defect that only that level finds cheaply.
+
+395
+00:39:09.434 --> 00:39:12.281
+Try it with two features on your own.
+
+396
+00:39:12.281 --> 00:39:14.897
+Notice that no level is redundant.
+
+397
+00:39:14.897 --> 00:39:28.395
+To recap: integration testing has four types, system testing has five, and acceptance testing has two, alpha with internal users on test data and beta with real users on real data.
+
+398
+00:39:28.395 --> 00:39:38.069
+Ask how much of the system is involved, who runs the test, and which model the plan comes from, and the type nearly picks itself.
+
+399
+00:39:38.069 --> 00:39:40.167
+Pause the video and try this.
+
+400
+00:39:40.167 --> 00:39:42.628
+Three situations at Pulse Fitness.
+
+401
+00:39:42.628 --> 00:39:47.404
+One, the sponsor asks whether the system will survive the six a.m.
+
+402
+00:39:47.404 --> 00:39:48.417
+Saturday rush.
+
+403
+00:39:48.417 --> 00:39:53.627
+Two, the notification provider announces a change to its message format.
+
+404
+00:39:53.627 --> 00:39:58.113
+Three, a new associate says the label Waitlisted confuses her.
+
+405
+00:39:58.113 --> 00:40:04.843
+For each, name the stage, the type of test, and the model or source its plan would come from.
+
+406
+00:40:04.843 --> 00:40:07.448
+You have one hundred twenty seconds.
+
+407
+00:42:07.448 --> 00:42:08.813
+Here is the answer.
+
+408
+00:42:08.813 --> 00:42:09.819
+One, the rush.
+
+409
+00:42:09.819 --> 00:42:18.583
+That is a performance test, at the system stage, planned from the performance requirement, N one, and the system proposal.
+
+410
+00:42:18.583 --> 00:42:25.767
+You need a load tool, a realistic peak, and a target such as ninety-five percent within two seconds.
+
+411
+00:42:25.767 --> 00:42:27.420
+Two, the format change.
+
+412
+00:42:27.420 --> 00:42:37.836
+That is a system interface test, at the integration stage, planned from the use-case and deployment diagrams, the ones that show outside systems.
+
+413
+00:42:37.836 --> 00:42:43.368
+And because something changed, rerun your earlier tests, which is regression.
+
+414
+00:42:43.368 --> 00:42:45.307
+Three, the confusing label.
+
+415
+00:42:45.307 --> 00:42:47.319
+That is a usability finding.
+
+416
+00:42:47.319 --> 00:42:57.376
+It belongs at the system stage, planned from the interface design and use cases, and it is also exactly what beta testing exists to surface.
+
+417
+00:42:57.376 --> 00:43:09.517
+The fix goes in the interface wording and the help text, the same way the status names do, and then the documentation test confirms that the help no longer says on hold.
+
+418
+00:43:09.517 --> 00:43:13.468
+Notice how each answer began with a different question.
+
+419
+00:43:13.468 --> 00:43:15.121
+How many users at once?
+
+420
+00:43:15.121 --> 00:43:16.629
+What changed outside?
+
+421
+00:43:16.629 --> 00:43:17.779
+Who is confused?
+
+422
+00:43:17.779 --> 00:43:19.862
+That is the finder in action.
+
+423
+00:43:19.862 --> 00:43:20.748
+Now security.
+
+424
+00:43:20.748 --> 00:43:30.219
+The principle is secure by design: incorporate security into the design and development, rather than examining a finished system for holes.
+
+425
+00:43:30.219 --> 00:43:36.556
+Late security is costlier and incomplete, because later changes can undo earlier protections.
+
+426
+00:43:36.556 --> 00:43:45.755
+Requirement N five from lecture thirteen B says that a lost tablet exposes at most that day's roster, and that the roster is encrypted.
+
+427
+00:43:45.755 --> 00:43:49.367
+That is a design decision with a test attached to it.
+
+428
+00:43:49.367 --> 00:43:54.136
+Notice the habit this builds: if you could not test it, it was a wish.
+
+429
+00:43:54.136 --> 00:44:03.403
+Every nonfunctional requirement should leave lecture thirteen B with a measure, and every measure should leave construction with a test.
+
+430
+00:44:03.403 --> 00:44:08.105
+And to test security you need vocabulary for the controls themselves.
+
+431
+00:44:08.105 --> 00:44:12.738
+Controls come in three families, and a complete plan uses all three.
+
+432
+00:44:12.738 --> 00:44:17.508
+The first family is administrative: policies, procedures and training.
+
+433
+00:44:17.508 --> 00:44:21.460
+The second is technical: software and hardware mechanisms.
+
+434
+00:44:21.460 --> 00:44:25.140
+The third is physical: controls on places and devices.
+
+435
+00:44:25.140 --> 00:44:28.138
+Let us give each a Pulse example and a test.
+
+436
+00:44:28.138 --> 00:44:37.527
+Administrative controls at Pulse include removing an associate's access on the day she leaves, and training staff to lock their tablets.
+
+437
+00:44:37.527 --> 00:44:44.155
+A test is to compare the leaver list with the list of active accounts, and to run a short drill.
+
+438
+00:44:44.155 --> 00:44:53.406
+Technical controls include role-based access, encryption of the cached roster, lockout after repeated wrong sign-ins, and remote wipe.
+
+439
+00:44:53.406 --> 00:45:03.278
+Tests are to try every role against every use case, inspect the stored cache to confirm it is unreadable, and attempt repeated wrong passwords.
+
+440
+00:45:03.278 --> 00:45:12.184
+Physical controls include tablets kept in locked docks after hours, and controlled access to any room where local equipment sits.
+
+441
+00:45:12.184 --> 00:45:16.533
+A test is to walk the studio after closing and check the docks.
+
+442
+00:45:16.533 --> 00:45:19.709
+Notice that the families depend on each other.
+
+443
+00:45:19.709 --> 00:45:25.716
+A strong technical control is undone if a policy lets a departed employee keep a login.
+
+444
+00:45:25.716 --> 00:45:30.755
+And a locked dock is wasted if the tablet's roster is stored unencrypted.
+
+445
+00:45:30.755 --> 00:45:33.931
+Different families, different tests, one plan.
+
+446
+00:45:33.931 --> 00:45:37.028
+Security testing does three kinds of work.
+
+447
+00:45:37.028 --> 00:45:40.420
+The first is authorization and access control.
+
+448
+00:45:40.420 --> 00:45:52.734
+For each role, Member, Front-Desk Associate, Instructor, Studio Manager and Equipment Coordinator, list what the role may do and what it may not, and test both halves.
+
+449
+00:45:52.734 --> 00:45:55.757
+The forbidden half is where defects hide.
+
+450
+00:45:55.757 --> 00:46:02.983
+A member must not be able to open another member's bookings by changing a number in a web address.
+
+451
+00:46:02.983 --> 00:46:09.472
+A front-desk associate must not be able to generate the cross-studio utilization report.
+
+452
+00:46:09.472 --> 00:46:12.790
+Tests of this kind are called negative tests.
+
+453
+00:46:12.790 --> 00:46:18.837
+They are the security cousin of the tester who types a letter into a number field.
+
+454
+00:46:18.837 --> 00:46:29.160
+A useful way to build them is a grid with the roles down the side and the use cases across the top, with allowed or forbidden in every cell.
+
+455
+00:46:29.160 --> 00:46:32.404
+A grid with empty cells is a plan with gaps.
+
+456
+00:46:32.404 --> 00:46:44.276
+And because the Booking state machine is also about what is not allowed, the same attitude applies there: try the illegal transition, and expect a clean refusal.
+
+457
+00:46:44.276 --> 00:46:49.368
+The second kind of work covers authentication and the protection of data.
+
+458
+00:46:49.368 --> 00:46:53.066
+Verify that repeated wrong sign-ins lock the account.
+
+459
+00:46:53.066 --> 00:47:04.785
+Verify that data in transit travels over an encrypted channel, that the cached roster on the tablet is encrypted at rest, and that nothing sensitive is written to logs.
+
+460
+00:47:04.785 --> 00:47:11.761
+Search the database, the cache and the logs for card-number patterns, to confirm requirement N four.
+
+461
+00:47:11.761 --> 00:47:14.273
+The third kind is disaster recovery.
+
+462
+00:47:14.273 --> 00:47:20.900
+Promote the standby database, restore from a backup, and send the remote wipe to a test tablet.
+
+463
+00:47:20.900 --> 00:47:25.016
+A backup that has never been restored is an unproven claim.
+
+464
+00:47:25.016 --> 00:47:25.923
+Two cautions.
+
+465
+00:47:25.923 --> 00:47:36.247
+First, use synthetic data in alpha testing, not copies of real member records, because test environments are usually less protected than production.
+
+466
+00:47:36.247 --> 00:47:39.595
+Second, for an important system, hire expertise.
+
+467
+00:47:39.595 --> 00:47:50.897
+A professional firm can attempt to break in, and a team that built the system is badly placed to do that, for the same reason you cannot proofread your own essay.
+
+468
+00:47:50.897 --> 00:47:53.615
+Last piece: the test plan template.
+
+469
+00:47:53.615 --> 00:47:58.896
+A test plan records what will be tested, how, by whom and with what.
+
+470
+00:47:58.896 --> 00:48:07.516
+The full workshop on writing and managing one belongs to lecture fourteen B, so here we look only at the shape.
+
+471
+00:48:07.516 --> 00:48:20.252
+The front part states the scope, the stages and types in use, the environment and the test data, the roles and schedule, the entry and exit criteria, and the risks.
+
+472
+00:48:20.252 --> 00:48:39.202
+Then comes a table of test cases, and each case has a fixed set of fields: an identifier, a title, what it traces to, the stage and type, preconditions, steps, the expected result, the actual result, and a pass or fail with the tester and date.
+
+473
+00:48:39.202 --> 00:48:41.920
+Two fields carry most of the value.
+
+474
+00:48:41.920 --> 00:48:48.909
+Traces to links the case to a requirement, a use case flow, a contract or a model element.
+
+475
+00:48:48.909 --> 00:48:56.287
+A requirement with no test has not been checked, and a test with no requirement may not matter.
+
+476
+00:48:56.287 --> 00:49:04.364
+Expected result must be written before the run, precisely enough that two testers agree on pass or fail.
+
+477
+00:49:04.364 --> 00:49:07.626
+Works correctly is not an expected result.
+
+478
+00:49:07.626 --> 00:49:11.586
+Status is Confirmed and seats left is one lower is.
+
+479
+00:49:11.586 --> 00:49:16.028
+To recap: design security in and attach a test to each requirement.
+
+480
+00:49:16.028 --> 00:49:23.585
+Use administrative, technical and physical controls, and test the forbidden actions as well as the permitted ones.
+
+481
+00:49:23.585 --> 00:49:30.214
+Cover authorization, authentication and data protection, and disaster recovery, with synthetic data.
+
+482
+00:49:30.214 --> 00:49:37.241
+And a test plan is a scope plus cases whose fields trace to the models and state an exact expected result.
+
+483
+00:49:37.241 --> 00:49:43.171
+Let us put everything to work on one feature: waitlist promotion at Pulse Fitness.
+
+484
+00:49:43.171 --> 00:49:51.198
+A member joins the waitlist for a full class, and when a confirmed member cancels, the next person is promoted.
+
+485
+00:49:51.198 --> 00:49:57.272
+Pulse runs about forty classes a week per studio, with a typical capacity of twenty.
+
+486
+00:49:57.272 --> 00:50:03.130
+Any counts of tests that I mention are illustrative assumptions for the exercise.
+
+487
+00:50:03.130 --> 00:50:06.167
+Step one, trace the feature to the models.
+
+488
+00:50:06.167 --> 00:50:13.398
+In the requirements it is F R zero two, waitlist when full, and F R zero three, automatic promotion.
+
+489
+00:50:13.398 --> 00:50:20.340
+In the use-case model, Join Waitlist extends Book a Class at the extension point, class is full.
+
+490
+00:50:20.340 --> 00:50:24.317
+In the Booking state machine, three transitions matter.
+
+491
+00:50:24.317 --> 00:50:29.235
+Requested to Waitlisted on capacity checked, when the class is full.
+
+492
+00:50:29.235 --> 00:50:34.441
+Waitlisted to Confirmed on spot opened, when the member is next in line.
+
+493
+00:50:34.441 --> 00:50:38.202
+And Waitlisted to Cancelled when the member cancels.
+
+494
+00:50:38.202 --> 00:50:41.600
+Every test we write will point at one of those.
+
+495
+00:50:41.600 --> 00:50:44.276
+That is traceability doing real work.
+
+496
+00:50:44.276 --> 00:50:50.256
+Step two, black-box unit tests, straight from the state machine and the Booking contract.
+
+497
+00:50:50.256 --> 00:50:57.311
+Test one: a Requested booking, a session with one seat left, capacity checked, expected status Confirmed.
+
+498
+00:50:57.311 --> 00:51:04.434
+Test two: a Requested booking, a session with no seats left, capacity checked, expected status Waitlisted.
+
+499
+00:51:04.434 --> 00:51:10.481
+Those two are the boundary pair, nineteen booked and twenty booked in a twenty-seat class.
+
+500
+00:51:10.481 --> 00:51:16.327
+Test three: a Waitlisted booking that is next in line, spot opened, expected Confirmed.
+
+501
+00:51:16.327 --> 00:51:25.936
+Test four: a Waitlisted booking that is not next in line, spot opened, expected to stay Waitlisted, which checks the guard from the other side.
+
+502
+00:51:25.936 --> 00:51:33.126
+Test five: a Completed booking receives member cancels, expected rejection with the status still Completed.
+
+503
+00:51:33.126 --> 00:51:39.307
+That one is the illegal transition, and it is the test that catches the most dangerous bugs.
+
+504
+00:51:39.307 --> 00:51:42.197
+Notice that every expected result is exact.
+
+505
+00:51:42.197 --> 00:51:42.869
+Not works.
+
+506
+00:51:42.869 --> 00:51:43.541
+Confirmed.
+
+507
+00:51:43.541 --> 00:51:44.347
+Not handled.
+
+508
+00:51:44.347 --> 00:51:46.430
+Rejected, and status unchanged.
+
+509
+00:51:46.430 --> 00:51:49.655
+Five tests, and not one of them needed the code.
+
+510
+00:51:49.655 --> 00:51:54.524
+Step three, white-box tests on the cancel method we read earlier.
+
+511
+00:51:54.524 --> 00:52:04.186
+Reading the code gives four paths: Confirmed before the start, Confirmed at or after the start, Waitlisted, and any other status.
+
+512
+00:52:04.186 --> 00:52:16.169
+The tester writes a case for each path, adds one at the exact start time to probe the boundary, and tries at least one of the other statuses, perhaps CheckedIn.
+
+513
+00:52:16.169 --> 00:52:19.240
+Then comes a good moment for the analyst.
+
+514
+00:52:19.240 --> 00:52:25.457
+The tester asks whether a cancellation exactly at the start time should be allowed.
+
+515
+00:52:25.457 --> 00:52:27.479
+The analyst does not guess.
+
+516
+00:52:27.479 --> 00:52:34.594
+She reads the guard in the state machine, before class start, and rules that it is not allowed.
+
+517
+00:52:34.594 --> 00:52:41.036
+That ruling is a model fact, so it goes into the change record and into the unit test.
+
+518
+00:52:41.036 --> 00:52:48.076
+This is the fourth job of the analyst in action: keeping the models alive during construction.
+
+519
+00:52:48.076 --> 00:52:56.690
+A white-box test found a question that the black-box tests would never have asked, and the answer lived in a model.
+
+520
+00:52:56.690 --> 00:52:58.753
+Step four, integration tests.
+
+521
+00:52:58.753 --> 00:53:02.951
+First, an interaction test using the cancellation sequence.
+
+522
+00:53:02.951 --> 00:53:16.398
+A Confirmed member cancels, the Booking cancels itself, the ClassSession releases the seat, the waitlist offers it to the next Booking, that Booking confirms, and the notification goes out.
+
+523
+00:53:16.398 --> 00:53:23.513
+We begin with stubs for all of it and swap in real classes one at a time, rerunning after each swap.
+
+524
+00:53:23.513 --> 00:53:31.980
+Second, a use case test: the main flow and alternate flows of Join Waitlist, from a full class to a Waitlisted booking.
+
+525
+00:53:31.980 --> 00:53:34.186
+Third, a system interface test.
+
+526
+00:53:34.186 --> 00:53:47.633
+We send the promotion message to the notification provider's test mode for sent, failed and timed-out replies, and we assert one rule: the booking stays Confirmed even if the message fails.
+
+527
+00:53:47.633 --> 00:53:48.629
+Why that rule?
+
+528
+00:53:48.629 --> 00:53:54.392
+Because the member's seat is a business fact, and the message is only a courtesy.
+
+529
+00:53:54.392 --> 00:53:59.586
+A test that fails when a courtesy fails would be testing the wrong thing.
+
+530
+00:53:59.586 --> 00:54:01.326
+Step five, system tests.
+
+531
+00:54:01.326 --> 00:54:08.939
+A requirements test checks that F R zero two and F R zero three hold end to end, across all four studios.
+
+532
+00:54:08.939 --> 00:54:15.246
+A performance test fires sixty simultaneous requests at a twenty-seat class at six a.m.
+
+533
+00:54:15.246 --> 00:54:21.626
+Exactly twenty must be Confirmed, forty must be Waitlisted, and nobody may appear twice.
+
+534
+00:54:21.626 --> 00:54:25.541
+This is the test that only exists at the system level.
+
+535
+00:54:25.541 --> 00:54:33.879
+Two classes that each handle one request correctly can still overbook when two requests arrive in the same instant.
+
+536
+00:54:33.879 --> 00:54:35.764
+No unit test would see it.
+
+537
+00:54:35.764 --> 00:54:44.029
+A security test confirms that a member cannot promote herself, and cannot read another member's waitlist position.
+
+538
+00:54:44.029 --> 00:54:51.786
+And a documentation test follows the help-page entry for joining a waitlist, step by step, on a real build.
+
+539
+00:54:51.786 --> 00:55:00.414
+Four types, each looking at the same feature through a different lens, and each finding a defect the others would miss.
+
+540
+00:55:00.414 --> 00:55:01.844
+Step six, acceptance.
+
+541
+00:55:01.844 --> 00:55:10.016
+For alpha, two front-desk associates and a studio manager run a scripted Friday cycling class on test data at Riverside.
+
+542
+00:55:10.016 --> 00:55:14.170
+The class is full, a member cancels, and someone is promoted.
+
+543
+00:55:14.170 --> 00:55:19.686
+They judge the roster and the messages by how the desk actually talks to members.
+
+544
+00:55:19.686 --> 00:55:26.155
+For beta, Riverside runs the feature with real members for a defined period, under close watch.
+
+545
+00:55:26.155 --> 00:55:27.926
+Step seven, the documents.
+
+546
+00:55:27.926 --> 00:55:36.166
+The system documentation gains the cancellation sequence diagram and a runbook note about retrying a failed notification.
+
+547
+00:55:36.166 --> 00:55:47.742
+The user documentation gains a reference entry, join a waitlist, a procedure, a member says she was promoted but never heard, and a few lines in the first-shift tutorial.
+
+548
+00:55:47.742 --> 00:55:50.262
+Each type answers a different reader.
+
+549
+00:55:50.262 --> 00:56:00.000
+And the plan's front part records the environment, synthetic data in alpha, and the exit criteria agreed with the sponsor before testing began.
+
+550
+00:56:00.000 --> 00:56:01.483
+Finally, the balance.
+
+551
+00:56:01.483 --> 00:56:10.804
+An illustrative count for this feature is forty unit tests, twelve integration tests, six system tests and three acceptance scripts.
+
+552
+00:56:10.804 --> 00:56:12.075
+That is a pyramid.
+
+553
+00:56:12.075 --> 00:56:18.501
+Now imagine the opposite plan: three unit tests and forty tests that click through screens.
+
+554
+00:56:18.501 --> 00:56:28.881
+It would run slowly, fail mysteriously, and when it failed you would not know whether the fault was in the booking rule, the screen or the message.
+
+555
+00:56:28.881 --> 00:56:30.082
+Costs matter too.
+
+556
+00:56:30.082 --> 00:56:42.793
+The case packet budgets twenty-five thousand dollars for testing and quality assurance across the whole project, and a pyramid spends that money where defects are cheapest to find.
+
+557
+00:56:42.793 --> 00:56:55.503
+Carry away the sequence: trace the feature to the models, derive the cheapest tests that can see each kind of defect, then add the documents and the controls that go with the code.
+
+558
+00:56:55.503 --> 00:57:04.966
+On the lecture page you will find the full table, and the in-class activity asks you to repeat this sequence for the equipment module.
+
+559
+00:57:04.966 --> 00:57:06.484
+Five common mistakes.
+
+560
+00:57:06.484 --> 00:57:11.182
+The first is treating a passing test run as proof of correctness.
+
+561
+00:57:11.182 --> 00:57:16.242
+A run that passes means the cases you chose did not find a difference.
+
+562
+00:57:16.242 --> 00:57:19.929
+It says nothing about the cases you did not choose.
+
+563
+00:57:19.929 --> 00:57:29.687
+So choose cases to break the system, include invalid inputs and illegal state changes, and never claim more than the evidence supports.
+
+564
+00:57:29.687 --> 00:57:32.723
+The second is testing only the happy path.
+
+565
+00:57:32.723 --> 00:57:43.566
+A suite that checks that legal Booking transitions succeed, but never tries to cancel a Completed booking, misses exactly the cases that corrupt data.
+
+566
+00:57:43.566 --> 00:57:51.807
+Write the negative tests, and in security testing, test the forbidden actions as thoroughly as the permitted ones.
+
+567
+00:57:51.807 --> 00:57:54.264
+Think back to the permission grid.
+
+568
+00:57:54.264 --> 00:57:57.517
+An empty forbidden cell is a gap, not a pass.
+
+569
+00:57:57.517 --> 00:58:02.605
+The third mistake is skipping a level because another seems to cover it.
+
+570
+00:58:02.605 --> 00:58:07.692
+Unit tests alone cannot see that two classes spell a status differently.
+
+571
+00:58:07.692 --> 00:58:11.296
+System tests alone cannot say where a defect lives.
+
+572
+00:58:11.296 --> 00:58:22.107
+Each level catches what the others cannot do cheaply, so keep the shape of the pyramid, and when a defect escapes, ask which level should have caught it.
+
+573
+00:58:22.107 --> 00:58:25.358
+That is exactly this week's discussion prompt.
+
+574
+00:58:25.358 --> 00:58:30.728
+The fourth mistake is writing documentation last, or writing the wrong type.
+
+575
+00:58:30.728 --> 00:58:41.115
+Documentation produced in the final week is rushed and often wrong, and system documentation that is not kept current misleads the next maintainer.
+
+576
+00:58:41.115 --> 00:58:49.241
+Match the type to the reader's question: reference for a lookup, a procedure for a task, a tutorial for a newcomer.
+
+577
+00:58:49.241 --> 00:58:53.462
+The fifth mistake is treating security as a finishing coat.
+
+578
+00:58:53.462 --> 00:59:01.403
+Controls added after construction cost more and leave gaps, because later changes can undo earlier protections.
+
+579
+00:59:01.403 --> 00:59:09.058
+Design controls in, assign a test to each, cover all three families, and use synthetic data while you test.
+
+580
+00:59:09.058 --> 00:59:12.921
+There is a thread that runs through all five mistakes.
+
+581
+00:59:12.921 --> 00:59:23.867
+Each one comes from believing that some single activity is enough: one test run, one happy path, one level, one document, one security review at the end.
+
+582
+00:59:23.867 --> 00:59:25.942
+Construction is the opposite.
+
+583
+00:59:25.942 --> 00:59:30.234
+It is many small checks, at many levels, tied to the models.
+
+584
+00:59:30.234 --> 00:59:40.966
+If you remember one sentence from this section, make it this one: testing is there to find where the system's behavior departs from what it should be.
+
+585
+00:59:40.966 --> 00:59:42.904
+Here is the lecture in one pass.
+
+586
+00:59:42.904 --> 00:59:53.265
+Construction builds the software, the documentation and the new operating procedures, with programming and testing tightly coupled and managed under configuration control.
+
+587
+00:59:53.265 --> 01:00:01.928
+The analyst rarely writes the bulk of the code, but assigns work, coordinates parallel streams, manages the schedule and keeps the models true.
+
+588
+01:00:01.928 --> 01:00:08.229
+A language is chosen against criteria, and cultural differences shape how distributed teams communicate.
+
+589
+01:00:08.229 --> 01:00:11.562
+System documentation supports programmers and analysts.
+
+590
+01:00:11.562 --> 01:00:19.680
+User documentation comes as reference, procedure and tutorial, supported by navigation controls and tested like any other deliverable.
+
+591
+01:00:19.680 --> 01:00:25.073
+Testing exists to uncover differences between what the system does and what it should do.
+
+592
+01:00:25.073 --> 01:00:32.222
+It runs as unit, integration, system and acceptance testing, organized as a pyramid with many cheap tests at the base.
+
+593
+01:00:32.222 --> 01:00:39.310
+Security is designed in, covered by administrative, technical and physical controls, and checked with negative tests.
+
+594
+01:00:39.310 --> 01:00:45.192
+Next time is lecture fourteen B, the test planning and defect tracking workshop.
+
+595
+01:00:45.192 --> 01:00:58.647
+You will turn the template from today into a plan you write, and you will practice logging a defect so that someone else can reproduce it, then following it from discovery to closure.
+
+596
+01:00:58.647 --> 01:01:05.265
+Bring the test cases from today's in-class activity, because they become the raw material.
+
+597
+01:01:05.265 --> 01:01:18.279
+The discussion prompt for this week asks you to think of a bug you met as a user and say at which level of testing it should have been caught, and why it slipped through anyway.
+
+598
+01:01:18.279 --> 01:01:25.043
+After this week, the course moves to installation, change management and social informatics.
+
+599
+01:01:25.043 --> 01:01:31.366
+The week overview lists the due dates for any lab or assignment attached to this week.
+
+600
+01:01:31.366 --> 01:01:32.690
+See you next time.

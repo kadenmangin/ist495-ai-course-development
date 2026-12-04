@@ -1,0 +1,2919 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:07.887
+Imagine you are the systems analyst at Pulse Fitness, and your phone buzzes three times before breakfast.
+
+2
+00:00:07.887 --> 00:00:11.643
+The first message is from Renee Okafor, the owner.
+
+3
+00:00:11.643 --> 00:00:14.722
+Someone proposed a phone check-in add-on.
+
+4
+00:00:14.722 --> 00:00:16.074
+Is it worth doing?
+
+5
+00:00:16.074 --> 00:00:18.328
+The second is from a teammate.
+
+6
+00:00:18.328 --> 00:00:26.440
+Her class diagram has a filled diamond between Studio and Equipment, and she wants to know what that claims.
+
+7
+00:00:26.440 --> 00:00:29.069
+The third is from a studio manager.
+
+8
+00:00:29.069 --> 00:00:33.275
+Can a booking that was cancelled ever become checked in?
+
+9
+00:00:33.275 --> 00:00:35.304
+Look at what just happened.
+
+10
+00:00:35.304 --> 00:00:41.838
+Three messages, and each one needs a different tool from the first half of this course.
+
+11
+00:00:41.838 --> 00:00:44.768
+The first needs a feasibility judgment.
+
+12
+00:00:44.768 --> 00:00:48.749
+The second needs the rules of class diagram notation.
+
+13
+00:00:48.749 --> 00:00:51.904
+The third needs the Booking state machine.
+
+14
+00:00:51.904 --> 00:00:54.908
+Nobody told you which tool to reach for.
+
+15
+00:00:54.908 --> 00:00:58.664
+That is the skill this review is built to sharpen.
+
+16
+00:00:58.664 --> 00:01:00.617
+Today is not new material.
+
+17
+00:01:00.617 --> 00:01:09.931
+It is a map of everything so far, and then worked problems, set at Pulse Fitness, of the kinds you will meet on the midterm.
+
+18
+00:01:09.931 --> 00:01:14.281
+By the end of this review you should be able to do five things.
+
+19
+00:01:14.281 --> 00:01:27.674
+First, choose and justify a methodology for a Pulse Fitness scenario, name what the choice costs, and judge a proposal on the technical, economic and organizational lenses, with a payback check.
+
+20
+00:01:27.674 --> 00:01:39.825
+Second, classify requirement statements, rewrite weak ones so they can be tested, match gathering techniques to situations, and read a traceability matrix for gaps and orphans.
+
+21
+00:01:39.825 --> 00:01:44.451
+Third, repair a flawed use-case diagram and a flawed class diagram.
+
+22
+00:01:44.451 --> 00:01:55.359
+Fourth, choose the Unified Modeling Language diagram that a question calls for, trace events through the Booking state machine, and catch guards that overlap.
+
+23
+00:01:55.359 --> 00:02:05.163
+Fifth, compute instability from a table of counts, and run a weighted decision matrix in which a hard constraint is applied before the scores.
+
+24
+00:02:05.163 --> 00:02:10.962
+The midterm itself is described on the exam page, so for format and rules, go there.
+
+25
+00:02:10.962 --> 00:02:14.069
+Nothing in this video is an actual exam item.
+
+26
+00:02:14.069 --> 00:02:17.674
+Here is the whole first half as one storyline.
+
+27
+00:02:17.674 --> 00:02:22.297
+A technology lives in a society and inside an organization.
+
+28
+00:02:22.297 --> 00:02:24.334
+That is weeks one and two.
+
+29
+00:02:24.334 --> 00:02:30.917
+The organization decides whether a system is worth building and how to run the work.
+
+30
+00:02:30.917 --> 00:02:39.145
+That is week three, and it introduces the systems development life cycle, which we will call the S D L C.
+
+31
+00:02:39.145 --> 00:02:42.201
+Then the team chooses how it will work.
+
+32
+00:02:42.201 --> 00:02:43.611
+That is week four.
+
+33
+00:02:43.611 --> 00:02:48.391
+It finds out what the system must do, in weeks four and five.
+
+34
+00:02:48.391 --> 00:03:02.183
+It models what the system does for whom with use cases, what it must know with a class diagram, and how it behaves over time with activity, sequence and state machine diagrams.
+
+35
+00:03:02.183 --> 00:03:05.004
+Those are weeks five, six and seven.
+
+36
+00:03:05.004 --> 00:03:09.784
+And in week eight it starts turning the models into a design.
+
+37
+00:03:09.784 --> 00:03:12.135
+Notice the shape of the story.
+
+38
+00:03:12.135 --> 00:03:18.561
+Each stage hands something to the next, and each one answers a different question.
+
+39
+00:03:18.561 --> 00:03:21.460
+Foundations ask, what is this system?
+
+40
+00:03:21.460 --> 00:03:24.124
+Planning asks, should we build it?
+
+41
+00:03:24.124 --> 00:03:26.867
+Methodology asks, how will we work?
+
+42
+00:03:26.867 --> 00:03:29.531
+Requirements ask, what must it do?
+
+43
+00:03:29.531 --> 00:03:37.603
+Use cases, class diagrams and behavior models ask who does what, what does it know and how does it act.
+
+44
+00:03:37.603 --> 00:03:39.875
+Design asks, how is it built?
+
+45
+00:03:39.875 --> 00:03:45.517
+On the exam, name the question first, and the stage and the tool follow.
+
+46
+00:03:45.517 --> 00:03:49.909
+Underneath the map runs one thread, and it is traceability.
+
+47
+00:03:49.909 --> 00:03:52.812
+A business need leads to a requirement.
+
+48
+00:03:52.812 --> 00:04:02.191
+A requirement leads to a use case, a use case to classes and behavior, those to design elements, and design elements to tests.
+
+49
+00:04:02.191 --> 00:04:06.434
+You should be able to walk that chain in both directions.
+
+50
+00:04:06.434 --> 00:04:10.156
+Forward, you ask, what satisfies this requirement?
+
+51
+00:04:10.156 --> 00:04:13.505
+Backward, you ask, why does this class exist?
+
+52
+00:04:13.505 --> 00:04:17.599
+If a requirement has nothing downstream, that is a gap.
+
+53
+00:04:17.599 --> 00:04:25.639
+If a use case or class has nothing upstream, that is an orphan, and orphans are how scope creeps in quietly.
+
+54
+00:04:25.639 --> 00:04:30.030
+Many exam questions are traceability questions in disguise.
+
+55
+00:04:30.030 --> 00:04:32.115
+Which model is missing here?
+
+56
+00:04:32.115 --> 00:04:34.869
+Which element has no reason to exist?
+
+57
+00:04:34.869 --> 00:04:38.442
+Those are the same question asked from two ends.
+
+58
+00:04:38.442 --> 00:04:52.138
+Keep that thread in your head, because in the worked example near the end we will push one change request along it, from a sentence in a requirement all the way to a sourcing decision.
+
+59
+00:04:52.138 --> 00:04:56.664
+Weeks one and two give you vocabulary that every later model assumes.
+
+60
+00:04:56.664 --> 00:05:01.191
+A system is interacting elements treated as one whole with a purpose.
+
+61
+00:05:01.191 --> 00:05:09.653
+The boundary is a line someone chose, and inputs and outputs are the flows that cross it, each one matter, energy or information.
+
+62
+00:05:09.653 --> 00:05:16.017
+An information system is socio-technical, meaning the technical and social sides emerge together.
+
+63
+00:05:16.017 --> 00:05:17.788
+Week two added the context.
+
+64
+00:05:17.788 --> 00:05:22.774
+Technology and society shape each other, so a design is never value-neutral.
+
+65
+00:05:22.774 --> 00:05:31.958
+Adoption spreads along an S-curve, and the technology, organization, environment framework sorts adoption factors into those three contexts.
+
+66
+00:05:31.958 --> 00:05:42.520
+The hype cycle has five phases: Innovation Trigger, Peak of Inflated Expectations, Trough of Disillusionment, Slope of Enlightenment and Plateau of Productivity.
+
+67
+00:05:42.520 --> 00:05:44.685
+Notice it is Trough, not Through.
+
+68
+00:05:44.685 --> 00:05:46.456
+Try three quick self-tests.
+
+69
+00:05:46.456 --> 00:05:51.442
+Where is the P B M S boundary, and what crosses it when a membership renews?
+
+70
+00:05:51.442 --> 00:05:56.690
+The gateway sits outside, so a charge request leaves and a confirmation returns.
+
+71
+00:05:56.690 --> 00:05:57.889
+Second self-test.
+
+72
+00:05:57.889 --> 00:06:11.358
+Which context holds each of these: instructors who are loyal to the old booking app, the date on which that app's vendor ends the small-business tier, and the gateway's programming interface?
+
+73
+00:06:11.358 --> 00:06:16.013
+The first is organization, because it is about people and culture.
+
+74
+00:06:16.013 --> 00:06:20.456
+The second is environment, because it is a supplier's decision.
+
+75
+00:06:20.456 --> 00:06:22.148
+The third is technology.
+
+76
+00:06:22.148 --> 00:06:23.277
+Third self-test.
+
+77
+00:06:23.277 --> 00:06:29.200
+Who loses when waitlist promotion becomes automatic, and what would you do about it?
+
+78
+00:06:29.200 --> 00:06:34.490
+Instructors who used to manage their regulars informally lose some control.
+
+79
+00:06:34.490 --> 00:06:42.388
+A rule that lets an instructor hold a few spots for regulars, approved by the studio manager, is one mitigation.
+
+80
+00:06:42.388 --> 00:06:44.786
+Notice the shape of a good answer.
+
+81
+00:06:44.786 --> 00:06:49.370
+It names a group and a specific change to the design or the plan.
+
+82
+00:06:49.370 --> 00:06:53.037
+Saying, some people might be unhappy, earns nothing.
+
+83
+00:06:53.037 --> 00:06:59.172
+Naming a group, a loss and a fix is exactly what social informatics asks of an analyst.
+
+84
+00:06:59.172 --> 00:07:03.496
+Week three is the planning stage, and the life cycle is its frame.
+
+85
+00:07:03.496 --> 00:07:05.330
+Four phases, four questions.
+
+86
+00:07:05.330 --> 00:07:11.160
+Planning asks why build this and how to organize the work, and produces the project plan.
+
+87
+00:07:11.160 --> 00:07:16.400
+Analysis asks who uses it and what it must do, and produces the system proposal.
+
+88
+00:07:16.400 --> 00:07:20.854
+Design asks how it will work, and produces the system specification.
+
+89
+00:07:20.854 --> 00:07:27.077
+Implementation builds, delivers and supports, and produces working software and a support plan.
+
+90
+00:07:27.077 --> 00:07:35.527
+Planning starts with a system request, naming the sponsor, the business need, the requirements, the value and any special issues.
+
+91
+00:07:35.527 --> 00:07:38.606
+Feasibility then asks three separate questions.
+
+92
+00:07:38.606 --> 00:07:40.833
+Technical: can we build or buy it?
+
+93
+00:07:40.833 --> 00:07:44.436
+Economic: should we, do the benefits justify the costs?
+
+94
+00:07:44.436 --> 00:07:47.776
+Organizational: will the people affected accept it?
+
+95
+00:07:47.776 --> 00:07:56.095
+A business case compares real options, always including do nothing, and ends in a recommendation that names its key assumption.
+
+96
+00:07:56.095 --> 00:08:01.532
+The charter then authorizes the work, with exclusions, assumptions and constraints.
+
+97
+00:08:01.532 --> 00:08:04.283
+An assumption is believed but unconfirmed.
+
+98
+00:08:04.283 --> 00:08:07.034
+A constraint holds until formally changed.
+
+99
+00:08:07.034 --> 00:08:10.933
+A word about studying before we start the problems.
+
+100
+00:08:10.933 --> 00:08:13.991
+Rereading is the weakest way to prepare.
+
+101
+00:08:13.991 --> 00:08:16.743
+Use the map in three passes instead.
+
+102
+00:08:16.743 --> 00:08:18.195
+First, cold recall.
+
+103
+00:08:18.195 --> 00:08:26.681
+Close everything, redraw the map from memory, and add each stage's question, one artifact and one common error.
+
+104
+00:08:26.681 --> 00:08:29.127
+The gaps show you where to read.
+
+105
+00:08:29.127 --> 00:08:30.808
+Second, cold problems.
+
+106
+00:08:30.808 --> 00:08:39.752
+Redo each worked problem in this lecture with the solution covered, and write a full answer as you would on the exam.
+
+107
+00:08:39.752 --> 00:08:46.403
+A correct answer with no reasoning earns less than a reasoned answer with a small slip.
+
+108
+00:08:46.403 --> 00:08:47.855
+Third, cross-links.
+
+109
+00:08:47.855 --> 00:08:55.270
+Pick any two stages that touch, and write a sentence about how a change in one reaches the other.
+
+110
+00:08:55.270 --> 00:09:02.074
+For what the exam looks like, how long it runs and what you may bring, see the exam page.
+
+111
+00:09:02.074 --> 00:09:04.138
+Do not rely on a classmate.
+
+112
+00:09:04.138 --> 00:09:04.577
+Recap.
+
+113
+00:09:04.577 --> 00:09:10.434
+The first half is one storyline, and each stage answers a question you can name.
+
+114
+00:09:10.434 --> 00:09:18.633
+Traceability is the thread, followed in both directions, and it turns gaps and orphans into things you can spot.
+
+115
+00:09:18.633 --> 00:09:23.172
+And you prepare by recall and cold problems, not by rereading.
+
+116
+00:09:23.172 --> 00:09:24.074
+Problem one.
+
+117
+00:09:24.074 --> 00:09:28.883
+Two Pulse scenarios, and you must choose a methodology for each.
+
+118
+00:09:28.883 --> 00:09:31.213
+Scenario A is a payroll export.
+
+119
+00:09:31.213 --> 00:09:39.478
+Pulse needs a list of every class each instructor taught in a month, so the bookkeeper can pay per-class fees.
+
+120
+00:09:39.478 --> 00:09:45.189
+The pay rules are written in signed contracts and will not change this year.
+
+121
+00:09:45.189 --> 00:09:53.830
+The bookkeeper can review once a week, the auditors expect signed specifications, and two developers will build it.
+
+122
+00:09:53.830 --> 00:09:58.264
+Scenario B is a redesigned find-a-class screen for members.
+
+123
+00:09:58.264 --> 00:10:02.171
+Nobody can say which layout members will respond to.
+
+124
+00:10:02.171 --> 00:10:11.864
+The team can show a prototype to members at the front desk every few days, and the date set by the vendor's sunset does not move.
+
+125
+00:10:11.864 --> 00:10:16.448
+Pause on that for a moment and decide your instinct for each.
+
+126
+00:10:16.448 --> 00:10:23.586
+Then we will build the answer the way a grader wants to see it, from factors, not from slogans.
+
+127
+00:10:23.586 --> 00:10:29.063
+Rate the five factors, plus the documentation duty, and let the ratings point.
+
+128
+00:10:29.063 --> 00:10:33.205
+For A, clarity is high, because the rules sit in contracts.
+
+129
+00:10:33.205 --> 00:10:36.646
+Risk is low, because it is a routine calculation.
+
+130
+00:10:36.646 --> 00:10:38.752
+Schedule pressure is moderate.
+
+131
+00:10:38.752 --> 00:10:42.474
+The team is two developers, so coordination is light.
+
+132
+00:10:42.474 --> 00:10:50.970
+The users are available only once a week, and there is a documentation duty, because auditors want signed specifications.
+
+133
+00:10:50.970 --> 00:10:53.778
+That all points to a plan-driven method.
+
+134
+00:10:53.778 --> 00:10:57.640
+For B, clarity is low, because nobody knows what works.
+
+135
+00:10:57.640 --> 00:11:01.221
+Risk is medium, because member behavior is unknown.
+
+136
+00:11:01.221 --> 00:11:04.521
+The date is firm, so schedule pressure is high.
+
+137
+00:11:04.521 --> 00:11:09.717
+And users are reachable every few days, with no signed documents required.
+
+138
+00:11:09.717 --> 00:11:19.336
+That points to an adaptive method, with an early throwaway prototype of the screen to settle the biggest unknown before the first sprint.
+
+139
+00:11:19.336 --> 00:11:22.144
+Notice that the table does the thinking.
+
+140
+00:11:22.144 --> 00:11:23.619
+You are not guessing.
+
+141
+00:11:23.619 --> 00:11:25.655
+You are reading your ratings.
+
+142
+00:11:25.655 --> 00:11:30.709
+A strong answer has four parts: claim, evidence, cost and mitigation.
+
+143
+00:11:30.709 --> 00:11:42.282
+For A: use a plan-driven approach, because clarity is high, risk is low and the auditors need signed documents, so specifying up front is cheap and has value.
+
+144
+00:11:42.282 --> 00:11:49.826
+The cost is that a change to the contract rules would go through formal change control and take longer.
+
+145
+00:11:49.826 --> 00:11:56.052
+The mitigation is to keep the rate table in one place, so a change touches one place.
+
+146
+00:11:56.052 --> 00:12:06.014
+For B: use an adaptive approach, starting with a throwaway prototype, because clarity is low, users are available and the date is fixed.
+
+147
+00:12:06.014 --> 00:12:09.530
+The cost is that scope becomes less predictable.
+
+148
+00:12:09.530 --> 00:12:13.338
+With time and money fixed, the team must flex scope.
+
+149
+00:12:13.338 --> 00:12:22.128
+The mitigation is a prioritized backlog, so the must-haves ship first, and a named Product Owner who can decide quickly.
+
+150
+00:12:22.128 --> 00:12:29.379
+The cost and mitigation parts are the ones students skip, and they are where the extra points live.
+
+151
+00:12:29.379 --> 00:12:31.911
+Now notice what a weak answer does.
+
+152
+00:12:31.911 --> 00:12:33.937
+It declares one method best.
+
+153
+00:12:33.937 --> 00:12:36.324
+It says agile means no documents.
+
+154
+00:12:36.324 --> 00:12:38.639
+It says waterfall cannot change.
+
+155
+00:12:38.639 --> 00:12:39.941
+Those are slogans.
+
+156
+00:12:39.941 --> 00:12:44.787
+Plan-driven methods favor stable, documented, contract-driven work.
+
+157
+00:12:44.787 --> 00:12:48.983
+Adaptive methods favor fuzzy requirements and ready users.
+
+158
+00:12:48.983 --> 00:12:54.191
+Each can be bent when the situation demands it, so say favors, not must.
+
+159
+00:12:54.191 --> 00:12:58.604
+And remember that a whole program is often a reasoned hybrid.
+
+160
+00:12:58.604 --> 00:13:04.102
+In week four, billing ran plan-driven while the member experience ran agile.
+
+161
+00:13:04.102 --> 00:13:07.718
+A hybrid works only if the seams are agreed early.
+
+162
+00:13:07.718 --> 00:13:14.012
+The seam here is the shared Member and Booking records, which every workstream touches.
+
+163
+00:13:14.012 --> 00:13:20.161
+If the seam is vague, each method will produce a part that does not fit its neighbor.
+
+164
+00:13:20.161 --> 00:13:28.552
+So when an exam item says choose a method for the whole program, a good answer can split it, and then name the seam.
+
+165
+00:13:28.552 --> 00:13:30.970
+Problem two, a feasibility judgment.
+
+166
+00:13:30.970 --> 00:13:36.143
+After the system is live, the steering group considers a Q R check-in add-on.
+
+167
+00:13:36.143 --> 00:13:40.779
+A member shows a code on a phone, and the front-desk tablet scans it.
+
+168
+00:13:40.779 --> 00:13:43.533
+Only two facts come from the case packet.
+
+169
+00:13:43.533 --> 00:13:49.982
+Studio Wi-Fi was not built for a business-critical system, and front-desk staff turn over often.
+
+170
+00:13:49.982 --> 00:13:53.409
+Everything else here is an illustrative assumption.
+
+171
+00:13:53.409 --> 00:13:56.364
+One-time cost, forty-eight thousand dollars.
+
+172
+00:13:56.364 --> 00:14:04.023
+Gross monthly benefit, thirty-five hundred dollars, from front-desk time saved at peak and fewer abandoned queues.
+
+173
+00:14:04.023 --> 00:14:06.912
+Running cost, five hundred dollars a month.
+
+174
+00:14:06.912 --> 00:14:12.757
+And the steering group's rule of thumb is payback within twenty-four months of go-live.
+
+175
+00:14:12.757 --> 00:14:19.273
+Judge it on all three lenses, compute payback and R O I, test the main assumption, and recommend.
+
+176
+00:14:19.273 --> 00:14:25.655
+Take the economic lens first, because the arithmetic is what students get wrong under pressure.
+
+177
+00:14:25.655 --> 00:14:31.808
+Net benefit is thirty-five hundred minus five hundred, which is three thousand dollars a month.
+
+178
+00:14:31.808 --> 00:14:38.286
+Payback is forty-eight thousand divided by three thousand, which is sixteen months, inside the rule.
+
+179
+00:14:38.286 --> 00:14:42.755
+Over thirty-six months, benefits are one hundred twenty-six thousand.
+
+180
+00:14:42.755 --> 00:14:49.167
+Costs are forty-eight thousand plus eighteen thousand of running cost, which is sixty-six thousand.
+
+181
+00:14:49.167 --> 00:14:54.543
+So R O I is sixty thousand divided by sixty-six thousand, about ninety-one percent.
+
+182
+00:14:54.543 --> 00:14:57.782
+Remember the clock starts at go-live, not kickoff.
+
+183
+00:14:57.782 --> 00:14:59.466
+Now stress the assumption.
+
+184
+00:14:59.466 --> 00:15:03.093
+Suppose only sixty percent of the gross benefit arrives.
+
+185
+00:15:03.093 --> 00:15:12.809
+Gross becomes twenty-one hundred, net becomes sixteen hundred, and payback is forty-eight thousand divided by sixteen hundred, which is thirty months.
+
+186
+00:15:12.809 --> 00:15:14.040
+The rule is broken.
+
+187
+00:15:14.040 --> 00:15:19.804
+So the honest answer to, is it economically feasible, is yes, if the time saving is real.
+
+188
+00:15:19.804 --> 00:15:23.172
+Naming that one assumption is the step that matters.
+
+189
+00:15:23.172 --> 00:15:26.711
+Now the other two lenses and the recommendation.
+
+190
+00:15:26.711 --> 00:15:32.829
+Technically, scanning needs a camera on the tablet and a live check of the booking.
+
+191
+00:15:32.829 --> 00:15:40.274
+Because the Wi-Fi is unreliable, the design needs a fallback, such as a local copy of today's roster.
+
+192
+00:15:40.274 --> 00:15:43.001
+That is moderate risk, not a blocker.
+
+193
+00:15:43.001 --> 00:15:49.562
+Organizationally, high turnover argues for something quick to learn, and a scan may help.
+
+194
+00:15:49.562 --> 00:15:55.091
+But some members will not have a working phone, so manual lookup must stay.
+
+195
+00:15:55.091 --> 00:15:57.671
+Acceptance risk is low to moderate.
+
+196
+00:15:57.671 --> 00:16:00.398
+So the recommendation is conditional.
+
+197
+00:16:00.398 --> 00:16:08.064
+Approve a pilot at one studio, keep manual lookup, and set the pass mark where the rule of thumb breaks.
+
+198
+00:16:08.064 --> 00:16:20.006
+Payback in twenty-four months needs a net of two thousand dollars a month, so a gross benefit of twenty-five hundred, about seventy-one percent of the assumption.
+
+199
+00:16:20.006 --> 00:16:22.365
+Roll out if the pilot clears it.
+
+200
+00:16:22.365 --> 00:16:23.839
+Stop if it does not.
+
+201
+00:16:23.839 --> 00:16:30.621
+A recommendation that names its own test is worth far more than one that says it looks good.
+
+202
+00:16:30.621 --> 00:16:31.033
+Recap.
+
+203
+00:16:31.033 --> 00:16:36.667
+Choose a method from rated factors, and give claim, evidence, cost and mitigation.
+
+204
+00:16:36.667 --> 00:16:43.331
+Judge feasibility on three lenses, compute payback, and stress the one assumption that drives it.
+
+205
+00:16:43.331 --> 00:16:48.828
+Then recommend something with a test attached, such as a pilot with a pass mark.
+
+206
+00:16:48.828 --> 00:16:51.429
+Problem three is about requirements.
+
+207
+00:16:51.429 --> 00:16:54.535
+You get six statements about Pulse Fitness.
+
+208
+00:16:54.535 --> 00:17:06.456
+Classify each as a business, functional or non-functional requirement, or as something that is not a requirement at all, and rewrite any that fail the quality tests.
+
+209
+00:17:06.456 --> 00:17:12.092
+Those tests are that a requirement is singular, verifiable and free of design.
+
+210
+00:17:12.092 --> 00:17:13.970
+Two habits make this fast.
+
+211
+00:17:13.970 --> 00:17:16.427
+The first is to look for the verb.
+
+212
+00:17:16.427 --> 00:17:22.207
+If the statement describes something the system does or holds, it is functional.
+
+213
+00:17:22.207 --> 00:17:27.409
+If it describes how well, or under what condition, it is non-functional.
+
+214
+00:17:27.409 --> 00:17:31.527
+A single sentence that contains both is two requirements.
+
+215
+00:17:31.527 --> 00:17:35.934
+The second habit is to demand a number from any quality word.
+
+216
+00:17:35.934 --> 00:17:42.437
+Fast, easy, secure and reliable are feelings until somebody writes a measure next to them.
+
+217
+00:17:42.437 --> 00:17:48.000
+A statement you cannot test is a wish, and a wish cannot be traced to a test.
+
+218
+00:17:48.000 --> 00:17:48.963
+Statement one.
+
+219
+00:17:48.963 --> 00:17:52.473
+Members should rarely be surprised by a full class.
+
+220
+00:17:52.473 --> 00:17:56.877
+That is a business requirement, because it states why, not what.
+
+221
+00:17:56.877 --> 00:17:59.492
+But it is vague and cannot be checked.
+
+222
+00:17:59.492 --> 00:18:02.520
+Anchor it to a measure from the case packet.
+
+223
+00:18:02.520 --> 00:18:07.750
+Booking complaints fall from about one hundred fifty a month to under forty.
+
+224
+00:18:07.750 --> 00:18:08.713
+Statement two.
+
+225
+00:18:08.713 --> 00:18:17.109
+When a Confirmed booking is cancelled and the class has a waitlist, the system promotes the next member and notifies them.
+
+226
+00:18:17.109 --> 00:18:18.416
+That is functional.
+
+227
+00:18:18.416 --> 00:18:25.160
+You could demonstrate it by walking someone through the system, and it is singular enough to test.
+
+228
+00:18:25.160 --> 00:18:26.261
+Statement three.
+
+229
+00:18:26.261 --> 00:18:33.074
+Waitlist notifications reach the member within sixty seconds for ninety-five percent of promotions.
+
+230
+00:18:33.074 --> 00:18:36.514
+That is non-functional, a performance requirement.
+
+231
+00:18:36.514 --> 00:18:39.817
+It says how well, with a number and a condition.
+
+232
+00:18:39.817 --> 00:18:41.675
+The target is illustrative.
+
+233
+00:18:41.675 --> 00:18:50.897
+Notice that statements two and three are about the same event, and they are still two requirements, each traced and tested separately.
+
+234
+00:18:50.897 --> 00:18:51.970
+Statement four.
+
+235
+00:18:51.970 --> 00:18:56.835
+The roster screen uses a blue header and a drop-down for class type.
+
+236
+00:18:56.835 --> 00:18:58.695
+That is not a requirement.
+
+237
+00:18:58.695 --> 00:19:02.701
+It is a design decision wearing a requirement's clothes.
+
+238
+00:19:02.701 --> 00:19:10.499
+The need behind it is that the front desk can find a class on the roster by type, and that is what you write.
+
+239
+00:19:10.499 --> 00:19:11.572
+Statement five.
+
+240
+00:19:11.572 --> 00:19:16.795
+The system must be easy to use and the check-in screen must load quickly.
+
+241
+00:19:16.795 --> 00:19:21.445
+That is two non-functional statements, and both are unverifiable.
+
+242
+00:19:21.445 --> 00:19:22.733
+Split and measure.
+
+243
+00:19:22.733 --> 00:19:28.170
+A new associate completes check-in unaided after thirty minutes of training.
+
+244
+00:19:28.170 --> 00:19:34.537
+The check-in screen loads within two seconds for ninety-five percent of requests at peak.
+
+245
+00:19:34.537 --> 00:19:35.539
+Statement six.
+
+246
+00:19:35.539 --> 00:19:38.400
+The system stores card numbers securely.
+
+247
+00:19:38.400 --> 00:19:44.410
+This is a security statement, but it is vague, and it quietly contradicts the scope.
+
+248
+00:19:44.410 --> 00:19:48.058
+Payment processing stays with the existing gateway.
+
+249
+00:19:48.058 --> 00:19:53.710
+So the repair is, PBMS does not store card numbers, and the gateway holds them.
+
+250
+00:19:53.710 --> 00:19:57.931
+That one repair uses the case packet, not just the wording.
+
+251
+00:19:57.931 --> 00:20:00.418
+Now matching techniques to situations.
+
+252
+00:20:00.418 --> 00:20:07.420
+You want to learn what the Saturday check-in queue is really like, including workarounds nobody wrote down.
+
+253
+00:20:07.420 --> 00:20:14.880
+That is observation, and the risk to name is the Hawthorne effect, because people behave differently when watched.
+
+254
+00:20:14.880 --> 00:20:21.163
+You want to know how many of roughly nine thousand members want text alerts for waitlist offers.
+
+255
+00:20:21.163 --> 00:20:26.201
+That is a questionnaire, with the risk of self-selection and shallow answers.
+
+256
+00:20:26.201 --> 00:20:30.324
+Instructors and front-desk staff disagree about waitlist rules.
+
+257
+00:20:30.324 --> 00:20:37.915
+That calls for a Joint Application Development session, with the risk of facilitator dependence and dominant voices.
+
+258
+00:20:37.915 --> 00:20:42.627
+You need to understand the as-is booking process from forms and exports.
+
+259
+00:20:42.627 --> 00:20:48.190
+That is document analysis, and documents show designed behavior, not actual behavior.
+
+260
+00:20:48.190 --> 00:20:52.443
+And you want a studio manager's reasons for cross-studio reports.
+
+261
+00:20:52.443 --> 00:20:55.977
+That is an interview, with hierarchy bias as the risk.
+
+262
+00:20:55.977 --> 00:21:03.437
+If an item asks you to order the techniques, justify each position by cost, depth, breadth and what it feeds next.
+
+263
+00:21:03.437 --> 00:21:05.793
+Documents first is usually cheapest.
+
+264
+00:21:05.793 --> 00:21:09.372
+Last in this segment, a traceability matrix.
+
+265
+00:21:09.372 --> 00:21:14.253
+Requirements run down the side and use cases across the top.
+
+266
+00:21:14.253 --> 00:21:17.019
+F R zero one maps to Book a Class.
+
+267
+00:21:17.019 --> 00:21:19.866
+F R zero two maps to Join Waitlist.
+
+268
+00:21:19.866 --> 00:21:33.451
+F R zero three says the front desk can check in a member, and the system emails a receipt and updates the trainer's calendar, and it is marked against three use cases.
+
+269
+00:21:33.451 --> 00:21:39.064
+F R zero four, a cross-studio utilization report, has no mark at all.
+
+270
+00:21:39.064 --> 00:21:44.840
+And U C zero five, Redeem Loyalty Points, has no requirement behind it.
+
+271
+00:21:44.840 --> 00:21:46.060
+Three readings.
+
+272
+00:21:46.060 --> 00:21:49.884
+F R zero four has an empty row, so it is a gap.
+
+273
+00:21:49.884 --> 00:22:01.679
+U C zero five has an empty column, so it is an orphan, and a doubly suspect one, because the case packet lists a loyalty program as out of scope.
+
+274
+00:22:01.679 --> 00:22:09.814
+F R zero three is crowded because it hides several functions in one sentence, so it should be split.
+
+275
+00:22:09.814 --> 00:22:17.379
+Repair means adding the link, deleting the item, or splitting the row, and then saying which.
+
+276
+00:22:17.379 --> 00:22:17.858
+Recap.
+
+277
+00:22:17.858 --> 00:22:23.123
+Classify by the verb, and demand a number from every quality word.
+
+278
+00:22:23.123 --> 00:22:27.430
+Match each technique to a situation and name its risk.
+
+279
+00:22:27.430 --> 00:22:37.241
+In a traceability matrix, an empty row is a gap, an empty column is an orphan, and a crowded row is a requirement to split.
+
+280
+00:22:37.241 --> 00:22:39.496
+Pause the video and try this.
+
+281
+00:22:39.496 --> 00:22:41.517
+Here are three statements.
+
+282
+00:22:41.517 --> 00:22:46.492
+A, the waitlist screen looks modern and has a green Join button.
+
+283
+00:22:46.492 --> 00:22:52.478
+B, equipment coordinators can mark a treadmill out of service and add a note.
+
+284
+00:22:52.478 --> 00:22:55.898
+C, the system should be secure and reliable.
+
+285
+00:22:55.898 --> 00:23:02.272
+For each one, say what kind of statement it is, and rewrite it if it needs repair.
+
+286
+00:23:02.272 --> 00:23:04.138
+You have ninety seconds.
+
+287
+00:24:34.138 --> 00:24:36.185
+Here is how that comes apart.
+
+288
+00:24:36.185 --> 00:24:42.750
+Statement A, looks modern with a green Join button, is a design statement, not a requirement.
+
+289
+00:24:42.750 --> 00:24:45.221
+Modern and green describe a screen.
+
+290
+00:24:45.221 --> 00:24:50.586
+The need underneath is that a member can join the waitlist for a full class.
+
+291
+00:24:50.586 --> 00:24:53.692
+Write that, and leave the colors for design.
+
+292
+00:24:53.692 --> 00:24:56.868
+Statement B is a good functional requirement.
+
+293
+00:24:56.868 --> 00:25:03.504
+It names an actor, an action and the information involved, and you could test it by trying it.
+
+294
+00:25:03.504 --> 00:25:07.457
+Statement C is the trap, because it sounds professional.
+
+295
+00:25:07.457 --> 00:25:14.022
+Secure and reliable are two qualities, so it is two requirements, and neither can be checked.
+
+296
+00:25:14.022 --> 00:25:15.998
+Split them and measure each.
+
+297
+00:25:15.998 --> 00:25:22.563
+For reliability, booking is available ninety-nine point nine percent of studio opening hours.
+
+298
+00:25:22.563 --> 00:25:26.516
+That figure is an illustrative target, not Pulse policy.
+
+299
+00:25:26.516 --> 00:25:31.317
+For security, only authorized staff can view member contact details.
+
+300
+00:25:31.317 --> 00:25:33.223
+Did you notice the pattern?
+
+301
+00:25:33.223 --> 00:25:37.034
+Every repair either removed design or added a measure.
+
+302
+00:25:37.034 --> 00:25:40.177
+Before the problem, the vocabulary it relies on.
+
+303
+00:25:40.177 --> 00:25:44.302
+Week five gave you five business models, each with its diagram.
+
+304
+00:25:44.302 --> 00:25:46.528
+The class diagram shows structure.
+
+305
+00:25:46.528 --> 00:25:48.951
+The use-case diagram shows functions.
+
+306
+00:25:48.951 --> 00:25:51.373
+The activity diagram shows a process.
+
+307
+00:25:51.373 --> 00:25:55.367
+The state machine diagram shows the life cycle of one object.
+
+308
+00:25:55.367 --> 00:25:58.313
+The sequence diagram shows information flows.
+
+309
+00:25:58.313 --> 00:26:04.533
+Separately, structure shows what a system is made of and behavior shows what happens over time.
+
+310
+00:26:04.533 --> 00:26:11.146
+A black-box view shows a system only from outside, so a use-case diagram is behavioral and black-box.
+
+311
+00:26:11.146 --> 00:26:13.831
+Object-oriented thinking adds four ideas.
+
+312
+00:26:13.831 --> 00:26:17.955
+Encapsulation bundles data with its operations and protects it.
+
+313
+00:26:17.955 --> 00:26:21.360
+Abstraction exposes what a user needs and hides how.
+
+314
+00:26:21.360 --> 00:26:25.158
+Inheritance lets a subclass reuse and extend a superclass.
+
+315
+00:26:25.158 --> 00:26:30.199
+Polymorphism lets different classes answer the same message in their own way.
+
+316
+00:26:30.199 --> 00:26:35.502
+A Booking that exposes check-in and keeps its status private shows the first two.
+
+317
+00:26:35.502 --> 00:26:39.103
+Instructor inheriting from StaffMember shows the third.
+
+318
+00:26:39.103 --> 00:26:40.049
+Problem four.
+
+319
+00:26:40.049 --> 00:26:47.173
+A teammate drew this use-case diagram for the Pulse booking area, and it has five planted defects.
+
+320
+00:26:47.173 --> 00:26:52.189
+Run the checklist in order: actors, boundary, then each dashed arrow.
+
+321
+00:26:52.189 --> 00:26:52.989
+Defect one.
+
+322
+00:26:52.989 --> 00:26:55.170
+There is an actor named Maria.
+
+323
+00:26:55.170 --> 00:26:57.933
+An actor is a role, not an individual.
+
+324
+00:26:57.933 --> 00:27:03.167
+Maria plays the role of Member, and a role can be played by many people.
+
+325
+00:27:03.167 --> 00:27:04.912
+Rename the actor Member.
+
+326
+00:27:04.912 --> 00:27:05.711
+Defect two.
+
+327
+00:27:05.711 --> 00:27:09.783
+The Payment Gateway is drawn inside the system boundary.
+
+328
+00:27:09.783 --> 00:27:18.070
+Actors are outside the system, and the case packet says Pulse integrates with its gateway and does not replace it.
+
+329
+00:27:18.070 --> 00:27:23.014
+Move the gateway outside the boundary, on the supporting-actor side.
+
+330
+00:27:23.014 --> 00:27:28.685
+Notice that both of these defects can be found without reading a single arrow.
+
+331
+00:27:28.685 --> 00:27:32.901
+That is why the checklist starts with actors and boundary.
+
+332
+00:27:32.901 --> 00:27:35.882
+Cheap checks first, then the harder ones.
+
+333
+00:27:35.882 --> 00:27:42.934
+And when you explain a repair, say what the diagram claimed, then what the business really means.
+
+334
+00:27:42.934 --> 00:27:44.897
+A grader wants both halves.
+
+335
+00:27:44.897 --> 00:27:45.847
+Defect three.
+
+336
+00:27:45.847 --> 00:27:50.894
+The include arrow runs from Verify Active Membership to Book a Class.
+
+337
+00:27:50.894 --> 00:27:51.991
+It is reversed.
+
+338
+00:27:51.991 --> 00:27:59.597
+The base reaches out to what it always needs, so an include runs from the base to the included use case.
+
+339
+00:27:59.597 --> 00:28:03.035
+Book a Class includes Verify Active Membership.
+
+340
+00:28:03.035 --> 00:28:03.912
+Defect four.
+
+341
+00:28:03.912 --> 00:28:06.545
+Book a Class includes Join Waitlist.
+
+342
+00:28:06.545 --> 00:28:11.299
+Include means mandatory, and most bookings never join a waitlist.
+
+343
+00:28:11.299 --> 00:28:14.152
+This is optional, conditional behavior.
+
+344
+00:28:14.152 --> 00:28:23.440
+So Join Waitlist extends Book a Class, at the extension point class is full, with the arrow from Join Waitlist to Book a Class.
+
+345
+00:28:23.440 --> 00:28:24.318
+Defect five.
+
+346
+00:28:24.318 --> 00:28:27.536
+Check In at Front Desk extends Book a Class.
+
+347
+00:28:27.536 --> 00:28:30.827
+Extend is not a way to say happens afterward.
+
+348
+00:28:30.827 --> 00:28:36.020
+Check-in is a separate goal, usually days later, for a different actor.
+
+349
+00:28:36.020 --> 00:28:37.263
+Delete the arrow.
+
+350
+00:28:37.263 --> 00:28:46.552
+The link between booking and check-in is the Booking's life cycle, which belongs on a state machine, not on a use-case diagram.
+
+351
+00:28:46.552 --> 00:28:51.080
+Two tests settle almost every include and extend question.
+
+352
+00:28:51.080 --> 00:28:57.561
+The first asks whether the base use case can reach its goal without the second one.
+
+353
+00:28:57.561 --> 00:29:02.168
+If it cannot, and the behavior is shared, it is an include.
+
+354
+00:29:02.168 --> 00:29:08.259
+If it can, and the behavior runs only when a condition holds, it is an extend.
+
+355
+00:29:08.259 --> 00:29:11.616
+The second asks which way the arrow points.
+
+356
+00:29:11.616 --> 00:29:15.832
+Include points from the base to the included use case.
+
+357
+00:29:15.832 --> 00:29:19.346
+Extend points from the extension to the base.
+
+358
+00:29:19.346 --> 00:29:25.905
+The directions are opposite on purpose, so a reversed arrow says the opposite thing.
+
+359
+00:29:25.905 --> 00:29:30.278
+That is why defect three is a real error and not a typo.
+
+360
+00:29:30.278 --> 00:29:31.761
+And one last check.
+
+361
+00:29:31.761 --> 00:29:36.212
+Ask whether each use case is a goal an actor cares about.
+
+362
+00:29:36.212 --> 00:29:38.711
+Click the Book button is a step.
+
+363
+00:29:38.711 --> 00:29:42.693
+Choose a tier is a step inside Purchase Membership.
+
+364
+00:29:42.693 --> 00:29:47.534
+After repair, the diagram says four things you can read aloud.
+
+365
+00:29:47.534 --> 00:29:49.330
+A Member books a class.
+
+366
+00:29:49.330 --> 00:29:52.375
+Booking always verifies the membership.
+
+367
+00:29:52.375 --> 00:29:55.967
+A full class optionally leads to the waitlist.
+
+368
+00:29:55.967 --> 00:30:01.354
+And the gateway is an outside actor that helps only when money moves.
+
+369
+00:30:01.354 --> 00:30:03.931
+Each one is true to the business.
+
+370
+00:30:03.931 --> 00:30:04.359
+Recap.
+
+371
+00:30:04.359 --> 00:30:07.638
+Actors are roles and sit outside the boundary.
+
+372
+00:30:07.638 --> 00:30:10.774
+Include is mandatory and runs from the base.
+
+373
+00:30:10.774 --> 00:30:13.911
+Extend is optional and runs toward the base.
+
+374
+00:30:13.911 --> 00:30:20.897
+And neither one means happens afterward, because order across use cases belongs to the life cycle.
+
+375
+00:30:20.897 --> 00:30:28.226
+A class diagram carries more claims per square inch than any other diagram, so use a fixed routine.
+
+376
+00:30:28.226 --> 00:30:32.446
+First, read every multiplicity aloud, in both directions.
+
+377
+00:30:32.446 --> 00:30:39.184
+The number beside a class counts the objects of that class for one object at the other end.
+
+378
+00:30:39.184 --> 00:30:41.109
+Second, check each symbol.
+
+379
+00:30:41.109 --> 00:30:47.550
+The diamond goes at the whole's end, filled for composition and hollow for aggregation.
+
+380
+00:30:47.550 --> 00:30:51.622
+The generalization triangle goes at the superclass end.
+
+381
+00:30:51.622 --> 00:30:55.027
+Third, apply the lifetime test to any diamond.
+
+382
+00:30:55.027 --> 00:30:57.767
+Does the part have a life of its own?
+
+383
+00:30:57.767 --> 00:30:59.692
+Can it be moved or shared?
+
+384
+00:30:59.692 --> 00:31:02.357
+Should it be deleted with the whole?
+
+385
+00:31:02.357 --> 00:31:09.613
+Fourth, look for attributes that are really classes, and for stored values that could be computed.
+
+386
+00:31:09.613 --> 00:31:11.982
+This is a routine, not a talent.
+
+387
+00:31:11.982 --> 00:31:21.310
+If you read every end aloud, and you always ask the three lifetime questions, you will find most defects a grader has planted.
+
+388
+00:31:21.310 --> 00:31:22.322
+Problem five.
+
+389
+00:31:22.322 --> 00:31:26.837
+This fragment of the Pulse model has five planted defects.
+
+390
+00:31:26.837 --> 00:31:27.693
+Defect one.
+
+391
+00:31:27.693 --> 00:31:34.855
+Zero or more sits at the Member end of the line to Booking, and one sits at the Booking end.
+
+392
+00:31:34.855 --> 00:31:35.945
+Read it aloud.
+
+393
+00:31:35.945 --> 00:31:41.549
+A booking belongs to many members, and a member has exactly one booking.
+
+394
+00:31:41.549 --> 00:31:42.950
+That is backwards.
+
+395
+00:31:42.950 --> 00:31:47.154
+Put one beside Member and zero or more beside Booking.
+
+396
+00:31:47.154 --> 00:31:48.010
+Defect two.
+
+397
+00:31:48.010 --> 00:31:52.058
+A filled diamond at Studio on the line to Equipment.
+
+398
+00:31:52.058 --> 00:31:58.675
+Composition claims a piece of equipment belongs to one studio and is deleted with it.
+
+399
+00:31:58.675 --> 00:32:04.046
+But the scenario says equipment can be moved between studios or sold.
+
+400
+00:32:04.046 --> 00:32:15.333
+The part has a life of its own, so use aggregation, with a hollow diamond at Studio, one at the Studio end and zero or more at the Equipment end.
+
+401
+00:32:15.333 --> 00:32:24.207
+Whenever you draw a diamond, write one sentence naming the whole and what happens to the parts when it disappears.
+
+402
+00:32:24.207 --> 00:32:25.122
+Defect three.
+
+403
+00:32:25.122 --> 00:32:29.768
+A generalization triangle between MaintenanceRecord and Equipment.
+
+404
+00:32:29.768 --> 00:32:32.302
+Say the sentence in both directions.
+
+405
+00:32:32.302 --> 00:32:37.582
+A record is not a kind of equipment, and equipment is not a kind of record.
+
+406
+00:32:37.582 --> 00:32:46.240
+The real relationship is has-a, so use a plain association, one beside Equipment and zero or more beside MaintenanceRecord.
+
+407
+00:32:46.240 --> 00:32:47.085
+Defect four.
+
+408
+00:32:47.085 --> 00:32:50.534
+Instructor is stored as a String on ClassSession.
+
+409
+00:32:50.534 --> 00:32:58.277
+An instructor has attributes and relationships of its own and teaches many sessions, so Instructor is a class.
+
+410
+00:32:58.277 --> 00:33:02.360
+Add it, with one Instructor to zero or more ClassSessions.
+
+411
+00:33:02.360 --> 00:33:03.205
+Defect five.
+
+412
+00:33:03.205 --> 00:33:05.880
+A stored booked count on ClassSession.
+
+413
+00:33:05.880 --> 00:33:14.186
+It can be computed from the confirmed bookings, and a stored copy drifts whenever a cancellation forgets to update it.
+
+414
+00:33:14.186 --> 00:33:17.987
+Delete it, or mark it as derived with a leading slash.
+
+415
+00:33:17.987 --> 00:33:19.958
+Notice what is not a defect.
+
+416
+00:33:19.958 --> 00:33:25.942
+Booking to ClassSession, zero or more to one, is the one correct line in the picture.
+
+417
+00:33:25.942 --> 00:33:33.263
+And if you wanted to draw the maintenance records as composition, that is defensible only with a reason.
+
+418
+00:33:33.263 --> 00:33:42.414
+Pulse keeps repair history after a machine is retired, so deleted with the whole is false, and the plain association reads better.
+
+419
+00:33:42.414 --> 00:33:45.466
+Two more decisions, because the exam loves them.
+
+420
+00:33:45.466 --> 00:33:47.692
+First, generalization or attribute?
+
+421
+00:33:47.692 --> 00:33:54.624
+A teammate proposes BasicMembership, PremiumMembership and EliteMembership as three subclasses of Membership.
+
+422
+00:33:54.624 --> 00:34:00.410
+Ask whether they are truly different kinds, with attributes and operations the others lack.
+
+423
+00:34:00.410 --> 00:34:10.331
+If they differ only in a tier name and a price, a tier attribute does the same job with less machinery, and rules like waitlist priority can simply read it.
+
+424
+00:34:10.331 --> 00:34:13.956
+Compare Instructor and PersonalTrainer under StaffMember.
+
+425
+00:34:13.956 --> 00:34:25.084
+Each adds attributes and operations the other lacks, certifications and teaching for one, an hourly rate and booking sessions for the other, and both really are staff members.
+
+426
+00:34:25.084 --> 00:34:27.247
+That hierarchy earns its triangle.
+
+427
+00:34:27.247 --> 00:34:32.843
+A hierarchy is justified by real differences and substitutability, not by similar names.
+
+428
+00:34:32.843 --> 00:34:38.375
+Second, when many-to-many appears, ask whether the link needs a home for its own facts.
+
+429
+00:34:38.375 --> 00:34:42.000
+That is why Booking sits between Member and ClassSession.
+
+430
+00:34:42.000 --> 00:34:42.417
+Recap.
+
+431
+00:34:42.417 --> 00:34:45.129
+Read every multiplicity from both ends.
+
+432
+00:34:45.129 --> 00:34:51.734
+Put the diamond at the whole and the triangle at the superclass, and state the reason for each.
+
+433
+00:34:51.734 --> 00:34:53.751
+Test is-a in both directions.
+
+434
+00:34:53.751 --> 00:34:58.966
+Promote hidden classes, and compute derived values instead of storing them.
+
+435
+00:34:58.966 --> 00:35:02.852
+Now the skill that ties the diagram weeks together.
+
+436
+00:35:02.852 --> 00:35:04.147
+Ignore the topic.
+
+437
+00:35:04.147 --> 00:35:05.519
+Read the question.
+
+438
+00:35:05.519 --> 00:35:15.349
+If it asks what can happen, in what order, which steps run in parallel, or where the hand-offs fall, that is an activity diagram.
+
+439
+00:35:15.349 --> 00:35:23.807
+If it asks which object sends which message to which other object, in one scenario, that is a sequence diagram.
+
+440
+00:35:23.807 --> 00:35:31.122
+If it asks which states one object can be in, and which events move it, that is a state machine.
+
+441
+00:35:31.122 --> 00:35:34.551
+What is kept and how many is a class diagram.
+
+442
+00:35:34.551 --> 00:35:39.200
+Which group of classes depends on which is a package diagram.
+
+443
+00:35:39.200 --> 00:35:50.477
+What the system offers each role is a use-case diagram, and where software runs on hardware is a deployment diagram, which the course only previews.
+
+444
+00:35:50.477 --> 00:35:53.678
+On the screen is the which-diagram widget.
+
+445
+00:35:53.678 --> 00:36:00.612
+It shows a Pulse question, you choose, and it explains why the tempting wrong answer fails.
+
+446
+00:36:00.612 --> 00:36:07.241
+Use it until you can say the reason aloud, because the reason is what the exam rewards.
+
+447
+00:36:07.241 --> 00:36:10.151
+Two activity-diagram traps are classics.
+
+448
+00:36:10.151 --> 00:36:17.569
+Put a join where two decision branches come together, and the join waits for a token on both branches.
+
+449
+00:36:17.569 --> 00:36:21.061
+Only one will ever arrive, so the process hangs.
+
+450
+00:36:21.061 --> 00:36:31.971
+Put a merge where two forked flows come together, and the first token passes through, and then the second, so every action after the merge runs twice.
+
+451
+00:36:31.971 --> 00:36:33.498
+Memorize it this way.
+
+452
+00:36:33.498 --> 00:36:35.680
+Decision and merge never wait.
+
+453
+00:36:35.680 --> 00:36:37.498
+A fork starts everything.
+
+454
+00:36:37.498 --> 00:36:39.535
+A join waits for everything.
+
+455
+00:36:39.535 --> 00:36:46.299
+When a diagram misbehaves as you trace a token through it, check the diamonds and bars first.
+
+456
+00:36:46.299 --> 00:36:50.809
+In a sequence diagram, remember that every message is a claim.
+
+457
+00:36:50.809 --> 00:36:59.755
+If the booking service sends check capacity to a class session, you are claiming the ClassSession class has that operation.
+
+458
+00:36:59.755 --> 00:37:08.483
+That is how a sequence diagram tests your class model, and it is why balancing the two diagrams is a design-phase check.
+
+459
+00:37:08.483 --> 00:37:11.327
+Problem six, and it comes with a story.
+
+460
+00:37:11.327 --> 00:37:13.953
+A member books a class that is full.
+
+461
+00:37:13.953 --> 00:37:19.351
+Later a spot opens, the member checks in on class day, and the class ends.
+
+462
+00:37:19.351 --> 00:37:27.082
+Trace it through the canonical Booking machine, which has seven states, with Requested as the initial one.
+
+463
+00:37:27.082 --> 00:37:27.738
+Step one.
+
+464
+00:37:27.738 --> 00:37:31.239
+In Requested, the event capacityChecked arrives.
+
+465
+00:37:31.239 --> 00:37:38.096
+The guard seats available is false and class full is true, so the booking moves to Waitlisted.
+
+466
+00:37:38.096 --> 00:37:38.752
+Step two.
+
+467
+00:37:38.752 --> 00:37:41.232
+In Waitlisted, spotOpened arrives.
+
+468
+00:37:41.232 --> 00:37:50.860
+Every waitlisted booking gets the event, but only the one that is next in line has a true guard, so this booking moves to Confirmed.
+
+469
+00:37:50.860 --> 00:37:51.662
+Step three.
+
+470
+00:37:51.662 --> 00:37:56.111
+In Confirmed, checkIn arrives on class day, before class end.
+
+471
+00:37:56.111 --> 00:38:00.050
+The guard is true, and the booking moves to CheckedIn.
+
+472
+00:38:00.050 --> 00:38:00.779
+Step four.
+
+473
+00:38:00.779 --> 00:38:08.073
+In CheckedIn, classEnds arrives, with no guard, and the booking moves to Completed, an ending state.
+
+474
+00:38:08.073 --> 00:38:11.793
+Four events, four moves, each justified by a guard.
+
+475
+00:38:11.793 --> 00:38:15.831
+Now the harder skill, which is saying what does not happen.
+
+476
+00:38:15.831 --> 00:38:23.155
+An event that finds no enabled transition in the current state is discarded, and the state does not change.
+
+477
+00:38:23.155 --> 00:38:31.437
+So memberCancels while CheckedIn is discarded, because the only memberCancels transitions leave Waitlisted and Confirmed.
+
+478
+00:38:31.437 --> 00:38:34.038
+CheckIn while Waitlisted is discarded.
+
+479
+00:38:34.038 --> 00:38:42.184
+And memberCancels on a Confirmed booking after the class has started has a guard that is false, so it is discarded too.
+
+480
+00:38:42.184 --> 00:38:47.112
+If that booking was never checked in, classEnds then moves it to NoShow.
+
+481
+00:38:47.112 --> 00:38:52.793
+Completed, Cancelled and NoShow have no way out, so every event is discarded there.
+
+482
+00:38:52.793 --> 00:38:54.641
+Deferral is the other fate.
+
+483
+00:38:54.641 --> 00:38:58.200
+In the Membership machine, Frozen defers changeTier.
+
+484
+00:38:58.200 --> 00:39:02.375
+A tier-change request arriving while Frozen is not discarded.
+
+485
+00:39:02.375 --> 00:39:11.205
+It waits in the event pool, and is handled once the membership reaches a state that can handle it, such as Active after unfreeze.
+
+486
+00:39:11.205 --> 00:39:15.517
+If the membership is cancelled first, the request is discarded.
+
+487
+00:39:15.517 --> 00:39:17.462
+Finally, overlapping guards.
+
+488
+00:39:17.462 --> 00:39:24.131
+When two transitions leave one state on the same event, their guards must be mutually exclusive.
+
+489
+00:39:24.131 --> 00:39:26.146
+The canonical machine passes.
+
+490
+00:39:26.146 --> 00:39:32.675
+From Requested, capacityChecked has seats available and class full, which cannot both be true.
+
+491
+00:39:32.675 --> 00:39:34.481
+Now a hypothetical change.
+
+492
+00:39:34.481 --> 00:39:41.636
+A team adds a late-cancellation rule, with a two-hour threshold that is illustrative, not Pulse policy.
+
+493
+00:39:41.636 --> 00:39:53.307
+From Confirmed, memberCancels goes to Cancelled when it is two hours or more before start, and to a new state, LateCancelled, when it is two hours or less before start.
+
+494
+00:39:53.307 --> 00:39:56.294
+At exactly two hours, both guards are true.
+
+495
+00:39:56.294 --> 00:40:01.295
+The machine does not say which fires, and two teams build two behaviors.
+
+496
+00:40:01.295 --> 00:40:03.865
+Make the boundary belong to one side.
+
+497
+00:40:03.865 --> 00:40:06.852
+More than two hours, and two hours or less.
+
+498
+00:40:06.852 --> 00:40:12.827
+The same defect hides in softer wording, like class is popular beside seats available.
+
+499
+00:40:12.827 --> 00:40:15.883
+Test every guard pair at the boundary value.
+
+500
+00:40:15.883 --> 00:40:22.552
+Guards must be exclusive, not complete, because an event with no true guard is simply discarded.
+
+501
+00:40:22.552 --> 00:40:22.998
+Recap.
+
+502
+00:40:22.998 --> 00:40:27.828
+Choose the diagram by the question being asked, not by the topic.
+
+503
+00:40:27.828 --> 00:40:31.767
+Fork starts everything and join waits for everything.
+
+504
+00:40:31.767 --> 00:40:36.894
+When you trace a state machine, say what moves and what is discarded.
+
+505
+00:40:36.894 --> 00:40:40.759
+And test every pair of guards at the boundary value.
+
+506
+00:40:40.759 --> 00:40:42.910
+Pause the video and try this.
+
+507
+00:40:42.910 --> 00:40:48.698
+A team draws two transitions out of Active, both on the event freezeRequested.
+
+508
+00:40:48.698 --> 00:40:51.443
+One has the guard, no bookings ahead.
+
+509
+00:40:51.443 --> 00:40:55.672
+The other has the guard, fewer than three bookings ahead.
+
+510
+00:40:55.672 --> 00:40:56.637
+Question one.
+
+511
+00:40:56.637 --> 00:41:03.760
+Are these guards safe, and if not, which member of the pair breaks it, and how do you repair it?
+
+512
+00:41:03.760 --> 00:41:04.724
+Question two.
+
+513
+00:41:04.724 --> 00:41:08.286
+A Waitlisted booking receives the event checkIn.
+
+514
+00:41:08.286 --> 00:41:10.363
+What happens to the booking?
+
+515
+00:41:10.363 --> 00:41:13.034
+You have one hundred twenty seconds.
+
+516
+00:43:13.034 --> 00:43:15.167
+Here is how that comes apart.
+
+517
+00:43:15.167 --> 00:43:19.651
+Draw the number of bookings ahead on a line from zero upward.
+
+518
+00:43:19.651 --> 00:43:22.225
+No bookings ahead covers just zero.
+
+519
+00:43:22.225 --> 00:43:25.313
+Fewer than three covers zero, one and two.
+
+520
+00:43:25.313 --> 00:43:34.870
+They overlap at zero, so a member with no bookings ahead satisfies both guards, and the machine cannot say which transition fires.
+
+521
+00:43:34.870 --> 00:43:38.693
+Repair it so every case belongs to exactly one side.
+
+522
+00:43:38.693 --> 00:43:42.811
+No bookings ahead, and one or two bookings ahead, works.
+
+523
+00:43:42.811 --> 00:43:51.486
+Even simpler, no bookings ahead against bookings ahead, which is exactly how the canonical Membership machine does it.
+
+524
+00:43:51.486 --> 00:43:54.501
+Question two is the discarded-event rule.
+
+525
+00:43:54.501 --> 00:44:04.793
+Waitlisted has transitions for spotOpened and memberCancels, but none for checkIn, and it does not defer checkIn, so the event is discarded.
+
+526
+00:44:04.793 --> 00:44:06.926
+The booking stays Waitlisted.
+
+527
+00:44:06.926 --> 00:44:11.852
+A member cannot check in to a class they do not yet have a seat in.
+
+528
+00:44:11.852 --> 00:44:17.586
+The model agrees with the real world, which is the best sign a model is right.
+
+529
+00:44:17.586 --> 00:44:21.285
+Week eight turned the analysis models into a design.
+
+530
+00:44:21.285 --> 00:44:31.671
+Design begins by verifying that the models agree, which is fidelity, and that behavior and structure match message by message, which is balancing.
+
+531
+00:44:31.671 --> 00:44:41.630
+The architecture is then drawn in layers: foundation, problem domain, data management, human-computer interaction and physical architecture.
+
+532
+00:44:41.630 --> 00:44:46.609
+On a package diagram, a dashed arrow from A to B means A depends on B.
+
+533
+00:44:46.609 --> 00:44:55.074
+The rule to remember is that the screens, the storage and the gateways depend on the problem domain, never the reverse.
+
+534
+00:44:55.074 --> 00:44:59.840
+A new screen or a new database then leaves the booking rules alone.
+
+535
+00:44:59.840 --> 00:45:06.811
+An arrow pointing out of the problem domain toward a screen means the architecture is upside down.
+
+536
+00:45:06.811 --> 00:45:12.146
+Coupling is how strongly modules depend on each other, and the goal is low.
+
+537
+00:45:12.146 --> 00:45:18.264
+Cohesion is how closely the parts of one module belong together, and the goal is high.
+
+538
+00:45:18.264 --> 00:45:23.741
+Merge everything into one class and coupling is zero, but cohesion is ruined.
+
+539
+00:45:23.741 --> 00:45:25.448
+Neither is a goal alone.
+
+540
+00:45:25.448 --> 00:45:27.961
+Connascence compares dependencies.
+
+541
+00:45:27.961 --> 00:45:35.867
+Two components are connascent if a change to one requires a change to the other to keep the system correct.
+
+542
+00:45:35.867 --> 00:45:46.655
+Describe it by strength, how hard the dependency is to find and change, locality, how close the components are, and degree, how many are involved.
+
+543
+00:45:46.655 --> 00:45:59.808
+Stronger forms across larger distances are worse, and the fix is usually to turn a strong form into a weaker one, like replacing status code three with a named value, Waitlisted.
+
+544
+00:45:59.808 --> 00:46:04.094
+Now a simple number for how exposed a module is to change.
+
+545
+00:46:04.094 --> 00:46:10.300
+Ce, the efferent count, is the number of modules it depends on, the outgoing arrows.
+
+546
+00:46:10.300 --> 00:46:16.803
+Ca, the afferent count, is the number of modules that depend on it, the incoming arrows.
+
+547
+00:46:16.803 --> 00:46:21.975
+Instability is Ce divided by Ca plus Ce, and it runs from zero to one.
+
+548
+00:46:21.975 --> 00:46:26.926
+Zero means stable, and hard to change because many modules feel it.
+
+549
+00:46:26.926 --> 00:46:31.655
+One means unstable, easy to change because nobody depends on it.
+
+550
+00:46:31.655 --> 00:46:32.618
+Problem seven.
+
+551
+00:46:32.618 --> 00:46:38.325
+Seven Pulse modules, with arrows running from a module to the module it depends on.
+
+552
+00:46:38.325 --> 00:46:44.307
+DashboardUI depends on ReportingService and ScheduleService, and nothing depends on it.
+
+553
+00:46:44.307 --> 00:46:47.676
+So Ce is two, Ca is zero, and instability is one.
+
+554
+00:46:47.676 --> 00:46:49.395
+FrontDeskApp is the same.
+
+555
+00:46:49.395 --> 00:46:55.721
+ReportingService depends on ScheduleService and BookingStore, and DashboardUI depends on it.
+
+556
+00:46:55.721 --> 00:47:00.053
+Ce two, Ca one, so two divided by three, about point six seven.
+
+557
+00:47:00.053 --> 00:47:06.379
+ScheduleService depends on WaitlistService and BookingStore, and three modules depend on it.
+
+558
+00:47:06.379 --> 00:47:10.367
+Ce two, Ca three, so two divided by five, point four zero.
+
+559
+00:47:10.367 --> 00:47:13.942
+WaitlistService has Ce two, Ca two, point five zero.
+
+560
+00:47:13.942 --> 00:47:18.549
+BookingStore and NotifyGateway depend on nothing, so both are zero.
+
+561
+00:47:18.549 --> 00:47:19.718
+Now the judgment.
+
+562
+00:47:19.718 --> 00:47:21.575
+Instability is not a grade.
+
+563
+00:47:21.575 --> 00:47:24.188
+Screens at one point zero are natural.
+
+564
+00:47:24.188 --> 00:47:28.382
+The warning is an arrow pointing toward a less stable module.
+
+565
+00:47:28.382 --> 00:47:35.739
+Exactly one does, ScheduleService at point four toward WaitlistService at point five, and the gap is small.
+
+566
+00:47:35.739 --> 00:47:40.759
+So it is a mild finding, worth a sentence and a narrow, stable interface.
+
+567
+00:47:40.759 --> 00:47:45.878
+Problem eight, and it is the one where a constraint overrides the score.
+
+568
+00:47:45.878 --> 00:47:50.216
+Pulse is choosing how to get the front-desk check-in console.
+
+569
+00:47:50.216 --> 00:47:56.260
+The case packet warns that studio Wi-Fi was not built for a business-critical system.
+
+570
+00:47:56.260 --> 00:48:04.153
+So, as an exercise rule, the console must keep checking members in for at least thirty minutes with no network.
+
+571
+00:48:04.153 --> 00:48:09.201
+The options are build in-house, buy a cloud-only product, or outsource.
+
+572
+00:48:09.201 --> 00:48:11.761
+Weights and scores are illustrative.
+
+573
+00:48:11.761 --> 00:48:12.970
+Fit, weight five.
+
+574
+00:48:12.970 --> 00:48:14.463
+Time to value, three.
+
+575
+00:48:14.463 --> 00:48:17.947
+Total cost, four, where a high score means cheap.
+
+576
+00:48:17.947 --> 00:48:21.645
+Delivery risk, three, where a high score means safe.
+
+577
+00:48:21.645 --> 00:48:29.538
+Build scores five, two, three, three, a weighted sum of fifty-two, which is three point four seven out of five.
+
+578
+00:48:29.538 --> 00:48:37.146
+The cloud-only product scores four, five, five, four, a sum of sixty-seven, which is four point four seven.
+
+579
+00:48:37.146 --> 00:48:40.701
+Outsource sums to forty-six, three point oh seven.
+
+580
+00:48:40.701 --> 00:48:44.897
+On the matrix alone, the cloud-only product wins by a mile.
+
+581
+00:48:44.897 --> 00:48:47.999
+Now apply the hard constraint as a screen.
+
+582
+00:48:47.999 --> 00:48:57.012
+A cloud-only product cannot check anyone in without a network, so it fails the offline rule and is removed before scoring.
+
+583
+00:48:57.012 --> 00:49:10.310
+The survivors are Build at three point four seven and Outsource at three point oh seven, so the recommendation is Build, and the matrix does its honest job of ranking what remains.
+
+584
+00:49:10.310 --> 00:49:14.447
+Why not just add offline operation as a fifth criterion?
+
+585
+00:49:14.447 --> 00:49:16.368
+Try it, with weight three.
+
+586
+00:49:16.368 --> 00:49:20.653
+Build scores five, Buy scores one, Outsource scores three.
+
+587
+00:49:20.653 --> 00:49:23.091
+The total weight is now eighteen.
+
+588
+00:49:23.091 --> 00:49:27.819
+Build rises to sixty-seven over eighteen, three point seven two.
+
+589
+00:49:27.819 --> 00:49:32.177
+Buy rises to seventy over eighteen, three point eight nine.
+
+590
+00:49:32.177 --> 00:49:33.286
+Buy still wins.
+
+591
+00:49:33.286 --> 00:49:41.190
+A weighted sum is compensatory, so strong scores on time and cost buy back a failure that cannot be traded.
+
+592
+00:49:41.190 --> 00:49:43.702
+Hard constraints are pass or fail.
+
+593
+00:49:43.702 --> 00:49:44.884
+Test them first.
+
+594
+00:49:44.884 --> 00:49:49.465
+Then say how far the scores can move before the ranking flips.
+
+595
+00:49:49.465 --> 00:49:56.483
+And if every option fails a screen, go back to the sponsor and ask which constraint can change.
+
+596
+00:49:56.483 --> 00:49:56.935
+Recap.
+
+597
+00:49:56.935 --> 00:50:00.326
+Dependencies point toward the problem domain.
+
+598
+00:50:00.326 --> 00:50:05.451
+Instability is Ce over Ca plus Ce, and it is a measure, not a grade.
+
+599
+00:50:05.451 --> 00:50:09.747
+Read it for arrows that point toward less stable modules.
+
+600
+00:50:09.747 --> 00:50:18.414
+And apply a hard constraint as a screen before you score, because a weighted sum lets strengths buy back a failure.
+
+601
+00:50:18.414 --> 00:50:23.833
+Let us finish with the best proof that the first half hangs together.
+
+602
+00:50:23.833 --> 00:50:27.525
+We push one change request through every stage.
+
+603
+00:50:27.525 --> 00:50:38.128
+The sponsor, Renee Okafor, asks that when a spot opens in a full class, Elite members on the waitlist be promoted ahead of other tiers.
+
+604
+00:50:38.128 --> 00:50:46.139
+The case packet already lists a priority waitlist among the Elite benefits, so this is not a new idea.
+
+605
+00:50:46.139 --> 00:50:56.114
+It is a refinement of requirement F R zero three, which says the system promotes the first waitlisted member and notifies them.
+
+606
+00:50:56.114 --> 00:51:00.905
+The word first is doing a lot of quiet work in that sentence.
+
+607
+00:51:00.905 --> 00:51:04.439
+Watch what happens when it gets a definition.
+
+608
+00:51:04.439 --> 00:51:13.157
+The change will touch almost every model we have studied, and yet it will add no new use case and no new state.
+
+609
+00:51:13.157 --> 00:51:20.069
+That surprise is worth noticing, and I want you to be able to predict it before the end.
+
+610
+00:51:20.069 --> 00:51:21.891
+Stage one, social context.
+
+611
+00:51:21.891 --> 00:51:24.974
+Elite members gain a faster route to a seat.
+
+612
+00:51:24.974 --> 00:51:29.528
+Premium and Basic members on the same waitlist lose some chances.
+
+613
+00:51:29.528 --> 00:51:38.708
+Name the winners and losers, and mitigate the heaviest loss, for example by publishing the rule at sign-up so it is not a surprise.
+
+614
+00:51:38.708 --> 00:51:41.440
+Stage two, feasibility and methodology.
+
+615
+00:51:41.440 --> 00:51:48.868
+It is a small change with low cost and low technical risk, handled inside the adaptive booking workstream.
+
+616
+00:51:48.868 --> 00:51:56.996
+All three lenses still apply, and the organizational one matters most, because Premium members vote with their feet.
+
+617
+00:51:56.996 --> 00:51:59.519
+Stage three, the requirement itself.
+
+618
+00:51:59.519 --> 00:52:02.672
+F R zero three must now say what first means.
+
+619
+00:52:02.672 --> 00:52:07.507
+Elite members before others, and within a tier, the earliest to join.
+
+620
+00:52:07.507 --> 00:52:11.501
+Check that it is singular, verifiable and free of design.
+
+621
+00:52:11.501 --> 00:52:21.310
+Keep the identifier, rewrite the statement, and update the traceability matrix so that every downstream item still points at the right text.
+
+622
+00:52:21.310 --> 00:52:23.147
+Stage four, the use case.
+
+623
+00:52:23.147 --> 00:52:26.819
+Join Waitlist and the promotion steps gain a rule.
+
+624
+00:52:26.819 --> 00:52:28.656
+The diagram is unchanged.
+
+625
+00:52:28.656 --> 00:52:32.916
+Join Waitlist still extends Book a Class at class is full.
+
+626
+00:52:32.916 --> 00:52:40.408
+An extend arrow is not a place for ordering rules, so you update the description text, not the arrows.
+
+627
+00:52:40.408 --> 00:52:42.465
+Stage five, the class model.
+
+628
+00:52:42.465 --> 00:52:47.680
+Membership already has a tier, and Booking already has a creation time.
+
+629
+00:52:47.680 --> 00:52:51.059
+Together they are enough to compute the order.
+
+630
+00:52:51.059 --> 00:52:53.630
+So do not add a position attribute.
+
+631
+00:52:53.630 --> 00:53:00.168
+A stored position is a derived value, and it would drift the first time somebody cancels.
+
+632
+00:53:00.168 --> 00:53:04.061
+Let an operation compute the order when it is needed.
+
+633
+00:53:04.061 --> 00:53:06.852
+Notice how this connects two lectures.
+
+634
+00:53:06.852 --> 00:53:15.593
+The rule you learned in week six, compute derived values instead of storing them, is exactly what protects this change.
+
+635
+00:53:15.593 --> 00:53:23.379
+If a teammate proposes a stored waitlist position, you already know which defect from the catalogue it is.
+
+636
+00:53:23.379 --> 00:53:25.768
+Stage six, activity and sequence.
+
+637
+00:53:25.768 --> 00:53:36.699
+The promotion flow gains an action that chooses the next waitlisted booking, and a message from the booking service to the class session asking for it.
+
+638
+00:53:36.699 --> 00:53:38.437
+Now the balancing check.
+
+639
+00:53:38.437 --> 00:53:46.110
+Whichever class receives that message must own the operation, so ClassSession gains it in the class model.
+
+640
+00:53:46.110 --> 00:53:50.743
+Every message is a claim, and the class diagram must back it up.
+
+641
+00:53:50.743 --> 00:53:52.987
+Stage seven, the state machine.
+
+642
+00:53:52.987 --> 00:53:55.448
+No new states, no new transitions.
+
+643
+00:53:55.448 --> 00:54:02.615
+The guard next in line, on the move from Waitlisted to Confirmed, now depends on the ordering rule.
+
+644
+00:54:02.615 --> 00:54:12.967
+When a spot opens, every waitlisted booking receives the event, but exactly one has a true guard, so the guards stay exclusive across bookings.
+
+645
+00:54:12.967 --> 00:54:15.790
+The state machine did not change shape.
+
+646
+00:54:15.790 --> 00:54:19.048
+Only the meaning of one guard became precise.
+
+647
+00:54:19.048 --> 00:54:27.517
+That is the usual story of a good change, and it is why guards deserve more attention than their small size suggests.
+
+648
+00:54:27.517 --> 00:54:28.892
+Stage eight, design.
+
+649
+00:54:28.892 --> 00:54:34.733
+The ordering rule belongs in the problem domain, not in a screen or a database query.
+
+650
+00:54:34.733 --> 00:54:36.863
+Now check dependency direction.
+
+651
+00:54:36.863 --> 00:54:39.475
+Booking reads Membership for the tier.
+
+652
+00:54:39.475 --> 00:54:44.148
+But Membership already consults bookings when a freeze is requested.
+
+653
+00:54:44.148 --> 00:54:52.944
+So two packages may now depend on each other, a cycle, and a cycle means a change in either one can force a change in the other.
+
+654
+00:54:52.944 --> 00:55:02.427
+Break it with a one-way dependency, for example a membership-frozen event that Booking listens for, instead of Membership calling Booking.
+
+655
+00:55:02.427 --> 00:55:04.351
+Stage nine, design strategy.
+
+656
+00:55:04.351 --> 00:55:09.093
+If the platform is bought, it must support tier-based waitlist order.
+
+657
+00:55:09.093 --> 00:55:13.835
+That requirement does not go into a weighted score as a nice-to-have.
+
+658
+00:55:13.835 --> 00:55:17.958
+It goes into the scripted vendor demonstration, as a screen.
+
+659
+00:55:17.958 --> 00:55:25.448
+A vendor who cannot show the Elite priority waitlist working fails that screen, however attractive its price.
+
+660
+00:55:25.448 --> 00:55:31.771
+Read down the right-hand column and you will see the thread from the concept map in action.
+
+661
+00:55:31.771 --> 00:55:43.651
+One new sentence in a requirement reached the use-case text, the class model, two behavior diagrams, a state machine guard, the layer assignment and the sourcing decision.
+
+662
+00:55:43.651 --> 00:55:46.152
+And each reach had a specific check.
+
+663
+00:55:46.152 --> 00:55:47.820
+Singular and verifiable.
+
+664
+00:55:47.820 --> 00:55:49.348
+Compute, do not store.
+
+665
+00:55:49.348 --> 00:55:51.988
+Balance the message against the class.
+
+666
+00:55:51.988 --> 00:55:53.517
+Keep guards exclusive.
+
+667
+00:55:53.517 --> 00:55:55.670
+Check the dependency direction.
+
+668
+00:55:55.670 --> 00:55:58.241
+Put the hard requirement in a screen.
+
+669
+00:55:58.241 --> 00:56:08.315
+A student who can run those checks on a change request has exactly the skill the midterm is trying to measure, whichever form the question takes.
+
+670
+00:56:08.315 --> 00:56:10.955
+Questions will be dressed differently.
+
+671
+00:56:10.955 --> 00:56:14.429
+A diagram might be shown, or a scenario described.
+
+672
+00:56:14.429 --> 00:56:19.015
+But underneath, the question is almost always one of these checks.
+
+673
+00:56:19.015 --> 00:56:21.724
+Name the check, and the answer follows.
+
+674
+00:56:21.724 --> 00:56:23.813
+Let us close with the traps.
+
+675
+00:56:23.813 --> 00:56:27.842
+First, reading a diagram's symbols from the wrong end.
+
+676
+00:56:27.842 --> 00:56:30.603
+The include arrow runs from the base.
+
+677
+00:56:30.603 --> 00:56:33.662
+The extend arrow runs from the extension.
+
+678
+00:56:33.662 --> 00:56:39.407
+Diamonds sit at the whole's end, and the triangle sits at the superclass end.
+
+679
+00:56:39.407 --> 00:56:45.599
+Multiplicity counts the objects next to the number for one object at the other end.
+
+680
+00:56:45.599 --> 00:56:49.181
+Read every end aloud before you judge a diagram.
+
+681
+00:56:49.181 --> 00:56:54.627
+Second, answering a choose-and-justify question with a claim and no cost.
+
+682
+00:56:54.627 --> 00:57:07.236
+For a methodology, a feasibility call or a sourcing decision, name the evidence from the scenario, then say what the choice gives up, and how you would reduce that loss.
+
+683
+00:57:07.236 --> 00:57:12.907
+A grader reads the cost sentence as proof that you understood the trade-off.
+
+684
+00:57:12.907 --> 00:57:17.458
+Third, letting a score or a payback figure hide its weakness.
+
+685
+00:57:17.458 --> 00:57:24.621
+A payback number is only as good as the one assumption that drives it, so name it and stress it.
+
+686
+00:57:24.621 --> 00:57:28.686
+Fourth, treating a hard constraint as one more criterion.
+
+687
+00:57:28.686 --> 00:57:35.890
+A weighted sum is compensatory, so a strong score elsewhere can hide a failure that cannot be offset.
+
+688
+00:57:35.890 --> 00:57:37.460
+Constraints are gates.
+
+689
+00:57:37.460 --> 00:57:43.308
+Fifth, choosing a diagram by topic instead of by question, and mishandling events.
+
+690
+00:57:43.308 --> 00:57:49.657
+A question about statuses is a state machine question even when the word booking appears.
+
+691
+00:57:49.657 --> 00:57:57.859
+And an event with no enabled transition is discarded, which is different from a deferred event waiting in the pool.
+
+692
+00:57:57.859 --> 00:57:59.571
+Deferral parks an event.
+
+693
+00:57:59.571 --> 00:58:02.282
+It never triggers anything on its own.
+
+694
+00:58:02.282 --> 00:58:08.059
+Sixth, guards that can both be true at a boundary value make a machine ambiguous.
+
+695
+00:58:08.059 --> 00:58:09.343
+Test the boundary.
+
+696
+00:58:09.343 --> 00:58:13.337
+Seventh, writing a diamond or a triangle with no reason.
+
+697
+00:58:13.337 --> 00:58:21.825
+Even when the symbol is defensible, the sentence that names the whole and the fate of the parts is where the credit is.
+
+698
+00:58:21.825 --> 00:58:27.103
+Eighth, answering a feasibility question with a verdict and no assumption.
+
+699
+00:58:27.103 --> 00:58:31.754
+Ninth, reading instability as a grade, or counting it backwards.
+
+700
+00:58:31.754 --> 00:58:35.822
+Ce counts what a module depends on, the outgoing arrows.
+
+701
+00:58:35.822 --> 00:58:40.037
+Ca counts what depends on the module, the incoming arrows.
+
+702
+00:58:40.037 --> 00:58:44.324
+A value of one is not bad, and a value of zero is not good.
+
+703
+00:58:44.324 --> 00:58:49.046
+The warning is a dependency pointing toward a less stable module.
+
+704
+00:58:49.046 --> 00:58:55.368
+When both counts are zero, the ratio is undefined, so say that instead of writing zero.
+
+705
+00:58:55.368 --> 00:58:58.855
+One last trap is about preparation, not content.
+
+706
+00:58:58.855 --> 00:59:04.377
+Cramming the night before feels productive, because the notes look familiar.
+
+707
+00:59:04.377 --> 00:59:07.066
+Familiar is not the same as recalled.
+
+708
+00:59:07.066 --> 00:59:18.909
+Spread your recall, your cold problems and your cross-links over separate days, and use the which-diagram widget until you can explain every answer without a hint.
+
+709
+00:59:18.909 --> 00:59:21.597
+You are not trying to remember pages.
+
+710
+00:59:21.597 --> 00:59:25.448
+You are trying to become fast at naming the question.
+
+711
+00:59:25.448 --> 00:59:27.065
+Let us pull it together.
+
+712
+00:59:27.065 --> 00:59:30.838
+The first half of the course is one connected storyline.
+
+713
+00:59:30.838 --> 00:59:44.110
+A technology in its social context, a decision to build and a way to work, an account of the required behavior, models of what the system does, knows and how it acts, and the first steps of design.
+
+714
+00:59:44.110 --> 00:59:51.656
+Each stage answers a question and produces an artifact, and traceability links the artifacts in both directions.
+
+715
+00:59:51.656 --> 00:59:54.822
+The worked problems showed the recurring moves.
+
+716
+00:59:54.822 --> 00:59:58.460
+Choose a method from named factors and state its cost.
+
+717
+00:59:58.460 --> 01:00:03.715
+Judge feasibility on three lenses and name the assumption that drives payback.
+
+718
+01:00:03.715 --> 01:00:08.297
+Classify requirements by verb and demand numbers from quality words.
+
+719
+01:00:08.297 --> 01:00:16.920
+Repair use-case diagrams by checking actors, boundary and arrow direction, and class diagrams by reading multiplicity both ways.
+
+720
+01:00:16.920 --> 01:00:21.906
+Choose a diagram by its question, trace events, and keep guards exclusive.
+
+721
+01:00:21.906 --> 01:00:29.586
+In design, read dependency direction, compute instability, and apply hard constraints as screens before any score.
+
+722
+01:00:29.586 --> 01:00:33.178
+Next is lecture nine B, the midterm exam session.
+
+723
+01:00:33.178 --> 01:00:35.597
+There is no lecture video for it.
+
+724
+01:00:35.597 --> 01:00:48.792
+It is an information page that gives the format, the allowed materials and the link to the exam, so read it before the day, and do not rely on anything you heard from someone else.
+
+725
+01:00:48.792 --> 01:00:53.703
+The midterm covers weeks one to eight and takes place in week nine.
+
+726
+01:00:53.703 --> 01:01:07.338
+Between now and then, redo the worked problems from this lecture with the solutions covered, and practice the which-diagram widget until the reasons come out of your mouth without hints.
+
+727
+01:01:07.338 --> 01:01:18.700
+After the exam, the course moves on to class and method design, where the layers from week eight get filled in with specifications, patterns and contracts.
+
+728
+01:01:18.700 --> 01:01:23.464
+Good luck, and remember the habit that connects everything today.
+
+729
+01:01:23.464 --> 01:01:26.690
+Name the question first, then pick the tool.

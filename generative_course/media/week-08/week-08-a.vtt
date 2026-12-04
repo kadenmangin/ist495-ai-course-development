@@ -1,0 +1,2447 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:03.405
+Here is a change request that sounds harmless.
+
+2
+00:00:03.405 --> 00:00:11.549
+A Pulse Fitness product owner asks that members on a waitlist see the words On the list instead of Waitlisted.
+
+3
+00:00:11.549 --> 00:00:13.473
+One phrase, on one screen.
+
+4
+00:00:13.473 --> 00:00:18.137
+A developer changes the label and ships it on Friday afternoon.
+
+5
+00:00:18.137 --> 00:00:21.246
+By Monday morning three things are broken.
+
+6
+00:00:21.246 --> 00:00:24.282
+The front desk roster shows blank badges.
+
+7
+00:00:24.282 --> 00:00:28.723
+The nightly report that counts waitlisted members says zero.
+
+8
+00:00:28.723 --> 00:00:35.756
+And the message that tells a member they have moved up from the waitlist has stopped going out.
+
+9
+00:00:35.756 --> 00:00:39.235
+How can one label break three unrelated things?
+
+10
+00:00:39.235 --> 00:00:42.271
+Because the label was never just a label.
+
+11
+00:00:42.271 --> 00:00:51.746
+A screen, a report and a messaging routine had all quietly agreed on the same status code, and nobody wrote that agreement down.
+
+12
+00:00:51.746 --> 00:00:58.631
+Today is about the vocabulary that lets a designer see agreements like that before they bite.
+
+13
+00:00:58.631 --> 00:01:01.000
+We move from analysis to design.
+
+14
+00:01:01.000 --> 00:01:07.737
+We verify our models, sort our classes into layers, and learn three ways to judge a design.
+
+15
+00:01:07.737 --> 00:01:11.586
+Then we ask a bigger question: who builds the thing?
+
+16
+00:01:11.586 --> 00:01:15.931
+By the end of this lecture you should be able to do five things.
+
+17
+00:01:15.931 --> 00:01:25.096
+First, check a set of analysis models for fidelity and balance, and describe what you find as a missing, extra or inconsistent element.
+
+18
+00:01:25.096 --> 00:01:36.773
+Second, apply factoring, abstraction, refinement and partitioning to a class model, and place its classes in the five layers of a Unified Modeling Language package diagram.
+
+19
+00:01:36.773 --> 00:01:42.883
+Third, diagnose coupling, cohesion and connascence in a short design and propose a repair.
+
+20
+00:01:42.883 --> 00:01:52.047
+Fourth, compute efferent coupling, afferent coupling and instability for a graph of modules, and a simple cohesion score for one class.
+
+21
+00:01:52.047 --> 00:01:59.311
+Fifth, compare custom development, packaged software and outsourcing, and list the factors that favor each.
+
+22
+00:01:59.311 --> 00:02:08.341
+Lab four, the coupling and cohesion analyzer, is assigned this week, and the fourth objective is exactly what it asks you to program.
+
+23
+00:02:08.341 --> 00:02:12.414
+Next lecture we apply the fifth objective to Pulse in depth.
+
+24
+00:02:12.414 --> 00:02:14.568
+Everything so far was analysis.
+
+25
+00:02:14.568 --> 00:02:23.116
+Analysis describes the business: what the system must do, what it must remember, and how objects behave when events happen.
+
+26
+00:02:23.116 --> 00:02:31.595
+It deliberately says nothing about technology, because a screen layout should not distort your understanding of a booking.
+
+27
+00:02:31.595 --> 00:02:34.444
+Design is where technology comes back in.
+
+28
+00:02:34.444 --> 00:02:36.181
+Where will the data live?
+
+29
+00:02:36.181 --> 00:02:42.575
+What will the screens look like, and which classes sit behind them to handle a button press?
+
+30
+00:02:42.575 --> 00:02:46.258
+On what computers and networks will the software run?
+
+31
+00:02:46.258 --> 00:02:48.760
+Which parts will we write ourselves?
+
+32
+00:02:48.760 --> 00:02:51.540
+Design does not start from a blank page.
+
+33
+00:02:51.540 --> 00:02:54.320
+It evolves the models you already built.
+
+34
+00:02:54.320 --> 00:03:02.728
+Analysis classes become problem domain classes, then gain companions: a screen class, a storage class, a messaging class.
+
+35
+00:03:02.728 --> 00:03:09.887
+And the use cases never stop mattering, because they remain the test of whether the design is complete.
+
+36
+00:03:09.887 --> 00:03:15.724
+Before we evolve anything, though, we have to make sure the starting point is sound.
+
+37
+00:03:15.724 --> 00:03:17.911
+Why draw design models at all?
+
+38
+00:03:17.911 --> 00:03:19.806
+The honest answer is risk.
+
+39
+00:03:19.806 --> 00:03:34.383
+A design model exists to raise the odds that the finished system does what the requirements say, at a price the organization can afford, and in a shape that people can still change two years from now.
+
+40
+00:03:34.383 --> 00:03:37.445
+The third part is the one students forget.
+
+41
+00:03:37.445 --> 00:03:43.932
+A system that works on launch day and cannot be modified is a failure that arrives later.
+
+42
+00:03:43.932 --> 00:03:48.669
+The sponsor at Pulse Fitness does not just want bookings to work.
+
+43
+00:03:48.669 --> 00:03:53.407
+She wants the fifth studio, Northside, to open without a rebuild.
+
+44
+00:03:53.407 --> 00:04:08.276
+That is a maintainability requirement hiding inside a business plan, and coupling, cohesion and connascence are ways of measuring whether a design will bend or break when something like Northside arrives.
+
+45
+00:04:08.276 --> 00:04:11.088
+The first verification idea is fidelity.
+
+46
+00:04:11.088 --> 00:04:14.884
+Fidelity asks whether your models tell the same story.
+
+47
+00:04:14.884 --> 00:04:27.678
+Over the last three weeks you drew a use case model, a class model, an activity diagram, a sequence diagram and a state machine, at different times and sometimes by different people.
+
+48
+00:04:27.678 --> 00:04:31.756
+Each is a different camera angle on the same requirements.
+
+49
+00:04:31.756 --> 00:04:36.887
+Fidelity means taking one requirement and walking it through every model.
+
+50
+00:04:36.887 --> 00:04:38.856
+Take the waitlist promotion.
+
+51
+00:04:38.856 --> 00:04:45.112
+The use case says that when a seat opens, the first member in line is moved to Confirmed.
+
+52
+00:04:45.112 --> 00:04:47.643
+Does the activity diagram show that?
+
+53
+00:04:47.643 --> 00:04:53.197
+Does a sequence diagram show who notices the opening and who tells the booking?
+
+54
+00:04:53.197 --> 00:04:59.734
+Does the Booking state machine have a Waitlisted to Confirmed transition fired by spotOpened?
+
+55
+00:04:59.734 --> 00:05:04.233
+Does the class model have somewhere for the queue order to live?
+
+56
+00:05:04.233 --> 00:05:13.864
+If one model says spot freed, another says seat released, and the state machine says spotOpened, nothing proves they mean the same event.
+
+57
+00:05:13.864 --> 00:05:17.379
+Fidelity says: one name for one thing, everywhere.
+
+58
+00:05:17.379 --> 00:05:20.670
+Balancing is the structured cousin of fidelity.
+
+59
+00:05:20.670 --> 00:05:27.041
+Instead of following one requirement, you check that different kinds of model stay in step.
+
+60
+00:05:27.041 --> 00:05:29.211
+Here are five practical checks.
+
+61
+00:05:29.211 --> 00:05:36.983
+First, use case to activity or sequence: does every step the system performs show up as an action or a message?
+
+62
+00:05:36.983 --> 00:05:47.555
+Second, sequence to class: does every message land on an operation of the receiving class, and is every lifeline an instance of a class you have drawn?
+
+63
+00:05:47.555 --> 00:05:54.346
+A message called holdSeat sent to ClassSession is a defect if ClassSession has no such operation.
+
+64
+00:05:54.346 --> 00:06:01.907
+Third, state machine to class: does each event that changes a state correspond to an operation or a message?
+
+65
+00:06:01.907 --> 00:06:10.169
+Fourth, class to behavior: is every class and operation used by some behavior, and does every needed fact have a home?
+
+66
+00:06:10.169 --> 00:06:13.670
+Fifth, vocabulary: are names identical everywhere?
+
+67
+00:06:13.670 --> 00:06:21.931
+Do all of this before design adds detail, because every extra diagram multiplies the places an inconsistency can hide.
+
+68
+00:06:21.931 --> 00:06:27.033
+Let us run a small audit, and I will start the Pulse Fitness whiteboard.
+
+69
+00:06:27.033 --> 00:06:36.884
+We take the Book a Class flow and lay the use case steps beside the draft activity diagram, the draft sequence diagram and the class model.
+
+70
+00:06:36.884 --> 00:06:39.435
+Row one, the member selects a class.
+
+71
+00:06:39.435 --> 00:06:46.167
+The sequence has requestBooking going to BookingService, and BookingService has that operation.
+
+72
+00:06:46.167 --> 00:06:46.947
+Consistent.
+
+73
+00:06:46.947 --> 00:06:50.774
+Row two, the system verifies the membership is active.
+
+74
+00:06:50.774 --> 00:06:54.742
+The activity diagram has a verify action and a decision.
+
+75
+00:06:54.742 --> 00:06:59.207
+The sequence has a message that BookingService sends to itself.
+
+76
+00:06:59.207 --> 00:07:10.900
+But when we look at the class model, Membership can activate, freeze, cancel and renew, and it has no operation that answers the question, is this membership active?
+
+77
+00:07:10.900 --> 00:07:12.175
+Nobody can answer.
+
+78
+00:07:12.175 --> 00:07:13.167
+That is a gap.
+
+79
+00:07:13.167 --> 00:07:22.380
+Rows three, four and five, creating the booking, checking capacity and waitlisting, match the Booking state machine, so they pass.
+
+80
+00:07:22.380 --> 00:07:25.285
+Row six, the system sends a confirmation.
+
+81
+00:07:25.285 --> 00:07:30.529
+The activity diagram has the action and the sequence has a notify message.
+
+82
+00:07:30.529 --> 00:07:33.931
+But no class in the eleven class model sends it.
+
+83
+00:07:33.931 --> 00:07:36.346
+Two gaps, two different repairs.
+
+84
+00:07:36.346 --> 00:07:46.460
+For the membership gap, add an operation, isActive, to Membership, and turn that self message into a message to a Membership lifeline.
+
+85
+00:07:46.460 --> 00:07:47.592
+Notice a bonus.
+
+86
+00:07:47.592 --> 00:07:58.763
+Two use cases need that check, Book a Class and Schedule a Personal Training Session, which is why it was an include relationship back in week five.
+
+87
+00:07:58.763 --> 00:08:00.650
+Now it has a single home.
+
+88
+00:08:00.650 --> 00:08:03.065
+The notification gap is subtler.
+
+89
+00:08:03.065 --> 00:08:08.877
+Your first instinct might be to add a Notification class to the domain model.
+
+90
+00:08:08.877 --> 00:08:12.953
+But think about what sending a confirmation really is.
+
+91
+00:08:12.953 --> 00:08:14.915
+It is a technical service.
+
+92
+00:08:14.915 --> 00:08:23.972
+Whether the message goes out by email or by push is a decision about the environment, not a fact about the gym business.
+
+93
+00:08:23.972 --> 00:08:26.992
+So the repair is not a new domain class.
+
+94
+00:08:26.992 --> 00:08:32.879
+It is a design class, a NotificationGateway, which will live in a later layer.
+
+95
+00:08:32.879 --> 00:08:39.068
+The lesson is that a verification gap does not always mean the analysis was wrong.
+
+96
+00:08:39.068 --> 00:08:44.276
+Sometimes it is the first sign that design is about to add something.
+
+97
+00:08:44.276 --> 00:08:45.100
+Quick recap.
+
+98
+00:08:45.100 --> 00:08:49.360
+Design evolves your analysis models; it does not replace them.
+
+99
+00:08:49.360 --> 00:08:53.964
+Fidelity checks that the models tell one story with one vocabulary.
+
+100
+00:08:53.964 --> 00:09:00.148
+Balancing checks that structure and behavior match, message by message and event by event.
+
+101
+00:09:00.148 --> 00:09:02.897
+And you do it before design adds detail.
+
+102
+00:09:02.897 --> 00:09:08.107
+Now we reshape the models, and the first move has a name, factoring.
+
+103
+00:09:08.107 --> 00:09:13.548
+Factoring means taking part of a model and giving it a unit of its own.
+
+104
+00:09:13.548 --> 00:09:17.303
+The part you lift out can be a class or a method.
+
+105
+00:09:17.303 --> 00:09:19.295
+The trigger is repetition.
+
+106
+00:09:19.295 --> 00:09:27.418
+You are reviewing a set of classes and notice that they carry the same attributes and the same operations.
+
+107
+00:09:27.418 --> 00:09:33.931
+That repetition is a message from the model: the shared part wants a name and a home.
+
+108
+00:09:33.931 --> 00:09:41.670
+Or you notice that three operations contain the same four steps, and those steps want to be a method.
+
+109
+00:09:41.670 --> 00:09:46.115
+You have already done this once at the requirements level.
+
+110
+00:09:46.115 --> 00:09:59.065
+In week five, Verify Active Membership appeared inside both Book a Class and Schedule a Personal Training Session, so you pulled it out and connected it with an include.
+
+111
+00:09:59.065 --> 00:10:00.521
+That was factoring.
+
+112
+00:10:00.521 --> 00:10:07.188
+In design the same instinct produces a single isActive operation that both callers use.
+
+113
+00:10:07.188 --> 00:10:11.172
+One definition, one place to fix, one thing to test.
+
+114
+00:10:11.172 --> 00:10:14.884
+Here is factoring in the Pulse Fitness class model.
+
+115
+00:10:14.884 --> 00:10:25.583
+On the left, Instructor and PersonalTrainer each carry the same four facts: a staff identifier, a name, contact information and an employment type.
+
+116
+00:10:25.583 --> 00:10:34.753
+Each then adds one fact of its own, certifications for instructors, an hourly rate for trainers, and one operation of its own.
+
+117
+00:10:34.753 --> 00:10:48.145
+On the right, the four shared attributes have been factored into a StaffMember class, and the two original classes point to it with hollow triangle arrows and keep only what is theirs.
+
+118
+00:10:48.145 --> 00:10:49.527
+Why is this better?
+
+119
+00:10:49.527 --> 00:10:54.913
+Imagine the owner decides contact information needs a second phone number.
+
+120
+00:10:54.913 --> 00:11:07.359
+On the left you must remember to change two classes, and if you fix one and forget the other, they drift apart, and a report that works for trainers fails for instructors.
+
+121
+00:11:07.359 --> 00:11:10.706
+On the right there is one change in one place.
+
+122
+00:11:10.706 --> 00:11:16.966
+That is the practical payoff of factoring: fewer places for the same fact to be wrong.
+
+123
+00:11:16.966 --> 00:11:22.619
+Two ideas travel with factoring, and they are two directions of the same move.
+
+124
+00:11:22.619 --> 00:11:24.069
+Abstraction goes up.
+
+125
+00:11:24.069 --> 00:11:30.592
+You look at several specific things, notice they share a nature, and name the higher idea.
+
+126
+00:11:30.592 --> 00:11:33.201
+The textbook example is an employee.
+
+127
+00:11:33.201 --> 00:11:42.986
+Look at a secretary, an accountant, and a few other jobs, and you realize each is a kind of employee, so you abstract the general idea.
+
+128
+00:11:42.986 --> 00:11:44.508
+Refinement goes down.
+
+129
+00:11:44.508 --> 00:11:49.291
+You start with the general idea and ask what specific kinds exist.
+
+130
+00:11:49.291 --> 00:11:54.655
+You hold the concept employee and refine it into secretary and accountant.
+
+131
+00:11:54.655 --> 00:11:59.076
+Which direction you travel depends only on where you started.
+
+132
+00:11:59.076 --> 00:12:08.209
+In the Pulse model, if you began with Instructor and PersonalTrainer and noticed the shared facts, you abstracted StaffMember.
+
+133
+00:12:08.209 --> 00:12:15.529
+If you began with StaffMember and asked what kinds of staff the gym has, you refined it into the two.
+
+134
+00:12:15.529 --> 00:12:18.356
+Same finished diagram, different route.
+
+135
+00:12:18.356 --> 00:12:25.241
+Good analysts do both all the time, and it is one reason a class model improves with each pass.
+
+136
+00:12:25.241 --> 00:12:29.173
+Two cautions before you factor everything in sight.
+
+137
+00:12:29.173 --> 00:12:31.562
+First, the triangle is a claim.
+
+138
+00:12:31.562 --> 00:12:39.656
+It says every instructor really is a staff member, and could be used anywhere a staff member is expected.
+
+139
+00:12:39.656 --> 00:12:44.435
+That is the is-a and substitutability test from lecture six B.
+
+140
+00:12:44.435 --> 00:12:48.289
+Two classes sharing attribute names is not enough.
+
+141
+00:12:48.289 --> 00:13:00.392
+A MaintenanceRecord and an Equipment item might both have a name and a date, but a record is not a kind of treadmill, and no triangle can honestly join them.
+
+142
+00:13:00.392 --> 00:13:02.704
+Second, factoring has a price.
+
+143
+00:13:02.704 --> 00:13:11.106
+Every piece you extract adds a name for people to learn and a hop for them to follow when they read the code.
+
+144
+00:13:11.106 --> 00:13:20.665
+A design with dozens of tiny classes and layers of indirection can be as hard to maintain as one with giant tangled classes.
+
+145
+00:13:20.665 --> 00:13:22.669
+So the guidance is modest.
+
+146
+00:13:22.669 --> 00:13:28.527
+Factor when the repetition is real and the extracted piece has a clear name.
+
+147
+00:13:28.527 --> 00:13:32.690
+If you cannot name it, you have probably not found it.
+
+148
+00:13:32.690 --> 00:13:33.419
+Now scale.
+
+149
+00:13:33.419 --> 00:13:39.036
+A real system has dozens of classes, and no one holds them all in their head.
+
+150
+00:13:39.036 --> 00:13:43.851
+Design divides them, and the dividing begins with a collaboration.
+
+151
+00:13:43.851 --> 00:13:50.051
+A collaboration is the group of classes that work together to carry out one use case.
+
+152
+00:13:50.051 --> 00:13:56.179
+You can read it straight off a sequence diagram: the lifelines are the participants.
+
+153
+00:13:56.179 --> 00:14:02.233
+Book a Class has one: Member, BookingService, Membership, ClassSession and Booking.
+
+154
+00:14:02.233 --> 00:14:10.330
+Cancel a Booking has another, which overlaps the first, because a Booking and a ClassSession take part in both.
+
+155
+00:14:10.330 --> 00:14:19.084
+Now merge the collaborations of every use case, and the result is a tangle too big to understand or to hand to one team.
+
+156
+00:14:19.084 --> 00:14:22.148
+That is when you split it into partitions.
+
+157
+00:14:22.148 --> 00:14:26.160
+A partition is a group of classes that belong together.
+
+158
+00:14:26.160 --> 00:14:37.613
+In object oriented design it plays the role a subsystem played in older methods, a part of a larger system that can be described, built and tested as a unit.
+
+159
+00:14:37.613 --> 00:14:43.448
+The question partitioning answers is simple: which classes should stay together?
+
+160
+00:14:43.448 --> 00:14:44.976
+Back to the whiteboard.
+
+161
+00:14:44.976 --> 00:14:49.760
+Here is one reasonable partitioning of the eleven Pulse Fitness classes.
+
+162
+00:14:49.760 --> 00:14:58.996
+Scheduling and booking holds ClassSession, Booking and Studio, because they collaborate in Book a Class, Cancel a Booking and the waitlist.
+
+163
+00:14:58.996 --> 00:15:05.308
+Membership holds Member and Membership, the classes that answer who may book and on what terms.
+
+164
+00:15:05.308 --> 00:15:15.606
+Staff and training holds StaffMember, Instructor, PersonalTrainer and PersonalTrainingSession, which together cover who teaches and who coaches one to one.
+
+165
+00:15:15.606 --> 00:15:22.981
+Equipment holds Equipment and MaintenanceRecord, the classes behind logging an issue and the equipment reports.
+
+166
+00:15:22.981 --> 00:15:24.975
+Is this the only right answer?
+
+167
+00:15:24.975 --> 00:15:25.174
+No.
+
+168
+00:15:25.174 --> 00:15:30.822
+Studio could reasonably sit on its own, since both classes and equipment refer to it.
+
+169
+00:15:30.822 --> 00:15:32.749
+And that tells you something.
+
+170
+00:15:32.749 --> 00:15:42.981
+When one class is wanted by two partitions, either put it in the partition that uses it most or give it a partition of its own, and write down the choice.
+
+171
+00:15:42.981 --> 00:15:48.828
+Partitioning is a design decision, and design decisions deserve a sentence of reasoning.
+
+172
+00:15:48.828 --> 00:15:51.747
+How do you tell whether a boundary is good?
+
+173
+00:15:51.747 --> 00:15:53.784
+Count the lines that cross it.
+
+174
+00:15:53.784 --> 00:15:56.772
+The Pulse class model has nine associations.
+
+175
+00:15:56.772 --> 00:16:12.118
+With the four partitions I just drew, five of them stay inside a partition: Member to Membership, ClassSession to Booking, Studio to ClassSession, Equipment to MaintenanceRecord, and PersonalTrainer to PersonalTrainingSession.
+
+176
+00:16:12.118 --> 00:16:20.877
+Four cross a boundary: Member to Booking, Instructor to ClassSession, Studio to Equipment, and Member to PersonalTrainingSession.
+
+177
+00:16:20.877 --> 00:16:23.661
+Those four crossing lines are not a flaw.
+
+178
+00:16:23.661 --> 00:16:32.557
+Partitions have to talk, and each crossing line is an interface that deserves a name, a clear purpose and a short list of messages.
+
+179
+00:16:32.557 --> 00:16:35.205
+They are where design effort goes next.
+
+180
+00:16:35.205 --> 00:16:42.334
+The warning sign is different: a boundary crossed by many lines, or by many messages along a single line.
+
+181
+00:16:42.334 --> 00:16:47.767
+That suggests the cut was in the wrong place, and two partitions are really one.
+
+182
+00:16:47.767 --> 00:16:50.483
+Few, well named crossings is the target.
+
+183
+00:16:50.483 --> 00:16:50.910
+Recap.
+
+184
+00:16:50.910 --> 00:16:54.043
+Factoring lifts shared parts into one place.
+
+185
+00:16:54.043 --> 00:17:02.872
+Abstraction builds up to a general idea, refinement splits down into kinds, and the triangle is only honest for a true is-a.
+
+186
+00:17:02.872 --> 00:17:12.414
+A collaboration is the set of classes behind a use case, and partitions group them, with few well named lines crossing between groups.
+
+187
+00:17:12.414 --> 00:17:14.459
+Pause the video and try this.
+
+188
+00:17:14.459 --> 00:17:29.624
+Suppose Pulse Fitness wants to model two more kinds of staff, a FrontDeskAssociate and an EquipmentCoordinator, both with the same four staff facts, plus a shift pattern for one and an assigned studio for the other.
+
+189
+00:17:29.624 --> 00:17:33.362
+These roles are hypothetical, just for this exercise.
+
+190
+00:17:33.362 --> 00:17:41.967
+Where would you draw them, is that abstraction or refinement, and what one test would you run before drawing the triangle?
+
+191
+00:17:41.967 --> 00:17:43.448
+You have two minutes.
+
+192
+00:19:43.448 --> 00:19:45.747
+Here is the answer to the pause.
+
+193
+00:19:45.747 --> 00:19:56.597
+Both new roles hang beneath the existing StaffMember with hollow triangles, each keeping only its own attribute, a shift pattern or an assigned studio.
+
+194
+00:19:56.597 --> 00:20:04.141
+Because the general idea already existed and you were adding specific kinds under it, that is refinement.
+
+195
+00:20:04.141 --> 00:20:09.242
+And the test you run before each triangle is is-a and substitutability.
+
+196
+00:20:09.242 --> 00:20:15.636
+Is every front desk associate a staff member, usable wherever a staff member is expected?
+
+197
+00:20:15.636 --> 00:20:18.007
+If so, the triangle is justified.
+
+198
+00:20:18.007 --> 00:20:24.258
+If you copied the four shared attributes into the new classes, you undid the factoring.
+
+199
+00:20:24.258 --> 00:20:31.874
+Now let us move to the second big design move, because there is something every analysis model leaves out.
+
+200
+00:20:31.874 --> 00:20:34.604
+Analysis models describe the business.
+
+201
+00:20:34.604 --> 00:20:42.292
+They never say where the data is stored, what the screens look like, or what machines the software runs on.
+
+202
+00:20:42.292 --> 00:20:47.681
+To evolve an analysis model into a design, we have to add that environment.
+
+203
+00:20:47.681 --> 00:20:50.483
+The standard way to add it is layering.
+
+204
+00:20:50.483 --> 00:20:56.677
+A layer is one element of the architecture, holding the classes that deal with one concern.
+
+205
+00:20:56.677 --> 00:20:57.698
+There are five.
+
+206
+00:20:57.698 --> 00:21:00.012
+The first is the foundation layer.
+
+207
+00:21:00.012 --> 00:21:17.029
+These are the classes any object oriented application needs just to exist: the basic types such as integers, strings and characters, the container classes such as lists, sets, stacks and queues, and common value classes such as dates, money and time.
+
+208
+00:21:17.029 --> 00:21:25.877
+For Pulse Fitness, that is Date and DateTime for class start times, Money for tier prices, and a Queue to hold the waitlist order.
+
+209
+00:21:25.877 --> 00:21:31.050
+You rarely design these, because the language and its libraries supply them.
+
+210
+00:21:31.050 --> 00:21:33.705
+The second is the problem domain layer.
+
+211
+00:21:33.705 --> 00:21:35.951
+This is where the business lives.
+
+212
+00:21:35.951 --> 00:21:48.952
+It holds the classes that realize the functional requirements, carried over from analysis and refined during design: Member, Membership, Booking, ClassSession, Studio, Equipment and the rest.
+
+213
+00:21:48.952 --> 00:21:58.345
+When a business rule changes, say the waitlist order becomes first come, first served with Elite priority, this is the layer that changes.
+
+214
+00:21:58.345 --> 00:22:00.653
+Third, the data management layer.
+
+215
+00:22:00.653 --> 00:22:07.509
+Objects in memory vanish when the program stops, so some classes exist to store and retrieve them.
+
+216
+00:22:07.509 --> 00:22:13.945
+At Pulse Fitness these might be BookingRepository, MemberRepository and EquipmentRepository.
+
+217
+00:22:13.945 --> 00:22:19.401
+They know how to save a Booking and find all the bookings for a class session.
+
+218
+00:22:19.401 --> 00:22:26.047
+Their trigger for change is a new storage approach, for example moving to a different database.
+
+219
+00:22:26.047 --> 00:22:30.104
+Fourth, the human-computer interaction layer, written HCI.
+
+220
+00:22:30.104 --> 00:22:37.170
+This holds the classes for how people use the system: windows, buttons, text fields, lists and menus.
+
+221
+00:22:37.170 --> 00:22:42.626
+At Pulse Fitness, that is MemberApp, FrontDeskConsole and a manager dashboard.
+
+222
+00:22:42.626 --> 00:22:53.189
+They change when users want to see or do something differently, and in a gym with part time front desk staff who turn over quickly, that will be often.
+
+223
+00:22:53.189 --> 00:22:57.107
+Notice that each layer has a different reason to change.
+
+224
+00:22:57.107 --> 00:22:58.786
+That is the whole point.
+
+225
+00:22:58.786 --> 00:23:06.621
+If a redesign of the member app forces a change to how bookings are stored, your layers are not doing their job.
+
+226
+00:23:06.621 --> 00:23:09.313
+Fifth, the physical architecture layer.
+
+227
+00:23:09.313 --> 00:23:17.598
+This layer ties the software to real computers, operating systems and networks, including the links to outside services.
+
+228
+00:23:17.598 --> 00:23:28.714
+For Pulse Fitness it holds a NotificationGateway that sends email and push messages, a PaymentGatewayClient that talks to the payment provider, and a LocalCache.
+
+229
+00:23:28.714 --> 00:23:29.542
+Why a cache?
+
+230
+00:23:29.542 --> 00:23:36.308
+The case packet says Wi-Fi exists in the studios but was not built for a business critical system.
+
+231
+00:23:36.308 --> 00:23:43.627
+Picture a front desk tablet that cannot reach the server for thirty seconds while a line of members waits.
+
+232
+00:23:43.627 --> 00:23:51.911
+If the tablet holds today's roster locally, check in can continue, and the cache catches up when the connection returns.
+
+233
+00:23:51.911 --> 00:23:59.161
+That is a design answer to a physical constraint, and it belongs in this layer, not in the Booking class.
+
+234
+00:23:59.161 --> 00:24:03.579
+Notice also that the notification gap from our audit lands here.
+
+235
+00:24:03.579 --> 00:24:07.100
+The confirmation message was never a business fact.
+
+236
+00:24:07.100 --> 00:24:09.931
+It is a service the environment provides.
+
+237
+00:24:09.931 --> 00:24:13.127
+To record layers we draw a package diagram.
+
+238
+00:24:13.127 --> 00:24:19.891
+A package is drawn as a folder shape, a box with a small tab, and it groups model elements.
+
+239
+00:24:19.891 --> 00:24:25.243
+The only relationship you really need is the dependency, a dashed arrow.
+
+240
+00:24:25.243 --> 00:24:29.554
+An arrow from package A to package B means A depends on B.
+
+241
+00:24:29.554 --> 00:24:32.156
+If B changes, A may have to change.
+
+242
+00:24:32.156 --> 00:24:39.292
+On the figure you can see the five Pulse Fitness layers as packages, each listing a few classes.
+
+243
+00:24:39.292 --> 00:24:49.104
+Along the top are the three layers that deal with technology: human computer interaction, physical architecture and data management.
+
+244
+00:24:49.104 --> 00:24:54.530
+Below them, the problem domain package lists all eleven analysis classes.
+
+245
+00:24:54.530 --> 00:24:56.462
+At the bottom, foundation.
+
+246
+00:24:56.462 --> 00:25:01.145
+Each top package has a dashed arrow down to the problem domain.
+
+247
+00:25:01.145 --> 00:25:05.531
+And the problem domain has an arrow down to the foundation.
+
+248
+00:25:05.531 --> 00:25:14.897
+The diagram also says every layer depends on the foundation, and those arrows are left out only so the picture stays readable.
+
+249
+00:25:14.897 --> 00:25:20.451
+Now read the arrow directions, because they carry the central rule of layering.
+
+250
+00:25:20.451 --> 00:25:26.709
+The problem domain is the heart of the system, and the technology layers point toward it.
+
+251
+00:25:26.709 --> 00:25:29.732
+The domain does not point back out at them.
+
+252
+00:25:29.732 --> 00:25:31.209
+Imagine the opposite.
+
+253
+00:25:31.209 --> 00:25:35.217
+Suppose your Booking class contained database query code.
+
+254
+00:25:35.217 --> 00:25:45.904
+Then when Pulse Fitness moves to a different database, the change reaches into the business rules, and a bug in the storage code can break the waitlist.
+
+255
+00:25:45.904 --> 00:26:00.951
+Keep the arrows pointing at the domain, and a new database changes only the data management package, a new app changes only human computer interaction, and a new payment provider changes only physical architecture.
+
+256
+00:26:00.951 --> 00:26:09.248
+The business rules, which change for business reasons, are protected from the parts that change for technical reasons.
+
+257
+00:26:09.248 --> 00:26:17.193
+A fair warning: many textbooks draw layers as a top to bottom stack where the domain calls a data layer below it.
+
+258
+00:26:17.193 --> 00:26:18.811
+Both pictures are used.
+
+259
+00:26:18.811 --> 00:26:26.897
+What they share is that the number and direction of dependencies are decisions, and you review them on the diagram.
+
+260
+00:26:26.897 --> 00:26:27.287
+Recap.
+
+261
+00:26:27.287 --> 00:26:36.858
+Five layers, each with its own reason to change: foundation, problem domain, data management, human computer interaction and physical architecture.
+
+262
+00:26:36.858 --> 00:26:41.350
+A package diagram shows them with dashed arrows that mean depends on.
+
+263
+00:26:41.350 --> 00:26:45.517
+And the arrows point toward the problem domain, never out of it.
+
+264
+00:26:45.517 --> 00:26:48.029
+Layers tell you where classes go.
+
+265
+00:26:48.029 --> 00:26:56.096
+Now we need ways to judge whether a design is good, and the two oldest measures are coupling and cohesion.
+
+266
+00:26:56.096 --> 00:26:57.618
+They work as a pair.
+
+267
+00:26:57.618 --> 00:26:59.977
+Coupling looks between modules.
+
+268
+00:26:59.977 --> 00:27:07.588
+It is how strongly one module depends on others, so that a change in one forces a change in another.
+
+269
+00:27:07.588 --> 00:27:08.806
+You want it low.
+
+270
+00:27:08.806 --> 00:27:11.317
+Cohesion looks inside one module.
+
+271
+00:27:11.317 --> 00:27:18.775
+It is how closely the parts of a method, class or hierarchy belong together and serve one purpose.
+
+272
+00:27:18.775 --> 00:27:20.069
+You want it high.
+
+273
+00:27:20.069 --> 00:27:22.657
+The symptoms are easy to remember.
+
+274
+00:27:22.657 --> 00:27:31.181
+When coupling is wrong, a small change breaks code far away, which is exactly what happened in our Friday story.
+
+275
+00:27:31.181 --> 00:27:40.770
+When cohesion is wrong, a class has many unrelated reasons to change, so every team that touches it collides with every other.
+
+276
+00:27:40.770 --> 00:27:48.000
+The textbook breaks each one into kinds, and we will take them in turn, starting with coupling.
+
+277
+00:27:48.000 --> 00:27:55.198
+The first kind is interaction coupling, which is about messages passing between objects and methods.
+
+278
+00:27:55.198 --> 00:28:06.644
+A classic ranking runs from tightest and worst to loosest and best, and the exact names differ a little between sources, so check your edition of the textbook.
+
+279
+00:28:06.644 --> 00:28:10.243
+At the very bottom of quality is content coupling.
+
+280
+00:28:10.243 --> 00:28:13.770
+One module reaches into the internals of another.
+
+281
+00:28:13.770 --> 00:28:26.151
+If the front desk console edits a Booking's status field directly instead of calling checkIn, that is content coupling, and the Booking can no longer protect its own rules.
+
+282
+00:28:26.151 --> 00:28:27.878
+Next is common coupling.
+
+283
+00:28:27.878 --> 00:28:36.660
+Several modules share a global data area, say one shared variable named current session that many routines read and write.
+
+284
+00:28:36.660 --> 00:28:42.347
+Now any of them can change what the others see, and no one can tell who did it.
+
+285
+00:28:42.347 --> 00:28:44.219
+Third is control coupling.
+
+286
+00:28:44.219 --> 00:28:52.497
+The caller passes a flag that decides what the callee does, like bookClass with a text argument that says waitlist.
+
+287
+00:28:52.497 --> 00:28:57.103
+The caller now needs to know how the callee is organized inside.
+
+288
+00:28:57.103 --> 00:28:59.010
+Fourth is stamp coupling.
+
+289
+00:28:59.010 --> 00:29:03.890
+You pass a whole structure when the receiver needs only a piece.
+
+290
+00:29:03.890 --> 00:29:14.031
+Handing an entire Member object to a routine that only needs the email address means that routine now depends on how Member is built.
+
+291
+00:29:14.031 --> 00:29:19.369
+If Member is reorganized, the reminder code breaks for no good reason.
+
+292
+00:29:19.369 --> 00:29:21.046
+Best is data coupling.
+
+293
+00:29:21.046 --> 00:29:24.325
+Only the simple values required are passed.
+
+294
+00:29:24.325 --> 00:29:29.891
+A call like bookClass with a member id and a session id is data coupling.
+
+295
+00:29:29.891 --> 00:29:36.601
+It carries exactly what the receiver needs and nothing about how anyone is built inside.
+
+296
+00:29:36.601 --> 00:29:40.185
+A related habit keeps interaction coupling low.
+
+297
+00:29:40.185 --> 00:29:46.590
+Avoid long chains such as member dot get membership dot get tier dot get price list.
+
+298
+00:29:46.590 --> 00:29:55.130
+Each link in the chain is something the caller now depends on, and a change anywhere along it breaks the caller.
+
+299
+00:29:55.130 --> 00:30:02.069
+The rule of thumb is to ask the nearest object for what you need and let it do the walking.
+
+300
+00:30:02.069 --> 00:30:09.727
+The second kind is inheritance coupling, about how tightly the classes in a hierarchy are bound to each other.
+
+301
+00:30:09.727 --> 00:30:16.690
+A subclass depends on its superclass, so a change high in the hierarchy reaches everything below it.
+
+302
+00:30:16.690 --> 00:30:22.190
+If you add a field to StaffMember, Instructor and PersonalTrainer both feel it.
+
+303
+00:30:22.190 --> 00:30:26.089
+That is expected, because they really are staff members.
+
+304
+00:30:26.089 --> 00:30:28.317
+Trouble appears in three places.
+
+305
+00:30:28.317 --> 00:30:38.481
+First, deep hierarchies, where a change at the top ripples through many levels and nobody can say what the subclasses at the bottom still inherit.
+
+306
+00:30:38.481 --> 00:30:47.741
+Second, subclasses that override inherited behavior to do something the superclass would never expect, which breaks substitutability.
+
+307
+00:30:47.741 --> 00:30:54.634
+Third, inheritance used merely to reuse some code, when the new class is not a kind of the old one.
+
+308
+00:30:54.634 --> 00:31:02.083
+When a class wants another class's code but is not a kind of it, use an association instead of inheritance.
+
+309
+00:31:02.083 --> 00:31:07.862
+Keep hierarchies shallow, and let subclasses add to the parent rather than undo it.
+
+310
+00:31:07.862 --> 00:31:12.339
+Now cohesion, which the textbook describes at three levels.
+
+311
+00:31:12.339 --> 00:31:16.816
+The first is method cohesion, which is about one operation.
+
+312
+00:31:16.816 --> 00:31:18.864
+A good method does one job.
+
+313
+00:31:18.864 --> 00:31:21.520
+It is easy to name, test and reuse.
+
+314
+00:31:21.520 --> 00:31:31.080
+Look at a method called processBooking that validates the membership, charges the card, writes the record and sends the email.
+
+315
+00:31:31.080 --> 00:31:33.736
+That is four jobs wearing one name.
+
+316
+00:31:33.736 --> 00:31:37.682
+When the payment rules change, you open this method.
+
+317
+00:31:37.682 --> 00:31:42.007
+When the email wording changes, you open the same method.
+
+318
+00:31:42.007 --> 00:31:46.711
+And you cannot test the charge without also sending the email.
+
+319
+00:31:46.711 --> 00:32:11.599
+The usual ladder for method cohesion runs from the best, where all the code serves one function, down through code grouped because it uses the same data or because the steps feed one another, to the worst, where code is grouped only because it runs at the same moment, falls in the same general category or has no reason at all.
+
+320
+00:32:11.599 --> 00:32:12.813
+Aim for the top.
+
+321
+00:32:12.813 --> 00:32:19.034
+If you cannot name a method with one verb and one noun, it probably does too much.
+
+322
+00:32:19.034 --> 00:32:27.263
+The second level is class cohesion, which asks whether the attributes and operations of one class belong together.
+
+323
+00:32:27.263 --> 00:32:33.470
+The textbook names three kinds of mixing: mixed role, mixed domain and mixed instance.
+
+324
+00:32:33.470 --> 00:32:45.668
+In plain terms, a class can carry concerns that belong to other classes' roles, it can mix unrelated subject matter, or it can be several kinds of thing lumped into one.
+
+325
+00:32:45.668 --> 00:32:54.402
+A BookingManager that confirms bookings and also formats and prints receipts is the second kind, two subjects in one box.
+
+326
+00:32:54.402 --> 00:33:04.796
+An Equipment class with a belt length for treadmills and a cadence sensor for exercise bikes, left blank for everything else, is the third kind.
+
+327
+00:33:04.796 --> 00:33:09.487
+It is really several kinds of equipment, and it wants subclasses.
+
+328
+00:33:09.487 --> 00:33:12.880
+The symptom you will see is the same each time.
+
+329
+00:33:12.880 --> 00:33:20.531
+The class has several unrelated reasons to change, and its attributes cluster into groups that never meet.
+
+330
+00:33:20.531 --> 00:33:25.655
+Hold that picture, because in a few minutes we will put a number on it.
+
+331
+00:33:25.655 --> 00:33:32.572
+The third level is generalization and specialization cohesion, which asks whether a hierarchy makes sense.
+
+332
+00:33:32.572 --> 00:33:39.357
+Every subclass should be a true kind of its superclass, and the levels should reflect real distinctions.
+
+333
+00:33:39.357 --> 00:33:48.623
+Consider a hierarchy with BasicMembership, PremiumMembership and EliteMembership as three classes that differ only in a tier name and a price.
+
+334
+00:33:48.623 --> 00:33:55.996
+That is a poor hierarchy, because a tier attribute on one Membership class does the same job with less machinery.
+
+335
+00:33:55.996 --> 00:34:01.738
+Save inheritance for kinds that differ in behavior, like Instructor and PersonalTrainer.
+
+336
+00:34:01.738 --> 00:34:04.739
+Now a note about how these ideas fit together.
+
+337
+00:34:04.739 --> 00:34:06.436
+They reinforce each other.
+
+338
+00:34:06.436 --> 00:34:15.571
+Splitting a mixed purpose class raises cohesion, and it usually lowers coupling too, because each new class needs fewer outside connections.
+
+339
+00:34:15.571 --> 00:34:18.702
+But the two measures are not goals on their own.
+
+340
+00:34:18.702 --> 00:34:25.945
+Merge everything into one giant class and the coupling between classes drops to zero, while cohesion collapses.
+
+341
+00:34:25.945 --> 00:34:31.034
+You want low coupling between modules and high cohesion inside each, together.
+
+342
+00:34:31.034 --> 00:34:31.458
+Recap.
+
+343
+00:34:31.458 --> 00:34:36.757
+Coupling is how strongly modules depend on each other, and you want it low.
+
+344
+00:34:36.757 --> 00:34:43.822
+Interaction coupling runs from content down to data, and inheritance coupling follows the hierarchy.
+
+345
+00:34:43.822 --> 00:34:51.310
+Cohesion is how well things belong together inside a method, a class or a hierarchy, and you want it high.
+
+346
+00:34:51.310 --> 00:34:53.090
+Back to the Friday story.
+
+347
+00:34:53.090 --> 00:35:01.846
+Three things broke because a screen, a report and a message routine had all agreed that a particular code means Waitlisted.
+
+348
+00:35:01.846 --> 00:35:05.832
+There is a word for that kind of agreement, connascence.
+
+349
+00:35:05.832 --> 00:35:20.141
+The textbook definition, which comes from Meilir Page-Jones, is this: two components are connascent if a change to one requires a change to the other in order to preserve the correctness of the system.
+
+350
+00:35:20.141 --> 00:35:27.473
+It does not matter whether the components are two lines in one method or two services in two companies.
+
+351
+00:35:27.473 --> 00:35:34.022
+What makes the idea useful is that it lets you compare dependencies, using three properties.
+
+352
+00:35:34.022 --> 00:35:38.364
+Strength is how hard the dependency is to find and to change.
+
+353
+00:35:38.364 --> 00:35:42.635
+Locality is how close together the connected components are.
+
+354
+00:35:42.635 --> 00:35:45.696
+Degree is how many components are involved.
+
+355
+00:35:45.696 --> 00:35:53.028
+The rule of thumb that falls out is simple: stronger forms stretched across larger distances are worse.
+
+356
+00:35:53.028 --> 00:36:02.069
+A design gets healthier when you weaken a strong form, pull the connected parts closer, or shrink the number of parts involved.
+
+357
+00:36:02.069 --> 00:36:09.343
+Connascence comes in forms, and the first group is static, meaning you can find it by reading the code.
+
+358
+00:36:09.343 --> 00:36:11.814
+Connascence of name is the weakest.
+
+359
+00:36:11.814 --> 00:36:14.992
+Components agree on what something is called.
+
+360
+00:36:14.992 --> 00:36:23.395
+Everyone who calls cancelBooking breaks if you rename it, but a tool can find every caller and rename them all at once.
+
+361
+00:36:23.395 --> 00:36:32.364
+Connascence of type is agreement on the type of something, such as member ids being text in one service and numbers in another.
+
+362
+00:36:32.364 --> 00:36:37.095
+Connascence of meaning is agreement on what particular values mean.
+
+363
+00:36:37.095 --> 00:36:44.510
+The status code three meaning Waitlisted is the classic example, and it is the one that bit us on Friday.
+
+364
+00:36:44.510 --> 00:36:48.747
+Connascence of position is agreement on the order of values.
+
+365
+00:36:48.747 --> 00:36:56.444
+A bookClass call that takes six arguments of similar types in a fixed order will happily accept them swapped.
+
+366
+00:36:56.444 --> 00:37:12.828
+And connascence of algorithm means two components must use the same algorithm, for example ReportingService and BookingService both having to compute the waitlist order the same way, or the report will quietly disagree with reality.
+
+367
+00:37:12.828 --> 00:37:14.791
+The second group is dynamic.
+
+368
+00:37:14.791 --> 00:37:22.014
+These forms show up only when the program runs, which makes them harder to spot and generally stronger.
+
+369
+00:37:22.014 --> 00:37:27.765
+Connascence of execution order means operations must happen in a particular order.
+
+370
+00:37:27.765 --> 00:37:34.497
+At Pulse, checkCapacity must run before confirm, in exactly that order, or you overfill a class.
+
+371
+00:37:34.497 --> 00:37:38.845
+Connascence of timing means something depends on when it runs.
+
+372
+00:37:38.845 --> 00:37:44.174
+A payment charge must finish before the payment gateway's session times out.
+
+373
+00:37:44.174 --> 00:37:48.592
+Connascence of value means several values must change together.
+
+374
+00:37:48.592 --> 00:37:57.428
+If two modules each keep their own copy of the monthly booking limit, someone updating one copy has silently broken the other.
+
+375
+00:37:57.428 --> 00:38:03.039
+And connascence of identity means components must refer to the very same object.
+
+376
+00:38:03.039 --> 00:38:10.472
+If two modules must hold the same ClassSession object, not two equal looking copies, then a copy is a bug.
+
+377
+00:38:10.472 --> 00:38:11.804
+Notice the pattern.
+
+378
+00:38:11.804 --> 00:38:19.448
+None of these is visible in a function signature, and each can sit quiet for months before a change finds it.
+
+379
+00:38:19.448 --> 00:38:23.226
+The grid on the screen puts strength against distance.
+
+380
+00:38:23.226 --> 00:38:30.712
+Weak forms are fine at any distance, because a named, typed interface is exactly how modules ought to talk.
+
+381
+00:38:30.712 --> 00:38:36.519
+Middle strength forms are acceptable inside one class and a warning across classes.
+
+382
+00:38:36.519 --> 00:38:39.597
+Across packages or teams they are a problem.
+
+383
+00:38:39.597 --> 00:38:46.593
+Strong forms deserve containment even inside a single class, and beyond it, you should refactor now.
+
+384
+00:38:46.593 --> 00:38:49.392
+And look at what the repairs really are.
+
+385
+00:38:49.392 --> 00:38:59.536
+Replace the bare code three with a named value called Waitlisted in a shared enumeration, and connascence of meaning becomes connascence of name.
+
+386
+00:38:59.536 --> 00:39:07.092
+Replace six positional arguments with one request object whose fields have names, and position becomes name.
+
+387
+00:39:07.092 --> 00:39:14.438
+Keep one copy of the booking limit in a single place and ask for it, and connascence of value disappears.
+
+388
+00:39:14.438 --> 00:39:17.026
+None of these removes the dependency.
+
+389
+00:39:17.026 --> 00:39:21.154
+Each makes it weaker, easier to find and cheaper to change.
+
+390
+00:39:21.154 --> 00:39:27.310
+That is what good design usually means in practice: not no dependencies, but cheap ones.
+
+391
+00:39:27.310 --> 00:39:32.376
+Connascence also ties into encapsulation, hiding detail behind a boundary.
+
+392
+00:39:32.376 --> 00:39:41.413
+The practical guidance, usually credited to Page-Jones, is to keep connascence low across boundaries and let it be high inside them.
+
+393
+00:39:41.413 --> 00:39:51.545
+The textbook describes three levels of encapsulation, and I want to be careful here, because the wording of those levels circulates in garbled form.
+
+394
+00:39:51.545 --> 00:40:00.034
+My reading is that level zero is what a single line of code gives you, since one statement hides the arithmetic it performs.
+
+395
+00:40:00.034 --> 00:40:05.237
+Level one comes from gathering lines into callable routines such as methods.
+
+396
+00:40:05.237 --> 00:40:10.646
+Level two comes from bundling methods and the attributes they use into a class.
+
+397
+00:40:10.646 --> 00:40:12.425
+Treat that as provisional.
+
+398
+00:40:12.425 --> 00:40:26.871
+Verify against the textbook, Dennis, Wixom and Tegarden, before you rely on the exact wording, and do the same for the ordering of the middle and strong forms in the table, which varies a little between authors.
+
+399
+00:40:26.871 --> 00:40:32.690
+The definition of connascence, and strength, locality and degree, are on firm ground.
+
+400
+00:40:32.690 --> 00:40:36.467
+Connascence describes how each dependency behaves.
+
+401
+00:40:36.467 --> 00:40:41.906
+A simpler measure just counts them, and Lab four asks you to program it.
+
+402
+00:40:41.906 --> 00:40:50.292
+For one module, efferent coupling, written C E, counts the distinct modules it depends on, the outgoing arrows.
+
+403
+00:40:50.292 --> 00:40:57.771
+Afferent coupling, written C A, counts the distinct modules that depend on it, the incoming arrows.
+
+404
+00:40:57.771 --> 00:41:04.420
+Instability, I, equals C E divided by the sum of C A and C E, and runs from zero to one.
+
+405
+00:41:04.420 --> 00:41:14.996
+At zero, the module depends on nothing and others depend on it, so it is stable: hard to change, because many modules would feel the change.
+
+406
+00:41:14.996 --> 00:41:23.986
+At one, it depends on others and nothing depends on it, so it is unstable: easy to change, because nobody else is hurt.
+
+407
+00:41:23.986 --> 00:41:31.465
+On the figure, BookingService has three arrows out and two in, so I equals three fifths, point six.
+
+408
+00:41:31.465 --> 00:41:36.225
+MembershipService has one out and two in, so point three three.
+
+409
+00:41:36.225 --> 00:41:45.517
+A module with no links at all has a zero denominator, so its instability is undefined, and your code must handle that case.
+
+410
+00:41:45.517 --> 00:41:51.640
+Let us watch the numbers matter, using the coupling ripple widget on the lecture page.
+
+411
+00:41:51.640 --> 00:41:54.274
+It shows eight Pulse Fitness modules.
+
+412
+00:41:54.274 --> 00:42:00.397
+You pick a module and a kind of change, and the modules that must change too turn red.
+
+413
+00:42:00.397 --> 00:42:05.950
+I pick BookingRepository and make an internal change, only its implementation.
+
+414
+00:42:05.950 --> 00:42:10.863
+Nothing turns red, because every dependent uses its public interface.
+
+415
+00:42:10.863 --> 00:42:16.629
+Now I change its interface, a renamed operation, and its two dependents turn red.
+
+416
+00:42:16.629 --> 00:42:18.267
+Next, the tight preset.
+
+417
+00:42:18.267 --> 00:42:22.396
+Several modules now reach into the repository's internals.
+
+418
+00:42:22.396 --> 00:42:27.166
+The screen reads the status column and interprets the codes itself.
+
+419
+00:42:27.166 --> 00:42:34.072
+I make the same internal change as before, and this time six of the other seven modules light up.
+
+420
+00:42:34.072 --> 00:42:36.422
+The graph hardly looks different.
+
+421
+00:42:36.422 --> 00:42:38.771
+There are only a few more arrows.
+
+422
+00:42:38.771 --> 00:42:42.188
+What changed is the strength of the connascence.
+
+423
+00:42:42.188 --> 00:42:50.305
+Try the creep slider yourself, one shortcut at a time, and the button that puts an interface in front of a module.
+
+424
+00:42:50.305 --> 00:42:53.793
+These are illustrative graphs, not measured data.
+
+425
+00:42:53.793 --> 00:42:58.280
+There is a matching measure for cohesion inside a class.
+
+426
+00:42:58.280 --> 00:43:03.808
+One well known family is called lack of cohesion of methods, L C O M.
+
+427
+00:43:03.808 --> 00:43:14.464
+The simple version we use in Lab four looks at every pair of methods and asks whether the two touch at least one attribute in common.
+
+428
+00:43:14.464 --> 00:43:21.194
+Count the pairs that do, call that Q, and the pairs that share nothing, call that P.
+
+429
+00:43:21.194 --> 00:43:24.639
+Then L C O M is P minus Q, floored at zero.
+
+430
+00:43:24.639 --> 00:43:26.562
+Take our BookingManager.
+
+431
+00:43:26.562 --> 00:43:29.366
+Confirm uses status and seats left.
+
+432
+00:43:29.366 --> 00:43:32.811
+Waitlist uses status and waitlist position.
+
+433
+00:43:32.811 --> 00:43:36.817
+Email receipt uses member email and receipt total.
+
+434
+00:43:36.817 --> 00:43:40.823
+Print receipt uses receipt total and printer name.
+
+435
+00:43:40.823 --> 00:43:48.915
+Of the six pairs, confirm and waitlist share status, and the two receipt methods share receipt total.
+
+436
+00:43:48.915 --> 00:43:51.238
+The other four share nothing.
+
+437
+00:43:51.238 --> 00:43:54.683
+So Q is two, P is four, and L C O M is two.
+
+438
+00:43:54.683 --> 00:43:59.971
+The score points at the seam: split it, and each half scores zero.
+
+439
+00:43:59.971 --> 00:44:02.294
+A score only flags a suspect.
+
+440
+00:44:02.294 --> 00:44:06.621
+You still decide by asking what each class stands for.
+
+441
+00:44:06.621 --> 00:44:07.113
+Recap.
+
+442
+00:44:07.113 --> 00:44:16.304
+Connascence means a change to one component forces a change to another, judged by strength, locality and degree.
+
+443
+00:44:16.304 --> 00:44:25.332
+Static forms are visible in code, dynamic forms appear at run time, and the fix is usually to weaken the form.
+
+444
+00:44:25.332 --> 00:44:29.189
+Instability is C E over the sum of C A and C E.
+
+445
+00:44:29.189 --> 00:44:33.784
+L C O M is pairs sharing nothing minus pairs that share.
+
+446
+00:44:33.784 --> 00:44:36.000
+Lab four builds it in code.
+
+447
+00:44:36.000 --> 00:44:37.829
+Pause the video and try this.
+
+448
+00:44:37.829 --> 00:44:40.099
+Here are four Pulse Fitness modules.
+
+449
+00:44:40.099 --> 00:44:42.559
+ClassBrowser depends on BookingService.
+
+450
+00:44:42.559 --> 00:44:46.847
+ReportingService depends on BookingService and on BookingRepository.
+
+451
+00:44:46.847 --> 00:44:49.622
+BookingService depends on BookingRepository.
+
+452
+00:44:49.622 --> 00:44:58.262
+Compute C E, C A and instability for all four, then say whether any dependency points from a more stable module toward a less stable one.
+
+453
+00:44:58.262 --> 00:44:59.586
+You have two minutes.
+
+454
+00:46:59.586 --> 00:47:01.916
+Here is the answer to the pause.
+
+455
+00:47:01.916 --> 00:47:06.504
+ClassBrowser has one arrow out and none in, so instability one.
+
+456
+00:47:06.504 --> 00:47:10.218
+ReportingService has two out and none in, also one.
+
+457
+00:47:10.218 --> 00:47:15.388
+BookingService has one out and two in, so one third, point three three.
+
+458
+00:47:15.388 --> 00:47:19.101
+BookingRepository has none out and two in, so zero.
+
+459
+00:47:19.101 --> 00:47:24.854
+Every arrow runs from higher instability to lower, so the direction is healthy.
+
+460
+00:47:24.854 --> 00:47:30.024
+Now to a different kind of dependency, one outside the code altogether.
+
+461
+00:47:30.024 --> 00:47:36.504
+Before detailed design goes far, an organization decides where the system will come from.
+
+462
+00:47:36.504 --> 00:47:39.854
+Build it, buy it, or hire someone to build it.
+
+463
+00:47:39.854 --> 00:47:47.864
+The first is custom in house development: the organization writes the system from scratch with its own people.
+
+464
+00:47:47.864 --> 00:47:55.364
+You get total control, a system that fits your processes exactly, and skills that grow inside the firm.
+
+465
+00:47:55.364 --> 00:48:08.690
+You also take on all the risk, since it needs technical and business knowledge in house, long hours of effort and a capable project manager, and cost and schedule are hard to predict.
+
+466
+00:48:08.690 --> 00:48:16.825
+The second answer is packaged software, written by a vendor for many customers and bought, licensed or subscribed to.
+
+467
+00:48:16.825 --> 00:48:28.019
+Packages range from small single purpose tools and reusable components up to enterprise resource planning systems, called E R P, that cover a whole organization.
+
+468
+00:48:28.019 --> 00:48:29.757
+Two ideas come with them.
+
+469
+00:48:29.757 --> 00:48:31.635
+The first is customization.
+
+470
+00:48:31.635 --> 00:48:37.128
+Most packages let you configure parts so that certain features behave your way.
+
+471
+00:48:37.128 --> 00:48:40.326
+Changing settings the vendor provides is safe.
+
+472
+00:48:40.326 --> 00:48:52.355
+Changing the vendor's own code is risky, because every later upgrade has to be reapplied around your changes, so the more you customize, the more of the package you now own.
+
+473
+00:48:52.355 --> 00:48:54.719
+The second idea is the workaround.
+
+474
+00:48:54.719 --> 00:49:05.288
+When the package cannot do something you need, a common answer is a small program you write yourself that plugs into the package through its interfaces.
+
+475
+00:49:05.288 --> 00:49:12.032
+A workaround leaves the vendor's code alone, but you must keep it working as the package changes.
+
+476
+00:49:12.032 --> 00:49:16.552
+Packaged software trades fit for speed and a lower starting cost.
+
+477
+00:49:16.552 --> 00:49:24.436
+The third idea with packages is legacy integration, and it is often the most underestimated part of buying software.
+
+478
+00:49:24.436 --> 00:49:26.474
+A package rarely stands alone.
+
+479
+00:49:26.474 --> 00:49:34.154
+It must exchange data with the systems you already have, which means converting old data and building interfaces.
+
+480
+00:49:34.154 --> 00:49:45.436
+Pulse Fitness has three disconnected tools today: ClassSpot for booking, FitBill for membership billing, and paper for equipment, plus a payment gateway it must keep.
+
+481
+00:49:45.436 --> 00:49:55.223
+Any packaged option has to be connected to all of that, and the existing bookings must survive the switch without a member losing a reservation.
+
+482
+00:49:55.223 --> 00:49:58.146
+Notice how this looks through today's lens.
+
+483
+00:49:58.146 --> 00:50:06.777
+Every interface you build is a dependency, and every shared meaning, like a status code or a member identifier, is connascence.
+
+484
+00:50:06.777 --> 00:50:17.379
+So integration with a vendor's package is exactly the same design problem as inside your own code, with a longer distance and a counterpart you cannot edit.
+
+485
+00:50:17.379 --> 00:50:19.683
+The third answer is outsourcing.
+
+486
+00:50:19.683 --> 00:50:25.945
+You engage an outside firm or individual to create the system, and sometimes to run it.
+
+487
+00:50:25.945 --> 00:50:35.303
+It is an alternative to both of the other strategies, since the vendor might write custom software or configure a package for you.
+
+488
+00:50:35.303 --> 00:50:43.149
+Because some decisions pass to the vendor, you need clear two way communication and active vendor management.
+
+489
+00:50:43.149 --> 00:50:49.555
+Organizations outsource to cut costs, and some do it to reach skills they could not hire.
+
+490
+00:50:49.555 --> 00:50:53.155
+When you compare offers, the money has two shapes.
+
+491
+00:50:53.155 --> 00:50:57.833
+A fixed price contract sets the cost of a defined scope up front.
+
+492
+00:50:57.833 --> 00:51:05.679
+You get predictability, but changes to scope are priced as extras, and the vendor builds risk into the price.
+
+493
+00:51:05.679 --> 00:51:15.541
+A variable cost arrangement, such as time and materials or ongoing support charges, bends to changing needs, but the total is open ended.
+
+494
+00:51:15.541 --> 00:51:17.700
+Most outsourced work has both.
+
+495
+00:51:17.700 --> 00:51:28.138
+And the vendor's team sits at the greatest possible distance, so the agreement must be a weak form: a named, documented interface and a contract.
+
+496
+00:51:28.138 --> 00:51:29.377
+How do you choose?
+
+497
+00:51:29.377 --> 00:51:31.304
+No strategy wins in general.
+
+498
+00:51:31.304 --> 00:51:34.264
+These are the factors that tilt a decision.
+
+499
+00:51:34.264 --> 00:51:35.916
+How unusual is the need?
+
+500
+00:51:35.916 --> 00:51:40.046
+A unique need, a source of advantage, tilts toward building.
+
+501
+00:51:40.046 --> 00:51:49.475
+A common need that many organizations share tilts toward buying, and a need that is not central to the business tilts toward outsourcing.
+
+502
+00:51:49.475 --> 00:51:51.196
+What skills exist inside?
+
+503
+00:51:51.196 --> 00:52:00.488
+Strong business and technical skills favor building, business knowledge alone favors packages, and little of either favors outsourcing.
+
+504
+00:52:00.488 --> 00:52:02.829
+How capable is project management?
+
+505
+00:52:02.829 --> 00:52:14.254
+Building needs a proven manager and method, packages need someone who can coordinate a vendor, and outsourcing needs a senior manager who can govern a large contract.
+
+506
+00:52:14.254 --> 00:52:15.562
+And the time frame.
+
+507
+00:52:15.562 --> 00:52:21.275
+A short schedule favors a package or an outsourcer, a flexible one allows building.
+
+508
+00:52:21.275 --> 00:52:25.956
+Real decisions land in more than one column, and hybrids are common.
+
+509
+00:52:25.956 --> 00:52:35.454
+Already the case packet tells us a lot, an immovable eight month deadline, a one time budget ceiling, a payment gateway to integrate with.
+
+510
+00:52:35.454 --> 00:52:38.483
+Lecture eight B scores those facts properly.
+
+511
+00:52:38.483 --> 00:52:38.868
+Recap.
+
+512
+00:52:38.868 --> 00:52:42.400
+Custom development gives control and takes on the risk.
+
+513
+00:52:42.400 --> 00:52:49.334
+Packaged software trades fit for speed, with customization, workarounds and legacy integration as the costs.
+
+514
+00:52:49.334 --> 00:52:55.113
+Outsourcing needs vendor management, and its money comes as fixed price and variable cost.
+
+515
+00:52:55.113 --> 00:53:00.828
+You choose by how unusual the need is, the skills available, project management and time.
+
+516
+00:53:00.828 --> 00:53:09.431
+Let us put the lecture to work on one slice of Pulse Fitness, Book a Class, in the order a real team would take it.
+
+517
+00:53:09.431 --> 00:53:12.200
+Step one is the audit we already ran.
+
+518
+00:53:12.200 --> 00:53:20.953
+We laid the use case steps beside the activity diagram, the sequence diagram and the class model, and found two gaps.
+
+519
+00:53:20.953 --> 00:53:33.448
+Nobody could answer whether a membership was active, so Membership gets a query operation, isActive, and the sequence diagram sends a message to a Membership lifeline.
+
+520
+00:53:33.448 --> 00:53:42.126
+And the confirmation had no sender, so we add a design class, NotificationGateway, rather than a new business class.
+
+521
+00:53:42.126 --> 00:53:48.635
+Both gaps are closed, and every later step now builds on a model that has been checked.
+
+522
+00:53:48.635 --> 00:53:54.621
+Skip this, and you are drawing layers around a model that disagrees with itself.
+
+523
+00:53:54.621 --> 00:53:57.562
+Step two, factor and refine, is mostly done.
+
+524
+00:53:57.562 --> 00:54:06.251
+StaffMember holds what Instructor and PersonalTrainer share, and isActive sits on Membership once for both use cases that need it.
+
+525
+00:54:06.251 --> 00:54:07.721
+Step three, partition.
+
+526
+00:54:07.721 --> 00:54:16.611
+The four partitions give four crossing lines, and Member to Booking is the busiest, because Book a Class crosses it on every request.
+
+527
+00:54:16.611 --> 00:54:19.485
+We give it a short, named list of messages.
+
+528
+00:54:19.485 --> 00:54:21.156
+Step four, assign layers.
+
+529
+00:54:21.156 --> 00:54:25.968
+Booking, ClassSession, Member and Membership stay in the problem domain.
+
+530
+00:54:25.968 --> 00:54:31.783
+MemberApp, FrontDeskConsole and the manager dashboard go to human computer interaction.
+
+531
+00:54:31.783 --> 00:54:34.791
+The three repositories go to data management.
+
+532
+00:54:34.791 --> 00:54:40.673
+NotificationGateway, the payment client and the local cache go to physical architecture.
+
+533
+00:54:40.673 --> 00:54:45.820
+Then the check: does any domain class mention a screen, a table or a gateway?
+
+534
+00:54:45.820 --> 00:54:48.828
+None does, so the arrows point the right way.
+
+535
+00:54:48.828 --> 00:54:51.204
+Step five, measure the coupling.
+
+536
+00:54:51.204 --> 00:54:57.666
+This is the widget's graph, and the numbers are illustrative, made up for this lecture.
+
+537
+00:54:57.666 --> 00:55:04.573
+BookingService has C E three and C A two, so instability is three divided by five, point six.
+
+538
+00:55:04.573 --> 00:55:09.326
+MembershipService has C E one and C A two, so point three three.
+
+539
+00:55:09.326 --> 00:55:13.188
+BookingRepository has C E zero and C A two, so zero.
+
+540
+00:55:13.188 --> 00:55:19.279
+The screens and the reporting service sit at one, because nothing depends on them.
+
+541
+00:55:19.279 --> 00:55:21.061
+Now check the direction.
+
+542
+00:55:21.061 --> 00:55:28.637
+Every arrow points from higher instability to lower, from screens toward services toward repositories.
+
+543
+00:55:28.637 --> 00:55:29.825
+That is healthy.
+
+544
+00:55:29.825 --> 00:55:38.143
+A change to a screen touches nobody else, and the modules many others rely on have the fewest reasons to change.
+
+545
+00:55:38.143 --> 00:55:43.862
+If one arrow ran the other way, that is where I would start asking questions.
+
+546
+00:55:43.862 --> 00:55:46.143
+Step six, audit the connascence.
+
+547
+00:55:46.143 --> 00:55:57.194
+Suppose the draft front desk console, trying to draw its roster faster, reads the booking status column itself, and knows that code three means Waitlisted.
+
+548
+00:55:57.194 --> 00:55:59.903
+Name the form: connascence of meaning.
+
+549
+00:55:59.903 --> 00:56:02.256
+Judge it by the three properties.
+
+550
+00:56:02.256 --> 00:56:05.108
+Strength is middle, a shared convention.
+
+551
+00:56:05.108 --> 00:56:15.017
+Locality is poor, because the console is in the human computer interaction layer and the column lives in data management, two layers apart.
+
+552
+00:56:15.017 --> 00:56:19.580
+Degree grows, because a report and a notifier do the same thing.
+
+553
+00:56:19.580 --> 00:56:25.498
+A middle form at a long distance with a growing degree is a cell you refactor soon.
+
+554
+00:56:25.498 --> 00:56:27.280
+The repair has two moves.
+
+555
+00:56:27.280 --> 00:56:32.984
+Put a named value, Waitlisted, in a shared enumeration, so meaning becomes name.
+
+556
+00:56:32.984 --> 00:56:40.755
+And have the console ask for Booking objects through the booking service, so it stops reaching across layers.
+
+557
+00:56:40.755 --> 00:56:45.103
+That is the label change that would have been safe on Friday.
+
+558
+00:56:45.103 --> 00:56:46.507
+Step seven, cohesion.
+
+559
+00:56:46.507 --> 00:56:56.266
+The first draft class for bookings was BookingManager with confirm, waitlist, email receipt and print receipt, and we computed its L C O M as two.
+
+560
+00:56:56.266 --> 00:57:04.353
+The team splits it into BookingStatusHandler, with confirm and waitlist, and ReceiptSender, with the two receipt methods.
+
+561
+00:57:04.353 --> 00:57:09.299
+Each new class has one pair that shares an attribute, so each scores zero.
+
+562
+00:57:09.299 --> 00:57:11.706
+And look what else the split bought.
+
+563
+00:57:11.706 --> 00:57:24.739
+ReceiptSender is about getting a message to a person, which is a technical service, so it moves out of the business logic and into the physical architecture layer beside the notification gateway.
+
+564
+00:57:24.739 --> 00:57:29.351
+BookingStatusHandler stays in the domain with no outside connections.
+
+565
+00:57:29.351 --> 00:57:31.089
+That is the usual pattern.
+
+566
+00:57:31.089 --> 00:57:39.310
+Fix cohesion, and coupling and layering tend to improve together, because a focused class needs fewer, simpler connections.
+
+567
+00:57:39.310 --> 00:57:43.387
+Step eight is to collect the strategy facts without deciding.
+
+568
+00:57:43.387 --> 00:57:49.202
+The deadline is eight months from project start, with booking live at all four studios.
+
+569
+00:57:49.202 --> 00:57:53.613
+The one time budget ceiling is three hundred ten thousand dollars.
+
+570
+00:57:53.613 --> 00:57:57.891
+The payment gateway stays, so any option must integrate with it.
+
+571
+00:57:57.891 --> 00:58:01.567
+ClassSpot and FitBill hold data that must be converted.
+
+572
+00:58:01.567 --> 00:58:08.317
+Northside opens in about ten months, so the architecture must take a fifth studio without a redesign.
+
+573
+00:58:08.317 --> 00:58:24.491
+And the partitions give us separable units, booking, membership, staff and equipment, which raises a question the next lecture takes seriously: must the whole system come from one source, or could different pieces come from different sources?
+
+574
+00:58:24.491 --> 00:58:26.964
+Each fact already tilts the decision.
+
+575
+00:58:26.964 --> 00:58:35.586
+I am stopping here deliberately, because lecture eight B scores them with screens for hard constraints and a weighted comparison.
+
+576
+00:58:35.586 --> 00:58:37.887
+Five mistakes show up every year.
+
+577
+00:58:37.887 --> 00:58:41.304
+The first is checking each model only on its own.
+
+578
+00:58:41.304 --> 00:58:52.879
+Models can each be correct and still contradict one another, and a sequence diagram can be perfectly drawn while sending a message the class model has never heard of.
+
+579
+00:58:52.879 --> 00:58:56.157
+So walk every use case step across all of them.
+
+580
+00:58:56.157 --> 00:59:00.829
+The second is naming layers without checking dependency directions.
+
+581
+00:59:00.829 --> 00:59:11.706
+If the arrows on your package diagram run out of the problem domain toward screens or storage, the architecture is upside down, however neat the boxes look.
+
+582
+00:59:11.706 --> 00:59:19.516
+The third is confusing coupling with cohesion, or driving coupling to zero by merging everything into one class.
+
+583
+00:59:19.516 --> 00:59:25.513
+Merge everything and the dependencies between classes vanish while cohesion collapses.
+
+584
+00:59:25.513 --> 00:59:32.904
+You want low coupling between modules and high cohesion inside each, and either extreme alone is a defect.
+
+585
+00:59:32.904 --> 00:59:38.483
+When a student's design has one class that does everything, this is usually why.
+
+586
+00:59:38.483 --> 00:59:42.233
+The fourth mistake is reading instability as a grade.
+
+587
+00:59:42.233 --> 00:59:46.550
+A module at one is not bad, and a module at zero is not good.
+
+588
+00:59:46.550 --> 00:59:50.230
+Screens and reports sit at one, and that is natural.
+
+589
+00:59:50.230 --> 01:00:01.694
+The real problem is a dependency that points the wrong way, from a stable module toward an unstable one, or a strong connascence stretched across a long distance.
+
+590
+01:00:01.694 --> 01:00:10.045
+Remember too that instability counts modules, not how strong each dependency is, so read it together with connascence.
+
+591
+01:00:10.045 --> 01:00:18.891
+The fifth mistake is choosing a strategy from enthusiasm instead of factors, or believing that packaged means no design work.
+
+592
+01:00:18.891 --> 01:00:31.275
+A packaged or outsourced system still needs integration design, workaround design and a clear vendor interface, and a vendor contract is an interface you cannot easily change.
+
+593
+01:00:31.275 --> 01:00:38.069
+So choose by need, skills, project management and time, and then design for the choice you made.
+
+594
+01:00:38.069 --> 01:00:40.174
+Here is the lecture in one pass.
+
+595
+01:00:40.174 --> 01:00:43.265
+Design starts by verifying the analysis models.
+
+596
+01:00:43.265 --> 01:00:51.421
+Fidelity checks that they tell one story, and balancing checks that messages and operations, events and transitions line up.
+
+597
+01:00:51.421 --> 01:00:52.539
+Then you reshape.
+
+598
+01:00:52.539 --> 01:01:02.735
+Factoring lifts shared parts out, abstraction and refinement move up and down a hierarchy, and partitions group the classes behind collaborating use cases.
+
+599
+01:01:02.735 --> 01:01:15.626
+The five layers, foundation, problem domain, data management, human computer interaction and physical architecture, form the architecture on a package diagram whose arrows point toward the domain.
+
+600
+01:01:15.626 --> 01:01:19.836
+Coupling and cohesion judge a design between and within modules.
+
+601
+01:01:19.836 --> 01:01:24.243
+Connascence compares dependencies by strength, locality and degree.
+
+602
+01:01:24.243 --> 01:01:29.834
+Instability, C E over the sum of C A and C E, says how exposed a module is to change.
+
+603
+01:01:29.834 --> 01:01:33.517
+And a simple pair counting score flags classes to split.
+
+604
+01:01:33.517 --> 01:01:41.045
+Finally, the choice of build, buy or outsource turns on the need, the skills, project management and time.
+
+605
+01:01:41.045 --> 01:01:42.536
+You have the factors.
+
+606
+01:01:42.536 --> 01:01:47.365
+Lab four, the coupling and cohesion analyzer, is assigned this week.
+
+607
+01:01:47.365 --> 01:01:55.390
+You will code the instability and cohesion calculations we did by hand, and the week overview gives the due date.
+
+608
+01:01:55.390 --> 01:02:01.497
+In the next lecture, eight B, we apply the strategy factors to Pulse Fitness in depth.
+
+609
+01:02:01.497 --> 01:02:17.192
+We separate the hard constraints from the preferences, compare custom, packaged, outsourced and hybrid options with their trade offs, and then run a design model review workshop on a model like the ones you checked today.
+
+610
+01:02:17.192 --> 01:02:24.720
+Come with the case packet constraints in mind, especially the eight month deadline and the budget ceiling.
+
+611
+01:02:24.720 --> 01:02:26.069
+See you in eight B.

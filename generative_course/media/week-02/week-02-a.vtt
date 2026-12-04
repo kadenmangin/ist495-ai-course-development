@@ -1,0 +1,2579 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:08.082
+It's a Tuesday morning at Pulse Fitness, and Renee Okafor, the owner, has just forwarded you a press release.
+
+2
+00:00:08.082 --> 00:00:14.607
+A competing studio chain announced that its new app syncs with members' fitness watches.
+
+3
+00:00:14.607 --> 00:00:16.534
+Her note is one line long.
+
+4
+00:00:16.534 --> 00:00:18.240
+Why don't we have this?
+
+5
+00:00:18.240 --> 00:00:32.624
+Within an hour, two studio managers have replied to everyone, an instructor has asked about it at the Harbor front desk, and somebody has found a vendor brochure promising setup in an afternoon.
+
+6
+00:00:32.624 --> 00:00:42.337
+Meanwhile the ClassSpot shutdown clock is still running, with eight months left to get the new booking system live at every studio.
+
+7
+00:00:42.337 --> 00:00:47.824
+Here is a question you will be asked, in some form, for your whole career.
+
+8
+00:00:47.824 --> 00:00:49.381
+Should we adopt this?
+
+9
+00:00:49.381 --> 00:00:56.796
+A good systems analyst does not answer with a hunch, and does not just say yes to the loudest voice.
+
+10
+00:00:56.796 --> 00:01:00.429
+Today you get a set of lenses for answering well.
+
+11
+00:01:00.429 --> 00:01:15.480
+We will look at how technology and society shape each other, how new technologies spread, how an organization's own situation decides whether adoption works, and how excitement rises and falls over time.
+
+12
+00:01:15.480 --> 00:01:19.188
+Then we tackle the most practical question of all.
+
+13
+00:01:19.188 --> 00:01:21.931
+Build it, buy it, or do some of each?
+
+14
+00:01:21.931 --> 00:01:26.266
+By the end of this lecture you will be able to do five things.
+
+15
+00:01:26.266 --> 00:01:33.748
+First, explain technology and society as a two-way, socio-technical process, using a Pulse Fitness example.
+
+16
+00:01:33.748 --> 00:01:45.076
+Second, describe how an innovation spreads, using the S-curve, the adopter groups and the drivers, and read an adoption chart without claiming more than it shows.
+
+17
+00:01:45.076 --> 00:01:53.606
+Third, apply the technology, organization, environment framework, called TOE, to sort the factors in an adoption decision.
+
+18
+00:01:53.606 --> 00:02:03.396
+Fourth, place a technology on the five phases of the Gartner Hype Cycle by looking at evidence, and name a sensible response for each phase.
+
+19
+00:02:03.396 --> 00:02:12.066
+And fifth, compare building, buying and a hybrid using five decision factors, and defend a lean for a Pulse Fitness feature.
+
+20
+00:02:12.066 --> 00:02:19.198
+There are two short pauses for you to try problems, and an interactive hype cycle on the lecture page.
+
+21
+00:02:19.198 --> 00:02:22.345
+Let's start with the biggest idea of the day.
+
+22
+00:02:22.345 --> 00:02:26.938
+Start with a claim that sounds simple and has big consequences.
+
+23
+00:02:26.938 --> 00:02:29.563
+Technology is not built in a vacuum.
+
+24
+00:02:29.563 --> 00:02:38.604
+People design it at a particular time, with particular values, habits and limits, and the result carries their fingerprints.
+
+25
+00:02:38.604 --> 00:02:39.916
+Look at ClassSpot.
+
+26
+00:02:39.916 --> 00:02:49.686
+It was made as a consumer scheduling app for a class provider, so it quietly assumes one location, one provider and a simple schedule.
+
+27
+00:02:49.686 --> 00:02:53.478
+Nobody wrote that assumption on a requirements list.
+
+28
+00:02:53.478 --> 00:02:57.050
+It is simply what the designers took for granted.
+
+29
+00:02:57.050 --> 00:03:07.039
+That is why ClassSpot has no real waitlist and no way to see across studios, and why it strained the moment Pulse grew to four locations.
+
+30
+00:03:07.039 --> 00:03:11.851
+When you meet a technology, you are meeting a record of decisions.
+
+31
+00:03:11.851 --> 00:03:18.267
+Those decisions reflect the era, the values and the culture of the people who made them.
+
+32
+00:03:18.267 --> 00:03:26.069
+So whenever you evaluate a tool, ask what it assumes about the world, and whether your world still matches.
+
+33
+00:03:26.069 --> 00:03:27.655
+Now the other direction.
+
+34
+00:03:27.655 --> 00:03:31.684
+Once a technology is in use, it changes the people around it.
+
+35
+00:03:31.684 --> 00:03:39.546
+Without a waitlist, Pulse members learned to double-book, because holding two spots was the only way to protect a plan.
+
+36
+00:03:39.546 --> 00:03:46.483
+Popular classes overfilled, and the front desk fielded an estimated one hundred fifty complaints a month.
+
+37
+00:03:46.483 --> 00:03:55.600
+Instructors, meanwhile, built personal followings through the app, and those followings are now a social fact the new system must respect.
+
+38
+00:03:55.600 --> 00:03:59.431
+So society shaped ClassSpot, and ClassSpot reshaped Pulse.
+
+39
+00:03:59.431 --> 00:04:12.842
+We call this a socio-technical process, because the social parts, meaning people, roles, habits and rules, and the technical parts, meaning software and devices, are tangled together and change together.
+
+40
+00:04:12.842 --> 00:04:19.911
+The practical lesson is that you cannot swap one technical piece and expect the people to behave as before.
+
+41
+00:04:19.911 --> 00:04:27.310
+When you change the tool, you change the work, the expectations and sometimes the power relationships around it.
+
+42
+00:04:27.310 --> 00:04:29.727
+Two more ideas come with this view.
+
+43
+00:04:29.727 --> 00:04:32.143
+First, technology has a trajectory.
+
+44
+00:04:32.143 --> 00:04:35.596
+It develops in steps that depend on earlier steps.
+
+45
+00:04:35.596 --> 00:04:39.669
+Pulse did not design its three disconnected tools as a set.
+
+46
+00:04:39.669 --> 00:04:55.757
+It picked a paper binder for equipment, FitBill for billing and ClassSpot for booking, each to solve a problem at the time, and now that accidental patchwork is the starting point for the Pulse Booking and Membership System, or PBMS.
+
+47
+00:04:55.757 --> 00:04:58.380
+Yesterday's choices constrain today's.
+
+48
+00:04:58.380 --> 00:05:04.732
+Second, technology has consequences, some intended and some not, some good and some harmful.
+
+49
+00:05:04.732 --> 00:05:10.532
+A working waitlist should cut the no-show rate, which is about twelve percent today.
+
+50
+00:05:10.532 --> 00:05:15.572
+But it might also tempt members to hold spots in several classes at once.
+
+51
+00:05:15.572 --> 00:05:23.927
+And devices have effects beyond the studio, since replacing a paper binder with tablets trades one footprint for another.
+
+52
+00:05:23.927 --> 00:05:27.724
+Good analysts look for both kinds of consequence early.
+
+53
+00:05:27.724 --> 00:05:30.852
+Why should an analyst care about all this?
+
+54
+00:05:30.852 --> 00:05:33.383
+Because the loop runs through you.
+
+55
+00:05:33.383 --> 00:05:44.701
+When you decide whose needs a system will serve, which users get a voice, and which edge cases to ignore, you are helping set the direction of the loop.
+
+56
+00:05:44.701 --> 00:05:53.339
+A front-desk associate who turns over every semester is a stakeholder, and so is a member who votes with their feet.
+
+57
+00:05:53.339 --> 00:05:58.923
+A system that ignores them will fail socially even if it works technically.
+
+58
+00:05:58.923 --> 00:06:03.912
+I want you to treat this as a standing habit, not a one-time topic.
+
+59
+00:06:03.912 --> 00:06:09.274
+Ask what the technology assumes, who it changes, and who bears the cost.
+
+60
+00:06:09.274 --> 00:06:18.656
+The next lecture, two B, takes these questions much further, asking whether technology is ever neutral and who wins and loses.
+
+61
+00:06:18.656 --> 00:06:20.443
+For now, hold the frame.
+
+62
+00:06:20.443 --> 00:06:25.655
+Technology and society shape each other, over time, with consequences.
+
+63
+00:06:25.655 --> 00:06:26.443
+Quick recap.
+
+64
+00:06:26.443 --> 00:06:29.662
+Technology records the assumptions of its makers.
+
+65
+00:06:29.662 --> 00:06:35.376
+Once in use, it reshapes the people around it, which makes the process socio-technical.
+
+66
+00:06:35.376 --> 00:06:42.207
+It follows a trajectory, and it has consequences, intended and not, that analysts should look for early.
+
+67
+00:06:42.207 --> 00:06:48.077
+Technology diffusion is the study of how a new technology spreads after it first appears.
+
+68
+00:06:48.077 --> 00:06:49.660
+Notice the word spreads.
+
+69
+00:06:49.660 --> 00:06:51.638
+Diffusion is not a launch day.
+
+70
+00:06:51.638 --> 00:06:58.893
+It is a process that accumulates over time, among individuals, among organizations and across whole societies.
+
+71
+00:06:58.893 --> 00:07:01.202
+Four things matter in that process.
+
+72
+00:07:01.202 --> 00:07:05.357
+The innovation itself, meaning what it does and how it behaves.
+
+73
+00:07:05.357 --> 00:07:10.567
+The communication channels, meaning how people hear about it and talk about it.
+
+74
+00:07:10.567 --> 00:07:16.635
+The social system, meaning the community whose norms and networks shape who listens to whom.
+
+75
+00:07:16.635 --> 00:07:21.450
+And the adopters, the people or organizations deciding whether to try it.
+
+76
+00:07:21.450 --> 00:07:28.046
+Think of mobile phones, the Internet, television, cloud computing and, more recently, generative AI.
+
+77
+00:07:28.046 --> 00:07:33.190
+Each spread through different channels and social systems at different speeds.
+
+78
+00:07:33.190 --> 00:07:41.236
+For an organization, the hoped-for payoff is digital transformation, new economic opportunities and gains in productivity.
+
+79
+00:07:41.236 --> 00:07:47.172
+But hoped-for is the key phrase, and that is why we study what speeds or slows the spread.
+
+80
+00:07:47.172 --> 00:07:50.737
+What makes one technology spread faster than another?
+
+81
+00:07:50.737 --> 00:07:55.243
+Researchers point to four drivers, and they are worth knowing cold.
+
+82
+00:07:55.243 --> 00:07:56.589
+Perceived advantage.
+
+83
+00:07:56.589 --> 00:08:02.171
+Do adopters believe it beats what they use today, because it saves money or effort?
+
+84
+00:08:02.171 --> 00:08:03.113
+Compatibility.
+
+85
+00:08:03.113 --> 00:08:09.031
+Does it fit existing systems, skills and habits, or does everything else have to change?
+
+86
+00:08:09.031 --> 00:08:09.771
+Complexity.
+
+87
+00:08:09.771 --> 00:08:13.941
+The harder it is to understand and use, the slower it spreads.
+
+88
+00:08:13.941 --> 00:08:15.824
+And the influence of others.
+
+89
+00:08:15.824 --> 00:08:23.963
+When peers, competitors or a critical mass of users adopt, the next adoption becomes more likely and often more valuable.
+
+90
+00:08:23.963 --> 00:08:26.922
+Try these on a new Pulse member booking app.
+
+91
+00:08:26.922 --> 00:08:30.621
+Perceived advantage is the waitlist that finally works.
+
+92
+00:08:30.621 --> 00:08:38.692
+Compatibility is that it runs on the phone members already carry and connects to the payment gateway Pulse already uses.
+
+93
+00:08:38.692 --> 00:08:43.669
+Complexity matters for front-desk associates who turn over every semester.
+
+94
+00:08:43.669 --> 00:08:49.655
+And influence appears when members book classes with friends, which pulls the friends in.
+
+95
+00:08:49.655 --> 00:08:55.274
+Plot the cumulative number of adopters against time and you usually get an S.
+
+96
+00:08:55.274 --> 00:09:04.614
+The start is slow, because only a few venturesome people will try something unproven, and the risk of being wrong falls on them.
+
+97
+00:09:04.614 --> 00:09:11.910
+Then the middle is steep, because the technology has proved itself, and people copy their neighbors.
+
+98
+00:09:11.910 --> 00:09:18.332
+Finally the curve flattens, because most of the people who will ever adopt have adopted.
+
+99
+00:09:18.332 --> 00:09:20.667
+We call that ceiling saturation.
+
+100
+00:09:20.667 --> 00:09:23.585
+Notice that the word cumulative matters.
+
+101
+00:09:23.585 --> 00:09:29.496
+Each point on this curve is the total so far, not the number adopting this month.
+
+102
+00:09:29.496 --> 00:09:31.320
+So the curve cannot fall.
+
+103
+00:09:31.320 --> 00:09:39.492
+A flat stretch at the top means the pool of remaining non-adopters is small, not that the technology is failing.
+
+104
+00:09:39.492 --> 00:09:47.227
+And the steepest part of the curve, the middle, is where the number of new adopters per period is highest.
+
+105
+00:09:47.227 --> 00:09:55.034
+If you remember only one thing about the S-curve, remember that fast growth and flattening are both normal.
+
+106
+00:09:55.034 --> 00:09:59.755
+Researchers also split adopters into five groups by when they adopt.
+
+107
+00:09:59.755 --> 00:10:02.879
+Innovators go first, hungry for anything new.
+
+108
+00:10:02.879 --> 00:10:08.155
+Early adopters follow, and they are respected enough that others watch them.
+
+109
+00:10:08.155 --> 00:10:11.626
+The early majority wait until something is proven.
+
+110
+00:10:11.626 --> 00:10:15.027
+The late majority wait until most people have it.
+
+111
+00:10:15.027 --> 00:10:20.025
+And laggards adopt last, often because they see little reason to change.
+
+112
+00:10:20.025 --> 00:10:22.177
+Put that on a Pulse member app.
+
+113
+00:10:22.177 --> 00:10:26.481
+Innovators are the few members who already book on three apps.
+
+114
+00:10:26.481 --> 00:10:30.855
+Early adopters are the regulars who tell their class neighbors.
+
+115
+00:10:30.855 --> 00:10:34.534
+The early majority sign up once friends say it works.
+
+116
+00:10:34.534 --> 00:10:39.116
+The late majority sign up when the front desk starts nudging them.
+
+117
+00:10:39.116 --> 00:10:41.198
+Laggards still prefer to call.
+
+118
+00:10:41.198 --> 00:10:47.238
+These labels describe timing, not intelligence, and each group needs different support.
+
+119
+00:10:47.238 --> 00:10:58.345
+Your launch plan should include a front-desk script for the late majority and an easy phone path for laggards, instead of treating everyone as an early adopter.
+
+120
+00:10:58.345 --> 00:11:01.346
+Adoption evidence usually arrives as charts.
+
+121
+00:11:01.346 --> 00:11:03.596
+Market share for cloud computing.
+
+122
+00:11:03.596 --> 00:11:14.439
+A survey of which technology categories organizations are investing in, such as network, security, digital workplace, IT automation, and computing and storage.
+
+123
+00:11:14.439 --> 00:11:17.986
+Treat every chart as a claim and ask five questions.
+
+124
+00:11:17.986 --> 00:11:19.145
+What is measured?
+
+125
+00:11:19.145 --> 00:11:24.123
+Share using, share planning to use, and money spent are different things.
+
+126
+00:11:24.123 --> 00:11:25.828
+Who is in the population?
+
+127
+00:11:25.828 --> 00:11:31.489
+A survey of large enterprises tells you little about a four-studio fitness company.
+
+128
+00:11:31.489 --> 00:11:33.126
+Is the curve cumulative?
+
+129
+00:11:33.126 --> 00:11:35.444
+If so, flat does not mean failing.
+
+130
+00:11:35.444 --> 00:11:36.535
+Who produced it?
+
+131
+00:11:36.535 --> 00:11:41.241
+Vendors and consultancies publish adoption charts as part of selling.
+
+132
+00:11:41.241 --> 00:11:42.605
+And what is missing?
+
+133
+00:11:42.605 --> 00:11:50.380
+A chart of technologies everyone has heard of quietly leaves out the ones that faded before anyone drew the curve.
+
+134
+00:11:50.380 --> 00:11:54.062
+In this lecture I will not quote adoption percentages.
+
+135
+00:11:54.062 --> 00:11:59.586
+A number without its source, its population and its date is worse than no number.
+
+136
+00:11:59.586 --> 00:12:03.797
+Cloud computing is a good example of why the questions matter.
+
+137
+00:12:03.797 --> 00:12:06.854
+Organizations rarely move everything at once.
+
+138
+00:12:06.854 --> 00:12:15.208
+They move particular workloads at different times, perhaps email first, then reporting, and later something more sensitive.
+
+139
+00:12:15.208 --> 00:12:22.137
+A single share adopted line adds all of that into one smooth curve and hides the variation underneath.
+
+140
+00:12:22.137 --> 00:12:27.978
+For Pulse, that means a question like "is cloud adoption high?" is the wrong question.
+
+141
+00:12:27.978 --> 00:12:41.087
+The useful question is whether tools like the ones Pulse needs, booking, check-in and equipment records, are commonly run that way by organizations of Pulse's size, and whether they work there.
+
+142
+00:12:41.087 --> 00:12:45.162
+Charts are starting points for those questions, not answers.
+
+143
+00:12:45.162 --> 00:12:50.257
+And keep this idea in your pocket, because the next two lenses build on it.
+
+144
+00:12:50.257 --> 00:12:58.068
+Diffusion tells you how a technology spreads in general, but it cannot tell you whether your organization is ready.
+
+145
+00:12:58.068 --> 00:13:02.483
+For that, we need a framework that looks inside the organization.
+
+146
+00:13:02.483 --> 00:13:02.863
+Recap.
+
+147
+00:13:02.863 --> 00:13:05.908
+Diffusion is how a technology spreads over time.
+
+148
+00:13:05.908 --> 00:13:11.236
+Perceived advantage, compatibility, complexity and the influence of others drive it.
+
+149
+00:13:11.236 --> 00:13:14.280
+Adoption follows an S-curve through five groups.
+
+150
+00:13:14.280 --> 00:13:19.862
+And any adoption chart deserves questions about what is measured, for whom, and by whom.
+
+151
+00:13:19.862 --> 00:13:24.206
+Diffusion describes how technologies spread through a population.
+
+152
+00:13:24.206 --> 00:13:30.888
+But two organizations facing the same technology can make opposite decisions, and both can be right.
+
+153
+00:13:30.888 --> 00:13:42.850
+To explain that, Tornatzky and Fleischer, in their nineteen ninety book on the processes of technological innovation, proposed the technology, organization, environment framework.
+
+154
+00:13:42.850 --> 00:13:44.053
+Everyone says TOE.
+
+155
+00:13:44.053 --> 00:13:46.659
+The key point is the level of analysis.
+
+156
+00:13:46.659 --> 00:13:51.872
+Some theories, such as the Technology Acceptance Model, are about individuals.
+
+157
+00:13:51.872 --> 00:13:56.015
+They ask whether a person finds a tool useful and easy to use.
+
+158
+00:13:56.015 --> 00:13:58.889
+TOE works at the level of the organization.
+
+159
+00:13:58.889 --> 00:14:05.505
+It asks what about this firm, its situation and its surroundings makes adoption likely or unlikely.
+
+160
+00:14:05.505 --> 00:14:08.311
+The two views are complements, not rivals.
+
+161
+00:14:08.311 --> 00:14:16.464
+An organization decides to adopt, and then individuals must actually use the thing, and a good analyst keeps both in view.
+
+162
+00:14:16.464 --> 00:14:22.345
+TOE sorts the relevant factors into three contexts, and we will take them one at a time.
+
+163
+00:14:22.345 --> 00:14:24.322
+First, the technology context.
+
+164
+00:14:24.322 --> 00:14:37.045
+This covers the technologies the organization already uses, and also the technologies available around it, both current and emerging, that bear on its operations and on its ability to innovate.
+
+165
+00:14:37.045 --> 00:14:48.384
+The factors include how complex the existing infrastructure is, how compatible a new technology is with what is already there, and how mature the technologies involved are.
+
+166
+00:14:48.384 --> 00:14:53.592
+A mature technology has been tested by many users and has predictable behavior.
+
+167
+00:14:53.592 --> 00:14:56.492
+An immature one may be exciting and brittle.
+
+168
+00:14:56.492 --> 00:15:03.085
+For Pulse, the headline fact is the three disconnected tools, ClassSpot, FitBill and a paper binder.
+
+169
+00:15:03.085 --> 00:15:08.622
+Any new capability will land on a patchwork where nothing shares data automatically.
+
+170
+00:15:08.622 --> 00:15:11.391
+That makes compatibility the big question.
+
+171
+00:15:11.391 --> 00:15:16.467
+Does the new thing plug into what exists, or would it become a fourth island?
+
+172
+00:15:16.467 --> 00:15:23.586
+Technology context questions are about fit between the new technology and the technical landscape it enters.
+
+173
+00:15:23.586 --> 00:15:25.827
+Second, the organization context.
+
+174
+00:15:25.827 --> 00:15:31.668
+This is about the internal characteristics and resources that help or hinder adoption.
+
+175
+00:15:31.668 --> 00:15:32.551
+Company size.
+
+176
+00:15:32.551 --> 00:15:35.267
+Spare resources, sometimes called slack.
+
+177
+00:15:35.267 --> 00:15:37.916
+Whether senior leaders back the change.
+
+178
+00:15:37.916 --> 00:15:39.750
+How decisions are governed.
+
+179
+00:15:39.750 --> 00:15:48.375
+And absorptive capacity, which is the organization's ability to recognize the value of new knowledge, take it in, and apply it.
+
+180
+00:15:48.375 --> 00:15:58.290
+A company with lots of money can still adopt badly if nobody on staff can judge a vendor's claims, wire the tool into daily work and teach others.
+
+181
+00:15:58.290 --> 00:15:59.241
+Look at Pulse.
+
+182
+00:15:59.241 --> 00:16:01.143
+The corporate team is small.
+
+183
+00:16:01.143 --> 00:16:07.459
+Front-desk associates turn over often, mostly part-time students, so training must be simple.
+
+184
+00:16:07.459 --> 00:16:12.281
+Instructors are loyal to the brand but skeptical of corporate software.
+
+185
+00:16:12.281 --> 00:16:16.220
+On the plus side, the owner, Renee, is an engaged sponsor.
+
+186
+00:16:16.220 --> 00:16:21.517
+So support from the top is strong, while capacity to absorb change is limited.
+
+187
+00:16:21.517 --> 00:16:23.629
+Third, the environment context.
+
+188
+00:16:23.629 --> 00:16:28.126
+This is everything outside the firm that presses on its decisions.
+
+189
+00:16:28.126 --> 00:16:30.169
+The structure of the industry.
+
+190
+00:16:30.169 --> 00:16:31.873
+Regulation and standards.
+
+191
+00:16:31.873 --> 00:16:35.551
+The nature of the market and the competitive dynamics.
+
+192
+00:16:35.551 --> 00:16:40.048
+And how mature the vendor market and the supporting standards are.
+
+193
+00:16:40.048 --> 00:16:42.705
+Pulse has several environmental forces.
+
+194
+00:16:42.705 --> 00:16:51.153
+ClassSpot is discontinuing its small-business tier in eight months, which is a deadline set by someone else and cannot move.
+
+195
+00:16:51.153 --> 00:16:57.625
+The payment gateway is a fixed outside partner that the new system must work with, not replace.
+
+196
+00:16:57.625 --> 00:17:02.666
+Competing studios announce features, which creates pressure to match them.
+
+197
+00:17:02.666 --> 00:17:13.975
+And if a feature touches health-related data, such as heart rate from a watch, privacy rules may apply, and Pulse would need to check which ones before collecting it.
+
+198
+00:17:13.975 --> 00:17:23.172
+Environmental factors are easy to forget because they do not sit on your org chart, yet they often decide whether and when you can act.
+
+199
+00:17:23.172 --> 00:17:30.397
+Now put the three together, because the value of TOE is looking in all three places before you commit.
+
+200
+00:17:30.397 --> 00:17:36.631
+Take wearable sync, a hypothetical feature that links members' watches to their profile.
+
+201
+00:17:36.631 --> 00:17:40.173
+Technology says there is a patchwork to plug into.
+
+202
+00:17:40.173 --> 00:17:47.327
+Organization says a small team and a high-turnover front desk limit how much change Pulse can absorb.
+
+203
+00:17:47.327 --> 00:17:52.781
+Environment says the deadline is fixed and the data may carry privacy duties.
+
+204
+00:17:52.781 --> 00:17:58.023
+Together, that suggests caution about squeezing it into the first release.
+
+205
+00:17:58.023 --> 00:18:00.077
+Two limits are worth knowing.
+
+206
+00:18:00.077 --> 00:18:05.319
+TOE lists factors without weighting them, so you must supply the judgment.
+
+207
+00:18:05.319 --> 00:18:08.010
+And a single factor can cut both ways.
+
+208
+00:18:08.010 --> 00:18:12.402
+A large company may have more resources and also more inertia.
+
+209
+00:18:12.402 --> 00:18:20.690
+So use TOE as a structured checklist for a conversation with stakeholders, not as a formula that spits out an answer.
+
+210
+00:18:20.690 --> 00:18:21.040
+Recap.
+
+211
+00:18:21.040 --> 00:18:25.182
+TOE explains adoption at the organization level through three contexts.
+
+212
+00:18:25.182 --> 00:18:28.390
+Technology is the fit with existing and emerging tools.
+
+213
+00:18:28.390 --> 00:18:32.066
+Organization covers resources, support and absorptive capacity.
+
+214
+00:18:32.066 --> 00:18:36.324
+Environment covers industry, regulation, competition and vendor maturity.
+
+215
+00:18:36.324 --> 00:18:38.483
+Use it as a checklist, not a formula.
+
+216
+00:18:38.483 --> 00:18:40.758
+Pause the video and try this.
+
+217
+00:18:40.758 --> 00:18:49.308
+Sort four Pulse facts into the three TOE contexts, and decide which one is easiest to put in the wrong place.
+
+218
+00:18:49.308 --> 00:18:55.034
+Take two minutes, and write your sorting down before you hear the answer.
+
+219
+00:20:55.034 --> 00:20:56.494
+Here is how it sorts.
+
+220
+00:20:56.494 --> 00:21:01.011
+Fact A, ClassSpot ending its small-business tier, is environment.
+
+221
+00:21:01.011 --> 00:21:05.875
+It is a deadline set by an outside vendor that Pulse cannot negotiate.
+
+222
+00:21:05.875 --> 00:21:11.087
+Fact B, instructors being skeptical of corporate software, is organization.
+
+223
+00:21:11.087 --> 00:21:15.882
+It is an internal attitude that affects whether a new tool gets used.
+
+224
+00:21:15.882 --> 00:21:20.469
+Fact C, three tools that do not talk to each other, is technology.
+
+225
+00:21:20.469 --> 00:21:25.819
+That is the existing infrastructure and the compatibility problem it creates.
+
+226
+00:21:25.819 --> 00:21:27.557
+Fact D is the tricky one.
+
+227
+00:21:27.557 --> 00:21:33.811
+The payment gateway is an outside company, so it is tempting to file it under environment.
+
+228
+00:21:33.811 --> 00:21:41.316
+But what matters here is that the gateway publishes a usable interface, and that is a fact about technology.
+
+229
+00:21:41.316 --> 00:21:47.918
+Remember that the technology context includes external technologies, both current and emerging.
+
+230
+00:21:47.918 --> 00:21:52.921
+The company is outside, and the interface is a technology Pulse can use.
+
+231
+00:21:52.921 --> 00:21:58.759
+When a factor feels ambiguous, ask which of the three questions it actually answers.
+
+232
+00:21:58.759 --> 00:22:05.400
+Diffusion told us how technologies spread, and TOE told us how to read the organization.
+
+233
+00:22:05.400 --> 00:22:09.399
+The third lens is about the mood around a technology.
+
+234
+00:22:09.399 --> 00:22:16.795
+The Gartner Hype Cycle is a model of how expectations for a new technology tend to move over time.
+
+235
+00:22:16.795 --> 00:22:18.078
+Look at the axes.
+
+236
+00:22:18.078 --> 00:22:20.115
+Time runs along the bottom.
+
+237
+00:22:20.115 --> 00:22:23.436
+Up the side is expectations, not real value.
+
+238
+00:22:23.436 --> 00:22:26.153
+That distinction is the whole point.
+
+239
+00:22:26.153 --> 00:22:33.850
+The curve rises sharply, peaks, drops into a low point, then climbs a gentler slope to a flat plateau.
+
+240
+00:22:33.850 --> 00:22:35.510
+There are five phases.
+
+241
+00:22:35.510 --> 00:22:46.755
+The Innovation Trigger, the Peak of Inflated Expectations, the Trough of Disillusionment, the Slope of Enlightenment and the Plateau of Productivity.
+
+242
+00:22:46.755 --> 00:22:49.622
+Please spell that third one correctly.
+
+243
+00:22:49.622 --> 00:22:53.999
+It is a trough, like a low point in a wave, not a through.
+
+244
+00:22:53.999 --> 00:23:00.414
+We will take the phases one at a time, using the wearable sync idea as our test case.
+
+245
+00:23:00.414 --> 00:23:02.811
+Phase one, the Innovation Trigger.
+
+246
+00:23:02.811 --> 00:23:08.100
+A breakthrough, a public demonstration or a product launch sparks interest.
+
+247
+00:23:08.100 --> 00:23:15.645
+There is a story, but very little proof, with few working products and no solid evidence of business value.
+
+248
+00:23:15.645 --> 00:23:19.101
+At Pulse, this is the competitor's press release.
+
+249
+00:23:19.101 --> 00:23:22.274
+Phase two, the Peak of Inflated Expectations.
+
+250
+00:23:22.274 --> 00:23:26.223
+Excitement now outruns what the technology can do today.
+
+251
+00:23:26.223 --> 00:23:32.076
+Early success stories circulate, failures stay quiet, and money may chase the idea.
+
+252
+00:23:32.076 --> 00:23:44.204
+At Pulse, this is when every studio manager wants wearable sync next quarter, a board member asks why Pulse is behind, and a vendor brochure promises setup in an afternoon.
+
+253
+00:23:44.204 --> 00:23:48.083
+Notice how the evidence changes between the two phases.
+
+254
+00:23:48.083 --> 00:23:51.820
+In the trigger there is almost nothing but curiosity.
+
+255
+00:23:51.820 --> 00:24:00.000
+At the peak there is a lot of noise, but nobody can point to a studio of Pulse's size running the feature every day.
+
+256
+00:24:00.000 --> 00:24:02.980
+Phase three, the Trough of Disillusionment.
+
+257
+00:24:02.980 --> 00:24:07.276
+The original excitement fades because real results fall short.
+
+258
+00:24:07.276 --> 00:24:14.482
+Perhaps performance disappoints, adoption is slower than expected, or the financial return arrives late.
+
+259
+00:24:14.482 --> 00:24:16.907
+Weak vendors fold or change course.
+
+260
+00:24:16.907 --> 00:24:25.915
+In our scenario, a neighboring chain turned wearable sync on and found that the watch data arrived late and in mismatched formats.
+
+261
+00:24:25.915 --> 00:24:31.181
+It quietly hid the feature, and now Pulse managers say the idea never works.
+
+262
+00:24:31.181 --> 00:24:33.121
+Here is the important point.
+
+263
+00:24:33.121 --> 00:24:35.615
+The trough is a mood, not a verdict.
+
+264
+00:24:35.615 --> 00:24:42.198
+The underlying need, members wanting to see their workouts in one place, may be perfectly real.
+
+265
+00:24:42.198 --> 00:24:48.019
+What failed was the early generation of products and the over-promising around them.
+
+266
+00:24:48.019 --> 00:24:52.315
+This is why the trough can be the best time to start learning.
+
+267
+00:24:52.315 --> 00:24:58.759
+Survivors have fixed early flaws, the promises are smaller, and prices tend to be more sober.
+
+268
+00:24:58.759 --> 00:25:01.492
+Phase four, the Slope of Enlightenment.
+
+269
+00:25:01.492 --> 00:25:06.537
+Some early adopters get past the hurdles and begin to see real benefits.
+
+270
+00:25:06.537 --> 00:25:12.704
+Other organizations learn from them where the technology pays off and where it does not.
+
+271
+00:25:12.704 --> 00:25:23.566
+In our scenario, two pilot studios discover that members mostly want a simple weekly summary on their profile, and that clear consent screens matter a lot.
+
+272
+00:25:23.566 --> 00:25:27.070
+A second generation of tools addresses those gaps.
+
+273
+00:25:27.070 --> 00:25:29.873
+Phase five, the Plateau of Productivity.
+
+274
+00:25:29.873 --> 00:25:38.563
+The technology has demonstrated real benefits, the risk is much lower, and adoption rises sharply until it becomes ordinary.
+
+275
+00:25:38.563 --> 00:25:49.075
+New studios simply assume wearable sync is part of the standard setup, and buyers compare vendors on price and support, not on whether the idea works.
+
+276
+00:25:49.075 --> 00:25:52.508
+Notice how the questions change across the curve.
+
+277
+00:25:52.508 --> 00:25:53.910
+First, is this real.
+
+278
+00:25:53.910 --> 00:25:55.241
+Then, does it work.
+
+279
+00:25:55.241 --> 00:25:57.204
+Then, how do we use it well.
+
+280
+00:25:57.204 --> 00:25:59.586
+Finally, which vendor is cheapest.
+
+281
+00:25:59.586 --> 00:26:02.864
+What should an organization do in each phase?
+
+282
+00:26:02.864 --> 00:26:05.195
+At the trigger, watch and learn.
+
+283
+00:26:05.195 --> 00:26:11.169
+Read, talk to a vendor, maybe run a cheap experiment, and do not rewrite the plan.
+
+284
+00:26:11.169 --> 00:26:12.844
+At the peak, slow down.
+
+285
+00:26:12.844 --> 00:26:19.401
+Ask for evidence from organizations like yours, and keep it out of a fixed-deadline scope.
+
+286
+00:26:19.401 --> 00:26:21.878
+In the trough, look past the mood.
+
+287
+00:26:21.878 --> 00:26:25.228
+If the need is real, learn from the survivors.
+
+288
+00:26:25.228 --> 00:26:28.725
+On the slope, pilot with clear success measures.
+
+289
+00:26:28.725 --> 00:26:34.043
+At the plateau, treat it as standard and choose by fit, cost and support.
+
+290
+00:26:34.043 --> 00:26:35.791
+Now, a common confusion.
+
+291
+00:26:35.791 --> 00:26:40.964
+The hype cycle and the S-curve from earlier answer different questions.
+
+292
+00:26:40.964 --> 00:26:43.003
+The S-curve counts adopters.
+
+293
+00:26:43.003 --> 00:26:45.771
+The hype cycle describes expectations.
+
+294
+00:26:45.771 --> 00:26:56.990
+A technology can sit in the trough and still be picking up quiet, realistic adopters, because the people who adopt after the trough have more sober goals.
+
+295
+00:26:56.990 --> 00:27:00.414
+Both curves are useful, but never confuse them.
+
+296
+00:27:00.414 --> 00:27:04.344
+On the lecture page there is an interactive hype cycle.
+
+297
+00:27:04.344 --> 00:27:15.348
+In explore mode, you click a phase and see the definition, the Pulse story, and a sensible response, with the wearable-sync marker moving along the curve.
+
+298
+00:27:15.348 --> 00:27:22.422
+In place mode, you get an illustrative signal about Pulse, and you decide which phase it points to.
+
+299
+00:27:22.422 --> 00:27:25.638
+The skill is reading the phase from evidence.
+
+300
+00:27:25.638 --> 00:27:27.496
+How loud are the promises?
+
+301
+00:27:27.496 --> 00:27:29.925
+Does anyone like you run it daily?
+
+302
+00:27:29.925 --> 00:27:31.855
+What are the vendors doing?
+
+303
+00:27:31.855 --> 00:27:34.570
+Have early adopters published lessons?
+
+304
+00:27:34.570 --> 00:27:35.570
+Four cautions.
+
+305
+00:27:35.570 --> 00:27:37.357
+It is a model, not a law.
+
+306
+00:27:37.357 --> 00:27:40.286
+Not every technology completes the cycle.
+
+307
+00:27:40.286 --> 00:27:43.716
+Different technologies move at different speeds.
+
+308
+00:27:43.716 --> 00:27:51.791
+And Gartner publishes new charts regularly, so where something like generative AI sits changes from year to year.
+
+309
+00:27:51.791 --> 00:27:53.506
+Check the current chart.
+
+310
+00:27:53.506 --> 00:27:57.507
+Today, my reading of wearable sync at Pulse is the peak.
+
+311
+00:27:57.507 --> 00:28:03.724
+That argues for caution about adding it to a project with a fixed eight-month deadline.
+
+312
+00:28:03.724 --> 00:28:04.166
+Recap.
+
+313
+00:28:04.166 --> 00:28:09.400
+The hype cycle plots expectations, not value, over time in five phases.
+
+314
+00:28:09.400 --> 00:28:13.896
+The trigger, the peak, the trough, the slope and the plateau.
+
+315
+00:28:13.896 --> 00:28:16.919
+Each phase suggests a different response.
+
+316
+00:28:16.919 --> 00:28:21.931
+Read the phase from evidence, and remember it is a model, not a law.
+
+317
+00:28:21.931 --> 00:28:22.840
+Now step back.
+
+318
+00:28:22.840 --> 00:28:30.110
+Each decade changed what organizations expected technology to do, and so changed what analysts were asked to do.
+
+319
+00:28:30.110 --> 00:28:34.588
+This is a short tour, and the characterizations are broad on purpose.
+
+320
+00:28:34.588 --> 00:28:39.911
+In the nineteen fifties, the focus was efficient automation of existing processes.
+
+321
+00:28:39.911 --> 00:28:43.351
+It began in manufacturing and industrial engineering.
+
+322
+00:28:43.351 --> 00:28:49.712
+The question was how to do today's work faster and with fewer errors, not how to rethink the work.
+
+323
+00:28:49.712 --> 00:28:58.150
+In the nineteen sixties, procedural third-generation languages arrived, such as COBOL, and computers got faster and more reliable.
+
+324
+00:28:58.150 --> 00:29:03.667
+Programming became more productive, and organizations began to write larger programs.
+
+325
+00:29:03.667 --> 00:29:05.420
+Notice the pattern already.
+
+326
+00:29:05.420 --> 00:29:10.548
+First automate what you do, then make the tools for building automation better.
+
+327
+00:29:10.548 --> 00:29:13.728
+Both steps took the existing business as a given.
+
+328
+00:29:13.728 --> 00:29:18.207
+Analysts of that era mostly translated existing procedures into code.
+
+329
+00:29:18.207 --> 00:29:23.742
+In the nineteen seventies, system development began to look like an engineering discipline.
+
+330
+00:29:23.742 --> 00:29:29.703
+People started to talk about method, structure and professional practice, rather than craft alone.
+
+331
+00:29:29.703 --> 00:29:33.170
+In the nineteen eighties came a cluster of breakthroughs.
+
+332
+00:29:33.170 --> 00:29:37.245
+Fourth-generation languages let developers say more with less code.
+
+333
+00:29:37.245 --> 00:29:46.552
+Computer-aided software engineering tools, called CASE tools, started to automate parts of the analyst's own work, such as drawing and checking diagrams.
+
+334
+00:29:46.552 --> 00:29:53.486
+And object-oriented methods arrived, organizing software around things in the business, like members and bookings.
+
+335
+00:29:53.486 --> 00:29:54.581
+One accuracy note.
+
+336
+00:29:54.581 --> 00:30:00.907
+Some summaries of this era list the Unified Modeling Language here, the notation you use in this course.
+
+337
+00:30:00.907 --> 00:30:09.422
+The language itself was consolidated later, in the nineteen nineties, when several competing object-oriented notations were merged into one.
+
+338
+00:30:09.422 --> 00:30:11.429
+The ideas belong to the eighties.
+
+339
+00:30:11.429 --> 00:30:14.897
+The standard notation belongs to the decade that follows.
+
+340
+00:30:14.897 --> 00:30:18.529
+The nineteen nineties shifted the focus to integration.
+
+341
+00:30:18.529 --> 00:30:24.142
+Graphical user interface applications put friendly screens in front of business data.
+
+342
+00:30:24.142 --> 00:30:29.490
+Client-server architecture split work between users' machines and shared servers.
+
+343
+00:30:29.490 --> 00:30:32.462
+And the Internet began connecting everything.
+
+344
+00:30:32.462 --> 00:30:36.886
+The big question became how to make separate systems work together.
+
+345
+00:30:36.886 --> 00:30:44.018
+Hold that thought, because Pulse has exactly that problem today, three tools that do not talk to each other.
+
+346
+00:30:44.018 --> 00:30:48.971
+Next comes a decade that the usual summaries skip, so treat it as a bridge.
+
+347
+00:30:48.971 --> 00:30:59.339
+In the two thousands, web applications matured, and in two thousand one the Agile Manifesto appeared, which Week Four returns to when we study methodologies.
+
+348
+00:30:59.339 --> 00:31:07.461
+The bridge matters because it connects the Internet era of the nineties to the smartphones and hosted services that follow.
+
+349
+00:31:07.461 --> 00:31:12.414
+Without it, the story seems to jump from integration straight to the cloud.
+
+350
+00:31:12.414 --> 00:31:22.826
+The twenty tens were about web application development, wireless technology and smartphones, component-based applications, and application service providers.
+
+351
+00:31:22.826 --> 00:31:29.458
+An application service provider hosted software for customers who did not want to run it themselves.
+
+352
+00:31:29.458 --> 00:31:37.814
+That is the ancestor of what we now call software as a service, so if you hear that term, think of it as the grown-up version.
+
+353
+00:31:37.814 --> 00:31:39.472
+Then the twenty twenties.
+
+354
+00:31:39.472 --> 00:31:47.629
+Data platforms, generative AI, cloud computing, blockchain, the Internet of Things, machine learning and augmented reality.
+
+355
+00:31:47.629 --> 00:31:49.818
+Notice something about that list.
+
+356
+00:31:49.818 --> 00:31:58.041
+These are the technologies in the news, which means many of them sit at different places on the hype cycle at the same time.
+
+357
+00:31:58.041 --> 00:32:05.469
+Cloud is much further along the curve than blockchain or augmented reality, and generative AI is moving quickly.
+
+358
+00:32:05.469 --> 00:32:11.172
+So the history you just heard connects directly to the lens from the previous segment.
+
+359
+00:32:11.172 --> 00:32:13.518
+Two patterns are worth remembering.
+
+360
+00:32:13.518 --> 00:32:16.333
+First, the center of gravity keeps moving.
+
+361
+00:32:16.333 --> 00:32:30.676
+It starts with doing a task faster, moves to building software faster, then to engineering the process, then to modeling and tooling the work, then to connecting systems, and finally to running on shared platforms.
+
+362
+00:32:30.676 --> 00:32:35.904
+Second, and this is the comforting one, the analyst's core job did not change.
+
+363
+00:32:35.904 --> 00:32:45.220
+In every decade, the person who understands the business need before choosing the technology is the person who prevents expensive mistakes.
+
+364
+00:32:45.220 --> 00:32:46.963
+Pulse shows both patterns.
+
+365
+00:32:46.963 --> 00:32:53.799
+Its three disconnected tools are a typical product of the history, each acquired to solve one problem.
+
+366
+00:32:53.799 --> 00:33:04.053
+The PBMS project is an integration project in the nineteen nineties sense, but delivered with twenty twenties options for hosting, buying and assembling.
+
+367
+00:33:04.053 --> 00:33:08.276
+Those options bring us to the last big question of the lecture.
+
+368
+00:33:08.276 --> 00:33:08.661
+Recap.
+
+369
+00:33:08.661 --> 00:33:21.498
+Technology in organizations moved from automating tasks, to better programming, to engineering practice, to tooling and objects, to integration, to web and mobile, and now to data platforms and cloud.
+
+370
+00:33:21.498 --> 00:33:27.724
+The focus changed each decade, but the analyst's core job, understanding the need first, did not.
+
+371
+00:33:27.724 --> 00:33:29.772
+Pause the video and try this.
+
+372
+00:33:29.772 --> 00:33:37.538
+Look at five capabilities of the Pulse system and decide for each whether the need is standard or distinctive.
+
+373
+00:33:37.538 --> 00:33:42.621
+Give yourself two minutes, and write one sentence defending each choice.
+
+374
+00:35:42.621 --> 00:35:44.661
+Here is one defensible sorting.
+
+375
+00:35:44.661 --> 00:35:47.622
+Payment processing is the clearest commodity.
+
+376
+00:35:47.622 --> 00:35:56.638
+The case packet is explicit that Pulse keeps its existing payment gateway and integrates with it, rather than rebuilding card processing.
+
+377
+00:35:56.638 --> 00:36:02.364
+Waitlist booking, front-desk check-in and equipment tracking are mostly standard needs.
+
+378
+00:36:02.364 --> 00:36:09.866
+Lots of studios need a waitlist, a fast check-in and a list of broken equipment, and many products exist for them.
+
+379
+00:36:09.866 --> 00:36:14.012
+The possible distinctive parts are how Pulse runs its business.
+
+380
+00:36:14.012 --> 00:36:24.476
+Cross-studio utilization reporting for corporate, and the rules around the Elite tier's priority waitlist, might be done in a way that no product does exactly.
+
+381
+00:36:24.476 --> 00:36:27.701
+I say might, because reasonable teams can differ.
+
+382
+00:36:27.701 --> 00:36:31.123
+Some will argue that even those are standard enough.
+
+383
+00:36:31.123 --> 00:36:37.309
+What matters is the habit of separating commodity from what makes your organization different.
+
+384
+00:36:37.309 --> 00:36:43.034
+That separation is the core of the next segment, and Week Eight does the full analysis.
+
+385
+00:36:43.034 --> 00:36:47.718
+Sooner or later an adoption decision becomes an acquisition decision.
+
+386
+00:36:47.718 --> 00:36:50.501
+Where does the system actually come from?
+
+387
+00:36:50.501 --> 00:36:51.858
+There are two poles.
+
+388
+00:36:51.858 --> 00:36:56.067
+Build means custom software, written and run by your own team.
+
+389
+00:36:56.067 --> 00:37:02.990
+Buy means a packaged product or a software-as-a-service product, which you configure rather than code.
+
+390
+00:37:02.990 --> 00:37:05.705
+Between them lies hybrid, a combination.
+
+391
+00:37:05.705 --> 00:37:20.366
+A third alternative, outsourcing, where an outside firm builds the system for you, appears in the Dennis, Wixom and Tegarden textbook alongside the others, and Week Eight treats all three as a formal design strategy.
+
+392
+00:37:20.366 --> 00:37:24.167
+Today we stay with the build, buy and hybrid trade-offs.
+
+393
+00:37:24.167 --> 00:37:27.561
+The arrow under the boxes shows the basic tension.
+
+394
+00:37:27.561 --> 00:37:31.430
+Moving left gives you more control and costs more effort.
+
+395
+00:37:31.430 --> 00:37:35.299
+Moving right gives you more speed and costs some control.
+
+396
+00:37:35.299 --> 00:37:36.792
+Neither end is better.
+
+397
+00:37:36.792 --> 00:37:38.897
+They suit different situations.
+
+398
+00:37:38.897 --> 00:37:40.294
+Start with building.
+
+399
+00:37:40.294 --> 00:37:47.977
+What you gain is customization, because the system can match your processes exactly, however unusual they are.
+
+400
+00:37:47.977 --> 00:37:55.381
+And control, because you decide how it is developed, when it is deployed and how it changes in the future.
+
+401
+00:37:55.381 --> 00:37:56.848
+What you pay is real.
+
+402
+00:37:56.848 --> 00:38:05.858
+Building needs more money upfront, and the first price is rarely the last, because building tends to consume unplanned resources.
+
+403
+00:38:05.858 --> 00:38:09.141
+It usually takes longer, sometimes much longer.
+
+404
+00:38:09.141 --> 00:38:14.519
+It needs skilled people, and you need them again later to maintain the thing.
+
+405
+00:38:14.519 --> 00:38:16.475
+And delivery risk is on you.
+
+406
+00:38:16.475 --> 00:38:21.365
+If the project slips or the design is wrong, nobody else absorbs that.
+
+407
+00:38:21.365 --> 00:38:23.949
+For Pulse, an honest question arises.
+
+408
+00:38:23.949 --> 00:38:29.816
+The case packet describes a small corporate team, and no in-house development group.
+
+409
+00:38:29.816 --> 00:38:38.897
+Building would mean hiring or contracting for skills that Pulse does not have today, which bears directly on the expertise factor.
+
+410
+00:38:38.897 --> 00:38:39.662
+Now buying.
+
+411
+00:38:39.662 --> 00:38:46.277
+What you gain is speed, since a finished product can be in use much sooner than a custom build.
+
+412
+00:38:46.277 --> 00:38:52.962
+A product that has been used by many customers is more tested than something written last month.
+
+413
+00:38:52.962 --> 00:38:59.785
+The vendor provides support, and also ships upgrades, including new features and security patches.
+
+414
+00:38:59.785 --> 00:39:04.520
+What you pay is a product that may not fit your processes perfectly.
+
+415
+00:39:04.520 --> 00:39:05.982
+Ongoing license fees.
+
+416
+00:39:05.982 --> 00:39:09.742
+Dependence on a vendor whose priorities are not yours.
+
+417
+00:39:09.742 --> 00:39:14.129
+And the work of fitting the product into your existing systems.
+
+418
+00:39:14.129 --> 00:39:18.167
+Please do not believe that buying is free of hidden costs.
+
+419
+00:39:18.167 --> 00:39:23.180
+Configuration, integration, data migration and training all take effort.
+
+420
+00:39:23.180 --> 00:39:32.162
+And heavy customization of a package makes upgrades harder, because every vendor update has to be re-tested against your changes.
+
+421
+00:39:32.162 --> 00:39:36.828
+Buying shifts risk and cost around, but it never makes them vanish.
+
+422
+00:39:36.828 --> 00:39:38.802
+Five factors help you decide.
+
+423
+00:39:38.802 --> 00:39:39.687
+Take two now.
+
+424
+00:39:39.687 --> 00:39:41.184
+First, business needs.
+
+425
+00:39:41.184 --> 00:39:47.175
+Are your needs standard, the kind many organizations share, or specific and distinctive?
+
+426
+00:39:47.175 --> 00:39:53.915
+Standard needs fit packaged products better, because the vendor has built for the average customer.
+
+427
+00:39:53.915 --> 00:39:58.339
+Specific needs may justify building, because no product will fit.
+
+428
+00:39:58.339 --> 00:39:59.361
+Second, budget.
+
+429
+00:39:59.361 --> 00:40:00.790
+And here is the trap.
+
+430
+00:40:00.790 --> 00:40:03.241
+Do not look only at the first price.
+
+431
+00:40:03.241 --> 00:40:13.452
+Look at the total cost of ownership, which is the full cost over the life of the system, including upkeep, upgrades, integration, training and growth.
+
+432
+00:40:13.452 --> 00:40:17.673
+A cheap license that needs expensive workarounds is not cheap.
+
+433
+00:40:17.673 --> 00:40:21.485
+A costly build that you run for years may be reasonable.
+
+434
+00:40:21.485 --> 00:40:27.408
+Building usually asks for a bigger upfront investment and can eat unexpected resources.
+
+435
+00:40:27.408 --> 00:40:31.560
+Buying usually asks for less upfront and adds recurring fees.
+
+436
+00:40:31.560 --> 00:40:40.138
+Pulse even keeps ongoing hosting and subscription costs on a separate operating line, so that distinction matters in its case.
+
+437
+00:40:40.138 --> 00:40:41.496
+Three more factors.
+
+438
+00:40:41.496 --> 00:40:43.069
+Third, time to market.
+
+439
+00:40:43.069 --> 00:40:44.928
+How soon do you need this?
+
+440
+00:40:44.928 --> 00:40:46.715
+Buying is usually faster.
+
+441
+00:40:46.715 --> 00:40:51.004
+Building can take months, and for large systems much longer.
+
+442
+00:40:51.004 --> 00:40:55.437
+Pulse's deadline is eight months, and ClassSpot will not wait.
+
+443
+00:40:55.437 --> 00:40:57.725
+Fourth, resources and expertise.
+
+444
+00:40:57.725 --> 00:40:59.583
+What can your own team do?
+
+445
+00:40:59.583 --> 00:41:07.090
+If your developers can handle the complexity of a custom build and its maintenance, building is feasible.
+
+446
+00:41:07.090 --> 00:41:12.094
+If not, you must hire more people, which costs money and time, or buy.
+
+447
+00:41:12.094 --> 00:41:14.954
+And fifth, scalability and future needs.
+
+448
+00:41:14.954 --> 00:41:19.243
+How much will you grow, and can this solution grow with you?
+
+449
+00:41:19.243 --> 00:41:25.749
+Pulse plans a fifth studio, Northside, in about ten months, and perhaps a sixth after that.
+
+450
+00:41:25.749 --> 00:41:30.539
+A product that handles more studios by configuration is attractive.
+
+451
+00:41:30.539 --> 00:41:36.044
+But a product whose roadmap diverges from your needs can become a constraint.
+
+452
+00:41:36.044 --> 00:41:38.617
+No factor is a trump card by itself.
+
+453
+00:41:38.617 --> 00:41:42.621
+They are five questions that structure the conversation.
+
+454
+00:41:42.621 --> 00:41:47.801
+A hybrid mixes the two, and it is more common than pure build or pure buy.
+
+455
+00:41:47.801 --> 00:41:53.891
+One version buys the commodity core and builds the parts that distinguish the business.
+
+456
+00:41:53.891 --> 00:41:59.912
+Another buys a product and builds the integration that connects it to everything else.
+
+457
+00:41:59.912 --> 00:42:02.572
+Low-code tools blur the lines further.
+
+458
+00:42:02.572 --> 00:42:15.173
+They let people assemble applications with little hand-written code, so they can speed up a custom build, and many packaged products now include low-code editors for configuration.
+
+459
+00:42:15.173 --> 00:42:17.413
+A word of caution about numbers.
+
+460
+00:42:17.413 --> 00:42:29.804
+Comparisons of build and buy, including claims that low-code makes something a certain percentage faster, often come from vendors and consultancies that sell one of the options.
+
+461
+00:42:29.804 --> 00:42:37.294
+That does not make them false, but it means you should ask what was measured, in what setting, and by whom.
+
+462
+00:42:37.294 --> 00:42:43.034
+Treat the published figures as claims to test, not facts to repeat in your report.
+
+463
+00:42:43.034 --> 00:42:44.341
+The lenses connect.
+
+464
+00:42:44.341 --> 00:42:54.590
+In TOE terms, resources and expertise are part of the organization context, and the maturity of the vendor market belongs to the environment context.
+
+465
+00:42:54.590 --> 00:43:05.871
+In hype cycle terms, buying a technology at the peak means paying for promises, while a product that has reached the slope or the plateau usually carries less risk.
+
+466
+00:43:05.871 --> 00:43:08.210
+A practical rule of thumb follows.
+
+467
+00:43:08.210 --> 00:43:13.231
+Score the five factors, and then ask which single constraint is dominant.
+
+468
+00:43:13.231 --> 00:43:18.734
+If the deadline cannot move, as with ClassSpot, it may outweigh everything else.
+
+469
+00:43:18.734 --> 00:43:24.512
+If a regulation demands a particular behavior, that may be your dominant constraint.
+
+470
+00:43:24.512 --> 00:43:30.221
+The scores start the conversation, and the dominant constraint helps you finish it.
+
+471
+00:43:30.221 --> 00:43:35.586
+Now let's see all of these lenses working together on one real Pulse question.
+
+472
+00:43:35.586 --> 00:43:35.971
+Recap.
+
+473
+00:43:35.971 --> 00:43:40.134
+Building gives control and customization at higher cost and risk.
+
+474
+00:43:40.134 --> 00:43:44.106
+Buying gives speed and support with fit gaps and hidden costs.
+
+475
+00:43:44.106 --> 00:43:50.897
+Five factors structure the choice, hybrids mix both approaches, and the dominant constraint often decides.
+
+476
+00:43:50.897 --> 00:43:53.652
+Time to use every lens on one request.
+
+477
+00:43:53.652 --> 00:44:06.051
+Suppose Renee forwards the competitor's announcement and asks whether the Pulse system should let members link a wearable watch so their workouts show up in their profile.
+
+478
+00:44:06.051 --> 00:44:11.925
+First, a scope check, which is what a careful analyst does before anything fancy.
+
+479
+00:44:11.925 --> 00:44:15.333
+This request is my assumption for the exercise.
+
+480
+00:44:15.333 --> 00:44:17.435
+It is not in the case packet.
+
+481
+00:44:17.435 --> 00:44:23.381
+And the packet's out-of-scope list names nutrition and wellness tracking features.
+
+482
+00:44:23.381 --> 00:44:27.007
+So wearable sync is not just a technical question.
+
+483
+00:44:27.007 --> 00:44:37.956
+Adding it would be a scope change, which should be a conscious decision by the sponsor and not something that slips in because a brochure sounded good.
+
+484
+00:44:37.956 --> 00:44:46.222
+That alone slows us down, and it is a good example of how the analyst's job begins before the technology question.
+
+485
+00:44:46.222 --> 00:44:52.966
+Now let's build the case on the whiteboard, one lens at a time, starting with the hype cycle.
+
+486
+00:44:52.966 --> 00:44:54.915
+Lens one, the hype cycle.
+
+487
+00:44:54.915 --> 00:44:56.552
+What is the evidence?
+
+488
+00:44:56.552 --> 00:44:59.904
+Every studio manager wants it next quarter.
+
+489
+00:44:59.904 --> 00:45:03.724
+A vendor brochure promises setup in an afternoon.
+
+490
+00:45:03.724 --> 00:45:10.039
+And nobody, so far, has shown us a studio of Pulse's size that runs it every day.
+
+491
+00:45:10.039 --> 00:45:15.886
+Loud promises and thin evidence point to the Peak of Inflated Expectations.
+
+492
+00:45:15.886 --> 00:45:18.849
+Notice what I did not use as evidence.
+
+493
+00:45:18.849 --> 00:45:23.370
+I did not use how new the idea is, or how I feel about it.
+
+494
+00:45:23.370 --> 00:45:25.397
+I used observable signals.
+
+495
+00:45:25.397 --> 00:45:27.112
+Now, a fair challenge.
+
+496
+00:45:27.112 --> 00:45:28.438
+Could I be wrong?
+
+497
+00:45:28.438 --> 00:45:29.217
+Of course.
+
+498
+00:45:29.217 --> 00:45:34.597
+Maybe a pilot somewhere has already produced lessons I have not seen.
+
+499
+00:45:34.597 --> 00:45:37.247
+So the reading comes with a to-do.
+
+500
+00:45:37.247 --> 00:45:43.718
+Find out whether any organization like ours runs this daily, and what they learned.
+
+501
+00:45:43.718 --> 00:45:52.606
+At the peak, the recommended response is to slow down, ask for evidence and keep it out of a fixed-deadline scope.
+
+502
+00:45:52.606 --> 00:45:57.517
+We will hold that thought and test it against the other lenses.
+
+503
+00:45:57.517 --> 00:45:58.520
+Lens two, TOE.
+
+504
+00:45:58.520 --> 00:46:08.900
+In the technology context, the three disconnected tools mean a new integration lands on a patchwork, and without care it becomes a fourth island.
+
+505
+00:46:08.900 --> 00:46:18.135
+In the organization context, a small corporate team and a front desk with high turnover limit how much new work Pulse can absorb.
+
+506
+00:46:18.135 --> 00:46:22.717
+Instructors' skepticism of corporate software adds another drag.
+
+507
+00:46:22.717 --> 00:46:26.941
+The owner's support is a plus, but support is not capacity.
+
+508
+00:46:26.941 --> 00:46:32.453
+In the environment context, the ClassSpot sunset is a hard external deadline.
+
+509
+00:46:32.453 --> 00:46:35.245
+The payment gateway is a fixed partner.
+
+510
+00:46:35.245 --> 00:46:43.192
+And health-related data from a watch may bring privacy duties that Pulse must check before collecting anything.
+
+511
+00:46:43.192 --> 00:46:43.908
+Add it up.
+
+512
+00:46:43.908 --> 00:46:46.199
+No context says the idea is bad.
+
+513
+00:46:46.199 --> 00:46:50.351
+All three say that now is a difficult moment to absorb it.
+
+514
+00:46:50.351 --> 00:46:55.076
+So TOE agrees with the hype reading, though for different reasons.
+
+515
+00:46:55.076 --> 00:46:59.586
+One is about mood, and the other is about capacity and context.
+
+516
+00:46:59.586 --> 00:47:01.200
+Lens three, diffusion.
+
+517
+00:47:01.200 --> 00:47:03.180
+Who would adopt this first?
+
+518
+00:47:03.180 --> 00:47:10.442
+Probably the members who already track their workouts and would link a watch the day it is offered.
+
+519
+00:47:10.442 --> 00:47:17.704
+Most members would follow only after they see value, for example a friend showing a weekly summary.
+
+520
+00:47:17.704 --> 00:47:24.818
+And some members would prefer not to link anything at all, especially if health data is involved.
+
+521
+00:47:24.818 --> 00:47:27.532
+The influence of others also applies.
+
+522
+00:47:27.532 --> 00:47:33.107
+A summary page is more interesting when more of your class neighbors use it.
+
+523
+00:47:33.107 --> 00:47:36.114
+That tells us two things about a rollout.
+
+524
+00:47:36.114 --> 00:47:41.469
+We should expect a slow start, because the first adopters are a minority.
+
+525
+00:47:41.469 --> 00:47:51.664
+And we should plan consent and privacy carefully, because the late majority and laggards will watch how Pulse treats data before they join.
+
+526
+00:47:51.664 --> 00:47:55.772
+Diffusion does not tell us whether to build the feature.
+
+527
+00:47:55.772 --> 00:47:59.586
+It tells us what adoption would look like if we did.
+
+528
+00:47:59.586 --> 00:48:03.045
+Lens four, build versus buy, for this feature only.
+
+529
+00:48:03.045 --> 00:48:10.167
+I will score each factor from one, which strongly favors building, to five, which strongly favors buying.
+
+530
+00:48:10.167 --> 00:48:15.050
+These scores are my illustrative judgments, and you may argue with them.
+
+531
+00:48:15.050 --> 00:48:16.068
+Business needs.
+
+532
+00:48:16.068 --> 00:48:20.544
+The need is standard, showing synced workouts on a member profile.
+
+533
+00:48:20.544 --> 00:48:25.428
+Pulse's distinctive value is the class experience, not workout tracking.
+
+534
+00:48:25.428 --> 00:48:26.581
+I give it a four.
+
+535
+00:48:26.581 --> 00:48:27.056
+Budget.
+
+536
+00:48:27.056 --> 00:48:37.772
+The indicative one-time budget is already at the three hundred ten thousand dollar ceiling, with twenty-two thousand set aside for management and contingency.
+
+537
+00:48:37.772 --> 00:48:43.130
+A subscription would sit on the separate operating line, so buying fits better.
+
+538
+00:48:43.130 --> 00:48:43.605
+A four.
+
+539
+00:48:43.605 --> 00:48:44.622
+Time to market.
+
+540
+00:48:44.622 --> 00:48:48.353
+The ClassSpot deadline leaves no slack for custom work.
+
+541
+00:48:48.353 --> 00:48:48.828
+A five.
+
+542
+00:48:48.828 --> 00:48:50.566
+Resources and expertise.
+
+543
+00:48:50.566 --> 00:48:57.372
+The case describes no in-house development team, so building would mean hiring or contracting.
+
+544
+00:48:57.372 --> 00:48:57.879
+A five.
+
+545
+00:48:57.879 --> 00:48:59.979
+Scalability and future needs.
+
+546
+00:48:59.979 --> 00:49:09.466
+A vendor that maintains device connections can keep up as new devices appear, and that is good for growing to Northside and beyond.
+
+547
+00:49:09.466 --> 00:49:15.983
+But Pulse also wants control of its own member data, and depending on a vendor has a cost.
+
+548
+00:49:15.983 --> 00:49:17.503
+So I give it a three.
+
+549
+00:49:17.503 --> 00:49:18.445
+Now add them.
+
+550
+00:49:18.445 --> 00:49:26.410
+Four plus four plus five plus five plus three is twenty-one, and twenty-one divided by five is four point two.
+
+551
+00:49:26.410 --> 00:49:28.872
+That leans strongly toward buying.
+
+552
+00:49:28.872 --> 00:49:31.334
+But look at how I used the number.
+
+553
+00:49:31.334 --> 00:49:33.145
+It starts the discussion.
+
+554
+00:49:33.145 --> 00:49:41.762
+The strongest single constraint here is the deadline, which would point toward deferral even if the average were lower.
+
+555
+00:49:41.762 --> 00:49:45.672
+Scores summarize reasoning, and they never replace it.
+
+556
+00:49:45.672 --> 00:49:49.655
+If someone changes a score, the useful question is why.
+
+557
+00:49:49.655 --> 00:49:52.986
+Now the recommendation, and it is a plain one.
+
+558
+00:49:52.986 --> 00:49:57.186
+Keep wearable sync out of the PBMS core scope for go-live.
+
+559
+00:49:57.186 --> 00:50:05.224
+The hype reading says slow down, TOE says Pulse has limited capacity right now, and the deadline will not move.
+
+560
+00:50:05.224 --> 00:50:15.434
+After go-live, run a small pilot at a single studio with written success measures, and use what the pilot teaches to write real requirements.
+
+561
+00:50:15.434 --> 00:50:25.138
+If the pilot proves valuable, acquire the device connection from a vendor and build only a thin mapping to Pulse's own member records.
+
+562
+00:50:25.138 --> 00:50:33.393
+That is a hybrid, and it keeps the commodity part with a vendor and the Pulse-specific part under Pulse's control.
+
+563
+00:50:33.393 --> 00:50:34.841
+Finally, a boundary.
+
+564
+00:50:34.841 --> 00:50:37.593
+This was a decision about one feature.
+
+565
+00:50:37.593 --> 00:50:47.731
+The formal choice among building, buying and outsourcing for the whole system is the subject of Week Eight, and nothing here pre-decides it.
+
+566
+00:50:47.731 --> 00:50:50.483
+What you saw is the reasoning pattern.
+
+567
+00:50:50.483 --> 00:50:53.379
+Hype, TOE, diffusion, then build or buy.
+
+568
+00:50:53.379 --> 00:50:59.907
+A recommendation is only useful if the sponsor can act on it, so imagine the conversation.
+
+569
+00:50:59.907 --> 00:51:04.694
+Renee says, competitors have it, won't we lose members if we wait?
+
+570
+00:51:04.694 --> 00:51:08.465
+That is a fair worry, and you should not dismiss it.
+
+571
+00:51:08.465 --> 00:51:10.569
+A good reply has three parts.
+
+572
+00:51:10.569 --> 00:51:14.413
+First, acknowledge the concern and put it in context.
+
+573
+00:51:14.413 --> 00:51:27.541
+The case says members leave when their experience gets worse, and today that experience is hurt by double-booking, overfilled classes and about one hundred fifty complaints a month.
+
+574
+00:51:27.541 --> 00:51:31.675
+Fixing booking is the stronger retention lever right now.
+
+575
+00:51:31.675 --> 00:51:34.793
+Second, offer a path rather than a refusal.
+
+576
+00:51:34.793 --> 00:51:36.607
+The idea is not rejected.
+
+577
+00:51:36.607 --> 00:51:42.699
+It is scheduled, after go-live, as a one-studio pilot with written success measures.
+
+578
+00:51:42.699 --> 00:51:45.528
+Third, say what would change your mind.
+
+579
+00:51:45.528 --> 00:51:58.365
+If you learn that a studio of Pulse's size runs this daily with good results, or if the sponsor chooses to move the scope line and accept the schedule risk, the plan can change.
+
+580
+00:51:58.365 --> 00:52:04.966
+Saying so keeps the recommendation honest, and keeps you out of an argument about opinions.
+
+581
+00:52:04.966 --> 00:52:10.733
+Let me name the pattern, because it transfers to any proposal you will ever evaluate.
+
+582
+00:52:10.733 --> 00:52:12.498
+First, evidence, not mood.
+
+583
+00:52:12.498 --> 00:52:15.483
+Read the hype phase from observable signals.
+
+584
+00:52:15.483 --> 00:52:17.655
+Second, three contexts, not one.
+
+585
+00:52:17.655 --> 00:52:22.744
+Use TOE so that technology, organization and environment all get a hearing.
+
+586
+00:52:22.744 --> 00:52:24.508
+Third, adopters over time.
+
+587
+00:52:24.508 --> 00:52:29.394
+Picture who adopts first, who follows and what support each group needs.
+
+588
+00:52:29.394 --> 00:52:32.787
+Fourth, lifetime cost and the dominant constraint.
+
+589
+00:52:32.787 --> 00:52:37.062
+Score the five factors, then ask what single fact matters most.
+
+590
+00:52:37.062 --> 00:52:41.880
+Nothing in that list required guesswork about the future of technology.
+
+591
+00:52:41.880 --> 00:52:46.155
+It required careful reading of the situation you actually have.
+
+592
+00:52:46.155 --> 00:52:55.383
+And in the in-class activity, your team will do exactly this for another Pulse proposal, with thirty minutes and a one-page deliverable.
+
+593
+00:52:55.383 --> 00:53:00.879
+The rubric rewards accuracy, use of case facts and clarity of the recommendation.
+
+594
+00:53:00.879 --> 00:53:08.276
+Try to make the reasoning visible, so a reader can disagree with a specific score instead of a vague feeling.
+
+595
+00:53:08.276 --> 00:53:12.408
+Five mistakes show up again and again, so let's name them.
+
+596
+00:53:12.408 --> 00:53:17.038
+Mistake one, treating technology and society as a one-way street.
+
+597
+00:53:17.038 --> 00:53:25.871
+Saying the technology caused this ignores the choices and values that shaped the technology, and the ways people adapted it.
+
+598
+00:53:25.871 --> 00:53:27.581
+Look in both directions.
+
+599
+00:53:27.581 --> 00:53:31.499
+Mistake two, reading an adoption chart as a prediction.
+
+600
+00:53:31.499 --> 00:53:35.701
+An S-curve shows what happened to technologies that spread.
+
+601
+00:53:35.701 --> 00:53:46.743
+It does not promise yours will, and a cumulative line that flattens is not a failing technology, it is a technology that most likely adopters already have.
+
+602
+00:53:46.743 --> 00:53:54.650
+Before you cite any chart, ask what is measured, who is in the population, who produced it and what is missing.
+
+603
+00:53:54.650 --> 00:53:57.286
+If you cannot answer those, say less.
+
+604
+00:53:57.286 --> 00:54:04.552
+A cautious sentence about a chart is better than a confident sentence about a number nobody can trace.
+
+605
+00:54:04.552 --> 00:54:08.049
+Mistake three, using TOE as a single-context list.
+
+606
+00:54:08.049 --> 00:54:20.777
+Teams list features, compatibility and performance, which are all technology, and forget the organizational and environmental contexts that so often decide whether adoption succeeds.
+
+607
+00:54:20.777 --> 00:54:24.274
+A good TOE table has entries in all three columns.
+
+608
+00:54:24.274 --> 00:54:27.071
+Mistake four, confusing hype with value.
+
+609
+00:54:27.071 --> 00:54:30.288
+The peak is not proof that a technology works.
+
+610
+00:54:30.288 --> 00:54:35.394
+The trough, spelled t r o u g h, not through, is not proof that it fails.
+
+611
+00:54:35.394 --> 00:54:39.940
+The phase describes expectations, so read the evidence behind it.
+
+612
+00:54:39.940 --> 00:54:42.807
+And do not treat the cycle as a calendar.
+
+613
+00:54:42.807 --> 00:54:50.710
+A technology does not graduate from one phase to the next on a schedule, and some never reach the plateau at all.
+
+614
+00:54:50.710 --> 00:54:55.326
+The reliable habit is to ask what signals you are actually seeing.
+
+615
+00:54:55.326 --> 00:55:04.138
+Promises, pilots, vendor shakeouts and published lessons are different kinds of evidence, and each points somewhere different.
+
+616
+00:55:04.138 --> 00:55:07.598
+Mistake five, comparing only the sticker price.
+
+617
+00:55:07.598 --> 00:55:13.781
+Build versus buy is decided on lifetime cost, time, expertise, fit and future needs.
+
+618
+00:55:13.781 --> 00:55:20.111
+A lower first price can hide recurring fees, integration work, migration and training.
+
+619
+00:55:20.111 --> 00:55:24.896
+A higher first price can buy control that you will use for years.
+
+620
+00:55:24.896 --> 00:55:31.447
+Buying has hidden costs, and building has hidden risks, and honest comparisons name both.
+
+621
+00:55:31.447 --> 00:55:37.999
+Here is a short checklist to use before you cite or recommend anything from this lecture.
+
+622
+00:55:37.999 --> 00:55:42.489
+Did I look in both directions between technology and society?
+
+623
+00:55:42.489 --> 00:55:44.991
+Did I ask what the chart measures?
+
+624
+00:55:44.991 --> 00:55:47.715
+Did I fill in all three TOE contexts?
+
+625
+00:55:47.715 --> 00:55:50.512
+Did I base the hype phase on evidence?
+
+626
+00:55:50.512 --> 00:55:54.782
+And did I compare lifetime cost, not only the first price?
+
+627
+00:55:54.782 --> 00:56:02.069
+If you can say yes five times, you are already ahead of most proposals that cross a sponsor's desk.
+
+628
+00:56:02.069 --> 00:56:03.526
+Let's pull it together.
+
+629
+00:56:03.526 --> 00:56:12.901
+Technology and society shape each other, so we read any technology in its social context, with its assumptions, its trajectory and its consequences.
+
+630
+00:56:12.901 --> 00:56:28.167
+Innovations diffuse along an S-curve through successive adopter groups, driven by perceived advantage, compatibility, low complexity and the influence of others, and every adoption chart deserves questions about what is measured and by whom.
+
+631
+00:56:28.167 --> 00:56:36.972
+The TOE framework sorts adoption factors into technology, organization and environment contexts, so that you do not look in only one place.
+
+632
+00:56:36.972 --> 00:56:47.043
+The hype cycle describes expectations in five phases, from the Innovation Trigger to the Plateau of Productivity, and each phase suggests a different response.
+
+633
+00:56:47.043 --> 00:56:55.658
+A brief history showed how the emphasis moved from automation to integration to platforms, while the analyst's core job stayed the same.
+
+634
+00:56:55.658 --> 00:57:05.793
+And build, buy or hybrid is decided on business needs, lifetime budget, time to market, expertise and future needs, with the dominant constraint often deciding.
+
+635
+00:57:05.793 --> 00:57:12.134
+Next time, in Lecture two B, we pick up the first idea from today and press on it harder.
+
+636
+00:57:12.134 --> 00:57:18.190
+The title is Social informatics lead-in, technology and society as a two-way process.
+
+637
+00:57:18.190 --> 00:57:30.658
+We will ask whether technology is ever value-neutral, who wins and who loses when a system arrives, what unintended effects follow, and where ethics enters the analyst's work.
+
+638
+00:57:30.658 --> 00:57:38.709
+Those questions return near the end of the course, in Week Fifteen, so what you learn there will be a foundation.
+
+639
+00:57:38.709 --> 00:57:40.775
+Before then, do three things.
+
+640
+00:57:40.775 --> 00:57:47.971
+Play with the hype-cycle widget on the lecture page, and try to place a signal you have not seen yet.
+
+641
+00:57:47.971 --> 00:57:50.678
+Complete the check-yourself questions.
+
+642
+00:57:50.678 --> 00:57:59.299
+And bring your team to the in-class activity ready to make a recommendation about a Pulse proposal using all four lenses.
+
+643
+00:57:59.299 --> 00:58:06.993
+After that, Week Three moves into planning and feasibility, where today's reasoning feeds the business case.
+
+644
+00:58:06.993 --> 00:58:08.276
+See you next time.

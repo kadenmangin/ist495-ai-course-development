@@ -1,0 +1,2843 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:05.484
+Imagine two developers at Pulse Fitness, working from the same class diagram.
+
+2
+00:00:05.484 --> 00:00:09.473
+The diagram says Booking has an operation called cancel.
+
+3
+00:00:09.473 --> 00:00:10.898
+That is all it says.
+
+4
+00:00:10.898 --> 00:00:17.379
+The member app developer assumes cancel works on any booking and simply marks it cancelled.
+
+5
+00:00:17.379 --> 00:00:22.721
+The front desk developer assumes cancel refuses once the class has started.
+
+6
+00:00:22.721 --> 00:00:27.422
+Ten minutes into a cycling class, a member taps cancel in the app.
+
+7
+00:00:27.422 --> 00:00:28.776
+The app accepts it.
+
+8
+00:00:28.776 --> 00:00:37.465
+The seat goes back to the waitlist, and a waiting member gets a message inviting them to a class that is already underway.
+
+9
+00:00:37.465 --> 00:00:39.460
+Nobody wrote a bug, exactly.
+
+10
+00:00:39.460 --> 00:00:44.659
+Each developer filled a gap in the specification with a reasonable guess.
+
+11
+00:00:44.659 --> 00:00:49.431
+Today is about closing those gaps on paper, before the code exists.
+
+12
+00:00:49.431 --> 00:00:57.907
+We will add specifications to classes and methods: visibility, signatures, and the rules every method promises to keep.
+
+13
+00:00:57.907 --> 00:01:01.184
+We will borrow proven designs called patterns.
+
+14
+00:01:01.184 --> 00:01:05.671
+And we will write contracts that say, precisely, who owes what.
+
+15
+00:01:05.671 --> 00:01:09.517
+Let's start with how much detail a class really needs.
+
+16
+00:01:09.517 --> 00:01:13.785
+By the end of this lecture you should be able to do five things.
+
+17
+00:01:13.785 --> 00:01:23.653
+First, review a class model for necessary and sufficient classes, attributes and methods, then finalize visibility and the signature of each method.
+
+18
+00:01:23.653 --> 00:01:35.256
+Second, write preconditions, postconditions and invariants for an operation, in plain language and in basic Object Constraint Language, and choose how a violation is handled.
+
+19
+00:01:35.256 --> 00:01:46.324
+Third, choose among Singleton, Builder, Factory, Facade, Adapter, Strategy and Observer from a problem description, and state the structure and one trade off of each.
+
+20
+00:01:46.324 --> 00:01:54.326
+Fourth, tell a library from a framework and a component, and apply six optimization checks without optimizing too early.
+
+21
+00:01:54.326 --> 00:01:59.927
+Fifth, write a method specification from a sequence diagram and an activity diagram.
+
+22
+00:01:59.927 --> 00:02:04.128
+Lab four, the coupling and cohesion analyzer, is due this week.
+
+23
+00:02:04.128 --> 00:02:07.862
+Lecture ten B is a workshop where you apply all of this.
+
+24
+00:02:07.862 --> 00:02:14.338
+A system can be described at several levels, and each level answers a different question.
+
+25
+00:02:14.338 --> 00:02:19.140
+The whole system divides into packages, and packages hold classes.
+
+26
+00:02:19.140 --> 00:02:29.399
+A class describes the objects that exist at run time, and inside the class sit attributes, which hold data, and methods, which hold behavior.
+
+27
+00:02:29.399 --> 00:02:33.401
+A library is simply a package that somebody else wrote.
+
+28
+00:02:33.401 --> 00:02:36.603
+Lecture eight A worked at the package level.
+
+29
+00:02:36.603 --> 00:02:42.132
+We asked which classes belong together and which layers may depend on which.
+
+30
+00:02:42.132 --> 00:02:45.989
+Today we work on the two lowest rungs of that ladder.
+
+31
+00:02:45.989 --> 00:02:52.756
+What exactly must each class, attribute and method look like, and what does each one promise?
+
+32
+00:02:52.756 --> 00:03:02.069
+The Unified Modeling Language, or UML, already has notation for much of it, and you used some in the class diagrams of week six.
+
+33
+00:03:02.069 --> 00:03:09.180
+The first specification pass is a review, and it asks two questions in opposite directions.
+
+34
+00:03:09.180 --> 00:03:18.322
+Necessary: does every class, attribute and method exist because a use case step, a message or a requirement needs it?
+
+35
+00:03:18.322 --> 00:03:24.651
+Sufficient: does every use case step, message and event have a home in the model?
+
+36
+00:03:24.651 --> 00:03:29.027
+Do the first by picking a member and asking who uses it.
+
+37
+00:03:29.027 --> 00:03:36.685
+A draft that adds a favorite instructor to Member is a fine example, if no use case ever reads it.
+
+38
+00:03:36.685 --> 00:03:40.982
+Somebody will implement, test and store it for nothing.
+
+39
+00:03:40.982 --> 00:03:49.031
+Do the second by walking a rule through the model and watching for the place where it runs out of data.
+
+40
+00:03:49.031 --> 00:03:56.376
+With both questions, end in a decision: add, remove, move, or keep with a reason written down.
+
+41
+00:03:56.376 --> 00:03:59.970
+A model should not be larger than the problem.
+
+42
+00:03:59.970 --> 00:04:02.158
+It also must not be smaller.
+
+43
+00:04:02.158 --> 00:04:07.862
+You used the same two directions in lecture six B and in lecture eight A.
+
+44
+00:04:07.862 --> 00:04:11.552
+Here is the sufficiency check on Pulse Fitness.
+
+45
+00:04:11.552 --> 00:04:19.794
+The Booking state machine from week seven says a member may check in on class day, before the class ends.
+
+46
+00:04:19.794 --> 00:04:25.211
+Both that rule and the no show rule need to know when the class ends.
+
+47
+00:04:25.211 --> 00:04:29.450
+Now look at ClassSession from the Assignment four key.
+
+48
+00:04:29.450 --> 00:04:33.140
+It stores a start time, a capacity and a topic.
+
+49
+00:04:33.140 --> 00:04:34.788
+There is no end time.
+
+50
+00:04:34.788 --> 00:04:37.379
+The rule has no data to stand on.
+
+51
+00:04:37.379 --> 00:04:42.325
+So the design adds a duration, or an end time, to ClassSession.
+
+52
+00:04:42.325 --> 00:04:45.308
+Notice what the check did not require.
+
+53
+00:04:45.308 --> 00:04:50.018
+Waitlist order can come from the time a booking was created.
+
+54
+00:04:50.018 --> 00:04:57.083
+Elite priority can be reached by walking from the booking to the member to the membership.
+
+55
+00:04:57.083 --> 00:04:59.517
+Those facts already have homes.
+
+56
+00:04:59.517 --> 00:05:01.950
+Two more questions belong here.
+
+57
+00:05:01.950 --> 00:05:04.462
+Is each fact in the right class?
+
+58
+00:05:04.462 --> 00:05:08.230
+And does each method receive only what it needs?
+
+59
+00:05:08.230 --> 00:05:16.552
+A cancel that takes the member and the session as parameters is asking for what the booking already knows.
+
+60
+00:05:16.552 --> 00:05:18.709
+The second pass is visibility.
+
+61
+00:05:18.709 --> 00:05:23.672
+For every attribute and method, decide which other code may touch it.
+
+62
+00:05:23.672 --> 00:05:27.412
+UML marks this with a symbol in front of the member.
+
+63
+00:05:27.412 --> 00:05:34.676
+A plus means public, a minus means private, a number sign means protected, and a tilde means package.
+
+64
+00:05:34.676 --> 00:05:38.128
+The meaning comes from the programming language.
+
+65
+00:05:38.128 --> 00:05:49.060
+In Java, private means the class only, and protected means subclasses and also every class in the same package, and there is a package level by default.
+
+66
+00:05:49.060 --> 00:05:53.663
+In C plus plus, protected means subclasses and declared friends.
+
+67
+00:05:53.663 --> 00:05:57.475
+C sharp adds an internal level for the same assembly.
+
+68
+00:05:57.475 --> 00:06:03.229
+Python enforces nothing, and relies on a leading underscore as a polite request.
+
+69
+00:06:03.229 --> 00:06:07.112
+So when your design says protected, say what you mean.
+
+70
+00:06:07.112 --> 00:06:10.708
+A good default is the least visibility that works.
+
+71
+00:06:10.708 --> 00:06:12.075
+Attributes private.
+
+72
+00:06:12.075 --> 00:06:16.966
+Operations public only when other classes are meant to rely on them.
+
+73
+00:06:16.966 --> 00:06:18.529
+Apply that to Booking.
+
+74
+00:06:18.529 --> 00:06:25.210
+The status attribute is private, so that nothing outside the class can skip the state machine.
+
+75
+00:06:25.210 --> 00:06:32.318
+Confirm, waitlist, cancel and check in are public, because they are the legal ways to change status.
+
+76
+00:06:32.318 --> 00:06:37.577
+A helper that recomputes seat counts inside ClassSession would be private.
+
+77
+00:06:37.577 --> 00:06:42.624
+Staff contact information could be protected, so subclasses can use it.
+
+78
+00:06:42.624 --> 00:06:43.405
+Now a trap.
+
+79
+00:06:43.405 --> 00:06:51.792
+Some designers make every attribute private, then add a public getter and a public setter for each one, and feel tidy.
+
+80
+00:06:51.792 --> 00:06:54.493
+That is public visibility in disguise.
+
+81
+00:06:54.493 --> 00:07:02.738
+A setStatus method lets anybody put a booking into any state, which is exactly what private was supposed to prevent.
+
+82
+00:07:02.738 --> 00:07:06.576
+Prefer operations that mean something in the business.
+
+83
+00:07:06.576 --> 00:07:08.495
+Confirm says what happened.
+
+84
+00:07:08.495 --> 00:07:10.201
+Set status says nothing.
+
+85
+00:07:10.201 --> 00:07:17.379
+If you can describe an operation with a verb from a use case, it is probably the right one to expose.
+
+86
+00:07:17.379 --> 00:07:20.295
+The third pass is the method signature.
+
+87
+00:07:20.295 --> 00:07:29.043
+A signature is the name of the method plus its parameter list: how many parameters, in what order, and of what types.
+
+88
+00:07:29.043 --> 00:07:37.118
+In Java and C plus plus, the compiler does not use parameter names or the return type to tell methods apart.
+
+89
+00:07:37.118 --> 00:07:41.380
+UML still writes both, because a human reader needs them.
+
+90
+00:07:41.380 --> 00:07:46.539
+Two methods in one class can share a name if their signatures differ.
+
+91
+00:07:46.539 --> 00:07:48.034
+That is overloading.
+
+92
+00:07:48.034 --> 00:07:55.137
+Cancel with a request time, and cancel with a request time and a reason, can live side by side.
+
+93
+00:07:55.137 --> 00:07:57.380
+Overloading is not overriding.
+
+94
+00:07:57.380 --> 00:08:02.539
+Overriding is a subclass redefining a method with the same signature.
+
+95
+00:08:02.539 --> 00:08:06.577
+Overload when the versions do the same conceptual job.
+
+96
+00:08:06.577 --> 00:08:11.586
+Python has no overloading by signature, so it uses a default value.
+
+97
+00:08:11.586 --> 00:08:14.731
+Signature design is also dependency design.
+
+98
+00:08:14.731 --> 00:08:20.288
+Imagine a book method with five positional parameters, four of them strings.
+
+99
+00:08:20.288 --> 00:08:23.286
+Swap two arguments and it still compiles.
+
+100
+00:08:23.286 --> 00:08:25.626
+It simply books the wrong thing.
+
+101
+00:08:25.626 --> 00:08:31.549
+That is connascence of position from lecture eight A, and a design can weaken it.
+
+102
+00:08:31.549 --> 00:08:33.085
+Use fewer parameters.
+
+103
+00:08:33.085 --> 00:08:40.032
+Use distinct types, so a member identifier cannot be passed where a session identifier belongs.
+
+104
+00:08:40.032 --> 00:08:44.054
+Or collect options in a builder, which we meet shortly.
+
+105
+00:08:44.054 --> 00:08:53.414
+And notice that the cancel method we have been using takes the request time as a parameter, instead of reading the system clock.
+
+106
+00:08:53.414 --> 00:09:03.724
+That small choice keeps a hidden input out of the method, and it makes the method easy to test, because a test can pass in any time it likes.
+
+107
+00:09:03.724 --> 00:09:04.557
+Quick recap.
+
+108
+00:09:04.557 --> 00:09:12.603
+Design works down a ladder from system to package to class to attribute and method, and today we work at the bottom.
+
+109
+00:09:12.603 --> 00:09:15.447
+Pass one checks necessary and sufficient.
+
+110
+00:09:15.447 --> 00:09:19.123
+Pass two sets visibility, using the least that works.
+
+111
+00:09:19.123 --> 00:09:24.187
+Pass three fixes signatures: name, then parameter count, order and types.
+
+112
+00:09:24.187 --> 00:09:27.724
+And parameters are a place where dependencies hide.
+
+113
+00:09:27.724 --> 00:09:32.054
+The fourth pass writes down the rules that objects must keep.
+
+114
+00:09:32.054 --> 00:09:36.668
+There are three kinds, and the difference between them is timing.
+
+115
+00:09:36.668 --> 00:09:40.360
+A precondition must be true when a method is called.
+
+116
+00:09:40.360 --> 00:09:42.702
+It restricts what callers may do.
+
+117
+00:09:42.702 --> 00:09:49.375
+A postcondition is what the method guarantees when it returns, provided the precondition held.
+
+118
+00:09:49.375 --> 00:09:56.970
+An invariant is a condition about an object that holds whenever no operation on that object is in progress.
+
+119
+00:09:56.970 --> 00:09:59.668
+Before every call, after every return.
+
+120
+00:09:59.668 --> 00:10:06.695
+It may be briefly false inside a method while the method works, but never when the method finishes.
+
+121
+00:10:06.695 --> 00:10:08.896
+Here is a way to remember them.
+
+122
+00:10:08.896 --> 00:10:11.877
+The precondition is the caller's homework.
+
+123
+00:10:11.877 --> 00:10:15.000
+The postcondition is the supplier's promise.
+
+124
+00:10:15.000 --> 00:10:18.621
+The invariant is the class's own rule about itself.
+
+125
+00:10:18.621 --> 00:10:20.082
+Take Booking cancel.
+
+126
+00:10:20.082 --> 00:10:21.689
+When may it be called?
+
+127
+00:10:21.689 --> 00:10:25.415
+The state machine from week seven gives the answer.
+
+128
+00:10:25.415 --> 00:10:30.090
+A waitlisted booking can be cancelled by the member at any time.
+
+129
+00:10:30.090 --> 00:10:34.912
+A confirmed booking can be cancelled only before the class starts.
+
+130
+00:10:34.912 --> 00:10:37.834
+As a precondition, that is one sentence.
+
+131
+00:10:37.834 --> 00:10:43.386
+The booking is waitlisted, or it is confirmed and the class has not started.
+
+132
+00:10:43.386 --> 00:10:45.724
+Notice we did not invent a rule.
+
+133
+00:10:45.724 --> 00:10:53.833
+We moved a guard from the state diagram into the specification of the method, where the programmer will see it.
+
+134
+00:10:53.833 --> 00:10:56.170
+Notice also what is not allowed.
+
+135
+00:10:56.170 --> 00:11:00.042
+A checked in booking cannot be cancelled by a member.
+
+136
+00:11:00.042 --> 00:11:07.932
+Under this precondition, calling cancel on one is a broken contract, and the method owes the caller nothing.
+
+137
+00:11:07.932 --> 00:11:09.539
+That sentence matters.
+
+138
+00:11:09.539 --> 00:11:15.310
+A precondition protects the supplier from having to handle every possible mess.
+
+139
+00:11:15.310 --> 00:11:16.907
+Now the postcondition.
+
+140
+00:11:16.907 --> 00:11:20.246
+After cancel returns, the status is Cancelled.
+
+141
+00:11:20.246 --> 00:11:25.472
+And if the booking had been confirmed, the class has one more free seat.
+
+142
+00:11:25.472 --> 00:11:37.667
+That second clause is a promise about another object, and it is the one that makes the waitlist work, because a freed seat is what lets the next member in line move up.
+
+143
+00:11:37.667 --> 00:11:41.296
+Then the invariant, which belongs to ClassSession.
+
+144
+00:11:41.296 --> 00:11:46.740
+The number of confirmed and checked in bookings never exceeds the capacity.
+
+145
+00:11:46.740 --> 00:11:51.022
+Every operation that touches bookings must leave that true.
+
+146
+00:11:51.022 --> 00:11:54.143
+Cancel preserves it, by reducing the count.
+
+147
+00:11:54.143 --> 00:11:58.571
+Confirm preserves it only if someone checked for space first.
+
+148
+00:11:58.571 --> 00:12:02.055
+You can see how a good invariant tests a design.
+
+149
+00:12:02.055 --> 00:12:07.862
+If you cannot say how an operation keeps it true, the operation is not finished.
+
+150
+00:12:07.862 --> 00:12:17.430
+Think of every call as a contract between a client, which is the caller, and a supplier, which is the object whose method runs.
+
+151
+00:12:17.430 --> 00:12:23.758
+The idea is called design by contract, and it comes from the work of Bertrand Meyer.
+
+152
+00:12:23.758 --> 00:12:25.490
+It makes blame precise.
+
+153
+00:12:25.490 --> 00:12:31.366
+If a precondition fails, the bug is in the caller, or a person gave bad input.
+
+154
+00:12:31.366 --> 00:12:34.982
+If a postcondition fails, the supplier is wrong.
+
+155
+00:12:34.982 --> 00:12:38.146
+If an invariant fails, the class is wrong.
+
+156
+00:12:38.146 --> 00:12:45.605
+That precision is worth a great deal when something breaks at the front desk on a Saturday morning.
+
+157
+00:12:45.605 --> 00:12:47.940
+One more rule, for inheritance.
+
+158
+00:12:47.940 --> 00:12:52.987
+A subclass that overrides a method must keep the parent's contract.
+
+159
+00:12:52.987 --> 00:12:57.658
+It may accept more than the parent did, a weaker precondition.
+
+160
+00:12:57.658 --> 00:13:01.877
+It may promise more, an equal or stronger postcondition.
+
+161
+00:13:01.877 --> 00:13:04.966
+It may never demand more or promise less.
+
+162
+00:13:04.966 --> 00:13:10.429
+The designer must also decide what the system does when a constraint fails.
+
+163
+00:13:10.429 --> 00:13:14.435
+That is part of the specification, not an afterthought.
+
+164
+00:13:14.435 --> 00:13:16.693
+There are three honest options.
+
+165
+00:13:16.693 --> 00:13:18.369
+First, refuse the call.
+
+166
+00:13:18.369 --> 00:13:23.832
+The method stops, raises an error, and leaves the object exactly as it was.
+
+167
+00:13:23.832 --> 00:13:31.772
+That suits cases where the caller is another part of the program, because it exposes the bug near its source.
+
+168
+00:13:31.772 --> 00:13:34.977
+Second, tell the person and let them fix it.
+
+169
+00:13:34.977 --> 00:13:40.950
+People make mistakes with input all the time, and that is normal, not exceptional.
+
+170
+00:13:40.950 --> 00:13:46.996
+The screen checks at the boundary, explains the problem, and offers another choice.
+
+171
+00:13:46.996 --> 00:13:54.645
+Third, recover by a documented rule, which widens the contract so the situation is no longer a violation.
+
+172
+00:13:54.645 --> 00:14:04.552
+And the option you must never choose is to carry on as though nothing happened, because the next failure will appear far from its cause.
+
+173
+00:14:04.552 --> 00:14:05.838
+How do you choose?
+
+174
+00:14:05.838 --> 00:14:08.553
+Ask whether the situation is expected.
+
+175
+00:14:08.553 --> 00:14:10.912
+Booking a full class is expected.
+
+176
+00:14:10.912 --> 00:14:13.198
+So requestBooking does not fail.
+
+177
+00:14:13.198 --> 00:14:20.773
+Its postcondition says the booking ends up confirmed or waitlisted, and the full class is simply a branch.
+
+178
+00:14:20.773 --> 00:14:26.632
+A member cancelling ten minutes after the class began is a predictable user error.
+
+179
+00:14:26.632 --> 00:14:32.992
+The screen should say the class has started, and the method refuses, and nothing changes.
+
+180
+00:14:32.992 --> 00:14:39.280
+And a class showing twenty one confirmed seats out of twenty is not a user error at all.
+
+181
+00:14:39.280 --> 00:14:48.784
+It is a defect, so the system should fail loudly and write to a log, because somebody confirmed a booking without checking for space.
+
+182
+00:14:48.784 --> 00:14:52.500
+Same constraint language, three different responses.
+
+183
+00:14:52.500 --> 00:14:57.931
+The response follows from who caused the violation and how often it happens.
+
+184
+00:14:57.931 --> 00:14:58.356
+Recap.
+
+185
+00:14:58.356 --> 00:15:06.935
+A precondition is the caller's duty, a postcondition is the supplier's promise, and an invariant is the class's own rule.
+
+186
+00:15:06.935 --> 00:15:10.479
+A violation points at a different party each time.
+
+187
+00:15:10.479 --> 00:15:18.207
+Handle it by refusing, by telling the person, or by widening the contract, and never by carrying on silently.
+
+188
+00:15:18.207 --> 00:15:20.282
+Pause the video and try this.
+
+189
+00:15:20.282 --> 00:15:27.295
+ClassSession has an operation called addBooking, which takes a booking and adds it to the session.
+
+190
+00:15:27.295 --> 00:15:31.875
+In plain language, write one precondition and one postcondition.
+
+191
+00:15:31.875 --> 00:15:35.739
+Then say who is at fault if the precondition is false.
+
+192
+00:15:35.739 --> 00:15:37.241
+You have two minutes.
+
+193
+00:17:37.241 --> 00:17:39.650
+Here is the answer to that pause.
+
+194
+00:17:39.650 --> 00:17:47.387
+The precondition for addBooking is that the session has space, and that this booking is not already in it.
+
+195
+00:17:47.387 --> 00:17:55.197
+The postcondition is that seats taken has gone up by exactly one, and the session now contains the booking.
+
+196
+00:17:55.197 --> 00:18:02.423
+If the precondition is false, the caller is at fault, because it should have asked for space first.
+
+197
+00:18:02.423 --> 00:18:04.321
+And notice a subtle thing.
+
+198
+00:18:04.321 --> 00:18:14.904
+When two members tap Book for the last seat at the same moment, checking for space and adding the booking have to happen as one indivisible step.
+
+199
+00:18:14.904 --> 00:18:20.597
+Otherwise both checks pass, both bookings are added, and the invariant breaks.
+
+200
+00:18:20.597 --> 00:18:25.050
+A contract exposes concurrency problems that a diagram hides.
+
+201
+00:18:25.050 --> 00:18:32.276
+Now we turn from specifying one class to reusing designs that other people have already worked out.
+
+202
+00:18:32.276 --> 00:18:38.443
+A design pattern is a reusable solution to a general design problem in a context.
+
+203
+00:18:38.443 --> 00:18:39.737
+Read that slowly.
+
+204
+00:18:39.737 --> 00:18:42.174
+A general problem, so it recurs.
+
+205
+00:18:42.174 --> 00:18:45.372
+In a context, so it comes with conditions.
+
+206
+00:18:45.372 --> 00:18:53.214
+A solution, so it is a structure of classes and the way they collaborate, not a finished piece of code.
+
+207
+00:18:53.214 --> 00:18:58.163
+It is not a library you import, and you cannot copy and paste it.
+
+208
+00:18:58.163 --> 00:19:06.842
+A pattern description has the same parts every time: the problem, the structure, an example, and the consequences.
+
+209
+00:19:06.842 --> 00:19:14.304
+The last part is the one beginners skip, and it is the one that stops you from overusing patterns.
+
+210
+00:19:14.304 --> 00:19:16.588
+Every pattern costs something.
+
+211
+00:19:16.588 --> 00:19:21.918
+More classes, more indirection, more to explain to the next developer.
+
+212
+00:19:21.918 --> 00:19:29.379
+If you apply a pattern to a problem you do not have, you have bought the cost without the benefit.
+
+213
+00:19:29.379 --> 00:19:38.940
+The best known catalog is the book Design Patterns, published in nineteen ninety four by four authors who are nicknamed the Gang of Four.
+
+214
+00:19:38.940 --> 00:19:42.638
+It describes twenty three patterns in three families.
+
+215
+00:19:42.638 --> 00:19:46.197
+Creational patterns are about how objects get made.
+
+216
+00:19:46.197 --> 00:19:51.152
+Structural patterns are about how classes and objects are put together.
+
+217
+00:19:51.152 --> 00:19:55.967
+Behavioral patterns are about how objects communicate and share work.
+
+218
+00:19:55.967 --> 00:19:59.037
+We will take seven of them, in three groups.
+
+219
+00:19:59.037 --> 00:20:02.038
+Creational: Singleton, Builder and Factory.
+
+220
+00:20:02.038 --> 00:20:04.201
+Structural: Facade and Adapter.
+
+221
+00:20:04.201 --> 00:20:06.574
+Behavioral: Strategy and Observer.
+
+222
+00:20:06.574 --> 00:20:14.669
+For each one you get the same four things: the problem, the structure in UML, a Pulse Fitness example, and the cost.
+
+223
+00:20:14.669 --> 00:20:22.345
+By the end you should be able to say not only which pattern fits a problem, but also when none should be used.
+
+224
+00:20:22.345 --> 00:20:23.437
+Singleton first.
+
+225
+00:20:23.437 --> 00:20:31.082
+The problem: exactly one object of a class must exist, and every part of the system must reach that same object.
+
+226
+00:20:31.082 --> 00:20:32.720
+The structure is simple.
+
+227
+00:20:32.720 --> 00:20:36.884
+The class has a private constructor, so nobody can write new.
+
+228
+00:20:36.884 --> 00:20:46.782
+It keeps its single instance in a private static attribute, and it offers a public static operation, usually called getInstance, that returns it.
+
+229
+00:20:46.782 --> 00:20:49.376
+In UML, static members are underlined.
+
+230
+00:20:49.376 --> 00:20:57.977
+For Pulse Fitness, imagine an AppSettings object holding the payment gateway address and the timeouts, loaded once at startup.
+
+231
+00:20:57.977 --> 00:21:02.891
+Every module calls AppSettings dot getInstance and sees the same values.
+
+232
+00:21:02.891 --> 00:21:06.509
+There is no second copy that could drift out of step.
+
+233
+00:21:06.509 --> 00:21:07.874
+Look at the diagram.
+
+234
+00:21:07.874 --> 00:21:15.724
+SettingsScreen depends on AppSettings through the getInstance call, and the note reminds us that nobody writes new.
+
+235
+00:21:15.724 --> 00:21:21.683
+Now the price, because Singleton is the most overused pattern in the catalog.
+
+236
+00:21:21.683 --> 00:21:23.772
+It creates a hidden global.
+
+237
+00:21:23.772 --> 00:21:32.672
+Any class can reach it without saying so in its parameters, which is the common coupling we met in lecture eight A.
+
+238
+00:21:32.672 --> 00:21:35.535
+Tests find it hard to swap in a fake.
+
+239
+00:21:35.535 --> 00:21:40.333
+And with several threads, two can race to create the instance.
+
+240
+00:21:40.333 --> 00:21:49.310
+Before you reach for a singleton, ask whether the real requirement is one copy, or one copy reachable from anywhere.
+
+241
+00:21:49.310 --> 00:21:56.894
+If it is only one copy, create the object once at startup and pass it to the classes that need it.
+
+242
+00:21:56.894 --> 00:21:59.912
+Same single instance, no hidden global.
+
+243
+00:21:59.912 --> 00:22:05.793
+Keep Singleton for cases where being single is a rule of the problem itself.
+
+244
+00:22:05.793 --> 00:22:06.716
+Builder next.
+
+245
+00:22:06.716 --> 00:22:15.373
+The problem: an object has many parts or optional settings, and a constructor with a long parameter list invites mistakes.
+
+246
+00:22:15.373 --> 00:22:17.857
+A studio manager schedules a class.
+
+247
+00:22:17.857 --> 00:22:20.837
+Studio, topic and start time are required.
+
+248
+00:22:20.837 --> 00:22:24.740
+Instructor, capacity and a repeat pattern are optional.
+
+249
+00:22:24.740 --> 00:22:33.326
+A constructor taking all of those means callers pass nulls in the right positions, and sooner or later in the wrong ones.
+
+250
+00:22:33.326 --> 00:22:43.403
+A builder collects the parts through named steps, studio, topic, starts at, capacity, and finishes with a build call that creates the product.
+
+251
+00:22:43.403 --> 00:22:49.079
+In the modern fluent form, every setter returns the builder, so the calls chain.
+
+252
+00:22:49.079 --> 00:22:54.118
+The original Gang of Four form adds a director and a builder interface.
+
+253
+00:22:54.118 --> 00:23:04.478
+For ClassSession, the builder applies defaults, such as the average capacity of twenty from the case packet, and build refuses a capacity of zero.
+
+254
+00:23:04.478 --> 00:23:12.000
+The object is only ever created in a valid state, so a builder is a natural place to enforce an invariant.
+
+255
+00:23:12.000 --> 00:23:12.559
+Factory.
+
+256
+00:23:12.559 --> 00:23:21.021
+The problem: callers should not decide which concrete class or configuration to create, and that decision keeps changing.
+
+257
+00:23:21.021 --> 00:23:30.462
+Pulse sells Basic, Premium and Elite tiers, and they differ in which classes a member may book and whether the waitlist gives priority.
+
+258
+00:23:30.462 --> 00:23:39.762
+Suppose the sign up screen, the data import from ClassSpot, and the upgrade flow each contain their own if and else on the tier code.
+
+259
+00:23:39.762 --> 00:23:44.168
+When Elite changes, that is three edits and one forgotten edit.
+
+260
+00:23:44.168 --> 00:23:54.517
+A MembershipFactory has a create operation, often static, that takes the tier and the member and returns a Membership with the right rules attached.
+
+261
+00:23:54.517 --> 00:23:57.105
+The three callers make one call each.
+
+262
+00:23:57.105 --> 00:23:59.622
+One design detail is worth noticing.
+
+263
+00:23:59.622 --> 00:24:04.657
+Members can change tier, and an existing object cannot change its class.
+
+264
+00:24:04.657 --> 00:24:12.000
+So the factory attaches tier rules to a Membership, rather than creating a different class for each tier.
+
+265
+00:24:12.000 --> 00:24:15.576
+The catalog has two formal variants of factory.
+
+266
+00:24:15.576 --> 00:24:19.608
+In Factory Method, a subclass decides what to create.
+
+267
+00:24:19.608 --> 00:24:25.239
+In Abstract Factory, one factory makes a whole family of related products.
+
+268
+00:24:25.239 --> 00:24:32.771
+What we drew is the simple factory that most teams use day to day: one class, one create operation.
+
+269
+00:24:32.771 --> 00:24:39.390
+Its weakness is that the if and else chain it hides can grow, so split it when it does.
+
+270
+00:24:39.390 --> 00:24:43.651
+Builder and Factory are easy to blur, so here is a test.
+
+271
+00:24:43.651 --> 00:24:49.281
+A builder assembles one object from many optional parts, in several steps.
+
+272
+00:24:49.281 --> 00:24:53.618
+A factory makes one choice among kinds, in a single call.
+
+273
+00:24:53.618 --> 00:24:59.172
+The diagram shows all three side by side, with static members underlined.
+
+274
+00:24:59.172 --> 00:24:59.613
+Recap.
+
+275
+00:24:59.613 --> 00:25:05.635
+A pattern is a named solution to a recurring problem, with a structure and a cost.
+
+276
+00:25:05.635 --> 00:25:10.776
+Singleton gives one shared instance, and a hidden global as the price.
+
+277
+00:25:10.776 --> 00:25:16.430
+Builder assembles an object with many options and can enforce its invariants.
+
+278
+00:25:16.430 --> 00:25:20.690
+Factory moves the choice of what to create into one place.
+
+279
+00:25:20.690 --> 00:25:25.547
+Now the structural patterns, which are about how classes fit together.
+
+280
+00:25:25.547 --> 00:25:26.449
+Facade first.
+
+281
+00:25:26.449 --> 00:25:34.985
+The problem: a group of collaborating classes is hard to use correctly, and many callers repeat the same sequence of calls.
+
+282
+00:25:34.985 --> 00:25:37.205
+Booking a class is exactly that.
+
+283
+00:25:37.205 --> 00:25:45.255
+Check the membership, check capacity, create the booking, confirm or waitlist it, and send a message, in that order.
+
+284
+00:25:45.255 --> 00:25:54.762
+If the member app and the front desk console each write that sequence themselves, sooner or later one of them forgets the capacity check.
+
+285
+00:25:54.762 --> 00:26:00.452
+A facade is a class with a few simple operations that calls the classes behind it.
+
+286
+00:26:00.452 --> 00:26:04.477
+BookingFacade offers bookClass, cancelBooking and checkIn.
+
+287
+00:26:04.477 --> 00:26:12.666
+Callers depend on the facade only, and in UML the dependency arrows run from the facade to the classes it coordinates.
+
+288
+00:26:12.666 --> 00:26:16.552
+The BookingService from lecture eight A plays this role.
+
+289
+00:26:16.552 --> 00:26:17.103
+Adapter.
+
+290
+00:26:17.103 --> 00:26:23.647
+The problem: code you want to reuse has the wrong interface for the code that needs to call it.
+
+291
+00:26:23.647 --> 00:26:34.875
+The case packet says Pulse keeps its existing payment gateway, and the Pulse Booking and Membership System, or PBMS, must integrate with it rather than replace it.
+
+292
+00:26:34.875 --> 00:26:39.903
+Billing code wants to say charge, giving a member and an amount of money.
+
+293
+00:26:39.903 --> 00:26:47.893
+The vendor's software development kit, the SDK, wants createCharge, giving a whole number of cents and a card token.
+
+294
+00:26:47.893 --> 00:26:52.233
+Those interfaces do not match, and they are not ours to change.
+
+295
+00:26:52.233 --> 00:26:54.231
+The solution has three parts.
+
+296
+00:26:54.231 --> 00:26:59.121
+The billing code depends on an interface we define, called PaymentPort.
+
+297
+00:26:59.121 --> 00:27:02.566
+A PaymentGatewayAdapter implements that interface.
+
+298
+00:27:02.566 --> 00:27:14.069
+And inside, the adapter holds the vendor's class, converts money to cents, finds the token, and translates the vendor's error codes into errors the domain understands.
+
+299
+00:27:14.069 --> 00:27:14.924
+Two payoffs.
+
+300
+00:27:14.924 --> 00:27:19.201
+If Pulse changes payment provider, only the adapter changes.
+
+301
+00:27:19.201 --> 00:27:24.048
+And tests can use a fake PaymentPort that never touches a real card.
+
+302
+00:27:24.048 --> 00:27:32.673
+This is the physical architecture layer from lecture eight A doing its job: vendor types stay outside the problem domain.
+
+303
+00:27:32.673 --> 00:27:36.237
+The costs are another layer and some mapping code.
+
+304
+00:27:36.237 --> 00:27:43.508
+Differences that do not map cleanly, such as timeouts and partial failures, still need real decisions.
+
+305
+00:27:43.508 --> 00:27:50.993
+Adapter and Facade look alike on a diagram, since both stand in front of other classes, so use this test.
+
+306
+00:27:50.993 --> 00:27:54.842
+An adapter makes one interface fit the one you expect.
+
+307
+00:27:54.842 --> 00:27:58.263
+A facade offers a simpler front to many classes.
+
+308
+00:27:58.263 --> 00:28:00.616
+The first is about compatibility.
+
+309
+00:28:00.616 --> 00:28:02.897
+The second is about convenience.
+
+310
+00:28:02.897 --> 00:28:04.797
+Now the behavioral patterns.
+
+311
+00:28:04.797 --> 00:28:14.161
+Strategy: a behavior has several interchangeable versions, and the choice must be made at run time without conditional code in the caller.
+
+312
+00:28:14.161 --> 00:28:18.912
+Members choose email, text message or push notification for reminders.
+
+313
+00:28:18.912 --> 00:28:27.326
+Without a pattern, the reminder code is full of if and else on the preferred channel, and each new channel means editing it.
+
+314
+00:28:27.326 --> 00:28:33.094
+With Strategy, an interface called NotificationStrategy declares one operation, send.
+
+315
+00:28:33.094 --> 00:28:36.012
+Each channel is a class that implements it.
+
+316
+00:28:36.012 --> 00:28:43.477
+A Notifier class holds a reference to the interface, picked from the member's preference, and just calls send.
+
+317
+00:28:43.477 --> 00:28:48.702
+A chat channel next year is one new class and no change to the reminder code.
+
+318
+00:28:48.702 --> 00:28:52.095
+The waitlist promotion order is another candidate.
+
+319
+00:28:52.095 --> 00:28:57.931
+If studio managers want to try different orders each season, each order is a strategy.
+
+320
+00:28:57.931 --> 00:28:58.524
+Observer.
+
+321
+00:28:58.524 --> 00:29:06.304
+The problem: when one object changes, several others must react, and the changing object should not know who they are.
+
+322
+00:29:06.304 --> 00:29:08.150
+The structure has two roles.
+
+323
+00:29:08.150 --> 00:29:12.567
+The subject keeps a list of observers and offers attach and detach.
+
+324
+00:29:12.567 --> 00:29:18.039
+The observers implement a small interface with one operation, here called onChange.
+
+325
+00:29:18.039 --> 00:29:27.137
+When the subject's state changes, it calls onChange on every observer in its list, handing each an event object that describes the change.
+
+326
+00:29:27.137 --> 00:29:36.367
+In the diagram, Booking points to the BookingObserver interface with multiplicity zero to many, which says it holds any number of observers.
+
+327
+00:29:36.367 --> 00:29:41.180
+And MemberNotifier, RosterView and FillRateCounter realize the interface.
+
+328
+00:29:41.180 --> 00:29:48.828
+That is the dashed line with the hollow triangle, the same notation you used for realization in the payment adapter.
+
+329
+00:29:48.828 --> 00:29:50.649
+Why would Pulse want this?
+
+330
+00:29:50.649 --> 00:29:54.573
+When a Booking changes status, three things must happen.
+
+331
+00:29:54.573 --> 00:29:56.605
+A message goes to the member.
+
+332
+00:29:56.605 --> 00:29:58.847
+The front desk roster refreshes.
+
+333
+00:29:58.847 --> 00:30:02.841
+And the fill rate figure that corporate reads is updated.
+
+334
+00:30:02.841 --> 00:30:06.625
+Without the pattern, Booking calls all three directly.
+
+335
+00:30:06.625 --> 00:30:16.855
+In lecture eight A terms, its efferent coupling goes up by three, and every new listener, say an equipment dashboard, means editing Booking again.
+
+336
+00:30:16.855 --> 00:30:20.429
+With the pattern, Booking depends on one interface.
+
+337
+00:30:20.429 --> 00:30:21.059
+Count it.
+
+338
+00:30:21.059 --> 00:30:23.652
+Three direct dependencies become one.
+
+339
+00:30:23.652 --> 00:30:27.366
+And adding a fourth observer edits no existing class.
+
+340
+00:30:27.366 --> 00:30:29.117
+Watch the flow on screen.
+
+341
+00:30:29.117 --> 00:30:37.806
+The status moves from waitlisted to confirmed, Booking builds an event, and the same event travels to each observer in turn.
+
+342
+00:30:37.806 --> 00:30:41.379
+Booking never learns what any of them does with it.
+
+343
+00:30:41.379 --> 00:30:42.755
+The costs are real.
+
+344
+00:30:42.755 --> 00:30:49.419
+The order of updates is not guaranteed, so no observer may depend on running before another.
+
+345
+00:30:49.419 --> 00:30:54.199
+If notification is synchronous, a slow observer slows the subject.
+
+346
+00:30:54.199 --> 00:31:01.877
+A forgotten detach leaves a dead observer in the list, which leaks memory and sends messages nobody reads.
+
+347
+00:31:01.877 --> 00:31:11.147
+And a chain, where one observer's reaction changes another object that has observers of its own, is hard to trace in a debugger.
+
+348
+00:31:11.147 --> 00:31:13.900
+Do not confuse Observer with Strategy.
+
+349
+00:31:13.900 --> 00:31:18.463
+A strategy is one chosen worker that does a job for its caller.
+
+350
+00:31:18.463 --> 00:31:23.822
+Observers are many passive listeners who are told that something happened.
+
+351
+00:31:23.822 --> 00:31:25.995
+The easiest check is the verb.
+
+352
+00:31:25.995 --> 00:31:28.675
+A strategy is called to do something.
+
+353
+00:31:28.675 --> 00:31:31.862
+An observer is told something has been done.
+
+354
+00:31:31.862 --> 00:31:37.411
+Choosing a pattern starts from the problem sentence, not from the pattern name.
+
+355
+00:31:37.411 --> 00:31:39.729
+Listen for the tell tale phrases.
+
+356
+00:31:39.729 --> 00:31:43.241
+Exactly one, reachable from everywhere: Singleton.
+
+357
+00:31:43.241 --> 00:31:46.893
+Many optional parts and a long constructor: Builder.
+
+358
+00:31:46.893 --> 00:31:50.545
+Callers keep deciding which kind to create: Factory.
+
+359
+00:31:50.545 --> 00:31:54.198
+Everyone repeats the same sequence of calls: Facade.
+
+360
+00:31:54.198 --> 00:31:56.867
+The interface does not match: Adapter.
+
+361
+00:31:56.867 --> 00:32:00.589
+Several interchangeable ways to do one job: Strategy.
+
+362
+00:32:00.589 --> 00:32:04.242
+When this changes, many things must react: Observer.
+
+363
+00:32:04.242 --> 00:32:07.192
+Open the pattern cards widget on the page.
+
+364
+00:32:07.192 --> 00:32:13.162
+Each card shows the problem, the UML structure, the Pulse example and the trade offs.
+
+365
+00:32:13.162 --> 00:32:16.182
+Then switch to the which pattern fits mode.
+
+366
+00:32:16.182 --> 00:32:21.661
+It gives you ten problems, and two of them have no pattern as the best answer.
+
+367
+00:32:21.661 --> 00:32:28.966
+A stateless helper does not need a singleton, and a rule with only one version does not need a strategy.
+
+368
+00:32:28.966 --> 00:32:29.369
+Recap.
+
+369
+00:32:29.369 --> 00:32:31.791
+Facade gives callers one front door.
+
+370
+00:32:31.791 --> 00:32:36.433
+Adapter makes an interface you do not control fit the one you expect.
+
+371
+00:32:36.433 --> 00:32:40.536
+Strategy swaps one algorithm for another behind an interface.
+
+372
+00:32:40.536 --> 00:32:45.380
+Observer lets a subject announce a change without knowing its listeners.
+
+373
+00:32:45.380 --> 00:32:50.897
+Start from the problem sentence, and remember that sometimes no pattern is needed.
+
+374
+00:32:50.897 --> 00:32:53.041
+Patterns reuse a design idea.
+
+375
+00:32:53.041 --> 00:32:59.546
+Software can also be reused as working code, and three kinds differ in who is in charge.
+
+376
+00:32:59.546 --> 00:33:08.196
+A library is a collection of ready made classes and functions for a job like date handling, money or file management.
+
+377
+00:33:08.196 --> 00:33:10.266
+Your code calls the library.
+
+378
+00:33:10.266 --> 00:33:18.695
+A framework is a skeleton that provides the structure of an application, and it calls your code at defined points.
+
+379
+00:33:18.695 --> 00:33:23.722
+A web framework receives the request, then calls your booking logic.
+
+380
+00:33:23.722 --> 00:33:27.049
+That reversal is called inversion of control.
+
+381
+00:33:27.049 --> 00:33:34.072
+A component is a self contained unit you plug into a system and use only through its interface.
+
+382
+00:33:34.072 --> 00:33:37.103
+The payment gateway's SDK is a component.
+
+383
+00:33:37.103 --> 00:33:40.430
+So is a calendar widget on a schedule screen.
+
+384
+00:33:40.430 --> 00:33:46.345
+Pulse's date and time library sits in the foundation layer from lecture eight A.
+
+385
+00:33:46.345 --> 00:33:51.625
+Every component has an API, short for application programming interface.
+
+386
+00:33:51.625 --> 00:33:54.778
+That is the set of operations you may call.
+
+387
+00:33:54.778 --> 00:33:56.611
+And an API is a contract.
+
+388
+00:33:56.611 --> 00:34:00.864
+It says what each operation requires and what it promises.
+
+389
+00:34:00.864 --> 00:34:12.010
+So everything we just learned about contracts applies to every library and component you adopt, and when a vendor changes an API, your contract changes.
+
+390
+00:34:12.010 --> 00:34:13.330
+Reuse is valuable.
+
+391
+00:34:13.330 --> 00:34:18.684
+It saves effort, and the code is often better tested than yours would be.
+
+392
+00:34:18.684 --> 00:34:26.897
+But it adds a dependency, a learning cost, license terms, a stream of security updates, and the risk of lock in.
+
+393
+00:34:26.897 --> 00:34:29.903
+The defense is one you have already seen.
+
+394
+00:34:29.903 --> 00:34:38.483
+Put the vendor's interface behind your own, as the payment adapter does, so the dependency sits in exactly one class.
+
+395
+00:34:38.483 --> 00:34:40.590
+Now the design optimizations.
+
+396
+00:34:40.590 --> 00:34:47.928
+There are six checks, and each one buys speed or simplicity of operation by giving up some structure.
+
+397
+00:34:47.928 --> 00:34:49.382
+First, access paths.
+
+398
+00:34:49.382 --> 00:34:57.447
+If a frequent message has to travel through several objects to reach its target, consider a direct association.
+
+399
+00:34:57.447 --> 00:35:01.661
+The cost is a redundant link that must be kept consistent.
+
+400
+00:35:01.661 --> 00:35:03.041
+Second, attributes.
+
+401
+00:35:03.041 --> 00:35:08.345
+Ask which methods use an attribute, and which objects call those methods.
+
+402
+00:35:08.345 --> 00:35:18.009
+If an attribute is read mostly through messages from another class, moving it, or the method, next to its main user removes messages.
+
+403
+00:35:18.009 --> 00:35:22.732
+Do not do it blindly, because it can damage the focus of a class.
+
+404
+00:35:22.732 --> 00:35:23.822
+Third, fan out.
+
+405
+00:35:23.822 --> 00:35:27.382
+Fan out is the number of messages a method sends.
+
+406
+00:35:27.382 --> 00:35:31.669
+Direct fan out counts the messages the method sends itself.
+
+407
+00:35:31.669 --> 00:35:36.828
+Indirect fan out also counts the messages sent by the methods it calls.
+
+408
+00:35:36.828 --> 00:35:39.467
+Let's read fan out on a real method.
+
+409
+00:35:39.467 --> 00:35:46.361
+The draft requestBooking from lecture seven A, on the confirm path, sends six messages itself.
+
+410
+00:35:46.361 --> 00:35:49.294
+Ask the membership whether it is active.
+
+411
+00:35:49.294 --> 00:35:50.687
+Create the booking.
+
+412
+00:35:50.687 --> 00:35:53.180
+Ask the session to check capacity.
+
+413
+00:35:53.180 --> 00:35:54.647
+Confirm the booking.
+
+414
+00:35:54.647 --> 00:35:56.920
+Add the booking to the session.
+
+415
+00:35:56.920 --> 00:35:58.533
+Send the confirmation.
+
+416
+00:35:58.533 --> 00:36:00.000
+Direct fan out, six.
+
+417
+00:36:00.000 --> 00:36:03.080
+Now attach the three observers to Booking.
+
+418
+00:36:03.080 --> 00:36:09.460
+Confirm now sends three more messages that the caller never sees, one to each observer.
+
+419
+00:36:09.460 --> 00:36:14.299
+Indirect fan out has grown, and nothing in requestBooking changed.
+
+420
+00:36:14.299 --> 00:36:17.453
+That is why you count indirect fan out too.
+
+421
+00:36:17.453 --> 00:36:30.065
+To reduce it, delegate a step to the class that owns the data, introduce a facade so callers send one message, or publish an event instead of calling each listener by name.
+
+422
+00:36:30.065 --> 00:36:34.759
+Each moves messages around, so ask which place is the right one.
+
+423
+00:36:34.759 --> 00:36:36.532
+Fourth, execution order.
+
+424
+00:36:36.532 --> 00:36:41.263
+In a heavily used method, run cheap tests before expensive ones.
+
+425
+00:36:41.263 --> 00:36:50.871
+In check in, test the local conditions first, status is confirmed and the class is today, before the step that reads from storage.
+
+426
+00:36:50.871 --> 00:36:52.792
+Fifth, derived attributes.
+
+427
+00:36:52.792 --> 00:37:01.587
+If the same value is recomputed again and again, store it, keep it up to date, and mark it in UML with a leading slash.
+
+428
+00:37:01.587 --> 00:37:07.944
+ClassSession could store slash seats taken, and update it on every confirm and cancel.
+
+429
+00:37:07.944 --> 00:37:16.147
+The stored value then needs an invariant tying it to the real count, so a missed update is a detectable defect.
+
+430
+00:37:16.147 --> 00:37:18.439
+Sixth, one to one associations.
+
+431
+00:37:18.439 --> 00:37:25.682
+If two classes always exist together and are always used together, merging them removes a message.
+
+432
+00:37:25.682 --> 00:37:28.564
+That applies only to a true one to one.
+
+433
+00:37:28.564 --> 00:37:34.107
+If the second object is optional, zero or one, merging leaves empty fields.
+
+434
+00:37:34.107 --> 00:37:39.724
+A check in record that cannot exist without its booking is a fair candidate.
+
+435
+00:37:39.724 --> 00:37:43.663
+Now the restraint, which matters as much as the checks.
+
+436
+00:37:43.663 --> 00:37:49.534
+Every one of those six trades something away: redundancy, coupling or readability.
+
+437
+00:37:49.534 --> 00:37:55.693
+So do them only for a path that you have measured and found slow, where people notice.
+
+438
+00:37:55.693 --> 00:37:57.912
+The case packet gives us scale.
+
+439
+00:37:57.912 --> 00:38:04.858
+About one hundred eighty check ins per studio on a weekday, about two hundred fifty on a weekend.
+
+440
+00:38:04.858 --> 00:38:12.306
+As an extreme and purely illustrative case, suppose a whole weekday's check ins arrived inside one hour.
+
+441
+00:38:12.306 --> 00:38:18.464
+One hundred eighty requests in thirty six hundred seconds is one every twenty seconds.
+
+442
+00:38:18.464 --> 00:38:22.474
+A sensibly designed method will not strain at that rate.
+
+443
+00:38:22.474 --> 00:38:30.565
+The delay a member feels at the front desk comes from weak Wi-Fi and from people, not from counting method calls.
+
+444
+00:38:30.565 --> 00:38:31.854
+Good design first.
+
+445
+00:38:31.854 --> 00:38:33.931
+Measured optimization second.
+
+446
+00:38:33.931 --> 00:38:34.357
+Recap.
+
+447
+00:38:34.357 --> 00:38:42.089
+You call a library, a framework calls you, and a component plugs in through an API that acts as its contract.
+
+448
+00:38:42.089 --> 00:38:48.969
+Six optimization checks can improve a design, and each one costs redundancy, coupling or clarity.
+
+449
+00:38:48.969 --> 00:38:53.793
+So measure first, and protect any redundant value with an invariant.
+
+450
+00:38:53.793 --> 00:38:58.343
+A contract formalizes what a client may count on from a supplier.
+
+451
+00:38:58.343 --> 00:39:03.173
+English is fine for a first draft, but English leaves room for doubt.
+
+452
+00:39:03.173 --> 00:39:06.534
+The Object Constraint Language, OCL, removes it.
+
+453
+00:39:06.534 --> 00:39:11.784
+OCL is part of the UML family, standardized by the Object Management Group.
+
+454
+00:39:11.784 --> 00:39:20.464
+It is declarative, which means an expression says what holds, not how to compute it, and expressions never change the model.
+
+455
+00:39:20.464 --> 00:39:27.464
+Every constraint hangs on a context, the class or operation it describes, and begins with a keyword.
+
+456
+00:39:27.464 --> 00:39:31.945
+Pre for precondition, post for postcondition, inv for invariant.
+
+457
+00:39:31.945 --> 00:39:41.395
+Inside, self means the object, result means the value returned, and a name followed by at pre means the value before the operation ran.
+
+458
+00:39:41.395 --> 00:39:49.655
+To keep our lines short, I will write Confirmed where strict OCL writes the enumeration name, double colon, Confirmed.
+
+459
+00:39:49.655 --> 00:39:52.138
+OCL has four families of operator.
+
+460
+00:39:52.138 --> 00:39:59.659
+Comparison: equals, not equals, less than, less than or equal, greater than, and greater than or equal.
+
+461
+00:39:59.659 --> 00:40:01.631
+Two details trip people up.
+
+462
+00:40:01.631 --> 00:40:09.736
+Equality is a single equals sign, and not equal is written as a less than sign followed by a greater than sign.
+
+463
+00:40:09.736 --> 00:40:16.966
+And a common typo writes greater than or equal with the symbols reversed, equals then greater than.
+
+464
+00:40:16.966 --> 00:40:20.982
+The correct form is the greater than sign, then equals.
+
+465
+00:40:20.982 --> 00:40:26.677
+Logical: and, or, not, exclusive or, implies, and the if then else endif form.
+
+466
+00:40:26.677 --> 00:40:29.744
+Arithmetic: plus, minus, times and divide.
+
+467
+00:40:29.744 --> 00:40:38.361
+And collection operations, applied with an arrow rather than a dot: size, is empty, includes, sum, select and for all.
+
+468
+00:40:38.361 --> 00:40:46.759
+The arrow is how OCL tells you that a collection is being operated on, rather than an ordinary property being read.
+
+469
+00:40:46.759 --> 00:40:50.778
+Let's write the cancel contract in OCL and read it aloud.
+
+470
+00:40:50.778 --> 00:40:55.291
+Context: Booking, double colon, cancel, taking the request time.
+
+471
+00:40:55.291 --> 00:41:04.740
+Pre: status equals Waitlisted, or, in brackets, status equals Confirmed and the session's start time is greater than the request time.
+
+472
+00:41:04.740 --> 00:41:06.856
+Post: status equals Cancelled.
+
+473
+00:41:06.856 --> 00:41:15.741
+A second post clause: if status at pre was Confirmed, then the session's seats taken now equals seats taken at pre, minus one.
+
+474
+00:41:15.741 --> 00:41:18.561
+And a separate context for ClassSession.
+
+475
+00:41:18.561 --> 00:41:27.799
+Invariant: bookings, arrow, select the ones whose status is Confirmed or CheckedIn, arrow, size, is less than or equal to capacity.
+
+476
+00:41:27.799 --> 00:41:32.806
+That one line is a filter followed by a count followed by a comparison.
+
+477
+00:41:32.806 --> 00:41:36.825
+Notice that cancel takes the request time as a parameter.
+
+478
+00:41:36.825 --> 00:41:42.960
+OCL has no built in clock, and a method that reads the system clock hides a dependency.
+
+479
+00:41:42.960 --> 00:41:46.345
+Passing the time in makes the contract testable.
+
+480
+00:41:46.345 --> 00:41:49.518
+Here is a business rule stated in English.
+
+481
+00:41:49.518 --> 00:41:55.563
+If the balance owed is one hundred dollars or less, the late fee is one percent.
+
+482
+00:41:55.563 --> 00:41:56.092
+In OCL.
+
+483
+00:41:56.092 --> 00:41:59.567
+Context Membership, late fee, returning Money.
+
+484
+00:41:59.567 --> 00:42:03.421
+Pre: balance owed is greater than or equal to zero.
+
+485
+00:42:03.421 --> 00:42:11.657
+Post: balance owed less than or equal to one hundred implies result equals balance owed times point zero one.
+
+486
+00:42:11.657 --> 00:42:13.999
+Three things deserve attention.
+
+487
+00:42:13.999 --> 00:42:16.266
+First, the less than or equal.
+
+488
+00:42:16.266 --> 00:42:19.590
+A balance of exactly one hundred is covered.
+
+489
+00:42:19.590 --> 00:42:27.675
+The wrong operator would change the answer for one value only, exactly the bug a contract exists to expose.
+
+490
+00:42:27.675 --> 00:42:29.639
+Second, a frame condition.
+
+491
+00:42:29.639 --> 00:42:38.706
+A query that computes a fee must not change the balance, so a third clause says balance owed equals balance owed at pre.
+
+492
+00:42:38.706 --> 00:42:41.426
+Third, this rule is an illustration.
+
+493
+00:42:41.426 --> 00:42:48.000
+The case packet gives no late fee policy, so treat it as an exercise, not a Pulse rule.
+
+494
+00:42:48.000 --> 00:42:49.524
+Now the subtle part.
+
+495
+00:42:49.524 --> 00:42:57.448
+The word implies means that if the left side is false, the whole clause is true, whatever the result is.
+
+496
+00:42:57.448 --> 00:43:02.477
+So what does this contract say for a balance of two hundred fifty?
+
+497
+00:43:02.477 --> 00:43:03.087
+Nothing.
+
+498
+00:43:03.087 --> 00:43:04.915
+Any result satisfies it.
+
+499
+00:43:04.915 --> 00:43:06.973
+The contract is incomplete.
+
+500
+00:43:06.973 --> 00:43:08.878
+Maybe that is deliberate.
+
+501
+00:43:08.878 --> 00:43:11.544
+Maybe the business has not decided.
+
+502
+00:43:11.544 --> 00:43:21.298
+Or maybe a clause is missing, and a programmer will fill the gap with a guess, exactly like our two developers in the cold open.
+
+503
+00:43:21.298 --> 00:43:27.165
+Writing a contract forces you to find those gaps, which is most of its value.
+
+504
+00:43:27.165 --> 00:43:36.613
+If your team has no tool that checks OCL, write the same clauses as plain sentences and turn them into assertions and tests.
+
+505
+00:43:36.613 --> 00:43:44.690
+The gain comes from writing the clause, because writing it exposes the missing data and the missing cases.
+
+506
+00:43:44.690 --> 00:43:49.050
+On the page, open the contract builder tab of the same widget.
+
+507
+00:43:49.050 --> 00:43:51.582
+Choose the Booking cancel operation.
+
+508
+00:43:51.582 --> 00:43:54.185
+You will see eight candidate clauses.
+
+509
+00:43:54.185 --> 00:44:00.304
+Sort each one into precondition, postcondition, invariant, or not part of the contract.
+
+510
+00:44:00.304 --> 00:44:01.851
+Two of them are traps.
+
+511
+00:44:01.851 --> 00:44:09.658
+The Cancel button turning grey is a screen behavior, and looping over the waitlist is an implementation detail.
+
+512
+00:44:09.658 --> 00:44:11.768
+Neither belongs in a contract.
+
+513
+00:44:11.768 --> 00:44:14.512
+Then use call it, and pick a situation.
+
+514
+00:44:14.512 --> 00:44:25.695
+A confirmed booking, ten minutes after class started, breaks the precondition, and the widget says it is the caller's fault and offers three ways to handle it.
+
+515
+00:44:25.695 --> 00:44:35.612
+A faulty version that forgets to release the seat breaks the postcondition, and then no handling choice helps, because the supplier is wrong.
+
+516
+00:44:35.612 --> 00:44:41.379
+Try the late fee for two hundred fifty dollars and watch the contract fall silent.
+
+517
+00:44:41.379 --> 00:44:41.792
+Recap.
+
+518
+00:44:41.792 --> 00:44:45.847
+A contract is preconditions, postconditions and invariants.
+
+519
+00:44:45.847 --> 00:44:51.965
+OCL writes them with a context, self, result and at pre, using four families of operator.
+
+520
+00:44:51.965 --> 00:45:02.483
+The implies operator leaves gaps when its left side is false, and the main value of writing a contract is finding those gaps before a programmer guesses.
+
+521
+00:45:02.483 --> 00:45:04.520
+Pause the video and try this.
+
+522
+00:45:04.520 --> 00:45:10.212
+Look at the Booking state machine and find every arrow that leads into Confirmed.
+
+523
+00:45:10.212 --> 00:45:13.374
+Then write the OCL for the confirm operation.
+
+524
+00:45:13.374 --> 00:45:15.904
+One precondition, one postcondition.
+
+525
+00:45:15.904 --> 00:45:17.379
+You have two minutes.
+
+526
+00:47:17.379 --> 00:47:19.857
+The answer: context Booking, confirm.
+
+527
+00:47:19.857 --> 00:47:23.740
+Pre: status equals Requested, or status equals Waitlisted.
+
+528
+00:47:23.740 --> 00:47:25.749
+Post: status equals Confirmed.
+
+529
+00:47:25.749 --> 00:47:34.252
+Those two clauses are the two arrows into Confirmed on the state machine, capacityChecked with seats available, and spotOpened.
+
+530
+00:47:34.252 --> 00:47:40.345
+If your precondition had only Requested, you would have missed promotion from the waitlist.
+
+531
+00:47:40.345 --> 00:47:43.291
+Now, a contract says what a method promises.
+
+532
+00:47:43.291 --> 00:47:47.241
+The method specification says what a programmer must build.
+
+533
+00:47:47.241 --> 00:47:52.129
+You write one for each method that is not obvious, and it has four parts.
+
+534
+00:47:52.129 --> 00:47:53.468
+General information.
+
+535
+00:47:53.468 --> 00:47:53.937
+Events.
+
+536
+00:47:53.937 --> 00:47:55.008
+Message passing.
+
+537
+00:47:55.008 --> 00:47:56.213
+And the algorithm.
+
+538
+00:47:56.213 --> 00:48:01.369
+The nice thing is that every part can be taken from a model you already have.
+
+539
+00:48:01.369 --> 00:48:03.310
+Nothing here is new analysis.
+
+540
+00:48:03.310 --> 00:48:14.442
+General information is the header: method name, class, visibility, parameters and return type, the use case or requirement it serves, and its contract.
+
+541
+00:48:14.442 --> 00:48:20.192
+It comes from the class diagram, the use case and the contract you just wrote.
+
+542
+00:48:20.192 --> 00:48:23.067
+Events record what triggers the method.
+
+543
+00:48:23.067 --> 00:48:27.048
+A person's action, such as a tap or a form submission.
+
+544
+00:48:27.048 --> 00:48:29.259
+A message from another object.
+
+545
+00:48:29.259 --> 00:48:32.872
+Or the passage of time, such as the class ending.
+
+546
+00:48:32.872 --> 00:48:39.432
+They come from the use case flow, the state machine events and the user interface design.
+
+547
+00:48:39.432 --> 00:48:44.445
+For requestBooking, the event is the member tapping Book in the app.
+
+548
+00:48:44.445 --> 00:48:49.458
+For the no show, the event is time: the class ends with no check in.
+
+549
+00:48:49.458 --> 00:49:00.000
+An event also tells you where responsibility starts, because it says which layer, the screen, the service or a scheduler, will call the method.
+
+550
+00:49:00.000 --> 00:49:08.222
+Message passing lists the messages the method receives and the messages it sends, with arguments and return values.
+
+551
+00:49:08.222 --> 00:49:10.653
+Take it from the sequence diagram.
+
+552
+00:49:10.653 --> 00:49:14.014
+Arrows into the method's lifeline are received.
+
+553
+00:49:14.014 --> 00:49:15.873
+Arrows out of it are sent.
+
+554
+00:49:15.873 --> 00:49:22.522
+In the Book a Class diagram from lecture seven A, requestBooking is received from the member.
+
+555
+00:49:22.522 --> 00:49:39.110
+It sends the membership check, create to make the Booking, check capacity to the session, then either confirm followed by add booking and a confirmation message, or waitlist, which returns a position, followed by a waitlist message.
+
+556
+00:49:39.110 --> 00:49:43.614
+Count what is sent on one path and you have the direct fan out.
+
+557
+00:49:43.614 --> 00:49:52.552
+And every arrow you list must also be an operation on the receiving class, which is the balancing check from lecture eight A.
+
+558
+00:49:52.552 --> 00:49:57.243
+The algorithm specification describes the steps, decisions and loops.
+
+559
+00:49:57.243 --> 00:50:04.178
+Write it as pseudocode, structured English or a decision table, and take it from the activity diagram.
+
+560
+00:50:04.178 --> 00:50:05.946
+Actions become statements.
+
+561
+00:50:05.946 --> 00:50:08.190
+Decision nodes become conditions.
+
+562
+00:50:08.190 --> 00:50:09.482
+Loops become loops.
+
+563
+00:50:09.482 --> 00:50:13.017
+For requestBooking: load the member and the session.
+
+564
+00:50:13.017 --> 00:50:16.689
+If the membership is not active, report that and stop.
+
+565
+00:50:16.689 --> 00:50:19.544
+Create the booking in the Requested state.
+
+566
+00:50:19.544 --> 00:50:26.004
+If the session has space, confirm the booking, add it to the session and send the confirmation.
+
+567
+00:50:26.004 --> 00:50:30.831
+Otherwise, waitlist it and send the waitlist message with its position.
+
+568
+00:50:30.831 --> 00:50:32.123
+Return the booking.
+
+569
+00:50:32.123 --> 00:50:33.279
+Notice the style.
+
+570
+00:50:33.279 --> 00:50:35.590
+It describes behavior, not syntax.
+
+571
+00:50:35.590 --> 00:50:38.310
+It says if the class has space, confirm.
+
+572
+00:50:38.310 --> 00:50:42.390
+It does not say call booking dot confirm inside an if block.
+
+573
+00:50:42.390 --> 00:50:45.517
+A programmer in any language can implement it.
+
+574
+00:50:45.517 --> 00:50:48.793
+Two habits keep a method specification useful.
+
+575
+00:50:48.793 --> 00:50:52.211
+First, keep it consistent with the other models.
+
+576
+00:50:52.211 --> 00:51:02.964
+Every message in the specification should appear in the sequence diagram, every decision in the activity diagram, and every guard in the state machine.
+
+577
+00:51:02.964 --> 00:51:10.441
+It takes minutes, and it is the balancing from lecture eight A applied one more time at the finest level.
+
+578
+00:51:10.441 --> 00:51:12.791
+Second, a caution about the form.
+
+579
+00:51:12.791 --> 00:51:24.683
+The exact fields of the method specification form differ between editions of the textbook, so verify the layout against your own edition of Dennis, Wixom and Tegarden.
+
+580
+00:51:24.683 --> 00:51:31.448
+Lecture ten B is a workshop where you write several of these, so today you only need the shape.
+
+581
+00:51:31.448 --> 00:51:31.832
+Recap.
+
+582
+00:51:31.832 --> 00:51:38.363
+A method specification has four parts: general information, events, message passing and the algorithm.
+
+583
+00:51:38.363 --> 00:51:40.987
+Each comes from a model you already drew.
+
+584
+00:51:40.987 --> 00:51:48.414
+Write the algorithm as behavior, not syntax, and check every message, decision and guard against the other diagrams.
+
+585
+00:51:48.414 --> 00:51:54.280
+Let's put one pair of classes, Booking and ClassSession, through the whole lecture.
+
+586
+00:51:54.280 --> 00:52:01.065
+Any numbers in this example that are not in the case packet are illustrations, not measurements.
+
+587
+00:52:01.065 --> 00:52:03.539
+Step one, necessary and sufficient.
+
+588
+00:52:03.539 --> 00:52:07.214
+Walk the Booking state machine against ClassSession.
+
+589
+00:52:07.214 --> 00:52:12.232
+The guard before class end, and the event class ends, need an end time.
+
+590
+00:52:12.232 --> 00:52:14.918
+ClassSession stores only a start time.
+
+591
+00:52:14.918 --> 00:52:17.179
+So we add a duration in minutes.
+
+592
+00:52:17.179 --> 00:52:22.692
+Waitlist position is already available from the creation time of each booking.
+
+593
+00:52:22.692 --> 00:52:28.770
+Elite priority is reachable by going from the booking to the member to the membership.
+
+594
+00:52:28.770 --> 00:52:31.032
+Nothing is removed in this pair.
+
+595
+00:52:31.032 --> 00:52:36.828
+The audit has one addition and no deletions, and we can say why for each decision.
+
+596
+00:52:36.828 --> 00:52:39.440
+Step two, visibility and signatures.
+
+597
+00:52:39.440 --> 00:52:43.575
+Booking status is private, so only Booking can change it.
+
+598
+00:52:43.575 --> 00:52:45.607
+Confirm takes no parameters.
+
+599
+00:52:45.607 --> 00:52:50.323
+Waitlist takes none and returns the queue position as an integer.
+
+600
+00:52:50.323 --> 00:52:52.500
+Cancel takes the request time.
+
+601
+00:52:52.500 --> 00:52:55.402
+Check in takes the time of the check in.
+
+602
+00:52:55.402 --> 00:52:59.392
+In each case, time is passed in, not read from a clock.
+
+603
+00:52:59.392 --> 00:53:03.963
+On ClassSession, capacity, start time and duration are private.
+
+604
+00:53:03.963 --> 00:53:16.080
+The public operations are has space, which returns a boolean, add booking, which takes a booking, and seats taken, which returns an integer, counted from the bookings.
+
+605
+00:53:16.080 --> 00:53:19.055
+Those three are used by the booking flow.
+
+606
+00:53:19.055 --> 00:53:24.642
+Notice what we avoided: there is no set status and no public capacity setter.
+
+607
+00:53:24.642 --> 00:53:29.793
+The class offers verbs from the use cases and keeps its data to itself.
+
+608
+00:53:29.793 --> 00:53:31.374
+Step three, contracts.
+
+609
+00:53:31.374 --> 00:53:43.233
+The cancel contract is the one we wrote in OCL: waitlisted, or confirmed before the class starts, then Cancelled, and a seat given back if the booking was confirmed.
+
+610
+00:53:43.233 --> 00:53:50.492
+For addBooking, the precondition is has space, and the postcondition is that seats taken grew by one.
+
+611
+00:53:50.492 --> 00:53:54.733
+The class invariant says seats taken never exceed capacity.
+
+612
+00:53:54.733 --> 00:54:00.482
+Now the specification adds a note that no diagram would have forced us to write.
+
+613
+00:54:00.482 --> 00:54:09.898
+When two members tap Book for the last seat at the same moment, the capacity check and the add must happen as one indivisible step.
+
+614
+00:54:09.898 --> 00:54:15.504
+Otherwise both checks pass, both bookings are added, and the invariant breaks.
+
+615
+00:54:15.504 --> 00:54:18.594
+A contract found a concurrency requirement.
+
+616
+00:54:18.594 --> 00:54:26.069
+Nobody had mentioned it in the use case, and the front desk would have discovered it on a busy Saturday.
+
+617
+00:54:26.069 --> 00:54:29.450
+Step four, patterns, including the ones we reject.
+
+618
+00:54:29.450 --> 00:54:38.378
+The team applies Observer to Booking status changes, with a member notifier, a roster view and a fill rate counter as the observers.
+
+619
+00:54:38.378 --> 00:54:43.585
+It puts a PaymentPort adapter around the payment gateway for renewal billing.
+
+620
+00:54:43.585 --> 00:54:46.899
+It writes a BookingFacade over the booking steps.
+
+621
+00:54:46.899 --> 00:54:49.739
+It uses a factory for Membership creation.
+
+622
+00:54:49.739 --> 00:54:52.986
+Now the rejections, which are equally important.
+
+623
+00:54:52.986 --> 00:54:58.937
+No builder for Booking, because creating one takes three required values and no options.
+
+624
+00:54:58.937 --> 00:55:05.091
+No singleton for settings, because the settings object is created at startup and passed in.
+
+625
+00:55:05.091 --> 00:55:10.772
+And Strategy is held back until a second notification channel is actually requested.
+
+626
+00:55:10.772 --> 00:55:14.559
+Three patterns declined, each with a reason in one line.
+
+627
+00:55:14.559 --> 00:55:21.931
+A design review should hear those reasons, because they show the patterns were chosen and not just collected.
+
+628
+00:55:21.931 --> 00:55:24.843
+Step five, optimization, with restraint.
+
+629
+00:55:24.843 --> 00:55:31.760
+The team keeps seats taken derived, counted from the bookings each time, and does not cache it.
+
+630
+00:55:31.760 --> 00:55:35.837
+A class has about twenty bookings, so counting is cheap.
+
+631
+00:55:35.837 --> 00:55:38.386
+The team records a trigger instead.
+
+632
+00:55:38.386 --> 00:55:47.851
+If the roster screens prove slow in testing, store the value, mark it as derived, and add the invariant that ties it to the count.
+
+633
+00:55:47.851 --> 00:55:53.530
+No access path is added, no statement order is changed, and nothing is merged.
+
+634
+00:55:53.530 --> 00:56:04.305
+The decision is documented with its condition, so that nobody needs to argue about it later, and nobody has to guess whether the redundancy is safe.
+
+635
+00:56:04.305 --> 00:56:06.562
+Restraint here is not laziness.
+
+636
+00:56:06.562 --> 00:56:11.586
+It is a recorded decision that can be reversed when evidence arrives.
+
+637
+00:56:11.586 --> 00:56:16.113
+Step six, a method specification for requestBooking in BookingService.
+
+638
+00:56:16.113 --> 00:56:23.227
+General information: public, takes a member identifier and a session identifier as strings, returns a Booking.
+
+639
+00:56:23.227 --> 00:56:27.172
+It serves Book a Class, main flow and the waitlist alternate.
+
+640
+00:56:27.172 --> 00:56:30.923
+The precondition is that the member and the session exist.
+
+641
+00:56:30.923 --> 00:56:40.300
+The postcondition says that if the membership is active, one new booking exists for this member and session, with status Confirmed or Waitlisted.
+
+642
+00:56:40.300 --> 00:56:45.668
+Otherwise no booking is created, and the caller is told the membership is inactive.
+
+643
+00:56:45.668 --> 00:56:48.190
+Event: the member taps Book in the app.
+
+644
+00:56:48.190 --> 00:56:51.683
+Messages received: requestBooking from the member app.
+
+645
+00:56:51.683 --> 00:57:02.483
+Messages sent: is active to Membership, create a Booking, has space to ClassSession, then confirm, add booking and notify confirmed, or waitlist and notify waitlisted.
+
+646
+00:57:02.483 --> 00:57:03.509
+The algorithm.
+
+647
+00:57:03.509 --> 00:57:06.220
+One, load the member and the session.
+
+648
+00:57:06.220 --> 00:57:10.396
+Two, if the membership is not active, report it and stop.
+
+649
+00:57:10.396 --> 00:57:13.840
+Three, create a Booking in the Requested state.
+
+650
+00:57:13.840 --> 00:57:21.240
+Four, if the session has space, confirm the booking, add it to the session and send the confirmation.
+
+651
+00:57:21.240 --> 00:57:26.809
+Five, otherwise waitlist it and send the waitlist message with its position.
+
+652
+00:57:26.809 --> 00:57:28.567
+Six, return the booking.
+
+653
+00:57:28.567 --> 00:57:41.682
+The notes add that direct fan out is six on the confirm path, that steps four and five must be indivisible, and that a status change publishes an event to the booking's observers.
+
+654
+00:57:41.682 --> 00:57:43.587
+Now the consistency check.
+
+655
+00:57:43.587 --> 00:57:52.453
+Each message in the table appears in the lecture seven A sequence diagram, and each step appears in the activity diagram.
+
+656
+00:57:52.453 --> 00:58:00.000
+That check takes minutes, and it is how a specification earns the trust of the programmer who reads it.
+
+657
+00:58:00.000 --> 00:58:03.383
+Let's finish with the mistakes that cost the most.
+
+658
+00:58:03.383 --> 00:58:06.834
+The first group is about visibility and signatures.
+
+659
+00:58:06.834 --> 00:58:14.682
+Making every attribute private and then adding a public getter and setter for each is public visibility in disguise.
+
+660
+00:58:14.682 --> 00:58:18.877
+A set status method undoes the protection you thought you had.
+
+661
+00:58:18.877 --> 00:58:24.087
+Decide visibility on purpose, and prefer business operations such as confirm.
+
+662
+00:58:24.087 --> 00:58:25.846
+Next, signature confusion.
+
+663
+00:58:25.846 --> 00:58:33.221
+In Java and C plus plus, the return type and the parameter names are not what tells overloaded methods apart.
+
+664
+00:58:33.221 --> 00:58:36.266
+The name and the ordered parameter types are.
+
+665
+00:58:36.266 --> 00:58:45.536
+And overloading, same name with different parameter lists in one class, is not overriding, where a subclass redefines the same signature.
+
+666
+00:58:45.536 --> 00:58:50.069
+Mixing those two up produces classes that compile and surprise you.
+
+667
+00:58:50.069 --> 00:58:52.950
+The second group is about constraints.
+
+668
+00:58:52.950 --> 00:59:03.338
+People mix up the three kinds, for example writing status is Cancelled as a precondition of cancel, when it is something cancel promises.
+
+669
+00:59:03.338 --> 00:59:05.234
+The fix is two questions.
+
+670
+00:59:05.234 --> 00:59:08.115
+Who owes it, and when must it be true?
+
+671
+00:59:08.115 --> 00:59:11.830
+A precondition is the caller's duty at the start.
+
+672
+00:59:11.830 --> 00:59:15.849
+A postcondition is the supplier's promise at the end.
+
+673
+00:59:15.849 --> 00:59:19.337
+An invariant is the class's rule at both ends.
+
+674
+00:59:19.337 --> 00:59:29.118
+Another mistake is a method that quietly repairs its own violated precondition, so the caller never learns it broke the contract.
+
+675
+00:59:29.118 --> 00:59:33.288
+If recovery is intended, widen the contract and say so.
+
+676
+00:59:33.288 --> 00:59:35.563
+If it is not, refuse the call.
+
+677
+00:59:35.563 --> 00:59:43.448
+And remember that an invariant that is only checked at the end of one method is not an invariant at all.
+
+678
+00:59:43.448 --> 00:59:47.132
+The third group is about patterns and optimization.
+
+679
+00:59:47.132 --> 00:59:50.672
+Applying a pattern by name instead of by problem.
+
+680
+00:59:50.672 --> 00:59:53.201
+A Singleton for a stateless helper.
+
+681
+00:59:53.201 --> 00:59:56.235
+A Strategy for one rule that never varies.
+
+682
+00:59:56.235 --> 00:59:58.835
+A Facade where an Adapter is needed.
+
+683
+00:59:58.835 --> 01:00:05.337
+Start from the problem sentence, and accept that no pattern is sometimes the right answer.
+
+684
+01:00:05.337 --> 01:00:06.926
+Then optimizing early.
+
+685
+01:00:06.926 --> 01:00:19.351
+Caches, shortcuts and merged classes add redundancy and coupling, so use them only on a path that is measured to be slow, and protect any redundant value with an invariant.
+
+686
+01:00:19.351 --> 01:00:22.819
+Patterns and optimizations are tools with costs.
+
+687
+01:00:22.819 --> 01:00:28.165
+A good design review asks what problem each one solves, and what it costs.
+
+688
+01:00:28.165 --> 01:00:30.621
+If nobody can answer, take it out.
+
+689
+01:00:30.621 --> 01:00:32.782
+Here is the lecture in one minute.
+
+690
+01:00:32.782 --> 01:00:37.167
+Class and method design adds the detail that makes a model buildable.
+
+691
+01:00:37.167 --> 01:00:41.234
+The first pass checks that classes are necessary and sufficient.
+
+692
+01:00:41.234 --> 01:00:42.950
+The second sets visibility.
+
+693
+01:00:42.950 --> 01:00:47.272
+The third fixes signatures by name, parameter count, order and type.
+
+694
+01:00:47.272 --> 01:00:58.458
+The fourth records constraints: preconditions owed by callers, postconditions owed by suppliers, invariants owed by the class, and a decision about what happens when one fails.
+
+695
+01:00:58.458 --> 01:01:00.555
+Patterns reuse proven structures.
+
+696
+01:01:00.555 --> 01:01:03.351
+Singleton, Builder and Factory for creation.
+
+697
+01:01:03.351 --> 01:01:05.449
+Facade and Adapter for structure.
+
+698
+01:01:05.449 --> 01:01:07.673
+Strategy and Observer for behavior.
+
+699
+01:01:07.673 --> 01:01:12.631
+Each has a problem, a structure and a cost, and sometimes no pattern is right.
+
+700
+01:01:12.631 --> 01:01:17.588
+Libraries, frameworks and components reuse code, and their APIs are contracts.
+
+701
+01:01:17.588 --> 01:01:22.037
+Six optimization checks help, but only measured problems justify them.
+
+702
+01:01:22.037 --> 01:01:28.138
+OCL makes contracts precise, and the method specification turns your diagrams into instructions.
+
+703
+01:01:28.138 --> 01:01:30.970
+Next time, lecture ten B is a workshop.
+
+704
+01:01:30.970 --> 01:01:43.458
+You will apply this lecture to Pulse Fitness: place patterns into the booking and membership design, and write method specifications from the models you have already built.
+
+705
+01:01:43.458 --> 01:01:47.088
+Come with your class diagram from Assignment four.
+
+706
+01:01:47.088 --> 01:01:54.857
+Lab four, the coupling and cohesion analyzer, is due this week, and the week overview shows the exact date.
+
+707
+01:01:54.857 --> 01:01:57.979
+Assignment five is assigned in week eleven.
+
+708
+01:01:57.979 --> 01:02:15.912
+Its part B asks you to apply two patterns to PBMS scenarios that are not the ones used in these lectures, so do not reuse the membership factory, the notification strategy, the booking observer, the payment adapter or the booking facade from here.
+
+709
+01:02:15.912 --> 01:02:21.938
+Read the assignment page ahead of time, so that you notice good scenarios as we go.
+
+710
+01:02:21.938 --> 01:02:23.172
+See you in ten B.

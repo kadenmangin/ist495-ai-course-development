@@ -1,0 +1,2399 @@
+WEBVTT - placeholder timing
+
+NOTE placeholder timing: cue times are estimated from word counts at 145 words per minute. Regenerate captions from the final audio before publishing.
+
+1
+00:00:00.000 --> 00:00:08.290
+It is a Monday morning at Pulse Fitness, and Renee Okafor, the owner, has just read a message from ClassSpot.
+
+2
+00:00:08.290 --> 00:00:16.048
+The booking app that all four studios depend on will stop supporting small businesses in eight months.
+
+3
+00:00:16.048 --> 00:00:20.535
+Nobody on her team chose that date, and nobody can move it.
+
+4
+00:00:20.535 --> 00:00:26.619
+Renee turns to you, the systems analyst, and asks a deceptively simple question.
+
+5
+00:00:26.619 --> 00:00:27.988
+What should we do?
+
+6
+00:00:27.988 --> 00:00:30.422
+Notice what she did not ask for.
+
+7
+00:00:30.422 --> 00:00:34.757
+She did not ask for a database design or a screen layout.
+
+8
+00:00:34.757 --> 00:00:36.659
+She asked for a decision.
+
+9
+00:00:36.659 --> 00:00:51.490
+Before anyone writes a single requirement, someone has to work out whether to do nothing, patch the problem, or commit to a full new system, and how much money and trust each choice will consume.
+
+10
+00:00:51.490 --> 00:00:58.639
+That work is called planning, and it is the first phase of the systems development life cycle.
+
+11
+00:00:58.639 --> 00:01:13.241
+Over the next hour you will learn how a vague pressure becomes a system request, how three feasibility lenses test it, and how a business case and a charter turn it into an authorized project.
+
+12
+00:01:13.241 --> 00:01:17.632
+By the end of this lecture you should be able to do five things.
+
+13
+00:01:17.632 --> 00:01:22.572
+Describe the two steps of the planning phase and what each one produces.
+
+14
+00:01:22.572 --> 00:01:28.198
+Complete a system request, and explain how an approval committee screens projects.
+
+15
+00:01:28.198 --> 00:01:35.539
+Assess technical, economic and organizational feasibility using evidence that is specific to Pulse Fitness.
+
+16
+00:01:35.539 --> 00:01:43.772
+Compute a payback period and a return on investment from a simple table, and find the assumption that drives the answer.
+
+17
+00:01:43.772 --> 00:01:53.514
+And write a business case with at least three options, including do nothing, together with charter objectives that you could actually measure.
+
+18
+00:01:53.514 --> 00:02:01.816
+Assignment One, the feasibility analysis and project charter, is assigned this week and is due at the start of Week Four.
+
+19
+00:02:01.816 --> 00:02:06.207
+So treat everything you hear today as direct preparation for it.
+
+20
+00:02:06.207 --> 00:02:08.564
+Let's place planning on the map.
+
+21
+00:02:08.564 --> 00:02:15.781
+The systems development life cycle has four phases: planning, analysis, design and implementation.
+
+22
+00:02:15.781 --> 00:02:21.304
+Lecture three B, this week's partner to this one, tours all four in detail.
+
+23
+00:02:21.304 --> 00:02:23.513
+Here we stay inside the first.
+
+24
+00:02:23.513 --> 00:02:27.711
+The planning phase exists to answer two linked questions.
+
+25
+00:02:27.711 --> 00:02:28.963
+The first is why.
+
+26
+00:02:28.963 --> 00:02:35.444
+Is there real business value in building a system, and is that value worth pursuing now?
+
+27
+00:02:35.444 --> 00:02:36.770
+The second is how.
+
+28
+00:02:36.770 --> 00:02:46.270
+If the answer to the first question is yes, who will do the work, in what order, with which resources, and under whose authority?
+
+29
+00:02:46.270 --> 00:02:49.584
+Those two questions are handled by two steps.
+
+30
+00:02:49.584 --> 00:02:51.867
+Project initiation answers why.
+
+31
+00:02:51.867 --> 00:02:58.200
+Project management answers how, and it only begins once the project has been approved.
+
+32
+00:02:58.200 --> 00:02:59.820
+Think of it as a gate.
+
+33
+00:02:59.820 --> 00:03:12.414
+A great deal of effort can go into the first step and end with a polite no, and that is a successful outcome, because the organization avoided spending on the wrong thing.
+
+34
+00:03:12.414 --> 00:03:17.902
+Here is the whole planning phase as one flow, drawn as a UML activity diagram.
+
+35
+00:03:17.902 --> 00:03:21.702
+It starts with a need or opportunity being identified.
+
+36
+00:03:21.702 --> 00:03:28.879
+The business sponsor captures it in a document called a system request, which we will dissect shortly.
+
+37
+00:03:28.879 --> 00:03:36.689
+An approval committee screens that request and, if it looks worth studying, commissions a feasibility analysis.
+
+38
+00:03:36.689 --> 00:03:40.207
+When the analysis comes back, there is a decision.
+
+39
+00:03:40.207 --> 00:03:41.544
+Notice the diamond.
+
+40
+00:03:41.544 --> 00:03:52.943
+If the answer is approved, the project passes through the gate into project management, where the workplan, the staffing and a baseline project plan are produced.
+
+41
+00:03:52.943 --> 00:03:59.346
+If the answer is declined or deferred, the idea is shelved, or it goes back to be reworked.
+
+42
+00:03:59.346 --> 00:04:01.809
+Both exits are legitimate outcomes.
+
+43
+00:04:01.809 --> 00:04:14.897
+What you should not do is let a project drift past this diamond without ever making a decision, because a project that was never formally approved is a project nobody is accountable for.
+
+44
+00:04:14.897 --> 00:04:16.889
+Where do projects come from?
+
+45
+00:04:16.889 --> 00:04:20.020
+They almost never arrive as a tidy proposal.
+
+46
+00:04:20.020 --> 00:04:25.143
+They arrive as pressure, and the pressure usually has one of four faces.
+
+47
+00:04:25.143 --> 00:04:31.690
+A forced event comes from outside, like a vendor retiring a product or a rule taking effect.
+
+48
+00:04:31.690 --> 00:04:36.956
+Operational pain is a recurring problem that staff already complain about.
+
+49
+00:04:36.956 --> 00:04:42.151
+An opportunity is a chance to grow or to do something competitors cannot.
+
+50
+00:04:42.151 --> 00:04:48.057
+And a risk trigger is the chance that something goes wrong, such as a security gap.
+
+51
+00:04:48.057 --> 00:04:53.180
+Pulse Fitness is unusual because it has three of these at the same time.
+
+52
+00:04:53.180 --> 00:04:57.521
+ClassSpot ending its small-business tier is the forced event.
+
+53
+00:04:57.521 --> 00:05:09.760
+The front desk absorbing an estimated one hundred fifty or more booking complaints a month, with about twelve percent of booked seats going unused, is the operational pain.
+
+54
+00:05:09.760 --> 00:05:17.161
+And the planned Northside studio, which cannot launch on today's patchwork of tools, is the opportunity.
+
+55
+00:05:17.161 --> 00:05:26.483
+When pressures stack up like that, the analyst's job is to keep them distinct, because each one implies a different kind of answer.
+
+56
+00:05:26.483 --> 00:05:28.606
+So where does the analyst fit?
+
+57
+00:05:28.606 --> 00:05:32.286
+During planning, the analyst is mainly a translator.
+
+58
+00:05:32.286 --> 00:05:35.683
+Executives speak in revenue, retention and risk.
+
+59
+00:05:35.683 --> 00:05:38.656
+Developers speak in components and effort.
+
+60
+00:05:38.656 --> 00:05:44.389
+If nobody translates, the owner hears jargon and the developers hear a complaint.
+
+61
+00:05:44.389 --> 00:05:54.014
+The analyst takes a vague pressure, like booking is a mess, and turns it into a specific, quantified proposal that both sides can judge.
+
+62
+00:05:54.014 --> 00:06:02.365
+In a large company, the business analyst, the systems analyst and the project manager might be three different people.
+
+63
+00:06:02.365 --> 00:06:07.319
+At Pulse you will wear all of those hats, and you report to the owner.
+
+64
+00:06:07.319 --> 00:06:09.443
+Two warnings about this phase.
+
+65
+00:06:09.443 --> 00:06:11.566
+First, it is rough on purpose.
+
+66
+00:06:11.566 --> 00:06:22.748
+Nobody has gathered requirements yet, so every estimate is a range, and the goal is a decision good enough to authorize the next step, not a perfect forecast.
+
+67
+00:06:22.748 --> 00:06:28.552
+Second, later phases will refine your numbers, so write your assumptions down now.
+
+68
+00:06:28.552 --> 00:06:29.132
+To recap.
+
+69
+00:06:29.132 --> 00:06:34.094
+Planning answers why and how, through initiation and then project management.
+
+70
+00:06:34.094 --> 00:06:38.540
+The approval decision is a real gate, and no is an acceptable result.
+
+71
+00:06:38.540 --> 00:06:44.534
+Pressures arrive as forced events, pain, opportunities or risks, and Pulse has three at once.
+
+72
+00:06:44.534 --> 00:06:52.138
+In planning, the analyst translates between business pressure and technology, using ranges instead of false precision.
+
+73
+00:06:52.138 --> 00:06:57.225
+Project initiation begins by writing the idea down in a system request.
+
+74
+00:06:57.225 --> 00:07:05.679
+The request is deliberately short, one or two pages, because the people who read it are busy and will not read twenty.
+
+75
+00:07:05.679 --> 00:07:07.183
+It has five elements.
+
+76
+00:07:07.183 --> 00:07:15.207
+The project sponsor is the business person who asks for the system and is accountable for the value it delivers.
+
+77
+00:07:15.207 --> 00:07:18.646
+A sponsor is not the analyst and not the vendor.
+
+78
+00:07:18.646 --> 00:07:23.876
+The business need is the problem or opportunity that justifies attention.
+
+79
+00:07:23.876 --> 00:07:29.823
+The business requirements are what the system must do, described in business terms.
+
+80
+00:07:29.823 --> 00:07:38.349
+The business value is the benefit the organization expects, split into what can be measured in dollars and what cannot.
+
+81
+00:07:38.349 --> 00:07:46.946
+And special issues or constraints are anything reviewers should know right now, such as a hard deadline or a regulation.
+
+82
+00:07:46.946 --> 00:07:56.690
+Each element answers a question the committee will ask anyway, so a request that answers them up front saves everyone a round of emails.
+
+83
+00:07:56.690 --> 00:08:02.370
+Let's fill one in for the Pulse Booking and Membership System, which we will call PBMS.
+
+84
+00:08:02.370 --> 00:08:05.961
+The sponsor is Renee Okafor, owner and general manager.
+
+85
+00:08:05.961 --> 00:08:22.022
+The business need has numbers in it: ClassSpot ends its small-business tier in eight months, booking errors and the lack of a real waitlist drive about one hundred fifty complaints a month, and roughly twelve percent of booked seats are no-shows.
+
+86
+00:08:22.022 --> 00:08:33.512
+The business requirements stay at a high altitude: membership management, class booking with real waitlists, front-desk check-in, equipment tracking and cross-studio reporting.
+
+87
+00:08:33.512 --> 00:08:35.667
+The business value splits in two.
+
+88
+00:08:35.667 --> 00:08:40.563
+Tangible: members who stay instead of leaving, and seats that get refilled.
+
+89
+00:08:40.563 --> 00:08:45.721
+Intangible: goodwill from staff and members, and the freedom to open Northside.
+
+90
+00:08:45.721 --> 00:08:56.690
+Special issues: a deadline that does not move, a one-time budget ceiling of three hundred ten thousand dollars, and no disruption to bookings that members already hold.
+
+91
+00:08:56.690 --> 00:08:59.843
+Notice how little detail the requirements carry.
+
+92
+00:08:59.843 --> 00:09:07.791
+Detailed requirements come from techniques you will study in Week Four: interviews, joint sessions, observation and more.
+
+93
+00:09:07.791 --> 00:09:16.199
+A system request that already specifies screens and database tables has gone too far, because nothing has been investigated yet.
+
+94
+00:09:16.199 --> 00:09:22.768
+But a request that says only, improve booking, has not gone far enough, because nobody can judge it.
+
+95
+00:09:22.768 --> 00:09:25.068
+The right altitude is capabilities.
+
+96
+00:09:25.068 --> 00:09:28.746
+Once written, the request goes to an approval committee.
+
+97
+00:09:28.746 --> 00:09:33.870
+This is the group with authority over which projects the organization pursues.
+
+98
+00:09:33.870 --> 00:09:42.935
+It reads the request, decides whether it deserves a feasibility study, and later decides whether to approve, defer or decline the project.
+
+99
+00:09:42.935 --> 00:09:49.241
+At Pulse, the steering group, which is the owner plus the four studio managers, plays that role.
+
+100
+00:09:49.241 --> 00:09:50.895
+Now the harder question.
+
+101
+00:09:50.895 --> 00:09:56.681
+Organizations always have more good ideas than capacity, so something has to choose.
+
+102
+00:09:56.681 --> 00:09:58.472
+That is project selection.
+
+103
+00:09:58.472 --> 00:10:02.261
+Committees tend to weigh the same families of criteria.
+
+104
+00:10:02.261 --> 00:10:09.563
+Strategic alignment: does this advance where the company is heading, for example growth to a fifth studio?
+
+105
+00:10:09.563 --> 00:10:13.490
+Value: how large are the benefits compared with the cost?
+
+106
+00:10:13.490 --> 00:10:19.001
+Urgency and obligation: is there a deadline or a duty that makes this mandatory?
+
+107
+00:10:19.001 --> 00:10:22.032
+Risk: how likely is failure, and how costly?
+
+108
+00:10:22.032 --> 00:10:28.369
+And capacity: do we have the people and the money to do this now, alongside everything else?
+
+109
+00:10:28.369 --> 00:10:31.745
+Out of those criteria comes a useful distinction.
+
+110
+00:10:31.745 --> 00:10:36.291
+A must-do project has a forcing reason, like the ClassSpot sunset.
+
+111
+00:10:36.291 --> 00:10:44.076
+A should-do project is discretionary, like a loyalty rewards program, which the Pulse case explicitly leaves out.
+
+112
+00:10:44.076 --> 00:10:45.385
+Be careful, though.
+
+113
+00:10:45.385 --> 00:10:47.313
+A must-do forces a response.
+
+114
+00:10:47.313 --> 00:10:50.069
+It does not force a particular solution.
+
+115
+00:10:50.069 --> 00:10:53.719
+One common selection technique is weighted scoring.
+
+116
+00:10:53.719 --> 00:11:02.452
+You rate each candidate against each criterion, multiply by a weight that says how much the criterion matters, and add up.
+
+117
+00:11:02.452 --> 00:11:07.677
+It is simple, and it forces the committee to say out loud what it values.
+
+118
+00:11:07.677 --> 00:11:10.970
+Its weakness is that the weights are opinions.
+
+119
+00:11:10.970 --> 00:11:20.132
+If the committee sees the scores first, the weights quietly drift toward whatever justifies the project somebody already wanted.
+
+120
+00:11:20.132 --> 00:11:25.285
+So the discipline is to agree on the weights before anyone sees a score.
+
+121
+00:11:25.285 --> 00:11:34.018
+You will feel exactly why in the interactive scorecard later in this lecture, where moving one weight can flip the winner.
+
+122
+00:11:34.018 --> 00:11:37.382
+Notice what the technique does and does not do.
+
+123
+00:11:37.382 --> 00:11:39.458
+It structures a conversation.
+
+124
+00:11:39.458 --> 00:11:46.759
+It does not remove judgment, and it should never be presented as if a decimal place made it objective.
+
+125
+00:11:46.759 --> 00:11:49.714
+Let's watch a request go through screening.
+
+126
+00:11:49.714 --> 00:11:57.963
+Suppose an instructor writes a one-page request: add wearable-device sync, so members see heart-rate data after a class.
+
+127
+00:11:57.963 --> 00:12:01.056
+The steering group asks four plain questions.
+
+128
+00:12:01.056 --> 00:12:03.943
+Is there a sponsor who will own the value?
+
+129
+00:12:03.943 --> 00:12:08.273
+The instructor is enthusiastic, but not accountable for budget.
+
+130
+00:12:08.273 --> 00:12:12.054
+Is the need supported by evidence, or by an impression?
+
+131
+00:12:12.054 --> 00:12:14.734
+No count of members asking is attached.
+
+132
+00:12:14.734 --> 00:12:18.927
+Does it fit the portfolio, or does it collide with a must-do?
+
+133
+00:12:18.927 --> 00:12:23.258
+PBMS already consumes the whole ceiling and the whole timeline.
+
+134
+00:12:23.258 --> 00:12:25.457
+And does it duplicate something?
+
+135
+00:12:25.457 --> 00:12:28.688
+Wellness tracking is excluded from PBMS, so no.
+
+136
+00:12:28.688 --> 00:12:35.218
+Committees usually have four outcomes available: approve, defer, return for rework, or decline.
+
+137
+00:12:35.218 --> 00:12:40.579
+Here the sensible outcome is return for rework or defer until booking is live.
+
+138
+00:12:40.579 --> 00:12:43.260
+Neither is an insult to the instructor.
+
+139
+00:12:43.260 --> 00:12:48.828
+A clear outcome with reasons teaches people how to write the next request better.
+
+140
+00:12:48.828 --> 00:12:49.429
+To recap.
+
+141
+00:12:49.429 --> 00:12:54.374
+A system request has five elements and stays at the level of capabilities.
+
+142
+00:12:54.374 --> 00:12:58.651
+The approval committee screens, commissions studies and decides.
+
+143
+00:12:58.651 --> 00:13:02.794
+Selection weighs alignment, value, urgency, risk and capacity.
+
+144
+00:13:02.794 --> 00:13:05.734
+A must-do forces a response, not a solution.
+
+145
+00:13:05.734 --> 00:13:10.345
+And weights are opinions, so agree on them before you see the scores.
+
+146
+00:13:10.345 --> 00:13:12.565
+Pause the video and try this.
+
+147
+00:13:12.565 --> 00:13:16.700
+Renee has one budget and two requests in front of her.
+
+148
+00:13:16.700 --> 00:13:28.646
+Decide which is a must-do and which is a should-do, name two criteria that separate them, and say what the must-do still needs before anyone approves money.
+
+149
+00:13:28.646 --> 00:13:31.862
+Take your time and write your answer down.
+
+150
+00:15:11.862 --> 00:15:13.483
+Here is the reasoning.
+
+151
+00:15:13.483 --> 00:15:15.766
+Replacing booking is a must-do.
+
+152
+00:15:15.766 --> 00:15:25.858
+A forced event, the vendor sunset, creates a deadline that does not move, and the Pulse studios cannot operate bookings without a system.
+
+153
+00:15:25.858 --> 00:15:28.436
+The loyalty program is a should-do.
+
+154
+00:15:28.436 --> 00:15:35.581
+Nobody is forced to build it, it is discretionary, and the case lists it as out of scope for now.
+
+155
+00:15:35.581 --> 00:15:46.704
+The two criteria that separate them most clearly are urgency and obligation, and strategic alignment, although value, risk and capacity all matter too.
+
+156
+00:15:46.704 --> 00:15:48.914
+Now the part many people miss.
+
+157
+00:15:48.914 --> 00:15:53.039
+Calling booking a must-do does not tell you what to buy.
+
+158
+00:15:53.039 --> 00:16:01.068
+Pulse could do nothing and accept the cliff, patch the problem with a stopgap, or commit to the full program.
+
+159
+00:16:01.068 --> 00:16:07.993
+A forced response still needs a justified solution, and that justification is a business case.
+
+160
+00:16:07.993 --> 00:16:13.517
+We will build one, but first we need to learn the three lenses it rests on.
+
+161
+00:16:13.517 --> 00:16:21.623
+Feasibility analysis asks three different questions about a candidate, and the candidate must pass all three.
+
+162
+00:16:21.623 --> 00:16:25.713
+Technical feasibility asks, can we build or acquire it?
+
+163
+00:16:25.713 --> 00:16:29.728
+Economic feasibility asks, should we, given the money?
+
+164
+00:16:29.728 --> 00:16:35.231
+Organizational feasibility asks, will the people affected actually use it?
+
+165
+00:16:35.231 --> 00:16:42.146
+This diagram shows them running in parallel, with a fork at the left and a join at the right.
+
+166
+00:16:42.146 --> 00:16:44.600
+The parallel shape is on purpose.
+
+167
+00:16:44.600 --> 00:16:47.277
+The three lenses fail independently.
+
+168
+00:16:47.277 --> 00:16:54.713
+A system can be easy to build, profitable on paper, and still ignored by the staff it was built for.
+
+169
+00:16:54.713 --> 00:16:59.919
+Or it can be loved by users and impossible to deliver by the deadline.
+
+170
+00:16:59.919 --> 00:17:03.414
+After the join, the decision is not an average.
+
+171
+00:17:03.414 --> 00:17:09.437
+If any one lens has a fatal gap, the option goes back to be rescoped or rejected.
+
+172
+00:17:09.437 --> 00:17:14.345
+A strong score on one lens cannot buy back a fatal gap on another.
+
+173
+00:17:14.345 --> 00:17:16.989
+Let's take technical feasibility first.
+
+174
+00:17:16.989 --> 00:17:21.532
+It is not a yes or no question about whether the technology exists.
+
+175
+00:17:21.532 --> 00:17:24.380
+For almost any business system, it exists.
+
+176
+00:17:24.380 --> 00:17:30.075
+The real question is whether this team, with this schedule, can deliver this system.
+
+177
+00:17:30.075 --> 00:17:32.449
+Four risk factors shape the answer.
+
+178
+00:17:32.449 --> 00:17:38.144
+First, familiarity with the application: does the team understand the business area?
+
+179
+00:17:38.144 --> 00:17:45.738
+An analyst new to multi-studio fitness will not see at once why waitlist rules should differ by membership tier.
+
+180
+00:17:45.738 --> 00:17:51.095
+Second, familiarity with the technology: has the team used the platform before?
+
+181
+00:17:51.095 --> 00:17:54.688
+New technology adds learning time and hidden defects.
+
+182
+00:17:54.688 --> 00:18:02.893
+Third, project size: more people, more months and more departments raise coordination work faster than they raise output.
+
+183
+00:18:02.893 --> 00:18:09.945
+Fourth, compatibility: how well must the new system fit the old data, the other systems and the network?
+
+184
+00:18:09.945 --> 00:18:14.759
+A project is riskier when it scores poorly on several of these at once.
+
+185
+00:18:14.759 --> 00:18:16.941
+Now apply the four factors to PBMS.
+
+186
+00:18:16.941 --> 00:18:19.185
+Application familiarity is moderate.
+
+187
+00:18:19.185 --> 00:18:23.673
+The case gives rich detail, and you can observe the front desk directly.
+
+188
+00:18:23.673 --> 00:18:40.567
+Technology familiarity is the open question, because the choice among building, buying or outsourcing is deliberately postponed until Week Nine, and the payment gateway, which PBMS must talk to through an application programming interface, is assumed usable but unproven.
+
+189
+00:18:40.567 --> 00:18:41.814
+That is a real risk.
+
+190
+00:18:41.814 --> 00:18:47.362
+Size is moderate: four studios, five capabilities and about twenty front-desk associates.
+
+191
+00:18:47.362 --> 00:18:49.046
+Compatibility is demanding.
+
+192
+00:18:49.046 --> 00:18:58.459
+Membership, booking and equipment data live in three disconnected tools, and the studios' Wi-Fi was never designed to carry a business-critical system.
+
+193
+00:18:58.459 --> 00:19:02.760
+Add the deadline and you get a fifth consideration, timeline realism.
+
+194
+00:19:02.760 --> 00:19:08.683
+Eight months is tight, but not obviously impossible if the design strategy is settled promptly.
+
+195
+00:19:08.683 --> 00:19:11.862
+Overall: moderate risk, concentrated in two places.
+
+196
+00:19:11.862 --> 00:19:14.986
+What does a good technical read sound like?
+
+197
+00:19:14.986 --> 00:19:16.003
+Not a verdict.
+
+198
+00:19:16.003 --> 00:19:20.942
+A good read names the risk, cites evidence, and proposes a response.
+
+199
+00:19:20.942 --> 00:19:22.540
+Compare two sentences.
+
+200
+00:19:22.540 --> 00:19:26.099
+The weak one says, the technology could be risky.
+
+201
+00:19:26.099 --> 00:19:30.095
+It gives the reader nothing to check and nothing to do.
+
+202
+00:19:30.095 --> 00:19:38.739
+The strong one says, moderate risk, concentrated in the payment gateway integration and the open build-or-buy decision.
+
+203
+00:19:38.739 --> 00:19:47.019
+Reduce it by testing the gateway interface in the first month and settling the acquisition decision by Month Four.
+
+204
+00:19:47.019 --> 00:19:51.741
+You can disagree with the strong sentence, and that is the point.
+
+205
+00:19:51.741 --> 00:19:56.826
+It is specific enough to be wrong, and specific enough to be acted on.
+
+206
+00:19:56.826 --> 00:20:04.889
+This habit will matter in Assignment One, where each of your three lens paragraphs has to be specific to Pulse.
+
+207
+00:20:04.889 --> 00:20:11.862
+A paragraph that could be pasted into any company's report is a paragraph that will lose points.
+
+208
+00:20:11.862 --> 00:20:16.829
+How do you gather evidence for a technical read before any design exists?
+
+209
+00:20:16.829 --> 00:20:18.598
+With four practical moves.
+
+210
+00:20:18.598 --> 00:20:26.967
+First, inventory skills: list what the team can already do and what has to be hired, contracted or learned, phase by phase.
+
+211
+00:20:26.967 --> 00:20:40.710
+Second, if packaged products are candidates, ask vendors for reference customers of a similar size, preferably multi-site businesses, and ask what went wrong in their rollouts, not only what went right.
+
+212
+00:20:40.710 --> 00:20:45.133
+Third, test the riskiest interface early with a small experiment.
+
+213
+00:20:45.133 --> 00:20:55.815
+If the payment gateway provider offers a test environment, spend a few days pushing sample transactions through it before the schedule depends on the answer.
+
+214
+00:20:55.815 --> 00:20:57.584
+Fourth, look at real data.
+
+215
+00:20:57.584 --> 00:21:09.423
+Pull a sample of the ClassSpot records and check for duplicates, missing fields and inconsistent names, because that quality shapes the thirty thousand dollar migration line.
+
+216
+00:21:09.423 --> 00:21:15.750
+An analyst who has done these four things can write a technical read with evidence behind it.
+
+217
+00:21:15.750 --> 00:21:17.655
+One who has not is guessing.
+
+218
+00:21:17.655 --> 00:21:18.295
+To recap.
+
+219
+00:21:18.295 --> 00:21:21.780
+Feasibility asks can we, should we and will they.
+
+220
+00:21:21.780 --> 00:21:28.252
+The lenses fail independently, so a fatal gap in one is not rescued by strength in another.
+
+221
+00:21:28.252 --> 00:21:33.515
+Technical risk comes from application, technology, size and compatibility.
+
+222
+00:21:33.515 --> 00:21:40.414
+And a good technical read ends with a specific risk and a specific response, never a vague worry.
+
+223
+00:21:40.414 --> 00:21:44.772
+Economic feasibility asks whether the benefits justify the costs.
+
+224
+00:21:44.772 --> 00:21:49.063
+The tool is a cost-benefit analysis, and it moves in four steps.
+
+225
+00:21:49.063 --> 00:21:50.069
+List the costs.
+
+226
+00:21:50.069 --> 00:21:51.276
+List the benefits.
+
+227
+00:21:51.276 --> 00:21:53.288
+Put both on a common timeline.
+
+228
+00:21:53.288 --> 00:21:56.909
+Then compute a measure that decision makers recognize.
+
+229
+00:21:56.909 --> 00:21:58.585
+Costs come in two groups.
+
+230
+00:21:58.585 --> 00:22:08.844
+Development costs happen once: analysis and design effort, the build or the license, moving the data, hardware, testing, training and project management.
+
+231
+00:22:08.844 --> 00:22:13.537
+Operational costs recur: hosting, subscriptions, support and upgrades.
+
+232
+00:22:13.537 --> 00:22:18.969
+Beginners often stop at the first group, because it gets the budget conversation.
+
+233
+00:22:18.969 --> 00:22:30.502
+But a system that is cheap to build and expensive to run can fail the economic lens two years after launch, when the monthly bill keeps arriving and nobody budgeted for it.
+
+234
+00:22:30.502 --> 00:22:38.682
+The Pulse case helps here by keeping hosting and subscriptions on a separate operating line, outside the one-time ceiling.
+
+235
+00:22:38.682 --> 00:22:40.828
+Keep that line in your analysis.
+
+236
+00:22:40.828 --> 00:22:44.534
+Here is the one-time cost picture from the case packet.
+
+237
+00:22:44.534 --> 00:22:48.444
+Analysis and design effort is fifty-five thousand dollars.
+
+238
+00:22:48.444 --> 00:22:57.745
+The core build or license is one hundred forty thousand, and it is the biggest bar because the build-buy-outsource decision is still open.
+
+239
+00:22:57.745 --> 00:23:00.036
+Data migration is thirty thousand.
+
+240
+00:23:00.036 --> 00:23:04.956
+Front-desk tablets and kiosks for the four studios are eighteen thousand.
+
+241
+00:23:04.956 --> 00:23:08.596
+Testing and quality assurance is twenty-five thousand.
+
+242
+00:23:08.596 --> 00:23:11.966
+Training and change management is twenty thousand.
+
+243
+00:23:11.966 --> 00:23:16.212
+And project management plus contingency is twenty-two thousand.
+
+244
+00:23:16.212 --> 00:23:23.356
+Add them up and you land on about three hundred ten thousand dollars, which is exactly the budget ceiling.
+
+245
+00:23:23.356 --> 00:23:24.502
+Two observations.
+
+246
+00:23:24.502 --> 00:23:27.534
+First, the build line is not the whole story.
+
+247
+00:23:27.534 --> 00:23:41.553
+More than half the money, about one hundred seventy thousand dollars, is spent on everything other than the core build or license: moving data, equipment, testing, project management and getting people ready.
+
+248
+00:23:41.553 --> 00:23:46.002
+Second, the total sits right at the ceiling, so there is no slack.
+
+249
+00:23:46.002 --> 00:23:52.000
+Any overrun has to come from somewhere, and that is a risk the charter will need to name.
+
+250
+00:23:52.000 --> 00:23:54.458
+Now the benefits, which are harder.
+
+251
+00:23:54.458 --> 00:23:58.462
+A tangible benefit is one you can put a dollar figure on.
+
+252
+00:23:58.462 --> 00:24:01.483
+For Pulse, there are three main candidates.
+
+253
+00:24:01.483 --> 00:24:07.383
+Dues from members who stay instead of leaving, because booking stopped failing them.
+
+254
+00:24:07.383 --> 00:24:15.039
+Class seats refilled by a working waitlist, so a cancellation becomes a filled place instead of an empty one.
+
+255
+00:24:15.039 --> 00:24:22.274
+And front-desk hours no longer spent re-entering the same member in two systems or handling complaints.
+
+256
+00:24:22.274 --> 00:24:33.232
+An intangible benefit is real but hard to price: instructor confidence, member goodwill, a better reputation, and the freedom to open Northside on schedule.
+
+257
+00:24:33.232 --> 00:24:34.988
+The discipline is simple.
+
+258
+00:24:34.988 --> 00:24:41.099
+Price what you honestly can, show how you priced it, and list the rest as unquantified.
+
+259
+00:24:41.099 --> 00:24:46.999
+Do not inflate the tangible numbers to make up for the intangibles you cannot count.
+
+260
+00:24:46.999 --> 00:24:49.668
+If a benefit matters, say so in words.
+
+261
+00:24:49.668 --> 00:24:56.552
+A feasibility report that reads like a sales brochure will not survive its first skeptical reader.
+
+262
+00:24:56.552 --> 00:25:00.511
+Three measures turn a cost-benefit table into a decision.
+
+263
+00:25:00.511 --> 00:25:06.903
+The payback period is the month when cumulative net benefits first cover the money invested.
+
+264
+00:25:06.903 --> 00:25:11.488
+It is simple and intuitive, but it ignores what happens afterward.
+
+265
+00:25:11.488 --> 00:25:19.338
+Return on investment, or ROI, is total benefits minus total costs, divided by total costs, over a stated horizon.
+
+266
+00:25:19.338 --> 00:25:29.272
+Net present value, or NPV, adds up future net benefits after discounting each one for the time value of money, then subtracts the initial cost.
+
+267
+00:25:29.272 --> 00:25:32.953
+A dollar next year is worth less than a dollar today.
+
+268
+00:25:32.953 --> 00:25:43.443
+At an illustrative discount rate of eight percent, one hundred dollars received in a year is worth about ninety-two dollars and fifty-nine cents today.
+
+269
+00:25:43.443 --> 00:25:51.502
+At the planning stage, a payback view is usually enough, and heavier financial modeling belongs to a finance course.
+
+270
+00:25:51.502 --> 00:25:57.198
+But you should recognize all three terms, because the steering group may use them.
+
+271
+00:25:57.198 --> 00:26:03.172
+Whichever measure you use, state the horizon, and state when the benefit clock starts.
+
+272
+00:26:03.172 --> 00:26:06.008
+Let's run the numbers, with a big warning.
+
+273
+00:26:06.008 --> 00:26:15.259
+The case packet gives costs, but it gives no benefit estimates, so every benefit figure here is an assumption invented for this exercise.
+
+274
+00:26:15.259 --> 00:26:23.699
+Suppose keeping one hundred fifty members who would otherwise leave is worth about fourteen thousand dollars a month in dues.
+
+275
+00:26:23.699 --> 00:26:29.236
+Refilled seats add roughly four thousand, and saved desk time about four thousand.
+
+276
+00:26:29.236 --> 00:26:34.165
+Gross benefit is about twenty-two thousand three hundred dollars a month.
+
+277
+00:26:34.165 --> 00:26:40.512
+Subtract three thousand a month for hosting and you net about nineteen thousand three hundred.
+
+278
+00:26:40.512 --> 00:26:47.805
+Divide the three hundred ten thousand investment by that, and payback is about sixteen months after go-live.
+
+279
+00:26:47.805 --> 00:26:49.561
+Now the part that matters.
+
+280
+00:26:49.561 --> 00:26:55.030
+About sixty-four percent of that benefit comes from one assumption, members kept.
+
+281
+00:26:55.030 --> 00:27:00.904
+If only sixty percent of the benefits arrive, payback stretches to about thirty months.
+
+282
+00:27:00.904 --> 00:27:04.010
+The honest conclusion is not a payback number.
+
+283
+00:27:04.010 --> 00:27:07.724
+It is a statement of which assumption carries the case.
+
+284
+00:27:07.724 --> 00:27:12.541
+Cost-benefit tables fail in predictable places, so look there first.
+
+285
+00:27:12.541 --> 00:27:19.199
+Costs hide in existing staff time that nobody invoices, such as managers sitting in workshops.
+
+286
+00:27:19.199 --> 00:27:32.302
+They hide in training hours, because roughly thirty-five instructors and twenty front-desk associates have to learn a new tool, and their time has a price even when it is not on a bill.
+
+287
+00:27:32.302 --> 00:27:40.093
+They hide in parallel running, because a phased conversion means two systems operate side by side for a while.
+
+288
+00:27:40.093 --> 00:27:41.935
+Benefits fail differently.
+
+289
+00:27:41.935 --> 00:27:53.267
+The classic trap is double counting: if you count a retained member as dues and also count that same member's refilled seat, you have counted one benefit twice.
+
+290
+00:27:53.267 --> 00:27:59.642
+Another trap is a benefit nobody could ever measure, which turns a table into a wish list.
+
+291
+00:27:59.642 --> 00:28:01.767
+And a third is the start date.
+
+292
+00:28:01.767 --> 00:28:04.742
+Benefits begin at go-live, not at kickoff.
+
+293
+00:28:04.742 --> 00:28:10.621
+Use ranges, not single numbers, and keep contingency visible instead of burying it.
+
+294
+00:28:10.621 --> 00:28:11.204
+To recap.
+
+295
+00:28:11.204 --> 00:28:13.795
+Count development and operational costs.
+
+296
+00:28:13.795 --> 00:28:18.394
+Price tangible benefits honestly and describe intangible ones in words.
+
+297
+00:28:18.394 --> 00:28:24.937
+Payback, return on investment and net present value are three ways to summarize a cost-benefit table.
+
+298
+00:28:24.937 --> 00:28:30.897
+And the most valuable output is the biggest assumption, shown with what happens if it fails.
+
+299
+00:28:30.897 --> 00:28:32.982
+Pause the video and try this.
+
+300
+00:28:32.982 --> 00:28:38.662
+Using the illustrative figures on screen, compute the payback period in months.
+
+301
+00:28:38.662 --> 00:28:46.930
+Then recompute it for the case where only sixty percent of the gross benefit arrives, while hosting stays the same.
+
+302
+00:28:46.930 --> 00:28:51.172
+Work through it on paper before you let the video continue.
+
+303
+00:30:51.172 --> 00:30:53.028
+Let's check the arithmetic.
+
+304
+00:30:53.028 --> 00:31:03.406
+In the base case, twenty-two thousand three hundred ten minus three thousand gives net benefits of nineteen thousand three hundred ten dollars a month.
+
+305
+00:31:03.406 --> 00:31:08.286
+Three hundred ten thousand divided by that is sixteen point one months.
+
+306
+00:31:08.286 --> 00:31:16.465
+In the weak case, sixty percent of twenty-two thousand three hundred ten is thirteen thousand three hundred eighty-six.
+
+307
+00:31:16.465 --> 00:31:22.994
+Subtract the same three thousand for hosting and you net ten thousand three hundred eighty-six.
+
+308
+00:31:22.994 --> 00:31:28.287
+Three hundred ten thousand divided by that is twenty-nine point eight months.
+
+309
+00:31:28.287 --> 00:31:29.799
+Look at what happened.
+
+310
+00:31:29.799 --> 00:31:33.854
+Benefits fell by forty percent, but payback nearly doubled.
+
+311
+00:31:33.854 --> 00:31:34.129
+Why?
+
+312
+00:31:34.129 --> 00:31:38.046
+Because hosting does not shrink when benefits disappoint.
+
+313
+00:31:38.046 --> 00:31:42.720
+It is a fixed drag, and it takes a bigger share of a smaller number.
+
+314
+00:31:42.720 --> 00:31:51.586
+That is why operational costs matter in the analysis, and why a good business case shows the weak case, not just the hopeful one.
+
+315
+00:31:51.586 --> 00:31:58.033
+The third lens is organizational feasibility, and it is the one most often underweighted.
+
+316
+00:31:58.033 --> 00:31:59.482
+The reason is plain.
+
+317
+00:31:59.482 --> 00:32:05.567
+Its evidence is conversation and observation, not a spreadsheet, so it feels softer.
+
+318
+00:32:05.567 --> 00:32:13.608
+But a system that passes the other two lenses and fails this one gets installed, paid for and quietly bypassed.
+
+319
+00:32:13.608 --> 00:32:16.071
+The first question is sponsorship.
+
+320
+00:32:16.071 --> 00:32:25.416
+Is there a senior person who wants the project, will defend its budget when things get hard, and will stay visible after kickoff?
+
+321
+00:32:25.416 --> 00:32:27.661
+It helps to separate two roles.
+
+322
+00:32:27.661 --> 00:32:30.993
+The sponsor holds the authority and the money.
+
+323
+00:32:30.993 --> 00:32:36.644
+A champion is an influential supporter who argues for the project among peers.
+
+324
+00:32:36.644 --> 00:32:39.252
+Pulse has a sponsor in Renee Okafor.
+
+325
+00:32:39.252 --> 00:32:41.932
+The risk is not her commitment today.
+
+326
+00:32:41.932 --> 00:32:49.103
+It is whether she stays engaged in month five, when the work is tedious and the excitement is gone.
+
+327
+00:32:49.103 --> 00:32:55.644
+The second question is stakeholder acceptance: who gains, who loses, and who can slow things down?
+
+328
+00:32:55.644 --> 00:33:01.250
+A stakeholder map plots interest against influence, so let's place the Pulse groups.
+
+329
+00:33:01.250 --> 00:33:08.325
+The studio managers want cross-studio visibility, so they are likely allies, and they have real authority.
+
+330
+00:33:08.325 --> 00:33:20.338
+Front-desk associates, about twenty of them, have very high interest and little formal power, but they turn over often, so the system's learnability is a requirement, not a nicety.
+
+331
+00:33:20.338 --> 00:33:26.745
+Members, about nine thousand, have no formal power at all, but they vote with their memberships.
+
+332
+00:33:26.745 --> 00:33:31.083
+And the roughly thirty-five instructors are the interesting case.
+
+333
+00:33:31.083 --> 00:33:35.822
+Most are part-time, and several built personal followings on ClassSpot.
+
+334
+00:33:35.822 --> 00:33:41.228
+Their formal power is low, but their informal power over member loyalty is large.
+
+335
+00:33:41.228 --> 00:33:44.365
+A map drawn from the org chart would miss that.
+
+336
+00:33:44.365 --> 00:33:47.034
+A map drawn from conversations will not.
+
+337
+00:33:47.034 --> 00:33:48.830
+Next, strategic alignment.
+
+338
+00:33:48.830 --> 00:33:52.489
+Does the project fit where the organization is going?
+
+339
+00:33:52.489 --> 00:34:00.152
+Replacing three disconnected tools with one system supports a fifth studio and a sixth, so alignment is strong.
+
+340
+00:34:00.152 --> 00:34:03.328
+Then fit with culture and capacity for change.
+
+341
+00:34:03.328 --> 00:34:15.549
+Pulse is a company where instructors are loyal to the brand but skeptical of corporate software, and where the front desk is staffed by students who need to learn the tool fast.
+
+342
+00:34:15.549 --> 00:34:19.622
+Those are facts about the organization, not the technology.
+
+343
+00:34:19.622 --> 00:34:36.123
+If you remember the technology, organization and environment framework from Week Two, by Tornatzky and Fleischer, this is its organization branch at work: structure, culture, size and slack resources shape whether an innovation is adopted.
+
+344
+00:34:36.123 --> 00:34:38.608
+How do you assess all this honestly?
+
+345
+00:34:38.608 --> 00:34:39.920
+Talk to the people.
+
+346
+00:34:39.920 --> 00:34:41.646
+Watch what they do today.
+
+347
+00:34:41.646 --> 00:34:49.931
+Ask what they will do if the new tool slows them down, because that behavior, the workaround, is the real adoption test.
+
+348
+00:34:49.931 --> 00:34:53.368
+Here is how organizational failure actually looks.
+
+349
+00:34:53.368 --> 00:35:00.516
+Imagine the new check-in screen takes four extra seconds on a Saturday morning, with a line at the desk.
+
+350
+00:35:00.516 --> 00:35:07.046
+The associate scribbles the name on paper to keep the line moving, intending to enter it later.
+
+351
+00:35:07.046 --> 00:35:08.283
+Later never comes.
+
+352
+00:35:08.283 --> 00:35:18.319
+Now the attendance data has holes, the studio manager stops trusting the reports, and instructors conclude the new system is worse than ClassSpot.
+
+353
+00:35:18.319 --> 00:35:19.968
+Nothing technical broke.
+
+354
+00:35:19.968 --> 00:35:21.343
+The loop fed itself.
+
+355
+00:35:21.343 --> 00:35:22.718
+How do you break it?
+
+356
+00:35:22.718 --> 00:35:24.367
+You respond in the plan.
+
+357
+00:35:24.367 --> 00:35:30.210
+Involve instructors and front-desk staff early, so the design reflects their reality.
+
+358
+00:35:30.210 --> 00:35:36.877
+Protect the training and change-management line, which the case sizes at twenty thousand dollars.
+
+359
+00:35:36.877 --> 00:35:45.675
+And convert studio by studio instead of in a single flip, which the case also requires so that nobody loses an existing booking.
+
+360
+00:35:45.675 --> 00:35:51.586
+An organizational read should end with responses like these, tied to a specific group.
+
+361
+00:35:51.586 --> 00:35:54.889
+One more habit makes this lens far more useful.
+
+362
+00:35:54.889 --> 00:35:58.825
+Decide now what adoption evidence you will accept later.
+
+363
+00:35:58.825 --> 00:36:05.641
+Organizational feasibility is a prediction, and predictions should come with a way to check them.
+
+364
+00:36:05.641 --> 00:36:08.593
+Choose a few indicators that move quickly.
+
+365
+00:36:08.593 --> 00:36:13.723
+What share of check-ins goes through the console instead of a paper note?
+
+366
+00:36:13.723 --> 00:36:21.032
+A studio handles about one hundred eighty check-ins on a weekday, so you can see the answer within days.
+
+367
+00:36:21.032 --> 00:36:26.443
+What share of bookings do members make themselves instead of asking the desk?
+
+368
+00:36:26.443 --> 00:36:31.644
+How many associates have completed training before their studio goes live?
+
+369
+00:36:31.644 --> 00:36:34.806
+And are complaints falling toward the target?
+
+370
+00:36:34.806 --> 00:36:36.844
+These are leading indicators.
+
+371
+00:36:36.844 --> 00:36:45.277
+They tell you in week one whether the prediction is holding, when there is still time to fix the training or the screen.
+
+372
+00:36:45.277 --> 00:36:50.759
+Writing them into the charter turns a soft worry into a measurable commitment.
+
+373
+00:36:50.759 --> 00:36:51.324
+To recap.
+
+374
+00:36:51.324 --> 00:36:55.534
+Organizational feasibility asks whether people will use the system.
+
+375
+00:36:55.534 --> 00:37:02.635
+Check sponsorship, map stakeholders by interest and influence, and look for informal power, like the instructors.
+
+376
+00:37:02.635 --> 00:37:07.285
+Test alignment, culture and capacity for change by listening and watching.
+
+377
+00:37:07.285 --> 00:37:12.690
+And answer the risk in the plan with early involvement, training and a phased rollout.
+
+378
+00:37:12.690 --> 00:37:16.333
+Now we pull the three lenses into a single argument.
+
+379
+00:37:16.333 --> 00:37:18.504
+A business case has five parts.
+
+380
+00:37:18.504 --> 00:37:21.517
+First, a quantified problem or opportunity.
+
+381
+00:37:21.517 --> 00:37:25.720
+Second, the options considered, always including do nothing.
+
+382
+00:37:25.720 --> 00:37:29.293
+Third, a feasibility read on each surviving option.
+
+383
+00:37:29.293 --> 00:37:32.375
+Fourth, a recommendation with its rationale.
+
+384
+00:37:32.375 --> 00:37:36.368
+And fifth, the assumptions and constraints behind it all.
+
+385
+00:37:36.368 --> 00:37:38.610
+Each part has a typical failure.
+
+386
+00:37:38.610 --> 00:37:45.335
+A problem statement made of adjectives instead of numbers invites argument and gets no traction.
+
+387
+00:37:45.335 --> 00:37:52.551
+An option list that leaves out do nothing hides the baseline, so nobody can see what is being rejected.
+
+388
+00:37:52.551 --> 00:37:57.735
+A set of options that differ only in price is not really a set of options.
+
+389
+00:37:57.735 --> 00:38:03.900
+And a recommendation without a named assumption pretends to a certainty that nobody has.
+
+390
+00:38:03.900 --> 00:38:14.759
+If you check your own business case against these five parts and their failure modes, you will catch most of the problems a skeptical committee would find.
+
+391
+00:38:14.759 --> 00:38:17.232
+Here are the three options for Pulse.
+
+392
+00:38:17.232 --> 00:38:19.372
+Do nothing costs about zero now.
+
+393
+00:38:19.372 --> 00:38:31.942
+Technically it is trivial, economically it looks free, and organizationally it collapses the moment ClassSpot switches off, because front desk, instructors and members have no way to book.
+
+394
+00:38:31.942 --> 00:38:37.893
+Scoring that badly in front of the steering group, with reasons, is part of the argument.
+
+395
+00:38:37.893 --> 00:38:47.387
+The stopgap migrates only booking to another off-the-shelf consumer app, for roughly twenty to thirty thousand dollars plus subscription fees.
+
+396
+00:38:47.387 --> 00:38:59.155
+It is technically easy and disruption is low, but it fixes neither equipment visibility nor the three-tool problem, and Pulse will likely need to replace it as the chain grows.
+
+397
+00:38:59.155 --> 00:39:01.428
+The cost is deferred, not avoided.
+
+398
+00:39:01.428 --> 00:39:13.931
+The full PBMS program costs about three hundred ten thousand dollars one time, addresses all four problems, and carries real technical and organizational risk that the plan has to manage.
+
+399
+00:39:13.931 --> 00:39:19.253
+Now let's put the options into the feasibility scorecard on the lecture page.
+
+400
+00:39:19.253 --> 00:39:26.372
+Each option is scored from one to five on three lenses, plus a fourth criterion, fit with the problems.
+
+401
+00:39:26.372 --> 00:39:32.177
+That fourth one is a project selection consideration, not a fourth feasibility lens.
+
+402
+00:39:32.177 --> 00:39:38.260
+With equal weights, the full program leads, the stopgap follows, and do nothing is last.
+
+403
+00:39:38.260 --> 00:39:41.093
+Now change the preset to technical-first.
+
+404
+00:39:41.093 --> 00:39:45.793
+The stopgap wins, and even do nothing climbs above the full program.
+
+405
+00:39:45.793 --> 00:39:50.700
+Switch to problem-fit-first and the full program wins by a wide margin.
+
+406
+00:39:50.700 --> 00:39:54.087
+Same scores, different weights, different winner.
+
+407
+00:39:54.087 --> 00:40:00.515
+Then tick the screening rule, which eliminates any option that scores a one on any criterion.
+
+408
+00:40:00.515 --> 00:40:06.528
+Do nothing drops out, because it scores a one on organizational feasibility and on fit.
+
+409
+00:40:06.528 --> 00:40:09.707
+The lesson is that the weights are a decision.
+
+410
+00:40:09.707 --> 00:40:17.655
+Make that decision openly, before looking at the scores, and show the committee how fragile your recommendation is.
+
+411
+00:40:17.655 --> 00:40:21.281
+Switch to the second tab, the business case model.
+
+412
+00:40:21.281 --> 00:40:23.021
+Notice the banner first.
+
+413
+00:40:23.021 --> 00:40:28.387
+The cost, the no-show rate and the member count come from the case packet.
+
+414
+00:40:28.387 --> 00:40:35.638
+Dues, the value of a refilled seat and the desk labor rate are assumptions made up for the exercise.
+
+415
+00:40:35.638 --> 00:40:42.236
+Start at the defaults and read the result line: payback about sixteen months after go-live.
+
+416
+00:40:42.236 --> 00:40:47.167
+Now drag members kept down toward fifty and watch the curve flatten.
+
+417
+00:40:47.167 --> 00:40:54.055
+Drag the share of benefits that arrive to sixty percent and payback jumps toward thirty months.
+
+418
+00:40:54.055 --> 00:40:59.131
+Add a twenty percent cost overrun and see what a squeezed budget does.
+
+419
+00:40:59.131 --> 00:41:10.805
+The result line also reminds you what share of the roughly nine thousand members your retention assumption represents, so you can judge whether it is believable.
+
+420
+00:41:10.805 --> 00:41:19.724
+Use this tab to find the assumption you would be most nervous about, because that is the one your recommendation must name.
+
+421
+00:41:19.724 --> 00:41:20.399
+To recap.
+
+422
+00:41:20.399 --> 00:41:25.570
+A business case has five parts, and each has a failure mode to avoid.
+
+423
+00:41:25.570 --> 00:41:30.142
+Do nothing is the baseline every option is justified against.
+
+424
+00:41:30.142 --> 00:41:34.265
+Weights are a decision, so make them before the scores.
+
+425
+00:41:34.265 --> 00:41:39.586
+And the recommendation must name the one assumption it depends on most.
+
+426
+00:41:39.586 --> 00:41:45.313
+Once the committee accepts a recommendation, the project needs formal authorization.
+
+427
+00:41:45.313 --> 00:41:47.971
+That is the job of the project charter.
+
+428
+00:41:47.971 --> 00:41:53.289
+It is short, usually one to three pages, and it is written at a high altitude.
+
+429
+00:41:53.289 --> 00:41:57.856
+It states the purpose and justification, tied to the business case.
+
+430
+00:41:57.856 --> 00:42:01.401
+It lists measurable objectives and success criteria.
+
+431
+00:42:01.401 --> 00:42:05.628
+It describes the high-level scope, including what is excluded.
+
+432
+00:42:05.628 --> 00:42:16.603
+It names the main risks, a summary timeline and budget, the key stakeholders, the project lead and that lead's authority, and it carries the sponsor's signature.
+
+433
+00:42:16.603 --> 00:42:19.739
+What it does not contain is just as important.
+
+434
+00:42:19.739 --> 00:42:23.966
+No use-case diagrams, no class diagrams, no detailed schedule.
+
+435
+00:42:23.966 --> 00:42:34.532
+Those are the products of Weeks Four through Twelve, and putting them in a charter means you are modeling before anyone has agreed that the project exists.
+
+436
+00:42:34.532 --> 00:42:37.463
+The charter authorizes, directs and limits.
+
+437
+00:42:37.463 --> 00:42:38.759
+It does not design.
+
+438
+00:42:38.759 --> 00:42:41.594
+Most charters go soft at the objectives.
+
+439
+00:42:41.594 --> 00:42:48.115
+An objective is useful only if someone could tell, on a particular date, whether it was met.
+
+440
+00:42:48.115 --> 00:42:50.667
+Reduce booking complaints is a wish.
+
+441
+00:42:50.667 --> 00:43:02.008
+Compare it with this: reduce booking-related complaints from about one hundred fifty a month to under forty a month within ninety days of each studio's go-live.
+
+442
+00:43:02.008 --> 00:43:05.836
+That sentence has a baseline, a target and a deadline.
+
+443
+00:43:05.836 --> 00:43:07.254
+Anyone can check it.
+
+444
+00:43:07.254 --> 00:43:16.185
+Likewise, launch before the deadline becomes: all four studios live on PBMS booking by Month Eight, the ClassSpot sunset date.
+
+445
+00:43:16.185 --> 00:43:27.385
+For Assignment One you need at least four objectives like this, touching the hard deadline, the budget, a booking-experience measure and equipment visibility.
+
+446
+00:43:27.385 --> 00:43:29.936
+Try this test on each one you write.
+
+447
+00:43:29.936 --> 00:43:35.324
+Ask, what number would I look at, on what date, to decide if this succeeded?
+
+448
+00:43:35.324 --> 00:43:37.663
+If you cannot answer, rewrite it.
+
+449
+00:43:37.663 --> 00:43:42.483
+Notice that the case packet already gives you most of the baselines.
+
+450
+00:43:42.483 --> 00:43:48.997
+Charters also separate constraints from assumptions, and students mix them up all the time.
+
+451
+00:43:48.997 --> 00:43:55.441
+A constraint is a hard limit that holds unless someone with authority formally changes it.
+
+452
+00:43:55.441 --> 00:44:11.835
+For Pulse, three of them: bookings must be live at all studios before the ClassSpot tier ends in eight months, one-time spending is held to three hundred ten thousand dollars, and active bookings must not be disrupted at go-live.
+
+453
+00:44:11.835 --> 00:44:17.848
+An assumption is something you treat as true for planning that might turn out false.
+
+454
+00:44:17.848 --> 00:44:20.927
+The payment gateway has a usable interface.
+
+455
+00:44:20.927 --> 00:44:24.506
+Front-desk turnover does not spike during rollout.
+
+456
+00:44:24.506 --> 00:44:27.442
+Studio Wi-Fi is good enough for check-in.
+
+457
+00:44:27.442 --> 00:44:29.231
+Here is the useful habit.
+
+458
+00:44:29.231 --> 00:44:31.880
+Every assumption is a candidate risk.
+
+459
+00:44:31.880 --> 00:44:40.829
+If you write an assumption in a form that you can check later, then when it fails you have already told the sponsor it might.
+
+460
+00:44:40.829 --> 00:44:44.552
+That is far better than discovering it in month six.
+
+461
+00:44:44.552 --> 00:44:46.101
+Two more charter pieces.
+
+462
+00:44:46.101 --> 00:44:51.267
+Scope, at charter altitude, is a paragraph and an exclusion list, not a diagram.
+
+463
+00:44:51.267 --> 00:45:03.794
+For Pulse: PBMS covers membership management, class scheduling and booking with waitlists, front-desk check-in, equipment tracking and cross-studio reporting, including the planned fifth studio.
+
+464
+00:45:03.794 --> 00:45:12.188
+Out of scope: payment processing itself, a public marketing website, a loyalty program, franchise support, and nutrition tracking.
+
+465
+00:45:12.188 --> 00:45:20.517
+Exclusions protect you, because in month four someone will ask for one of them, and you will be able to point to what was agreed.
+
+466
+00:45:20.517 --> 00:45:26.135
+The second piece is governance, which just means answering in advance who decides what.
+
+467
+00:45:26.135 --> 00:45:41.244
+A reasonable pattern is that the project lead approves changes with no schedule or budget impact, while anything touching the deadline, the three hundred ten thousand dollar ceiling, or scope across studios goes to the steering group.
+
+468
+00:45:41.244 --> 00:45:43.310
+A signature block makes it real.
+
+469
+00:45:43.310 --> 00:45:46.792
+What does the analyst contribute to the baseline plan?
+
+470
+00:45:46.792 --> 00:45:48.081
+Not a full schedule.
+
+471
+00:45:48.081 --> 00:45:50.531
+That is a project-management artifact.
+
+472
+00:45:50.531 --> 00:46:03.360
+You contribute planning inputs: a phase-level timeline tied to the life cycle, the skills needed in each phase, the top risks to the schedule, and the milestones a steering group will actually track.
+
+473
+00:46:03.360 --> 00:46:16.963
+For Pulse, those milestones are feasibility approved, requirements signed off, design strategy decided, architecture and design approved, construction complete, and each studio converted, all before Month Eight.
+
+474
+00:46:16.963 --> 00:46:26.698
+Notice how one risk dominates: if the build-or-buy decision slips past Month Four, architecture and construction get squeezed against a fixed deadline.
+
+475
+00:46:26.698 --> 00:46:29.922
+Finally, here is how today maps to Assignment One.
+
+476
+00:46:29.922 --> 00:46:34.757
+Part A uses initiation, the three feasibility lenses and the business case.
+
+477
+00:46:34.757 --> 00:46:37.851
+Part B uses the charter ideas from this segment.
+
+478
+00:46:37.851 --> 00:46:41.655
+Build on the case packet, and label any assumption you add.
+
+479
+00:46:41.655 --> 00:46:42.283
+To recap.
+
+480
+00:46:42.283 --> 00:46:48.007
+The charter authorizes a project at a high altitude and leaves modeling for later.
+
+481
+00:46:48.007 --> 00:46:52.404
+A measurable objective has a baseline, a target and a deadline.
+
+482
+00:46:52.404 --> 00:47:00.151
+Constraints are hard limits, and assumptions are beliefs that could be wrong, so treat them as candidate risks.
+
+483
+00:47:00.151 --> 00:47:04.828
+And state who decides what before the first change request arrives.
+
+484
+00:47:04.828 --> 00:47:13.202
+Let's assemble a compact business case for the steering group, from start to finish, and watch the reasoning at each step.
+
+485
+00:47:13.202 --> 00:47:15.604
+Start with the problem, quantified.
+
+486
+00:47:15.604 --> 00:47:19.242
+ClassSpot's small-business tier ends in eight months.
+
+487
+00:47:19.242 --> 00:47:25.007
+Today, booking problems generate about one hundred fifty or more complaints a month.
+
+488
+00:47:25.007 --> 00:47:33.107
+About twelve percent of booked seats are no-shows, partly because there is no reliable cancellation and waitlist flow.
+
+489
+00:47:33.107 --> 00:47:42.991
+Equipment condition lives in paper binders, so corporate cannot see what is broken, and members sometimes find broken equipment before staff do.
+
+490
+00:47:42.991 --> 00:47:48.413
+Three tools, which are ClassSpot, FitBill and paper, do not talk to each other.
+
+491
+00:47:48.413 --> 00:47:51.571
+And Northside cannot launch on this patchwork.
+
+492
+00:47:51.571 --> 00:47:53.286
+Now the cost of inaction.
+
+493
+00:47:53.286 --> 00:47:56.856
+If Pulse does nothing, booking stops at Month Eight.
+
+494
+00:47:56.856 --> 00:47:58.915
+That is not a gradual decline.
+
+495
+00:47:58.915 --> 00:48:02.759
+It is a cliff, and it lands on all four studios at once.
+
+496
+00:48:02.759 --> 00:48:04.221
+Option one, do nothing.
+
+497
+00:48:04.221 --> 00:48:05.557
+Cost near zero today.
+
+498
+00:48:05.557 --> 00:48:09.881
+Technical feasibility is trivial, because there is nothing to build.
+
+499
+00:48:09.881 --> 00:48:13.315
+Economic feasibility looks free but ignores the cliff.
+
+500
+00:48:13.315 --> 00:48:19.165
+Organizational feasibility fails the moment ClassSpot switches off, because nobody can book.
+
+501
+00:48:19.165 --> 00:48:25.016
+Verdict: reject, with that reasoning on the page so the committee sees what it is declining.
+
+502
+00:48:25.016 --> 00:48:26.542
+Option two, the stopgap.
+
+503
+00:48:26.542 --> 00:48:34.745
+Migrate only booking to another off-the-shelf consumer app, for roughly twenty to thirty thousand dollars plus subscription fees.
+
+504
+00:48:34.745 --> 00:48:39.006
+Technical feasibility is high because little integration is needed.
+
+505
+00:48:39.006 --> 00:48:50.897
+Economically it is cheap now, but it leaves equipment visibility and the three-tool problem untouched, and the chain will probably outgrow it, so the cost is deferred rather than avoided.
+
+506
+00:48:50.897 --> 00:48:56.430
+Organizationally it is low disruption, yet front-desk staff still juggle several tools.
+
+507
+00:48:56.430 --> 00:49:00.118
+Verdict: feasible, but it does not solve the real problem.
+
+508
+00:49:00.118 --> 00:49:01.517
+Keep it as a fallback.
+
+509
+00:49:01.517 --> 00:49:08.126
+Option three, the full PBMS program at about three hundred ten thousand dollars one time, plus hosting.
+
+510
+00:49:08.126 --> 00:49:16.531
+Technically, there is real but manageable risk, concentrated in the payment gateway integration and the open build-or-buy decision.
+
+511
+00:49:16.531 --> 00:49:23.075
+The mitigation is to test the gateway interface early and settle the acquisition choice by Month Four.
+
+512
+00:49:23.075 --> 00:49:30.711
+Economically, payback looks plausible in our illustrative model, but it depends on benefits the case does not quantify.
+
+513
+00:49:30.711 --> 00:49:32.956
+Organizationally, the risk is real.
+
+514
+00:49:32.956 --> 00:49:38.987
+Instructors are attached to ClassSpot, and front-desk turnover makes training a constant cost.
+
+515
+00:49:38.987 --> 00:49:50.280
+The mitigation is a protected change-management line, which the case sizes at twenty thousand dollars, plus a phased studio-by-studio conversion so no existing booking is lost.
+
+516
+00:49:50.280 --> 00:49:54.450
+Notice that every risk in this paragraph has a response attached.
+
+517
+00:49:54.450 --> 00:49:58.621
+That is what makes it a feasibility read instead of a worry list.
+
+518
+00:49:58.621 --> 00:50:00.968
+Now the economics, with its caveat.
+
+519
+00:50:00.968 --> 00:50:06.468
+Using our illustrative assumptions, payback is about sixteen months after go-live.
+
+520
+00:50:06.468 --> 00:50:18.542
+Over thirty-six months, the net is about three hundred eighty-five thousand dollars, which is a return of about ninety-two percent on total costs of four hundred eighteen thousand.
+
+521
+00:50:18.542 --> 00:50:25.249
+Measured from kickoff, with eight months of building, that puts break-even around month twenty-four.
+
+522
+00:50:25.249 --> 00:50:27.396
+Those figures are illustrations.
+
+523
+00:50:27.396 --> 00:50:31.689
+The thing to carry into the steering meeting is the sensitivity.
+
+524
+00:50:31.689 --> 00:50:35.847
+About sixty-four percent of the benefit rests on members kept.
+
+525
+00:50:35.847 --> 00:50:42.018
+If only sixty percent of benefits arrive, payback moves to about thirty months from go-live.
+
+526
+00:50:42.018 --> 00:50:46.848
+So the economic read does not say, this will pay back in sixteen months.
+
+527
+00:50:46.848 --> 00:50:54.897
+It says, this pays back in a reasonable time if retention improves as estimated, and here is how we will find out early.
+
+528
+00:50:54.897 --> 00:50:56.470
+Now the recommendation.
+
+529
+00:50:56.470 --> 00:51:01.462
+Approve the full PBMS program, with a phased studio-by-studio conversion.
+
+530
+00:51:01.462 --> 00:51:03.035
+The reasoning is short.
+
+531
+00:51:03.035 --> 00:51:09.601
+The stopgap is a deferred cost, not an avoided one, and do nothing ends bookings at Month Eight.
+
+532
+00:51:09.601 --> 00:51:16.850
+The key assumption goes right on the page: the retention and no-show benefits arrive roughly as estimated.
+
+533
+00:51:16.850 --> 00:51:28.272
+Because that assumption carries so much weight, the steering group should track two measures from the first studio's go-live, the complaint count and the no-show rate.
+
+534
+00:51:28.272 --> 00:51:33.538
+Then add one more sentence that most business cases lack, a fallback trigger.
+
+535
+00:51:33.538 --> 00:51:41.882
+If the build-or-buy decision has not been made by Month Four, the steering group reconsiders the stopgap for booking only.
+
+536
+00:51:41.882 --> 00:51:48.926
+A recommendation with a named assumption and a trigger is not weaker for admitting what could go wrong.
+
+537
+00:51:48.926 --> 00:51:52.414
+It is the only kind a careful committee will trust.
+
+538
+00:51:52.414 --> 00:52:01.873
+Before we move on, let me show you what the weak version of this document sounds like, because it is the version I see most often.
+
+539
+00:52:01.873 --> 00:52:07.549
+The weak problem statement says, booking is frustrating for members and staff.
+
+540
+00:52:07.549 --> 00:52:14.462
+The strong one gives the eight months, the one hundred fifty complaints and the twelve percent.
+
+541
+00:52:14.462 --> 00:52:20.137
+The weak feasibility read says, the project could be risky and may cost a lot.
+
+542
+00:52:20.137 --> 00:52:27.268
+The strong one says, moderate technical risk in the gateway integration, reduced by an early test.
+
+543
+00:52:27.268 --> 00:52:31.343
+The weak option list has one real option and two decoys.
+
+544
+00:52:31.343 --> 00:52:37.528
+The strong one has do nothing, a stopgap and the full program, each fairly described.
+
+545
+00:52:37.528 --> 00:52:41.312
+And the weak recommendation says, we should proceed.
+
+546
+00:52:41.312 --> 00:52:48.734
+The strong one says, proceed, because of these reasons, resting on this assumption, with this trigger.
+
+547
+00:52:48.734 --> 00:52:54.483
+If you can write the strong column for Pulse, you are ready for Assignment One.
+
+548
+00:52:54.483 --> 00:52:59.399
+Let's finish with the mistakes that cost points, and cost projects.
+
+549
+00:52:59.399 --> 00:53:02.995
+The first is treating feasibility as one verdict.
+
+550
+00:53:02.995 --> 00:53:06.884
+Writing, this will be hard, tells the reader nothing.
+
+551
+00:53:06.884 --> 00:53:14.956
+Say which of the four technical risk factors is high, cite the evidence from the case, and propose a response.
+
+552
+00:53:14.956 --> 00:53:21.634
+The second mistake is leaving out do nothing, or listing options that differ only in price.
+
+553
+00:53:21.634 --> 00:53:27.138
+Leaving it out is an easy slip, and it costs real points in Assignment One.
+
+554
+00:53:27.138 --> 00:53:28.679
+It is not decoration.
+
+555
+00:53:28.679 --> 00:53:38.218
+It is the baseline against which every other option is justified, and it shows the committee exactly what the cost of inaction is.
+
+556
+00:53:38.218 --> 00:53:44.970
+Genuinely different options are a stopgap, a full program and a deliberate decision to wait.
+
+557
+00:53:44.970 --> 00:53:48.859
+Three prices for the same plan are not three options.
+
+558
+00:53:48.859 --> 00:53:54.069
+A reader who sees them will conclude you did not look for alternatives.
+
+559
+00:53:54.069 --> 00:53:59.099
+The third mistake is equating economic feasibility with affordability.
+
+560
+00:53:59.099 --> 00:54:03.770
+Having the money is not the same as benefits justifying the cost.
+
+561
+00:54:03.770 --> 00:54:12.968
+A payback number resting on unstated assumptions is a guess dressed as a result, so name the assumptions and test the weak case.
+
+562
+00:54:12.968 --> 00:54:20.513
+The fourth mistake is underweighting organizational feasibility because it will not fit in a spreadsheet.
+
+563
+00:54:20.513 --> 00:54:27.483
+Leaders reach for the numbers they can compute, and the people factors get a sentence at the end.
+
+564
+00:54:27.483 --> 00:54:33.160
+But adoption failures are among the most common reasons good systems go unused.
+
+565
+00:54:33.160 --> 00:54:37.400
+At Pulse, that means instructors and a rotating front desk.
+
+566
+00:54:37.400 --> 00:54:48.395
+A reasonable cure is to give the organizational lens as much space on the page as the economic one, and to tie each risk to a named group and a response.
+
+567
+00:54:48.395 --> 00:54:55.724
+If a paragraph on this lens could describe any company, rewrite it until it could only describe Pulse.
+
+568
+00:54:55.724 --> 00:54:59.983
+The fifth mistake comes in two flavors, both in the charter.
+
+569
+00:54:59.983 --> 00:55:07.293
+Some students let it grow into a design document, with use cases, class models and a detailed schedule.
+
+570
+00:55:07.293 --> 00:55:14.888
+That is the wrong altitude, and it loses credit, because the charter is a short authorization, not a model.
+
+571
+00:55:14.888 --> 00:55:20.353
+Others write objectives that are wishes, like improve the booking experience.
+
+572
+00:55:20.353 --> 00:55:22.837
+Fix those with the three-part test.
+
+573
+00:55:22.837 --> 00:55:26.031
+Is there a baseline, a target and a deadline?
+
+574
+00:55:26.031 --> 00:55:28.729
+Is there a number someone could check?
+
+575
+00:55:28.729 --> 00:55:31.284
+Before you submit, run a quick pass.
+
+576
+00:55:31.284 --> 00:55:36.749
+Do you have a quantified problem with at least three case-packet data points?
+
+577
+00:55:36.749 --> 00:55:40.156
+Do you have all three lenses, specific to Pulse?
+
+578
+00:55:40.156 --> 00:55:43.705
+Do you have do nothing plus two real alternatives?
+
+579
+00:55:43.705 --> 00:55:54.493
+Do you have one recommendation with its key assumption, at least four measurable objectives, explicit exclusions, risks, milestones and named authority?
+
+580
+00:55:54.493 --> 00:55:56.552
+If so, you are in good shape.
+
+581
+00:55:56.552 --> 00:55:58.052
+Let's pull it together.
+
+582
+00:55:58.052 --> 00:56:03.924
+The planning phase decides why a system is worth building and how the project will be run.
+
+583
+00:56:03.924 --> 00:56:13.057
+Initiation turns a trigger into a system request, and an approval committee screens it against alignment, value, urgency, risk and capacity.
+
+584
+00:56:13.057 --> 00:56:19.842
+Feasibility analysis asks three independent questions: can we build it, should we, and will they use it.
+
+585
+00:56:19.842 --> 00:56:28.193
+Economic feasibility rests on a cost-benefit view whose best output is not the payback figure but the assumption that drives it.
+
+586
+00:56:28.193 --> 00:56:37.587
+A business case compares genuinely different options, always including do nothing, and ends with a recommendation that names its key assumption.
+
+587
+00:56:37.587 --> 00:56:49.265
+Then a project charter authorizes the work at a high altitude, with measurable objectives, explicit exclusions, stated assumptions and constraints, and a clear decision authority.
+
+588
+00:56:49.265 --> 00:56:55.724
+For Pulse, that chain turns one email from ClassSpot into a decision the steering group can defend.
+
+589
+00:56:55.724 --> 00:57:03.495
+Next up is Lecture three B, Introduction to systems analysis and design: the SDLC and analyst roles.
+
+590
+00:57:03.495 --> 00:57:06.138
+Today you worked inside one phase.
+
+591
+00:57:06.138 --> 00:57:19.815
+Next time we step back and look at the whole life cycle: what each of the four phases produces, how the deliverables hand off from one phase to the next, and who does the work.
+
+592
+00:57:19.815 --> 00:57:30.850
+You will meet the five analyst roles, from the business analyst to the project manager, and you will examine a point that sounds odd at first.
+
+593
+00:57:30.850 --> 00:57:35.047
+The analyst's goal is not to build a wonderful system.
+
+594
+00:57:35.047 --> 00:57:39.865
+The goal is to deliver value to the business that pays for it.
+
+595
+00:57:39.865 --> 00:57:45.615
+Today's planning work is the first place you will see that idea in action.
+
+596
+00:57:45.615 --> 00:57:48.102
+Meanwhile, start Assignment One.
+
+597
+00:57:48.102 --> 00:57:54.475
+Open the case packet, pull out your data points, and draft your problem statement.
+
+598
+00:57:54.475 --> 00:57:57.272
+It is due at the start of Week Four.
+
+599
+00:57:57.272 --> 00:57:59.448
+See you in the next lecture.
