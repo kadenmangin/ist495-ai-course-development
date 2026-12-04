@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06 — UI Wireframe &amp;amp; Form Validator</title>
+<meta name="description" content="Lab 06 — UI Wireframe &amp;amp; Form Validator for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 06 — UI Wireframe &amp; Form Validator</span></p><h1>Lab 06 — UI Wireframe &amp; Form Validator</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 13 · <strong>Tied to:</strong> Week 12 Lectures A and B (Human-Computer Interaction Layer Design)</p>
+<h2>Background</h2>
+<p>Week 12 Lecture A's rubric rule for a good error message is specific: it must say <strong>what's wrong and how to fix it</strong>, not just "Invalid." And a wireframe that only shows the happy path — no full-class state, no error state — isn't actually finished, a point Assignment 6's rubric grades directly. In this lab you build a small field-validation engine (the logic behind Assignment 6's signup form) and a checker that a wireframe's screen definition actually covers the states a design is supposed to show.</p>
+<h2>Data model</h2>
+<p><strong>Field rules:</strong></p>
+<pre><code class="language-python">FIELD_RULES = {
+    &quot;email&quot;: {&quot;required&quot;: True, &quot;type&quot;: &quot;email&quot;},
+    &quot;start_date&quot;: {&quot;required&quot;: True, &quot;type&quot;: &quot;date_not_past&quot;},
+    &quot;membership_tier&quot;: {&quot;required&quot;: True, &quot;type&quot;: &quot;enum&quot;, &quot;choices&quot;: [&quot;Basic&quot;, &quot;Premium&quot;, &quot;Elite&quot;]},
+    &quot;emergency_phone&quot;: {&quot;required&quot;: False, &quot;type&quot;: &quot;phone&quot;},
+}
+</code></pre>
+<p><strong>A screen definition</strong> (for the wireframe-coverage check):</p>
+<pre><code class="language-python">{&quot;name&quot;: &quot;Book a Class&quot;, &quot;states&quot;: [&quot;default&quot;, &quot;success&quot;, &quot;full_waitlist&quot;]}
+</code></pre>
+<h2>What to implement</h2>
+<p>Edit <code>starter/ui_validation.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate_field(value, rule, today=None)</code></td>
+<td>List of error-message strings for one field/value pair against its rule (empty list = valid).</td>
+</tr>
+<tr>
+<td><code>validate_form(values, rules, today=None)</code></td>
+<td><code>{field: [errors]}</code> — only fields that actually have errors.</td>
+</tr>
+<tr>
+<td><code>is_valid_form(values, rules, today=None)</code></td>
+<td><code>True</code> iff <code>validate_form</code> returns <code>{}</code>.</td>
+</tr>
+<tr>
+<td><code>missing_states(screen, required_states)</code></td>
+<td>Sorted list of <code>required_states</code> not present in <code>screen["states"]</code>.</td>
+</tr>
+<tr>
+<td><code>validate_screen(screen, required_states)</code></td>
+<td><code>{"ok": bool, "missing_states": [...]}</code>.</td>
+</tr>
+<tr>
+<td><code>is_actionable_message(message)</code></td>
+<td><code>True</code> if an error message says more than just "invalid"/"error" — specifically: strips to non-empty, has more than 2 words, and is not (case-insensitively) exactly <code>"invalid"</code>, <code>"error"</code>, or <code>"invalid input"</code>.</td>
+</tr>
+<tr>
+<td><code>check_error_messages_actionable(error_messages)</code></td>
+<td>Given <code>{field: message}</code>, return the sorted list of field names whose message is <strong>not</strong> actionable.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Field-type rules to implement inside <code>validate_field</code></h2>
+<ul>
+<li><code>required</code> and the value is empty/missing (<code>None</code>, <code>""</code>, or whitespace-only) → one error; <strong>skip all other checks</strong> for that field.</li>
+<li><code>type: "email"</code> → must match a simple <code>local@domain.tld</code> shape.</li>
+<li><code>type: "date_not_past"</code> → value is an ISO <code>YYYY-MM-DD</code> string; must be <code>&gt;= today</code> (<code>today</code> defaults to <code>datetime.date.today()</code> if not passed, but <strong>always pass an explicit <code>today</code> in tests</strong> — never call the real clock from a test).</li>
+<li><code>type: "enum"</code> → value must be in <code>rule["choices"]</code>.</li>
+<li><code>type: "phone"</code> → if the field is optional and the value is empty, no error (already handled by the required check above only blocking required fields — an optional empty value should skip the phone-format check entirely); otherwise must match a simple digits/<code>+</code>/<code>-</code>/space/parens pattern of reasonable length.</li>
+</ul>
+<p>Each violated rule appends one specific, actionable message (e.g., <code>"Enter a valid email address (e.g., name@example.com)."</code>) — not just <code>"Invalid"</code>.</p>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-06/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/ui_validation.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): run <code>validate_screen</code> against your own Assignment 6 "Book a Class" wireframe description; report whether it actually covers all the required states, and if you had to add one, say which. AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>ui_validation.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/ui_validation.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — UI Wireframe &amp; Form Validator.
+
+Field rule shape:
+    {"required": bool, "type": "email"|"date_not_past"|"enum"|"phone", "choices": [...] (enum only)}
+
+Screen shape (for wireframe-coverage checking):
+    {"name": str, "states": [str, ...]}
+
+Implement every function below. Run:  pytest labs/lab-06/tests -v
+"""
+from __future__ import annotations
+import re
+from datetime import date
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_PHONE_RE = re.compile(r"^[0-9+\-() ]{7,20}$")
+
+
+def validate_field(value, rule: dict, today: date = None) -&gt; list:
+    """Return a list of error-message strings for value against rule.
+    Empty list means the value is valid.
+
+    - required and value is None/""/whitespace-only -&gt; one error, and STOP
+      (don't run the type-specific check too).
+    - type "email" -&gt; must match local@domain.tld (use _EMAIL_RE).
+    - type "date_not_past" -&gt; value is an ISO "YYYY-MM-DD" string; must be
+      &gt;= today (today defaults to date.today() if None).
+    - type "enum" -&gt; value must be in rule["choices"].
+    - type "phone" -&gt; if not required and value is empty, no error (skip the
+      format check entirely). Otherwise must match _PHONE_RE.
+
+    Each error message must be specific and actionable (not just "Invalid").
+    """
+    raise NotImplementedError
+
+
+def validate_form(values: dict, rules: dict, today: date = None) -&gt; dict:
+    """Return {field: [errors]} for every field in rules whose validate_field
+    result is non-empty. Fields with no errors are omitted entirely.
+    """
+    raise NotImplementedError
+
+
+def is_valid_form(values: dict, rules: dict, today: date = None) -&gt; bool:
+    """True iff validate_form(values, rules, today) == {}."""
+    raise NotImplementedError
+
+
+def missing_states(screen: dict, required_states: set) -&gt; list:
+    """Sorted list of states in required_states not present in screen["states"]."""
+    raise NotImplementedError
+
+
+def validate_screen(screen: dict, required_states: set) -&gt; dict:
+    """Return {"ok": bool, "missing_states": [...]}. ok is True iff
+    missing_states(screen, required_states) is empty.
+    """
+    raise NotImplementedError
+
+
+def is_actionable_message(message: str) -&gt; bool:
+    """True if message, stripped, is non-empty, has MORE than 2 words, and is
+    not (case-insensitively) exactly "invalid", "error", or "invalid input".
+    """
+    raise NotImplementedError
+
+
+def check_error_messages_actionable(error_messages: dict) -&gt; list:
+    """Given {field: message}, return the sorted list of field names whose
+    message is NOT actionable (per is_actionable_message).
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 27). The 27 collected tests (parametrized cases count individually), grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required-field check</td>
+<td style="text-align: right;">2</td>
+<td>empty string and <code>None</code> both raise exactly one error</td>
+</tr>
+<tr>
+<td>email</td>
+<td style="text-align: right;">2</td>
+<td>valid passes; invalid fails with an email-mentioning message</td>
+</tr>
+<tr>
+<td>date_not_past</td>
+<td style="text-align: right;">4</td>
+<td>future and today both pass; past date and malformed date both fail</td>
+</tr>
+<tr>
+<td>enum</td>
+<td style="text-align: right;">2</td>
+<td>valid choice passes; invalid choice fails</td>
+</tr>
+<tr>
+<td>optional phone</td>
+<td style="text-align: right;">3</td>
+<td>empty optional passes (both <code>""</code> and <code>None</code>); valid phone passes; invalid phone fails</td>
+</tr>
+<tr>
+<td><code>validate_form</code> / <code>is_valid_form</code></td>
+<td style="text-align: right;">3</td>
+<td>only bad fields reported; clean form is valid; dirty form is invalid</td>
+</tr>
+<tr>
+<td>wireframe state coverage</td>
+<td style="text-align: right;">3</td>
+<td>gap detected; no gap when covered; <code>validate_screen</code> reports both <code>ok</code> and the gap list</td>
+</tr>
+<tr>
+<td>actionable messages</td>
+<td style="text-align: right;">8</td>
+<td>one accepted example; 6 parametrized non-actionable examples; one multi-field <code>check_error_messages_actionable</code> call</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). <code>validate_field</code>'s required/email/enum branches alone unlock a large share of the points before <code>date_not_past</code>, phone, or the wireframe checker are attempted.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One empty-value helper reused everywhere a field is checked for "required and missing" (not repeated inline)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Every error message names what's wrong and, where applicable, an example of a correct value — never a bare <code>"Invalid"</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs <code>validate_screen</code> against their own Assignment 6 "Book a Class" wireframe description</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Reports honestly whether it was fully covered, and if not, names the specific state they added</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li><code>date_not_past</code> calling <code>date.today()</code> directly instead of respecting a passed-in <code>today</code> → tests become flaky/wrong; the starter docstring explicitly warns against this.</li>
+<li>An optional field's empty-value check applied to <em>all</em> fields regardless of <code>required</code>, silently skipping validation on required-but-empty fields too → autograder tests fail (already counted).</li>
+<li><code>is_actionable_message</code> using <code>len(message) &gt; N</code> characters instead of counting words, incorrectly accepting a long-but-generic message or rejecting a short-but-specific one → autograder tests fail (already counted).</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-06/tests -v</code> runs the reference solution (27/27).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>ui_validation.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/ui_validation.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — UI Wireframe &amp; Form Validator (reference solution)."""
+from __future__ import annotations
+import re
+from datetime import date
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_PHONE_RE = re.compile(r"^[0-9+\-() ]{7,20}$")
+
+
+def _is_empty(value) -&gt; bool:
+    return value is None or (isinstance(value, str) and value.strip() == "")
+
+
+def validate_field(value, rule: dict, today: date = None) -&gt; list:
+    required = rule.get("required", False)
+    field_type = rule.get("type")
+
+    if required and _is_empty(value):
+        return ["This field is required."]
+
+    if field_type == "email":
+        if _is_empty(value) or not _EMAIL_RE.match(value):
+            return ["Enter a valid email address (e.g., name@example.com)."]
+        return []
+
+    if field_type == "date_not_past":
+        if _is_empty(value):
+            return ["Enter a date in YYYY-MM-DD format."]
+        try:
+            parsed = date.fromisoformat(value)
+        except (ValueError, TypeError):
+            return ["Enter a date in YYYY-MM-DD format."]
+        ref = today if today is not None else date.today()
+        if parsed &lt; ref:
+            return ["Date can't be in the past."]
+        return []
+
+    if field_type == "enum":
+        choices = rule.get("choices", [])
+        if value not in choices:
+            return [f"Select one of: {', '.join(choices)}."]
+        return []
+
+    if field_type == "phone":
+        if not required and _is_empty(value):
+            return []
+        if _is_empty(value) or not _PHONE_RE.match(value):
+            return ["Enter a valid phone number, or leave this blank."]
+        return []
+
+    return []
+
+
+def validate_form(values: dict, rules: dict, today: date = None) -&gt; dict:
+    errors = {}
+    for field, rule in rules.items():
+        field_errors = validate_field(values.get(field), rule, today)
+        if field_errors:
+            errors[field] = field_errors
+    return errors
+
+
+def is_valid_form(values: dict, rules: dict, today: date = None) -&gt; bool:
+    return validate_form(values, rules, today) == {}
+
+
+def missing_states(screen: dict, required_states: set) -&gt; list:
+    present = set(screen.get("states", []))
+    return sorted(set(required_states) - present)
+
+
+def validate_screen(screen: dict, required_states: set) -&gt; dict:
+    missing = missing_states(screen, required_states)
+    return {"ok": len(missing) == 0, "missing_states": missing}
+
+
+def is_actionable_message(message: str) -&gt; bool:
+    stripped = (message or "").strip()
+    if not stripped:
+        return False
+    if stripped.lower() in {"invalid", "error", "invalid input"}:
+        return False
+    return len(stripped.split()) &gt; 2
+
+
+def check_error_messages_actionable(error_messages: dict) -&gt; list:
+    return sorted(
+        field for field, message in error_messages.items()
+        if not is_actionable_message(message)
+    )
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-06", "title": "Lab 06 \u2014 UI Wireframe &amp; Form Validator"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-12-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

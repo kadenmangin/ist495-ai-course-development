@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-05",
+ "title": "CRUD/DAL Prototype (SQLite)",
+ "week": 11,
+ "due": 12,
+ "source": "course/labs/lab-05/rubric.md",
+ "solution_file": "course/labs/lab-05/solution",
+ "context_files": [
+  "course/labs/lab-05/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-05/tests",
+  "tests": 18,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "member CRUD",
+    "tests": 6,
+    "focus": "create/get; empty-field and duplicate-email rejection"
+   },
+   {
+    "group": "member update/delete",
+    "tests": 4,
+    "focus": "email update + missing/duplicate rejection; delete blocked while bookings exist; delete-missing rejection"
+   },
+   {
+    "group": "booking create/list",
+    "tests": 4,
+    "focus": "create + ordered list; unknown member rejected; invalid status rejected; empty list for a booking-free member"
+   },
+   {
+    "group": "booking status update",
+    "tests": 3,
+    "focus": "successful update; missing booking rejected; invalid status rejected"
+   },
+   {
+    "group": "aggregate query",
+    "tests": 1,
+    "focus": "`count_bookings_by_status` over a mixed set"
+   },
+   {
+    "group": "delete-without-bookings",
+    "tests": 1,
+    "focus": "a member with no bookings can be deleted"
+   }
+  ]
+ },
+ "grader_notes": "- Building SQL with an f-string instead of a parameterized query (`?` placeholders) → automatic **−5 code quality**, regardless of whether tests pass; this is a real SQL-injection anti-pattern, not just a style nit.\n- Forgetting `conn.commit()` after a write — tests may still pass against the same in-memory connection object but the practice is wrong; deduct if noticed in review.\n- `list_bookings_for_member` not ordered by `id` → autograder test fails (already counted).\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-05/tests -v` runs the reference solution (18/18).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "`delete_member` and `create_booking` reuse `get_member`/`list_bookings_for_member` rather than re-querying with raw SQL inline",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "`delete_member` and `create_booking` reuse `get_member`/`list_bookings_for_member` rather than re-querying with raw SQL inline"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, parameterized SQL (no string-formatted queries — SQL-injection risk)",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, parameterized SQL (no string-formatted queries — SQL-injection risk)"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "Every write path (`create_*`, `update_*`, `delete_*`) commits before returning",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Every write path (`create_*`, `update_*`, `delete_*`) commits before returning"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): explain why `delete_member` refuses to delete a member with bookings rather than cascading the delete, tying it to a real consequence for Pulse (e.g., billing history, no-show tracking) if bookings just vanished. AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Explains why `delete_member` refuses a member with bookings rather than cascading",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Explains why `delete_member` refuses a member with bookings rather than cascading"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Ties the refusal to a specific, real Pulse consequence (billing history, no-show tracking, audit trail)",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Ties the refusal to a specific, real Pulse consequence (billing history, no-show tracking, audit trail)"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-11-lab-05"
+}

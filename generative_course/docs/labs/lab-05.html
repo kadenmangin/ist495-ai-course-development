@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 05 — CRUD/DAL Prototype (SQLite)</title>
+<meta name="description" content="Lab 05 — CRUD/DAL Prototype (SQLite) for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 05 — CRUD/DAL Prototype (SQLite)</span></p><h1>Lab 05 — CRUD/DAL Prototype (SQLite)</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 12 · <strong>Tied to:</strong> Week 11 Lectures A and B (Data Layer Design)</p>
+<h2>Background</h2>
+<p>Week 11 Lecture B covered the data access layer (DAL): business logic should talk to one stable interface, not scattered raw SQL, and the DAL is responsible for enforcing the business rules a schema alone can't (e.g., you can't delete a member who still has bookings). In this lab you build a minimal DAL over SQLite for two of Pulse's tables — <code>members</code> and <code>bookings</code> — directly derived from the <code>Member "1" —— "0..*" Booking</code> association in your Assignment 4 class model.</p>
+<p><code>sqlite3</code> ships with Python's standard library — no install needed. Tests run against an in-memory database (<code>:memory:</code>), so nothing is written to disk.</p>
+<h2>Schema</h2>
+<pre><code class="language-sql">CREATE TABLE members (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE
+);
+CREATE TABLE bookings (
+    id INTEGER PRIMARY KEY,
+    member_id INTEGER NOT NULL REFERENCES members(id),
+    class_session TEXT NOT NULL,
+    status TEXT NOT NULL
+);
+</code></pre>
+<p>Allowed <code>status</code> values (from Lab 03's Booking state machine): <code>Requested</code>, <code>Confirmed</code>, <code>Waitlisted</code>, <code>CheckedIn</code>, <code>Completed</code>, <code>Cancelled</code>, <code>NoShow</code>.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/dal.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect(db_path=":memory:")</code></td>
+<td>Returns a <code>sqlite3.Connection</code> with <code>row_factory</code> set so rows behave like dicts.</td>
+</tr>
+<tr>
+<td><code>init_schema(conn)</code></td>
+<td>Creates the two tables above (only if they don't already exist).</td>
+</tr>
+<tr>
+<td><code>create_member(conn, name, email)</code></td>
+<td>Inserts a member; returns the new <code>id</code>. Raises <code>ValueError</code> on an empty <code>name</code>/<code>email</code> or a duplicate <code>email</code>.</td>
+</tr>
+<tr>
+<td><code>get_member(conn, member_id)</code></td>
+<td>Returns <code>{"id","name","email"}</code> or <code>None</code> if not found.</td>
+</tr>
+<tr>
+<td><code>update_member_email(conn, member_id, new_email)</code></td>
+<td>Raises <code>ValueError</code> if the member doesn't exist or <code>new_email</code> is already taken by another member.</td>
+</tr>
+<tr>
+<td><code>delete_member(conn, member_id)</code></td>
+<td>Raises <code>ValueError</code> if the member doesn't exist <strong>or has any bookings</strong> (referential-integrity business rule — delete the bookings first).</td>
+</tr>
+<tr>
+<td><code>create_booking(conn, member_id, class_session, status="Requested")</code></td>
+<td>Returns the new booking <code>id</code>. Raises <code>ValueError</code> if <code>member_id</code> doesn't exist or <code>status</code> isn't one of the allowed values.</td>
+</tr>
+<tr>
+<td><code>list_bookings_for_member(conn, member_id)</code></td>
+<td>Returns a list of booking dicts, ordered by <code>id</code>.</td>
+</tr>
+<tr>
+<td><code>update_booking_status(conn, booking_id, new_status)</code></td>
+<td>Raises <code>ValueError</code> if the booking doesn't exist or <code>new_status</code> isn't allowed.</td>
+</tr>
+<tr>
+<td><code>count_bookings_by_status(conn)</code></td>
+<td><code>{status: count}</code> across all bookings (omit statuses with zero bookings).</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-05/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/dal.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): explain why <code>delete_member</code> refuses to delete a member with bookings rather than cascading the delete, tying it to a real consequence for Pulse (e.g., billing history, no-show tracking) if bookings just vanished. AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>dal.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/dal.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 05 — CRUD/DAL Prototype over SQLite.
+
+Two tables: members(id, name, email UNIQUE), bookings(id, member_id FK, class_session, status).
+Allowed booking statuses (from Lab 03's Booking state machine):
+    Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow
+
+Implement every function below. Run:  pytest labs/lab-05/tests -v
+"""
+from __future__ import annotations
+import sqlite3
+
+ALLOWED_STATUSES = {
+    "Requested", "Confirmed", "Waitlisted", "CheckedIn", "Completed", "Cancelled", "NoShow",
+}
+
+
+def connect(db_path: str = ":memory:") -&gt; sqlite3.Connection:
+    """Return a sqlite3.Connection with row_factory set to sqlite3.Row
+    (so rows can be read like dicts: row["name"]).
+    """
+    raise NotImplementedError
+
+
+def init_schema(conn: sqlite3.Connection) -&gt; None:
+    """Create the members and bookings tables if they don't already exist.
+    Commit the change.
+    """
+    raise NotImplementedError
+
+
+def create_member(conn: sqlite3.Connection, name: str, email: str) -&gt; int:
+    """Insert a member; return the new id (cursor.lastrowid).
+
+    Raise ValueError if name or email is empty/whitespace-only, or if email
+    is already used by another member (catch the sqlite3.IntegrityError from
+    the UNIQUE constraint and re-raise as ValueError with a clear message).
+    """
+    raise NotImplementedError
+
+
+def get_member(conn: sqlite3.Connection, member_id: int) -&gt; dict | None:
+    """Return {"id", "name", "email"} for member_id, or None if not found."""
+    raise NotImplementedError
+
+
+def update_member_email(conn: sqlite3.Connection, member_id: int, new_email: str) -&gt; None:
+    """Raise ValueError if member_id doesn't exist, or if new_email is already
+    used by a DIFFERENT member. Otherwise update and commit.
+    """
+    raise NotImplementedError
+
+
+def delete_member(conn: sqlite3.Connection, member_id: int) -&gt; None:
+    """Raise ValueError if member_id doesn't exist, or if the member has any
+    bookings (check list_bookings_for_member first). Otherwise delete and commit.
+    """
+    raise NotImplementedError
+
+
+def create_booking(conn: sqlite3.Connection, member_id: int, class_session: str,
+                    status: str = "Requested") -&gt; int:
+    """Insert a booking; return the new id.
+
+    Raise ValueError if member_id doesn't exist (use get_member), or if status
+    is not in ALLOWED_STATUSES.
+    """
+    raise NotImplementedError
+
+
+def list_bookings_for_member(conn: sqlite3.Connection, member_id: int) -&gt; list:
+    """Return a list of {"id","member_id","class_session","status"} dicts for
+    member_id, ordered by id ascending. Empty list if the member has none
+    (or doesn't exist).
+    """
+    raise NotImplementedError
+
+
+def update_booking_status(conn: sqlite3.Connection, booking_id: int, new_status: str) -&gt; None:
+    """Raise ValueError if booking_id doesn't exist, or if new_status is not
+    in ALLOWED_STATUSES. Otherwise update and commit.
+    """
+    raise NotImplementedError
+
+
+def count_bookings_by_status(conn: sqlite3.Connection) -&gt; dict:
+    """{status: count} across all bookings. Omit any status with zero bookings."""
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 18). The 18 tests, grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>member CRUD</td>
+<td style="text-align: right;">6</td>
+<td>create/get; empty-field and duplicate-email rejection</td>
+</tr>
+<tr>
+<td>member update/delete</td>
+<td style="text-align: right;">4</td>
+<td>email update + missing/duplicate rejection; delete blocked while bookings exist; delete-missing rejection</td>
+</tr>
+<tr>
+<td>booking create/list</td>
+<td style="text-align: right;">4</td>
+<td>create + ordered list; unknown member rejected; invalid status rejected; empty list for a booking-free member</td>
+</tr>
+<tr>
+<td>booking status update</td>
+<td style="text-align: right;">3</td>
+<td>successful update; missing booking rejected; invalid status rejected</td>
+</tr>
+<tr>
+<td>aggregate query</td>
+<td style="text-align: right;">1</td>
+<td><code>count_bookings_by_status</code> over a mixed set</td>
+</tr>
+<tr>
+<td>delete-without-bookings</td>
+<td style="text-align: right;">1</td>
+<td>a member with no bookings can be deleted</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). <code>connect</code>/<code>init_schema</code>/<code>create_member</code>/<code>get_member</code> alone unlock roughly a third of the points.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delete_member</code> and <code>create_booking</code> reuse <code>get_member</code>/<code>list_bookings_for_member</code> rather than re-querying with raw SQL inline</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, parameterized SQL (no string-formatted queries — SQL-injection risk)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Every write path (<code>create_*</code>, <code>update_*</code>, <code>delete_*</code>) commits before returning</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explains why <code>delete_member</code> refuses a member with bookings rather than cascading</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Ties the refusal to a specific, real Pulse consequence (billing history, no-show tracking, audit trail)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li>Building SQL with an f-string instead of a parameterized query (<code>?</code> placeholders) → automatic <strong>−5 code quality</strong>, regardless of whether tests pass; this is a real SQL-injection anti-pattern, not just a style nit.</li>
+<li>Forgetting <code>conn.commit()</code> after a write — tests may still pass against the same in-memory connection object but the practice is wrong; deduct if noticed in review.</li>
+<li><code>list_bookings_for_member</code> not ordered by <code>id</code> → autograder test fails (already counted).</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-05/tests -v</code> runs the reference solution (18/18).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>dal.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/dal.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 05 — CRUD/DAL Prototype over SQLite (reference solution)."""
+from __future__ import annotations
+import sqlite3
+
+ALLOWED_STATUSES = {
+    "Requested", "Confirmed", "Waitlisted", "CheckedIn", "Completed", "Cancelled", "NoShow",
+}
+
+
+def connect(db_path: str = ":memory:") -&gt; sqlite3.Connection:
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_schema(conn: sqlite3.Connection) -&gt; None:
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS members (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE
+        )"""
+    )
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS bookings (
+            id INTEGER PRIMARY KEY,
+            member_id INTEGER NOT NULL REFERENCES members(id),
+            class_session TEXT NOT NULL,
+            status TEXT NOT NULL
+        )"""
+    )
+    conn.commit()
+
+
+def create_member(conn: sqlite3.Connection, name: str, email: str) -&gt; int:
+    if not name or not name.strip():
+        raise ValueError("name must not be empty")
+    if not email or not email.strip():
+        raise ValueError("email must not be empty")
+    try:
+        cur = conn.execute("INSERT INTO members (name, email) VALUES (?, ?)", (name, email))
+        conn.commit()
+    except sqlite3.IntegrityError:
+        raise ValueError(f"email already in use: {email!r}")
+    return cur.lastrowid
+
+
+def get_member(conn: sqlite3.Connection, member_id: int) -&gt; dict | None:
+    row = conn.execute(
+        "SELECT id, name, email FROM members WHERE id = ?", (member_id,)
+    ).fetchone()
+    return dict(row) if row is not None else None
+
+
+def update_member_email(conn: sqlite3.Connection, member_id: int, new_email: str) -&gt; None:
+    if get_member(conn, member_id) is None:
+        raise ValueError(f"no member with id {member_id!r}")
+    existing = conn.execute(
+        "SELECT id FROM members WHERE email = ? AND id != ?", (new_email, member_id)
+    ).fetchone()
+    if existing is not None:
+        raise ValueError(f"email already in use: {new_email!r}")
+    conn.execute("UPDATE members SET email = ? WHERE id = ?", (new_email, member_id))
+    conn.commit()
+
+
+def delete_member(conn: sqlite3.Connection, member_id: int) -&gt; None:
+    if get_member(conn, member_id) is None:
+        raise ValueError(f"no member with id {member_id!r}")
+    if list_bookings_for_member(conn, member_id):
+        raise ValueError(f"member {member_id!r} has bookings; delete those first")
+    conn.execute("DELETE FROM members WHERE id = ?", (member_id,))
+    conn.commit()
+
+
+def create_booking(conn: sqlite3.Connection, member_id: int, class_session: str,
+                    status: str = "Requested") -&gt; int:
+    if get_member(conn, member_id) is None:
+        raise ValueError(f"no member with id {member_id!r}")
+    if status not in ALLOWED_STATUSES:
+        raise ValueError(f"invalid status: {status!r}")
+    cur = conn.execute(
+        "INSERT INTO bookings (member_id, class_session, status) VALUES (?, ?, ?)",
+        (member_id, class_session, status),
+    )
+    conn.commit()
+    return cur.lastrowid
+
+
+def list_bookings_for_member(conn: sqlite3.Connection, member_id: int) -&gt; list:
+    rows = conn.execute(
+        "SELECT id, member_id, class_session, status FROM bookings "
+        "WHERE member_id = ? ORDER BY id ASC",
+        (member_id,),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def update_booking_status(conn: sqlite3.Connection, booking_id: int, new_status: str) -&gt; None:
+    if new_status not in ALLOWED_STATUSES:
+        raise ValueError(f"invalid status: {new_status!r}")
+    existing = conn.execute("SELECT id FROM bookings WHERE id = ?", (booking_id,)).fetchone()
+    if existing is None:
+        raise ValueError(f"no booking with id {booking_id!r}")
+    conn.execute("UPDATE bookings SET status = ? WHERE id = ?", (new_status, booking_id))
+    conn.commit()
+
+
+def count_bookings_by_status(conn: sqlite3.Connection) -&gt; dict:
+    rows = conn.execute(
+        "SELECT status, COUNT(*) as n FROM bookings GROUP BY status"
+    ).fetchall()
+    return {row["status"]: row["n"] for row in rows}
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-05", "title": "Lab 05 \u2014 CRUD/DAL Prototype (SQLite)"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-11-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

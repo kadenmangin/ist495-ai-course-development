@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-00",
+ "title": "Environment Setup",
+ "week": 1,
+ "due": 1,
+ "source": "course/labs/lab-00/rubric.md",
+ "solution_file": "course/labs/lab-00/solution",
+ "context_files": [
+  "course/labs/lab-00/README.md"
+ ],
+ "objective": [],
+ "points": 1,
+ "credit_no_credit": true,
+ "written": [],
+ "autograder": {
+  "points": 1,
+  "command": "pytest course/labs/lab-00/tests",
+  "tests": 6,
+  "rule": "Credit if every test passes; otherwise no credit. No partial credit."
+ },
+ "id": "week-01-lab-00"
+}

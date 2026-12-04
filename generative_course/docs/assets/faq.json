@@ -1,0 +1,498 @@
+{
+ "topics": [
+  "grades",
+  "labs",
+  "assignments",
+  "lectures",
+  "site",
+  "other"
+ ],
+ "faq": [
+  {
+   "id": "faq-01",
+   "topic": "grades",
+   "q": "Why isn't my quiz score showing on the Grades page?",
+   "a": "A quiz score is recorded only when you press Submit on the quiz, in the same browser on the same device. If the attempt is saved but not submitted, or some questions are blank, there is no score yet: finish it and press Submit. If you did submit, check that you are in the same browser and device, not in a private window, and that site storage is not blocked. The results screen also has a button to download your result.",
+   "keywords": [
+    "grade",
+    "grades",
+    "score",
+    "showing",
+    "missing",
+    "not showing",
+    "appear",
+    "tracker",
+    "submitted",
+    "quiz"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-02",
+   "topic": "grades",
+   "q": "Is the Grades page my official grade?",
+   "a": "No. It is a practice tracker kept in your own browser. Your official grades are in Canvas.",
+   "keywords": [
+    "official",
+    "canvas",
+    "real grade",
+    "grades page",
+    "tracker"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-03",
+   "topic": "grades",
+   "q": "How is my course percentage worked out?",
+   "a": "The Grades page uses the syllabus weights (weekly quizzes 10%, assignments 25%, labs 25%, midterm exam 15%, final exam 20%, participation & discussion 5%). It averages only the work you have scores for, so it moves as you add scores. The lowest 2 weekly quizzes are dropped once enough quizzes are in.",
+   "keywords": [
+    "percentage",
+    "percent",
+    "weights",
+    "weighted",
+    "calculate",
+    "average",
+    "drop",
+    "lowest"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    },
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-04",
+   "topic": "grades",
+   "q": "Which quiz attempt counts on the Grades page?",
+   "a": "The Grades page counts your best attempt by default. A switch lets you count your latest attempt instead. Which attempts count for your official grade is decided in Canvas by your instructor.",
+   "keywords": [
+    "attempt",
+    "best",
+    "latest",
+    "retake",
+    "which attempt",
+    "counts"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-05",
+   "topic": "grades",
+   "q": "What does 'AI-graded practice score' or 'needs instructor review' mean on a written answer?",
+   "a": "When you submit a weekly quiz, written answers are graded by an AI model against a rubric and shown as an AI-graded practice score with quotes from your answer and feedback. It is provisional. If the grading service is not available, the answer is marked for instructor review and the results page offers a Try AI grading again button. Your instructor's Canvas grade is the official one.",
+   "keywords": [
+    "written",
+    "short answer",
+    "ai",
+    "ai-graded",
+    "instructor review",
+    "practice score",
+    "provisional",
+    "retry"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-06",
+   "topic": "grades",
+   "q": "I think a quiz graded my answer wrong.",
+   "a": "Every quiz result shows an explanation for each question, and the seed on the results screen reopens the exact same paper. Re-read the explanation and the lecture link under it first. If you still think it is wrong, wait 24 hours after a grade posts, then email within one week with a specific description of what you want re-reviewed. Include the quiz name and the seed.",
+   "keywords": [
+    "wrong",
+    "graded wrong",
+    "incorrect",
+    "mistake",
+    "error",
+    "regrade",
+    "dispute",
+    "unfair"
+   ],
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-07",
+   "topic": "grades",
+   "q": "Can I retake a quiz? Does it save?",
+   "a": "New attempt gives you a fresh randomized paper. Your answers are saved in the browser as you go and the timer submits automatically at 0:00. The Grades page keeps every submitted attempt; which attempts count for your official grade is up to your instructor and Canvas.",
+   "keywords": [
+    "retake",
+    "again",
+    "new attempt",
+    "save",
+    "saved",
+    "timer",
+    "time",
+    "resume"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-08",
+   "topic": "grades",
+   "q": "When are the midterm and the final?",
+   "a": "The midterm exam is in Week 9 and covers Weeks 1-8 (75 minutes). The final exam is in Finals week: it is cumulative and weighted toward Weeks 9-15 (110 minutes).",
+   "keywords": [
+    "midterm",
+    "final",
+    "exam",
+    "when",
+    "date"
+   ],
+   "links": [
+    {
+     "label": "Midterm exam",
+     "href": "exams/midterm.html"
+    },
+    {
+     "label": "Final exam",
+     "href": "exams/final.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-09",
+   "topic": "labs",
+   "q": "How do I run a lab's tests?",
+   "a": "Each lab README has a Run the tests section. For example: cd course && source .venv/bin/activate && pytest labs/lab-01/tests -v. Replace the lab number in the path for your lab. The tests run on your own computer against the starter file you edit.",
+   "keywords": [
+    "run",
+    "tests",
+    "pytest",
+    "autograder",
+    "how",
+    "start",
+    "command"
+   ],
+   "links": [
+    {
+     "label": "Lab 00",
+     "href": "labs/lab-00.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-10",
+   "topic": "labs",
+   "q": "My lab autograder fails. What should I do?",
+   "a": "Read the first failing test: it prints the test name and why it failed. Fix that one first, then run again. You can run one test with pytest -k followed by part of its name. The README section What to implement says what each function must do, and each test checks one rule. Partial credit is awarded per passing test. Do not copy someone else's solution.",
+   "keywords": [
+    "fail",
+    "failing",
+    "failed",
+    "autograder",
+    "tests fail",
+    "error",
+    "assert",
+    "pytest",
+    "red"
+   ],
+   "links": [
+    {
+     "label": "Lab 00",
+     "href": "labs/lab-00.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-11",
+   "topic": "labs",
+   "q": "My lab environment will not set up.",
+   "a": "You need Python 3.10 or newer. From the course folder create a virtual environment, activate it, and install the lab requirements, then run the tests again. Lab 00 is the setup check: all of its tests must pass for credit.",
+   "keywords": [
+    "setup",
+    "environment",
+    "install",
+    "venv",
+    "python",
+    "pip",
+    "module",
+    "import",
+    "not found"
+   ],
+   "links": [
+    {
+     "label": "Lab 00",
+     "href": "labs/lab-00.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-12",
+   "topic": "labs",
+   "q": "How is a lab graded?",
+   "a": "Most labs combine an autograder score (partial credit per test), a code-quality check and a short write-up; Lab 00 is credit or no credit. Each lab's rubric is on its page.",
+   "keywords": [
+    "graded",
+    "grade",
+    "points",
+    "rubric",
+    "write-up",
+    "writeup",
+    "code quality"
+   ],
+   "links": [
+    {
+     "label": "Lab 00",
+     "href": "labs/lab-00.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-13",
+   "topic": "assignments",
+   "q": "How and where do I submit an assignment?",
+   "a": "Assignments are submitted on Canvas. Each assignment page has a Submission row that says exactly what to upload, and the Due row says when. The weekly page lists what is due that week.",
+   "keywords": [
+    "submit",
+    "submission",
+    "upload",
+    "canvas",
+    "turn in",
+    "where",
+    "format",
+    "pdf"
+   ],
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-14",
+   "topic": "assignments",
+   "q": "How are assignments graded?",
+   "a": "Each assignment has a rubric with criteria and points on its page, and a self-scoring tool that gives an estimate before you submit. The estimate is not your grade.",
+   "keywords": [
+    "rubric",
+    "graded",
+    "points",
+    "criteria",
+    "score",
+    "estimate",
+    "self-score"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-15",
+   "topic": "assignments",
+   "q": "What is the late work policy?",
+   "a": "- Assignments and labs: accepted up to 72 hours late at 10% of the earned score per 24 hours (or part thereof). After 72 hours, submit anyway — a late-but-only-missing submission at semester's end may still earn up to 50%, instructor discretion, one-time.\n- Quizzes: no late submissions (the dropped-quizzes rule covers this). A documented emergency during a quiz window is handled individually.\n- Exams: makeups only for documented, university-recognized conflicts, arranged in advance.\n- Extensions: request at least 48 hours before the deadline; a first extension of up to 72 hours is granted routinely, no penalty.",
+   "keywords": [
+    "late",
+    "deadline",
+    "extension",
+    "penalty",
+    "overdue",
+    "missed",
+    "past due"
+   ],
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-16",
+   "topic": "assignments",
+   "q": "Can I use generative AI on labs and assignments?",
+   "a": "Generative AI tools are permitted with attribution on labs and assignments (add a short \"AI Use\" note: tool, what you asked for, what you changed), and prohibited on quizzes and exams. You are responsible for everything you submit — an AI-generated diagram or answer you cannot explain in your own words is treated as an integrity issue, not a shield.",
+   "keywords": [
+    "ai",
+    "chatgpt",
+    "claude",
+    "generative",
+    "allowed",
+    "cheating",
+    "integrity"
+   ],
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-17",
+   "topic": "lectures",
+   "q": "A lecture video will not play or I cannot skip ahead.",
+   "a": "Recorded lectures are split into parts: use the Part buttons under the player, and the next part starts by itself. If scrubbing snaps back to the start, the site is being served by a server without range support: run python3 scripts/serve.py instead of python3 -m http.server. If the panel says Video coming soon, no recording is published for that lecture yet. Try another browser if the player stays black.",
+   "keywords": [
+    "video",
+    "play",
+    "playing",
+    "won't play",
+    "black",
+    "audio",
+    "sound",
+    "skip",
+    "scrub",
+    "seek",
+    "part"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-18",
+   "topic": "lectures",
+   "q": "Where are the transcript and captions?",
+   "a": "Each lecture page lists Lecture materials at the bottom, including a transcript page. Recorded video parts may not carry a caption track, so use the transcript.",
+   "keywords": [
+    "transcript",
+    "captions",
+    "subtitles",
+    "cc",
+    "script",
+    "notes"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-19",
+   "topic": "lectures",
+   "q": "How do I move through a week?",
+   "a": "Use the Next button at the bottom of each page: week overview, Lecture A, Lecture B, the assignment, the lab, then the quiz, which leads on to the next week.",
+   "keywords": [
+    "next",
+    "navigate",
+    "order",
+    "where do i start",
+    "week",
+    "overview"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-20",
+   "topic": "site",
+   "q": "The page is blank or looks broken.",
+   "a": "Do a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). Open the site by its address and not by double-clicking a file, and make sure JavaScript is on. If it still looks wrong, try another browser.",
+   "keywords": [
+    "blank",
+    "broken",
+    "white",
+    "nothing",
+    "loading",
+    "error",
+    "javascript",
+    "not working"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-21",
+   "topic": "site",
+   "q": "My progress or grades disappeared.",
+   "a": "Progress and grades are kept only in this browser on this device. They are lost in a private window, after clearing site data, or on a different device. Use Export on the Grades page to keep a copy and Import to restore it.",
+   "keywords": [
+    "disappeared",
+    "gone",
+    "lost",
+    "reset",
+    "cleared",
+    "different computer",
+    "another device",
+    "private"
+   ],
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ]
+  },
+  {
+   "id": "faq-22",
+   "topic": "site",
+   "q": "I see an old version of the site, or my change did not show.",
+   "a": "Do a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows) so the browser reloads the latest files.",
+   "keywords": [
+    "old",
+    "stale",
+    "outdated",
+    "cache",
+    "refresh",
+    "not updating",
+    "same"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-23",
+   "topic": "site",
+   "q": "Dark mode or the phone layout looks wrong.",
+   "a": "Use the half-circle button in the page header to switch between light and dark. The pages adapt to phone width; if a table is wide, scroll it sideways inside its box.",
+   "keywords": [
+    "dark",
+    "light",
+    "theme",
+    "phone",
+    "mobile",
+    "layout",
+    "small screen",
+    "zoom"
+   ],
+   "links": []
+  },
+  {
+   "id": "faq-24",
+   "topic": "other",
+   "q": "Can I get an extension, a grade change or an accommodation?",
+   "a": "Those decisions belong to your instructor. The stated policy: - Assignments and labs: accepted up to 72 hours late at 10% of the earned score per 24 hours (or part thereof). After 72 hours, submit anyway — a late-but-only-missing submission at semester's end may still earn up to 50%, instructor discretion, one-time.\n- Quizzes: no late submissions (the dropped-quizzes rule covers this). A documented emergency during a quiz window is handled individually.\n- Exams: makeups only for documented, university-recognized conflicts, arranged in advance.\n- Extensions: request at least 48 hours before the deadline; a first extension of up to 72 hours is granted routinely, no penalty. For accommodations, see the syllabus section on disability accommodations. Use the Draft a message button to prepare a note to your instructor.",
+   "keywords": [
+    "extension",
+    "grade change",
+    "accommodation",
+    "regrade",
+    "excuse",
+    "sick",
+    "emergency",
+    "appeal",
+    "exception"
+   ],
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ]
+  }
+ ]
+}

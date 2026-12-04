@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-04",
+ "title": "Coupling & Cohesion Analyzer",
+ "week": 8,
+ "due": 10,
+ "source": "course/labs/lab-04/rubric.md",
+ "solution_file": "course/labs/lab-04/solution",
+ "context_files": [
+  "course/labs/lab-04/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-04/tests",
+  "tests": 13,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "coupling",
+    "tests": 2,
+    "focus": "`efferent_coupling`, `afferent_coupling` on a 5-module graph"
+   },
+   {
+    "group": "instability",
+    "tests": 2,
+    "focus": "matches the values worked out by hand on the same module table; isolated module raises"
+   },
+   {
+    "group": "instability report",
+    "tests": 2,
+    "focus": "per-module dict shape and values; `None` instability for an isolated module"
+   },
+   {
+    "group": "dangling dependencies",
+    "tests": 2,
+    "focus": "clean graph reports none; an unknown target is detected"
+   },
+   {
+    "group": "cohesion — pair counting",
+    "tests": 2,
+    "focus": "shared and disjoint pair counts on a mixed-responsibility class"
+   },
+   {
+    "group": "LCOM / cohesiveness",
+    "tests": 3,
+    "focus": "LCOM value matches the hand reasoning for the mixed-responsibility class; zero/one-method edge case; `is_cohesive` threshold check"
+   }
+  ]
+ },
+ "grader_notes": "- `afferent_coupling` counting a module that lists itself as a dependency of itself → autograder test fails (already counted); watch for a self-referential fixture tripping this up.\n- Treating a module's dependency list as already deduplicated (not using a set) → wrong Ce on a graph with a repeated dependency entry.\n- LCOM computed without clipping at 0 (returning a negative number for a highly cohesive class) → autograder test fails (already counted).\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-04/tests -v` runs the reference solution (13/13).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "`shared_attribute_pairs`/`disjoint_attribute_pairs` share one pair-iteration helper (not duplicated `combinations` loops with copy-pasted logic)",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "`shared_attribute_pairs`/`disjoint_attribute_pairs` share one pair-iteration helper (not duplicated `combinations` loops with copy-pasted logic)"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, short functions, docstrings kept or improved",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, short functions, docstrings kept or improved"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "`instability_report` reuses `efferent_coupling`/`afferent_coupling` rather than recomputing inline",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "`instability_report` reuses `efferent_coupling`/`afferent_coupling` rather than recomputing inline"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): run `instability_report` on a 5+ module slice of your own Assignment 5 architecture and report which module came out most unstable, whether that surprised you, and why. AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Runs `instability_report` on a real 5+ module slice of their own Assignment 5 architecture",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Runs `instability_report` on a real 5+ module slice of their own Assignment 5 architecture"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Names the most-unstable module and gives a specific, plausible reason it makes sense (or is surprising)",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Names the most-unstable module and gives a specific, plausible reason it makes sense (or is surprising)"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-08-lab-04"
+}

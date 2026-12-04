@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-06",
+ "title": "UI Design & Installation/Conversion Plan",
+ "week": 13,
+ "due": "finals",
+ "points": 100,
+ "source": "course/assignments/assignment-06.md",
+ "solution_file": "course/assignments/assignment-06-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: Interface Design",
+   "prompt": "## Part A — Interface Design (35 points)\n\n**A1 (15).** Produce **two wireframes** (low-fidelity — boxes/labels are fine): the **member-facing \"Book a Class\" screen** and the **front-desk check-in console**. For each, show: what's displayed, what actions are available, and the screen's appearance after both a success case and a full-class/waitlist case.\n**A2 (10).** For each wireframe, name **two specific interface-design principles** (consistency, feedback, error prevention, recognition over recall) it demonstrates, with a one-sentence explanation of *how* — not just naming the principle.\n**A3 (10).** Design a **membership-signup form**: list its fields, and for **4 fields**, state the validation rule (required/optional, type, range, or cross-field) and what the error message says if violated.",
+   "points": 35,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 Wireframes",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "Both screens, both states shown, clear",
+     "levels": {
+      "exemplary": "Both screens, both states shown, clear",
+      "proficient": "One screen thin",
+      "developing": "Missing a required state",
+      "beginning": "One or both missing"
+     }
+    },
+    {
+     "id": "A2",
+     "name": "A2 Principles",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "4 total (2/screen), correctly explained with \"how\"",
+     "levels": {
+      "exemplary": "4 total (2/screen), correctly explained with \"how\"",
+      "proficient": "3 correct",
+      "developing": "1–2 correct",
+      "beginning": "0"
+     }
+    },
+    {
+     "id": "A3",
+     "name": "A3 Form validation",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "4 fields, real rules + error messages",
+     "levels": {
+      "exemplary": "4 fields, real rules + error messages",
+      "proficient": "3 fields",
+      "developing": "1–2 fields",
+      "beginning": "0 or vague"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Installation & Conversion Plan",
+   "prompt": "## Part B — Installation & Conversion Plan (40 points)\n\n**B1 (15).** Recommend a conversion strategy (direct, parallel, phased, pilot, or a deliberate combination) for PBMS **as a whole**, and separately, justify whether the **billing/membership piece** specifically should use a different risk tolerance than the **booking piece** — referencing the Week 15 Lecture A worked example's reasoning style, applied in your own words, not copied.\n**B2 (15).** Design a **studio-by-studio rollout sequence** (which studio first and why, what order the rest follow, roughly how much time between studios) consistent with the 8-month deadline.\n**B3 (10).** Design a **training plan** naming at least 3 distinct audiences (front-desk, instructors, studio managers) with a different training approach/timing for each, and state one specific documentation artifact for the audience most likely to need a fast reference (not a full manual).",
+   "points": 40,
+   "criteria": [
+    {
+     "id": "B1",
+     "name": "B1 Conversion strategy",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "Whole-system rec + differentiated billing/booking reasoning",
+     "levels": {
+      "exemplary": "Whole-system rec + differentiated billing/booking reasoning",
+      "proficient": "One of the two thin",
+      "developing": "Single undifferentiated recommendation",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "B2",
+     "name": "B2 Rollout sequence",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "Specific studio order + rationale, fits deadline",
+     "levels": {
+      "exemplary": "Specific studio order + rationale, fits deadline",
+      "proficient": "Order given, rationale thin",
+      "developing": "Vague order",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "B3",
+     "name": "B3 Training plan",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "≥3 audiences, differentiated, 1 fast-reference artifact named",
+     "levels": {
+      "exemplary": "≥3 audiences, differentiated, 1 fast-reference artifact named",
+      "proficient": "2 audiences differentiated",
+      "developing": "1 audience only",
+      "beginning": "Generic \"train everyone\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-c",
+   "title": "Part C: Change Management",
+   "prompt": "## Part C — Change Management (25 points)\n\n**C1 (15).** Identify **two concrete change-management/social-informatics risks** specific to Pulse (not generic \"people resist change\") and a specific mitigation for each.\n**C2 (10).** Write a ~150-word closing reflection: looking back across the whole semester's models (use cases → class diagram → behavioral models → architecture/data → interface), name **one** place where an earlier decision you made turned out to constrain a later week's design, and what you'd do differently starting over.",
+   "points": 25,
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "C1 Change-management risks",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "2 specific, Pulse-grounded, with real mitigations",
+     "levels": {
+      "exemplary": "2 specific, Pulse-grounded, with real mitigations",
+      "proficient": "1 specific + 1 generic",
+      "developing": "Both generic",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "C2",
+     "name": "C2 Reflection",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "A real cross-week constraint identified + a concrete redo",
+     "levels": {
+      "exemplary": "A real cross-week constraint identified + a concrete redo",
+      "proficient": "Vague constraint",
+      "developing": "Restates work with no reflection",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Organized, synthesizes rather than lists, within length",
+     "levels": {
+      "exemplary": "Organized, synthesizes rather than lists, within length",
+      "proficient": "Minor issues",
+      "developing": "Reads as a checklist, not a plan",
+      "beginning": "—"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 35,
+  "B": 40,
+  "C": 25
+ },
+ "id": "week-13-assignment-06"
+}

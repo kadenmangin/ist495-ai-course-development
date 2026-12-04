@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 Lecture B: Design strategy in depth and design-model review workshop</title>
+<meta name="description" content="Lecture B of week 8 of IST 420: Design strategy in depth and design-model review workshop.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-08.html">Lectures</a> / <span>Week 8 Lecture B</span></p><h1 class="lec-title">Week 8 · Lecture B: Design strategy in depth and design-model review workshop</h1><div class="lec-meta"><span class="badge">~55 min video + 30 min activity</span><span class="badge gap">Gap-filled draft: needs instructor review</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 54:37 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-08/week-08-b-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:13</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-2.mp4"><span class="t">Part 2</span><span class="d">8:39</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-3.mp4"><span class="t">Part 3</span><span class="d">9:25</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-4.mp4"><span class="t">Part 4</span><span class="d">9:25</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-5.mp4"><span class="t">Part 5</span><span class="d">9:11</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-08/week-08-b-part-6.mp4"><span class="t">Part 6</span><span class="d">9:44</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Lecture 8A introduced the three ways to acquire a system: build it yourself (custom development), buy a ready-made product (packaged software) or hire an outside firm to build it (outsourcing). This lecture goes one level deeper and makes the choice for Pulse Fitness with real reasoning instead of a slogan. You will compare the options on control and fit, time to value, total cost of ownership with the hidden costs on both sides, vendor lock-in, integration with the three disconnected tools, risk and in-house skills. You will see why a hybrid (buy the booking platform, build equipment tracking) is often the only option that survives the case's hard constraints, how a request for proposal (RFP) and a scripted vendor demonstration turn a sales pitch into evidence, and how a weighted decision matrix helps and where it fails. The second half is a workshop: a checklist for reviewing the whole set of analysis models before they harden into design. We check that the use-case, activity, sequence, class and state models agree, that every requirement is traced, that names are consistent, that every class has a layer and a package, and that coupling and cohesion smells are caught early. Everything runs on the Pulse Booking and Membership System (PBMS).</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>The design strategy decision is the most expensive choice a project makes, and it is made when the team knows the least about what delivery will really cost. A wrong call is not a small rework. At Pulse Fitness it could mean a custom build that is still unfinished when ClassSpot, the current booking app, shuts down its small-business tier, or a bought product that cannot track equipment and leaves one of the three disconnected tools exactly as disconnected as before. Systems analysts are the people who put the evidence in front of the sponsor: the cost picture, the schedule, the risks and the assumptions behind each number. The model review matters for the same reason from the other direction. A design built on models that disagree with each other builds the disagreement into code, tests and the database. Reviewing the models costs hours when they are still drawings and weeks once they are software.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Compare custom, packaged, outsourced and hybrid strategies for Pulse Fitness on control and fit, time to value, total cost of ownership, lock-in, integration, risk and in-house skills, naming the hidden costs on each side. <span class="co-tag">CO-7</span></li>
+<li>Apply hard-constraint screens (deadline, one-time budget ceiling, required scope) before scoring options in a weighted decision matrix, and explain what a weighted sum cannot represent. <span class="co-tag">CO-7</span></li>
+<li>Describe what an RFP contains and design a scripted demonstration that tests a vendor against Pulse Fitness scenarios and requirement identifiers. <span class="co-tag">CO-7</span></li>
+<li>Review a set of analysis models for fidelity between use-case, activity, sequence, class and state models, and trace every requirement to a model element and back. <span class="co-tag">CO-8</span></li>
+<li>Assign every class to a layer and a package, and spot coupling and cohesion smells, including a package dependency cycle, in a design model. <span class="co-tag">CO-8</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Total cost of ownership (TCO)</dt><dd>The full cost of an option over its useful life, counting purchase or build cost plus running, support, change and exit costs, not just the first invoice.</dd></div><div class="termcard"><dt>Vendor lock-in</dt><dd>A situation in which leaving a supplier is so costly in money, time or data that the supplier effectively controls price and roadmap.</dd></div><div class="termcard"><dt>Hybrid strategy</dt><dd>Acquiring different parts of one system in different ways, for example buying a booking platform and building equipment tracking.</dd></div><div class="termcard"><dt>Seam</dt><dd>The set of interfaces and glue code where a bought component meets a built one; it is owned and maintained by the buyer.</dd></div><div class="termcard"><dt>Request for proposal (RFP)</dt><dd>A formal document sent to candidate suppliers that states requirements, constraints and evaluation rules and asks each supplier for a solution, schedule, price and qualifications.</dd></div><div class="termcard"><dt>Fit-gap analysis</dt><dd>A comparison of each requirement with what a product does out of the box, by configuration, by workaround or not at all.</dd></div><div class="termcard"><dt>Hard constraint</dt><dd>A condition an option must meet to be acceptable at all, such as the ClassSpot deadline; failing it removes the option however well it scores elsewhere.</dd></div><div class="termcard"><dt>Weighted decision matrix</dt><dd>A table that scores each option on weighted criteria and sums the results (the textbook by Dennis, Wixom and Tegarden, called DWT in this course, calls it an alternative matrix).</dd></div><div class="termcard"><dt>Sensitivity analysis</dt><dd>Re-running a decision with changed weights, scores or estimates to see whether the recommendation survives.</dd></div><div class="termcard"><dt>Design-model review</dt><dd>A structured peer examination of the analysis and design models that looks for disagreement, gaps and smells before construction starts.</dd></div><div class="termcard"><dt>Traceability</dt><dd>The ability to follow each requirement forward to the model elements that satisfy it, and each element backward to the requirement that justifies it.</dd></div><div class="termcard"><dt>Fidelity</dt><dd>The degree to which two models of the same system tell the same story, so that a fact in one is present and consistent in the other.</dd></div></dl></section>
+<section class="lsec" id="the-decision-in-context-three-pure-options-and-a-hard-set-of-constraints"><h2>The decision in context: three pure options and a hard set of constraints</h2><h3 id="what-each-option-means">What each option means</h3>
+<p>Lecture 8A defined the three pure strategies. This section restates them only as far as the comparison needs.</p>
+<ul>
+<li><strong>Custom development</strong> means Pulse designs and builds the software to its own models, using its own staff or contractors working under its direction. Pulse owns the code and every decision, and every line of it.</li>
+<li><strong>Packaged software</strong> (also called commercial off-the-shelf, or COTS) means Pulse licenses an existing product made for a category of business, such as fitness studios, and configures it. Configuration adjusts the product with its own settings. Customization changes it with new code. A workaround is a separate add-on that works around something the product cannot do.</li>
+<li><strong>Outsourcing</strong> means an outside firm builds custom software to Pulse's specification. The software is bespoke, but the building is done by someone else, under a contract.</li>
+</ul>
+<p>A <strong>hybrid</strong> mixes these on one project. Nothing in the case packet forces Pulse to pick one label for the whole of PBMS, and the system has several parts that are very different kinds of work.</p>
+<h3 id="the-constraints-pulse-brings">The constraints Pulse brings</h3>
+<p>The case packet fixes several facts before any vendor is called. They shape every comparison that follows.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Where it comes from</th>
+<th>What it does to the choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking live at all four studios before ClassSpot's small-business tier ends, 8 months from kickoff</td>
+<td>Case packet, hard constraints</td>
+<td>Cannot move. Anything not ready in time is out.</td>
+</tr>
+<tr>
+<td>One-time budget ceiling of $310,000; hosting and subscription costs are a separate operating line</td>
+<td>Case packet, hard constraints and cost picture</td>
+<td>The core build-or-license line is indicated at $140,000 and the other one-time lines already add up to the rest of the ceiling.</td>
+</tr>
+<tr>
+<td>Strategy decision in Month 4; installation and conversion phased by studio in Months 7 and 8</td>
+<td>Case packet, timeline shape</td>
+<td>After the decision about four months remain, and booking must be ready for conversion by about Month 7.</td>
+</tr>
+<tr>
+<td>No disruption to active bookings at go-live</td>
+<td>Case packet, hard constraints</td>
+<td>Phased or parallel conversion. The new system must be ready before the old one can be turned off.</td>
+</tr>
+<tr>
+<td>Northside opens in about 10 months</td>
+<td>Case packet</td>
+<td>Whatever is chosen must add a fifth studio without a redesign, and must not price each new studio painfully.</td>
+</tr>
+<tr>
+<td>Three disconnected tools: FitBill for billing, ClassSpot for booking, paper for equipment</td>
+<td>Case packet</td>
+<td>The strategy must close the gap, not just replace one tool.</td>
+</tr>
+<tr>
+<td>Small corporate team, no development staff described</td>
+<td>Case packet, staff table</td>
+<td>Building in-house would require hiring or contracting skills Pulse does not have today.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice what is missing from this table: any preference for building or buying. The case packet leaves that open on purpose. Our job is to let the constraints, not the taste of whoever is loudest in the steering meeting, decide.</p></section>
+<section class="lsec" id="trade-offs-that-separate-the-options"><h2>Trade-offs that separate the options</h2><p>The comparison below uses seven dimensions. The first six are explained one at a time here. Cost has its own section after them because it is the dimension where the most mistakes are made. Every score and estimate in this lecture is an <strong>illustrative assumption</strong> made for the exercise unless it is attributed to the case packet.</p>
+<h3 id="control-and-fit">Control and fit</h3>
+<p>Custom development gives the best fit by construction. The Booking state machine, with its Waitlisted state and its Elite tier priority rule, can be implemented exactly as modelled. A package gives the fit its vendor designed for the whole market. For mainstream functions such as classes, bookings, waitlists and check-in, that is usually a good fit, because many fitness businesses have the same needs. Where Pulse is unusual, the fit degrades into configuration tricks and workarounds. Equipment tracking with condition status and maintenance history per studio is the likely gap: it is not a booking function and many booking platforms do not offer it.</p>
+<p>Control is the other half. A custom system's roadmap is Pulse's roadmap. A package's roadmap belongs to its vendor, and Pulse can only request. The honest question is whether control is worth its price for a given capability. A booking calendar is not what makes a boutique fitness studio special, so paying for control over it is paying for something the business does not need.</p>
+<h3 id="time-to-value">Time to value</h3>
+<p>Time to value is how soon real members and staff get use from the system. Building starts from nothing: requirements are already modelled, but architecture, construction and testing remain. A package starts from a working product: the work is configuration, data load and integration. Outsourcing adds the time to choose a firm and negotiate a contract before building even begins, and the firm needs time to learn the domain.</p>
+<p>At Pulse the deadline makes this dimension a gate, not just a preference. If the decision is made in Month 4 and booking must be ready by about Month 7, then three months of work is the whole budget for the critical path.</p>
+<h3 id="integration-with-the-three-disconnected-tools">Integration with the three disconnected tools</h3>
+<p>Pulse has booking in ClassSpot, billing in FitBill and equipment on paper. The cost of the disconnection is visible in the case: front-desk staff re-enter member information, and corporate cannot see equipment condition across studios. Strategy has to be judged by how much of that gap it closes.</p>
+<p>A packaged booking platform usually integrates through the vendor's published interfaces, and it replaces ClassSpot. It may connect to FitBill or to the payment gateway, but it will not bring equipment records into the picture unless it contains an equipment feature. A custom build can use one data model across booking, membership and equipment, which is the cleanest closure of the gap, and Pulse decides how the FitBill and payment connections work. An outsourced build can also do this if the specification says so, and the integration is only as good as the interfaces Pulse describes to the firm.</p>
+<h3 id="risk">Risk</h3>
+<p>Each option moves risk rather than removing it. Custom development puts construction risk on Pulse: estimating errors, defects, security, and the loss of the one or two people who understand the code. A package carries much less construction risk, because it already runs elsewhere, but it has fit risk (a gap discovered late) and vendor risk (the vendor changes terms, is bought or fails). Outsourcing shifts some construction risk to the firm on paper, but if the firm delivers late or badly, the members and the front desk still feel it, and the contract is slow to correct. The right question is not which option has the least risk but which risks Pulse is equipped to manage.</p>
+<h3 id="in-house-skills">In-house skills</h3>
+<p>The case describes a corporate team of an owner, two operations staff and a bookkeeper. There is no development group. Building in-house therefore starts with recruiting, or with contractors, which blurs the line with outsourcing. A package needs configuration skill and vendor management skill, which operations staff can learn. Outsourcing needs strong specification and contract skills from the analyst and the sponsor, because the firm will build exactly what is written down and charge for changes.</p>
+<h3 id="lock-in">Lock-in</h3>
+<p>Lock-in is the cost of leaving. Pulse already holds a live example: ClassSpot is discontinuing the small-business tier and Pulse has no say in it. Packaged software creates this exposure again with a new vendor unless the contract protects it. Protections include data export in a usable format, notice periods for price and feature changes, and, for critical products, an exit assistance clause. Custom code removes vendor lock-in and creates key-person lock-in: the people who built it can leave. An outsourced system can lock Pulse in to the firm that holds the knowledge, even if Pulse legally owns the code.</p>
+<h3 id="a-summary-table">A summary table</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Custom</th>
+<th>Packaged</th>
+<th>Outsourced</th>
+<th>Hybrid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit to Pulse rules</td>
+<td>Exact</td>
+<td>Good for booking, gap for equipment</td>
+<td>Good if the specification is complete</td>
+<td>Good for both, with configuration for booking</td>
+</tr>
+<tr>
+<td>Time to value</td>
+<td>Slowest</td>
+<td>Fastest</td>
+<td>Slow, contract first</td>
+<td>Fast on the deadline path</td>
+</tr>
+<tr>
+<td>Closes the three-tool gap</td>
+<td>Fully</td>
+<td>Partly</td>
+<td>Fully, if specified</td>
+<td>Fully, through the seam</td>
+</tr>
+<tr>
+<td>Construction risk</td>
+<td>All on Pulse</td>
+<td>Low</td>
+<td>Shared, in theory</td>
+<td>Low on the critical path, higher on the custom module</td>
+</tr>
+<tr>
+<td>Needs skills Pulse lacks</td>
+<td>Yes</td>
+<td>Little</td>
+<td>Contract and specification skill</td>
+<td>Configuration plus a small build</td>
+</tr>
+<tr>
+<td>Lock-in</td>
+<td>Key people</td>
+<td>The vendor</td>
+<td>The firm</td>
+<td>Vendor for booking, free for equipment</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="total-cost-of-ownership-hidden-costs-on-both-sides"><h2>Total cost of ownership: hidden costs on both sides</h2><p>The first number everyone asks for is the price. The first mistake is treating that number as the cost. Total cost of ownership (TCO) counts everything an option will cost across its life. At Pulse there is a second reason to look past the first invoice: the case packet puts the one-time budget ceiling at $310,000 and treats hosting and subscription costs as a separate operating line. A decision made only against the ceiling is blind to the running cost.</p>
+<h3 id="illustrative-figures">Illustrative figures</h3>
+<p>The packet's indicative cost picture puts the core build or license line at $140,000 and the other one-time lines (analysis and design, data migration, hardware, testing, training, project management and contingency) at $170,000 together. The table below keeps those other lines fixed, a simplification, and replaces the core line with an illustrative estimate for each option.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Core line, one-time</th>
+<th>One-time total (ceiling $310K)</th>
+<th>Running cost per year</th>
+<th>Core plus five years of running cost</th>
+<th>Booking ready, project month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custom</td>
+<td>$215K</td>
+<td>$385K</td>
+<td>$52K</td>
+<td>$475K</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>Packaged</td>
+<td>$75K</td>
+<td>$245K</td>
+<td>$48K</td>
+<td>$315K</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>Outsourced</td>
+<td>$190K</td>
+<td>$360K</td>
+<td>$50K</td>
+<td>$440K</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>$120K</td>
+<td>$290K</td>
+<td>$58K</td>
+<td>$410K</td>
+<td>6.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are assumptions made up for this lecture. What they are built to show is the shape, not the amounts. Custom costs the most up front and the most overall, packaged is cheapest, and hybrid sits between. The packaged five-year figure is not a like-for-like comparison, because that option leaves equipment tracking on paper. It is cheaper partly because it does less.</p>
+<h3 id="hidden-costs-on-the-build-side">Hidden costs on the build side</h3>
+<ul>
+<li><strong>Maintenance never ends.</strong> Fixes, security updates, hosting, upgrades of underlying software and small changes in business rules all fall on Pulse.</li>
+<li><strong>Key-person dependence.</strong> The knowledge lives in a few heads, and replacing them is slow and expensive.</li>
+<li><strong>Reinventing solved problems.</strong> Calendars, notifications, accounts and password reset are commodity features. Building them spends effort on things that give Pulse no advantage.</li>
+<li><strong>Testing and documentation.</strong> A package arrives tested by other customers. Custom code is tested only by the project.</li>
+<li><strong>Opportunity cost.</strong> The same budget and attention could go to the classes and members.</li>
+</ul>
+<h3 id="hidden-costs-on-the-buy-side">Hidden costs on the buy side</h3>
+<ul>
+<li><strong>Per-studio and per-user fees that grow.</strong> A price per location is cheap with four studios and larger with a fifth and sixth, which Northside makes real.</li>
+<li><strong>Customization and workaround costs.</strong> Every requirement the package does not cover costs money, either in vendor charges or in a separate tool.</li>
+<li><strong>Integration upkeep.</strong> The connection to FitBill and the payment gateway has to be maintained each time either side changes.</li>
+<li><strong>Price changes at renewal and forced upgrades.</strong> The vendor sets the terms.</li>
+<li><strong>Training and data migration.</strong> Both are needed whatever is chosen, but a package often needs more mapping of old data into its fixed structure.</li>
+<li><strong>Exit costs.</strong> Getting data out, in a form another system can use, may be costly or contractually difficult.</li>
+</ul>
+<h3 id="hidden-costs-on-the-outsourcing-side">Hidden costs on the outsourcing side</h3>
+<ul>
+<li><strong>Vendor management time.</strong> Someone at Pulse must direct the firm, review work and approve milestones.</li>
+<li><strong>Change orders.</strong> Every gap in the specification becomes a priced change. A vague requirement is cheap to write and expensive to fix.</li>
+<li><strong>Knowledge transfer.</strong> When the firm leaves, Pulse needs documentation and a handover, or it pays again for the knowledge.</li>
+<li><strong>Warranty and support.</strong> The fixed price covers delivery. Fixes after go-live often need a separate support agreement.</li>
+</ul>
+<p>The lesson is symmetric. Neither building nor buying is cheap in disguise. The question is which hidden costs an option leaves, and whether Pulse can carry them.</p></section>
+<section class="lsec" id="the-hybrid-option-rfps-and-vendor-evaluation"><h2>The hybrid option, RFPs and vendor evaluation</h2><h3 id="why-hybrid-fits-pulse">Why hybrid fits Pulse</h3>
+<p>Booking and membership management are mainstream functions that mature products handle. Equipment tracking is a smaller, Pulse-shaped need: about 35 major items per studio, a condition status and a maintenance history, with corporate reporting on downtime. A hybrid buys the first and builds the second.</p>
+<figure class="diagram" id="fig-w08b-hybrid-components"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="UML component diagram of the hybrid design: a bought booking and membership platform on the left, built equipment tracking and built cross-studio reporting inside a dashed seam on the right, and the external payment gateway below the platform"><title>Hybrid design for PBMS: a bought booking platform and custom equipment tracking</title><desc>UML component diagram. A bought component, the booking and membership platform (classes, bookings, waitlists, memberships, check-in), is joined to two built components, equipment tracking and cross-studio reporting. Equipment tracking depends on the platform's studio and staff directory. Reporting depends on the platform's booking export and on equipment tracking's equipment status. The platform depends on the external payment gateway. A dashed boundary marks the seam: the interfaces and code Pulse builds, owns and maintains. Bought components are shaded one way and built components another.</desc><defs><marker id="w08b-hybrid-components-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><text class="dg-muted" x="380" y="14" text-anchor="middle" style="font-size:11px;">Legend: shaded blue = bought, shaded amber = built, dashed frame = the seam</text><rect class="dg-boundary" x="330" y="28" width="416" height="312" rx="8" stroke-dasharray="7 5"/><rect class="dg-box" x="30" y="44" width="240" height="106"/><rect class="dg-box" x="22" y="54" width="16" height="9"/><rect class="dg-box" x="22" y="69" width="16" height="9"/><text class="dg-text" x="150.0" y="102.0" text-anchor="middle" style="font-size:13px;"></text><rect class="dg-accent" x="30" y="44" width="240" height="106" rx="6"/><text class="dg-text" x="150" y="72" text-anchor="middle" style="font-size:13px;font-weight:700;">Booking and membership</text><text class="dg-text" x="150" y="88" text-anchor="middle" style="font-size:13px;font-weight:700;">platform</text><text class="dg-muted" x="150" y="108" text-anchor="middle" style="font-size:12px;">classes, bookings, waitlist,</text><text class="dg-muted" x="150" y="124" text-anchor="middle" style="font-size:12px;">memberships, check-in</text><text class="dg-text" x="150" y="142" text-anchor="middle" style="font-size:12px;">acquired: buy and configure</text><rect class="dg-box" x="490" y="44" width="240" height="106"/><rect class="dg-box" x="482" y="54" width="16" height="9"/><rect class="dg-box" x="482" y="69" width="16" height="9"/><text class="dg-text" x="610.0" y="102.0" text-anchor="middle" style="font-size:13px;"></text><rect class="dg-warn" x="490" y="44" width="240" height="106" rx="6"/><text class="dg-text" x="610" y="74" text-anchor="middle" style="font-size:13px;font-weight:700;">Equipment tracking</text><text class="dg-muted" x="610" y="100" text-anchor="middle" style="font-size:12px;">equipment, condition status,</text><text class="dg-muted" x="610" y="116" text-anchor="middle" style="font-size:12px;">maintenance history per studio</text><text class="dg-text" x="610" y="142" text-anchor="middle" style="font-size:12px;">acquired: build</text><rect class="dg-box" x="400" y="234" width="250" height="84"/><rect class="dg-box" x="392" y="244" width="16" height="9"/><rect class="dg-box" x="392" y="259" width="16" height="9"/><text class="dg-text" x="525.0" y="281.0" text-anchor="middle" style="font-size:13px;"></text><rect class="dg-warn" x="400" y="234" width="250" height="84" rx="6"/><text class="dg-text" x="525" y="262" text-anchor="middle" style="font-size:13px;font-weight:700;">Cross-studio reporting</text><text class="dg-muted" x="525" y="282" text-anchor="middle" style="font-size:12px;">fill rates, no-shows, downtime</text><text class="dg-text" x="525" y="302" text-anchor="middle" style="font-size:12px;">acquired: build</text><path class="dg-box" d="M30 262L40 252H200V312L190 322H30Z"/><path class="dg-line" d="M30 262H190V322M190 262L200 252"/><text class="dg-muted" x="110.0" y="278" text-anchor="middle" style="font-size:11px;">«external»</text><text class="dg-text" x="110.0" y="296" text-anchor="middle" style="font-size:13px;font-weight:700;">Payment gateway</text><path class="dg-dash" d="M490.0 96.5 L380.0 96.0 L270.0 96.5" marker-end="url(#w08b-hybrid-components-m-open)"/><text class="dg-text" x="380" y="86" text-anchor="middle" style="font-size:12px;">studio and staff directory</text><path class="dg-dash" d="M400.0 276.0 L230.0 276.0 L230.0 150.0" marker-end="url(#w08b-hybrid-components-m-open)"/><text class="dg-text" x="315" y="268" text-anchor="middle" style="font-size:12px;">booking export</text><path class="dg-dash" d="M600.0 234.0 L600.0 150.0" marker-end="url(#w08b-hybrid-components-m-open)"/><text class="dg-text" x="610" y="196" text-anchor="start" style="font-size:12px;">equipment status</text><path class="dg-dash" d="M100.0 150.0 L100.0 258.0" marker-end="url(#w08b-hybrid-components-m-open)"/><text class="dg-text" x="110" y="204" text-anchor="start" style="font-size:12px;">payment requests</text><text class="dg-muted" x="540" y="358" text-anchor="middle" style="font-size:12px;">The seam: interfaces and code Pulse builds, owns and maintains</text></svg><figcaption>The hybrid design for PBMS. The dashed frame is the seam: the interfaces and code Pulse builds, owns and maintains. The platform depends on the payment gateway; the built components depend on the platform's interfaces.</figcaption></figure>
+<p>The picture shows the price of a hybrid as well as its benefit. The seam is real work. The equipment module needs the studio and staff directory from the platform, and reporting needs the platform's booking export and the equipment status. Each is an interface that can change on the vendor's schedule. The hybrid is only as good as the interfaces the chosen platform offers, which is the first thing to test with vendors.</p>
+<h3 id="request-for-proposal">Request for proposal</h3>
+<p>An RFP is how Pulse asks several suppliers to answer the same questions in the same format. A request for information (RFI) is a lighter first step used to learn what exists, and a request for quote (RFQ) asks only for a price on a defined item. For a decision of this size an RFP is the usual tool. A good one contains:</p>
+<ol>
+<li><strong>Background and goals.</strong> Who Pulse is, what PBMS must achieve, and the problems driving it.</li>
+<li><strong>Scope.</strong> In scope and out of scope, copied from the case packet, so suppliers do not bid on payment processing, which Pulse keeps with its existing gateway.</li>
+<li><strong>Mandatory requirements.</strong> The hard constraints stated as pass or fail: ready for phased conversion by Month 7, within the one-time ceiling, and able to add a fifth studio without a redesign.</li>
+<li><strong>Desirable requirements.</strong> The numbered functional and nonfunctional requirements (FR-01 to FR-10 and the nonfunctional ones from the requirements table), each with a response format: supported, configurable, workaround or not supported.</li>
+<li><strong>Pricing format.</strong> One-time and recurring costs separately, price per studio, and what a fifth studio costs.</li>
+<li><strong>Evaluation method.</strong> How responses will be scored, stated in advance, so no supplier is surprised.</li>
+<li><strong>Supplier information.</strong> References, how long the product has been in use, support terms and data export.</li>
+<li><strong>Timeline.</strong> Question deadline, submission date, demonstration window and decision date, which must sit inside Month 4.</li>
+</ol>
+<p>An RFP should not be so long that serious suppliers decline to answer, and it should not leave out the numbers that matter. If the deadline is hard, the RFP says so on page one.</p>
+<h3 id="fit-gap-analysis-and-scripted-demonstrations">Fit-gap analysis and scripted demonstrations</h3>
+<p>A vendor's brochure says what the product can do. A fit-gap analysis says what it does for Pulse. List the requirements, and for each, mark the product Supported, Configurable, Workaround or Not supported. An illustrative result for a packaged booking platform might read: FR-01 booking, FR-02 waitlist, FR-04 front-desk booking list, FR-05 instructor roster and FR-07 status display supported; FR-03 auto-promotion with Elite priority configurable, pending a demo; FR-09 membership changes configurable; FR-10 reporting a workaround for the equipment downtime measure; FR-06 cross-studio equipment visibility and FR-08 logging an equipment issue not supported. That one table already tells the story of the hybrid.</p>
+<p>A <strong>scripted demonstration</strong> removes the gloss. Pulse, not the vendor, writes the scenario and the vendor performs it live. For example: an Elite member and a Premium member both join the waitlist for a full cycling class, a Confirmed member cancels, and the system must show who is promoted and why. Another scenario: freeze a membership and show what happens to the member's upcoming bookings. Add reference calls with a similar multi-location customer, and ask for a short pilot at one studio. Evidence from the scenarios becomes the scores.</p>
+<h3 id="contracts-briefly">Contracts, briefly</h3>
+<p>A fixed-price contract suits work whose scope is clear, because the supplier carries the cost of its own estimating error. It suits uncertain scope badly, because suppliers pad their bids and fight over what the specification meant. A time-and-materials contract suits uncertain scope but gives the buyer no cost ceiling, which clashes with Pulse's fixed budget. Whatever the type, tie payments to acceptance tests derived from the use cases, agree who owns the code and the data, and require exit assistance.</p></section>
+<section class="lsec" id="the-weighted-decision-matrix-and-what-it-cannot-capture"><h2>The weighted decision matrix, and what it cannot capture</h2><h3 id="building-the-matrix">Building the matrix</h3>
+<p>A weighted decision matrix (DWT's alternative matrix) lists criteria down the side, options across the top, gives each criterion a weight for its importance and each cell a score, and sums weight times score for each option. The widget in this section uses seven criteria and scores from 1 (poor) to 5 (strong), all illustrative. For the cost row a high score means cheap. For risk a high score means safe. Weights below come from a balanced steering group, an illustrative set.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Weight</th>
+<th style="text-align: right;">Custom</th>
+<th style="text-align: right;">Packaged</th>
+<th style="text-align: right;">Outsourced</th>
+<th style="text-align: right;">Hybrid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit to requirements</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Time to value</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Five-year total cost</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Integration, three-tool gap</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Control, low lock-in</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Delivery risk (high is safe)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Match to in-house skills</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Weighted score (out of 5)</strong></td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;"><strong>2.74</strong></td>
+<td style="text-align: right;"><strong>3.46</strong></td>
+<td style="text-align: right;"><strong>2.87</strong></td>
+<td style="text-align: right;"><strong>3.33</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The arithmetic for the hybrid: 7 times 4 is 28, 6 times 4 is 24, 6 times 3 is 18, 6 times 3 is 18, 4 times 3 is 12, 6 times 3 is 18 and 4 times 3 is 12. The sum is 130, and 130 divided by the total weight of 39 gives 3.33. The packaged option sums to 135, which gives 3.46. On the matrix alone, the package wins.</p>
+<h3 id="screens-before-scores">Screens before scores</h3>
+<p>A package that does not track equipment cannot deliver an in-scope requirement. The matrix leader is therefore not an acceptable choice, and no weight setting changes that. A weighted sum is <strong>compensatory</strong>: a high score on one criterion can buy back a low score on another. That is right for soft preferences. It is wrong for a hard constraint, which is pass or fail. A custom build can score 5 on fit and 1 on time to value, and with enough weight on fit the matrix will average the two and call it a good option, while the deadline passes.</p>
+<p>So hard constraints are tested first, as screens, and only the options that pass are scored against each other. The figure applies three screens to the four options.</p>
+<figure class="diagram" id="fig-w08b-screens-before-scores"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" role="img" aria-label="A grid of four options against three screens. Custom build fails the deadline and the budget; packaged fails the scope screen because it has no equipment tracking; outsourced fails the deadline and the budget; hybrid passes all three and goes on to scoring"><title>Screens before scores: four acquisition options against three hard constraints</title><desc>A grid with four rows, custom build, packaged, outsourced build and hybrid, and four columns: deadline screen, budget ceiling screen, scope screen and result. Custom build fails the deadline (ready about Month 9.5) and the ceiling ($385K) and is out. Packaged passes the deadline (Month 6.0) and ceiling ($245K) but fails scope because it has no equipment tracking, so it is out. Outsourced fails the deadline (Month 8.5) and ceiling ($360K) and is out. Hybrid passes all three (Month 6.4, $290K, all capabilities) and goes on to the weighted matrix. All figures are illustrative.</desc><text class="dg-muted" x="4" y="24" text-anchor="start">Option</text><text class="dg-text" x="229.0" y="20" text-anchor="middle" style="font-size:13px;font-weight:700;">Deadline screen</text><text class="dg-muted" x="229.0" y="36" text-anchor="middle" style="font-size:11px;">ready by Month 7</text><text class="dg-text" x="399.0" y="20" text-anchor="middle" style="font-size:13px;font-weight:700;">Budget screen</text><text class="dg-muted" x="399.0" y="36" text-anchor="middle" style="font-size:11px;">one-time within $310K</text><text class="dg-text" x="554.0" y="20" text-anchor="middle" style="font-size:13px;font-weight:700;">Scope screen</text><text class="dg-muted" x="554.0" y="36" text-anchor="middle" style="font-size:11px;">all in-scope capabilities</text><text class="dg-text" x="693.0" y="20" text-anchor="middle" style="font-size:13px;font-weight:700;">Result</text><text class="dg-text" x="4" y="76.0" text-anchor="start" style="font-size:13px;font-weight:600;">Custom build</text><rect class="dg-bad" x="150" y="48" width="150" height="46" rx="6"/><text class="dg-text" x="225.0" y="76.0" text-anchor="middle" style="font-size:12px;">fail: Month 9.5</text><rect class="dg-bad" x="320" y="48" width="150" height="46" rx="6"/><text class="dg-text" x="395.0" y="76.0" text-anchor="middle" style="font-size:12px;">fail: $385K</text><rect class="dg-good" x="490" y="48" width="120" height="46" rx="6"/><text class="dg-text" x="550.0" y="76.0" text-anchor="middle" style="font-size:12px;">pass: all covered</text><rect class="dg-box" x="630" y="48" width="118" height="46" rx="6"/><text class="dg-text" x="689.0" y="76.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Out</text><text class="dg-text" x="4" y="130.0" text-anchor="start" style="font-size:13px;font-weight:600;">Packaged</text><rect class="dg-good" x="150" y="102" width="150" height="46" rx="6"/><text class="dg-text" x="225.0" y="130.0" text-anchor="middle" style="font-size:12px;">pass: Month 6.0</text><rect class="dg-good" x="320" y="102" width="150" height="46" rx="6"/><text class="dg-text" x="395.0" y="130.0" text-anchor="middle" style="font-size:12px;">pass: $245K</text><rect class="dg-bad" x="490" y="102" width="120" height="46" rx="6"/><text class="dg-text" x="550.0" y="130.0" text-anchor="middle" style="font-size:12px;">fail: no equipment</text><rect class="dg-box" x="630" y="102" width="118" height="46" rx="6"/><text class="dg-text" x="689.0" y="130.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Out</text><text class="dg-text" x="4" y="184.0" text-anchor="start" style="font-size:13px;font-weight:600;">Outsourced build</text><rect class="dg-bad" x="150" y="156" width="150" height="46" rx="6"/><text class="dg-text" x="225.0" y="184.0" text-anchor="middle" style="font-size:12px;">fail: Month 8.5</text><rect class="dg-bad" x="320" y="156" width="150" height="46" rx="6"/><text class="dg-text" x="395.0" y="184.0" text-anchor="middle" style="font-size:12px;">fail: $360K</text><rect class="dg-good" x="490" y="156" width="120" height="46" rx="6"/><text class="dg-text" x="550.0" y="184.0" text-anchor="middle" style="font-size:12px;">pass: all covered</text><rect class="dg-box" x="630" y="156" width="118" height="46" rx="6"/><text class="dg-text" x="689.0" y="184.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Out</text><text class="dg-text" x="4" y="238.0" text-anchor="start" style="font-size:13px;font-weight:600;">Hybrid</text><rect class="dg-good" x="150" y="210" width="150" height="46" rx="6"/><text class="dg-text" x="225.0" y="238.0" text-anchor="middle" style="font-size:12px;">pass: Month 6.4</text><rect class="dg-good" x="320" y="210" width="150" height="46" rx="6"/><text class="dg-text" x="395.0" y="238.0" text-anchor="middle" style="font-size:12px;">pass: $290K</text><rect class="dg-good" x="490" y="210" width="120" height="46" rx="6"/><text class="dg-text" x="550.0" y="238.0" text-anchor="middle" style="font-size:12px;">pass: all covered</text><rect class="dg-accent" x="630" y="210" width="118" height="46" rx="6"/><text class="dg-text" x="689.0" y="238.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Scored next</text><text class="dg-muted" x="4" y="276" text-anchor="start" style="font-size:12px;">Reading: any single fail removes the option, however well it would score on fit or control.</text><text class="dg-muted" x="4" y="294" text-anchor="start" style="font-size:12px;">Illustrative estimates. The ceiling, deadline, Month 4 decision and Months 7 to 8 conversion come from the case packet.</text></svg><figcaption>Screens before scores. The ceiling, deadline and conversion months come from the case packet; the option estimates are illustrative.</figcaption></figure>
+<p>Under the figures in this lecture, only the hybrid passes all three screens. The matrix then has nothing to rank, and that is an honest result: the constraints made the decision and the matrix confirms that the survivor is also competitive, at 3.33 against 3.46 for the package that was screened out. If several options survive, the matrix does its real work, ranking survivors.</p>
+<h3 id="sensitivity-how-fragile-is-the-answer">Sensitivity: how fragile is the answer?</h3>
+<p>Weights are opinions, and scores are estimates. Try other weights. Under a control-and-fit wish list (heavy weight on fit, integration and control), custom scores about 3.92 and leads the matrix. Under a speed-and-cost-first set of weights the package leads at about 3.92. In both cases the screens remove the leader and the hybrid remains. Scores move too: one point on one criterion shifts an option's total by the weight divided by 39, roughly 0.10 to 0.18 here, which is larger than the 0.13 gap between the package and the hybrid under balanced weights. Never present a matrix result without saying how much the scores can move before the answer changes.</p>
+<p>The screens have tolerances as well. Under the illustrative figures the hybrid needs about 2.4 months of work against the 3 months available, so a schedule slip of about 25 percent breaks the deadline. Its core line can overrun by about 16 percent before the one-time total passes the ceiling. That is a feasible option, not a safe one, and the recommendation must say so.</p>
+<figure class="widget" id="widget-strategy-decision" data-widget="strategy-decision"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Set the weights, switch the deadline, budget and scope screens on and off, change the slip and overrun sliders and watch the matrix leader, the screens and the recommendation change</figcaption></figure>
+<h3 id="what-no-matrix-holds">What no matrix holds</h3>
+<ul>
+<li><strong>Vendor viability.</strong> A product that scores well today is worth little if its maker is gone in two years. ClassSpot is the example.</li>
+<li><strong>People.</strong> Instructors with personal followings on the current app may resist change. That is a change-management risk, not a cell.</li>
+<li><strong>Estimate quality.</strong> The matrix inherits every error in its inputs and makes them look precise.</li>
+<li><strong>Anything nobody thought of.</strong> A criterion that was never listed has weight zero by default.</li>
+</ul>
+<p>If every option fails a screen, a real analyst does not choose the least bad failure. The analyst goes back to the sponsor with the facts and asks which constraint can change, for example by agreeing to a booking-only first release with equipment tracking in a later phase. That is a decision for the sponsor, not for the analyst.</p></section>
+<section class="lsec" id="design-model-review-fidelity-and-traceability"><h2>Design-model review: fidelity and traceability</h2><p>The second half of the lecture turns to the models themselves. By Week 8 the Pulse analysis team has a use-case model, activity diagrams, sequence diagrams, a class model with 11 classes and a Booking state machine. Each was drawn by a different person at a different time, and each answers a different question. A <strong>design-model review</strong> checks that together they describe one system. Lecture 8A introduced fidelity and balancing. Here we turn them into a checklist you can run on a real set of models.</p>
+<figure class="diagram" id="fig-w08b-model-fidelity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Six model boxes in two rows: requirements, use-case model and sequence model above; activity model, state machine model and class model below. Labelled arrows show the review question between each pair, and a band lists the cross-cutting checks"><title>Design-model review: how the analysis models must agree with each other</title><desc>Six boxes in two rows. Top row: requirements, use-case model, sequence model. Bottom row: activity model, state machine model, class model. Arrows carry the review question. Requirements to use cases: every requirement traced. Use cases to sequence: each scenario has an interaction. Use cases to activity: each flow is a path and actors become swimlanes. Sequence to class: participants are classes and messages are operations. Class to state machine: the state attribute and guard data exist. State machine to use cases: every state-changing alternate flow has a transition. A band across the bottom lists the cross-cutting checks: same steps in activity and sequence, naming, layers and packages, coupling and cohesion.</desc><defs><marker id="w08b-model-fidelity-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-accent" x="20" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="95.0" y="52.0" text-anchor="middle">Requirements</text><rect class="dg-box" x="305" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="380.0" y="52.0" text-anchor="middle">Use-case model</text><rect class="dg-box" x="590" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="665.0" y="52.0" text-anchor="middle">Sequence model</text><rect class="dg-box" x="20" y="190" width="150" height="46" rx="6"/><text class="dg-text" x="95.0" y="218.0" text-anchor="middle">Activity model</text><rect class="dg-box" x="305" y="190" width="150" height="46" rx="6"/><text class="dg-text" x="380.0" y="218.0" text-anchor="middle">State machine model</text><rect class="dg-box" x="590" y="190" width="150" height="46" rx="6"/><text class="dg-text" x="665.0" y="218.0" text-anchor="middle">Class model</text><path class="dg-line" d="M170.0 47.0 L305.0 47.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="237" y="28" text-anchor="middle" style="font-size:12px;">every requirement</text><text class="dg-text" x="237" y="44" text-anchor="middle" style="font-size:12px;">is traced</text><path class="dg-line" d="M455.0 47.0 L590.0 47.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="522" y="28" text-anchor="middle" style="font-size:12px;">each scenario has</text><text class="dg-text" x="522" y="44" text-anchor="middle" style="font-size:12px;">an interaction</text><path class="dg-line" d="M665.0 70.0 L665.0 190.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="655" y="98" text-anchor="end" style="font-size:12px;">participants are classes,</text><text class="dg-text" x="655" y="114" text-anchor="end" style="font-size:12px;">messages are operations</text><path class="dg-line" d="M590.0 213.0 L455.0 213.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="522" y="194" text-anchor="middle" style="font-size:12px;">state attribute and</text><text class="dg-text" x="522" y="210" text-anchor="middle" style="font-size:12px;">guard data exist</text><path class="dg-line" d="M380.0 190.0 L380.0 70.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="390" y="120" text-anchor="start" style="font-size:12px;">every state-changing</text><text class="dg-text" x="390" y="136" text-anchor="start" style="font-size:12px;">alternate flow has</text><text class="dg-text" x="390" y="152" text-anchor="start" style="font-size:12px;">a transition</text><path class="dg-line" d="M340.5 70.0 L134.5 190.0" marker-end="url(#w08b-model-fidelity-m-open)"/><text class="dg-text" x="20" y="128" text-anchor="start" style="font-size:12px;">each flow is a path,</text><text class="dg-text" x="20" y="144" text-anchor="start" style="font-size:12px;">actors become swimlanes</text><rect class="dg-warn" x="20" y="266" width="720" height="86" rx="6"/><text class="dg-text" x="380" y="288" text-anchor="middle" style="font-size:13px;font-weight:700;">Cross-cutting checks on every model</text><text class="dg-text" x="380" y="310" text-anchor="middle" style="font-size:12px;">activity and sequence models show the same steps in the same order</text><text class="dg-text" x="380" y="328" text-anchor="middle" style="font-size:12px;">same names for the same things; every class sits in a layer and a package</text><text class="dg-text" x="380" y="345" text-anchor="middle" style="font-size:12px;">no coupling or cohesion smells</text></svg><figcaption>The review as a set of questions between pairs of models. Each arrow is a question a reviewer asks; the band at the bottom lists checks that apply to every model.</figcaption></figure>
+<h3 id="fidelity-between-pairs-of-models">Fidelity between pairs of models</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Review question</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements to use cases</td>
+<td>Does every requirement have a use case, and does every use case serve a requirement?</td>
+<td>FR-03 (auto-promote from the waitlist) must appear in a use case flow, not just in a list</td>
+</tr>
+<tr>
+<td>Use cases to activity</td>
+<td>Is each flow a path through the activity diagram, with actors as swimlanes?</td>
+<td>The alternate flow "member has no booking for today" is a branch, not missing</td>
+</tr>
+<tr>
+<td>Use cases to sequence</td>
+<td>Does each scenario have an interaction, with the same steps in the same order as the activity diagram?</td>
+<td>Check In at Front Desk has one sequence for the main flow and one for the blocked check-in</td>
+</tr>
+<tr>
+<td>Sequence to class</td>
+<td>Is every participant a class, and does the receiving class have an operation for every message?</td>
+<td>A message <code>checkIn()</code> sent to Booking needs <code>checkIn()</code> on Booking</td>
+</tr>
+<tr>
+<td>Class to state machine</td>
+<td>Does the class carry the state attribute, and does it have the data the guards test?</td>
+<td>Booking has a status, and a guard about class day needs the session start time</td>
+</tr>
+<tr>
+<td>State machine to use cases</td>
+<td>Does every state-changing flow in the use cases have a transition, and every transition a trigger from some flow?</td>
+<td>Cancel a Booking and the Confirmed to Cancelled transition</td>
+</tr>
+</tbody>
+</table></div>
+<p>Disagreements are rarely dramatic. They look like a verb in one diagram and a different verb in another, an attribute that exists in the class model but is never set by any message, or an alternate flow nobody drew.</p>
+<h3 id="traceability-in-both-directions">Traceability in both directions</h3>
+<p><strong>Forward</strong> tracing starts at each requirement and finds the use case, the model elements and later the design elements and tests that satisfy it. A requirement with no trail is uncovered. <strong>Backward</strong> tracing starts at each model element and finds the requirement that justifies it. An element with no requirement is either gold plating or evidence that a requirement was never written down. The same rule applies to the nonfunctional requirements: the front-desk check-in time target must land somewhere, for instance as a performance goal for the data management and physical architecture layers, rather than only on a page in the requirements document.</p></section>
+<section class="lsec" id="design-model-review-naming-layers-packages-coupling-and-cohesion"><h2>Design-model review: naming, layers, packages, coupling and cohesion</h2><h3 id="naming">Naming</h3>
+<p>One concept gets one name in every model. If the class model says ClassSession, the use cases should not say "class" or "session" or "the booking slot". If the state machine says Waitlisted, no sequence diagram should send a message to a "waiting list" as if it were a different thing. A short glossary, built during analysis and checked in the review, is the cheapest fix. Typed state values help too: a <code>status</code> attribute typed as a free string invites spelling variants, while a status typed as an enumeration with exactly the state machine's seven state names cannot drift.</p>
+<h3 id="layers-and-packages">Layers and packages</h3>
+<p>Every class belongs to one of the layers named in Lecture 8A: foundation, problem domain, data management, human-computer interaction (HCI) and physical architecture. A reviewer asks for each class: which layer is it in? Problem-domain classes such as Booking and Membership hold business meaning and should not contain screen layout or database commands. Then ask which <strong>package</strong> it belongs to. A package is a named group of related classes. The Pulse classes fall into natural groups: booking (ClassSession, Booking, PersonalTrainingSession), membership (Member, Membership), staff (StaffMember, Instructor, PersonalTrainer), and equipment (Equipment, MaintenanceRecord), with Studio shared across them.</p>
+<figure class="diagram" id="fig-w08b-package-cycle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Two package diagrams side by side. Before: Booking and Membership each depend on the other, forming a cycle. After: Booking depends on Membership, and Membership announces a membershipFrozen event that Booking listens for, so dependencies run one way. A band notes both packages sit in the problem-domain layer"><title>A package cycle between Booking and Membership, and one way to break it</title><desc>UML package diagram in two halves. Before: package Booking depends on package Membership to verify an active membership, and package Membership depends on package Booking to check upcoming bookings before a freeze, forming a cycle. After: Booking depends on Membership only; Membership announces a membershipFrozen event that Booking listens for, so the freeze rule is enforced without Membership knowing about Booking. A layer label notes that both packages sit in the problem-domain layer.</desc><defs><marker id="w08b-package-cycle-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><text class="dg-text" x="190" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">Before: a cycle</text><text class="dg-text" x="570" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">After: one direction</text><line class="dg-dash" x1="380" y1="8" x2="380" y2="232"/><path class="dg-bad" d="M20 60h56v14h64v66h-120z"/><text class="dg-text" x="80.0" y="112.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Booking</text><path class="dg-bad" d="M240 60h56v14h64v66h-120z"/><text class="dg-text" x="300.0" y="112.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Membership</text><path class="dg-dash" d="M140.0 94.0 L240.0 94.0" marker-end="url(#w08b-package-cycle-m-open)"/><text class="dg-text" x="190" y="86" text-anchor="middle" style="font-size:12px;">verify active</text><path class="dg-dash" d="M240.0 124.0 L140.0 124.0" marker-end="url(#w08b-package-cycle-m-open)"/><text class="dg-text" x="190" y="142" text-anchor="middle" style="font-size:12px;">check bookings</text><text class="dg-muted" x="190" y="176" text-anchor="middle" style="font-size:12px;">Each package needs the other to compile,</text><text class="dg-muted" x="190" y="192" text-anchor="middle" style="font-size:12px;">test and change. A rule change in one</text><text class="dg-muted" x="190" y="208" text-anchor="middle" style="font-size:12px;">can break the other.</text><path class="dg-good" d="M410 60h56v14h64v66h-120z"/><text class="dg-text" x="470.0" y="112.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Booking</text><path class="dg-good" d="M630 60h56v14h64v66h-120z"/><text class="dg-text" x="690.0" y="112.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Membership</text><path class="dg-dash" d="M530.0 104.0 L630.0 104.0" marker-end="url(#w08b-package-cycle-m-open)"/><text class="dg-text" x="580" y="96" text-anchor="middle" style="font-size:12px;">verify active</text><text class="dg-muted" x="580" y="134" text-anchor="middle" style="font-size:11px;">listens for</text><text class="dg-mono" x="580" y="150" text-anchor="middle" style="font-size:11px;">membershipFrozen</text><text class="dg-muted" x="570" y="184" text-anchor="middle" style="font-size:12px;">Membership announces the event and no</text><text class="dg-muted" x="570" y="200" text-anchor="middle" style="font-size:12px;">longer knows Booking exists. Dependencies</text><text class="dg-muted" x="570" y="216" text-anchor="middle" style="font-size:12px;">run one way.</text><rect class="dg-warn" x="20" y="248" width="720" height="60" rx="6"/><text class="dg-text" x="380" y="272" text-anchor="middle" style="font-size:13px;font-weight:700;">Both packages sit in the problem-domain layer</text><text class="dg-text" x="380" y="292" text-anchor="middle" style="font-size:12px;">Dependencies between packages should run one way; cycles are a coupling smell.</text></svg><figcaption>A cycle between packages and one way to break it. Dependencies between packages should run one way.</figcaption></figure>
+<p>A package dependency exists when one package uses another. Dependencies should form a tree, not a loop. A loop means neither package can be understood, tested or changed alone. At Pulse a loop appears naturally: Booking must check that a membership is active, and Membership must check upcoming bookings before it allows a freeze. One repair is to let Membership announce a membership-frozen event, which Booking listens for, so Membership no longer needs to know Booking exists. There are other repairs, such as moving the shared rule into a third package. The reviewer's job is to spot the cycle. The designer chooses the repair.</p>
+<h3 id="coupling-and-cohesion-smells">Coupling and cohesion smells</h3>
+<p>Coupling is how strongly modules depend on each other. Cohesion is how well the contents of one module belong together. We want low coupling and high cohesion. In a review, these show up as smells:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>What the reviewer sees</th>
+<th>Pulse Fitness example</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>God class</td>
+<td>One class with many unrelated operations</td>
+<td>ClassSession that also formats email and calculates payroll</td>
+<td>Split by reason to change, give the extra work to its own class</td>
+</tr>
+<tr>
+<td>Change that ripples</td>
+<td>One rule change needs edits in many classes</td>
+<td>Changing the cancellation window touches Booking, ClassSession, Member and the front-desk screen</td>
+<td>Put the rule in one place; others ask for it</td>
+</tr>
+<tr>
+<td>Message chain</td>
+<td>A sequence diagram where one class reaches through several others</td>
+<td>Front-desk screen asks Booking for the Member, then the Membership, then its status</td>
+<td>Ask the nearest class one question, hide the path</td>
+</tr>
+<tr>
+<td>Package cycle</td>
+<td>Two packages that depend on each other</td>
+<td>Booking and Membership, as above</td>
+<td>Break the loop with one-way dependency or an event</td>
+</tr>
+<tr>
+<td>Layer leak</td>
+<td>A class that does work for two layers</td>
+<td>A Booking operation that builds a screen message or writes database commands</td>
+<td>Move the work to the HCI or data management layer</td>
+</tr>
+<tr>
+<td>Thin class</td>
+<td>A class with one attribute and no behavior</td>
+<td>A <code>Waitlist</code> class with only a counter</td>
+<td>Fold into the owner or find its real responsibilities</td>
+</tr>
+</tbody>
+</table></div>
+<p>The point of listing smells is that you can find them by reading diagrams, long before code exists.</p>
+<h3 id="running-the-review">Running the review</h3>
+<p>A review is a short meeting with roles. The <strong>author</strong> presents the models and answers questions but does not defend them. A <strong>reviewer</strong> or two read the models against the checklist beforehand. A <strong>facilitator</strong> keeps time, and a <strong>scribe</strong> records findings. The meeting finds problems and records them, and does not fix them on the spot. Each finding gets a severity: <em>blocking</em> if design cannot start until it is resolved, <em>major</em> if it will cause rework, and <em>minor</em> if it is cosmetic. The output is a log with an owner and a due date for each finding.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>This Pulse Fitness example does both jobs of the lecture: a recommendation memo for the strategy decision, and a review log from checking the Pulse models. Every cost, month and score is an illustrative assumption from this lecture. The ceiling, the 8-month deadline, the Month 4 decision and the Month 7 and 8 conversion come from the case packet.</p>
+<p><strong>Part 1: the strategy recommendation, as the analyst would present it in Month 4</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hard-constraint screens</td>
+<td>Custom fails the deadline (ready about Month 9.5) and the ceiling ($385K). Outsourced fails both (Month 8.5, $360K). Packaged fails scope: no equipment tracking. Hybrid passes all three.</td>
+</tr>
+<tr>
+<td>Weighted matrix on the survivor and the alternatives</td>
+<td>Hybrid 3.33; the package that was screened out scores 3.46 and would lead on the matrix alone.</td>
+</tr>
+<tr>
+<td>Tolerances</td>
+<td>The hybrid absorbs about 25 percent schedule slip and about 16 percent core-line overrun.</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td>Buy a packaged booking and membership platform and build equipment tracking and reporting.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>A scripted demonstration must show the Elite priority waitlist, the platform must offer a studio and staff directory and a booking export, the contract must include data export and a price for a fifth studio.</td>
+</tr>
+<tr>
+<td>If conditions fail</td>
+<td>Return to the sponsor and ask whether a booking-only first release with equipment tracking later is acceptable.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Part 2: a review log from checking two of the course's own Pulse models against each other.</strong> The use case Check In at Front Desk (from Assignment 3) and the Booking state machine (from Lab 03) were written at different times. Read side by side they disagree in realistic ways, which is exactly what a review should find.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Models compared</th>
+<th>Finding</th>
+<th>Severity</th>
+<th>Proposed repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Use case and state machine</td>
+<td>The use case checks that the class has not yet started. The Confirmed to CheckedIn transition is guarded by class day and before class end. The check-in window differs.</td>
+<td>Major</td>
+<td>Ask studio managers for the rule, then state it identically in both models.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Use case and state machine</td>
+<td>The use case blocks check-in if the membership is frozen or cancelled. The transition has no membership guard.</td>
+<td>Major</td>
+<td>Add a membership-active guard, or decide that a freeze cancels future bookings, and record the rule in both.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>State machine and class model</td>
+<td>A Waitlisted booking is promoted when it is "next in line", but no model says how the order is set. The case packet gives the Elite tier a priority waitlist, and the class model has no position or priority data.</td>
+<td>Blocking</td>
+<td>Define the ordering rule, add the data it needs, and trace it to FR-03.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Requirements and class model</td>
+<td>FR-10 asks for a cross-studio utilization report, but no class owns it.</td>
+<td>Minor</td>
+<td>Treat reporting as a design-layer service reading the problem-domain classes, and record it.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Class model and state machine</td>
+<td><code>status</code> is a free string on several classes, while the state machine names seven states.</td>
+<td>Minor</td>
+<td>Type Booking status as an enumeration of the seven state names.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Package diagram</td>
+<td>Booking and Membership depend on each other: booking verifies membership, and a freeze checks upcoming bookings.</td>
+<td>Major</td>
+<td>Break the cycle with a one-way dependency and a membership-frozen event.</td>
+</tr>
+</tbody>
+</table></div>
+<p>One line of the log changes the design strategy conversation too. R3 and R4 show that the logic Pulse cares most about (waitlist order, reporting) must be confirmed against the vendor's platform in the demonstration, which links the review back to the RFP.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Choosing by price alone, or comparing a one-time license with a five-year build as if the lines were like for like. Count hidden costs on both sides and say what each option leaves unmet.</li>
+<li>Putting a hard constraint into a weighted matrix as one more criterion. A strong score elsewhere can then hide a failure that cannot be offset. Screen first, then score.</li>
+<li>Presenting matrix results with false precision: two decimals on scores that came from opinions, with no sensitivity check and no mention of what the matrix leaves out.</li>
+<li>Treating the choice as one strategy for the whole system, or treating a hybrid as free. A hybrid creates a seam that Pulse owns, and the seam needs its own design and upkeep.</li>
+<li>Reviewing each model alone. A set of individually correct models can still contradict each other, so review the pairs, trace every requirement both ways and check every class for a layer and a package.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="2"><p class="cq">Under an illustrative weighting, the packaged option leads the weighted matrix at 3.46, but it has no equipment tracking, which the case packet puts in scope. What should the analyst do?</p><div class="copts"><button type="button" class="copt" data-i="0">Recommend the package because the matrix is the objective method</button><button type="button" class="copt" data-i="1">Raise the weight on fit until the hybrid wins</button><button type="button" class="copt" data-i="2">Treat missing in-scope capability as a failed screen, remove the package, and score the options that pass</button><button type="button" class="copt" data-i="3">Average the package's score with the hybrid's</button></div><p class="cwhy"><b class="cverdict"></b> A weighted sum lets strengths offset a failure, but a missing required capability cannot be offset. Hard constraints are tested as screens before the surviving options are scored.</p></div>
+<div class="check" data-correct="1"><p class="cq">Which statement describes a hidden cost of buying a packaged platform rather than building?</p><div class="copts"><button type="button" class="copt" data-i="0">The code must be maintained and secured by Pulse for as long as it runs</button><button type="button" class="copt" data-i="1">A per-studio fee that grows when Northside opens, and integration work that must be redone when a connected system changes</button><button type="button" class="copt" data-i="2">The system is guaranteed to match every Pulse rule exactly</button><button type="button" class="copt" data-i="3">The cost is paid once, so it never appears again</button></div><p class="cwhy"><b class="cverdict"></b> Packaged software moves costs rather than removing them: location-based pricing, workaround and integration upkeep, and exit costs recur. Maintenance of code is a hidden cost of building.</p></div>
+<div class="check" data-correct="0"><p class="cq">Pulse writes a scenario in which an Elite member and a Premium member are both waitlisted and a spot opens, and asks each vendor to perform it live. What is this called, and what does it test?</p><div class="copts"><button type="button" class="copt" data-i="0">A scripted demonstration, which tests whether the product meets Pulse's actual rules rather than the vendor's brochure</button><button type="button" class="copt" data-i="1">A sensitivity analysis, which tests whether the weights are fair</button><button type="button" class="copt" data-i="2">A request for information, which asks vendors to describe their company</button><button type="button" class="copt" data-i="3">A fit-gap analysis, which scores the vendor's price</button></div><p class="cwhy"><b class="cverdict"></b> A scripted demonstration is written by the buyer and performed by the supplier, so the evidence comes from Pulse's scenario. A fit-gap analysis compares requirements to product features and does not measure the price.</p></div>
+<div class="check" data-correct="3"><p class="cq">A reviewer finds that the sequence diagram sends a message `promoteNextWaitlisted()` to ClassSession, but the class model has no such operation on ClassSession. Which review question caught this?</p><div class="copts"><button type="button" class="copt" data-i="0">Traceability from requirements to use cases</button><button type="button" class="copt" data-i="1">Whether the state machine has an initial state</button><button type="button" class="copt" data-i="2">Whether every class has a package</button><button type="button" class="copt" data-i="3">Sequence to class: every message must be an operation on the receiving class</button></div><p class="cwhy"><b class="cverdict"></b> Each message in a sequence diagram must map to an operation of the receiver's class. A message with no matching operation shows the two models disagree.</p></div>
+<div class="check" data-correct="1"><p class="cq">Booking depends on Membership to check an active membership, and Membership depends on Booking to check upcoming bookings before a freeze. What is the smell, and one repair?</p><div class="copts"><button type="button" class="copt" data-i="0">A god class, repaired by merging both packages into one</button><button type="button" class="copt" data-i="1">A package dependency cycle, repaired by making dependencies run one way, for example with an event</button><button type="button" class="copt" data-i="2">A thin class, repaired by deleting Membership</button><button type="button" class="copt" data-i="3">A layer leak, repaired by moving both into the HCI layer</button></div><p class="cwhy"><b class="cverdict"></b> Two packages that depend on each other form a cycle, so neither can be changed or tested alone. Making Membership announce an event that Booking listens for turns the loop into a one-way dependency.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> Pulse's steering group meets in Month 4. Your team is the analysis team. You will screen and score the four acquisition options with the strategy decision tool, write the recommendation, and then review a model fragment for faults. Use the Pulse Fitness case packet. Every figure in the tool is illustrative, and your memo should say so.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 8 minutes) Open the strategy decision tool. Choose a weight preset that you think a steering group member would argue for, and record the matrix leader. Then switch on all three screens and record which options are removed and why.</li>
+<li>(8 to 14 minutes) Use the slip and overrun sliders to find how much slip and overrun the recommended option survives. Write two sentences on one thing the matrix cannot capture and one condition you would put in the vendor contract.</li>
+<li>(14 to 22 minutes) Review this fragment. The class model has ClassSession with 0..* Booking. The Booking state machine moves Waitlisted to Confirmed on spotOpened when the booking is next in line. The use case Join Waitlist says Elite members go first. The sequence diagram sends <code>promote()</code> to Booking. Booking has attributes bookingId, status and createdAt. List at least four findings, each with the models compared, a severity and a repair.</li>
+<li>(22 to 27 minutes) Assign each class in the fragment to a layer and a package, and say whether any dependency forms a cycle.</li>
+<li>(27 to 30 minutes) Choose the single finding that would most change your recommendation and say why, in one sentence.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the screen results and recommendation (steps 1 and 2) and a review log with at least four findings (steps 3 to 5), submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Screens are applied before scores, the recommendation follows from the screens, and findings name the correct pair of models, a sensible severity and a valid repair</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>The memo uses the case packet's deadline, ceiling and three-tool gap, labels estimates as illustrative, and findings come from the Elite waitlist and Booking lifecycle</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>The recommendation, tolerance and contract condition are stated briefly, and each finding is a precise sentence with a repair</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>The design strategy for Pulse Fitness is decided by facts before opinions. Custom, packaged, outsourced and hybrid options differ in control and fit, time to value, total cost of ownership, lock-in, integration, risk and skills, and each option has hidden costs on its own side. The deadline, the $310,000 ceiling and the required scope are hard constraints, so they are tested as screens before any weighted scoring. Under the illustrative figures only the hybrid survives: buy the booking and membership platform, build equipment tracking and reporting, and own the seam between them. An RFP, a fit-gap analysis and scripted demonstrations turn vendor claims into evidence, and a sensitivity check tells the sponsor how fragile the answer is. The design-model review then checks that the use-case, activity, sequence, class and state models agree, that every requirement is traced in both directions, that names are consistent, that every class has a layer and a package, and that coupling and cohesion smells such as package cycles are found while they are still drawings.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>The midterm covers Weeks 1 to 8 and takes place in Week 9. Lecture 9A is the midterm review lecture: it walks back through the whole course so far, from systems and the development life cycle to requirements, the three analysis models, and this week's design material. Lab 04 (Coupling and Cohesion Analyzer) is assigned this week, and its due date is on the week overview. Use the review checklist from today on your own Assignment 4 class diagram before you submit it.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, Chapter 7: verifying and validating analysis models, layers and packages, design strategies, the alternative matrix and the request for proposal.</li>
+<li>Pulse Fitness Case Packet v1.0: the 8-month ClassSpot deadline, the $310,000 one-time ceiling, the indicative cost picture, the project timeline and the three disconnected tools.</li>
+<li>Pulse Fitness Assignment 2, 3 and 4 solution keys: the numbered requirements, the use cases and the 11-class model reviewed in the worked example.</li>
+<li>Object Management Group, <em>Unified Modeling Language (UML) Specification</em>: notation for packages, component diagrams and dependencies used in the figures.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-08-b-script.html">Script and scenes</a><a href="week-08-b-transcript.html">Transcript</a><a href="week-08-b-outline.html">Slides outline</a><a href="scripts/week-08-b-scenes.json">scenes.json</a><a href="scripts/week-08-b-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../labs/lab-04.html" rel="next">Next: Lab 04<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/strategy-decision.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,1043 @@
+{
+  "id": "week-06-quiz",
+  "kind": "quiz",
+  "week": 6,
+  "title": "Week 6 Quiz: Structural modelling: classes and class diagrams",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w06-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#attribute-or-class",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q01-v1",
+          "prompt": "In a brainstorm about Pulse Fitness equipment, the coordinators call out four candidates. Which one has enough facts and links of its own to deserve a class rather than an attribute?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The purchase date of a treadmill"
+            },
+            {
+              "id": "b",
+              "t": "A maintenance record: when the fault was reported, what it was, when it was fixed, and which machine it concerns"
+            },
+            {
+              "id": "c",
+              "t": "The name printed on a bike's label"
+            },
+            {
+              "id": "d",
+              "t": "The phone number of a studio"
+            }
+          ],
+          "answer": "b",
+          "explain": "A maintenance record has several facts of its own, a history, and a link to one machine, so it passes the attribute-or-class tests. The other three are single values. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "A purchase date is a single value about one piece of equipment, with no facts or links of its own.",
+            "c": "A name is one value of Equipment and nothing else needs to point at it.",
+            "d": "A phone number is a single fact about a Studio with no life cycle of its own."
+          }
+        },
+        {
+          "id": "w06-q01-v2",
+          "prompt": "Pulse's model currently has tier : String on Membership. The sponsor now says each tier has its own monthly price, a list of perks and a priority-waitlist rule. What should the analyst do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Keep tier as a String and add price, perks and a rule as three more attributes of Membership"
+            },
+            {
+              "id": "b",
+              "t": "Promote tier to its own class and associate it with Membership"
+            },
+            {
+              "id": "c",
+              "t": "Turn tier into an operation of Membership that returns the price"
+            },
+            {
+              "id": "d",
+              "t": "Move tier into Member as a Boolean, one flag per tier"
+            }
+          ],
+          "answer": "b",
+          "explain": "Once a tier has facts of its own and a rule of its own, it passes the tests for a class, and the answer to attribute or class changes with the requirements. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "That repeats the same price and rule on every membership, when those facts belong to the tier itself.",
+            "c": "An operation is a service the class performs; the tier is a thing with data, not an action.",
+            "d": "Flags would not hold a price, perks or a rule, and they push the same problem onto another class."
+          }
+        },
+        {
+          "id": "w06-q01-v3",
+          "prompt": "An equipment coordinator explains that every treadmill is covered by a vendor contract. A contract has its own terms and renewal contact, and one contract can cover many machines. How should the contract be modeled?",
+          "options": [
+            {
+              "id": "a",
+              "t": "As a String attribute named contract on Equipment"
+            },
+            {
+              "id": "b",
+              "t": "As a derived attribute /contract on Equipment"
+            },
+            {
+              "id": "c",
+              "t": "As a VendorContract class associated with Equipment"
+            },
+            {
+              "id": "d",
+              "t": "As an operation renewContract() on Equipment, with no other change"
+            }
+          ],
+          "answer": "c",
+          "explain": "The contract has facts of its own and relates independently to many machines, so it needs a box and a line. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "A String cannot hold terms or a contact, and it cannot show that one contract covers many machines.",
+            "b": "A derived attribute is computed from other data, and nothing here can be computed to give a contract.",
+            "d": "Renewing might be an operation later, but the contract itself is a thing with data and relationships."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#which-class-owns-an-operation",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w06-q02-v1",
+          "prompt": "Pulse needs an operation that moves a booking from Waitlisted to Confirmed when a seat opens. The only thing it changes is the booking's own status. Which class should own it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Member, because the person is the one who wants the seat"
+            },
+            {
+              "id": "b",
+              "t": "Booking, because it holds the status and keeps the rule in one place"
+            },
+            {
+              "id": "c",
+              "t": "Studio, because it contains the class sessions"
+            },
+            {
+              "id": "d",
+              "t": "Instructor, because the instructor teaches the class"
+            }
+          ],
+          "answer": "b",
+          "explain": "Give an operation to the class that holds the information it needs. The status lives in Booking, and changing it only through Booking's own operations is what keeps the rule from being bypassed. See Week 6 Lecture A, Which class owns an operation?",
+          "feedback": {
+            "a": "The member does not hold the booking's status, so the rule would have to reach into another class.",
+            "c": "A studio knows nothing about a single booking's status.",
+            "d": "An instructor is linked to sessions, not to the status of bookings."
+          }
+        },
+        {
+          "id": "w06-q02-v2",
+          "prompt": "Pulse wants an operation that answers whether a cycling session can take one more member. It needs the session's capacity and the list of its current bookings. Which class should own checkCapacity()?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Booking, because every booking is part of the count"
+            },
+            {
+              "id": "b",
+              "t": "Member, because the member asks the question"
+            },
+            {
+              "id": "c",
+              "t": "Studio, because it owns the room"
+            },
+            {
+              "id": "d",
+              "t": "ClassSession"
+            }
+          ],
+          "answer": "d",
+          "explain": "ClassSession holds both the capacity and its bookings, so the check belongs there. See Week 6 Lecture A, Which class owns an operation?",
+          "feedback": {
+            "a": "One booking knows only itself, not the whole list of bookings for the session.",
+            "b": "A member holds facts about memberships, not about a session's seats.",
+            "c": "The room is not the same as one scheduled session's capacity and bookings."
+          }
+        },
+        {
+          "id": "w06-q02-v3",
+          "prompt": "Equipment coordinators need an operation that flags a machine as Needs Maintenance by updating the machine's condition. Where should markNeedsMaintenance() live?",
+          "options": [
+            {
+              "id": "a",
+              "t": "MaintenanceRecord, because a repair history is where faults are written down"
+            },
+            {
+              "id": "b",
+              "t": "Studio, because it holds about 35 pieces of equipment"
+            },
+            {
+              "id": "c",
+              "t": "Equipment, because the current condition is its own attribute"
+            },
+            {
+              "id": "d",
+              "t": "Member, because members are the ones who report broken machines"
+            }
+          ],
+          "answer": "c",
+          "explain": "The thing and its history pattern puts the current condition on the item and the log entries on the record. The operation sits with the data it changes. See Week 6 Lecture A, Which class owns an operation?",
+          "feedback": {
+            "a": "The record is appended as a log entry; the current condition is carried by the equipment itself.",
+            "b": "The studio contains the machines but does not own each machine's own status.",
+            "d": "A member reports the fault, but the member does not hold a machine's condition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#multiplicity",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q03-v1",
+          "prompt": "Pulse is considering team-taught sessions. Which statement does this diagram make about the business?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Instructor on the left and class ClassSession on the right joined by a plain line. The number 1..* is beside Instructor and 0..* is beside ClassSession.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Instructor</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">ClassSession</text><line x1=\"190.0\" y1=\"47.0\" x2=\"370.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"206.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1..*</text><text x=\"354.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Each session has exactly one instructor, and an instructor teaches one or more sessions"
+            },
+            {
+              "id": "b",
+              "t": "A session has one or more instructors, and an instructor teaches zero or more sessions"
+            },
+            {
+              "id": "c",
+              "t": "An instructor is linked to one session, and a session can have zero or more instructors"
+            },
+            {
+              "id": "d",
+              "t": "A session may have no instructor at all, and each instructor teaches many sessions"
+            }
+          ],
+          "answer": "b",
+          "explain": "Start at one class and read the number beside the other. 1..* beside Instructor says one session goes with one or more instructors, and 0..* beside ClassSession says one instructor goes with zero or more sessions. See Week 6 Lecture A, Multiplicity.",
+          "feedback": {
+            "a": "That swaps the numbers: the number beside Instructor counts instructors for one session.",
+            "c": "The 0..* beside ClassSession counts sessions for one instructor, not instructors for one session.",
+            "d": "The minimum beside Instructor is 1, so a session cannot exist without one."
+          }
+        },
+        {
+          "id": "w06-q03-v2",
+          "prompt": "An analyst proposes that Pulse keep only a member's current membership. Which statement does this diagram make?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Member on the left and class Membership on the right joined by a plain line. The number 1 is beside Member and 0..1 is beside Membership.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Member</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Membership</text><line x1=\"190.0\" y1=\"47.0\" x2=\"370.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"206.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"354.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..1</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member has at most one membership, and each membership belongs to exactly one member"
+            },
+            {
+              "id": "b",
+              "t": "A member has exactly one membership, and each membership belongs to at most one member"
+            },
+            {
+              "id": "c",
+              "t": "A member can have many memberships, and a membership belongs to exactly one member"
+            },
+            {
+              "id": "d",
+              "t": "A membership can be shared by several members, and a member may have none"
+            }
+          ],
+          "answer": "a",
+          "explain": "0..1 beside Membership says one member goes with zero or one memberships, and 1 beside Member says one membership goes with exactly one member. See Week 6 Lecture A, Multiplicity.",
+          "feedback": {
+            "b": "That reverses the two numbers; 0..1 sits beside Membership, so it counts memberships per member.",
+            "c": "The upper bound beside Membership is 1, not many.",
+            "d": "The 1 beside Member means each membership belongs to exactly one member."
+          }
+        },
+        {
+          "id": "w06-q03-v3",
+          "prompt": "This diagram puts Booking on the left and Member on the right. Which statement does it make?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Booking on the left and class Member on the right joined by a plain line. The number 0..* is beside Booking and 1 is beside Member.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Booking</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Member</text><line x1=\"190.0\" y1=\"47.0\" x2=\"370.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"206.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text><text x=\"354.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Each booking belongs to many members, and each member has exactly one booking"
+            },
+            {
+              "id": "b",
+              "t": "A member can have no bookings or many, and each booking belongs to exactly one member"
+            },
+            {
+              "id": "c",
+              "t": "A booking can exist without any member, and a member has exactly one booking"
+            },
+            {
+              "id": "d",
+              "t": "Each member has one or more bookings, and a booking belongs to one or more members"
+            }
+          ],
+          "answer": "b",
+          "explain": "Which side a class is drawn on does not matter; the number beside Member (1) counts members per booking and the number beside Booking (0..*) counts bookings per member. See Week 6 Lecture A, Multiplicity.",
+          "feedback": {
+            "a": "That reads the numbers from the near end; read the number beside the other class.",
+            "c": "The 1 beside Member means a booking always has exactly one member.",
+            "d": "Both ranges are wrong: the numbers are 0..* and 1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q04",
+      "type": "numeric",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#attributes",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q04-v1",
+          "prompt": "ClassSession shows a derived attribute /availableSeats : Integer. For one Tuesday cycling session (illustrative numbers), capacity is 24. The session has 19 bookings with status Confirmed, 4 Waitlisted and 2 Cancelled. A seat is held only by a Confirmed booking. What value should /availableSeats have?",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "Capacity 24 minus 19 Confirmed bookings leaves 5; waitlisted and cancelled bookings hold no seat. A derived attribute is computed from other attributes and associations. See Week 6 Lecture A, Attributes."
+        },
+        {
+          "id": "w06-q04-v2",
+          "prompt": "For a Saturday yoga session (illustrative numbers), capacity is 18. There are 15 Confirmed bookings, 6 Waitlisted and 3 Cancelled. A seat is held only by a Confirmed booking. What value should the derived attribute /availableSeats have?",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "18 minus 15 Confirmed is 3. Waitlisted and cancelled bookings do not reduce the seats left, so counting all 24 bookings would be wrong. See Week 6 Lecture A, Attributes."
+        },
+        {
+          "id": "w06-q04-v3",
+          "prompt": "A Pulse studio runs a spin session with capacity 20 (illustrative). It has 14 Confirmed, 7 Waitlisted and 5 Cancelled bookings. A seat is held only by a Confirmed booking. Compute the derived attribute /availableSeats.",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "20 minus 14 Confirmed is 6. The seats left come from the capacity and the association to Confirmed bookings, which is why UML marks it with a leading slash. See Week 6 Lecture A, Attributes."
+        }
+      ]
+    },
+    {
+      "id": "w06-q05",
+      "type": "multi",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#what-the-triage-produces",
+      "objective": "CO-4",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q05-v1",
+          "prompt": "Here is a condensed Log an Equipment Issue description: the coordinator selects a machine from the studio list; the system records the problem description and the time reported; the system sets the machine's status to Needs Maintenance and shows a confirmation. Which TWO phrases should be set aside rather than modeled as a class or an attribute?",
+          "options": [
+            {
+              "id": "a",
+              "t": "machine"
+            },
+            {
+              "id": "b",
+              "t": "problem description"
+            },
+            {
+              "id": "c",
+              "t": "confirmation"
+            },
+            {
+              "id": "d",
+              "t": "time reported"
+            },
+            {
+              "id": "e",
+              "t": "Needs Maintenance"
+            }
+          ],
+          "answer": [
+            "c",
+            "e"
+          ],
+          "explain": "A confirmation is an output the system does not need to remember, and Needs Maintenance is a value that the status attribute can hold. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "a": "A machine has facts and links of its own, so it becomes the Equipment class.",
+            "b": "It is a single fact about one maintenance record, so it is an attribute.",
+            "d": "It is a single value on a maintenance record, so it is an attribute."
+          }
+        },
+        {
+          "id": "w06-q05-v2",
+          "prompt": "From a Check In at Front Desk description: the associate searches for the member's booking; the system verifies the class has not started and the membership is active; the system marks the booking CheckedIn and the screen shows a green tick. Which TWO phrases should be set aside during the triage?",
+          "options": [
+            {
+              "id": "a",
+              "t": "booking"
+            },
+            {
+              "id": "b",
+              "t": "the system"
+            },
+            {
+              "id": "c",
+              "t": "membership"
+            },
+            {
+              "id": "d",
+              "t": "CheckedIn"
+            },
+            {
+              "id": "e",
+              "t": "start time"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explain": "The system is the whole thing being modeled, not a thing inside it, and CheckedIn is a value of the booking's status attribute. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "a": "A booking has its own status and life cycle, so it is a class.",
+            "c": "Membership has a tier, a status and dates of its own, so it is a class.",
+            "e": "It is a single value of a class session, so it is an attribute, not something to discard."
+          }
+        },
+        {
+          "id": "w06-q05-v3",
+          "prompt": "From a personal training use case: the member picks a trainer and a time; the system checks the trainer's schedule, records the session and emails a confirmation. Which TWO phrases should be set aside rather than modeled as classes or attributes?",
+          "options": [
+            {
+              "id": "a",
+              "t": "trainer"
+            },
+            {
+              "id": "b",
+              "t": "schedule"
+            },
+            {
+              "id": "c",
+              "t": "session"
+            },
+            {
+              "id": "d",
+              "t": "time"
+            },
+            {
+              "id": "e",
+              "t": "confirmation"
+            }
+          ],
+          "answer": [
+            "b",
+            "e"
+          ],
+          "explain": "A schedule is just the session objects linked to a trainer, which the association already says, and a confirmation is an output. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "a": "A trainer has facts and relationships of its own, so it is a class.",
+            "c": "A session records a member, a trainer and a time and has its own status, so it is a class.",
+            "d": "It is a single value of the session, so it is an attribute."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#the-lifetime-test",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q06-v1",
+          "prompt": "Pulse can sell a treadmill or move it to another studio after a refit. Based only on the diamond, which statement does this diagram make?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Studio on the left joined to class Equipment on the right. A hollow diamond sits at the Studio end. The number 1 is beside Studio and 0..* is beside Equipment.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Studio</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><line x1=\"210.0\" y1=\"47.0\" x2=\"370.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"190.0,47.0 200.0,41.0 210.0,47.0 200.0,53.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"226.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"354.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Equipment is the whole, and a studio is one of its parts"
+            },
+            {
+              "id": "b",
+              "t": "Every treadmill is deleted as soon as its studio is deleted"
+            },
+            {
+              "id": "c",
+              "t": "Studio is the whole, and an equipment item has a life of its own and can change studios"
+            },
+            {
+              "id": "d",
+              "t": "Every Equipment object is a kind of Studio"
+            }
+          ],
+          "answer": "c",
+          "explain": "A hollow diamond at the whole's end is aggregation: the part can exist without the whole or belong to another whole later. See Week 6 Lecture B, The lifetime test.",
+          "feedback": {
+            "a": "The diamond sits at the whole's end, and here that is Studio.",
+            "b": "That is what a filled diamond claims; this diamond is hollow.",
+            "d": "That is a generalization claim, drawn with a triangle, not a diamond."
+          }
+        },
+        {
+          "id": "w06-q06-v2",
+          "prompt": "Another team draws this line between two Pulse classes. Based only on the symbol, which statement does the diagram make?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Equipment on the left joined to class MaintenanceRecord on the right. A filled diamond sits at the Equipment end. The number 1 is beside Equipment and 0..* is beside MaintenanceRecord.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">MaintenanceRecord</text><line x1=\"210.0\" y1=\"47.0\" x2=\"370.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"190.0,47.0 200.0,41.0 210.0,47.0 200.0,53.0\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"226.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"354.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "A maintenance record can be reassigned to a different machine whenever needed"
+            },
+            {
+              "id": "b",
+              "t": "Each maintenance record belongs to one machine and does not outlive it"
+            },
+            {
+              "id": "c",
+              "t": "A maintenance record is a kind of Equipment"
+            },
+            {
+              "id": "d",
+              "t": "Equipment is a part of its maintenance records"
+            }
+          ],
+          "answer": "b",
+          "explain": "A filled diamond is composition: the part belongs to one whole at a time and goes when the whole goes. Pulse's canonical model chose a plain association instead because it keeps repair history after a machine is retired. See Week 6 Lecture B, The lifetime test.",
+          "feedback": {
+            "a": "Reassigning a part is what the hollow diamond allows; this diamond is filled.",
+            "c": "That would be a hollow triangle at Equipment, not a diamond.",
+            "d": "The diamond sits at the whole's end, which here is Equipment."
+          }
+        },
+        {
+          "id": "w06-q06-v3",
+          "prompt": "A student draws this line between Studio and Equipment. As drawn, which statement does the diagram make?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 90\" role=\"img\" aria-label=\"Class Studio on the left joined to class Equipment on the right. A hollow diamond sits at the Equipment end. The number 1 is beside Studio and 0..* is beside Equipment.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"115.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Studio</text><rect x=\"370\" y=\"30\" width=\"150\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"52\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><line x1=\"190.0\" y1=\"47.0\" x2=\"350.0\" y2=\"47.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"370.0,47.0 360.0,41.0 350.0,47.0 360.0,53.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"206.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"334.0\" y=\"41.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Equipment is the whole, and a studio is one of its parts"
+            },
+            {
+              "id": "b",
+              "t": "Studio is the whole, and equipment can move to another studio"
+            },
+            {
+              "id": "c",
+              "t": "A studio and its equipment must always be created and deleted together"
+            },
+            {
+              "id": "d",
+              "t": "The two classes are unrelated, because a hollow diamond adds no meaning"
+            }
+          ],
+          "answer": "a",
+          "explain": "The diamond always goes at the whole's end, and a treadmill is not made of studios, so this is the wrong-end defect. Fix it by moving the diamond to Studio. See Week 6 Lecture B, Aggregation and composition.",
+          "feedback": {
+            "b": "That would need the diamond at the Studio end.",
+            "c": "The hollow diamond does not tie the lifetimes together; that is what a filled diamond claims.",
+            "d": "A hollow diamond is aggregation, a specific whole-part claim."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#the-is-a-test",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q07-v1",
+          "prompt": "Which statement about this hierarchy is correct?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 235\" role=\"img\" aria-label=\"Class StaffMember at the top lists staffId, name and employmentType. Classes Instructor, listing certifications, and PersonalTrainer, listing hourlyRate, sit below it. Each subclass is joined to StaffMember by a line with a hollow triangle at the StaffMember end.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"180\" y=\"14\" width=\"200\" height=\"104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"42\" x2=\"380\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"95\" x2=\"380\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">StaffMember</text><text x=\"188\" y=\"58\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">staffId : String</text><text x=\"188\" y=\"73\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">name : String</text><text x=\"188\" y=\"88\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">employmentType : String</text><rect x=\"40\" y=\"150\" width=\"200\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"178\" x2=\"240\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"201\" x2=\"240\" y2=\"201\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"140.0\" y=\"169\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Instructor</text><text x=\"48\" y=\"194\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">certifications : String</text><text x=\"48\" y=\"217\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">teachClass()</text><rect x=\"320\" y=\"150\" width=\"200\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"320\" y1=\"178\" x2=\"520\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"320\" y1=\"201\" x2=\"520\" y2=\"201\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"420.0\" y=\"169\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">PersonalTrainer</text><text x=\"328\" y=\"194\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">hourlyRate : Decimal</text><text x=\"328\" y=\"217\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">bookSession()</text><line x1=\"140.0\" y1=\"150.0\" x2=\"226.7\" y2=\"122.3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"240.0,118.0 224.2,114.6 229.1,129.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"420.0\" y1=\"150.0\" x2=\"333.3\" y2=\"122.3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"320.0,118.0 335.8,114.6 330.9,129.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "A PersonalTrainer object has a name and an employmentType, even though its own box lists only hourlyRate"
+            },
+            {
+              "id": "b",
+              "t": "StaffMember objects also carry certifications and hourlyRate, because inheritance flows up to the superclass"
+            },
+            {
+              "id": "c",
+              "t": "The triangles point at the subclasses because they are the more specific classes"
+            },
+            {
+              "id": "d",
+              "t": "Instructor inherits hourlyRate from its sibling PersonalTrainer"
+            }
+          ],
+          "answer": "a",
+          "explain": "The triangle marks StaffMember as the superclass, so each subclass inherits staffId, name and employmentType and adds its own features. See Week 6 Lecture B, Generalization.",
+          "feedback": {
+            "b": "Inheritance flows down: a subclass receives the superclass's features, not the reverse.",
+            "c": "The triangle sits at the superclass end, which is StaffMember.",
+            "d": "Siblings share a parent, not each other's attributes."
+          }
+        },
+        {
+          "id": "w06-q07-v2",
+          "prompt": "A teammate draws PersonalTrainer under Instructor. As drawn, what does the diagram claim, and what should the analyst do?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 215\" role=\"img\" aria-label=\"Class Instructor at the top lists certifications and teachClass. Class PersonalTrainer below it lists hourlyRate and bookSession. A line joins them with a hollow triangle at the Instructor end.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"160\" y=\"14\" width=\"240\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"42\" x2=\"400\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"65\" x2=\"400\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Instructor</text><text x=\"168\" y=\"58\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">certifications : String</text><text x=\"168\" y=\"81\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">teachClass()</text><rect x=\"160\" y=\"140\" width=\"240\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"168\" x2=\"400\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"191\" x2=\"400\" y2=\"191\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"159\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">PersonalTrainer</text><text x=\"168\" y=\"184\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">hourlyRate : Decimal</text><text x=\"168\" y=\"207\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">bookSession()</text><line x1=\"280.0\" y1=\"140.0\" x2=\"280.0\" y2=\"102.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"280.0,88.0 288.0,102.0 272.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Every Instructor is also a PersonalTrainer and would receive hourlyRate"
+            },
+            {
+              "id": "b",
+              "t": "It claims only that the two classes share some attribute names, so nothing needs checking"
+            },
+            {
+              "id": "c",
+              "t": "Every PersonalTrainer is an Instructor and would inherit certifications and teachClass(), so the analyst should check whether trainers really teach"
+            },
+            {
+              "id": "d",
+              "t": "It claims a personal trainer is a part of an instructor and disappears when the instructor does"
+            }
+          ],
+          "answer": "c",
+          "explain": "The hollow triangle at Instructor makes Instructor the superclass, so every trainer would inherit instructor features. The canonical Pulse model makes the two siblings under StaffMember, so the analyst raises the conflict with stakeholders. See Week 6 Lecture B, Generalization.",
+          "feedback": {
+            "a": "The triangle sits at Instructor, so Instructor is the general class and PersonalTrainer the specific one.",
+            "b": "Generalization is an is-a claim; similar attribute names alone never justify it.",
+            "d": "Disappearing with the whole is a composition claim, drawn with a filled diamond."
+          }
+        },
+        {
+          "id": "w06-q07-v3",
+          "prompt": "A student draws this and says \"PersonalTrainer is a kind of StaffMember.\" What does the drawing actually claim?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 245\" role=\"img\" aria-label=\"Class PersonalTrainer at the top lists hourlyRate and bookSession. Class StaffMember below it lists staffId and name. A line joins them with a hollow triangle at the PersonalTrainer end.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"160\" y=\"14\" width=\"240\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"42\" x2=\"400\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"65\" x2=\"400\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">PersonalTrainer</text><text x=\"168\" y=\"58\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">hourlyRate : Decimal</text><text x=\"168\" y=\"81\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">bookSession()</text><rect x=\"160\" y=\"140\" width=\"240\" height=\"89\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"168\" x2=\"400\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"206\" x2=\"400\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"159\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">StaffMember</text><text x=\"168\" y=\"184\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">staffId : String</text><text x=\"168\" y=\"199\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">name : String</text><line x1=\"280.0\" y1=\"140.0\" x2=\"280.0\" y2=\"102.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"280.0,88.0 288.0,102.0 272.0,102.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "PersonalTrainer is a kind of StaffMember, which is the intended meaning"
+            },
+            {
+              "id": "b",
+              "t": "StaffMember is part of PersonalTrainer, and goes when the trainer goes"
+            },
+            {
+              "id": "c",
+              "t": "Every StaffMember is a PersonalTrainer, so every instructor would carry an hourlyRate"
+            },
+            {
+              "id": "d",
+              "t": "Nothing, because the triangle only decorates the end of the line"
+            }
+          ],
+          "answer": "c",
+          "explain": "The hollow triangle belongs at the superclass end. With the triangle at PersonalTrainer, the drawing says all staff members are trainers, so the triangle must move to StaffMember. See Week 6 Lecture B, Generalization.",
+          "feedback": {
+            "a": "The triangle is at the PersonalTrainer end, so it does not say that.",
+            "b": "Whole-part claims use diamonds, not a triangle.",
+            "d": "The triangle's position decides which class is the superclass."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#a-catalogue-of-class-diagram-defects",
+      "objective": "CO-5",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w06-q08-v1",
+          "prompt": "Pulse's rules: one class session can have many bookings, and each booking is for exactly one class session. A reviewer checks this fragment against the rules. What is the defect and the repair?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 80\" role=\"img\" aria-label=\"Class ClassSession on the left and class Booking on the right joined by a plain line. The number 0..* is beside ClassSession and 1 is beside Booking.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"40\" y=\"20\" width=\"170\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"42\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">ClassSession</text><rect x=\"350\" y=\"20\" width=\"170\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"435.0\" y=\"42\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Booking</text><line x1=\"210.0\" y1=\"37.0\" x2=\"350.0\" y2=\"37.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"226.0\" y=\"31.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text><text x=\"334.0\" y=\"31.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "The diagram is correct, because the 1 beside Booking shows each booking belongs to one session"
+            },
+            {
+              "id": "b",
+              "t": "Both ends should be 0..*, because a session and a booking can each go with several of the other"
+            },
+            {
+              "id": "c",
+              "t": "The line should become aggregation, with a hollow diamond at Booking"
+            },
+            {
+              "id": "d",
+              "t": "The multiplicity is backwards: put 1 beside ClassSession and 0..* beside Booking"
+            }
+          ],
+          "answer": "d",
+          "explain": "Read each end aloud: the diagram says one session goes with exactly one booking and a booking with many sessions, the opposite of the rule. Each number belongs beside the class it counts. See Week 6 Lecture B, A catalogue of class diagram defects (defects 1 and 2).",
+          "feedback": {
+            "a": "That reads the number from the near end; the number beside Booking counts bookings per session.",
+            "b": "A booking belongs to exactly one session, so one end must stay at 1.",
+            "c": "Whole-part is a stronger claim and does not fix numbers that are on the wrong ends."
+          }
+        },
+        {
+          "id": "w06-q08-v2",
+          "prompt": "A team stores bookedCount in ClassSession and updates it by hand after every add or cancel (see the note). The association to Booking is correct. What is the defect and the best repair?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 215\" role=\"img\" aria-label=\"Class ClassSession lists topic, startTime, capacity and bookedCount, with operations addBooking and cancelBooking, joined to class Booking with 1 beside ClassSession and 0..* beside Booking. A note says bookedCount is changed by hand after every add or cancel.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"30\" y=\"14\" width=\"230\" height=\"134\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"42\" x2=\"260\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"110\" x2=\"260\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"145.0\" y=\"33\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">ClassSession</text><text x=\"38\" y=\"58\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">topic : String</text><text x=\"38\" y=\"73\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">startTime : DateTime</text><text x=\"38\" y=\"88\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">capacity : Integer</text><text x=\"38\" y=\"103\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">bookedCount : Integer</text><text x=\"38\" y=\"126\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">addBooking()</text><text x=\"38\" y=\"141\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">cancelBooking()</text><rect x=\"400\" y=\"50\" width=\"140\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"470.0\" y=\"72\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Booking</text><line x1=\"260.0\" y1=\"54.2\" x2=\"400.0\" y2=\"67.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"276.8\" y=\"49.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">1</text><text x=\"385.0\" y=\"59.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text><path d=\"M300 150H540L550 160V198H300Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/><text x=\"308\" y=\"166\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">bookedCount is changed by hand</text><text x=\"308\" y=\"180\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\">after every add or cancel</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Redundant stored value: delete bookedCount, or mark it derived as /bookedCount and compute it from Confirmed bookings"
+            },
+            {
+              "id": "b",
+              "t": "Attribute that is really a class: promote bookedCount to a Count class linked to ClassSession"
+            },
+            {
+              "id": "c",
+              "t": "Wrong visibility: make bookedCount public so Booking can update it directly"
+            },
+            {
+              "id": "d",
+              "t": "Missing operation: add updateCount() to Booking so the number stays right"
+            }
+          ],
+          "answer": "a",
+          "explain": "A value computable from other model data should not be stored, because forgetting one update leaves it disagreeing with the real bookings. See Week 6 Lecture B, Defect 7: the attribute you can compute.",
+          "feedback": {
+            "b": "A count has no facts or relationships of its own, so it is not a class.",
+            "c": "That would let any class bypass the capacity rule and still leaves a value that can drift.",
+            "d": "That adds more work to keep a duplicate value in step instead of removing the duplicate."
+          }
+        },
+        {
+          "id": "w06-q08-v3",
+          "prompt": "Pulse members can train with several trainers, and a trainer sees many members, each on different dates. A team stores nextPtTime in Member (see the diagram). What is the defect and the repair?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 120\" role=\"img\" aria-label=\"Class Member lists memberId, name and nextPtTime, joined to class PersonalTrainer, which lists staffId and hourlyRate. The number 0..* is at both ends of the line.\" style=\"width:100%;max-width:560px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><rect x=\"30\" y=\"10\" width=\"190\" height=\"104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"91\" x2=\"220\" y2=\"91\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"29\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Member</text><text x=\"38\" y=\"54\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">memberId : String</text><text x=\"38\" y=\"69\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">name : String</text><text x=\"38\" y=\"84\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">nextPtTime : DateTime</text><rect x=\"350\" y=\"10\" width=\"190\" height=\"89\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"350\" y1=\"38\" x2=\"540\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"350\" y1=\"76\" x2=\"540\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"445.0\" y=\"29\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">PersonalTrainer</text><text x=\"358\" y=\"54\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">staffId : String</text><text x=\"358\" y=\"69\" font-size=\"11\" text-anchor=\"start\" fill=\"currentColor\" font-family=\"ui-monospace, Menlo, monospace\">hourlyRate : Decimal</text><line x1=\"220.0\" y1=\"41.2\" x2=\"350.0\" y2=\"36.7\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"235.6\" y=\"34.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text><text x=\"333.7\" y=\"31.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">0..*</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Make PersonalTrainer a subclass of Member so that the time is inherited"
+            },
+            {
+              "id": "b",
+              "t": "Move nextPtTime to PersonalTrainer, which has the same problem with several members"
+            },
+            {
+              "id": "c",
+              "t": "Mark nextPtTime as derived with a leading slash"
+            },
+            {
+              "id": "d",
+              "t": "A fact about the link is stuck on one class: add a PersonalTrainingSession class for each member and trainer pair, holding the time"
+            }
+          ],
+          "answer": "d",
+          "explain": "The time belongs to the pair, so the link needs a home of its own. In Pulse's model that class is PersonalTrainingSession, joined to Member and PersonalTrainer. See Week 6 Lecture B, Defects 5 and 6.",
+          "feedback": {
+            "a": "A trainer is not a kind of member, and inheritance would not give each pair its own time.",
+            "b": "A trainer also has many members and dates, so the time still has nowhere to go for the pair.",
+            "c": "A session time cannot be computed from other data; it is a fact someone chose."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#running-a-walkthrough",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w06-q09-v1",
+          "prompt": "A team walks through \"a member books a spot in a full cycling class and goes on the waitlist\" and reviews the stack of cards. No request in the walkthrough reached the card shown. What should they conclude?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Class</th><th>Responsibilities</th><th>Collaborators</th></tr></thead><tbody><tr><td>ConfirmationText</td><td>Know the wording of the confirmation message</td><td>(none)</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Keep it as a class, because every card on the table is already a class"
+            },
+            {
+              "id": "b",
+              "t": "Add Studio as a collaborator so the card looks complete"
+            },
+            {
+              "id": "c",
+              "t": "Split it into several classes, one for each word in its name"
+            },
+            {
+              "id": "d",
+              "t": "It is probably an attribute or an output of another class, or unnecessary"
+            }
+          ],
+          "answer": "d",
+          "explain": "A card with one responsibility, no collaborators and no request reaching it is a warning sign that it is a single fact about something else. See Week 6 Lecture B, Running a walkthrough.",
+          "feedback": {
+            "a": "A card is only a candidate until the walkthrough shows it earns a place.",
+            "b": "Collaborators come from real requests, not from the wish to fill a box.",
+            "c": "Splitting is for cards with long, unrelated lists, not a card with one item."
+          }
+        },
+        {
+          "id": "w06-q09-v2",
+          "prompt": "After the same walkthrough, the team looks at the Studio card shown. What does the review signal suggest?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Class</th><th>Responsibilities</th><th>Collaborators</th></tr></thead><tbody><tr><td>Studio</td><td>Know its address; schedule classes; track equipment repairs; format confirmation emails; collect membership payments; set trainer pay rates</td><td>ClassSession, Equipment, Member, PersonalTrainer</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "It is probably two or more classes, and the long list should be split by reason to change"
+            },
+            {
+              "id": "b",
+              "t": "It is correct, because a studio really does contain the rooms, machines and sessions involved"
+            },
+            {
+              "id": "c",
+              "t": "It should become a subclass of StaffMember to share the staff details"
+            },
+            {
+              "id": "d",
+              "t": "It is an attribute of ClassSession, because sessions happen there"
+            }
+          ],
+          "answer": "a",
+          "explain": "A card with a long list of unrelated responsibilities is doing several jobs, so it is probably several classes. See Week 6 Lecture B, Running a walkthrough and What a good card looks like.",
+          "feedback": {
+            "b": "Containing things is different from doing all their jobs; each class should have one reason to change.",
+            "c": "Nothing here says a studio is a kind of staff member.",
+            "d": "A studio has many responsibilities and relationships, so it is no mere attribute."
+          }
+        },
+        {
+          "id": "w06-q09-v3",
+          "prompt": "In the walkthrough, every request that reached either card shown was passed straight to the other, so each card exists only to answer the other. What does the review suggest?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Class</th><th>Responsibilities</th><th>Collaborators</th></tr></thead><tbody><tr><td>ClassSession</td><td>Ask SessionDetails for the topic; ask SessionDetails for the time; ask SessionDetails for the capacity</td><td>SessionDetails</td></tr><tr><td>SessionDetails</td><td>Tell ClassSession the topic; tell ClassSession the time; tell ClassSession the capacity</td><td>ClassSession</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "The two should be linked by generalization, with SessionDetails as the superclass"
+            },
+            {
+              "id": "b",
+              "t": "Keep both and add a second association so the cards look more independent"
+            },
+            {
+              "id": "c",
+              "t": "Merge them into one class, because neither can do anything without the other"
+            },
+            {
+              "id": "d",
+              "t": "Delete the ClassSession card and keep only the SessionDetails card"
+            }
+          ],
+          "answer": "c",
+          "explain": "Cards that keep asking each other for everything may be one class. Here the details card is really part of ClassSession and could simply be its attributes. See Week 6 Lecture B, What a good card looks like.",
+          "feedback": {
+            "a": "Nothing here is an is-a relationship; the cards depend on each other for everything.",
+            "b": "Adding links does not remove the dependency; it only duplicates it.",
+            "d": "ClassSession holds the real identity and relationships, so deleting it loses them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q10",
+      "type": "short",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#what-carries-over-and-what-does-not",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q10-v1",
+          "prompt": "A teammate gives Booking an attribute sessionId : String and also keeps the association line from Booking to ClassSession (1 beside ClassSession, 0..* beside Booking). In two or three sentences, say what is wrong and what you would change.",
+          "grading": {
+            "groups": [
+              [
+                "association",
+                "line",
+                "link",
+                "relationship",
+                "already say",
+                "connect"
+              ],
+              [
+                "foreign key",
+                "database",
+                "erd",
+                "entity",
+                "table",
+                "design",
+                "implementation",
+                "key"
+              ],
+              [
+                "remove",
+                "delete",
+                "drop",
+                "take out",
+                "leave out",
+                "get rid",
+                "should not",
+                "shouldn't",
+                "do not",
+                "don't",
+                "not belong",
+                "not include"
+              ],
+              [
+                "duplicate",
+                "redundant",
+                "twice",
+                "contradict",
+                "out of sync",
+                "disagree",
+                "inconsisten",
+                "two ways"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The association line already says that each booking is linked to one class session, so sessionId duplicates the relationship and can drift out of step with it. A key like this is database thinking that belongs in an ERD or the design stage, not in the analysis class diagram. Remove the attribute and keep the line. See Week 6 Lecture B, What carries over and what does not.",
+          "explain": "Foreign keys never appear in the class diagram because the association already carries the link; a stray key duplicates the relationship and invites contradictions. See Week 6 Lecture B, What carries over and what does not."
+        },
+        {
+          "id": "w06-q10-v2",
+          "prompt": "A PersonalTrainingSession class in a student's diagram lists memberId : String and trainerId : String as attributes, and is also joined to Member and PersonalTrainer by associations. Explain the problem and the fix in two or three sentences.",
+          "grading": {
+            "groups": [
+              [
+                "association",
+                "line",
+                "link",
+                "relationship",
+                "already say",
+                "connect"
+              ],
+              [
+                "foreign key",
+                "database",
+                "erd",
+                "entity",
+                "table",
+                "design",
+                "implementation",
+                "key"
+              ],
+              [
+                "remove",
+                "delete",
+                "drop",
+                "take out",
+                "leave out",
+                "get rid",
+                "should not",
+                "shouldn't",
+                "do not",
+                "don't",
+                "not belong",
+                "not include"
+              ],
+              [
+                "duplicate",
+                "redundant",
+                "twice",
+                "contradict",
+                "out of sync",
+                "disagree",
+                "inconsisten",
+                "two ways"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The two associations already show which member and trainer a session belongs to, so the memberId and trainerId attributes say the same thing a second time. Those identifiers are foreign keys, which belong to the database design in an ERD, not to the analysis class model. Delete both attributes and keep the associations. See Week 6 Lecture B, What carries over and what does not.",
+          "explain": "Reference attributes duplicate the relationship the line already draws, and keys are an ERD and design matter. See Week 6 Lecture B, What carries over and what does not."
+        },
+        {
+          "id": "w06-q10-v3",
+          "prompt": "A developer asks why the Pulse class diagram has no session_id column in Booking, since the database will need one. In two or three sentences, explain why the analysis diagram leaves it out.",
+          "grading": {
+            "groups": [
+              [
+                "association",
+                "line",
+                "link",
+                "relationship",
+                "multiplicity",
+                "connect"
+              ],
+              [
+                "foreign key",
+                "database",
+                "erd",
+                "table",
+                "design",
+                "implementation",
+                "later",
+                "key"
+              ],
+              [
+                "duplicate",
+                "redundant",
+                "twice",
+                "contradict",
+                "out of sync",
+                "disagree",
+                "inconsisten",
+                "already"
+              ],
+              [
+                "map",
+                "convert",
+                "turn into",
+                "becomes",
+                "implemented",
+                "derive",
+                "added when",
+                "generated"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The association between Booking and ClassSession, with its multiplicity, already says each booking is linked to one session, so a key attribute would only repeat it and could contradict it. Foreign keys are a database design detail: when the class model becomes an ERD, the one-to-many association is implemented as a session_id foreign key on the Booking table. See Week 6 Lecture B, What carries over and what does not.",
+          "explain": "A class diagram carries behavior and structure and leaves out keys; the one-to-many association later becomes a foreign key on the many side. See Week 6 Lecture B, What carries over and what does not."
+        }
+      ]
+    }
+  ]
+}

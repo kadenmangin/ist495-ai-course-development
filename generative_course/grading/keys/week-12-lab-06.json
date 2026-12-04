@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-06",
+ "title": "UI Wireframe & Form Validator",
+ "week": 12,
+ "due": 13,
+ "source": "course/labs/lab-06/rubric.md",
+ "solution_file": "course/labs/lab-06/solution",
+ "context_files": [
+  "course/labs/lab-06/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-06/tests",
+  "tests": 27,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "required-field check",
+    "tests": 2,
+    "focus": "empty string and `None` both raise exactly one error"
+   },
+   {
+    "group": "email",
+    "tests": 2,
+    "focus": "valid passes; invalid fails with an email-mentioning message"
+   },
+   {
+    "group": "date_not_past",
+    "tests": 4,
+    "focus": "future and today both pass; past date and malformed date both fail"
+   },
+   {
+    "group": "enum",
+    "tests": 2,
+    "focus": "valid choice passes; invalid choice fails"
+   },
+   {
+    "group": "optional phone",
+    "tests": 3,
+    "focus": "empty optional passes (both `\"\"` and `None`); valid phone passes; invalid phone fails"
+   },
+   {
+    "group": "validate_form / is_valid_form",
+    "tests": 3,
+    "focus": "only bad fields reported; clean form is valid; dirty form is invalid"
+   },
+   {
+    "group": "wireframe state coverage",
+    "tests": 3,
+    "focus": "gap detected; no gap when covered; `validate_screen` reports both `ok` and the gap list"
+   },
+   {
+    "group": "actionable messages",
+    "tests": 8,
+    "focus": "one accepted example; 6 parametrized non-actionable examples; one multi-field `check_error_messages_actionable` call"
+   }
+  ]
+ },
+ "grader_notes": "- `date_not_past` calling `date.today()` directly instead of respecting a passed-in `today` → tests become flaky/wrong; the starter docstring explicitly warns against this.\n- An optional field's empty-value check applied to *all* fields regardless of `required`, silently skipping validation on required-but-empty fields too → autograder tests fail (already counted).\n- `is_actionable_message` using `len(message) > N` characters instead of counting words, incorrectly accepting a long-but-generic message or rejecting a short-but-specific one → autograder tests fail (already counted).\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-06/tests -v` runs the reference solution (27/27).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "One empty-value helper reused everywhere a field is checked for \"required and missing\" (not repeated inline)",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "One empty-value helper reused everywhere a field is checked for \"required and missing\" (not repeated inline)"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, short functions, docstrings kept or improved",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, short functions, docstrings kept or improved"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "Every error message names what's wrong and, where applicable, an example of a correct value — never a bare `\"Invalid\"`",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Every error message names what's wrong and, where applicable, an example of a correct value — never a bare `\"Invalid\"`"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): run `validate_screen` against your own Assignment 6 \"Book a Class\" wireframe description; report whether it actually covers all the required states, and if you had to add one, say which. AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Runs `validate_screen` against their own Assignment 6 \"Book a Class\" wireframe description",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Runs `validate_screen` against their own Assignment 6 \"Book a Class\" wireframe description"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Reports honestly whether it was fully covered, and if not, names the specific state they added",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Reports honestly whether it was fully covered, and if not, names the specific state they added"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-12-lab-06"
+}

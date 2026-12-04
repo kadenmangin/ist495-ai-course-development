@@ -1,0 +1,21 @@
+{
+  "id": "sample-quiz", "kind": "quiz", "week": 1, "title": "Sample", "minutes": 5,
+  "items": [
+    {"id": "s1", "type": "mc", "points": 1, "week": 1, "lecture": "1a", "ref": "week-01-a#overview", "objective": "CO-1", "difficulty": "Recall",
+     "variants": [
+       {"id": "s1-v1", "prompt": "Pick b", "options": [{"id": "a", "t": "alpha"}, {"id": "b", "t": "beta"}, {"id": "c", "t": "gamma"}], "answer": "b", "explain": "b."},
+       {"id": "s1-v2", "prompt": "Pick c", "options": [{"id": "a", "t": "one"}, {"id": "b", "t": "two"}, {"id": "c", "t": "three"}, {"id": "d", "t": "four"}], "answer": "c", "explain": "c."}]},
+    {"id": "s2", "type": "multi", "points": 1, "week": 1, "lecture": "1a", "ref": "week-01-a#overview", "objective": "CO-1", "difficulty": "Recall",
+     "variants": [
+       {"id": "s2-v1", "prompt": "Pick a and c", "options": [{"id": "a", "t": "A"}, {"id": "b", "t": "B"}, {"id": "c", "t": "C"}, {"id": "d", "t": "D"}], "answer": ["a", "c"], "explain": "ac."},
+       {"id": "s2-v2", "prompt": "Pick b and d", "options": [{"id": "a", "t": "A2"}, {"id": "b", "t": "B2"}, {"id": "c", "t": "C2"}, {"id": "d", "t": "D2"}], "answer": ["b", "d"], "explain": "bd."}]},
+    {"id": "s3", "type": "numeric", "points": 1, "week": 1, "lecture": "1a", "ref": "week-01-a#overview", "objective": "CO-1", "difficulty": "Application",
+     "variants": [
+       {"id": "s3-v1", "prompt": "2+2", "answer": 4, "tolerance": 0, "unit": "", "explain": "four."},
+       {"id": "s3-v2", "prompt": "3+4", "answer": 7, "tolerance": 0.5, "unit": "", "explain": "seven."}]},
+    {"id": "s4", "type": "short", "points": 2, "week": 1, "lecture": "1a", "ref": "week-01-a#overview", "objective": "CO-1", "difficulty": "Analysis",
+     "variants": [
+       {"id": "s4-v1", "prompt": "Name a system boundary idea", "model": "m", "explain": "e", "grading": {"groups": [["boundary", "edge"], ["environment", "outside"]], "full": 2, "review_min": 1}},
+       {"id": "s4-v2", "prompt": "Name a feedback idea", "model": "m", "explain": "e", "grading": {"groups": [["feedback", "loop"], ["output", "result"], ["input"]], "full": 2, "review_min": 1}}]}
+  ]
+}

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 04 — Coupling &amp;amp; Cohesion Analyzer</title>
+<meta name="description" content="Lab 04 — Coupling &amp;amp; Cohesion Analyzer for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 04 — Coupling &amp; Cohesion Analyzer</span></p><h1>Lab 04 — Coupling &amp; Cohesion Analyzer</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 10 · <strong>Tied to:</strong> Week 8 Lecture A (Layers, Coupling and Cohesion)</p>
+<h2>Background</h2>
+<p>Week 8 Lecture A gave you the instability formula (<code>I = Ce / (Ca + Ce)</code>) and a simplified LCOM-style cohesion check by hand, on small examples. In this lab you build both as reusable functions, then run them against a slightly bigger module graph and a class with a genuine mixed-responsibility problem — the same shape of analysis you will do by hand in Assignment 5's coupling and cohesion section.</p>
+<h2>Data model</h2>
+<p><strong>Module dependency graph</strong> — <code>dict[str, list[str]]</code> mapping a module name to the list of modules it directly depends on (its efferent edges):</p>
+<pre><code class="language-python">deps = {
+    &quot;BookingController&quot;: [&quot;BookingService&quot;],
+    &quot;BookingService&quot;: [&quot;MemberRepository&quot;, &quot;NotificationService&quot;],
+    &quot;MemberRepository&quot;: [],
+    &quot;NotificationService&quot;: [],
+}
+</code></pre>
+<p><code>Ce(module)</code> = number of distinct modules it depends on. <code>Ca(module)</code> = number of <em>other</em> modules whose dependency list contains it.</p>
+<p><strong>A class definition</strong>, for the cohesion check — one entry per method, listing the attributes that method touches:</p>
+<pre><code class="language-python">class_def = {
+    &quot;methods&quot;: {
+        &quot;sendBookingConfirmation&quot;: [&quot;memberEmail&quot;, &quot;bookingId&quot;],
+        &quot;sendWaitlistPromotion&quot;: [&quot;memberEmail&quot;, &quot;bookingId&quot;],
+        &quot;generateMonthlyInvoicePDF&quot;: [&quot;memberBillingAddress&quot;, &quot;invoiceTotal&quot;],
+    }
+}
+</code></pre>
+<h2>What to implement</h2>
+<p>Edit <code>starter/architecture_metrics.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>efferent_coupling(deps, module)</code></td>
+<td><code>Ce</code> — number of distinct modules <code>module</code> depends on.</td>
+</tr>
+<tr>
+<td><code>afferent_coupling(deps, module)</code></td>
+<td><code>Ca</code> — number of other modules that list <code>module</code> as a dependency.</td>
+</tr>
+<tr>
+<td><code>instability(deps, module)</code></td>
+<td><code>Ce / (Ce + Ca)</code>. Raises <code>ValueError</code> if <code>Ce + Ca == 0</code>.</td>
+</tr>
+<tr>
+<td><code>instability_report(deps)</code></td>
+<td><code>{module: {"ce", "ca", "instability"}}</code> for every module, sorted by name in iteration (dict insertion order = sorted).</td>
+</tr>
+<tr>
+<td><code>dangling_dependencies(deps)</code></td>
+<td>Sorted list of module names that appear as a dependency <strong>target</strong> somewhere but have no entry of their own as a key in <code>deps</code>.</td>
+</tr>
+<tr>
+<td><code>shared_attribute_pairs(class_def)</code></td>
+<td>Number of unordered method pairs that share at least one attribute.</td>
+</tr>
+<tr>
+<td><code>disjoint_attribute_pairs(class_def)</code></td>
+<td>Number of unordered method pairs that share <strong>no</strong> attribute.</td>
+</tr>
+<tr>
+<td><code>lcom(class_def)</code></td>
+<td><code>max(0, disjoint_pairs - shared_pairs)</code>. <code>0</code> if the class has fewer than 2 methods.</td>
+</tr>
+<tr>
+<td><code>is_cohesive(class_def, threshold=0)</code></td>
+<td><code>True</code> if <code>lcom(class_def) &lt;= threshold</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-04/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/architecture_metrics.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): run <code>instability_report</code> on a 5+ module slice of your own Assignment 5 architecture and report which module came out most unstable, whether that surprised you, and why. AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>architecture_metrics.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/architecture_metrics.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Coupling &amp; Cohesion Analyzer.
+
+Module dependency graph: dict[str, list[str]], module name -&gt; modules it
+depends on (efferent edges). Ce(module) = len(set(deps[module])).
+Ca(module) = count of other modules whose dep list contains module.
+
+Class definition for cohesion: {"methods": {method_name: [attributes touched]}}.
+
+Implement every function below. Run:  pytest labs/lab-04/tests -v
+"""
+from __future__ import annotations
+from itertools import combinations
+
+
+def efferent_coupling(deps: dict, module: str) -&gt; int:
+    """Ce: number of DISTINCT modules `module` depends on."""
+    raise NotImplementedError
+
+
+def afferent_coupling(deps: dict, module: str) -&gt; int:
+    """Ca: number of other modules (name != module) whose dependency list
+    contains `module`. A module listing itself as its own dependency does
+    not count.
+    """
+    raise NotImplementedError
+
+
+def instability(deps: dict, module: str) -&gt; float:
+    """Ce / (Ce + Ca). Raise ValueError if Ce + Ca == 0."""
+    raise NotImplementedError
+
+
+def instability_report(deps: dict) -&gt; dict:
+    """{module: {"ce": int, "ca": int, "instability": float}} for every
+    module (key) in deps, in sorted-name order. If a module's Ce + Ca == 0,
+    its "instability" value should be None rather than raising.
+    """
+    raise NotImplementedError
+
+
+def dangling_dependencies(deps: dict) -&gt; list:
+    """Sorted list of names that appear as a dependency target somewhere in
+    deps.values() but are not themselves a key in deps.
+    """
+    raise NotImplementedError
+
+
+def shared_attribute_pairs(class_def: dict) -&gt; int:
+    """Number of unordered method-name pairs whose attribute sets intersect
+    (share at least one attribute).
+    """
+    raise NotImplementedError
+
+
+def disjoint_attribute_pairs(class_def: dict) -&gt; int:
+    """Number of unordered method-name pairs whose attribute sets do NOT
+    intersect (share zero attributes).
+    """
+    raise NotImplementedError
+
+
+def lcom(class_def: dict) -&gt; int:
+    """max(0, disjoint_pairs - shared_pairs). Return 0 if the class has
+    fewer than 2 methods (no pairs to compare).
+    """
+    raise NotImplementedError
+
+
+def is_cohesive(class_def: dict, threshold: int = 0) -&gt; bool:
+    """True if lcom(class_def) &lt;= threshold."""
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 13). The 13 tests, grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coupling</td>
+<td style="text-align: right;">2</td>
+<td><code>efferent_coupling</code>, <code>afferent_coupling</code> on a 5-module graph</td>
+</tr>
+<tr>
+<td>instability</td>
+<td style="text-align: right;">2</td>
+<td>matches the values worked out by hand on the same module table; isolated module raises</td>
+</tr>
+<tr>
+<td>instability report</td>
+<td style="text-align: right;">2</td>
+<td>per-module dict shape and values; <code>None</code> instability for an isolated module</td>
+</tr>
+<tr>
+<td>dangling dependencies</td>
+<td style="text-align: right;">2</td>
+<td>clean graph reports none; an unknown target is detected</td>
+</tr>
+<tr>
+<td>cohesion — pair counting</td>
+<td style="text-align: right;">2</td>
+<td>shared and disjoint pair counts on a mixed-responsibility class</td>
+</tr>
+<tr>
+<td>LCOM / cohesiveness</td>
+<td style="text-align: right;">3</td>
+<td>LCOM value matches the hand reasoning for the mixed-responsibility class; zero/one-method edge case; <code>is_cohesive</code> threshold check</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). Getting the four coupling/instability functions right earns almost half the autograder points before cohesion is attempted.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_attribute_pairs</code>/<code>disjoint_attribute_pairs</code> share one pair-iteration helper (not duplicated <code>combinations</code> loops with copy-pasted logic)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>instability_report</code> reuses <code>efferent_coupling</code>/<code>afferent_coupling</code> rather than recomputing inline</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs <code>instability_report</code> on a real 5+ module slice of their own Assignment 5 architecture</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Names the most-unstable module and gives a specific, plausible reason it makes sense (or is surprising)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li><code>afferent_coupling</code> counting a module that lists itself as a dependency of itself → autograder test fails (already counted); watch for a self-referential fixture tripping this up.</li>
+<li>Treating a module's dependency list as already deduplicated (not using a set) → wrong Ce on a graph with a repeated dependency entry.</li>
+<li>LCOM computed without clipping at 0 (returning a negative number for a highly cohesive class) → autograder test fails (already counted).</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-04/tests -v</code> runs the reference solution (13/13).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>architecture_metrics.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/architecture_metrics.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Coupling &amp; Cohesion Analyzer (reference solution)."""
+from __future__ import annotations
+from itertools import combinations
+
+
+def efferent_coupling(deps: dict, module: str) -&gt; int:
+    return len(set(deps.get(module, [])))
+
+
+def afferent_coupling(deps: dict, module: str) -&gt; int:
+    return sum(1 for name, targets in deps.items() if name != module and module in targets)
+
+
+def instability(deps: dict, module: str) -&gt; float:
+    ce = efferent_coupling(deps, module)
+    ca = afferent_coupling(deps, module)
+    if ce + ca == 0:
+        raise ValueError(f"instability is undefined for isolated module {module!r}")
+    return ce / (ce + ca)
+
+
+def instability_report(deps: dict) -&gt; dict:
+    report = {}
+    for module in sorted(deps):
+        ce = efferent_coupling(deps, module)
+        ca = afferent_coupling(deps, module)
+        report[module] = {
+            "ce": ce,
+            "ca": ca,
+            "instability": (ce / (ce + ca)) if (ce + ca) &gt; 0 else None,
+        }
+    return report
+
+
+def dangling_dependencies(deps: dict) -&gt; list:
+    targets = {t for targets in deps.values() for t in targets}
+    return sorted(targets - set(deps.keys()))
+
+
+def shared_attribute_pairs(class_def: dict) -&gt; int:
+    methods = class_def["methods"]
+    count = 0
+    for (m1, attrs1), (m2, attrs2) in combinations(methods.items(), 2):
+        if set(attrs1) &amp; set(attrs2):
+            count += 1
+    return count
+
+
+def disjoint_attribute_pairs(class_def: dict) -&gt; int:
+    methods = class_def["methods"]
+    count = 0
+    for (m1, attrs1), (m2, attrs2) in combinations(methods.items(), 2):
+        if not (set(attrs1) &amp; set(attrs2)):
+            count += 1
+    return count
+
+
+def lcom(class_def: dict) -&gt; int:
+    if len(class_def["methods"]) &lt; 2:
+        return 0
+    return max(0, disjoint_attribute_pairs(class_def) - shared_attribute_pairs(class_def))
+
+
+def is_cohesive(class_def: dict, threshold: int = 0) -&gt; bool:
+    return lcom(class_def) &lt;= threshold
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-04", "title": "Lab 04 \u2014 Coupling &amp; Cohesion Analyzer"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-08-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

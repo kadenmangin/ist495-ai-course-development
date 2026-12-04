@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IST 420 Course Hub</title>
+<meta name="description" content="Systems Analysis and Design: syllabus, weekly lectures, quizzes, assignments, labs and exams.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero{display:flex; flex-direction:column; gap:.9rem; padding:2.2rem 0 1.6rem; border-bottom:1px solid var(--line); margin-bottom:2rem}
+  .hero h1{font-size:2.3rem; margin:0}
+  .hero .dek{max-width:44rem; color:var(--ink-soft); font-size:1.05rem}
+  .hero .ctas{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.4rem}
+  .cta{text-decoration:none; font-weight:600; font-size:.92rem; padding:.55rem 1.1rem; border-radius:9px; border:1px solid var(--accent); color:var(--accent-ink); background:var(--accent)}
+  .cta.ghost{background:var(--surface); color:var(--ink); border-color:var(--line-strong)}
+  .weekgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem,1fr)); gap:.75rem}
+  .weekcard{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); padding:.85rem 1rem; display:flex; flex-direction:column; gap:.4rem}
+  .weekcard .wk{font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:.95rem; display:flex; align-items:baseline; gap:.4rem}
+  .weekcard .wk .n{color:var(--accent)}
+  .weekcard .topic{font-size:.84rem; color:var(--ink-soft); line-height:1.45}
+  .weekcard .links{display:flex; gap:.4rem; margin-top:.15rem; flex-wrap:wrap}
+  .weekcard .links a{font-size:.76rem; text-decoration:none; color:var(--accent); border:1px solid var(--line); border-radius:99px; padding:.15rem .55rem}
+  .weekcard .links a:hover{border-color:var(--accent)}
+  .weekcard.exam{background:var(--surface-2); border-style:dashed}
+  .stat{display:flex; flex-direction:column; gap:.15rem}
+  .stat b{font-family:"Fraunces",Georgia,serif; font-size:1.5rem}
+  .stat span{font-size:.8rem; color:var(--muted)}
+  .statrow{display:flex; gap:2rem; flex-wrap:wrap; margin:1.4rem 0 2rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="index.html">IST 420</a>
+<nav class="nav-links"><a href="syllabus.html">Syllabus</a><a href="lectures/week-01.html">Lectures</a><a href="quizzes/week-01-quiz.html">Quizzes</a><a href="assignments/assignment-01.html">Assignments</a><a href="labs/lab-00.html">Labs</a><a href="exams/midterm.html">Exams</a><a href="grades.html">Grades</a><a href="troubleshooting.html">Troubleshooting / Inbox</a></nav>
+<div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell">
+  <div class="hero">
+    <p class="eyebrow">Systems Analysis and Design &middot; An Object-Oriented Approach</p>
+    <h1>IST 420: Systems Analysis and Design</h1>
+    <p class="dek">A 15-week undergraduate course in object-oriented systems analysis and design. Every week has two lectures, each with a script for a one-hour narrated video, interactive diagrams, and a team activity, all taught against one running case: <em>Pulse Fitness</em>, a four-studio boutique fitness chain replacing a patchwork of tools with one booking and membership system.</p>
+    <div class="ctas">
+      <a class="cta" href="syllabus.html">Read the syllabus</a>
+      <a class="cta ghost" href="lectures/week-01.html">Start Week 1</a>
+      <a class="cta ghost" href="quizzes/week-01-quiz.html">Try a quiz</a>
+    </div>
+  </div>
+  <div class="statrow"><div class="stat"><b>29</b><span>narrated lectures</span></div><div class="stat"><b>15</b><span>weeks</span></div><div class="stat"><b>13</b><span>randomized quizzes</span></div><div class="stat"><b>6</b><span>assignments</span></div><div class="stat"><b>7</b><span>Python labs</span></div><div class="stat"><b>2</b><span>randomized exams</span></div></div>
+  <section class="section">
+    <h2>Schedule <span class="count">each week links to its lectures, quiz and deliverables</span></h2>
+    <div class="weekgrid"><div class="weekcard"><div class="wk"><span class="n">Wk 1</span> Foundations of technological and information systems</div><div class="links"><a href="lectures/week-01.html">Overview</a><a href="lectures/week-01-a.html">Lecture A</a><a href="lectures/week-01-b.html">Lecture B</a><a href="quizzes/week-01-quiz.html">Quiz</a><a href="labs/lab-00.html">Lab 00 due</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 2</span> Technology, society and organizational adoption</div><div class="links"><a href="lectures/week-02.html">Overview</a><a href="lectures/week-02-a.html">Lecture A</a><a href="lectures/week-02-b.html">Lecture B</a><a href="quizzes/week-02-quiz.html">Quiz</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 3</span> Planning the project and meeting the SDLC</div><div class="links"><a href="lectures/week-03.html">Overview</a><a href="lectures/week-03-a.html">Lecture A</a><a href="lectures/week-03-b.html">Lecture B</a><a href="quizzes/week-03-quiz.html">Quiz</a><a href="assignments/assignment-01.html">Assign. 1 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 4</span> Methodologies and requirements determination</div><div class="links"><a href="lectures/week-04.html">Overview</a><a href="lectures/week-04-a.html">Lecture A</a><a href="lectures/week-04-b.html">Lecture B</a><a href="quizzes/week-04-quiz.html">Quiz</a><a href="assignments/assignment-01.html">Assign. 1 due</a><a href="assignments/assignment-02.html">Assign. 2 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 5</span> Requirements follow-through and business modelling with UML</div><div class="links"><a href="lectures/week-05.html">Overview</a><a href="lectures/week-05-a.html">Lecture A</a><a href="lectures/week-05-b.html">Lecture B</a><a href="quizzes/week-05-quiz.html">Quiz</a><a href="labs/lab-01.html">Lab 01 assigned</a><a href="assignments/assignment-02.html">Assign. 2 due</a><a href="assignments/assignment-03.html">Assign. 3 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 6</span> Structural modelling: classes and class diagrams</div><div class="links"><a href="lectures/week-06.html">Overview</a><a href="lectures/week-06-a.html">Lecture A</a><a href="lectures/week-06-b.html">Lecture B</a><a href="quizzes/week-06-quiz.html">Quiz</a><a href="labs/lab-01.html">Lab 01 due</a><a href="labs/lab-02.html">Lab 02 assigned</a><a href="assignments/assignment-03.html">Assign. 3 due</a><a href="assignments/assignment-04.html">Assign. 4 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 7</span> Behavioral modelling: activities, interactions and state</div><div class="links"><a href="lectures/week-07.html">Overview</a><a href="lectures/week-07-a.html">Lecture A</a><a href="lectures/week-07-b.html">Lecture B</a><a href="quizzes/week-07-quiz.html">Quiz</a><a href="labs/lab-02.html">Lab 02 due</a><a href="labs/lab-03.html">Lab 03 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 8</span> Moving into design: verification, layers, coupling, cohesion and strategy</div><div class="links"><a href="lectures/week-08.html">Overview</a><a href="lectures/week-08-a.html">Lecture A</a><a href="lectures/week-08-b.html">Lecture B</a><a href="quizzes/week-08-quiz.html">Quiz</a><a href="labs/lab-03.html">Lab 03 due</a><a href="labs/lab-04.html">Lab 04 assigned</a><a href="assignments/assignment-04.html">Assign. 4 due</a></div></div><div class="weekcard exam"><div class="wk"><span class="n">Wk 9</span> Midterm review and midterm exam</div><div class="links"><a href="lectures/week-09.html">Overview</a><a href="lectures/week-09-a.html">Lecture A</a><a href="lectures/week-09-b.html">Exam session</a><a href="exams/midterm.html">Midterm</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 10</span> Class and method design</div><div class="links"><a href="lectures/week-10.html">Overview</a><a href="lectures/week-10-a.html">Lecture A</a><a href="lectures/week-10-b.html">Lecture B</a><a href="quizzes/week-10-quiz.html">Quiz</a><a href="labs/lab-04.html">Lab 04 due</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 11</span> Data management and data access layers</div><div class="links"><a href="lectures/week-11.html">Overview</a><a href="lectures/week-11-a.html">Lecture A</a><a href="lectures/week-11-b.html">Lecture B</a><a href="quizzes/week-11-quiz.html">Quiz</a><a href="labs/lab-05.html">Lab 05 assigned</a><a href="assignments/assignment-05.html">Assign. 5 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 12</span> Human-computer interaction layer design</div><div class="links"><a href="lectures/week-12.html">Overview</a><a href="lectures/week-12-a.html">Lecture A</a><a href="lectures/week-12-b.html">Lecture B</a><a href="quizzes/week-12-quiz.html">Quiz</a><a href="labs/lab-05.html">Lab 05 due</a><a href="labs/lab-06.html">Lab 06 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 13</span> Physical architecture layer design</div><div class="links"><a href="lectures/week-13.html">Overview</a><a href="lectures/week-13-a.html">Lecture A</a><a href="lectures/week-13-b.html">Lecture B</a><a href="quizzes/week-13-quiz.html">Quiz</a><a href="labs/lab-06.html">Lab 06 due</a><a href="assignments/assignment-06.html">Assign. 6 assigned</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 14</span> System construction and testing</div><div class="links"><a href="lectures/week-14.html">Overview</a><a href="lectures/week-14-a.html">Lecture A</a><a href="lectures/week-14-b.html">Lecture B</a><a href="quizzes/week-14-quiz.html">Quiz</a><a href="assignments/assignment-05.html">Assign. 5 due</a></div></div><div class="weekcard"><div class="wk"><span class="n">Wk 15</span> Installation, change and social informatics</div><div class="links"><a href="lectures/week-15.html">Overview</a><a href="lectures/week-15-a.html">Lecture A</a><a href="lectures/week-15-b.html">Lecture B</a></div></div><div class="weekcard exam"><div class="wk"><span class="n">Finals</span> Final exam</div><div class="links"><a href="exams/final.html">Final exam</a><a href="assignments/assignment-06.html">Assign. 6 due</a></div></div></div>
+  </section>
+</main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

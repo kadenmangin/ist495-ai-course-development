@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 4</title>
+<meta name="description" content="Assignment 4 for IST 420 Systems Analysis and Design, with rubric and solution key.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Assignment 4</span></p><h1>Assignment 4 — Class Diagram (Structural Model)</h1><p class="chip accent" style="display:inline-block;margin-bottom:1rem"><a href="case-pulse-fitness.html" style="text-decoration:none;color:inherit">📁 Pulse Fitness case packet</a></p><p><strong>IST 420: Systems Analysis and Design</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Points</strong></td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>~4.17% of course grade</td>
+</tr>
+<tr>
+<td><strong>Assigned</strong></td>
+<td>Week 6</td>
+</tr>
+<tr>
+<td><strong>Due</strong></td>
+<td>Start of Week 8, Lecture A (submit on Canvas)</td>
+</tr>
+<tr>
+<td><strong>Estimated effort</strong></td>
+<td>6–8 hours</td>
+</tr>
+<tr>
+<td><strong>Objectives assessed</strong></td>
+<td>CO‑5 (class diagrams / structural model)</td>
+</tr>
+<tr>
+<td><strong>Reading</strong></td>
+<td>DWT Ch. 6; Week 6 Lectures A and B; your Assignment 3 use-case descriptions</td>
+</tr>
+<tr>
+<td><strong>Submission</strong></td>
+<td>One PDF: the class diagram (draw.io/diagrams.net or any UML tool, or a clear table-based representation per the format note below) plus CRC cards.</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Open resources. Generative AI permitted with an AI‑use note. Individual work.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Format note</h2>
+<p>If you don't draw a visual diagram, a complete <strong>table-based representation</strong> is accepted: one table per class (name, attributes with types, operations) plus one <strong>associations table</strong> (class A, role, multiplicity A-side, multiplicity B-side, class B, relationship type: association/aggregation/composition/generalization). This must fully substitute for a drawn diagram — it will be graded identically.</p>
+<hr />
+<h2>Scenario</h2>
+<p>Derive the structural model for PBMS from your own Assignment 3 use-case descriptions (or this course's model descriptions, if you want a clean baseline — state which you used).</p>
+<hr />
+<h2>Part A — CRC Cards (20 points)</h2>
+<p><strong>A1 (20).</strong> Produce CRC cards (Class, Responsibilities, Collaborators) for <strong>5 classes</strong>, at least one of which must be a class you discovered yourself (not directly named in the case packet's starter list).</p>
+<h2>Part B — Class Diagram (55 points)</h2>
+<p><strong>B1 (15).</strong> At least <strong>8 classes</strong>, each with ≥3 attributes (with types) and ≥2 domain-meaningful operations.
+<strong>B2 (20).</strong> At least <strong>8 associations</strong>, each with <strong>correct multiplicity on both ends</strong>, consistent in both directions (no contradictions — Week 6 Lecture B's flagged defect).
+<strong>B3 (10).</strong> At least <strong>one aggregation or composition relationship</strong>, with a one-sentence justification of which you chose and why.
+<strong>B4 (10).</strong> At least <strong>one generalization</strong> relationship, with a one-sentence justification that it's a genuine is-a relationship, not superficial similarity.</p>
+<h2>Part C — Consistency Check (25 points)</h2>
+<p><strong>C1 (15).</strong> For <strong>3</strong> of your classes, show the specific use-case description (from Assignment 3) each class's attributes/operations were derived from.
+<strong>C2 (10).</strong> State one thing you found while building the class diagram that revealed a gap or inconsistency in your use-case model (a missing use case, a missing actor, a scoping problem) — and how you resolved it.</p>
+<hr />
+<h2>Deliverable checklist</h2>
+<ul>
+<li>[ ] 5 CRC cards, ≥1 self-discovered class</li>
+<li>[ ] ≥8 classes with attributes (typed) and domain operations</li>
+<li>[ ] ≥8 associations, consistent multiplicity both directions</li>
+<li>[ ] ≥1 aggregation/composition with justification</li>
+<li>[ ] ≥1 generalization with is-a justification</li>
+<li>[ ] Traceability for 3 classes back to use-case descriptions</li>
+<li>[ ] A found-and-fixed consistency gap</li>
+<li>[ ] AI-use note if applicable</li>
+</ul>
+<h2>Grading rubric (100 points)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Beginning</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 CRC cards</strong></td>
+<td>5 complete, ≥1 self-discovered, real responsibilities/collaborators</td>
+<td>4 complete</td>
+<td>2–3</td>
+<td>≤1</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>B1 Classes</strong></td>
+<td>≥8, each with ≥3 typed attributes, ≥2 domain operations</td>
+<td>6–7 or one underspecified</td>
+<td>4–5</td>
+<td>&lt;4</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>B2 Associations &amp; multiplicity</strong></td>
+<td>≥8, all correct and mutually consistent</td>
+<td>6–7, or 1 inconsistency</td>
+<td>4–5, or several inconsistencies</td>
+<td>&lt;4 or systematically backwards</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>B3 Aggregation/composition</strong></td>
+<td>Present, correctly justified</td>
+<td>Present, weak justification</td>
+<td>Present, mislabeled</td>
+<td>Missing</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>B4 Generalization</strong></td>
+<td>Present, genuine is-a justified</td>
+<td>Present, weak justification</td>
+<td>Present, superficial-similarity only</td>
+<td>Missing</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>C1 Traceability</strong></td>
+<td>3 correct, specific derivations shown</td>
+<td>2 correct</td>
+<td>1 correct</td>
+<td>None</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>C2 Consistency check</strong></td>
+<td>A real, specific gap found and resolved</td>
+<td>Vague gap</td>
+<td>Describes something other than a real gap</td>
+<td>Not attempted</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Professionalism</strong></td>
+<td>Clean, consistent notation, within length</td>
+<td>Minor issues</td>
+<td>Hard to read</td>
+<td>—</td>
+<td style="text-align: right;">−10 max penalty</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).</em></p>
+<h2>Academic integrity &amp; AI use</h2>
+<p>Individual work. AI may help format the diagram/tables; the class discovery, multiplicity, and relationship-type decisions must be yours and defensible. AI-use note required if used.</p><details class="solution"><summary>Solution &amp; grading key</summary><div class="solution-body"><p><strong>IST 420: Systems Analysis and Design</strong> · 100 points · Instructor / TA key</p>
+<p>This model diagram is the <strong>canonical reference</strong> reused by Lab 02 (Class Diagram Checker), Week 11 Lectures A and B (data layer design), and later assignments. Student diagrams will vary; grade the criteria below, not an exact match to this key.</p>
+<hr />
+<h2>A-grade exemplar (condensed)</h2>
+<h3>CRC cards (A1, 5 shown; PersonalTrainingSession is the self-discovered class)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Responsibilities</th>
+<th>Collaborators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking</td>
+<td>Know its status and member/session; confirm/waitlist/cancel/check in itself</td>
+<td>Member, ClassSession</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>Know its capacity and current booking count; check whether it has room</td>
+<td>Studio, Instructor, Booking</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>Know its condition status; transition to NeedsMaintenance</td>
+<td>Studio, MaintenanceRecord</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Know its tier and status; activate/freeze/cancel/renew itself</td>
+<td>Member</td>
+</tr>
+<tr>
+<td><strong>PersonalTrainingSession</strong> <em>(self-discovered)</em></td>
+<td>Know its scheduled time, the trainer and member involved; confirm/cancel itself</td>
+<td>Member, PersonalTrainer</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Discovered while deriving classes from the "Schedule a Personal Training Session" use case — there was no class yet to hold a PT session's own data, since it's not simply a ClassSession.)</em></p>
+<h3>Class diagram (table-based format; B1)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Key attributes (typed)</th>
+<th>Key operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td>memberId: String, name: String, email: String, joinDate: Date</td>
+<td>purchaseMembership(), freezeMembership()</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>membershipId: String, tier: String, status: String, startDate: Date, endDate: Date</td>
+<td>activate(), freeze(), cancel(), renew()</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>studioId: String, name: String, address: String</td>
+<td>addEquipment(), scheduleClass()</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>sessionId: String, topic: String, startTime: DateTime, capacity: Integer</td>
+<td>checkCapacity(), addBooking()</td>
+</tr>
+<tr>
+<td>Booking</td>
+<td>bookingId: String, status: String, createdAt: DateTime</td>
+<td>confirm(), waitlist(), cancel(), checkIn()</td>
+</tr>
+<tr>
+<td>StaffMember</td>
+<td>staffId: String, name: String, contactInfo: String, employmentType: String</td>
+<td>— (base class)</td>
+</tr>
+<tr>
+<td>Instructor</td>
+<td>certifications: String</td>
+<td>teachClass(), viewRoster()</td>
+</tr>
+<tr>
+<td>PersonalTrainer</td>
+<td>hourlyRate: Decimal</td>
+<td>bookSession()</td>
+</tr>
+<tr>
+<td>PersonalTrainingSession</td>
+<td>sessionId: String, scheduledTime: DateTime, status: String</td>
+<td>confirm(), cancel()</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>equipmentId: String, name: String, status: String, purchaseDate: Date</td>
+<td>markNeedsMaintenance(), markInService()</td>
+</tr>
+<tr>
+<td>MaintenanceRecord</td>
+<td>recordId: String, description: String, reportedAt: DateTime, resolvedAt: DateTime</td>
+<td>— (append-only)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(11 classes shown, ≥8 required.)</p>
+<h3>Associations (B2)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class A</th>
+<th style="text-align: right;">Mult. A</th>
+<th style="text-align: right;">Mult. B</th>
+<th>Class B</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Membership</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Booking</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Booking</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>ClassSession</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Instructor</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>ClassSession</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Equipment</td>
+<td><strong>Aggregation</strong></td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>MaintenanceRecord</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>PersonalTrainingSession</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>PersonalTrainer</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>PersonalTrainingSession</td>
+<td>Association</td>
+</tr>
+</tbody>
+</table></div>
+<p>(9 associations shown, ≥8 required; every multiplicity reads consistently from both ends — e.g., "one ClassSession has 0..* Bookings; one Booking belongs to exactly one ClassSession.")</p>
+<h3>Aggregation/composition (B3)</h3>
+<p><code>Studio "1" —— "0..*" Equipment</code> is modeled as <strong>aggregation</strong>: equipment is administratively tied to a studio but could conceivably be reassigned between studios or sold independently — the equipment's own record doesn't have to disappear if the studio's association ends, so ownership is weak rather than the studio's whole reason for existing.</p>
+<h3>Generalization (B4)</h3>
+<p><code>Instructor</code> and <code>PersonalTrainer</code> generalize from <code>StaffMember</code>: both are genuinely "a kind of" staff member (share name, contact info, employment type) while each adds role-specific attributes/operations (Instructor: certifications, teachClass(); PersonalTrainer: hourlyRate, bookSession()) — a real is-a relationship, not two classes that merely share an attribute name.</p>
+<h3>Traceability (C1, model)</h3>
+<ul>
+<li><code>Booking</code>'s status attribute and confirm/waitlist/cancel/checkIn operations trace directly to UC-01 (Book a Class) and UC-02 (Join Waitlist)'s main and alternate flows.</li>
+<li><code>Equipment</code>'s status attribute and markNeedsMaintenance() trace to UC-09 (Log an Equipment Issue).</li>
+<li><code>PersonalTrainingSession</code> traces to the "Schedule a Personal Training Session" use case, which had no home in the original class list.</li>
+</ul>
+<h3>Consistency check (C2, model)</h3>
+<p>"Building the class diagram, I realized my use-case model never actually specified who could <em>view</em> the utilization report — 'Generate Utilization Report' only said the system produces it, not who's authorized to see it. I went back and added Studio Manager as a primary actor on that use case, since the class diagram's ReportingService needed a caller."</p>
+<hr />
+<h2>Per-criterion grading guidance</h2>
+<ul>
+<li><strong>A1 (20):</strong> 4 per card; the self-discovered class must genuinely not have been a named starter class (Member, Membership, Studio, ClassSession, Booking, Instructor, Equipment, MaintenanceRecord); PersonalTrainingSession, NotificationPreference, or similar count; a renamed starter class does not.</li>
+<li><strong>B1 (15):</strong> −2 per class below 8; −1 per missing type on an attribute; operations should be domain-level, not getters/setters.</li>
+<li><strong>B2 (20):</strong> −2 per association below 8; <strong>any contradictory multiplicity pair (Week 6 Lecture B's flagged defect) is an automatic −5</strong> regardless of count, since it signals the diagram doesn't actually agree with itself.</li>
+<li><strong>B3 (10):</strong> the aggregation/composition choice needs a lifecycle-dependency justification, not just "they're related."</li>
+<li><strong>B4 (10):</strong> the generalization needs an explicit is-a justification; "they have a similar attribute" alone earns partial credit only (the Week 6 Lecture B misuse warning).</li>
+<li><strong>C1 (15):</strong> 5 per class; the derivation must point to a specific use-case detail (an attribute or operation ← a specific flow step), not a vague "this class is needed."</li>
+<li><strong>C2 (10):</strong> must be a real, specific gap (a missing actor, a missing use case, a scoping fix), not a restatement of something already fixed in Assignment 3.</li>
+<li><strong>Professionalism (−10 max):</strong> inconsistent table formatting, missing AI-use note.</li>
+</ul>
+<h3>Score bands</h3>
+<ul>
+<li><strong>90–100:</strong> ≥8 well-typed classes; ≥8 mutually consistent associations; aggregation/composition and generalization both present and well-justified; real traceability and a genuine found-gap.</li>
+<li><strong>75–89:</strong> solid but one relationship type's justification is weak, or one traceability item is vague.</li>
+<li><strong>60–74:</strong> a multiplicity contradiction present, or fewer than 8 classes/associations.</li>
+<li><strong>&lt;60:</strong> generalization used for superficial similarity; multiplicities systematically backwards.</li>
+</ul></div></details><h2>Score this rubric</h2><p>Self-assess your draft against each criterion below before you submit. This maps your picks to an estimated score using a fixed convention — see the note inside the tool.</p><div id="rubricroot"></div><script>window.RUBRIC = {"id": "assignment-04", "totalPoints": 100, "scale": [{"key": "exemplary", "label": "Exemplary", "fraction": 1.0}, {"key": "proficient", "label": "Proficient", "fraction": 0.85}, {"key": "developing", "label": "Developing", "fraction": 0.6}, {"key": "beginning", "label": "Beginning", "fraction": 0.25}], "penaltyScale": [{"key": "exemplary", "label": "No issue", "fraction": 0.0}, {"key": "proficient", "label": "Minor", "fraction": 0.3}, {"key": "developing", "label": "Moderate", "fraction": 0.6}, {"key": "beginning", "label": "Major", "fraction": 1.0}], "criteria": [{"id": "c1", "name": "A1 CRC cards", "points": 20, "penalty": false, "levels": {"exemplary": "5 complete, ≥1 self-discovered, real responsibilities/collaborators", "proficient": "4 complete", "developing": "2–3", "beginning": "≤1"}}, {"id": "c2", "name": "B1 Classes", "points": 15, "penalty": false, "levels": {"exemplary": "≥8, each with ≥3 typed attributes, ≥2 domain operations", "proficient": "6–7 or one underspecified", "developing": "4–5", "beginning": "<4"}}, {"id": "c3", "name": "B2 Associations & multiplicity", "points": 20, "penalty": false, "levels": {"exemplary": "≥8, all correct and mutually consistent", "proficient": "6–7, or 1 inconsistency", "developing": "4–5, or several inconsistencies", "beginning": "<4 or systematically backwards"}}, {"id": "c4", "name": "B3 Aggregation/composition", "points": 10, "penalty": false, "levels": {"exemplary": "Present, correctly justified", "proficient": "Present, weak justification", "developing": "Present, mislabeled", "beginning": "Missing"}}, {"id": "c5", "name": "B4 Generalization", "points": 10, "penalty": false, "levels": {"exemplary": "Present, genuine is-a justified", "proficient": "Present, weak justification", "developing": "Present, superficial-similarity only", "beginning": "Missing"}}, {"id": "c6", "name": "C1 Traceability", "points": 15, "penalty": false, "levels": {"exemplary": "3 correct, specific derivations shown", "proficient": "2 correct", "developing": "1 correct", "beginning": "None"}}, {"id": "c7", "name": "C2 Consistency check", "points": 10, "penalty": false, "levels": {"exemplary": "A real, specific gap found and resolved", "proficient": "Vague gap", "developing": "Describes something other than a real gap", "beginning": "Not attempted"}}, {"id": "c8", "name": "Professionalism", "points": 10, "penalty": true, "levels": {"exemplary": "Clean, consistent notation, within length", "proficient": "Minor issues", "developing": "Hard to read", "beginning": "—"}}]};</script><script src="../assets/grades-core.js"></script><script src="../assets/rubric-scorer.js"></script><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "assignment-04", "title": "Assignment 4"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../labs/lab-02.html" rel="next">Next: Lab 02<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

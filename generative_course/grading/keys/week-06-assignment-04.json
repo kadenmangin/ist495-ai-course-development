@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-04",
+ "title": "Class Diagram (Structural Model)",
+ "week": 6,
+ "due": 8,
+ "points": 100,
+ "source": "course/assignments/assignment-04.md",
+ "solution_file": "course/assignments/assignment-04-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: CRC Cards",
+   "prompt": "## Part A — CRC Cards (20 points)\n\n**A1 (20).** Produce CRC cards (Class, Responsibilities, Collaborators) for **5 classes**, at least one of which must be a class you discovered yourself (not directly named in the case packet's starter list).",
+   "points": 20,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 CRC cards",
+     "points": 20,
+     "penalty": false,
+     "full_credit": "5 complete, ≥1 self-discovered, real responsibilities/collaborators",
+     "levels": {
+      "exemplary": "5 complete, ≥1 self-discovered, real responsibilities/collaborators",
+      "proficient": "4 complete",
+      "developing": "2–3",
+      "beginning": "≤1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Class Diagram",
+   "prompt": "## Part B — Class Diagram (55 points)\n\n**B1 (15).** At least **8 classes**, each with ≥3 attributes (with types) and ≥2 domain-meaningful operations.\n**B2 (20).** At least **8 associations**, each with **correct multiplicity on both ends**, consistent in both directions (no contradictions — Week 6 Lecture B's flagged defect).\n**B3 (10).** At least **one aggregation or composition relationship**, with a one-sentence justification of which you chose and why.\n**B4 (10).** At least **one generalization** relationship, with a one-sentence justification that it's a genuine is-a relationship, not superficial similarity.",
+   "points": 55,
+   "criteria": [
+    {
+     "id": "B1",
+     "name": "B1 Classes",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "≥8, each with ≥3 typed attributes, ≥2 domain operations",
+     "levels": {
+      "exemplary": "≥8, each with ≥3 typed attributes, ≥2 domain operations",
+      "proficient": "6–7 or one underspecified",
+      "developing": "4–5",
+      "beginning": "<4"
+     }
+    },
+    {
+     "id": "B2",
+     "name": "B2 Associations & multiplicity",
+     "points": 20,
+     "penalty": false,
+     "full_credit": "≥8, all correct and mutually consistent",
+     "levels": {
+      "exemplary": "≥8, all correct and mutually consistent",
+      "proficient": "6–7, or 1 inconsistency",
+      "developing": "4–5, or several inconsistencies",
+      "beginning": "<4 or systematically backwards"
+     }
+    },
+    {
+     "id": "B3",
+     "name": "B3 Aggregation/composition",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Present, correctly justified",
+     "levels": {
+      "exemplary": "Present, correctly justified",
+      "proficient": "Present, weak justification",
+      "developing": "Present, mislabeled",
+      "beginning": "Missing"
+     }
+    },
+    {
+     "id": "B4",
+     "name": "B4 Generalization",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Present, genuine is-a justified",
+     "levels": {
+      "exemplary": "Present, genuine is-a justified",
+      "proficient": "Present, weak justification",
+      "developing": "Present, superficial-similarity only",
+      "beginning": "Missing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-c",
+   "title": "Part C: Consistency Check",
+   "prompt": "## Part C — Consistency Check (25 points)\n\n**C1 (15).** For **3** of your classes, show the specific use-case description (from Assignment 3) each class's attributes/operations were derived from.\n**C2 (10).** State one thing you found while building the class diagram that revealed a gap or inconsistency in your use-case model (a missing use case, a missing actor, a scoping problem) — and how you resolved it.",
+   "points": 25,
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "C1 Traceability",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "3 correct, specific derivations shown",
+     "levels": {
+      "exemplary": "3 correct, specific derivations shown",
+      "proficient": "2 correct",
+      "developing": "1 correct",
+      "beginning": "None"
+     }
+    },
+    {
+     "id": "C2",
+     "name": "C2 Consistency check",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "A real, specific gap found and resolved",
+     "levels": {
+      "exemplary": "A real, specific gap found and resolved",
+      "proficient": "Vague gap",
+      "developing": "Describes something other than a real gap",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Clean, consistent notation, within length",
+     "levels": {
+      "exemplary": "Clean, consistent notation, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to read",
+      "beginning": "—"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 20,
+  "B": 55,
+  "C": 25
+ },
+ "id": "week-06-assignment-04"
+}

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 Lecture B: Data access layer: separation of concerns, mapping, ORM and CRUD</title>
+<meta name="description" content="Lecture B of week 11 of IST 420: Data access layer: separation of concerns, mapping, ORM and CRUD.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-11.html">Lectures</a> / <span>Week 11 Lecture B</span></p><h1 class="lec-title">Week 11 · Lecture B: Data access layer: separation of concerns, mapping, ORM and CRUD</h1><div class="lec-meta"><span class="badge">~54 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 54:19 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-11/week-11-b-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:34</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-2.mp4"><span class="t">Part 2</span><span class="d">8:47</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-3.mp4"><span class="t">Part 3</span><span class="d">8:02</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-4.mp4"><span class="t">Part 4</span><span class="d">9:39</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-5.mp4"><span class="t">Part 5</span><span class="d">10:13</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-11/week-11-b-part-6.mp4"><span class="t">Data Access Layer Walkthrough</span><span class="d">9:04</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Last lecture you chose how the Pulse Booking and Membership System (PBMS) stores its data. This lecture covers the other two steps of the data management layer: mapping the problem domain classes onto that storage, and designing the data access classes that do the reading and writing. The organizing idea is separation of concerns: the business rules of Pulse should not know whether a booking lives in a SQLite file, a cloud database or a spreadsheet. We define the data access layer (DAL) and its five jobs, then separate entities, which carry business meaning, from data transfer objects (DTOs), which carry data across a boundary. Next we compare writing Structured Query Language (SQL) by hand with using an object-relational mapper (ORM), and we turn the Pulse class diagram into tables, including one-to-many links, junction tables, generalization and cascading deletes. We finish with connection management, transactions, and the four create, read, update and delete (CRUD) operations as SQL, including the parameterized query that prevents SQL injection. Everything here feeds Lab 05, where you build a small DAL over SQLite, and Part C of Assignment 5, where you derive a schema from your own class diagram.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>Storage is the part of a system that outlives everything else. Screens get redesigned, frameworks get replaced, but the members, bookings and history stay, so the way code reaches them decides how painful every later change is. An analyst who understands the DAL can say where a rule belongs (in the domain or at the storage boundary), can read a class diagram and predict the tables and foreign keys it needs, and can spot the two failures that cause most real damage: SQL assembled from user input, and a unit of work that stops halfway. At Pulse the stakes are concrete. The case packet requires that the data model add a fifth studio, Northside, without a redesign and that no active booking be lost during conversion, and its booking complaints include classes that silently overfill. Each of those lands on the DAL.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Explain separation of concerns and list the five responsibilities of a data access layer, using Pulse Fitness examples of what belongs in the domain and what belongs at the storage boundary. <span class="co-tag">CO-9</span></li>
+<li>Distinguish an entity, a data transfer object and a table row, and design a persistence class for a problem domain class. <span class="co-tag">CO-9</span></li>
+<li>Derive tables from a class diagram: classes, attributes, one-to-many foreign keys, junction tables, the three generalization strategies, and cascade or restrict rules for composition and aggregation. <span class="co-tag">CO-5</span></li>
+<li>Compare plain SQL with an ORM for a given team and feature, naming the impedance mismatch and the N+1 query problem. <span class="co-tag">CO-9</span></li>
+<li>Translate CRUD operations into parameterized SQL, explain how injection works, and place connection and transaction handling in the right layer. <span class="co-tag">CO-8</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Separation of concerns</dt><dd>Dividing a program so that each part deals with one concern and has one main reason to change, such as business rules in one place and storage mechanics in another.</dd></div><div class="termcard"><dt>Data access layer (DAL)</dt><dd>The part of the system that connects to storage, builds and runs commands, maps stored data to application objects and back, handles data errors and supports transactions.</dd></div><div class="termcard"><dt>Data access and manipulation (DAM) class</dt><dd>A class in the data management layer that moves the objects of one problem domain class between memory and storage.</dd></div><div class="termcard"><dt>Entity</dt><dd>An object that has an identity and a lifecycle in the business domain and is saved and reloaded, such as one Booking with its own id and status.</dd></div><div class="termcard"><dt>Data transfer object (DTO)</dt><dd>A plain object that carries data across a boundary, shaped for its consumer and holding no business behavior.</dd></div><div class="termcard"><dt>Object-relational mapping (ORM)</dt><dd>Software that maps classes to tables and generates the SQL to save and load objects, so code works with objects instead of statements.</dd></div><div class="termcard"><dt>Impedance mismatch</dt><dd>The friction between the object model (inheritance, references, behavior) and the table model (rows, keys, joins) when objects are stored in a relational database.</dd></div><div class="termcard"><dt>Connection pool</dt><dd>A set of open database connections that code borrows and returns, so each request avoids the cost of opening a new one.</dd></div><div class="termcard"><dt>Transaction</dt><dd>A group of database operations treated as one all-or-nothing unit of work.</dd></div><div class="termcard"><dt>CRUD</dt><dd>The four basic data operations, create, read, update and delete, which map to the SQL statements INSERT, SELECT, UPDATE and DELETE.</dd></div><div class="termcard"><dt>Parameterized query</dt><dd>A SQL statement written with placeholders, with the values sent separately so the database never parses them as SQL.</dd></div><div class="termcard"><dt>SQL injection</dt><dd>An attack or accident in which user-supplied text is parsed as part of a SQL statement and changes what the statement does.</dd></div></dl></section>
+<section class="lsec" id="separation-of-concerns-and-the-data-access-layer"><h2>Separation of concerns and the data access layer</h2><h3 id="one-reason-to-change">One reason to change</h3>
+<p>A good module has one main reason to change. The rule that a Basic member may book only off-peak classes is a business concern: it changes when Pulse changes its pricing. The fact that bookings are stored in a table named <code>bookings</code> is a storage concern: it changes when Pulse changes its database or adds a studio. If the same method contains both, a change to either forces someone to read and retest both. Separation of concerns is the habit of putting each concern in its own place so that changing one does not disturb the other.</p>
+<p>The Week 8 layered design already drew the line. The problem domain layer holds the classes that model Pulse: Member, Booking, ClassSession and the rest. The data management layer holds what is needed to keep them. The domain should be able to say "save this booking" and "find this member" without a single word of SQL. When that holds, the storage can change from a file to a database, or from one product to another, and the domain classes and their tests do not move.</p>
+<h3 id="the-five-jobs-of-a-data-access-layer">The five jobs of a data access layer</h3>
+<p>The <strong>data access layer</strong> is the code in the data management layer that stands between the domain and the storage. It has five responsibilities.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What it means</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connect and manage connections</td>
+<td>Open, reuse and close the link to the storage system</td>
+<td>Borrow a connection from a pool for each check-in request and give it back</td>
+</tr>
+<tr>
+<td>Build and run commands</td>
+<td>Generate SQL or another storage command and execute it</td>
+<td><code>SELECT</code> the bookings for member 12, ordered by id</td>
+</tr>
+<tr>
+<td>Map data to objects and back</td>
+<td>Turn rows into objects on the way in and objects into column values on the way out</td>
+<td>Build a Booking object from a bookings row; write a Booking's status into the status column</td>
+</tr>
+<tr>
+<td>Handle errors and exceptions</td>
+<td>Catch low-level failures and report them in terms the rest of the program understands</td>
+<td>Turn a duplicate-email database error into "that email is already registered"</td>
+</tr>
+<tr>
+<td>Support transactions</td>
+<td>Group several operations so they all succeed or all fail</td>
+<td>Cancel a booking and promote the next waitlisted member as one unit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice what is absent: nothing in the list decides whether a Premium member may book a Tuesday class. The DAL moves data faithfully; the domain decides what the data means.</p>
+<figure class="diagram" id="fig-w11b-request-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" role="img" aria-label="A request travels from the screen to the domain layer to the data access layer to the database with a request data transfer object, a Booking entity and SQL with parameters, and the answer returns as rows, an entity and a summary data transfer object. Below are the five jobs of the data access layer and a BookingStore interface owned by the domain and implemented by BookingDal"><title>A request flowing from the screen to the database and back</title><desc>Four boxes in a row: the screen, the domain layer, the data access layer and the database. Solid arrows to the right carry the request: a booking request data transfer object from the screen to the domain, a Booking entity from the domain to the data access layer, and SQL with parameters from the data access layer to the database. Dashed arrows to the left carry the answer: rows, a Booking entity, and a booking summary data transfer object. Under the data access layer a strip lists its five jobs: connect, run SQL, map rows to objects, handle errors, and support transactions. A realization arrow shows BookingDal implementing a BookingStore interface owned by the domain.</desc><defs><marker id="w11b-request-flow-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker><marker id="w11b-request-flow-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><rect class="dg-box" x="4" y="12" width="164" height="76" rx="6"/><text class="dg-text" x="86" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;">Screen</text><text class="dg-muted" x="86" y="62" text-anchor="middle" style="font-size:12px;">member taps Book</text><rect class="dg-box" x="200" y="12" width="164" height="76" rx="6"/><text class="dg-text" x="282" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;">Domain layer</text><text class="dg-muted" x="282" y="62" text-anchor="middle" style="font-size:12px;">BookingService, Booking</text><rect class="dg-accent" x="396" y="12" width="164" height="76" rx="6"/><text class="dg-text" x="478" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;">Data access layer</text><text class="dg-muted" x="478" y="62" text-anchor="middle" style="font-size:12px;">BookingDal</text><rect class="dg-box" x="592" y="12" width="164" height="76" rx="6"/><text class="dg-text" x="674" y="40" text-anchor="middle" style="font-size:14px;font-weight:700;">Database</text><text class="dg-muted" x="674" y="62" text-anchor="middle" style="font-size:12px;">members, bookings</text><path class="dg-line" d="M168.0 38.0 L200.0 38.0" marker-end="url(#w11b-request-flow-m-open)"/><path class="dg-dash" d="M200.0 66.0 L168.0 66.0" marker-end="url(#w11b-request-flow-m-open)"/><text class="dg-text" x="184.0" y="30" text-anchor="middle" style="font-size:12px;font-weight:700;">1</text><path class="dg-line" d="M364.0 38.0 L396.0 38.0" marker-end="url(#w11b-request-flow-m-open)"/><path class="dg-dash" d="M396.0 66.0 L364.0 66.0" marker-end="url(#w11b-request-flow-m-open)"/><text class="dg-text" x="380.0" y="30" text-anchor="middle" style="font-size:12px;font-weight:700;">2</text><path class="dg-line" d="M560.0 38.0 L592.0 38.0" marker-end="url(#w11b-request-flow-m-open)"/><path class="dg-dash" d="M592.0 66.0 L560.0 66.0" marker-end="url(#w11b-request-flow-m-open)"/><text class="dg-text" x="576.0" y="30" text-anchor="middle" style="font-size:12px;font-weight:700;">3</text><text class="dg-text" x="8" y="122" text-anchor="start" style="font-size:12px;font-weight:700;">Request (solid):</text><text class="dg-muted" x="130" y="122" text-anchor="start" style="font-size:12px;">1  BookingRequest, a DTO from the screen</text><text class="dg-muted" x="130" y="140" text-anchor="start" style="font-size:12px;">2  Booking, an entity the domain rules have checked</text><text class="dg-muted" x="130" y="158" text-anchor="start" style="font-size:12px;">3  INSERT with ? placeholders, plus the values</text><text class="dg-text" x="455" y="122" text-anchor="start" style="font-size:12px;font-weight:700;">Answer (dashed):</text><text class="dg-muted" x="570" y="122" text-anchor="start" style="font-size:12px;">rows from the database</text><text class="dg-muted" x="570" y="140" text-anchor="start" style="font-size:12px;">Booking rebuilt from a row</text><text class="dg-muted" x="570" y="158" text-anchor="start" style="font-size:12px;">BookingSummary DTO to screen</text><line class="dg-dash" x1="8" y1="176" x2="752" y2="176"/><text class="dg-text" x="8" y="198" text-anchor="start" style="font-size:13px;font-weight:700;">The data access layer's five jobs</text><rect class="dg-box" x="8" y="210" width="140" height="52" rx="4"/><text class="dg-text" x="78.0" y="232" text-anchor="middle" style="font-size:12px;">Connect and</text><text class="dg-text" x="78.0" y="250" text-anchor="middle" style="font-size:12px;">manage connections</text><rect class="dg-box" x="159" y="210" width="140" height="52" rx="4"/><text class="dg-text" x="229.0" y="232" text-anchor="middle" style="font-size:12px;">Build and run</text><text class="dg-text" x="229.0" y="250" text-anchor="middle" style="font-size:12px;">SQL commands</text><rect class="dg-box" x="310" y="210" width="140" height="52" rx="4"/><text class="dg-text" x="380.0" y="232" text-anchor="middle" style="font-size:12px;">Map rows to objects</text><text class="dg-text" x="380.0" y="250" text-anchor="middle" style="font-size:12px;">and back</text><rect class="dg-box" x="461" y="210" width="140" height="52" rx="4"/><text class="dg-text" x="531.0" y="232" text-anchor="middle" style="font-size:12px;">Handle errors</text><text class="dg-text" x="531.0" y="250" text-anchor="middle" style="font-size:12px;">and exceptions</text><rect class="dg-box" x="612" y="210" width="140" height="52" rx="4"/><text class="dg-text" x="682.0" y="232" text-anchor="middle" style="font-size:12px;">Support</text><text class="dg-text" x="682.0" y="250" text-anchor="middle" style="font-size:12px;">transactions</text><line class="dg-dash" x1="8" y1="282" x2="752" y2="282"/><text class="dg-text" x="8" y="304" text-anchor="start" style="font-size:13px;font-weight:700;">Keeping the domain independent of storage</text><rect class="dg-box" x="196" y="318" width="180" height="40" rx="4"/><text class="dg-muted" x="286" y="335" text-anchor="middle" style="font-size:11px;">«interface»</text><text class="dg-text" x="286" y="351" text-anchor="middle" style="font-size:13px;font-weight:700;">BookingStore</text><rect class="dg-accent" x="384" y="318" width="180" height="40" rx="4"/><text class="dg-text" x="474" y="343" text-anchor="middle" style="font-size:13px;font-weight:700;">BookingDal</text><path class="dg-dash" d="M384.0 338.0 L376.0 338.0" marker-end="url(#w11b-request-flow-m-tri)"/><text class="dg-muted" x="580" y="330" text-anchor="start" style="font-size:12px;">The domain owns the interface.</text><text class="dg-muted" x="580" y="348" text-anchor="start" style="font-size:12px;">The DAL implements it.</text></svg><figcaption>One booking request through the layers. The request moves right in a different form at each boundary and the answer moves back. The domain owns the BookingStore interface, so the source-code dependency points at the domain even though the call goes toward the database.</figcaption></figure>
+<h3 id="which-rules-live-where">Which rules live where</h3>
+<p>Not every rule belongs in the domain. Separate two kinds. A <strong>business policy rule</strong> says what Pulse wants: a booking is Confirmed when seats remain and Waitlisted when the class is full; Elite members get priority on the waitlist. Those belong in the domain, where they can be read, tested and changed without touching storage. A <strong>data integrity rule</strong> says what stored data must always satisfy: a booking must point at a member who exists, an email must be unique, a status must be one of the seven Booking states. Those belong at the storage boundary, in the schema and in the DAL, because every caller, including tomorrow's report script, must obey them.</p>
+<p>Lab 05 sits on the line. Its README says the DAL enforces rules the schema cannot, such as refusing to delete a member who still has bookings. The lab is small enough to have no separate domain layer, so its DAL plays both roles. In a larger system the domain's membership logic would decide whether a member may be removed, and the DAL would still refuse any delete that leaves bookings pointing at nothing. When you are unsure which side a rule is on, ask whether it would still be true if Pulse changed its pricing tomorrow. If yes, it is integrity. If no, it is policy.</p></section>
+<section class="lsec" id="entity-models-dtos-and-persistence-classes"><h2>Entity models, DTOs and persistence classes</h2><h3 id="one-persistence-class-per-problem-domain-class">One persistence class per problem domain class</h3>
+<p>The mapping step has a simple starting rule: each concrete problem domain class gets a corresponding persistence class, called a data access and manipulation (DAM) class, that moves its objects between memory and storage. Booking gets <code>BookingDal</code>, Member gets <code>MemberDal</code>, and so on. The domain class knows its attributes and its behavior (<code>confirm()</code>, <code>cancel()</code>). The DAM class knows how to find one, save one and list some. Because the domain class never mentions the storage, it can be reused with a different DAM class, and because the DAM class talks only to the storage and the domain object's public face, it is replaceable too.</p>
+<p>A sketch shows the shape. It is illustrative, not the lab's required signature.</p>
+<pre><code class="language-python"># Illustrative sketch: the face a domain service sees. No SQL appears here.
+class BookingStore:                      # the domain owns this interface
+    def get(self, booking_id): ...       # returns a Booking or None
+    def add(self, booking): ...          # saves a new Booking, returns its id
+    def list_for_member(self, member_id): ...
+    def save_status(self, booking_id, status): ...
+</code></pre>
+<p><code>BookingDal</code> implements these methods with SQL. A <code>FakeBookingStore</code> that keeps bookings in a list implements them with no database at all, which is how domain rules get unit-tested in milliseconds. That second implementation exists only because the first one was kept behind an interface.</p>
+<h3 id="entities">Entities</h3>
+<p>An <strong>entity</strong> is an object with an identity that persists through changes. Booking number 4172 is still booking 4172 after its status moves from Requested to Confirmed to Completed. Two Booking objects with the same id describe the same booking, whatever their other values. Entities are what the domain reasons about, and they carry behavior: the Booking entity is where the rule "Requested becomes Confirmed or Waitlisted on <code>capacityChecked</code>" lives. The set of entity classes, with their relationships, is the <strong>entity model</strong>. For Pulse it is the problem domain part of the class diagram you built for Assignment 4.</p>
+<p>The identity is what the primary key stores. This is the first place the object world and the table world meet: an object's identity is its place in memory, a row's identity is its key value, and the mapping has to carry the key in both directions.</p>
+<h3 id="data-transfer-objects">Data transfer objects</h3>
+<p>A <strong>data transfer object</strong> (DTO) is a plain bundle of data created to cross a boundary. It has fields and no business behavior. DTOs exist for four reasons.</p>
+<ol>
+<li><strong>The consumer's view is not the entity's shape.</strong> The "My bookings" screen needs the class title, studio name, start time and status. Those live in three tables and in three entities. A <code>BookingSummaryDto</code> flattens them into exactly what the screen needs.</li>
+<li><strong>Entities hold more than the outside should see.</strong> A class roster for an instructor should show first names and check-in status, not every member's email. A DTO carries only what is allowed to leave.</li>
+<li><strong>A DTO is a stable contract.</strong> If a column is renamed, the DAL and the mapper change and the screen does not.</li>
+<li><strong>Fewer, fatter requests are cheaper.</strong> One DTO assembled with one query beats a screen that walks entity relationships and triggers a query at each step.</li>
+</ol>
+<p>Requests flow the other way too. A <code>BookingRequest</code> DTO holding a member id and a session id arrives from the screen, the domain validates it, and the domain builds or loads an entity from it. Never let raw request data write straight to a table.</p>
+<pre><code class="language-python"># Illustrative sketch: a DTO is data only.
+from dataclasses import dataclass
+
+@dataclass
+class BookingSummaryDto:
+    booking_id: int
+    class_title: str
+    studio_name: str
+    starts_at: str      # ISO date and time text
+    status: str         # one of the seven Booking states
+</code></pre>
+<p>The table below keeps the three things apart. Mixing them up is the most common source of muddled layers.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Entity</th>
+<th>DTO</th>
+<th>Table row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lives in</td>
+<td>The domain layer</td>
+<td>Boundaries (screen, interface, report)</td>
+<td>The database</td>
+</tr>
+<tr>
+<td>Has behavior</td>
+<td>Yes (<code>confirm()</code>, <code>cancel()</code>)</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shaped by</td>
+<td>The business model</td>
+<td>What the consumer needs</td>
+<td>The schema and normalization</td>
+</tr>
+<tr>
+<td>Pulse example</td>
+<td>Booking with status rules</td>
+<td>BookingSummaryDto for the app screen</td>
+<td>One row of <code>bookings</code></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="sql-orm-and-the-impedance-mismatch"><h2>SQL, ORM and the impedance mismatch</h2><h3 id="three-ways-to-write-the-dal">Three ways to write the DAL</h3>
+<p><strong>Plain SQL through a driver.</strong> Your code holds the SQL text, sends it through the database driver (in Python, <code>sqlite3</code>), and builds objects from the returned rows by hand. You see every statement, you control every join, and you write a lot of repetitive code. Lab 05 uses this approach on purpose, because you learn what the layer does by doing it.</p>
+<p><strong>A query builder or light mapper.</strong> A small library helps assemble statements and map rows to objects but leaves the design to you. It reduces boilerplate and keeps SQL visible.</p>
+<p><strong>A full ORM.</strong> An <strong>object-relational mapper</strong> lets you declare once how classes map to tables, then generates the SQL for you. Well-known ones are Hibernate and the Java Persistence API (JPA) for Java, SQLAlchemy and Django's ORM for Python, and Entity Framework for .NET. A typical ORM generates statements, tracks which loaded objects changed and writes only those at commit time, keeps one object per row per session, loads related objects on demand (lazy loading), and often has companion tools for schema migrations.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Plain SQL</th>
+<th>ORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much code for routine create, read, update, delete</td>
+<td>A lot, mostly repetitive</td>
+<td>Little</td>
+</tr>
+<tr>
+<td>Visibility of what runs</td>
+<td>Complete</td>
+<td>Hidden unless you log the generated SQL</td>
+</tr>
+<tr>
+<td>Learning curve</td>
+<td>SQL and the driver</td>
+<td>SQL plus the ORM's rules and vocabulary</td>
+</tr>
+<tr>
+<td>Switching database products</td>
+<td>Rewrite dialect-specific SQL</td>
+<td>Often a configuration change, within limits</td>
+</tr>
+<tr>
+<td>Reports and bulk updates across many rows</td>
+<td>Natural</td>
+<td>Awkward; most ORMs offer an escape to raw SQL</td>
+</tr>
+<tr>
+<td>Risk of unexpected query volume</td>
+<td>Low, you wrote each one</td>
+<td>Real (see N+1 below)</td>
+</tr>
+<tr>
+<td>Injection safety</td>
+<td>Only if you use placeholders</td>
+<td>Safe by default for ordinary calls</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither wins in general. A reasonable plan for a system like PBMS, if Pulse builds rather than buys, is an ORM for the routine entity work and hand-written SQL for the utilization reports that join and aggregate across studios. If the build-or-buy decision from Week 8 goes to a packaged product, the vendor has already made this choice, and your job becomes understanding it well enough to ask the right questions.</p>
+<h3 id="the-impedance-mismatch-in-detail">The impedance mismatch, in detail</h3>
+<p>Lecture 11A named the impedance mismatch. Mapping is where you pay it. The two models differ in six ways that matter in practice.</p>
+<ul>
+<li><strong>Identity.</strong> Objects are identified by memory location, rows by key values. The mapper must connect them and avoid loading the same row into two objects that then disagree.</li>
+<li><strong>Inheritance.</strong> Objects have it and tables do not. <code>Instructor</code> and <code>PersonalTrainer</code> are kinds of <code>StaffMember</code>; a table has no is-a. There are three standard workarounds, covered below.</li>
+<li><strong>Associations.</strong> An object holds a collection of references (a Member holds its Bookings); a table holds a foreign key on the other side. Navigating one way is a pointer hop in memory and a join in SQL.</li>
+<li><strong>Granularity.</strong> One object may span several rows or tables, and several small objects (a Money value, an address) may fit in two columns of one row.</li>
+<li><strong>Behavior and encapsulation.</strong> Objects hide state behind operations; rows are open columns. Operations like <code>confirm()</code> do not map to any column.</li>
+<li><strong>Types.</strong> A programming language's <code>Decimal</code>, <code>DateTime</code> and enumerations meet the database's own types and constraints, and the two do not match one for one.</li>
+</ul>
+<h3 id="the-n1-query-problem">The N+1 query problem</h3>
+<p>An ORM that loads related objects lazily can turn a small piece of code into a flood of queries. Suppose a screen lists the 20 bookings for a class and prints each member's name. The code asks for the bookings (one query), then for each booking touches <code>booking.member.name</code>, and each touch loads that member separately (twenty more queries). That is 1 + 20 = 21 round trips to the database for what one join could return.</p>
+<pre><code class="language-sql">-- Illustrative: one query returns the roster with names.
+SELECT b.id, b.status, m.name
+FROM bookings b
+JOIN members m ON m.id = b.member_id
+WHERE b.session_id = ?
+ORDER BY b.id;
+</code></pre>
+<p>The pattern scales with the page. A schedule showing the roughly 40 weekly classes of one studio, with an instructor name on each, is 1 + 40 queries if loaded lazily. Fixes are to tell the ORM to load the related rows in the same query (eager loading or a join), or to bypass it for that read with a hand-written query that returns a DTO. The lesson is not "ORMs are bad". It is that an abstraction which hides SQL does not remove the cost of SQL, so someone must still look at what runs.</p></section>
+<section class="lsec" id="from-class-diagram-to-tables"><h2>From class diagram to tables</h2><figure class="diagram" id="fig-w11b-class-to-tables"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" role="img" aria-label="Three UML classes, Member, Booking and ClassSession, with one-to-zero-or-many associations, mapped by dashed arrows to three tables, members, bookings and class_sessions. The bookings table holds the foreign keys member_id and session_id and a status check constraint. A note says operations do not map to columns"><title>Mapping the Pulse Fitness classes to Lab 05 style tables</title><desc>Top row: three UML classes. Member has memberId, name, email and joinDate. Booking has bookingId, status and createdAt. ClassSession has sessionId, topic, startTime and capacity. Member to Booking is one to zero or many, and ClassSession to Booking is one to zero or many. Bottom row: three tables, members, bookings and class_sessions. Dashed arrows labeled maps to run from each class to its table. The bookings table holds the foreign keys member_id and session_id because it is the many side of both associations, and a check constraint limits status to the seven Booking states.</desc><defs><marker id="w11b-class-to-tables-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="8" y="8" width="216" height="135"/><line class="dg-line" x1="8" y1="38" x2="224" y2="38"/><line class="dg-line" x1="8" y1="116" x2="224" y2="116"/><text class="dg-text" x="116.0" y="28" text-anchor="middle" style="font-weight:700;">Member</text><text class="dg-mono" x="16" y="55" text-anchor="start">memberId : String</text><text class="dg-mono" x="16" y="72" text-anchor="start">name : String</text><text class="dg-mono" x="16" y="89" text-anchor="start">email : String</text><text class="dg-mono" x="16" y="106" text-anchor="start">joinDate : Date</text><text class="dg-mono" x="16" y="133" text-anchor="start">purchaseMembership()</text><rect class="dg-box" x="272" y="8" width="216" height="135"/><line class="dg-line" x1="272" y1="38" x2="488" y2="38"/><line class="dg-line" x1="272" y1="99" x2="488" y2="99"/><text class="dg-text" x="380.0" y="28" text-anchor="middle" style="font-weight:700;">Booking</text><text class="dg-mono" x="280" y="55" text-anchor="start">bookingId : String</text><text class="dg-mono" x="280" y="72" text-anchor="start">status : String</text><text class="dg-mono" x="280" y="89" text-anchor="start">createdAt : DateTime</text><text class="dg-mono" x="280" y="116" text-anchor="start">confirm()</text><text class="dg-mono" x="280" y="133" text-anchor="start">cancel()</text><rect class="dg-box" x="536" y="8" width="216" height="135"/><line class="dg-line" x1="536" y1="38" x2="752" y2="38"/><line class="dg-line" x1="536" y1="116" x2="752" y2="116"/><text class="dg-text" x="644.0" y="28" text-anchor="middle" style="font-weight:700;">ClassSession</text><text class="dg-mono" x="544" y="55" text-anchor="start">sessionId : String</text><text class="dg-mono" x="544" y="72" text-anchor="start">topic : String</text><text class="dg-mono" x="544" y="89" text-anchor="start">startTime : DateTime</text><text class="dg-mono" x="544" y="106" text-anchor="start">capacity : Integer</text><text class="dg-mono" x="544" y="133" text-anchor="start">checkCapacity()</text><path class="dg-line" d="M224.0 75.5 L272.0 75.5"/><text class="dg-muted" x="240.0" y="90.5" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="256.0" y="68.5" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M536.0 75.5 L488.0 75.5"/><text class="dg-muted" x="520.0" y="68.5" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="504.0" y="90.5" text-anchor="middle" style="font-size:12px;">0..*</text><rect class="dg-box" x="8" y="262" width="216" height="104"/><line class="dg-line" x1="8" y1="290" x2="224" y2="290"/><text class="dg-text" x="116.0" y="281" text-anchor="middle" style="font-size:13px;font-weight:700;">members</text><text class="dg-muted" x="14" y="305" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="40" y="305" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="40" y="322" text-anchor="start" style="font-size:12px;">name  NOT NULL</text><text class="dg-mono" x="40" y="339" text-anchor="start" style="font-size:12px;">email  UNIQUE</text><text class="dg-mono" x="40" y="356" text-anchor="start" style="font-size:12px;">joined_on</text><rect class="dg-box" x="272" y="262" width="216" height="121"/><line class="dg-line" x1="272" y1="290" x2="488" y2="290"/><text class="dg-text" x="380.0" y="281" text-anchor="middle" style="font-size:13px;font-weight:700;">bookings</text><text class="dg-muted" x="278" y="305" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="304" y="305" text-anchor="start" style="font-size:12px;">id</text><text class="dg-muted" x="278" y="322" text-anchor="start" style="font-size:11px;font-weight:700;">FK</text><text class="dg-mono" x="304" y="322" text-anchor="start" style="font-size:12px;">member_id  NOT NULL</text><text class="dg-muted" x="278" y="339" text-anchor="start" style="font-size:11px;font-weight:700;">FK</text><text class="dg-mono" x="304" y="339" text-anchor="start" style="font-size:12px;">session_id  NOT NULL</text><text class="dg-mono" x="304" y="356" text-anchor="start" style="font-size:12px;">status  CHECK</text><text class="dg-mono" x="304" y="373" text-anchor="start" style="font-size:12px;">created_at</text><rect class="dg-box" x="536" y="262" width="216" height="104"/><line class="dg-line" x1="536" y1="290" x2="752" y2="290"/><text class="dg-text" x="644.0" y="281" text-anchor="middle" style="font-size:13px;font-weight:700;">class_sessions</text><text class="dg-muted" x="542" y="305" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="568" y="305" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="568" y="322" text-anchor="start" style="font-size:12px;">topic</text><text class="dg-mono" x="568" y="339" text-anchor="start" style="font-size:12px;">starts_at</text><text class="dg-mono" x="568" y="356" text-anchor="start" style="font-size:12px;">capacity</text><path class="dg-dash" d="M116.0 190.0 L116.0 260.0" marker-end="url(#w11b-class-to-tables-m-open)"/><text class="dg-muted" x="124" y="224" text-anchor="start" style="font-size:12px;">maps to</text><path class="dg-dash" d="M380.0 190.0 L380.0 260.0" marker-end="url(#w11b-class-to-tables-m-open)"/><text class="dg-muted" x="388" y="224" text-anchor="start" style="font-size:12px;">maps to</text><path class="dg-dash" d="M644.0 190.0 L644.0 260.0" marker-end="url(#w11b-class-to-tables-m-open)"/><text class="dg-muted" x="652" y="224" text-anchor="start" style="font-size:12px;">maps to</text><path class="dg-line" d="M272.0 319.0 L224.0 317.5"/><text class="dg-muted" x="256.3622699533722" y="311.5135396824238" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-muted" x="239.63773004662778" y="332.9864603175762" text-anchor="middle" style="font-size:12px;">1</text><path class="dg-line" d="M488.0 319.0 L536.0 317.5"/><text class="dg-muted" x="504.3456965201102" y="333.50214544705625" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-muted" x="519.6543034798898" y="310.99785455294375" text-anchor="middle" style="font-size:12px;">1</text><rect class="dg-note" x="8" y="394" width="744" height="62" rx="4"/><text class="dg-text" x="18" y="414" text-anchor="start" style="font-size:12px;">The foreign key sits on the many side: each booking row names its one member and its one session.</text><text class="dg-text" x="18" y="432" text-anchor="start" style="font-size:12px;">status CHECK limits the column to the seven Booking states. Operations such as confirm() do not map</text><text class="dg-text" x="18" y="450" text-anchor="start" style="font-size:12px;">to columns: behavior stays in the domain class. Lab 05 simplifies: class_session is TEXT, no created_at.</text></svg><figcaption>The Pulse class model mapped to tables. The foreign key sits on the many side. Behavior stays in the class.</figcaption></figure>
+<h3 id="the-mapping-rules">The mapping rules</h3>
+<p>Use these rules in order and you can derive a schema from almost any class diagram. Applying them is the substance of Assignment 5, Part C.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class diagram element</th>
+<th>Becomes</th>
+<th>Notes and Pulse example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concrete class</td>
+<td>A table</td>
+<td>Member becomes <code>members</code>. Table names are usually plural and lowercase</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>A column with a database type</td>
+<td><code>email : String</code> becomes <code>email TEXT NOT NULL UNIQUE</code>. Pick a type for every column</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>A primary key</td>
+<td>Often a generated integer <code>id</code>; a natural key such as email can change, so it is a poor choice</td>
+</tr>
+<tr>
+<td>One-to-many association</td>
+<td>A foreign key on the many side</td>
+<td>Booking holds <code>member_id</code>, because one member has many bookings</td>
+</tr>
+<tr>
+<td>Many-to-many association</td>
+<td>A junction table</td>
+<td>Resolves two foreign keys into a table of its own; may carry its own columns</td>
+</tr>
+<tr>
+<td>One-to-one association</td>
+<td>A foreign key with a UNIQUE constraint, or merge the tables</td>
+<td>Rare; ask whether the two classes are really one</td>
+</tr>
+<tr>
+<td>Multivalued attribute</td>
+<td>A separate table keyed back to the owner</td>
+<td>A member with several phone numbers needs a <code>member_phones</code> table (first normal form)</td>
+</tr>
+<tr>
+<td>Derived attribute</td>
+<td>Usually no column</td>
+<td>A class session's current booking count can be computed with <code>COUNT</code>; store it only with a plan to keep it correct</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>Nothing</td>
+<td>Behavior stays in the domain class</td>
+</tr>
+<tr>
+<td>State or enumeration</td>
+<td>A CHECK constraint or a lookup table</td>
+<td>The seven Booking states</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="foreign-keys-go-on-the-many-side">Foreign keys go on the many side</h3>
+<p>Read each association from the "one" end. <code>Member "1" to "0..*" Booking</code> says one member has zero or more bookings, and each booking has exactly one member. A column can hold one value, so the booking row holds <code>member_id</code>; the member row cannot hold "all my bookings". The multiplicity at the "one" end also sets nullability: because every booking has exactly one member, <code>member_id</code> is <code>NOT NULL</code>. A <code>0..1</code> end would give a nullable column.</p>
+<p>The usual mistake is putting the key on the wrong side, such as a <code>booking_ids</code> column on <code>members</code> holding a list. That breaks first normal form (a cell must hold one value) and makes the database unable to enforce anything about it.</p>
+<h3 id="junction-tables-and-the-booking-class">Junction tables and the Booking class</h3>
+<p>One member books many class sessions, and one class session holds many members: a many-to-many relationship. A foreign key on either side cannot express it, so the link gets its own table. In the Pulse model the work is already done, because the analysis gave the link a name and made it a class. Booking is a full class with a status and a state machine, sitting between Member and ClassSession with a one-to-many on each side. Its table, <code>bookings</code>, is therefore the junction table: two foreign keys plus the columns that belong to the link itself.</p>
+<p>When you derive your own schema, test every association for a <code>*</code> or <code>0..*</code> at both ends. If you find one with no class between, you need a junction table, with a primary key that is either the pair of foreign keys or a generated id.</p>
+<p>A design decision hides in the Booking table. The Booking state machine lets a member cancel and book the same class again. If you declare <code>UNIQUE (member_id, session_id)</code>, the second booking fails. Either the rule you want is "at most one active booking per member per session", which some databases can enforce with a partial unique index and others cannot, or the rule is enforced in the domain. State your choice.</p>
+<h3 id="the-status-column">The status column</h3>
+<p>The seven Booking states are a closed list, so they should be enforced, and there are two standard ways. A <code>CHECK (status IN (...))</code> constraint is short and keeps the list in the table definition. A lookup table <code>booking_statuses</code> plus a foreign key keeps the list as data, which suits lists that grow. Lecture 11A listed lookup files as one of the five file roles, and this is where one appears. Lab 05's given schema does not include a CHECK; the starter's <code>ALLOWED_STATUSES</code> set and the <code>ValueError</code> in your functions are the check. Either layer can hold the rule, and holding it in both is a good safeguard. Read the lab README before changing the given schema.</p>
+<pre><code class="language-sql">-- Illustrative full-design table. Lab 05's given schema is simpler.
+CREATE TABLE bookings (
+    id          INTEGER PRIMARY KEY,
+    member_id   INTEGER NOT NULL REFERENCES members(id),
+    session_id  INTEGER NOT NULL REFERENCES class_sessions(id),
+    status      TEXT NOT NULL CHECK (status IN
+                ('Requested','Confirmed','Waitlisted','CheckedIn',
+                 'Completed','Cancelled','NoShow')),
+    created_at  TEXT NOT NULL
+);
+</code></pre>
+<h3 id="three-ways-to-store-a-generalization">Three ways to store a generalization</h3>
+<p>Instructor and PersonalTrainer generalize StaffMember. The relational model offers three mappings. The names below follow Martin Fowler's catalog; your textbook or ORM may use others, such as one table per hierarchy, joined tables and one table per concrete class, so check the vocabulary you are given.</p>
+<figure class="diagram" id="fig-w11b-generalization"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" role="img" aria-label="The StaffMember generalization with Instructor and PersonalTrainer, and three table layouts: a single staff_members table with a role column and nullable columns, a staff_members table plus instructors and personal_trainers tables keyed by staff_id, and separate instructors and personal_trainers tables that each repeat the shared columns"><title>Three ways to store the StaffMember generalization</title><desc>Top: a UML generalization where Instructor and PersonalTrainer inherit from StaffMember. StaffMember has staffId, name, contactInfo and employmentType. Instructor adds certifications. PersonalTrainer adds hourlyRate. Below, three columns. Single-table: one staff_members table with a role column and nullable certifications and hourly_rate columns. Class-table: a staff_members table plus an instructors table and a personal_trainers table, each keyed by a staff_id that is also a foreign key to staff_members. Concrete-table: separate instructors and personal_trainers tables that each repeat the shared columns, with no table for the superclass.</desc><defs><marker id="w11b-generalization-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><rect class="dg-box" x="8" y="8" width="238" height="135"/><line class="dg-line" x1="8" y1="38" x2="246" y2="38"/><line class="dg-line" x1="8" y1="116" x2="246" y2="116"/><text class="dg-text" x="127.0" y="28" text-anchor="middle" style="font-weight:700;">StaffMember</text><text class="dg-mono" x="16" y="55" text-anchor="start">staffId : String</text><text class="dg-mono" x="16" y="72" text-anchor="start">name : String</text><text class="dg-mono" x="16" y="89" text-anchor="start">contactInfo : String</text><text class="dg-mono" x="16" y="106" text-anchor="start">employmentType : String</text><rect class="dg-box" x="380" y="8" width="220" height="84"/><line class="dg-line" x1="380" y1="38" x2="600" y2="38"/><line class="dg-line" x1="380" y1="65" x2="600" y2="65"/><text class="dg-text" x="490.0" y="28" text-anchor="middle" style="font-weight:700;">Instructor</text><text class="dg-mono" x="388" y="55" text-anchor="start">certifications : String</text><text class="dg-mono" x="388" y="82" text-anchor="start">teachClass()</text><rect class="dg-box" x="380" y="98" width="220" height="84"/><line class="dg-line" x1="380" y1="128" x2="600" y2="128"/><line class="dg-line" x1="380" y1="155" x2="600" y2="155"/><text class="dg-text" x="490.0" y="118" text-anchor="middle" style="font-weight:700;">PersonalTrainer</text><text class="dg-mono" x="388" y="145" text-anchor="start">hourlyRate : Decimal</text><text class="dg-mono" x="388" y="172" text-anchor="start">bookSession()</text><path class="dg-line" d="M380.0 57.7 L246.0 67.1" marker-end="url(#w11b-generalization-m-tri)"/><path class="dg-line" d="M380.0 120.5 L246.0 96.6" marker-end="url(#w11b-generalization-m-tri)"/><text class="dg-muted" x="618" y="40" text-anchor="start" style="font-size:12px;">Each subclass adds</text><text class="dg-muted" x="618" y="58" text-anchor="start" style="font-size:12px;">one attribute.</text><text class="dg-text" x="128.0" y="200" text-anchor="middle" style="font-size:14px;font-weight:700;">Single-table</text><text class="dg-text" x="380.0" y="200" text-anchor="middle" style="font-size:14px;font-weight:700;">Class-table</text><text class="dg-text" x="632.0" y="200" text-anchor="middle" style="font-size:14px;font-weight:700;">Concrete-table</text><rect class="dg-box" x="8" y="212" width="240" height="155"/><line class="dg-line" x1="8" y1="240" x2="248" y2="240"/><text class="dg-text" x="128.0" y="231" text-anchor="middle" style="font-size:13px;font-weight:700;">staff_members</text><text class="dg-muted" x="14" y="255" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="40" y="255" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="40" y="272" text-anchor="start" style="font-size:12px;">name</text><text class="dg-mono" x="40" y="289" text-anchor="start" style="font-size:12px;">contact_info</text><text class="dg-mono" x="40" y="306" text-anchor="start" style="font-size:12px;">employment_type</text><text class="dg-mono" x="40" y="323" text-anchor="start" style="font-size:12px;">role  discriminator</text><text class="dg-mono" x="40" y="340" text-anchor="start" style="font-size:12px;">certifications  NULL</text><text class="dg-mono" x="40" y="357" text-anchor="start" style="font-size:12px;">hourly_rate  NULL</text><rect class="dg-box" x="260" y="212" width="240" height="104"/><line class="dg-line" x1="260" y1="240" x2="500" y2="240"/><text class="dg-text" x="380.0" y="231" text-anchor="middle" style="font-size:13px;font-weight:700;">staff_members</text><text class="dg-muted" x="266" y="255" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="292" y="255" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="292" y="272" text-anchor="start" style="font-size:12px;">name</text><text class="dg-mono" x="292" y="289" text-anchor="start" style="font-size:12px;">contact_info</text><text class="dg-mono" x="292" y="306" text-anchor="start" style="font-size:12px;">employment_type</text><rect class="dg-box" x="260" y="324" width="240" height="70"/><line class="dg-line" x1="260" y1="352" x2="500" y2="352"/><text class="dg-text" x="380.0" y="343" text-anchor="middle" style="font-size:13px;font-weight:700;">instructors</text><text class="dg-muted" x="266" y="367" text-anchor="start" style="font-size:11px;font-weight:700;">PK,FK</text><text class="dg-mono" x="310" y="367" text-anchor="start" style="font-size:12px;">staff_id</text><text class="dg-mono" x="292" y="384" text-anchor="start" style="font-size:12px;">certifications</text><rect class="dg-box" x="260" y="402" width="240" height="70"/><line class="dg-line" x1="260" y1="430" x2="500" y2="430"/><text class="dg-text" x="380.0" y="421" text-anchor="middle" style="font-size:13px;font-weight:700;">personal_trainers</text><text class="dg-muted" x="266" y="445" text-anchor="start" style="font-size:11px;font-weight:700;">PK,FK</text><text class="dg-mono" x="310" y="445" text-anchor="start" style="font-size:12px;">staff_id</text><text class="dg-mono" x="292" y="462" text-anchor="start" style="font-size:12px;">hourly_rate</text><rect class="dg-box" x="512" y="212" width="240" height="121"/><line class="dg-line" x1="512" y1="240" x2="752" y2="240"/><text class="dg-text" x="632.0" y="231" text-anchor="middle" style="font-size:13px;font-weight:700;">instructors</text><text class="dg-muted" x="518" y="255" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="544" y="255" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="544" y="272" text-anchor="start" style="font-size:12px;">name</text><text class="dg-mono" x="544" y="289" text-anchor="start" style="font-size:12px;">contact_info</text><text class="dg-mono" x="544" y="306" text-anchor="start" style="font-size:12px;">employment_type</text><text class="dg-mono" x="544" y="323" text-anchor="start" style="font-size:12px;">certifications</text><rect class="dg-box" x="512" y="344" width="240" height="121"/><line class="dg-line" x1="512" y1="372" x2="752" y2="372"/><text class="dg-text" x="632.0" y="363" text-anchor="middle" style="font-size:13px;font-weight:700;">personal_trainers</text><text class="dg-muted" x="518" y="387" text-anchor="start" style="font-size:11px;font-weight:700;">PK</text><text class="dg-mono" x="544" y="387" text-anchor="start" style="font-size:12px;">id</text><text class="dg-mono" x="544" y="404" text-anchor="start" style="font-size:12px;">name</text><text class="dg-mono" x="544" y="421" text-anchor="start" style="font-size:12px;">contact_info</text><text class="dg-mono" x="544" y="438" text-anchor="start" style="font-size:12px;">employment_type</text><text class="dg-mono" x="544" y="455" text-anchor="start" style="font-size:12px;">hourly_rate</text><text class="dg-text" x="12" y="496" text-anchor="start" style="font-size:12px;">+ one read, no join</text><text class="dg-text" x="12" y="513" text-anchor="start" style="font-size:12px;">- NULLs in unused columns</text><text class="dg-text" x="12" y="530" text-anchor="start" style="font-size:12px;">- weak per-type rules</text><text class="dg-text" x="264" y="496" text-anchor="start" style="font-size:12px;">+ no NULLs, clean rules</text><text class="dg-text" x="264" y="513" text-anchor="start" style="font-size:12px;">- a join to build one object</text><text class="dg-text" x="264" y="530" text-anchor="start" style="font-size:12px;">- insert writes two tables</text><text class="dg-text" x="516" y="496" text-anchor="start" style="font-size:12px;">+ each table stands alone</text><text class="dg-text" x="516" y="513" text-anchor="start" style="font-size:12px;">- shared columns repeated</text><text class="dg-text" x="516" y="530" text-anchor="start" style="font-size:12px;">- all staff needs a UNION</text></svg><figcaption>Single-table, class-table and concrete-table mappings of the same hierarchy, with the main plus and minus of each.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>What it is</th>
+<th>Choose it when</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-table</td>
+<td>One table for the whole hierarchy, with a discriminator column such as <code>role</code> and nullable columns for subclass attributes</td>
+<td>Few subclasses, few extra attributes, and you often query across all of them</td>
+<td>NULLs everywhere; a database rule cannot easily say "certifications is required for instructors only"</td>
+</tr>
+<tr>
+<td>Class-table</td>
+<td>A table for the superclass and one for each subclass, each subclass table keyed by a foreign key to the superclass</td>
+<td>Subclasses differ a lot and you want clean constraints</td>
+<td>A join to assemble one object, and an insert that writes two tables (use a transaction)</td>
+</tr>
+<tr>
+<td>Concrete-table</td>
+<td>One table per concrete class, each repeating the inherited columns, and no table for the superclass</td>
+<td>The superclass is abstract and you rarely query across subclasses</td>
+<td>Repeated columns, a <code>UNION</code> to list everyone, and no single table for other tables to reference</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Pulse's staff, single-table is a defensible choice: two subclasses with one extra attribute each, and frequent queries across all staff. It has a cost the diagram makes visible. <code>class_sessions.instructor_id</code> must refer to someone who is an instructor, and a plain foreign key to <code>staff_members</code> cannot say so; the DAL or a constraint has to. A class-table mapping makes that foreign key precise. Assignment 5 asks you to state the generalization mapping you used, so choose and justify, do not drift into one.</p>
+<h3 id="composition-aggregation-and-cascade">Composition, aggregation and cascade</h3>
+<p>Composition and aggregation tell you what to do when a row is deleted. In <strong>composition</strong> the part cannot outlive the whole, so a database can safely cascade: delete the whole and its parts go too (<code>ON DELETE CASCADE</code>). In <strong>aggregation</strong> the parts can exist independently, so a delete of the whole should be refused or should detach the parts (<code>RESTRICT</code> or <code>SET NULL</code>).</p>
+<p>The canonical Pulse model has no composition. Studio to Equipment is aggregation, so removing a studio must not silently delete its equipment records. Equipment to MaintenanceRecord is a plain association, and maintenance records are append-only history, so they should never disappear with their equipment: a retired machine gets a status, not a delete. To see cascade used correctly, imagine a <code>NotificationPreference</code> class owned by one Member (a class some teams discover in Assignment 4; it is not in the canonical model). Its rows have no meaning without their member, so cascade fits.</p>
+<p>Cascade is dangerous when the child rows are history. Lab 05's write-up asks why <code>delete_member</code> refuses a member with bookings rather than cascading. Think about the file roles from Lecture 11A, audit and history, and about what Pulse could no longer answer if the rows vanished. Most real systems avoid hard deletes of people altogether and record a status instead, such as a membership that moves to Cancelled.</p>
+<h3 id="the-same-model-at-three-levels-of-detail">The same model at three levels of detail</h3>
+<p>Keep three views of the same fact distinct, because Lab 05 and Assignment 5 sit at different levels.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class attribute (Assignment 4)</th>
+<th>Full-design column</th>
+<th>Lab 05 column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Member.memberId : String</code></td>
+<td><code>members.id</code>, a generated integer key</td>
+<td><code>members.id</code></td>
+</tr>
+<tr>
+<td><code>Member.name</code>, <code>Member.email</code></td>
+<td><code>members.name</code>, <code>members.email UNIQUE</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td><code>Member.joinDate : Date</code></td>
+<td><code>members.joined_on</code></td>
+<td>not stored</td>
+</tr>
+<tr>
+<td><code>Booking.bookingId</code>, <code>Booking.status</code></td>
+<td><code>bookings.id</code>, <code>bookings.status</code> with a CHECK</td>
+<td><code>bookings.id</code>, <code>bookings.status</code> (checked by the DAL)</td>
+</tr>
+<tr>
+<td>Association to ClassSession</td>
+<td><code>bookings.session_id</code>, a foreign key</td>
+<td><code>bookings.class_session</code>, plain text</td>
+</tr>
+<tr>
+<td><code>Booking.createdAt : DateTime</code></td>
+<td><code>bookings.created_at</code></td>
+<td>not stored</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lecture 11A's schema figure named keys <code>member_id</code> and <code>booking_id</code>; the lab and Assignment 5 use plain <code>id</code> for primary keys and <code>member_id</code> for foreign keys. Both are conventions. Pick one and use it everywhere in your own schema.</p></section>
+<section class="lsec" id="connection-management-and-transactions"><h2>Connection management and transactions</h2><h3 id="connections-are-scarce">Connections are scarce</h3>
+<p>Opening a connection is not free. It involves a network round trip, authentication and memory on the database server, and a server accepts only a limited number at once. A DAL that opens a new connection for every statement wastes time, and one that never closes them eventually exhausts the supply and locks every user out.</p>
+<p>Two practices handle this. <strong>Open late, close early</strong> means you acquire a connection at the last moment before you need it and release it as soon as the work is done, so that it is never held while the program waits for something slow such as a member deciding whether to pay. A <strong>connection pool</strong> keeps a set of open connections that code borrows and returns, so "open" and "close" become cheap borrow and return operations and the total stays under a limit. The pool size is a tuning decision, and a small pool shared well beats a large pool of idle sessions. The classic failure is a leak: a code path, often an error path, that borrows a connection and never returns it. Use the language's construct that guarantees release (<code>with</code> in Python, <code>try ... finally</code>, <code>using</code> in .NET).</p>
+<pre><code class="language-python"># Illustrative sketch. Lab 05 passes the connection in; a service would borrow it.
+def get_member(conn, member_id):
+    row = conn.execute(
+        &quot;SELECT id, name, email FROM members WHERE id = ?&quot;, (member_id,)
+    ).fetchone()
+    return dict(row) if row else None
+</code></pre>
+<h3 id="transactions-as-the-unit-of-work">Transactions as the unit of work</h3>
+<p>Cancelling a booking and promoting the next waitlisted member are two writes. If the server stops between them, a seat is empty and a waiting member never hears. A <strong>transaction</strong> wraps both so that either both persist (commit) or neither does (rollback). This is the atomicity of the ACID properties from Lecture 11A, and the DAL is where your code asks for it.</p>
+<pre><code class="language-python"># Illustrative sketch of one unit of work with Python's sqlite3.
+def cancel_and_promote(conn, booking_id, waiting_booking_id):
+    with conn:  # commits if the block succeeds, rolls back if it raises
+        conn.execute(&quot;UPDATE bookings SET status = ? WHERE id = ?&quot;,
+                     (&quot;Cancelled&quot;, booking_id))
+        conn.execute(&quot;UPDATE bookings SET status = ? WHERE id = ?&quot;,
+                     (&quot;Confirmed&quot;, waiting_booking_id))
+</code></pre>
+<p>In Python's <code>sqlite3</code>, using the connection as a context manager commits or rolls back but does not close it. The important design question is who owns the transaction boundary. A single DAL method such as <code>update_booking_status</code> is one statement, so it can commit by itself, and Lab 05 requires each write function to commit before it returns. A use case that spans several DAL calls, like "cancel and promote", needs one boundary around all of them, and that boundary belongs to the service that knows the use case, not to any one DAL method. Part of designing a DAL is deciding whether its methods commit or take part in a transaction someone else owns.</p>
+<p>Isolation matters too. Two members reading "one seat left" at the same moment must not both get it. The check and the insert have to sit inside one transaction, and how the database keeps the second request out depends on the product and its isolation settings, so read your database's documentation for that guarantee instead of assuming it.</p>
+<h3 id="errors-and-exceptions">Errors and exceptions</h3>
+<p>Databases fail in specific ways: a unique constraint is violated, a foreign key points nowhere, a connection drops, a lock times out. The DAL should translate those into meaning the layers above can use. In Lab 05 a <code>sqlite3.IntegrityError</code> from the UNIQUE constraint on email becomes a <code>ValueError</code> with a clear message. Four habits keep this healthy.</p>
+<ul>
+<li><strong>Roll back on any failure</strong> so a half-finished unit of work never commits.</li>
+<li><strong>Let the constraint decide.</strong> Checking "does this email exist?" and then inserting leaves a gap in which another request can insert the same email. Insert and catch the constraint error, which is what the lab asks for.</li>
+<li><strong>Do not leak internals.</strong> The member sees "that email is already registered", not a table name or SQL text. Log the detail where staff can read it.</li>
+<li><strong>Retry only what is safe to retry</strong>, such as a read that hit a transient connection error, never a blind repeat of a write that may have succeeded.</li>
+</ul>
+<p>One SQLite detail catches students out: foreign key enforcement is off by default and has to be switched on for each connection with <code>PRAGMA foreign_keys = ON</code>. Without it a booking can point at a member who does not exist. Lab 05 has you check for bookings in code, which works either way, but know why the database alone may not protect you.</p></section>
+<section class="lsec" id="crud-sql-and-injection"><h2>CRUD, SQL and injection</h2><h3 id="crud-as-sql">CRUD as SQL</h3>
+<p>Every persistent operation is one of four kinds, and each has a SQL statement.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>SQL</th>
+<th>Lab 05 function</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td><code>INSERT</code></td>
+<td><code>create_member</code>, <code>create_booking</code></td>
+<td>Add a booking row for a member and session</td>
+</tr>
+<tr>
+<td>Read</td>
+<td><code>SELECT</code></td>
+<td><code>get_member</code>, <code>list_bookings_for_member</code>, <code>count_bookings_by_status</code></td>
+<td>List a member's bookings, or count bookings by status</td>
+</tr>
+<tr>
+<td>Update</td>
+<td><code>UPDATE</code></td>
+<td><code>update_member_email</code>, <code>update_booking_status</code></td>
+<td>Move a booking from Confirmed to CheckedIn</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>DELETE</code></td>
+<td><code>delete_member</code></td>
+<td>Remove a member row that has no bookings</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-sql">-- Illustrative statements; each ? is a placeholder bound at run time.
+INSERT INTO bookings (member_id, class_session, status) VALUES (?, ?, ?);
+SELECT id, member_id, class_session, status
+  FROM bookings WHERE member_id = ? ORDER BY id;
+UPDATE bookings SET status = ? WHERE id = ?;
+DELETE FROM members WHERE id = ?;
+SELECT status, COUNT(*) FROM bookings GROUP BY status;
+</code></pre>
+<p>Four details turn these into working DAL code.</p>
+<ol>
+<li><strong>Create returns the new key.</strong> The database generates the id, so the function reads it back (<code>cursor.lastrowid</code> in <code>sqlite3</code>) and returns it.</li>
+<li><strong>Read has two kinds of empty.</strong> Looking up one member by id and finding nothing means <code>None</code>. Listing the bookings of a member with none means an empty list. Decide which each function returns, as the lab's docstrings do.</li>
+<li><strong>Update and delete need a WHERE clause and a row count.</strong> <code>UPDATE bookings SET status = 'Cancelled'</code> with no WHERE cancels every booking at all four studios. After running a targeted update, check how many rows changed; zero means the target did not exist, and the function should say so.</li>
+<li><strong>Delete does not always mean <code>DELETE</code>.</strong> When a member cancels a booking, the business meaning is "Cancelled", and the Booking state machine says so. The correct SQL is an <code>UPDATE</code> of the status, which keeps the history that Pulse needs for no-show and billing questions. Real <code>DELETE</code> statements are for rows that should genuinely cease to exist.</li>
+</ol>
+<h3 id="parameterized-queries-and-sql-injection">Parameterized queries and SQL injection</h3>
+<p>The most important safety rule in the lecture is this. Never build SQL by pasting values into a string. Build it with placeholders.</p>
+<pre><code class="language-python"># UNSAFE (illustrative): the typed text becomes part of the SQL.
+sql = f&quot;SELECT id, name, email FROM members WHERE email = '{email}'&quot;
+conn.execute(sql)
+
+# SAFE (illustrative): the statement and the value travel separately.
+conn.execute(&quot;SELECT id, name, email FROM members WHERE email = ?&quot;, (email,))
+</code></pre>
+<p>Suppose the typed email is <code>x' OR '1'='1</code>. The unsafe version produces a statement whose WHERE clause is true for every row, so it returns every member, which at Pulse means roughly 9,000 names and emails. That is <strong>SQL injection</strong>: the database cannot tell which part of the string was the programmer's SQL and which part was somebody's text. A comment marker (<code>--</code>) can cut off the rest of a statement, and an attacker can supply a condition that replaces your WHERE clause. Many database drivers refuse to run a second statement in the same call, so the famous "drop the table" trick often fails, but you should not rely on that, because reading data and changing the wrong rows are damaging enough.</p>
+<p>A parameterized query defeats the attack structurally. The database parses the statement first, with the placeholders in it, and so fixes its shape. The values arrive afterwards as data and can never be reinterpreted as SQL, so <code>x' OR '1'='1</code> is just a strange email that matches nothing.</p>
+<p>Three more points complete the picture. Placeholders stand for values, not for table or column names, so if a name must vary (a sort column), choose it from a fixed allow-list in code. The same quote that breaks an attack also breaks honest input: a member named O'Neil crashes the unsafe version, so the unsafe version is a correctness bug before it is a security hole. And an ORM binds parameters for ordinary calls, but most ORMs also offer a raw-SQL escape that is just as vulnerable if you paste strings into it. Defense in depth adds validation in the domain (a member id must be a whole number) and a database account that has no right to drop tables. In Lab 05 the grading rubric deducts points for building SQL with an f-string, even if all the tests pass.</p>
+<figure class="widget" id="widget-crud-sql" data-widget="crud-sql"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Pick Create, Read, Update or Delete and a typed value, then watch a request travel from the screen through the domain and the data access layer to a simulated database; switch between safe placeholders and an unsafe joined string, and try the apostrophe and attack examples to see the SQL that results</figcaption></figure>
+<p>The widget has two jobs. First, it translates each CRUD operation into the SQL the DAL would send, with the values shown as placeholders in safe mode or pasted into the string in unsafe mode. Second, it animates the request across the four stations, stopping early where a layer rejects it. Try the same attack text in both modes for every operation, then use the "Apostrophe" example to see a legitimate value break the unsafe version. The database is a small simulation that applies a few rules, not a real SQL engine.</p>
+<h3 id="where-crud-lives">Where CRUD lives</h3>
+<p>CRUD methods live in the data access layer, with one clear job each: <code>create_member</code> runs one INSERT, <code>get_member</code> one SELECT. The service layer sits above and holds use cases, which are not CRUD. "Book a class" is not a create: it reads the member and the session, counts the seats taken, applies the tier and capacity rules, inserts the booking in the right state and perhaps writes an audit row. The service orchestrates several CRUD calls inside one transaction and applies the policy. The screen talks to the service, never directly to the DAL, so no screen can skip a rule. In a small application the service layer can be thin, but the separation is what lets you test the rules without a database and replace the database without touching the rules.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p><strong>Book a class, end to end.</strong> This Pulse Fitness example follows one request through every layer and then derives the tables behind it. Priya, member 2 (identifiers here are illustrative), taps Book on Tuesday 6 pm Cycling at Uptown. The case packet gives an average class capacity of 20; assume this session has 19 seats taken. Her membership tier allows the class.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Layer</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Screen</td>
+<td>Builds a <code>BookingRequest</code> DTO with member id 2 and session id 41 and sends it to the service</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Domain (service)</td>
+<td><code>BookingService.book_class</code> starts one unit of work and validates that both ids are whole numbers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DAL, read</td>
+<td><code>SELECT id, name, email FROM members WHERE id = ?</code> returns a Member entity, and a similar read returns the ClassSession</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DAL, read</td>
+<td><code>SELECT COUNT(*) FROM bookings WHERE session_id = ? AND status IN ('Confirmed','CheckedIn')</code> returns 19 (which statuses hold a seat is a domain rule)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Domain</td>
+<td>Checks the tier rule, then compares 19 with capacity 20: seats are available, so the Booking state machine moves Requested to Confirmed on <code>capacityChecked</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>DAL, write</td>
+<td><code>INSERT INTO bookings (member_id, session_id, status, created_at) VALUES (?, ?, ?, ?)</code> with the values bound, returning the new id</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Service</td>
+<td>Commits the unit of work</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Domain and screen</td>
+<td>Builds a <code>BookingSummaryDto</code> (title, studio, start time, status Confirmed) and returns it</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the count in step 4 had been 20, step 5 would choose Waitlisted instead and step 6 would store that status; nothing else in the flow changes. If two members arrive at 19 together, steps 4 to 7 must run as one isolated transaction so that only one of them is told Confirmed. If the server crashes after step 6 but before step 7, the rollback leaves no half-booking behind.</p>
+<p><strong>The tables behind the booking path.</strong> Applying the mapping rules to the classes this flow touches gives the following. The remaining classes (Membership, Equipment, MaintenanceRecord and PersonalTrainingSession) follow the same rules, and deriving them is your Assignment 5 work.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Table</th>
+<th>Keys</th>
+<th>Decisions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td><code>members</code></td>
+<td>PK <code>id</code></td>
+<td><code>email</code> UNIQUE, so a duplicate registration is refused by the database</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td><code>studios</code></td>
+<td>PK <code>id</code></td>
+<td>Adding Northside is a new row, not a schema change</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td><code>class_sessions</code></td>
+<td>PK <code>id</code>; FK <code>studio_id</code> to <code>studios</code>; FK <code>instructor_id</code> to <code>staff_members</code></td>
+<td>Studio to ClassSession is one-to-many, so the key sits on the session; the booking count is derived, not stored</td>
+</tr>
+<tr>
+<td>Booking</td>
+<td><code>bookings</code></td>
+<td>PK <code>id</code>; FK <code>member_id</code>; FK <code>session_id</code></td>
+<td>Junction table for Member and ClassSession; status CHECK; deletes of a member or session are restricted, not cascaded</td>
+</tr>
+<tr>
+<td>StaffMember, Instructor, PersonalTrainer</td>
+<td><code>staff_members</code></td>
+<td>PK <code>id</code></td>
+<td>Single-table with a <code>role</code> discriminator; the instructor rule on <code>instructor_id</code> is enforced in the DAL, an accepted cost</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Northside constraint is satisfied here by design. Because studio is a foreign key and not a column name or a separate database, a fifth studio adds rows to <code>studios</code> and nothing else. The no-lost-bookings constraint is satisfied by restrict rules and by the status column, which records a cancelled booking instead of deleting it. And the rule that a full class never confirms is satisfied by running the count and the insert in one transaction.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Writing SQL inside a domain class or a screen handler, so changing the database means editing business rules. Keep SQL in the DAL and reach it through an interface the domain owns.</li>
+<li>Building SQL by joining strings, which is the cause of SQL injection and of crashes on honest names such as O'Neil. Use placeholders for every value and an allow-list for names.</li>
+<li>Putting the foreign key on the wrong side of a one-to-many, or storing a list of ids in one column. The key goes on the many side, and a many-to-many needs a junction table.</li>
+<li>Holding connections open across slow work, or leaving one open on an error path. Open late, close early, and use a construct that guarantees release.</li>
+<li>Returning entities straight to the screen, or treating an ORM as magic. Shape a DTO for the consumer, and look at the SQL the ORM generates to catch N+1 queries.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">In the Pulse class model, Member &quot;1&quot; is associated with Booking &quot;0..*&quot;. In the tables, where does the foreign key go?</p><div class="copts"><button type="button" class="copt" data-i="0">In a booking_ids column on members holding a list</button><button type="button" class="copt" data-i="1">In bookings, as a member_id column</button><button type="button" class="copt" data-i="2">In both tables, one pointing each way</button><button type="button" class="copt" data-i="3">In a separate table with no foreign keys</button></div><p class="cwhy"><b class="cverdict"></b> A foreign key goes on the many side, so each booking row names its one member. A list of ids in one cell breaks first normal form and cannot be enforced by the database.</p></div>
+<div class="check" data-correct="2"><p class="cq">A search box passes whatever the user types into a SQL string built with an f-string. A user types x' OR '1'='1 and every member comes back. Which change fixes the cause?</p><div class="copts"><button type="button" class="copt" data-i="0">Convert the typed text to lower case before building the string</button><button type="button" class="copt" data-i="1">Run the query on a faster database server</button><button type="button" class="copt" data-i="2">Use a query with a ? placeholder and pass the typed text as a bound value</button><button type="button" class="copt" data-i="3">Hide the search box from members</button></div><p class="cwhy"><b class="cverdict"></b> A parameterized query sends the statement and the value separately, so the value cannot change the statement's structure. Lower-casing and faster hardware do nothing, and hiding the box leaves the flaw in place.</p></div>
+<div class="check" data-correct="3"><p class="cq">Which is a data transfer object rather than an entity?</p><div class="copts"><button type="button" class="copt" data-i="0">The Booking object that has a confirm() method and enforces the state machine</button><button type="button" class="copt" data-i="1">The bookings table in the database</button><button type="button" class="copt" data-i="2">The ClassSession class in the problem domain layer</button><button type="button" class="copt" data-i="3">A BookingSummaryDto with class title, studio name, start time and status for the app screen</button></div><p class="cwhy"><b class="cverdict"></b> A DTO carries data across a boundary, shaped for the consumer, with no business behavior. An entity has identity and behavior, and a table is storage.</p></div>
+<div class="check" data-correct="0"><p class="cq">Pulse maps StaffMember, Instructor and PersonalTrainer to one staff_members table with a role column and nullable certifications and hourly_rate columns. Which strategy is this?</p><div class="copts"><button type="button" class="copt" data-i="0">Single-table</button><button type="button" class="copt" data-i="1">Concrete-table</button><button type="button" class="copt" data-i="2">Class-table</button><button type="button" class="copt" data-i="3">Composition with cascade</button></div><p class="cwhy"><b class="cverdict"></b> One table for the whole hierarchy, with a discriminator column and nullable subclass columns, is the single-table strategy. Class-table uses a table per class joined by key, and concrete-table repeats the shared columns in each concrete class.</p></div>
+<div class="check" data-correct="1"><p class="cq">A service cancels one booking and promotes the next waitlisted member. Where should the transaction boundary be?</p><div class="copts"><button type="button" class="copt" data-i="0">Around each UPDATE separately, so each commits as soon as it runs</button><button type="button" class="copt" data-i="1">Around both updates together, owned by the service that knows the use case</button><button type="button" class="copt" data-i="2">Nowhere, because the database commits automatically on every connection</button><button type="button" class="copt" data-i="3">Inside the screen, which knows what the member clicked</button></div><p class="cwhy"><b class="cverdict"></b> The two updates must succeed or fail together, and only the service knows they belong to one use case. Committing each separately can leave a seat empty after a crash.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> Pulse is adding personal training scheduling to the PBMS build for Northside. Your team designs the data access for it from the canonical class model: Member, StaffMember, PersonalTrainer and PersonalTrainingSession, where one Member has many PersonalTrainingSessions and one PersonalTrainer has many PersonalTrainingSessions. Use the crud-sql widget and Lab 05's style of function.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) Draw the four classes with their attributes from the Assignment 4 key. For each association, say which side holds the foreign key and whether it is nullable, reading the multiplicities from the "one" end.</li>
+<li>(6 to 12 minutes) Map the StaffMember hierarchy under all three strategies as quick column lists. Choose one for Pulse, naming two queries Pulse will run that drove your choice and the cost you accept.</li>
+<li>(12 to 20 minutes) Write the DAL function list for PersonalTrainingSession: name, parameters, return type and the SQL with placeholders for create, read, update and delete. Decide which operation is really an UPDATE of a status, and name a DTO the trainer's schedule screen would receive.</li>
+<li>(20 to 26 minutes) In the crud-sql widget, run the Update attack in unsafe mode, then in safe mode. Write down what each station did, and state which layer should reject a booking status of "Maybe", and why you would want more than one layer to do it.</li>
+<li>(26 to 30 minutes) Booking a training session must check the trainer is free and then insert. Name the transaction boundary and what rollback undoes, and say whether you would cascade a trainer's delete to sessions or refuse it, with one reason.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the mapping from step 1 to 2, the DAL function table from step 3, the notes from step 4 and the transaction and delete rule from step 5, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Foreign keys on the many side with correct nullability; three generalization strategies described correctly; SQL uses placeholders; transaction boundary and cascade choice are sound</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Uses the canonical classes and multiplicities, names real Pulse queries and consequences, and ties the delete rule to history</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>One page, a readable function table, and each decision has a one-sentence reason</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Separation of concerns keeps business rules independent of storage. The data access layer connects, builds and runs commands, maps rows to objects and back, handles errors and supports transactions, and a good design gives each problem domain class a persistence class behind an interface the domain owns. Entities carry identity and behavior, data transfer objects carry data across boundaries, and a table row is a third thing. Plain SQL gives control and an ORM saves effort at the price of the impedance mismatch and risks such as N+1 queries. A class diagram becomes tables by rule: classes to tables, attributes to columns, foreign keys on the many side, junction tables for many-to-many, one of three strategies for generalization, and cascade only where the part cannot outlive the whole. Open connections late and close them early, wrap each use case in a transaction, and translate database errors into meaningful ones. CRUD maps to INSERT, SELECT, UPDATE and DELETE, delete often means a status update, and every value must go through a placeholder to prevent SQL injection.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 12A moves to the human-computer interaction layer: interface principles, navigation, and input and output design. The DTOs you shaped today are what the screens will display and collect, and the validation you placed in the domain is what keeps those screens honest. Lab 05, the CRUD and DAL prototype with SQLite, is assigned now and its due date is on the week overview, so start with <code>connect</code>, <code>init_schema</code> and the member functions. Assignment 5, Architecture and Data Design, is also assigned now; begin Part C with the mapping rules from this lecture and your own Assignment 4 class diagram.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, Chapter 9: the data management layer, mapping problem domain classes to storage formats and designing data access and manipulation classes.</li>
+<li>Pulse Fitness Case Packet v1.0, Lab 05 (CRUD and DAL prototype with SQLite) and Assignment 5: the constraints, the <code>members</code> and <code>bookings</code> tables, the allowed Booking statuses and the schema questions used in this lecture.</li>
+<li>Martin Fowler, <em>Patterns of Enterprise Application Architecture</em> (2002): the object-relational patterns behind this lecture, including Single Table Inheritance, Class Table Inheritance, Concrete Table Inheritance, Data Mapper and Unit of Work.</li>
+<li>Python documentation for the <code>sqlite3</code> module: placeholders, transactions, using a connection as a context manager, and why foreign key enforcement must be switched on per connection.</li>
+<li>OWASP SQL Injection Prevention Cheat Sheet: parameterized queries, allow-lists for identifiers, and least-privilege database accounts.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-11-b-script.html">Script and scenes</a><a href="week-11-b-transcript.html">Transcript</a><a href="week-11-b-outline.html">Slides outline</a><a href="scripts/week-11-b-scenes.json">scenes.json</a><a href="scripts/week-11-b-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../assignments/assignment-05.html" rel="next">Next: Assignment 5<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/crud-sql.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-01",
+ "title": "Feasibility Analysis & Project Charter",
+ "week": 3,
+ "due": 4,
+ "points": 100,
+ "source": "course/assignments/assignment-01.md",
+ "solution_file": "course/assignments/assignment-01-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: Feasibility Analysis & Business Case",
+   "prompt": "## Part A — Feasibility Analysis & Business Case (55 points)\n\n**A1. Problem/opportunity statement (10 pts).** State the business problem in quantified terms using at least three case-packet data points (the ClassSpot deadline, the complaint volume, the no-show rate, the lack of equipment visibility, or the growth constraint). Explain the cost of inaction.\n\n**A2. Three-lens feasibility read (20 pts).** For the full-PBMS option, assess: **technical feasibility** (skills/technology/timeline realism), **economic feasibility** (do benefits plausibly justify the $310K), and **organizational feasibility** (sponsorship, likely resistance points, cultural fit) — a paragraph each, specific to Pulse, not generic.\n\n**A3. Options considered (15 pts).** Present **at least three** options, including **do-nothing**. For each: description, rough cost, and a one-line feasibility read. (Model this on Week 3 Lecture A's worked example, but do not simply copy it — use your own reasoning and numbers within the case packet's ranges.)\n\n**A4. Recommendation (10 pts).** Recommend one option, tied to the feasibility reads, and name the single biggest assumption your recommendation depends on.",
+   "points": 55,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 Problem statement",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Quantified, ≥3 data points, explicit cost of inaction",
+     "levels": {
+      "exemplary": "Quantified, ≥3 data points, explicit cost of inaction",
+      "proficient": "2 data points, inaction addressed",
+      "developing": "Mostly qualitative",
+      "beginning": "Vague, no data"
+     }
+    },
+    {
+     "id": "A2",
+     "name": "A2 Three-lens feasibility",
+     "points": 20,
+     "penalty": false,
+     "full_credit": "All three lenses, Pulse-specific, credible",
+     "levels": {
+      "exemplary": "All three lenses, Pulse-specific, credible",
+      "proficient": "Minor lens thin",
+      "developing": "One lens missing or generic",
+      "beginning": "Feasibility read absent"
+     }
+    },
+    {
+     "id": "A3",
+     "name": "A3 Options",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "≥3 differentiated options incl. do-nothing, cost + feasibility each",
+     "levels": {
+      "exemplary": "≥3 differentiated options incl. do-nothing, cost + feasibility each",
+      "proficient": "3 options, one thin",
+      "developing": "2 options or do-nothing missing",
+      "beginning": "1 option"
+     }
+    },
+    {
+     "id": "A4",
+     "name": "A4 Recommendation",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Clear choice + tied to feasibility + key assumption named",
+     "levels": {
+      "exemplary": "Clear choice + tied to feasibility + key assumption named",
+      "proficient": "Clear choice, thin linkage",
+      "developing": "Weak rationale",
+      "beginning": "No clear choice"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Project Charter",
+   "prompt": "## Part B — Project Charter (45 points)\n\n**B1. Purpose/justification (5 pts).** Two or three sentences linking the charter to the business case.\n\n**B2. Measurable objectives and success criteria (12 pts).** At least **four** objectives, each specific, measurable, and time-bound. At least one each touching: the hard deadline, the budget, a booking-experience metric, and equipment visibility.\n\n**B3. High-level scope (8 pts).** In-scope capabilities (from the case packet) and an explicit **out-of-scope** list (at least four items).\n\n**B4. High-level risks (6 pts).** Four to six risks, one sentence each, ideally in cause → risk → effect form.\n\n**B5. Summary milestones and budget (6 pts).** A milestone table (feasibility approved, requirements signed off, design-strategy decided, architecture/design approved, construction complete, each studio converted) with target months, and a one-line budget summary against the $310K ceiling.\n\n**B6. Stakeholders, authority, and approval (8 pts).** Name the sponsor and key stakeholders; state your authority level (what you can decide alone vs. what needs steering-group approval); include a signature block.",
+   "points": 45,
+   "criteria": [
+    {
+     "id": "B2",
+     "name": "B2 Measurable objectives",
+     "points": 12,
+     "penalty": false,
+     "full_credit": "≥4, all SMART, covering required areas",
+     "levels": {
+      "exemplary": "≥4, all SMART, covering required areas",
+      "proficient": "4, mostly measurable",
+      "developing": "2+ not measurable/time-bound",
+      "beginning": "Vague aspirations"
+     }
+    },
+    {
+     "id": "B3",
+     "name": "B3 Scope incl. exclusions",
+     "points": 8,
+     "penalty": false,
+     "full_credit": "Correct scope + explicit, sensible exclusions",
+     "levels": {
+      "exemplary": "Correct scope + explicit, sensible exclusions",
+      "proficient": "Minor gap",
+      "developing": "Exclusions missing or scope drifts too detailed",
+      "beginning": "Scope unclear"
+     }
+    },
+    {
+     "id": "B1/B4/B5",
+     "name": "B1/B4/B5 Charter completeness",
+     "points": 17,
+     "penalty": false,
+     "full_credit": "Purpose + ≥4 risks + milestones + budget, coherent",
+     "levels": {
+      "exemplary": "Purpose + ≥4 risks + milestones + budget, coherent",
+      "proficient": "One element thin",
+      "developing": "Two elements thin/missing",
+      "beginning": "Most elements missing"
+     }
+    },
+    {
+     "id": "B6",
+     "name": "B6 Stakeholders & authority",
+     "points": 8,
+     "penalty": false,
+     "full_credit": "Named + explicit authority thresholds + signature",
+     "levels": {
+      "exemplary": "Named + explicit authority thresholds + signature",
+      "proficient": "Roles named, authority vague",
+      "developing": "Partial",
+      "beginning": "Missing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism-clarity",
+     "name": "Professionalism & clarity",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Organized, correct terms, within length",
+     "levels": {
+      "exemplary": "Organized, correct terms, within length",
+      "proficient": "Minor issues",
+      "developing": "Disorganized/over-under length",
+      "beginning": "Hard to follow"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 55,
+  "B": 45
+ },
+ "id": "week-03-assignment-01"
+}

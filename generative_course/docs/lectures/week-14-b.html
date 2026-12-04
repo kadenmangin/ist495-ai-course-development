@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 Lecture B: Test planning and defect tracking workshop</title>
+<meta name="description" content="Lecture B of week 14 of IST 420: Test planning and defect tracking workshop.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-14.html">Lectures</a> / <span>Week 14 Lecture B</span></p><h1 class="lec-title">Week 14 · Lecture B: Test planning and defect tracking workshop</h1><div class="lec-meta"><span class="badge">~58 min video + 30 min activity</span><span class="badge gap">Gap-filled draft: needs instructor review</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 57:59 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-14/week-14-b-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">10:29</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-2.mp4"><span class="t">Part 2</span><span class="d">8:14</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-3.mp4"><span class="t">Part 3</span><span class="d">9:49</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-4.mp4"><span class="t">Part 4</span><span class="d">9:59</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-5.mp4"><span class="t">Part 5</span><span class="d">10:07</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-b-part-6.mp4"><span class="t">Part 6</span><span class="d">9:21</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Lecture 14A named the kinds of testing and the documents that surround construction, following the textbook by Dennis, Wixom and Tegarden (DWT). This workshop shows how a team turns that vocabulary into a plan it can run and a defect process it can trust. We write a test plan for the Pulse Booking and Membership System (PBMS), rank what to test by risk, and derive test cases that trace back to use-case flows and to the Booking state machine. We then choose test inputs with four black-box techniques: partitions, boundary values, state transitions and decision tables. After that we look at what a good defect report contains, why severity and priority are separate judgments, and how a defect moves through a lifecycle that is itself a state machine. We close by running a test cycle, reading its metrics against exit criteria, and making a release recommendation that a sponsor can accept or challenge.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst rarely writes the code, but the analyst owns the answer to the question "how will we know the system does what we promised?" The test plan is where that answer is written down, and the traceability from requirement to test case is what lets a sponsor believe it. Defect tracking is the other half: a project with a hard deadline, such as the eight-month ClassSpot sunset at Pulse Fitness, will find defects every week, and the team that handles them calmly and visibly ships. The team that argues about whether something is "really a bug" burns the schedule. The Pulse case packet gives this work its own budget line: testing and quality assurance (QA) is about $25,000 of the indicative $310,000 one-time budget, a reminder that testing is planned and funded, not squeezed into whatever time is left.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Draft a test plan outline for a Pulse Fitness release that states scope, risk-based priorities, environments, roles, and entry and exit criteria. <span class="co-tag">CO-10</span></li>
+<li>Derive test cases from a use-case flow and from a state machine, and record each case's trace to a requirement. <span class="co-tag">CO-10</span></li>
+<li>Apply equivalence classes, boundary values, state-transition coverage and a decision table to choose test inputs for a booking rule. <span class="co-tag">CO-10</span></li>
+<li>Write a reproducible defect report, and assign severity and priority as two independent judgments. <span class="co-tag">CO-10</span></li>
+<li>Trace a defect through the lifecycle state machine, naming the event and guard behind each transition, and judge a test cycle against its exit criteria. <span class="co-tag">CO-6</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Test plan</dt><dd>the document that says what will be tested, at which levels, with what data and environment, by whom, when, and how the team will know testing is finished.</dd></div><div class="termcard"><dt>Entry and exit criteria</dt><dd>the conditions that must hold before a test cycle may start (entry) and before testing may be called complete for a release (exit).</dd></div><div class="termcard"><dt>Test case</dt><dd>one set of preconditions, inputs and steps paired with an expected result, tied to the requirement or flow it verifies.</dd></div><div class="termcard"><dt>Equivalence class</dt><dd>a group of inputs that the system should treat the same way, so one representative test stands for the whole group.</dd></div><div class="termcard"><dt>Boundary value</dt><dd>an input at or next to the edge between two equivalence classes, where off-by-one mistakes in comparisons hide.</dd></div><div class="termcard"><dt>Decision table</dt><dd>a grid of conditions and the actions that result, with one column per rule, used to test combinations of conditions.</dd></div><div class="termcard"><dt>Traceability matrix</dt><dd>a grid linking each requirement to the use cases, design elements and test cases that realize and verify it.</dd></div><div class="termcard"><dt>Severity</dt><dd>how bad the effect of a defect is on users, data or the system, judged from the effect alone.</dd></div><div class="termcard"><dt>Priority</dt><dd>how soon the business wants the defect fixed, decided at triage with schedule and context in mind.</dd></div><div class="termcard"><dt>Triage</dt><dd>the meeting or routine where new defect reports are checked, classified, prioritized and assigned an owner or a disposition.</dd></div><div class="termcard"><dt>Defect lifecycle</dt><dd>the set of states a defect report passes through from discovery to resolution, with the events and guards that govern each move.</dd></div><div class="termcard"><dt>Regression test</dt><dd>a test run again after a change to confirm that behavior that worked before still works.</dd></div></dl></section>
+<section class="lsec" id="test-planning-scope-risk-and-exit-criteria"><h2>Test planning: scope, risk and exit criteria</h2><h3 id="what-a-plan-is-for">What a plan is for</h3>
+<p>DWT frames testing as something that is planned level by level, with test cases written, run and recorded. The purpose is to expose differences between what the system does and what it should do. It is not to prove that no errors exist, because no finite set of tests can prove that. A test plan is the contract for that effort. It answers six questions: what is in scope, how deeply each part will be tested, in what environment and with what data, who does the work, on what schedule, and what "done" means. Standards bodies publish outlines for the document, for example the test documentation standard ISO/IEC/IEEE 29119-3 from the International Organization for Standardization (ISO), but the outline matters less than the discipline of answering the six questions in writing before testing begins.</p>
+<p>A workable plan for a release of the PBMS has these parts:</p>
+<ul>
+<li><strong>Scope and out of scope.</strong> Name the features under test and the ones that are not. The case packet already lists what PBMS does not do, such as rebuilding payment processing, and the plan inherits that boundary: the plan tests the integration with the payment gateway, not the gateway.</li>
+<li><strong>Levels and approach.</strong> Which of unit, integration, system and acceptance testing apply, which cases are manual and which automated, and which techniques are used.</li>
+<li><strong>Environment and data.</strong> The test environment, how it differs from production, and the data it uses.</li>
+<li><strong>Roles.</strong> Who writes cases, who runs them, who triages defects, who fixes, who signs off.</li>
+<li><strong>Schedule.</strong> Test cycles placed inside the construction and testing window of months five to seven in the case packet's timeline.</li>
+<li><strong>Criteria and deliverables.</strong> Entry and exit criteria, plus what the testing produces: cases, a test log, defect reports and a summary.</li>
+</ul>
+<h3 id="ranking-by-risk">Ranking by risk</h3>
+<p>You cannot test everything equally, so the plan ranks. A simple and useful rule is risk equals likelihood times impact. Likelihood asks how probable defects are in an area: complex logic, new technology, many integrations and frequent change all raise it. Impact asks what a defect there costs: lost money, lost members, safety, legal exposure, or a missed deadline. Score each from 1 to 5 and multiply. The scores below are illustrative judgments for the exercise, not measurements.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area of PBMS</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Risk score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waitlist and capacity logic</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>Concurrent requests and state rules; overfilled classes are a core complaint behind the project</td>
+</tr>
+<tr>
+<td>Check-in with the offline roster queue</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>New caching design from Lecture 13B; stale data is possible</td>
+</tr>
+<tr>
+<td>Payment gateway renewals</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+<td>External dependency; money and member trust</td>
+</tr>
+<tr>
+<td>Freeze and cancel effects on bookings</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>Two state machines interact</td>
+</tr>
+<tr>
+<td>Cross-studio utilization report</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td>Many joins; wrong numbers mislead managers but hurt no member directly</td>
+</tr>
+<tr>
+<td>Equipment issue log</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Simple form; low blast radius</td>
+</tr>
+</tbody>
+</table></div>
+<p>The top rows get every kind of test, including boundary, state and concurrency cases and an automated regression suite. The bottom rows get a smaller set. The ranking is also how you defend the plan to a sponsor: when the schedule slips, you cut from the bottom of the list, and everyone can see why.</p>
+<h3 id="entry-and-exit-criteria">Entry and exit criteria</h3>
+<p>Entry criteria protect testers from wasting a cycle on a build that cannot be tested. Exit criteria protect the sponsor from a release that is not ready. Write both as checks that a person can answer yes or no. Entry criteria also tell developers what they owe: a build that cannot be deployed by the normal process goes back before anyone spends an hour testing it. These are illustrative thresholds that the sponsor would confirm.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry to a system test cycle</td>
+<td>The build is deployed to the test environment by the normal deployment process; the smoke test (a short set of cases proving the build starts and the main paths respond) passes; test data is loaded; no open defect blocks the planned cases</td>
+</tr>
+<tr>
+<td>Exit to the pilot studio</td>
+<td>All high-risk cases have been executed; no open Critical defect; no open Major defect without a sponsor-signed workaround; every deferred defect has been reviewed by the sponsor; all cases tied to the top three risks pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>An exit criterion that cannot be checked, such as "quality is good enough", is not a criterion. Notice that the second row is about defects and risk, not about a pass percentage alone. We return to why in the last section.</p></section>
+<section class="lsec" id="test-cases-that-trace-to-requirements"><h2>Test cases that trace to requirements</h2><h3 id="anatomy-of-a-test-case">Anatomy of a test case</h3>
+<p>A test case is a small, complete experiment. It has an identifier, a title, a trace link to what it verifies, preconditions and data, numbered steps, an <strong>expected result</strong>, and fields that are filled in when it runs: the actual result, status, build number, tester and date. The expected result is the most important field and the one most often written badly. It must be specific and observable: "booking status shows CheckedIn and the confirmation banner appears" rather than "check-in works". It must also come from the specification, not from watching what the program happens to do. A tester who copies actual behavior into the expected-result column has built a test that can never fail.</p>
+<p>Statuses are Not run, Pass, Fail and Blocked. Blocked means the case could not be executed because something else is broken, for example a login defect that stops every case behind it. Blocked cases are not passes and not failures, and a plan that lumps them in with either hides risk.</p>
+<h3 id="tracing-flows-to-cases">Tracing flows to cases</h3>
+<figure class="diagram" id="fig-w14b-test-traceability"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" role="img" aria-label="A traceability diagram: requirement FR-04 on the left, use case UC-06 with a main flow and two alternate flows in the middle, two Booking state machine rules below them, and five test cases on the right each pointing to the flow or rule it verifies"><title>Traceability from requirement to test case</title><desc>Left, requirement FR-04: a real-time authoritative booking list at the front desk. Middle top, use case UC-06 Check In at Front Desk with its main flow and alternate flows 2a (no booking today) and 2b (membership frozen or cancelled). Middle bottom, two rules from the Booking state machine: Confirmed to CheckedIn on checkIn with guard on class day before class end, and checkIn is not accepted in any other state. Right, five test cases TC-06-01 to TC-06-05, each with a dashed arrow to the flow or rule it verifies. UC-06 has a dashed arrow to FR-04.</desc><defs><marker id="w14b-test-traceability-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-accent" x="12" y="120" width="150" height="96" rx="6"/><text class="dg-text" x="87.0" y="149.5" text-anchor="middle" style="font-size:12px;font-weight:700;">FR-04</text><text class="dg-text" x="87.0" y="164.5" text-anchor="middle" style="font-size:12px;">Real-time, authoritative</text><text class="dg-text" x="87.0" y="179.5" text-anchor="middle" style="font-size:12px;">booking list at</text><text class="dg-text" x="87.0" y="194.5" text-anchor="middle" style="font-size:12px;">the front desk</text><rect class="dg-boundary" x="214" y="14" width="260" height="262" rx="6"/><text class="dg-text" x="226" y="34" text-anchor="start" style="font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;font-weight:700;">UC-06 Check In at Front Desk</text><rect class="dg-box" x="230" y="48" width="228" height="56" rx="6"/><text class="dg-text" x="344.0" y="72.5" text-anchor="middle" style="font-size:12px;">Main flow</text><text class="dg-text" x="344.0" y="87.5" text-anchor="middle" style="font-size:12px;">select member, verify, mark CheckedIn</text><rect class="dg-box" x="230" y="118" width="228" height="56" rx="6"/><text class="dg-text" x="344.0" y="142.5" text-anchor="middle" style="font-size:12px;">Alternate 2a</text><text class="dg-text" x="344.0" y="157.5" text-anchor="middle" style="font-size:12px;">no booking today: offer walk-in</text><rect class="dg-box" x="230" y="188" width="228" height="56" rx="6"/><text class="dg-text" x="344.0" y="212.5" text-anchor="middle" style="font-size:12px;">Alternate 2b</text><text class="dg-text" x="344.0" y="227.5" text-anchor="middle" style="font-size:12px;">membership frozen or cancelled: block</text><rect class="dg-boundary" x="214" y="296" width="260" height="146" rx="6"/><text class="dg-text" x="226" y="316" text-anchor="start" style="font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;font-weight:700;">Booking state machine (Week 7B)</text><rect class="dg-box" x="230" y="328" width="228" height="50" rx="6"/><text class="dg-text" x="344.0" y="349.5" text-anchor="middle" style="font-size:12px;">checkIn: Confirmed to CheckedIn</text><text class="dg-text" x="344.0" y="364.5" text-anchor="middle" style="font-size:12px;">[on class day, before class end]</text><rect class="dg-box" x="230" y="386" width="228" height="46" rx="6"/><text class="dg-text" x="344.0" y="405.5" text-anchor="middle" style="font-size:12px;">No other state accepts checkIn</text><text class="dg-text" x="344.0" y="420.5" text-anchor="middle" style="font-size:12px;">(Waitlisted, Cancelled, ...)</text><rect class="dg-good" x="530" y="48" width="218" height="56" rx="6"/><text class="dg-text" x="639.0" y="72.5" text-anchor="middle" style="font-size:12px;font-weight:700;">TC-06-01</text><text class="dg-text" x="639.0" y="87.5" text-anchor="middle" style="font-size:12px;">Check in a Confirmed booking</text><path class="dg-dash" d="M530.0 76.0 L458.0 76.0" marker-end="url(#w14b-test-traceability-m-open)"/><rect class="dg-good" x="530" y="118" width="218" height="56" rx="6"/><text class="dg-text" x="639.0" y="142.5" text-anchor="middle" style="font-size:12px;font-weight:700;">TC-06-02</text><text class="dg-text" x="639.0" y="157.5" text-anchor="middle" style="font-size:12px;">Arrive with no booking today</text><path class="dg-dash" d="M530.0 146.0 L458.0 146.0" marker-end="url(#w14b-test-traceability-m-open)"/><rect class="dg-good" x="530" y="188" width="218" height="56" rx="6"/><text class="dg-text" x="639.0" y="212.5" text-anchor="middle" style="font-size:12px;font-weight:700;">TC-06-03</text><text class="dg-text" x="639.0" y="227.5" text-anchor="middle" style="font-size:12px;">Frozen membership is blocked</text><path class="dg-dash" d="M530.0 216.0 L458.0 216.0" marker-end="url(#w14b-test-traceability-m-open)"/><rect class="dg-good" x="530" y="328" width="218" height="50" rx="6"/><text class="dg-text" x="639.0" y="349.5" text-anchor="middle" style="font-size:12px;font-weight:700;">TC-06-04</text><text class="dg-text" x="639.0" y="364.5" text-anchor="middle" style="font-size:12px;">Arrive 1 min before / after class end</text><path class="dg-dash" d="M530.0 353.0 L458.0 353.0" marker-end="url(#w14b-test-traceability-m-open)"/><rect class="dg-good" x="530" y="386" width="218" height="46" rx="6"/><text class="dg-text" x="639.0" y="405.5" text-anchor="middle" style="font-size:12px;font-weight:700;">TC-06-05</text><text class="dg-text" x="639.0" y="420.5" text-anchor="middle" style="font-size:12px;">Cancelled or Waitlisted: rejected</text><path class="dg-dash" d="M530.0 409.0 L458.0 409.0" marker-end="url(#w14b-test-traceability-m-open)"/><path class="dg-dash" d="M214 168 L162 168" marker-end="url(#w14b-test-traceability-m-open)"/><text class="dg-muted" x="188" y="160" text-anchor="middle" style="font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">traces to</text><text class="dg-muted" x="380" y="289" text-anchor="middle" style="font-size:12px;">Every flow and rule has at least one test; every test points at something.</text></svg><figcaption>The trace for Check In at Front Desk. Every flow and rule has at least one test, and every test points at something it verifies.</figcaption></figure>
+<p>Traceability is the habit of linking each requirement to the models that realize it and the tests that verify it. In Pulse terms, functional requirement (FR) FR-04, a real-time, authoritative booking list at the front desk, is realized by use case (UC) UC-06, Check In at Front Desk, and the Booking state machine from Week 7B supplies the rules. Each flow in the use-case description deserves at least one test case: the main flow, and each alternate flow. A flow with no test is an unverified promise.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Test case</th>
+<th>Verifies</th>
+<th>Setup</th>
+<th>Steps</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-06-01</td>
+<td>UC-06 main flow</td>
+<td>Member has a Confirmed booking for today's 6:00 class; it is 5:50</td>
+<td>Associate selects the member and taps Check in</td>
+<td>Booking status becomes CheckedIn; confirmation shown to the associate</td>
+</tr>
+<tr>
+<td>TC-06-02</td>
+<td>UC-06 alternate 2a</td>
+<td>Member has no booking today; the class has seats</td>
+<td>Associate selects the member and taps Check in</td>
+<td>System offers the walk-in booking flow; no CheckedIn record is created</td>
+</tr>
+<tr>
+<td>TC-06-03</td>
+<td>UC-06 alternate 2b</td>
+<td>Membership is Frozen; booking is Confirmed</td>
+<td>Associate selects the member and taps Check in</td>
+<td>Check-in is blocked with a renewal prompt; booking stays Confirmed</td>
+</tr>
+<tr>
+<td>TC-06-04</td>
+<td>checkIn guard: on class day, before class end</td>
+<td>Confirmed booking; clock set to one minute before class end, then one minute after</td>
+<td>Attempt checkIn in each case</td>
+<td>Before end: CheckedIn. After end: refused, because classEnds has already moved the booking to NoShow</td>
+</tr>
+<tr>
+<td>TC-06-05</td>
+<td>checkIn is not accepted outside Confirmed</td>
+<td>One Cancelled booking and one Waitlisted booking</td>
+<td>Attempt checkIn on each</td>
+<td>Both refused with a message; both statuses unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two checks make the matrix useful. Read it by requirement: every requirement should have at least one test, otherwise the matrix has found a gap. Read it by test: a test that traces to nothing means either a requirement is missing from the specification or the test has no purpose, and you should find out which. Orphan tests are a signal worth following up, not a harmless extra.</p>
+<h3 id="positive-negative-and-manual-versus-automated">Positive, negative and manual versus automated</h3>
+<p>Positive tests confirm that valid input produces the right result. Negative tests confirm that invalid or out-of-order input is handled safely, with a clear message and no damage. TC-06-02, TC-06-03 and TC-06-05 are negative tests and are at least as valuable as TC-06-01, because real users and real networks produce invalid input constantly. Mix them on purpose.</p>
+<p>Cases that will be run many times, especially regression checks on high-risk areas, are worth automating: the cost of writing the script is repaid on the third or fourth cycle. Cases that depend on human judgment, such as whether the tablet screen is readable in morning glare at the front desk, stay manual, and a skilled tester also explores beyond the script. Automate the stable, repeated checks and spend human attention on the unknown.</p></section>
+<section class="lsec" id="choosing-test-inputs-partitions-boundaries-states-and-decisions"><h2>Choosing test inputs: partitions, boundaries, states and decisions</h2><p>Exhaustive testing is impossible. A class with capacity 20, four non-Active membership conditions, several booking states and a clock offers more combinations than any team can run. Black-box techniques derive tests from the specification, without reading the code, and each one trims the space in a principled way.</p>
+<h3 id="equivalence-classes">Equivalence classes</h3>
+<p>Group inputs that the system should treat the same way and test one representative from each group. For the booking request, the seat condition has two classes: at least one seat left, and none left. Membership has an Active class, where booking is allowed, and several non-Active classes, namely Pending, Frozen, PastDue and Cancelled from the Membership machine, where it is refused. The refusals may carry different messages, so each non-Active status earns one test, but you do not need to test Frozen with ten different members. One tested representative stands for the class.</p>
+<h3 id="boundary-values">Boundary values</h3>
+<p>Defects cluster at the edges of classes, because programmers write comparisons such as "less than" where they meant "less than or equal to". Test at the boundary and on both sides of it.</p>
+<figure class="diagram" id="fig-w14b-boundary-values"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" role="img" aria-label="Two scales. The top shows booking requests 1 to 20 as Confirmed and 21 onward as Waitlisted with test points at the 1st, 19th, 20th and 21st request. The bottom shows a time line with class start and class end and test points one minute before, at and one minute after each cutoff"><title>Boundary values for capacity and class time</title><desc>Top: requests for a class with capacity 20. Requests 1 to 20 are Confirmed and request 21 onward is Waitlisted. Test points are the 19th, 20th and 21st request, with the 1st at the lower edge. Bottom: a time line with class start and class end. A member may cancel before class start and check in on the class day before class end. Test points are one minute before and one minute after each cutoff, and the cutoff itself, which is where off-by-one comparisons fail.</desc><text class="dg-text" x="12" y="24" text-anchor="start" style="font-size:13px;font-weight:700;">Seats: capacity is 20, so the edge is between the 20th and 21st request</text><rect class="dg-good" x="40.0" y="96" width="606.0869565217391" height="34" rx="4"/><rect class="dg-warn" x="646.0869565217391" y="96" width="73.91304347826087" height="34" rx="4"/><text class="dg-text" x="313.04347826086956" y="118" text-anchor="middle" style="font-size:12px;font-weight:700;">Confirmed</text><text class="dg-text" x="683.0434782608695" y="118" text-anchor="middle" style="font-size:12px;font-weight:700;">Waitlisted</text><line class="dg-line" x1="54.78260869565217" y1="130" x2="54.78260869565217" y2="138"/><text class="dg-muted" x="54.78260869565217" y="152" text-anchor="middle" style="font-size:12px;">1</text><line class="dg-line" x1="557.3913043478261" y1="130" x2="557.3913043478261" y2="138"/><text class="dg-muted" x="557.3913043478261" y="152" text-anchor="middle" style="font-size:12px;">18</text><line class="dg-line" x1="586.9565217391304" y1="130" x2="586.9565217391304" y2="138"/><text class="dg-muted" x="586.9565217391304" y="152" text-anchor="middle" style="font-size:12px;">19</text><line class="dg-line" x1="616.5217391304348" y1="130" x2="616.5217391304348" y2="138"/><text class="dg-muted" x="616.5217391304348" y="152" text-anchor="middle" style="font-size:12px;">20</text><line class="dg-line" x1="646.0869565217391" y1="130" x2="646.0869565217391" y2="138"/><text class="dg-muted" x="646.0869565217391" y="152" text-anchor="middle" style="font-size:12px;">21</text><line class="dg-line" x1="675.6521739130435" y1="130" x2="675.6521739130435" y2="138"/><text class="dg-muted" x="675.6521739130435" y="152" text-anchor="middle" style="font-size:12px;">22</text><text class="dg-muted" x="40.0" y="172" text-anchor="start" style="font-size:12px;">Numbers on the scale are the request number for that booking attempt.</text><circle class="dg-accent" cx="54.78260869565217" cy="74" r="7"/><line class="dg-dash" x1="54.78260869565217" y1="81" x2="54.78260869565217" y2="96"/><text class="dg-text" x="58.78260869565217" y="58" text-anchor="start" style="font-size:12px;">lowest edge</text><circle class="dg-accent" cx="586.9565217391304" cy="74" r="7"/><line class="dg-dash" x1="586.9565217391304" y1="81" x2="586.9565217391304" y2="96"/><text class="dg-text" x="582.9565217391304" y="58" text-anchor="end" style="font-size:12px;">one under</text><circle class="dg-accent" cx="616.5217391304348" cy="74" r="7"/><line class="dg-dash" x1="616.5217391304348" y1="81" x2="616.5217391304348" y2="96"/><text class="dg-text" x="616.5217391304348" y="40" text-anchor="middle" style="font-size:12px;">last seat</text><circle class="dg-accent" cx="646.0869565217391" cy="74" r="7"/><line class="dg-dash" x1="646.0869565217391" y1="81" x2="646.0869565217391" y2="96"/><text class="dg-text" x="650.0869565217391" y="58" text-anchor="start" style="font-size:12px;">first over</text><text class="dg-text" x="12" y="216" text-anchor="start" style="font-size:13px;font-weight:700;">Time: cancellation and check-in cutoffs from the Booking state machine</text><rect class="dg-good" x="40.0" y="242" width="272.0" height="22" rx="4"/><text class="dg-text" x="176.0" y="258" text-anchor="middle" style="font-size:12px;">memberCancels allowed</text><rect class="dg-accent" x="312.0" y="242" width="272.0" height="22" rx="4"/><text class="dg-text" x="448.0" y="258" text-anchor="middle" style="font-size:12px;">checkIn allowed</text><line class="dg-line" x1="40.0" y1="276" x2="720.0" y2="276"/><line class="dg-line" x1="312.0" y1="236" x2="312.0" y2="286" style="stroke-width:2.4"/><text class="dg-text" x="312.0" y="304" text-anchor="middle" style="font-size:12px;font-weight:700;">class starts</text><line class="dg-line" x1="584.0" y1="236" x2="584.0" y2="286" style="stroke-width:2.4"/><text class="dg-text" x="584.0" y="304" text-anchor="middle" style="font-size:12px;font-weight:700;">class ends</text><circle class="dg-accent" cx="278.0" cy="276" r="6"/><circle class="dg-accent" cx="312.0" cy="276" r="6"/><circle class="dg-accent" cx="346.0" cy="276" r="6"/><circle class="dg-accent" cx="550.0" cy="276" r="6"/><circle class="dg-accent" cx="584.0" cy="276" r="6"/><circle class="dg-accent" cx="618.0" cy="276" r="6"/><text class="dg-muted" x="278.0" y="322" text-anchor="middle" style="font-size:12px;">-1 min</text><text class="dg-muted" x="346.0" y="322" text-anchor="middle" style="font-size:12px;">+1 min</text><text class="dg-muted" x="550.0" y="322" text-anchor="middle" style="font-size:12px;">-1 min</text><text class="dg-muted" x="618.0" y="322" text-anchor="middle" style="font-size:12px;">+1 min</text><text class="dg-muted" x="312.0" y="338" text-anchor="middle" style="font-size:12px;">at the cutoff</text><text class="dg-muted" x="584.0" y="338" text-anchor="middle" style="font-size:12px;">at the cutoff</text><text class="dg-muted" x="40.0" y="304" text-anchor="start" style="font-size:12px;">earlier</text></svg><figcaption>Boundary values for capacity and for the time guards on memberCancels and checkIn.</figcaption></figure>
+<p>For a class with capacity 20 the interesting requests are the 19th (one under), the 20th (the last seat) and the 21st (the first over). The 21st request must be Waitlisted, not Confirmed. A class that shows "21 of 20 seats" is exactly the overfilling complaint that motivated the project, and this one test finds it. The time guards have boundaries too: cancel one minute before class start, exactly at start, and one minute after; check in one minute before class end, at class end and one minute after. A tester needs a way to set the clock in the test environment, which is one reason the plan must describe the environment. Write the boundary cases as one parameterized test with a row per value, so adding a new edge later costs one line rather than one new script.</p>
+<h3 id="state-transition-coverage">State-transition coverage</h3>
+<p>The Booking state machine is a ready-made test design. Its states are Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow. Its transitions are the eight listed in Week 7B: Requested to Confirmed or Waitlisted on capacityChecked, Waitlisted to Confirmed on spotOpened, Waitlisted or Confirmed to Cancelled on memberCancels, Confirmed to CheckedIn on checkIn, Confirmed to NoShow on classEnds, and CheckedIn to Completed on classEnds. Two layers of tests follow.</p>
+<ul>
+<li><strong>Legal transitions.</strong> At least one test per transition, including both guard outcomes where a guard exists. Eight transitions need at least eight tests, and the guarded ones need a test where the guard is true and one where it is false.</li>
+<li><strong>Illegal events.</strong> With seven states and five events there are 35 state and event pairs, and only seven of those pairs have any transition. In the other 28 the event must be rejected, the state must not change, and an error must be reported. You can drive all of them from a table of rows in one automated test: state, event, expected outcome. That is cheap, and it catches a booking that a stale tablet could otherwise push from Cancelled to CheckedIn.</li>
+</ul>
+<h3 id="decision-tables">Decision tables</h3>
+<p>When a result depends on a combination of conditions, a decision table keeps the combinations honest. Consider the rule for a booking request, with one assumed business rule for the exercise: a member may not hold two bookings in the same class session.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Condition or action</th>
+<th>Rule 1</th>
+<th>Rule 2</th>
+<th>Rule 3</th>
+<th>Rule 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membership is Active</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Member already holds a booking in this session</td>
+<td>any</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Seat is available</td>
+<td>any</td>
+<td>any</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>Refuse, show the membership prompt</td>
+<td>Refuse as a duplicate</td>
+<td>Confirm</td>
+<td>Waitlist</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three conditions give eight combinations, but the "any" entries collapse them to four rules, and four tests cover the table. Writing the table also exposes questions that the prose requirement skipped. Does a Waitlisted member count as already holding a booking? Does an Elite member's priority change which rule fires? A decision table is as much a requirements review tool as a test design tool.</p>
+<h3 id="worked-practice-the-freeze-guard">Worked practice: the freeze guard</h3>
+<p>Try the techniques on one more rule from the Membership machine in Week 7B: Active moves to Frozen on freezeRequested only when the member has no bookings ahead, and with bookings ahead an internal transition refuses the request and the membership stays Active. At least four cases follow. With zero bookings ahead the membership becomes Frozen and billing pauses. With exactly one booking ahead, the boundary just past zero, the request is refused, the bookings are listed and the membership stays Active. With only a Cancelled booking ahead, the state machine is silent about whether it counts, so the tester asks the sponsor instead of guessing, because a tester who guesses has invented a requirement that a developer will then build. Finally, freezeRequested while the membership is Pending, Frozen, PastDue or Cancelled is not handled, so each must be rejected with the state unchanged.</p>
+<h3 id="exploratory-and-concurrency-testing">Exploratory and concurrency testing</h3>
+<p>Scripts cover what you thought of. Exploratory testing covers what you did not, using a short written charter such as "explore the Saturday rush: two associates checking in the same member". Concurrency deserves its own cases. When two members request the last seat in the same second, exactly one must end up Confirmed and the other Waitlisted. The scripted cases above would never find a defect where both succeed, because they run one request at a time. Keep exploratory sessions short and timeboxed, and have the tester write down what was covered, so the sponsor can see what the time bought.</p></section>
+<section class="lsec" id="defect-reports-that-get-fixed"><h2>Defect reports that get fixed</h2><h3 id="anatomy-of-a-defect-report">Anatomy of a defect report</h3>
+<p>A defect is a difference between what the system does and what it should do. A defect report is the message that makes someone else able to see that difference, fix it and prove it fixed. The report is written for a developer who was not there, so everything needed must be on the page.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifier and title</td>
+<td>A unique ID and a title that names the symptom and place, such as "21st booking request is Confirmed instead of Waitlisted"</td>
+</tr>
+<tr>
+<td>Environment and build</td>
+<td>Which environment, which build number, which device and browser</td>
+</tr>
+<tr>
+<td>Trace</td>
+<td>The test case that exposed it, so the failing case can be rerun after the fix</td>
+</tr>
+<tr>
+<td>Steps to reproduce</td>
+<td>Numbered, minimal, starting from a known state</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>What the specification says should happen, with the source</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>What happened, stated as observed fact</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>Every time, or an intermittent rate such as 3 of 5 attempts</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshot, log excerpt or recording</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>Proposed by the tester from the effect</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Set at triage by the business</td>
+</tr>
+<tr>
+<td>Workaround</td>
+<td>What a user can do meanwhile, if anything</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare two reports of the same problem. The weak one reads: "Booking is broken for full classes." It has no build, no steps, no expected result and no evidence, and a developer will spend a morning guessing. The strong one reads: "Build 0.9.4, test environment. A Riverside 6:00 yoga session has capacity 20 and 20 Confirmed bookings. Member M-1042 with an Active membership requests a booking. Expected: status Waitlisted and a waitlist position shown (FR-02). Actual: status Confirmed; the roster shows 21 of 20. Reproduced 3 of 3 attempts. Trace: TC-01-05." A developer can reproduce that in two minutes.</p>
+<p>Four habits make reports work. <strong>One defect per report</strong>, so each can be fixed, verified and tracked on its own. <strong>Facts before theories</strong>: write what you saw, and keep guesses about the cause in a separate comment. <strong>Search before filing</strong>, because a duplicate wastes triage time. <strong>Neutral tone</strong>: describe the product, never the person who wrote the code.</p>
+<h3 id="severity-and-priority-are-different-questions">Severity and priority are different questions</h3>
+<figure class="diagram" id="fig-w14b-severity-priority"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="A two by two grid of severity against priority with a Pulse Fitness example in each cell: last seat granted twice is high and high, report export crash for a rare request is high severity and low priority, misspelled studio name on the confirmation is low severity and high priority, misaligned help text is low and low"><title>Severity versus priority grid</title><desc>A two by two grid. Columns are priority, low then high. Rows are severity, high then low. High severity and high priority: the last seat is granted to two members at once, fix now. High severity and low priority: the utilization report export crashes for a three year custom range that nobody has asked for, plan it and offer a workaround. Low severity and high priority: the studio name is misspelled on the booking confirmation days before launch, fix it first. Low severity and low priority: help text is slightly misaligned on the manager dashboard, defer.</desc><text class="dg-text" x="420" y="24" text-anchor="middle" style="font-size:13px;font-weight:700;">Priority: how soon the business needs the fix</text><text class="dg-muted" x="275.0" y="48" text-anchor="middle" style="font-size:12px;">Lower</text><text class="dg-muted" x="565.0" y="48" text-anchor="middle" style="font-size:12px;">Higher</text><text class="dg-text" transform="translate(30 206) rotate(-90)" text-anchor="middle" style="font-size:13px;font-weight:700">Severity: how bad the effect is</text><text class="dg-muted" x="120" y="135.0" text-anchor="end" style="font-size:12px;">Higher</text><text class="dg-muted" x="120" y="285.0" text-anchor="end" style="font-size:12px;">Lower</text><rect class="dg-warn" x="134" y="60" width="282" height="142" rx="8"/><text class="dg-text" x="275.0" y="90" text-anchor="middle" style="font-size:14px;font-weight:700;">Plan it, offer a workaround</text><text class="dg-text" x="275.0" y="118" text-anchor="middle" style="font-size:13px;">Report export crashes on a</text><text class="dg-text" x="275.0" y="136" text-anchor="middle" style="font-size:13px;">three-year custom range that</text><text class="dg-text" x="275.0" y="154" text-anchor="middle" style="font-size:13px;">nobody has requested yet</text><rect class="dg-bad" x="424" y="60" width="282" height="142" rx="8"/><text class="dg-text" x="565.0" y="90" text-anchor="middle" style="font-size:14px;font-weight:700;">Fix now</text><text class="dg-text" x="565.0" y="118" text-anchor="middle" style="font-size:13px;">The last seat is granted to</text><text class="dg-text" x="565.0" y="136" text-anchor="middle" style="font-size:13px;">two members at once</text><rect class="dg-box" x="134" y="210" width="282" height="142" rx="8"/><text class="dg-text" x="275.0" y="240" text-anchor="middle" style="font-size:14px;font-weight:700;">Defer, review each release</text><text class="dg-text" x="275.0" y="268" text-anchor="middle" style="font-size:13px;">Help text is slightly</text><text class="dg-text" x="275.0" y="286" text-anchor="middle" style="font-size:13px;">misaligned on the manager</text><text class="dg-text" x="275.0" y="304" text-anchor="middle" style="font-size:13px;">dashboard</text><rect class="dg-accent" x="424" y="210" width="282" height="142" rx="8"/><text class="dg-text" x="565.0" y="240" text-anchor="middle" style="font-size:14px;font-weight:700;">Fix early, it is cheap</text><text class="dg-text" x="565.0" y="268" text-anchor="middle" style="font-size:13px;">Studio name is misspelled on</text><text class="dg-text" x="565.0" y="286" text-anchor="middle" style="font-size:13px;">the booking confirmation,</text><text class="dg-text" x="565.0" y="304" text-anchor="middle" style="font-size:13px;">days before launch</text><text class="dg-muted" x="420" y="384" text-anchor="middle" style="font-size:12px;">Testers propose severity from the effect; the business sets priority at triage.</text><text class="dg-muted" x="420" y="402" text-anchor="middle" style="font-size:12px;">The two can disagree, and that is why there are two fields.</text></svg><figcaption>Severity measures the effect of a defect. Priority measures how soon the business wants it fixed. The two are set by different people and can disagree.</figcaption></figure>
+<p><strong>Severity</strong> is about the effect: data corruption, a security breach, an outage or a failed core function is high; a rarely used function failing with a workaround is middling; a cosmetic flaw is low. The tester proposes it from what happened. <strong>Priority</strong> is about timing and is a business decision made at triage with the schedule in front of everyone. Merging the two into one "how bad" number loses information. A misspelled studio name on the booking confirmation is trivial in effect and urgent in practice, because every member will see it in the week before launch. A crash in a seldom-requested report export is serious in effect and can wait. Teams often define four severity levels such as Critical, Major, Minor and Cosmetic, and write down what each means for their system so that two testers rate the same defect the same way. When two testers rate one defect differently, the written definitions settle it, by asking whether a workaround exists and whether any data was damaged, rather than seniority.</p></section>
+<section class="lsec" id="the-defect-lifecycle"><h2>The defect lifecycle</h2><h3 id="a-state-machine-for-a-report">A state machine for a report</h3>
+<p>A defect report is an object with a lifecycle, and the lifecycle is a state machine in the notation you learned in Week 7B. The states record where the report stands, the events record who did what, and the guards record the rule that must hold for the move to be allowed.</p>
+<figure class="diagram" id="fig-w14b-defect-lifecycle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-label="State machine for a defect report with states New, Open, Fixed, Closed, Rejected, Deferred and Duplicate, eleven numbered transitions, and a legend listing each transition's event, guard and effect"><title>Defect lifecycle state machine</title><desc>State machine for a defect report. Initial dot into New. New to Open on triageAccepts with guard reproduced, in scope and not a duplicate; New to Rejected on triageRejects; New to Duplicate on triageDuplicate. Open to Fixed on fixCommitted; Fixed to Closed on retestPasses with guard passes in the fix build; Fixed back to Open on retestFails. Open to Deferred on deferDecision with guard severity is not Critical; Deferred to Open on releaseScheduled. Open to Rejected on notADefect; Rejected to Open on newEvidence. Closed to Open on defectReturns. A numbered list below gives the full event, guard and effect for each transition. Duplicate is terminal.</desc><defs><marker id="w14b-defect-lifecycle-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="40" y="150" width="96" height="48" rx="16"/><text class="dg-text" x="88.0" y="179.0" text-anchor="middle" style="font-size:13px;font-weight:600;">New</text><rect class="dg-box" x="236" y="150" width="96" height="48" rx="16"/><text class="dg-text" x="284.0" y="179.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Open</text><rect class="dg-accent" x="452" y="150" width="96" height="48" rx="16"/><text class="dg-text" x="500.0" y="179.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Fixed</text><rect class="dg-good" x="650" y="150" width="96" height="48" rx="16"/><text class="dg-text" x="698.0" y="179.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Closed</text><rect class="dg-warn" x="40" y="50" width="96" height="48" rx="16"/><text class="dg-text" x="88.0" y="79.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Rejected</text><rect class="dg-warn" x="236" y="250" width="96" height="48" rx="16"/><text class="dg-text" x="284.0" y="279.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Deferred</text><rect class="dg-warn" x="40" y="250" width="96" height="48" rx="16"/><text class="dg-text" x="88.0" y="279.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Duplicate</text><circle class="dg-box" cx="124" cy="262" r="6.5"/><circle class="dg-filled" cx="124" cy="262" r="3"/><circle class="dg-filled" cx="16" cy="174" r="6"/><path class="dg-line" d="M22 174 L40 174" marker-end="url(#w14b-defect-lifecycle-m-open)"/><path class="dg-line" d="M136 174 L236 174" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="186.0" y="166" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">triageAccepts</text><circle class="dg-accent" cx="186.0" cy="192" r="9"/><text class="dg-text" x="186.0" y="196" text-anchor="middle" style="font-size:11px;font-weight:700;">1</text><path class="dg-line" d="M70 150 L70 98" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="78" y="130" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">triageRejects</text><circle class="dg-accent" cx="54" cy="124" r="9"/><text class="dg-text" x="54" y="128" text-anchor="middle" style="font-size:11px;font-weight:700;">2</text><path class="dg-line" d="M70 198 L70 250" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="78" y="226" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">triageDuplicate</text><circle class="dg-accent" cx="54" cy="220" r="9"/><text class="dg-text" x="54" y="224" text-anchor="middle" style="font-size:11px;font-weight:700;">3</text><path class="dg-line" d="M332 162 L452 162" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="392.0" y="154" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">fixCommitted</text><circle class="dg-accent" cx="458.0" cy="150" r="9"/><text class="dg-text" x="458.0" y="154" text-anchor="middle" style="font-size:11px;font-weight:700;">4</text><path class="dg-line" d="M452 186 L332 186" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="392.0" y="204" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">retestFails</text><circle class="dg-accent" cx="444.0" cy="202" r="9"/><text class="dg-text" x="444.0" y="206" text-anchor="middle" style="font-size:11px;font-weight:700;">5</text><path class="dg-line" d="M548 174 L650 174" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="599.0" y="166" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">retestPasses</text><circle class="dg-accent" cx="599.0" cy="192" r="9"/><text class="dg-text" x="599.0" y="196" text-anchor="middle" style="font-size:11px;font-weight:700;">6</text><path class="dg-line" d="M264 198 L264 250" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="256" y="238" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">deferDecision</text><circle class="dg-accent" cx="280" cy="222" r="9"/><text class="dg-text" x="280" y="226" text-anchor="middle" style="font-size:11px;font-weight:700;">7</text><path class="dg-line" d="M304 250 L304 198" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="320" y="238" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">releaseScheduled</text><circle class="dg-accent" cx="324" cy="222" r="9"/><text class="dg-text" x="324" y="226" text-anchor="middle" style="font-size:11px;font-weight:700;">8</text><path class="dg-line" d="M260 150 L260 74 L136 74" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="178" y="68" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">notADefect</text><circle class="dg-accent" cx="276" cy="112" r="9"/><text class="dg-text" x="276" y="116" text-anchor="middle" style="font-size:11px;font-weight:700;">9</text><path class="dg-line" d="M88 50 L88 20 L292 20 L292 150" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="164" y="14" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">newEvidence</text><circle class="dg-accent" cx="308" cy="112" r="9"/><text class="dg-text" x="308" y="116" text-anchor="middle" style="font-size:11px;font-weight:700;">10</text><path class="dg-line" d="M698 150 L698 40 L316 40 L316 150" marker-end="url(#w14b-defect-lifecycle-m-open)"/><text class="dg-text" x="520" y="34" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">defectReturns</text><circle class="dg-accent" cx="590" cy="55" r="9"/><text class="dg-text" x="590" y="59" text-anchor="middle" style="font-size:11px;font-weight:700;">11</text><text class="dg-text" x="12" y="336" text-anchor="start" style="font-size:13px;font-weight:700;">Transitions: event [guard] / effect</text><text class="dg-mono" x="12" y="358" text-anchor="start" style="font-size:11px;">1  triageAccepts [reproduced, in scope, not a duplicate] / set severity, priority and owner</text><text class="dg-mono" x="12" y="375" text-anchor="start" style="font-size:11px;">2  triageRejects [as specified or not reproducible, not a duplicate] / record the reason</text><text class="dg-mono" x="12" y="392" text-anchor="start" style="font-size:11px;">3  triageDuplicate [matches an existing report] / link to the original, merge evidence</text><text class="dg-mono" x="12" y="409" text-anchor="start" style="font-size:11px;">4  fixCommitted [change is in a test build] / record the build number</text><text class="dg-mono" x="12" y="426" text-anchor="start" style="font-size:11px;">5  retestFails [defect still present in the fix build] / attach new evidence, notify the developer</text><text class="dg-mono" x="12" y="443" text-anchor="start" style="font-size:11px;">6  retestPasses [passes in the fix build, checked by a tester, not the developer] / run regression tests</text><text class="dg-mono" x="12" y="460" text-anchor="start" style="font-size:11px;">7  deferDecision [severity is not Critical, triage board approves] / record the target release</text><text class="dg-mono" x="12" y="477" text-anchor="start" style="font-size:11px;">8  releaseScheduled [target release reached] / reassign an owner</text><text class="dg-mono" x="12" y="494" text-anchor="start" style="font-size:11px;">9  notADefect [triage board agrees the behavior matches the specification] / record the reason</text><text class="dg-mono" x="12" y="511" text-anchor="start" style="font-size:11px;">10 newEvidence [reporter shows the behavior breaks the specification] / reopen for triage</text><text class="dg-mono" x="12" y="528" text-anchor="start" style="font-size:11px;">11 defectReturns [same defect reproduces in a later build] / link the build (policy choice, see text)</text><text class="dg-muted" x="12" y="551" text-anchor="start" style="font-size:12px;">Duplicate (bullseye) is terminal. Closed is not final here because policy allows a returning defect to reopen.</text></svg><figcaption>The defect lifecycle used in this course. The numbered list under the diagram gives the event, guard and effect for each transition.</figcaption></figure>
+<p>Read the diagram as a story. A report starts <strong>New</strong>: filed, not yet reviewed. Triage decides one of three things. If the defect was reproduced, is in scope and is not a duplicate, it becomes <strong>Open</strong>, with an owner, a severity and a priority. If it matches an existing report it becomes <strong>Duplicate</strong> and links to the original. If the behavior is as specified, or cannot be reproduced even after the reporter has been asked for more detail, it becomes <strong>Rejected</strong>, with the reason recorded. The reporter can send a Rejected report back to Open by supplying new evidence.</p>
+<p>From <strong>Open</strong>, the developer commits a fix and the report becomes <strong>Fixed</strong>. This is the state people misread. Fixed means a developer claims the defect is resolved in a named build. It does not mean the defect is gone. Only a retest in that build, performed by someone other than the developer, moves the report to <strong>Closed</strong>, and the retest runs related regression tests too. If the retest fails, the report returns to Open with fresh evidence. That return is called a bounce, and a report that bounces twice is a signal to pair the tester with the developer and re-read the report, because the cause is often a missing step or a misunderstood requirement.</p>
+<p>The side branch is <strong>Deferred</strong>: the board decides to ship without fixing the defect now and records a target release. The guard on that transition is the interesting rule: severity must not be Critical. A Critical defect is fixed or escalated, never parked. When the target release arrives, the report returns to Open with a fresh owner.</p>
+<h3 id="rules-that-keep-the-machine-honest">Rules that keep the machine honest</h3>
+<ul>
+<li><strong>Guards must not overlap.</strong> Triage checks for duplicates first, so a report cannot be both accepted and marked Duplicate. The same lesson applied to the Membership machine in Week 7B: overlapping guards make a model ambiguous, and in a tracker they make two people disagree about what happens next.</li>
+<li><strong>Roles belong to events.</strong> Triage owns the accept, reject, duplicate and defer decisions. The developer owns fixCommitted. A tester owns retestPasses and retestFails. A report is only trustworthy if the wrong person cannot fire an event.</li>
+<li><strong>Illegal moves are rejected.</strong> A defect cannot jump from New to Fixed, because nobody has accepted it. It cannot jump from Open to Closed, because nobody has retested it. Real trackers let administrators configure these rules, and the configured workflow should match this machine or a deliberately chosen variant.</li>
+<li><strong>Closed needs a policy.</strong> If the same defect shows up again in a later build, either reopen the old report (this diagram's transition 11) or keep Closed final and file a new report that links to the old one. Both are defensible. What is not defensible is having no policy, because then every case becomes an argument. Reopening keeps the whole history and the bounce count in one report, but it makes the closed count unstable and can hide that a regression happened. Filing a new linked report keeps closed counts honest and records the regression with its own build, at the price of linking effort. Many teams use the new report for regressions and reopen only when a fix was reverted by mistake. The widget below has a switch for it.</li>
+</ul>
+<figure class="widget" id="widget-defect-lifecycle" data-widget="defect-lifecycle"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Follow a Pulse Fitness defect through the lifecycle. Set the facts the guards read, fire events, and watch which transitions are enabled, which are blocked by a guard, and which the state does not handle at all. A guided run plays each idea one event at a time.</figcaption></figure></section>
+<section class="lsec" id="running-a-test-cycle-and-the-release-decision"><h2>Running a test cycle and the release decision</h2><h3 id="environment-and-data">Environment and data</h3>
+<p>A test environment is a copy of the production architecture, sized down, where defects can be provoked without harming anyone. For the PBMS that means the tiers from Lecture 13B: a tablet browser, a studio network that can be made slow or cut off, an application server, and a database. Two properties matter most. First, the environment must be controllable: the tester can set the clock, so boundary cases around class start and end do not require waiting until 6:00, and can break the network on purpose to exercise the offline queue. Second, the environment must be safe. Test data is synthetic: invented members in every membership status, a class seeded with 19 of 20 seats taken, and a gateway in its test mode. Real member records are never copied in, and the PBMS never handles real card numbers, which also matches the security target from Lecture 13B. Reset the data between runs, or one test's leftovers will fail the next.</p>
+<h3 id="cycles-smoke-tests-and-regression">Cycles, smoke tests and regression</h3>
+<p>Testing happens in cycles, each against a numbered build. A cycle begins by checking entry criteria and running the smoke test. Then the planned cases run, results go into the <strong>test log</strong>, and defects go into the tracker. Failures lead to fixes, fixes lead to a new build, and the next cycle repeats the work. Every new build also re-runs the <strong>regression</strong> suite, because fixing one defect can break something that worked. Cycle one explores; later cycles converge. A schedule with a single test cycle at the end of construction assumes that nothing will fail, and no experienced team believes that. An illustrative plan inside months five to seven runs cycle one early in month six to explore, cycle two about three weeks later to verify fixes and widen coverage, and cycle three with acceptance testing in month seven. Acceptance deserves real front-desk associates and a studio manager, because they will notice a system that passes every case and still does not fit the Saturday morning rush.</p>
+<h3 id="metrics-and-what-they-can-tell-you">Metrics and what they can tell you</h3>
+<p>Four numbers tell most of the story.</p>
+<ul>
+<li><strong>Execution progress</strong>: how many planned cases are executed, passed, failed and blocked. It says how much of the plan has been run.</li>
+<li><strong>Defects by severity and state</strong>: how many are open, fixed awaiting retest, deferred and closed, split by severity. It says how risky the build is now.</li>
+<li><strong>Open versus closed trend</strong>: if found defects keep outpacing closed ones, the build is not converging.</li>
+<li><strong>Defect removal efficiency (DRE)</strong>: defects found before release divided by defects found before plus after release. If the team found 46 defects before release and users found 4 more in the first month, DRE is 46 divided by 50, or 92 percent. Those figures are illustrative. DRE can only be computed after the fact, which makes it a learning tool for the next project, not a gate for this one.</li>
+</ul>
+<p>Metrics are signals, not targets. A team rewarded for a high pass rate will write easy tests, and a team rewarded for closing defects will close them too fast. Look at the numbers together and ask what they hide.</p>
+<h3 id="the-release-decision">The release decision</h3>
+<p>At the end of a cycle the test lead compares status with the exit criteria and writes a recommendation: go, go with named conditions, or no-go. The decision belongs to the sponsor, and the analyst's job is to put the facts in front of her. Shipping with known, understood and deferred defects is normal. The dangerous release is the one where the team does not know what it has not found. The list of open and deferred defects, with their severities and workarounds, is the residual risk the sponsor accepts, so it should be signed. This is also where testing connects forward: a pilot at one studio, which Lecture 15A covers as a conversion strategy, acts as a real-world check on top of the tests, and the defects it exposes enter the same lifecycle.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>It is early in month six of the Pulse Fitness project. The build is 0.9.4, the booking and check-in areas are ready for system test, and Renee Okafor wants to know whether the Riverside studio can pilot the system. You are the analyst supporting the test lead, and the test plan from this lecture is in force.</p>
+<p><strong>Step 1: plan from risk.</strong> The risk table puts waitlist and capacity logic first and check-in with the offline queue second. Cycle one therefore plans 24 cases, weighted toward those two areas: the five UC-06 cases, the Booking state table, the three capacity boundary cases and a concurrency case for the last seat.</p>
+<p><strong>Step 2: run the cycle.</strong> The entry check passes: the smoke test is green and the data is loaded. The testers execute 22 of the 24 cases. Two are Blocked by a check-in screen defect, and a Blocked status says exactly that. Of the 22 executed, 17 pass and 5 fail. The cycle produces ten defect reports, DEF-12 to DEF-21. The reports are also a map: if most of them sit in the offline queue area, the plan was right to rank that area second.</p>
+<p><strong>Step 3: report the boundary failure.</strong> TC-01-05 requests a seat in a class already holding 20 Confirmed bookings, and the system confirms it. The tester files DEF-14 with the strong report shown earlier. Severity is Major: the first 20 bookings behave and a manager can move a member by hand, but the symptom is the overfilling that the project exists to cure. Priority is High, because the pilot cannot start with it open. A front-desk associate in an early alpha session files the same symptom as DEF-15, and triage marks it <strong>Duplicate</strong> of DEF-14.</p>
+<p><strong>Step 4: walk the lifecycle.</strong> At triage DEF-14 is reproduced 3 of 3 times, so it moves New to Open on triageAccepts. The developer commits a fix and it moves to Fixed in build 0.9.5. The tester retests: the 21st request is now Waitlisted, but cancelling the 20th seat and rebooking leaves the count wrong. The retest fails, and the report <strong>bounces</strong> back to Open with the new steps attached. The second fix lands in build 0.9.6. A tester other than the developer repeats both scenarios, both pass, the regression suite is clean, and DEF-14 moves to Closed. DEF-18, the last-seat race, is Critical and gets the same path with no option to defer. DEF-21, a typo in an email footer, is Cosmetic and is deferred to release 1.1 by the board with a recorded target.</p>
+<p><strong>Step 5: handle a rejection.</strong> A front-desk associate reports that check-in refuses a member who arrives after class ended, DEF-17. Triage checks the Booking state machine: checkIn is allowed only on the class day and before class end. The behavior matches the specification, so DEF-17 is Rejected with that reason. The reporter is told, and the front-desk training notes gain a line. If the associates still believe the rule is wrong, that becomes a change request to the requirement, not a defect.</p>
+<p><strong>Step 6: read the exit criteria.</strong> The status at the end of cycle one, with illustrative thresholds, is below.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Exit criterion</th>
+<th>Status after cycle one</th>
+<th>Met?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All high-risk cases executed</td>
+<td>22 of 24 executed; 2 Blocked by a check-in defect</td>
+<td>No</td>
+</tr>
+<tr>
+<td>No open Critical defect</td>
+<td>DEF-18 Closed after an independent retest</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>No open Major without a signed workaround</td>
+<td>DEF-13 (tablet check-in accepted for a member who cancelled while offline, then rejected at sync) is open</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Deferred defects reviewed by the sponsor</td>
+<td>DEF-21 deferred and listed</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>All cases for the top three risks pass</td>
+<td>Two failed cases remain in the offline queue area</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The recommendation is no-go for the pilot yet, with a clear path: fix DEF-13, unblock and run the two Blocked cases, rerun regression, and hold cycle two before the pilot date. The sponsor can see the reasons and the trade, and she can decide how much of the schedule buffer to spend.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li><strong>Writing expected results from the program's behavior.</strong> If the expected result is copied from what the system did, the test cannot fail. Take it from the specification, the use case or the state machine.</li>
+<li><strong>Testing only the happy path.</strong> Skipping boundary values, negative cases, illegal events and concurrent requests leaves out exactly the places where defects cluster.</li>
+<li><strong>Treating severity and priority as one number.</strong> A cosmetic defect on the confirmation screen can be urgent, and a serious defect in a rare function can wait. Record both and let different people own them.</li>
+<li><strong>Closing a defect on the developer's word.</strong> Fixed means a fix was committed. Closed means an independent retest passed in that build and regression is clean.</li>
+<li><strong>Judging readiness by pass rate alone.</strong> A 95 percent pass rate can hide a single Critical defect, so exit criteria must name open defects by severity and the status of high-risk cases, not only a percentage.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">A class has capacity 20. Which trio of booking requests best probes the capacity boundary?</p><div class="copts"><button type="button" class="copt" data-i="0">The 5th, 10th and 15th request</button><button type="button" class="copt" data-i="1">The 19th, 20th and 21st request</button><button type="button" class="copt" data-i="2">The 1st, 50th and 100th request</button></div><p class="cwhy"><b class="cverdict"></b> Defects cluster at the edge between classes, so test one under the edge, the last valid value and the first invalid value. Here the edge falls between the 20th and 21st request.</p></div>
+<div class="check" data-correct="0"><p class="cq">Days before launch, the booking confirmation screen shows the studio name misspelled. How should the defect be classified?</p><div class="copts"><button type="button" class="copt" data-i="0">Low severity and high priority</button><button type="button" class="copt" data-i="1">High severity and low priority</button><button type="button" class="copt" data-i="2">High severity and high priority</button><button type="button" class="copt" data-i="3">It is not a defect because the booking still works</button></div><p class="cwhy"><b class="cverdict"></b> The effect on the system is trivial, so severity is low, but every member will see it and the business wants it fixed first, so priority is high. Severity and priority are separate judgments.</p></div>
+<div class="check" data-correct="1"><p class="cq">A developer commits a fix for DEF-14, runs the retest alone, and it passes. What should happen to the report?</p><div class="copts"><button type="button" class="copt" data-i="0">Move to Closed immediately</button><button type="button" class="copt" data-i="1">Stay in Fixed until a tester other than the developer verifies it in the fix build</button><button type="button" class="copt" data-i="2">Return to New so that triage can accept it again</button></div><p class="cwhy"><b class="cverdict"></b> The guard on retestPasses requires verification by someone other than the developer, because Fixed only means a fix was claimed. Closed means it was independently verified.</p></div>
+<div class="check" data-correct="1"><p class="cq">A test case in the plan traces to no requirement and no use-case flow. What is the most likely meaning?</p><div class="copts"><button type="button" class="copt" data-i="0">It is the strongest kind of test because it is independent of the requirements</button><button type="button" class="copt" data-i="1">Either a requirement is missing from the specification or the test has no purpose, so find out which</button><button type="button" class="copt" data-i="2">Nothing, because trace links are optional for automated tests</button></div><p class="cwhy"><b class="cverdict"></b> Orphan tests are a signal. Either the specification has a gap that the test is quietly covering, or the test is wasted effort. The traceability matrix exists to surface both cases.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> The Pulse Cancel a Booking use case lets a member cancel a Confirmed booking before class start. When the cancelled seat is in a full class, the next member on the waitlist should be promoted, which in the Booking state machine is Waitlisted to Confirmed on spotOpened. Your team is the test group for this area in cycle two. Your tester then finds that a member who cancels at 5:59 for a 6:00 class is cancelled correctly, but the waitlisted member is not promoted until the next morning.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 3 minutes) Read the Booking state machine and the Cancel a Booking behavior in Week 7B and your Assignment 3 use cases. Agree on the guard on memberCancels and on spotOpened.</li>
+<li>(3 to 13 minutes) Write six test cases in a table with ID, trace, setup, steps and expected result. Include boundary cases for the cancellation cutoff (one minute before start, at start, one minute after), a promotion case, a waitlist-empty case, and one illegal event, such as memberCancels on a CheckedIn booking.</li>
+<li>(13 to 18 minutes) Add a trace column that links every case to a requirement or flow, and mark the two cases you would automate first and why.</li>
+<li>(18 to 25 minutes) Write the defect report for the symptom above: title, build, environment, steps, expected, actual, frequency, severity, priority and trace. Propose severity and priority separately and justify each in one sentence.</li>
+<li>(25 to 30 minutes) Walk the report through the lifecycle by naming each event and guard in order: triage, fix, a retest that fails once, a second fix, and the independent retest. Then say what the guard on deferDecision would do if someone proposed deferring it as Critical.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the six-case table, the defect report and the ordered list of lifecycle events with guards, handed in at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Expected results come from the specification; boundary and illegal-event cases are present; the lifecycle path uses correct events and guards; severity and priority are separate and justified</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Uses the Booking state machine, the cancellation guard, the waitlist promotion rule and realistic Pulse data such as capacity 20</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>The report is reproducible by a stranger; each test traces to something; the page is readable in a single pass</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>A test plan answers what will be tested, how deeply, in what environment, by whom and when, and how the team will know it is finished. Risk, the product of likelihood and impact, decides where the effort goes, and entry and exit criteria turn "done" into a set of checks. Test cases trace to requirements and use-case flows, and their expected results come from the specification. Four black-box techniques choose inputs sensibly: equivalence classes, boundary values, state-transition coverage and decision tables, with exploratory and concurrency tests for what scripts miss. A defect report must be reproducible, and severity and priority are separate judgments made by different people. The defect lifecycle is a state machine in which Fixed is not Closed, a Critical defect cannot be deferred, and a failed retest bounces the report back to Open. A test cycle is read through its metrics against the exit criteria, and the release decision rests on open defects and risk, not a pass rate alone. In the next lecture, 15A, we move from a tested system to one that is switched on at all four studios.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 15A, Installation and operation: conversion, change management and post-implementation, moves from a system that has been tested to a system that has to be switched on. You will compare direct and parallel conversion, pilot, phased and simultaneous rollout, and whole-system and modular conversion. A pilot at one studio is the real-world sequel to the test cycles in this lecture, and the defects it surfaces will flow through the same lifecycle. Bring your exit criteria table, because the conversion strategy you choose depends on how much risk is left after testing.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, the chapter on construction (Chapter 12 in the course reading plan): testing levels, test planning, test cases and recording defects.</li>
+<li>Myers, Sandler and Badgett, <em>The Art of Software Testing</em>, third edition (2011): the classic treatment of equivalence partitioning, boundary-value analysis and why testing aims to find defects.</li>
+<li>ISO/IEC/IEEE 29119-3, <em>Software and systems engineering, Software testing, Test documentation</em>: an outline for test plans, test cases and test reports; use it as a checklist, not a template to copy.</li>
+<li>Pulse Fitness case packet and the Week 7B Booking and Membership state machines (course materials): the company, the testing budget line, the schedule window and the canonical state machines used here. All thresholds, scores, counts and defect numbers in this lecture are illustrative exercise values, not case facts.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-14-b-script.html">Script and scenes</a><a href="week-14-b-transcript.html">Transcript</a><a href="week-14-b-outline.html">Slides outline</a><a href="scripts/week-14-b-scenes.json">scenes.json</a><a href="scripts/week-14-b-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-14-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/defect-lifecycle.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

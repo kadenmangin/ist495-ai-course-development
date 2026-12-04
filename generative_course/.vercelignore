@@ -1,0 +1,14 @@
+# Only docs/ (the site), api/ and server/ are needed on the host. Keep the rest, including large videos, out of the upload.
+.venv
+node_modules
+course
+grading
+media
+tests
+scripts
+inbox
+reference
+.git
+.env
+.env.*
+!.env.example

@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-03",
+ "title": "State Machine Engine",
+ "week": 7,
+ "due": 8,
+ "source": "course/labs/lab-03/rubric.md",
+ "solution_file": "course/labs/lab-03/solution",
+ "context_files": [
+  "course/labs/lab-03/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-03/tests",
+  "tests": 20,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "build_machine",
+    "tests": 4,
+    "focus": "basic construction; unknown initial/final/transition-state rejected"
+   },
+   {
+    "group": "available_transitions / fire basics",
+    "tests": 3,
+    "focus": "unguarded match; happy-path firing; no-match error"
+   },
+   {
+    "group": "ambiguity rejection",
+    "tests": 2,
+    "focus": "two unconditional transitions on the same (state, event); two guarded transitions both true at once"
+   },
+   {
+    "group": "is_final",
+    "tests": 1,
+    "focus": "final vs. non-final"
+   },
+   {
+    "group": "run",
+    "tests": 2,
+    "focus": "multi-step happy path; propagates an error on a bad event"
+   },
+   {
+    "group": "reachable_states",
+    "tests": 2,
+    "focus": "toy machine; a deliberately unreachable state is excluded"
+   },
+   {
+    "group": "the canonical Booking machine",
+    "tests": 6,
+    "focus": "states/initial/final match Week 7 Lecture B exactly; confirmed path; waitlist path; no-show path; overlapping capacity guards rejected; every state reachable"
+   }
+  ]
+ },
+ "grader_notes": "- `fire` re-implements the (state, event, guard) matching logic separately from `available_transitions` → −5 code quality even if tests pass.\n- `reachable_states` that only looks one hop deep instead of traversing the whole graph → autograder test fails (already counted).\n- Guard keys hardcoded with different spelling than the table in the README (e.g., `seatsAvailable` instead of `seats_available`) → every Booking-machine test fails; check spelling first if that whole group is red.\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-03/tests -v` runs the reference solution (20/20).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "`fire` is implemented in terms of `available_transitions` (not a second, separate matching loop)",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "`fire` is implemented in terms of `available_transitions` (not a second, separate matching loop)"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, short functions, docstrings kept or improved",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, short functions, docstrings kept or improved"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "Errors raised as `StateMachineError` with a message naming the state and event",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Errors raised as `StateMachineError` with a message naming the state and event"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): explain, in your own words, why `fire` treats \"more than one matching transition\" as an error rather than just picking the first match — connect it to Week 7 Lecture B's discussion of overlapping guards. AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Correctly explains why \"more than one match\" is treated as an error, not resolved by picking the first",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Correctly explains why \"more than one match\" is treated as an error, not resolved by picking the first"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Explicitly connects this to Week 7 Lecture B's overlapping-guard discussion (for example two Confirmed→Cancelled transitions with overlapping guards)",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Explicitly connects this to Week 7 Lecture B's overlapping-guard discussion (for example two Confirmed→Cancelled transitions with overlapping guards)"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-07-lab-03"
+}

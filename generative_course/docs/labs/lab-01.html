@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 01 — Use-Case Model Validator</title>
+<meta name="description" content="Lab 01 — Use-Case Model Validator for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 01 — Use-Case Model Validator</span></p><h1>Lab 01 — Use-Case Model Validator</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 6 · <strong>Tied to:</strong> Week 5 Lecture B (Use-Case Diagrams)</p>
+<h2>Background</h2>
+<p>A use-case model is only useful if its relationships are used correctly: «include» and «extend» connect use cases (not actors), generalization connects two elements of the <em>same</em> kind, associations connect an actor to a use case, and the whole model shouldn't have relationship cycles or use cases nobody actually performs. In this lab you build the checker Assignment 3's use-case diagrams are graded against in spirit.</p>
+<h2>Data model</h2>
+<p>A use-case model is a Python dict:</p>
+<pre><code class="language-python">{
+    &quot;actors&quot;: [&quot;Member&quot;, &quot;Instructor&quot;, &quot;Payment Gateway&quot;],
+    &quot;use_cases&quot;: [&quot;Book a Class&quot;, &quot;Join Waitlist&quot;, &quot;Verify Active Membership&quot;,
+                  &quot;Cancel a Booking&quot;, &quot;Schedule PT Session&quot;],
+    &quot;associations&quot;: [
+        {&quot;actor&quot;: &quot;Member&quot;, &quot;use_case&quot;: &quot;Book a Class&quot;},
+        {&quot;actor&quot;: &quot;Member&quot;, &quot;use_case&quot;: &quot;Cancel a Booking&quot;},
+    ],
+    &quot;relationships&quot;: [
+        {&quot;type&quot;: &quot;include&quot;, &quot;source&quot;: &quot;Book a Class&quot;, &quot;target&quot;: &quot;Verify Active Membership&quot;},
+        {&quot;type&quot;: &quot;extend&quot;, &quot;source&quot;: &quot;Join Waitlist&quot;, &quot;target&quot;: &quot;Book a Class&quot;},
+        {&quot;type&quot;: &quot;generalization&quot;, &quot;source&quot;: &quot;Schedule PT Session&quot;, &quot;target&quot;: &quot;Book a Class&quot;},
+    ],
+}
+</code></pre>
+<ul>
+<li><code>relationships[].type</code> is one of <code>"include"</code>, <code>"extend"</code>, <code>"generalization"</code> and always connects two <strong>use cases</strong> in this simplified model (<code>source</code>/<code>target</code> are use-case names).</li>
+<li><code>associations[]</code> always connects an <strong>actor</strong> to a <strong>use case</strong>.</li>
+</ul>
+<h2>What to implement</h2>
+<p>Edit <code>starter/usecase_model.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index(model)</code></td>
+<td>Validates structure; raises <code>UseCaseError</code> on a duplicate actor/use-case name, an association or relationship referencing an unknown name, or a relationship whose <code>source</code>/<code>target</code> isn't a use case.</td>
+</tr>
+<tr>
+<td><code>relationship_type_counts(index)</code></td>
+<td><code>{"include": n, "extend": n, "generalization": n}</code>.</td>
+</tr>
+<tr>
+<td><code>actor_use_case_matrix(index)</code></td>
+<td><code>{actor: sorted [use cases they're associated with]}</code>.</td>
+</tr>
+<tr>
+<td><code>orphan_use_cases(index)</code></td>
+<td>Use cases with <strong>no direct actor association</strong> (sorted).</td>
+</tr>
+<tr>
+<td><code>has_relationship_cycle(index)</code></td>
+<td><code>True</code> if following include/extend/generalization edges (as a directed graph) contains a cycle.</td>
+</tr>
+<tr>
+<td><code>validate(model)</code></td>
+<td>Orchestrator; never raises; returns a report dict.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-01/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/usecase_model.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): how you detected the relationship cycle; one relationship-type mistake from your own Assignment 3 draft this validator would have caught (or would catch if you deliberately introduced one); AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>usecase_model.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/usecase_model.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — Use-Case Model Validator.
+
+A use-case model is a dict:
+    {"actors": [str], "use_cases": [str],
+     "associations": [{"actor": str, "use_case": str}],
+     "relationships": [{"type": "include"|"extend"|"generalization",
+                         "source": str, "target": str}]}
+Relationships always connect two use cases (source/target are use-case names).
+Associations always connect an actor to a use case.
+
+Implement every function below. Run:  pytest labs/lab-01/tests -v
+"""
+from __future__ import annotations
+
+RELATIONSHIP_TYPES = {"include", "extend", "generalization"}
+
+
+class UseCaseError(ValueError):
+    """Raised when a use-case model cannot be built (structural problem)."""
+
+
+def build_index(model: dict) -&gt; dict:
+    """Return {"actors": set, "use_cases": set, "associations": [...], "relationships": [...]}.
+
+    Raise UseCaseError on:
+      - a duplicate name in "actors" or in "use_cases"
+      - the same name appearing in both "actors" and "use_cases"
+      - an association whose "actor" or "use_case" is not a known name of that kind
+      - a relationship whose "type" is not in RELATIONSHIP_TYPES
+      - a relationship whose "source" or "target" is not a known use case
+      - a relationship where source == target (a self-relationship)
+    """
+    raise NotImplementedError
+
+
+def relationship_type_counts(index: dict) -&gt; dict:
+    """Return {"include": n, "extend": n, "generalization": n} (0 if none of that type)."""
+    raise NotImplementedError
+
+
+def actor_use_case_matrix(index: dict) -&gt; dict:
+    """Return {actor: sorted list of use cases the actor is directly associated with}.
+
+    Include every actor, even one with an empty list.
+    """
+    raise NotImplementedError
+
+
+def orphan_use_cases(index: dict) -&gt; list:
+    """Return the sorted list of use cases with zero direct actor associations."""
+    raise NotImplementedError
+
+
+def has_relationship_cycle(index: dict) -&gt; bool:
+    """True if the directed graph formed by all relationships (source -&gt; target)
+    contains a cycle.
+    """
+    raise NotImplementedError
+
+
+def validate(model: dict) -&gt; dict:
+    """Never raise. Return:
+        {"ok": bool, "errors": [str], "orphan_use_cases": [...],
+         "relationship_type_counts": {...} or None, "has_cycle": bool or None}
+    If build_index raises UseCaseError, return ok=False, errors=[message],
+    orphan_use_cases=[], relationship_type_counts=None, has_cycle=None.
+    Otherwise ok is True iff there are no orphan use cases and no cycle.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 17). The 17 tests, grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index</code> basic</td>
+<td style="text-align: right;">1</td>
+<td>actors/use-cases sets built correctly</td>
+</tr>
+<tr>
+<td><code>build_index</code> errors</td>
+<td style="text-align: right;">8</td>
+<td>duplicate names, cross-kind name collision, unknown refs, unknown relationship type, unknown relationship use-case ref, self-relationship</td>
+</tr>
+<tr>
+<td>reporting helpers</td>
+<td style="text-align: right;">3</td>
+<td>relationship counts, actor/use-case matrix, orphan detection</td>
+</tr>
+<tr>
+<td>cycle detection</td>
+<td style="text-align: right;">2</td>
+<td>clean model has no cycle; an added back-edge is detected</td>
+</tr>
+<tr>
+<td><code>validate</code> orchestrator</td>
+<td style="text-align: right;">3</td>
+<td>soft-fails on structural error; an orphan-containing model reports <code>ok: False</code>; a fully-associated model reports <code>ok: True</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). A submission that only implements <code>build_index</code> and the reporting helpers still earns most autograder points.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No duplicated logic (one relationship-graph builder, reused by cycle detection)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Errors raised as <code>UseCaseError</code> with a message naming the offending element</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explains the cycle-detection approach correctly (e.g., DFS with a gray/black coloring, or equivalent)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Names a real relationship-type mistake from your own Assignment 3 draft this validator would catch, and why</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li>Treating an actor name and a use-case name of the same string as automatically fine (no cross-kind collision check) → autograder test fails (already counted); note it in feedback.</li>
+<li>Cycle detection that only checks immediate self-loops, not a multi-step cycle → autograder test fails.</li>
+<li>Recomputing the relationship graph separately inside both <code>has_relationship_cycle</code> and elsewhere instead of one shared builder → −5 code quality.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-01/tests -v</code> runs the reference solution (17/17).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>usecase_model.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/usecase_model.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — Use-Case Model Validator (reference solution)."""
+from __future__ import annotations
+
+RELATIONSHIP_TYPES = {"include", "extend", "generalization"}
+
+
+class UseCaseError(ValueError):
+    """Raised when a use-case model cannot be built (structural problem)."""
+
+
+def build_index(model: dict) -&gt; dict:
+    actors = list(model.get("actors", []))
+    use_cases = list(model.get("use_cases", []))
+
+    seen_actors: set = set()
+    for a in actors:
+        if a in seen_actors:
+            raise UseCaseError(f"duplicate actor: {a!r}")
+        seen_actors.add(a)
+
+    seen_uc: set = set()
+    for uc in use_cases:
+        if uc in seen_uc:
+            raise UseCaseError(f"duplicate use case: {uc!r}")
+        seen_uc.add(uc)
+
+    overlap = seen_actors &amp; seen_uc
+    if overlap:
+        raise UseCaseError(f"name(s) used as both actor and use case: {sorted(overlap)}")
+
+    associations = list(model.get("associations", []))
+    for assoc in associations:
+        if assoc["actor"] not in seen_actors:
+            raise UseCaseError(f"association references unknown actor {assoc['actor']!r}")
+        if assoc["use_case"] not in seen_uc:
+            raise UseCaseError(f"association references unknown use case {assoc['use_case']!r}")
+
+    relationships = list(model.get("relationships", []))
+    for rel in relationships:
+        if rel["type"] not in RELATIONSHIP_TYPES:
+            raise UseCaseError(f"unknown relationship type: {rel['type']!r}")
+        if rel["source"] not in seen_uc:
+            raise UseCaseError(f"relationship references unknown use case {rel['source']!r}")
+        if rel["target"] not in seen_uc:
+            raise UseCaseError(f"relationship references unknown use case {rel['target']!r}")
+        if rel["source"] == rel["target"]:
+            raise UseCaseError(f"self-relationship on {rel['source']!r} is not allowed")
+
+    return {
+        "actors": seen_actors,
+        "use_cases": seen_uc,
+        "associations": associations,
+        "relationships": relationships,
+    }
+
+
+def relationship_type_counts(index: dict) -&gt; dict:
+    counts = {t: 0 for t in RELATIONSHIP_TYPES}
+    for rel in index["relationships"]:
+        counts[rel["type"]] += 1
+    return counts
+
+
+def actor_use_case_matrix(index: dict) -&gt; dict:
+    matrix = {actor: [] for actor in index["actors"]}
+    for assoc in index["associations"]:
+        matrix[assoc["actor"]].append(assoc["use_case"])
+    for actor in matrix:
+        matrix[actor] = sorted(matrix[actor])
+    return matrix
+
+
+def orphan_use_cases(index: dict) -&gt; list:
+    associated = {assoc["use_case"] for assoc in index["associations"]}
+    return sorted(index["use_cases"] - associated)
+
+
+def has_relationship_cycle(index: dict) -&gt; bool:
+    graph: dict[str, list[str]] = {uc: [] for uc in index["use_cases"]}
+    for rel in index["relationships"]:
+        graph[rel["source"]].append(rel["target"])
+
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = {uc: WHITE for uc in index["use_cases"]}
+
+    def visit(node: str) -&gt; bool:
+        color[node] = GRAY
+        for neighbor in graph[node]:
+            if color[neighbor] == GRAY:
+                return True
+            if color[neighbor] == WHITE and visit(neighbor):
+                return True
+        color[node] = BLACK
+        return False
+
+    return any(color[uc] == WHITE and visit(uc) for uc in index["use_cases"])
+
+
+def validate(model: dict) -&gt; dict:
+    try:
+        index = build_index(model)
+    except UseCaseError as exc:
+        return {
+            "ok": False,
+            "errors": [str(exc)],
+            "orphan_use_cases": [],
+            "relationship_type_counts": None,
+            "has_cycle": None,
+        }
+
+    orphans = orphan_use_cases(index)
+    cycle = has_relationship_cycle(index)
+    return {
+        "ok": len(orphans) == 0 and not cycle,
+        "errors": [],
+        "orphan_use_cases": orphans,
+        "relationship_type_counts": relationship_type_counts(index),
+        "has_cycle": cycle,
+    }
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-01", "title": "Lab 01 \u2014 Use-Case Model Validator"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-05-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

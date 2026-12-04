@@ -1,0 +1,19 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "docs",
+  "functions": {
+    "api/grade.py": {
+      "includeFiles": "server/**",
+      "maxDuration": 30
+    },
+    "api/submit.py": {
+      "includeFiles": "server/**",
+      "maxDuration": 60
+    },
+    "api/ask.py": {
+      "includeFiles": "server/**",
+      "maxDuration": 30
+    }
+  }
+}

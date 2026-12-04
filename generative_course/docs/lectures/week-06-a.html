@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 Lecture A: Structural modelling: objects, classes and class diagrams</title>
+<meta name="description" content="Lecture A of week 6 of IST 420: Structural modelling: objects, classes and class diagrams.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-06.html">Lectures</a> / <span>Week 6 Lecture A</span></p><h1 class="lec-title">Week 6 · Lecture A: Structural modelling: objects, classes and class diagrams</h1><div class="lec-meta"><span class="badge">~51 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 50:41 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-06/week-06-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:21</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-2.mp4"><span class="t">Part 2</span><span class="d">10:08</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-3.mp4"><span class="t">Part 3</span><span class="d">8:38</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-4.mp4"><span class="t">Part 4</span><span class="d">8:36</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-5.mp4"><span class="t">Part 5</span><span class="d">7:59</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-06/week-06-a-part-6.mp4"><span class="t">Part 6</span><span class="d">6:59</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>The use-case model from Week 5 says what the system does for its actors. It does not say what the system is made of. A structural model fills that gap: it names the things the business keeps information about, says what is known about each thing, and shows how the things connect. In the Unified Modeling Language (UML), the standard family of software modeling diagrams, the structural model of a business system is drawn as a class diagram. This lecture teaches the vocabulary behind that diagram: objects, classes, attributes and operations. It then teaches three ways to find classes (textual analysis of use-case descriptions, brainstorming and patterns), the notation for drawing a class, and the two ideas that make a diagram say something exact, relationships and multiplicity. The running case is Pulse Fitness and its Pulse Booking and Membership System (PBMS). By the end you will have grown a class model from the Book a Class use case, and you will have the tools for Assignment 4 and Lab 02, both assigned this week.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst who cannot model structure will describe a system in sentences, and sentences hide disagreement. When the sponsor says "a member books a class" and the front desk says "a member can be on the waitlist for a class," a class diagram forces the question: is a waitlist spot a different thing from a booking, or the same thing in a different state? Is a class one scheduled event or the whole Tuesday series? Does a booking belong to exactly one member? Each answer becomes a box, a line or a number on the diagram, and the team can see where two stakeholders disagree before anyone writes code.</p>
+<p>The model also has a long downstream life. Developers turn classes into code, database designers later turn them into tables, and testers check behavior against the attributes and operations. A class that was missed during analysis tends to resurface in construction as an expensive surprise. Learning to find classes carefully, and to draw them so that another person reads exactly what you meant, is one of the most reusable skills in the course.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Distinguish an object from a class, and an attribute from an operation, and explain how an analysis operation later becomes a method in design. <span class="co-tag">CO-5</span></li>
+<li>Apply textual analysis to a use-case description to propose candidate classes, attributes and operations, and justify what is rejected. <span class="co-tag">CO-4</span></li>
+<li>Describe how brainstorming and patterns find classes that a single use-case description does not mention. <span class="co-tag">CO-5</span></li>
+<li>Draw a class in UML notation, with three compartments, typed attributes, operations and visibility symbols. <span class="co-tag">CO-5</span></li>
+<li>Draw and read an association with multiplicity from both ends, and name the three special relationships (aggregation, composition and generalization) that Lecture 6B develops. <span class="co-tag">CO-5</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Structural model</dt><dd>A model of the things a system must know about and how they are related, with no statement of the order in which anything happens.</dd></div><div class="termcard"><dt>Class diagram</dt><dd>A UML diagram of classes and the relationships among them; it describes static structure, meaning what is true across time.</dd></div><div class="termcard"><dt>Object</dt><dd>One particular thing in the problem domain, with its own identity and its own attribute values, such as the Tuesday 6 pm cycling session at Riverside.</dd></div><div class="termcard"><dt>Class</dt><dd>A description shared by all objects of one kind, stating which attributes and operations each object has.</dd></div><div class="termcard"><dt>Attribute</dt><dd>A named, typed piece of information that every object of a class holds, such as capacity: Integer.</dd></div><div class="termcard"><dt>Operation</dt><dd>A service that objects of a class can be asked to perform, or a rule they enforce; in design it is implemented as a method.</dd></div><div class="termcard"><dt>Textual analysis</dt><dd>Finding candidate classes, attributes and operations by reading use-case descriptions, with nouns suggesting structure and verbs suggesting behavior.</dd></div><div class="termcard"><dt>Brainstorming</dt><dd>A group technique that produces many candidate classes quickly, with judgment deferred until the list is complete.</dd></div><div class="termcard"><dt>Pattern</dt><dd>A reusable solution to a commonly occurring problem, here a small group of collaborating classes that tends to recur across domains.</dd></div><div class="termcard"><dt>Visibility</dt><dd>A marker (plus, minus, hash or tilde) that says which other classes may use an attribute or operation.</dd></div><div class="termcard"><dt>Association</dt><dd>A structural link between two classes; objects of one are connected to objects of the other.</dd></div><div class="termcard"><dt>Multiplicity</dt><dd>A number or range at the end of an association saying how many objects at that end can be linked to one object at the other end.</dd></div></dl></section>
+<section class="lsec" id="objects-and-classes"><h2>Objects and classes</h2><h3 id="from-behavior-to-structure">From behavior to structure</h3>
+<p>Use cases describe behavior from the outside: an actor does something and the system responds. Behind every sentence of a use-case description are things the system has to remember. "The system verifies that the member's membership is active" assumes the system has members, memberships and a status for each. A structural model makes those assumptions explicit. It shows how the objects behind the business are logically organized, without saying how they are stored, created or changed.</p>
+<p>That last clause matters. A class diagram is static. It records what is true regardless of the moment you look: a booking belongs to one member and one class session, a session has a capacity, a piece of equipment has a condition. It says nothing about order. It does not show that the capacity check happens before the booking is created, or that a booking moves from Requested to Confirmed. Order, interaction and life history belong to the behavioral models of Week 7. Keeping the two apart is what keeps each diagram readable.</p>
+<h3 id="objects">Objects</h3>
+<p>An object is one particular thing, with its own identity. The Tuesday 6 pm cycling session at Riverside is an object. The Saturday 9 am yoga session at Harbor is a different object. A specific member, a specific booking and a specific treadmill are objects. Each has data values of its own and can do things appropriate to what it is.</p>
+<p>Identity is worth stating plainly. Two sessions that happen to have the same topic, the same start time and the same capacity are still two objects, because they are two separate scheduled events with two separate lists of bookings. This is why objects, not just their values, are what the system tracks.</p>
+<h3 id="classes">Classes</h3>
+<p>A class is the description that all objects of one kind share. It says: every ClassSession has a topic, a start time and a capacity, and can check whether it has room. A useful picture is a form. The class is the blank booking form with its labeled fields; the objects are the filled-in forms in the filing cabinet. Every filled form has the same fields and none has the same entries. The objects of a class are also called its instances, and creating one is called instantiation.</p>
+<figure class="diagram" id="fig-w06a-object-vs-class"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="The ClassSession class drawn with attributes topic, startTime, capacity and a derived availableSeats and operations checkCapacity and addBooking, beside two objects named tueSpin and satYoga with different values and dashed arrows from each object to the class"><title>One class, many objects</title><desc>On the left, the class ClassSession drawn as a UML class with attributes topic, startTime, capacity and a derived availableSeats, and operations checkCapacity and addBooking. On the right, two objects of that class: tueSpin with topic Cycling, start time Tuesday 6:00 pm and capacity 20, and satYoga with topic Yoga, start time Saturday 9:00 am and capacity 20. Dashed arrows labelled instantiate run from each object to the class.</desc><defs><marker id="w06a-object-vs-class-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="24" y="30" width="262" height="152"/><line class="dg-line" x1="24" y1="60" x2="286" y2="60"/><line class="dg-line" x1="24" y1="138" x2="286" y2="138"/><text class="dg-text" x="155.0" y="50" text-anchor="middle" style="font-weight:700;">ClassSession</text><text class="dg-mono" x="32" y="77" text-anchor="start">- topic : String</text><text class="dg-mono" x="32" y="94" text-anchor="start">- startTime : DateTime</text><text class="dg-mono" x="32" y="111" text-anchor="start">- capacity : Integer</text><text class="dg-mono" x="32" y="128" text-anchor="start">/ availableSeats : Integer</text><text class="dg-mono" x="32" y="155" text-anchor="start">+ checkCapacity() : Boolean</text><text class="dg-mono" x="32" y="172" text-anchor="start">+ addBooking()</text><text class="dg-muted" x="24" y="20" text-anchor="start" style="font-size:12px;">Class: the description (drawn on the diagram)</text><text class="dg-muted" x="440" y="20" text-anchor="start" style="font-size:12px;">Objects: the actual things (exist while the system runs)</text><rect class="dg-box" x="440" y="36" width="300" height="93"/><line class="dg-line" x1="440" y1="66" x2="740" y2="66"/><text class="dg-text" x="590.0" y="56" text-anchor="middle" style="font-weight:700;">tueSpin : ClassSession</text><line class="dg-line" x1="495.4" y1="60" x2="684.6" y2="60"/><text class="dg-mono" x="450" y="84" text-anchor="start">topic = Cycling</text><text class="dg-mono" x="450" y="101" text-anchor="start">startTime = Tue 6:00 pm</text><text class="dg-mono" x="450" y="118" text-anchor="start">capacity = 20</text><rect class="dg-box" x="440" y="158" width="300" height="93"/><line class="dg-line" x1="440" y1="188" x2="740" y2="188"/><text class="dg-text" x="590.0" y="178" text-anchor="middle" style="font-weight:700;">satYoga : ClassSession</text><line class="dg-line" x1="495.4" y1="182" x2="684.6" y2="182"/><text class="dg-mono" x="450" y="206" text-anchor="start">topic = Yoga</text><text class="dg-mono" x="450" y="223" text-anchor="start">startTime = Sat 9:00 am</text><text class="dg-mono" x="450" y="240" text-anchor="start">capacity = 20</text><path class="dg-dash" d="M440.0 89.3 L380.0 92.0 L286.0 97.8" marker-end="url(#w06a-object-vs-class-m-open)"/><path class="dg-dash" d="M440.0 211.3 L380.0 214.0 L380.0 150.0 L286.0 131.6" marker-end="url(#w06a-object-vs-class-m-open)"/><text class="dg-muted" x="296" y="84" text-anchor="start" style="font-size:12px;">«instantiate»</text><text class="dg-muted" x="24" y="288" text-anchor="start" style="font-size:12px;">Same attributes and operations, different values. Names and values are illustrative.</text></svg><figcaption>One class, many objects. The class is drawn once on the diagram; the objects exist while the system runs. Names and values are illustrative.</figcaption></figure>
+<p>A class diagram draws classes, not objects. When you do need to show particular objects, UML writes the object's name, a colon and its class name, underlined, as in tueSpin : ClassSession, and lists attribute values instead of attribute types.</p>
+<h3 id="analysis-classes-versus-design-classes">Analysis classes versus design classes</h3>
+<p>The classes you find in this lecture are analysis classes, also called domain classes. They come from the problem domain, the world of the business, and they speak the language of the stakeholders: Member, Booking, Equipment. They are not screens, buttons, database tables or network messages. Later, during design, the team adds classes that exist only because of the technology, such as classes for the user interface or for talking to the database. Mixing those in too early clutters the model and pulls the conversation toward implementation before the business is understood. In analysis, ask whether a business stakeholder would recognize the thing by name.</p></section>
+<section class="lsec" id="attributes-and-operations"><h2>Attributes and operations</h2><h3 id="attributes">Attributes</h3>
+<p>An attribute is one piece of information that every object of a class holds. It has a name and a type, for example startTime : DateTime. Common types are String, Integer, Decimal, Boolean, Date and DateTime. A type can also be a short fixed list of allowed values, called an enumeration, which is how a status such as Confirmed or Waitlisted will eventually be handled. The case packet gives the three membership tiers, Basic, Premium and Elite, so tier is a good candidate for an attribute of Membership.</p>
+<p>Some attributes are derived: they can be computed from other attributes and associations rather than stored independently. The number of seats left in a session is the capacity minus the number of confirmed bookings. UML marks a derived attribute with a leading slash, as in /availableSeats : Integer. Showing it tells the reader the number matters to the business. Whether the system stores it or recomputes it is a design decision for later.</p>
+<p>An attribute should hold a single fact, and it should not hold a reference to another class. This is a frequent beginner habit worth stopping early. If a Booking needs to know its member, you do not add an attribute called member or memberId to Booking. You draw an association between Booking and Member. The line says the link exists, and the multiplicity says how many.</p>
+<h3 id="attribute-or-class">Attribute or class?</h3>
+<p>The most common modeling question is whether something deserves a box or is just a line of text inside one. Use these tests.</p>
+<ol>
+<li>Does it have facts of its own? An email address has no facts of its own, so it is an attribute of Member. A Membership has a tier, a status and start and end dates of its own, so it is a class.</li>
+<li>Does it relate to other things independently? If other classes need to point at it, it needs to be a class.</li>
+<li>Does it change over time on a schedule of its own? A booking has a status that moves through a life cycle, which is one reason Booking is a class and not just a line between Member and ClassSession.</li>
+<li>Is it a single value of something else? Then it is an attribute.</li>
+</ol>
+<p>The answer can change with the requirements. Pulse's case packet gives only the names of the tiers, so tier stays an attribute. If the sponsor said each tier has its own monthly price, a list of perks and a priority-waitlist rule, tier would have facts of its own and would be promoted to a class. Say so in your notes when a decision depends on a fact you do not yet have.</p>
+<h3 id="operations">Operations</h3>
+<p>An operation is a service that objects of a class can be asked to perform, or a rule they enforce. confirm(), cancel() and checkCapacity() are operations. In analysis you give an operation a name that a stakeholder would understand and, when it helps, parameters and a return type. During design the team decides how each operation actually works, and the code that does it is called a method. That is the whole difference: an operation is the promise and a method is the implementation. Operations are often described as being "converted" to methods, and that is the right idea, with one refinement: you can have an operation in the model long before anyone has a programming language in mind.</p>
+<p>Keep analysis operations at the level of the business. checkCapacity() is a business operation. getCapacity() and setCapacity() are simple access routines that every attribute implicitly has, and listing them buries the interesting operations. Also leave out operations that belong to the screen, such as clickBook(). They describe the interface, not the domain.</p>
+<h3 id="which-class-owns-an-operation">Which class owns an operation?</h3>
+<p>Give an operation to the class that holds the information it needs. A ClassSession knows its own capacity and its own bookings, so checkCapacity() and addBooking() belong to ClassSession. A Booking knows its own status, so confirm(), waitlist(), cancel() and checkIn() belong to Booking. A Member holds the facts about its memberships, so purchaseMembership() and freezeMembership() are Member's. Occasionally two placements are defensible, for example a bookClass() on Member versus an addBooking() on ClassSession. Choose the one where the needed knowledge lives, and write one sentence of reasoning, because a reviewer will ask.</p>
+<p>There is a reason this works well, called encapsulation. If anyone could set a booking's status to Confirmed directly, the rule that a session may not exceed its capacity could be skipped. If status can change only through the Booking's own operations, the rule lives in one place and cannot be bypassed. Visibility, introduced shortly, is the notation for this decision.</p></section>
+<section class="lsec" id="finding-classes-by-textual-analysis"><h2>Finding classes by textual analysis</h2><p>Textual analysis is the most dependable way to start. It uses a document you already have: the use-case descriptions from Assignment 3. The idea is simple. Nouns and noun phrases point to things, so they are candidate classes or attributes. Verbs point to actions, so they are candidate operations. Then you triage every candidate with the tests above.</p>
+<h3 id="the-procedure">The procedure</h3>
+<ol>
+<li>Read one use-case description slowly. Underline every noun phrase and mark every verb.</li>
+<li>List the noun phrases as candidates. Merge synonyms, such as "class" and "session" if the description uses both for the same thing.</li>
+<li>For each candidate, ask the four tests from the previous section, plus three more: is it the actor and nothing else, is it just an output the member sees, and is it merely a value that a status can hold?</li>
+<li>Assign each surviving attribute to a class, and each surviving verb to the class that owns it.</li>
+<li>Write down what you are unsure about. The uncertain items are the questions to take back to stakeholders.</li>
+</ol>
+<h3 id="the-book-a-class-description">The Book a Class description</h3>
+<p>Here is the condensed description we will analyze. Its numbering is illustrative, and your own use-case numbers may differ so long as you are consistent.</p>
+<blockquote>
+<p><strong>UC-01: Book a Class.</strong> Primary actor: Member.
+1. The member selects a class session from a studio's schedule.
+2. The system verifies that the member's membership is active and that its tier allows the class.
+3. The system checks the session's capacity against its current bookings.
+4. The system creates a booking for the member and the session and confirms it, so its status becomes Confirmed.
+5. The system sends a confirmation with the topic, start time and instructor to the member's email address.</p>
+<p><strong>3a.</strong> If the session is full, the system offers the waitlist. If the member accepts, the system waitlists the booking and its status becomes Waitlisted.</p>
+</blockquote>
+<h3 id="what-the-triage-produces">What the triage produces</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Phrase in the text</th>
+<th>Verdict</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>member</td>
+<td>Class: Member</td>
+<td>The person is the actor, and the system also keeps its own record of each member. The actor is the person; the class is the system's data about that person.</td>
+</tr>
+<tr>
+<td>membership</td>
+<td>Class: Membership</td>
+<td>Has its own tier, status and dates, and changes over time.</td>
+</tr>
+<tr>
+<td>class session</td>
+<td>Class: ClassSession</td>
+<td>A dated occurrence with a topic, start time and capacity. Members book the occurrence, not the idea of Tuesday cycling.</td>
+</tr>
+<tr>
+<td>studio</td>
+<td>Class: Studio</td>
+<td>Sessions happen at a studio, and equipment lives there. It has facts and relationships of its own.</td>
+</tr>
+<tr>
+<td>booking</td>
+<td>Class: Booking</td>
+<td>Ties one member to one session and has its own status and life cycle.</td>
+</tr>
+<tr>
+<td>instructor</td>
+<td>Class: Instructor</td>
+<td>Pulse stores facts about instructors and links them to the sessions they teach.</td>
+</tr>
+<tr>
+<td>tier, capacity, topic, start time, email address, status</td>
+<td>Attributes</td>
+<td>Each is a single fact about one class (Membership, ClassSession, Member or Booking).</td>
+</tr>
+<tr>
+<td>checks capacity, creates a booking, confirms, waitlists</td>
+<td>Operations</td>
+<td>The session checks its own capacity and records its bookings; a booking confirms or waitlists itself.</td>
+</tr>
+<tr>
+<td>selects, sends</td>
+<td>Set aside</td>
+<td>One is the member's step on the screen; the other is machinery around the model, unless a requirement says the system must store every message.</td>
+</tr>
+<tr>
+<td>system</td>
+<td>Set aside</td>
+<td>It is the whole thing being modeled, not one of the things inside it.</td>
+</tr>
+<tr>
+<td>schedule</td>
+<td>Set aside</td>
+<td>A schedule is simply the ClassSession objects linked to a Studio. The association already says that.</td>
+</tr>
+<tr>
+<td>Confirmed, Waitlisted</td>
+<td>Set aside</td>
+<td>They are values of the status attribute, handled by the state machine in Week 7.</td>
+</tr>
+<tr>
+<td>waitlist</td>
+<td>Judgment call</td>
+<td>In this model it is the Bookings whose status is Waitlisted, in order of creation. A WaitlistEntry class is a defensible alternative if a waitlist needed data of its own.</td>
+</tr>
+<tr>
+<td>confirmation</td>
+<td>Set aside</td>
+<td>An output, not something the system must remember. If Pulse had to keep every message, a Notification class would appear.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try this yourself in the widget below. It shows the same description with the phrases marked, asks you to classify each one, and grows the class diagram as you decide. Wrong answers get a hint, not the answer, and you can always reveal one.</p>
+<figure class="widget" id="widget-class-finder" data-widget="class-finder"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Read the Book a Class description, classify each highlighted phrase as a class, attribute, operation or set-aside item, and watch the class diagram and its associations grow.</figcaption></figure>
+<h3 id="what-textual-analysis-cannot-do">What textual analysis cannot do</h3>
+<p>A description only mentions what its own flow needed. Count what the widget does not produce: Equipment, MaintenanceRecord, StaffMember, PersonalTrainer and PersonalTrainingSession. None of them appears in Book a Class, because booking a class never touches them. Textual analysis is only as complete as the descriptions you feed it, and it inherits their wording. A vague description yields vague classes, and two analysts who word the same use case differently will find slightly different nouns. So you read every use case, not one, and you add a second technique.</p></section>
+<section class="lsec" id="finding-classes-by-brainstorming-and-patterns"><h2>Finding classes by brainstorming and patterns</h2><h3 id="brainstorming">Brainstorming</h3>
+<p>Brainstorming gathers candidate classes from people rather than from text. A small group, analysts plus stakeholders, sits around a board and calls out things the system might need to know about. The rules that make it work are the usual ones. Quantity comes first, nobody criticizes during the round, odd ideas are welcome, and you filter only after the list is complete. Then you apply the same tests as in textual analysis.</p>
+<p>Who is in the room decides what you find. A brainstorm with only front-desk associates would produce Member, Booking and Class. Add an equipment coordinator and the board quickly gains treadmill, bike, binder, repair, warranty and broken. Filtering gives Equipment as a class and MaintenanceRecord as a second class for the history of faults and repairs. Warranty end date looks like an attribute of Equipment, unless Pulse needs to track vendor contracts, in which case it grows into a class. Notice that this group found classes that no booking description would ever mention.</p>
+<h3 id="patterns">Patterns</h3>
+<p>A pattern is a reusable solution to a commonly occurring problem. At the analysis level, a pattern is usually a small cluster of collaborating classes that shows up again and again across businesses. Patterns do not replace your own analysis, but they give you candidates and a sanity check. Two shapes appear in the Pulse model.</p>
+<p>The first is the reservation shape: a person, a limited, time-bound resource, and a record that links them and carries a status. Hotels have guests, rooms and reservations. Airlines have passengers, flights and tickets. Pulse has Members, ClassSessions and Bookings. Recognizing the shape tells you that the linking record is a class with its own status and life cycle, and that it is where waitlisting and cancellation will live.</p>
+<p>The second is the thing and its history: an item that persists, and a log of events that happened to it. Equipment and MaintenanceRecord fit it. The record is appended each time something is reported or fixed, and the equipment itself carries only its current condition.</p>
+<p>Catalogs of published analysis patterns exist, and later in the course you will meet design patterns, the solutions at the level of code structure. For now, treat a pattern as a prompt. Ask whether your domain fits the shape, then adjust to the case. A pattern copied without checking the facts is as risky as an unchecked noun.</p>
+<h3 id="closing-the-gaps">Closing the gaps</h3>
+<p>Combine the three techniques and then run cross-checks. Read the glossary from the requirements definition, because every defined term is a candidate. Reread every use case, not only the five you wrote in full. Ask of each class which use case needs it, and of each use case which classes it touches. A class no use case needs is probably gold plating. A use case that touches no class has no data to work on and has probably been mis-scoped. Lecture 6B returns to this check.</p></section>
+<section class="lsec" id="class-diagram-notation"><h2>Class diagram notation</h2><h3 id="the-three-compartments">The three compartments</h3>
+<p>A class is drawn as a rectangle divided into three compartments. The top one holds the class name, a singular noun written with an initial capital: Booking, not Bookings and not BookClass. The middle one holds the attributes, one per line. The bottom one holds the operations, one per line. The class name is the only compartment that must be present; overview diagrams often show names alone, as the Pulse model below does.</p>
+<figure class="diagram" id="fig-w06a-class-anatomy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="The Booking class with three compartments for name, attributes and operations, callouts showing the attribute and operation syntax, and a legend of the four visibility symbols plus, minus, hash and tilde"><title>Anatomy of a class symbol</title><desc>The Booking class drawn with three compartments. The name compartment holds Booking. The attribute compartment holds private bookingId String, status String and createdAt DateTime. The operation compartment holds public confirm, waitlist, cancel and checkIn. Callouts give the attribute syntax visibility name colon type and the operation syntax visibility name parentheses colon return type, and a legend for the four visibility symbols plus, minus, hash and tilde.</desc><rect class="dg-box" x="24" y="24" width="250" height="169"/><line class="dg-line" x1="24" y1="54" x2="274" y2="54"/><line class="dg-line" x1="24" y1="115" x2="274" y2="115"/><text class="dg-text" x="149.0" y="44" text-anchor="middle" style="font-weight:700;">Booking</text><text class="dg-mono" x="32" y="71" text-anchor="start">- bookingId : String</text><text class="dg-mono" x="32" y="88" text-anchor="start">- status : String</text><text class="dg-mono" x="32" y="105" text-anchor="start">- createdAt : DateTime</text><text class="dg-mono" x="32" y="132" text-anchor="start">+ confirm()</text><text class="dg-mono" x="32" y="149" text-anchor="start">+ waitlist()</text><text class="dg-mono" x="32" y="166" text-anchor="start">+ cancel()</text><text class="dg-mono" x="32" y="183" text-anchor="start">+ checkIn()</text><text class="dg-text" x="330" y="44" text-anchor="start" style="font-size:13px;font-weight:700;">1  Name compartment</text><text class="dg-muted" x="330" y="62" text-anchor="start">Singular noun, capitalised: Booking, not Bookings.</text><line class="dg-dash" x1="274" y1="40" x2="322" y2="40"/><text class="dg-text" x="330" y="114" text-anchor="start" style="font-size:13px;font-weight:700;">2  Attribute compartment</text><text class="dg-mono" x="330" y="132" text-anchor="start">visibility  name : type  [multiplicity]  =  default</text><text class="dg-muted" x="330" y="150" text-anchor="start">Example: - status : String</text><line class="dg-dash" x1="274" y1="100" x2="322" y2="112"/><text class="dg-text" x="330" y="202" text-anchor="start" style="font-size:13px;font-weight:700;">3  Operation compartment</text><text class="dg-mono" x="330" y="220" text-anchor="start">visibility  name(parameters) : return type</text><text class="dg-muted" x="330" y="238" text-anchor="start">Example: + checkCapacity() : Boolean</text><line class="dg-dash" x1="274" y1="180" x2="322" y2="200"/><rect class="dg-accent" x="24" y="262" width="712" height="100" rx="8"/><text class="dg-text" x="40" y="284" text-anchor="start" style="font-size:13px;font-weight:700;">Visibility symbols</text><text class="dg-mono" x="40" y="314" text-anchor="start" style="font-size:20px;">+</text><text class="dg-text" x="62" y="312" text-anchor="start" style="font-size:13px;font-weight:600;">public</text><text class="dg-muted" x="62" y="330" text-anchor="start" style="font-size:12px;">any class may use it</text><text class="dg-mono" x="210" y="314" text-anchor="start" style="font-size:20px;">-</text><text class="dg-text" x="232" y="312" text-anchor="start" style="font-size:13px;font-weight:600;">private</text><text class="dg-muted" x="232" y="330" text-anchor="start" style="font-size:12px;">only this class</text><text class="dg-mono" x="380" y="314" text-anchor="start" style="font-size:20px;">#</text><text class="dg-text" x="402" y="312" text-anchor="start" style="font-size:13px;font-weight:600;">protected</text><text class="dg-muted" x="402" y="330" text-anchor="start" style="font-size:12px;">this class and subclasses</text><text class="dg-mono" x="550" y="314" text-anchor="start" style="font-size:20px;">~</text><text class="dg-text" x="572" y="312" text-anchor="start" style="font-size:13px;font-weight:600;">package</text><text class="dg-muted" x="572" y="330" text-anchor="start" style="font-size:12px;">classes in same package</text><text class="dg-muted" x="40" y="352" text-anchor="start" style="font-size:12px;">Analysis diagrams often leave visibility out; design diagrams fix it for every member.</text></svg><figcaption>Anatomy of a class symbol, with the syntax of attributes and operations and the four visibility markers.</figcaption></figure>
+<p>Attributes follow this syntax, where only the name is required:</p>
+<pre><code>visibility name : type [multiplicity] = default value
+- status : String
+- phoneNumbers : String [0..*]
+/ availableSeats : Integer
+</code></pre>
+<p>Operations follow a parallel syntax:</p>
+<pre><code>visibility name(parameter : type, ...) : return type
++ checkCapacity() : Boolean
++ addBooking(member : Member) : Booking
+</code></pre>
+<h3 id="visibility">Visibility</h3>
+<p>Visibility says who may use an attribute or an operation.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Who may use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+</td>
+<td>Public</td>
+<td>Any class</td>
+</tr>
+<tr>
+<td>-</td>
+<td>Private</td>
+<td>Only the class that declares it</td>
+</tr>
+<tr>
+<td>#</td>
+<td>Protected</td>
+<td>The class and its subclasses</td>
+</tr>
+<tr>
+<td>~</td>
+<td>Package</td>
+<td>Classes in the same package</td>
+</tr>
+</tbody>
+</table></div>
+<p>The conventional pattern is private attributes and public operations. That pattern is the encapsulation rule from earlier made visible: the Booking's status is private, so the only way to change it is through confirm(), waitlist(), cancel() or checkIn(). Protected matters once generalization appears, because a subclass such as Instructor may need data its superclass StaffMember keeps from everyone else. Package visibility is uncommon in domain models. Analysis diagrams often omit visibility entirely and add it during design. For Assignment 4, show visibility if you can, but the graded requirements are typed attributes and domain-meaningful operations.</p>
+<h3 id="notes-and-discipline">Notes and discipline</h3>
+<p>Keep a class focused. Give it only the attributes and operations that are relevant to the business, and make a class's reason for existing clear from its name. Use a note, a small box with a folded corner, to explain a decision that the notation cannot, such as why a waitlist is not a class. Treat the diagram as a living artifact: the first version is a draft, and you improve it as use cases and stakeholders correct it.</p></section>
+<section class="lsec" id="relationships-and-multiplicity"><h2>Relationships and multiplicity</h2><h3 id="associations">Associations</h3>
+<p>Classes alone are a list. Relationships turn the list into a model. The basic relationship is the association, a line between two classes showing that objects of one are linked to objects of the other. An association exists when something in the use cases needs to move from one object to the other: from a booking to its member, from a session to its studio, from a piece of equipment to its maintenance records. You can name the association with a verb phrase, such as "teaches," and you can name the roles at each end, such as "instructor" and "session." Naming is optional, and worth doing when a bare line would be ambiguous.</p>
+<h3 id="multiplicity">Multiplicity</h3>
+<p>Multiplicity states how many objects at one end can be linked to a single object at the other end. It is written at the end of the line, next to the class it describes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+<th>Pulse example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Exactly one</td>
+<td>Each Booking belongs to exactly one ClassSession</td>
+</tr>
+<tr>
+<td>0..1</td>
+<td>Zero or one</td>
+<td>A Studio has at most one acting manager during a hiring gap (illustrative)</td>
+</tr>
+<tr>
+<td>0..* or *</td>
+<td>Zero or more</td>
+<td>A Member may have no Bookings yet, or many</td>
+</tr>
+<tr>
+<td>1..*</td>
+<td>One or more</td>
+<td>A team-taught session would have one or more Instructors</td>
+</tr>
+<tr>
+<td>2..4</td>
+<td>A stated range</td>
+<td>An illustrative rule: a session needs between 2 and 4 booked members to run</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule for reading is to start at one class and look at the number beside the other. The number beside Booking says how many Bookings go with one Member. The number beside Member says how many Members go with one Booking.</p>
+<figure class="diagram" id="fig-w06a-multiplicity-reading"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Two versions of the association between Member and Booking. The correct version shows 1 beside Member and 0..* beside Booking. The backwards version shows 0..* beside Member and 1 beside Booking, which says that a booking belongs to many members"><title>Reading multiplicity from the far end</title><desc>Two versions of the Member and Booking association. In the correct version, Member has multiplicity 1 and Booking has multiplicity zero to many, which reads: one member has zero or more bookings, and each booking belongs to exactly one member. In the backwards version, Member has zero to many and Booking has 1, which would say each booking can belong to many members.</desc><text class="dg-text" x="24" y="22" text-anchor="start" style="font-size:14px;font-weight:700;">Correct</text><rect class="dg-box" x="60" y="40" width="150" height="44" rx="6"/><text class="dg-text" x="135.0" y="67.0" text-anchor="middle">Member</text><rect class="dg-box" x="500" y="40" width="150" height="44" rx="6"/><text class="dg-text" x="575.0" y="67.0" text-anchor="middle">Booking</text><path class="dg-line" d="M210.0 62.0 L500.0 62.0"/><text class="dg-muted" x="226.0" y="77.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="484.0" y="55.0" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-text" x="24" y="118" text-anchor="start" style="font-size:13px;">Toward Booking: one Member has zero or more Bookings.</text><text class="dg-text" x="24" y="138" text-anchor="start" style="font-size:13px;">Toward Member: one Booking belongs to exactly one Member.</text><text class="dg-muted" x="24" y="164" text-anchor="start" style="font-size:12px;">Rule: the number beside a class says how many of THAT class go with one of the other.</text><line class="dg-dash" x1="24" y1="182" x2="736" y2="182"/><rect class="dg-bad" x="14" y="198" width="100" height="24" rx="4"/><text class="dg-text" x="64" y="215" text-anchor="middle" style="font-size:13px;font-weight:700;">Backwards</text><rect class="dg-box" x="60" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="135.0" y="263.0" text-anchor="middle">Member</text><rect class="dg-box" x="500" y="236" width="150" height="44" rx="6"/><text class="dg-text" x="575.0" y="263.0" text-anchor="middle">Booking</text><path class="dg-line" d="M210.0 258.0 L500.0 258.0"/><text class="dg-muted" x="226.0" y="273.0" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-muted" x="484.0" y="251.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-text" x="24" y="314" text-anchor="start" style="font-size:13px;">Toward Booking: one Member has exactly one Booking. (Wrong for a gym.)</text><text class="dg-text" x="24" y="334" text-anchor="start" style="font-size:13px;">Toward Member: one Booking belongs to many Members. (Wrong for a reservation.)</text><text class="dg-muted" x="24" y="358" text-anchor="start" style="font-size:12px;">The line looks the same; only the numbers decide what the diagram claims.</text></svg><figcaption>Reading multiplicity from the far end. The line looks the same in both versions; only the numbers decide what the diagram claims.</figcaption></figure>
+<p>Always read both directions out loud. Member 1 to Booking 0..* says: one member has zero or more bookings, and each booking belongs to exactly one member. Swap the numbers and the diagram says each booking belongs to many members and each member has exactly one booking, which is wrong for a gym. Because the line looks identical, a backwards diagram is easy to miss unless you read it aloud. Assignment 4 deducts points for any pair of multiplicities that contradicts itself, so make the reading a habit.</p>
+<p>Multiplicity also records business rules. Putting 1 beside ClassSession on the Studio association means a session cannot exist without a studio. Putting 1 beside Instructor says each session has exactly one instructor. That is a modeling decision, not a fact of nature: if Pulse allows co-teaching or last-minute substitutes, the number becomes 1..* or the model needs a second role, and you should ask a stakeholder.</p>
+<h3 id="many-to-many-and-the-booking-class">Many-to-many and the Booking class</h3>
+<p>Members and class sessions are many-to-many: a member books many sessions, and a session holds many members. A bare many-to-many line has nowhere to put the facts about one particular booking, such as when it was made or whether it is Confirmed or Waitlisted. The solution is to make the link itself a class. Booking sits between Member and ClassSession and splits the many-to-many into two one-to-many associations: one Member to many Bookings, and one ClassSession to many Bookings. UML also offers an association class, a class attached to an association line, and many analysts simply promote the link to a full class when it has its own life cycle. Pulse's Booking has one, so it is a class.</p>
+<h3 id="three-special-relationships-introduced">Three special relationships, introduced</h3>
+<p>Three other relationships appear in the Pulse model. This lecture only introduces them, and Lecture 6B teaches how to choose among them and how to defend the choice.</p>
+<ul>
+<li><strong>Aggregation</strong> is a whole-part association, drawn with a hollow diamond at the whole end. Studio and Equipment are the model's example.</li>
+<li><strong>Composition</strong> is a stronger whole-part relationship, drawn with a filled diamond, where the part cannot outlive the whole.</li>
+<li><strong>Generalization</strong> is an is-a relationship, drawn as a line with a hollow triangle pointing at the superclass. Instructor and PersonalTrainer are each a kind of StaffMember.</li>
+</ul>
+<p>Do not use these to mean "related to." A plain association is the default. Reach for a special relationship only when you can justify it.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>Here is how the whiteboard grows for Pulse Fitness, from one use case to the canonical model. Follow the order, because the order is the technique.</p>
+<p><strong>Round 1: textual analysis of Book a Class.</strong> The triage above produces six classes: Member, Membership, ClassSession, Studio, Booking and Instructor. It also produces typed attributes and operations: Membership has tier and status; ClassSession has topic, startTime and capacity, with checkCapacity() and addBooking(); Booking has status with confirm() and waitlist(). It finds five associations: Member to Booking, ClassSession to Booking, Studio to ClassSession, Instructor to ClassSession and Member to Membership. It sets aside confirmation, schedule, system and the status values.</p>
+<p><strong>Round 2: textual analysis of Schedule a Personal Training Session.</strong> Reading a second use case yields a trainer and a one-to-one session that is not a ClassSession, because it has a single member and a single trainer. This produces PersonalTrainer and PersonalTrainingSession. Notice the second class has no home in the first round, because the shared word "session" hides a real difference. A reviewer should ask whether it is really a ClassSession with a capacity of one. The model keeps them separate because personal training has its own rules and the trainer link differs.</p>
+<p><strong>Round 3: brainstorming with the equipment coordinators.</strong> The coordinators bring Equipment and MaintenanceRecord, both unseen so far. A Studio holds about 35 pieces of major equipment, according to the case packet, so Studio to Equipment is one to many.</p>
+<p><strong>Round 4: noticing a pattern.</strong> Instructor and PersonalTrainer share a name, contact details and an employment type. Pulling the shared part up into a superclass, StaffMember, gives the eleventh class and the generalization that Lecture 6B examines.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Key attributes</th>
+<th>Key operations</th>
+<th>Found by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td>memberId : String, name : String, email : String, joinDate : Date</td>
+<td>purchaseMembership(), freezeMembership()</td>
+<td>Textual analysis of Book a Class</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>membershipId : String, tier : String, status : String, startDate : Date, endDate : Date</td>
+<td>activate(), freeze(), cancel(), renew()</td>
+<td>Textual analysis</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>studioId : String, name : String, address : String</td>
+<td>addEquipment(), scheduleClass()</td>
+<td>Textual analysis</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>sessionId : String, topic : String, startTime : DateTime, capacity : Integer</td>
+<td>checkCapacity(), addBooking()</td>
+<td>Textual analysis</td>
+</tr>
+<tr>
+<td>Booking</td>
+<td>bookingId : String, status : String, createdAt : DateTime</td>
+<td>confirm(), waitlist(), cancel(), checkIn()</td>
+<td>Textual analysis</td>
+</tr>
+<tr>
+<td>StaffMember</td>
+<td>staffId : String, name : String, contactInfo : String, employmentType : String</td>
+<td>none beyond access routines</td>
+<td>Pattern: common part of two roles</td>
+</tr>
+<tr>
+<td>Instructor</td>
+<td>certifications : String</td>
+<td>teachClass(), viewRoster()</td>
+<td>Textual analysis</td>
+</tr>
+<tr>
+<td>PersonalTrainer</td>
+<td>hourlyRate : Decimal</td>
+<td>bookSession()</td>
+<td>Second use case</td>
+</tr>
+<tr>
+<td>PersonalTrainingSession</td>
+<td>sessionId : String, scheduledTime : DateTime, status : String</td>
+<td>confirm(), cancel()</td>
+<td>Second use case</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>equipmentId : String, name : String, status : String, purchaseDate : Date</td>
+<td>markNeedsMaintenance(), markInService()</td>
+<td>Brainstorming</td>
+</tr>
+<tr>
+<td>MaintenanceRecord</td>
+<td>recordId : String, description : String, reportedAt : DateTime, resolvedAt : DateTime</td>
+<td>none (append-only)</td>
+<td>Brainstorming</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram" id="fig-w06a-pulse-class-model"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Overview class diagram of the eleven Pulse Fitness classes with compartments hidden, showing Member linked to Membership, Booking and PersonalTrainingSession, ClassSession linked to Booking, Studio and Instructor, an aggregation from Studio to Equipment, Equipment linked to MaintenanceRecord, and Instructor and PersonalTrainer generalizing StaffMember"><title>Pulse Fitness class model overview</title><desc>Overview class diagram of the eleven Pulse Fitness classes with compartments hidden. Member has zero to many Memberships, Bookings and PersonalTrainingSessions. ClassSession has zero to many Bookings and belongs to one Studio and one Instructor. Studio has zero to many ClassSessions and, by aggregation, zero to many pieces of Equipment. Equipment has zero to many MaintenanceRecords. PersonalTrainer has zero to many PersonalTrainingSessions. Instructor and PersonalTrainer generalize StaffMember.</desc><defs><marker id="w06a-pulse-class-model-m-diamond" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 6L10 1L19 6L10 11Z"/></marker><marker id="w06a-pulse-class-model-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><rect class="dg-box" x="8" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="83.0" y="44" text-anchor="middle" style="font-size:13px;">PersonalTraining</text><text class="dg-text" x="83.0" y="60" text-anchor="middle" style="font-size:13px;">Session</text><rect class="dg-accent" x="206" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="281.0" y="52.0" text-anchor="middle">Member</text><rect class="dg-accent" x="404" y="24" width="150" height="46" rx="6"/><text class="dg-text" x="479.0" y="52.0" text-anchor="middle">Booking</text><rect class="dg-box" x="206" y="124" width="150" height="46" rx="6"/><text class="dg-text" x="281.0" y="152.0" text-anchor="middle">Membership</text><rect class="dg-accent" x="404" y="124" width="150" height="46" rx="6"/><text class="dg-text" x="479.0" y="152.0" text-anchor="middle">ClassSession</text><rect class="dg-box" x="602" y="124" width="150" height="46" rx="6"/><text class="dg-text" x="677.0" y="152.0" text-anchor="middle">Studio</text><rect class="dg-box" x="8" y="224" width="150" height="46" rx="6"/><text class="dg-text" x="83.0" y="252.0" text-anchor="middle">PersonalTrainer</text><rect class="dg-box" x="206" y="224" width="150" height="46" rx="6"/><text class="dg-text" x="281.0" y="252.0" text-anchor="middle">StaffMember</text><rect class="dg-box" x="404" y="224" width="150" height="46" rx="6"/><text class="dg-text" x="479.0" y="252.0" text-anchor="middle">Instructor</text><rect class="dg-box" x="602" y="224" width="150" height="46" rx="6"/><text class="dg-text" x="677.0" y="252.0" text-anchor="middle">Equipment</text><rect class="dg-box" x="602" y="324" width="150" height="46" rx="6"/><text class="dg-text" x="677.0" y="352.0" text-anchor="middle">MaintenanceRecord</text><path class="dg-line" d="M206.0 47.0 L158.0 47.0"/><text class="dg-muted" x="190.0" y="40.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="174.0" y="62.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M356.0 47.0 L404.0 47.0"/><text class="dg-muted" x="372.0" y="62.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="388.0" y="40.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M281.0 70.0 L281.0 124.0"/><text class="dg-muted" x="270.0" y="90.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="292.0" y="112.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M479.0 124.0 L479.0 70.0"/><text class="dg-muted" x="490.0" y="112.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="468.0" y="90.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M602.0 147.0 L554.0 147.0"/><text class="dg-muted" x="586.0" y="140.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="570.0" y="162.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M479.0 224.0 L479.0 170.0"/><text class="dg-muted" x="490.0" y="212.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="468.0" y="190.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M677.0 170.0 L677.0 224.0" marker-start="url(#w06a-pulse-class-model-m-diamond)"/><text class="dg-muted" x="666.0" y="190.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="688.0" y="212.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M677.0 270.0 L677.0 324.0"/><text class="dg-muted" x="666.0" y="290.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="688.0" y="312.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M83.0 224.0 L83.0 70.0"/><text class="dg-muted" x="94.0" y="212.0" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="72.0" y="90.0" text-anchor="middle" style="font-size:12px;">0..*</text><path class="dg-line" d="M158.0 247.0 L206.0 247.0" marker-end="url(#w06a-pulse-class-model-m-tri)"/><path class="dg-line" d="M404.0 247.0 L356.0 247.0" marker-end="url(#w06a-pulse-class-model-m-tri)"/><text class="dg-muted" x="8" y="396" text-anchor="start" style="font-size:12px;">Hollow diamond: aggregation (Studio is the whole).  Hollow triangle: generalization, pointing to the superclass.</text><text class="dg-muted" x="8" y="414" text-anchor="start" style="font-size:12px;">The number beside a class says how many of that class go with one object at the other end.</text></svg><figcaption>The Pulse Fitness class model: eleven classes and nine associations. Attributes and operations are hidden here and listed in the table above.</figcaption></figure>
+<p>The nine associations, each readable in both directions:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class A</th>
+<th style="text-align: right;">Multiplicity at A</th>
+<th style="text-align: right;">Multiplicity at B</th>
+<th>Class B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Membership</td>
+</tr>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Booking</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Booking</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>ClassSession</td>
+</tr>
+<tr>
+<td>Instructor</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>ClassSession</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>Equipment (aggregation)</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>MaintenanceRecord</td>
+</tr>
+<tr>
+<td>Member</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>PersonalTrainingSession</td>
+</tr>
+<tr>
+<td>PersonalTrainer</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0..*</td>
+<td>PersonalTrainingSession</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the first row aloud as the habit demands: one Member has zero or more Memberships, and each Membership belongs to exactly one Member. Zero or more allows a Member whose membership has lapsed and a history of past memberships. If the sponsor decides only the current membership matters, the number changes, which is why this is a decision to confirm and not a fact. The status attributes are typed as String for now. The Week 7 state machine will say exactly which values are legal and how a Booking moves between them.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Turning every noun into a class. Email address, schedule, confirmation and "system" appeared in the Book a Class text, and none of them earns a box. Run the tests: facts of its own, relationships of its own, a reason for the system to remember it.</li>
+<li>Adding an attribute that points at another class, such as memberId inside Booking, and then also drawing the line. The line is the link. Storing the reference as an attribute is database thinking that belongs to design.</li>
+<li>Reading or writing multiplicity from the wrong end, so that the diagram says each booking belongs to many members. Read every association in both directions aloud before you hand it in.</li>
+<li>Showing getters, setters and screen actions as operations. List domain operations such as confirm() and checkCapacity(), and leave the access routines and clickBook() out.</li>
+<li>Naming a class after an action or a use case (BookClass, BookingProcess) or using plural names. Classes are singular nouns for things the business keeps information about; the actions belong in operations or in the use-case model.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">In the Book a Class description, which phrase is best modeled as an attribute rather than a class?</p><div class="copts"><button type="button" class="copt" data-i="0">booking</button><button type="button" class="copt" data-i="1">capacity</button><button type="button" class="copt" data-i="2">studio</button><button type="button" class="copt" data-i="3">instructor</button></div><p class="cwhy"><b class="cverdict"></b> Capacity is a single number describing a ClassSession and has no facts or behavior of its own. Booking, studio and instructor each have their own data and relationships, so each earns a class.</p></div>
+<div class="check" data-correct="3"><p class="cq">What is the relationship between an operation in an analysis class diagram and a method?</p><div class="copts"><button type="button" class="copt" data-i="0">An operation is only a screen action, and a method is a database query</button><button type="button" class="copt" data-i="1">They are two words for exactly the same thing, so no distinction is needed</button><button type="button" class="copt" data-i="2">A method is shown on the diagram, and an operation never appears there</button><button type="button" class="copt" data-i="3">An operation names a service the class provides; a method is the code that implements it, written in design</button></div><p class="cwhy"><b class="cverdict"></b> The operation is the promise in the model, with a name and perhaps parameters and a result. A method is the implementation chosen during design.</p></div>
+<div class="check" data-correct="0"><p class="cq">A diagram shows Studio with 1 at the Studio end and 0..* at the ClassSession end. Which reading is correct?</p><div class="copts"><button type="button" class="copt" data-i="0">One studio runs zero or more class sessions, and each class session is at exactly one studio</button><button type="button" class="copt" data-i="1">One class session is run by zero or more studios</button><button type="button" class="copt" data-i="2">A studio has exactly one class session</button><button type="button" class="copt" data-i="3">A class session can belong to several studios at once</button></div><p class="cwhy"><b class="cverdict"></b> Start at one class and read the number beside the other. The 0..* beside ClassSession says how many sessions go with one studio, and the 1 beside Studio says how many studios go with one session.</p></div>
+<div class="check" data-correct="2"><p class="cq">Pulse wants a booking's status to change only through confirm(), waitlist(), cancel() and checkIn(), never by outside code. Which visibility should the status attribute have?</p><div class="copts"><button type="button" class="copt" data-i="0">+ (public)</button><button type="button" class="copt" data-i="1"># (protected)</button><button type="button" class="copt" data-i="2">- (private)</button><button type="button" class="copt" data-i="3">~ (package)</button></div><p class="cwhy"><b class="cverdict"></b> Private visibility keeps the attribute reachable only from its own class, so the capacity and cancellation rules inside the Booking's operations cannot be bypassed.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Team size:</strong> 3 or 4 students. <strong>Duration:</strong> 30 minutes. You need paper or a whiteboard.</p>
+<p><strong>Scenario.</strong> The PBMS team has written the use case below. Your team will find the classes in it, then draw the structure.</p>
+<blockquote>
+<p><strong>Cancel a Booking</strong> (illustrative numbering). Primary actor: Member.
+1. The member opens the list of their upcoming bookings and selects one.
+2. The system checks that the class session has not started.
+3. The system sets the booking to Cancelled and frees the seat.
+4. If the session has a waitlist, the system confirms the first waitlisted booking and emails that member to say a seat opened.
+5. The system confirms the cancellation to the member.</p>
+<p><strong>2a.</strong> If the class session has already started, the system explains that the booking can no longer be cancelled.</p>
+</blockquote>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) Underline every noun phrase and mark every verb in the description. Compare with a neighbor and merge synonyms.</li>
+<li>(6 to 12 minutes) Make a triage table with the columns Phrase, Verdict (class, attribute, operation or set aside) and Reason. Apply the tests: facts of its own, relationships of its own, single value, output only.</li>
+<li>(12 to 20 minutes) Draw three classes with at least two typed attributes and one domain operation each. Choose the owning class for every operation and write one sentence defending each placement.</li>
+<li>(20 to 26 minutes) Connect your classes with associations and multiplicity. Read each association aloud in both directions, and fix any pair that contradicts itself.</li>
+<li>(26 to 30 minutes) Name one class or attribute this description could not have shown you, and say which technique (another use case, brainstorming or a pattern) would find it.</li>
+</ol>
+<p><strong>Deliverable:</strong> One sheet with the triage table, the three-class diagram with associations and multiplicity, and the sentence from Step 5, handed in at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Classes, attributes and operations pass the tests; multiplicities read correctly in both directions; operations sit on the class that holds the knowledge</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Rejected items are justified, names come from the case, and nothing contradicts the canonical model</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>The triage table, notation and sentences are legible and consistent</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>A structural model shows what a system is made of, not what happens when. An object is one particular thing with its own identity; a class is the description shared by all objects of a kind, with typed attributes that hold single facts and operations that name services, which become methods in design. Textual analysis finds candidates by reading use-case descriptions, nouns for structure and verbs for behavior, then triaging each one. Brainstorming brings in stakeholders who see things the descriptions never mention, and patterns, such as the reservation shape, supply familiar clusters of classes to test against the case. A class is drawn with three compartments, with attribute and operation syntax and visibility markers, and associations turn the list of classes into a model. Multiplicity must be read from the far end and in both directions. The Pulse model grew from one use case to eleven classes and nine associations, and aggregation, composition and generalization are the three relationships Lecture 6B develops.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 6B, Class diagram practice: CRC cards, aggregation, generalization and common mistakes, moves from finding classes to refining and checking them. You will use Class, Responsibility, Collaborator (CRC) cards to discover responsibilities, decide between aggregation and composition by asking about life cycles, test whether a generalization is a real is-a, and compare a class diagram with a database diagram. Assignment 4, the class diagram, and Lab 02, the class diagram checker, are assigned this week and draw on both lectures. Their due dates are on the week overview. Start by reading your Assignment 3 use-case descriptions with a highlighter.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden, <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em> (DWT): the structural modeling chapter, for objects, classes, attributes and operations, finding classes by textual analysis, brainstorming and patterns, and class diagram notation (confirm the chapter number and drawing conventions against your edition).</li>
+<li>Object Management Group, <em>Unified Modeling Language Specification</em>: the authoritative definition of the class notation used here, including compartments, visibility markers, multiplicity and derived attributes.</li>
+<li>Fowler, <em>Analysis Patterns: Reusable Object Models</em> (1997): a catalog of the analysis-level patterns mentioned in this lecture; the reservation and thing-and-history shapes here are simplified illustrations, not quotations from it.</li>
+<li>Pulse Fitness Case Packet v1.0, Assignment 3 (Use-Case Model) and Assignment 4 (Class Diagram): the facts and tasks behind the running example.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-06-a-script.html">Script and scenes</a><a href="week-06-a-transcript.html">Transcript</a><a href="week-06-a-outline.html">Slides outline</a><a href="scripts/week-06-a-scenes.json">scenes.json</a><a href="scripts/week-06-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-06-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/class-finder.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

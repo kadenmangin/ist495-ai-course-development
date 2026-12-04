@@ -1,0 +1,1235 @@
+{
+ "version": 1,
+ "items": {
+  "assignment-01": {
+   "kind": "levels",
+   "title": "Feasibility Analysis & Project Charter",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 Problem statement",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Quantified, ≥3 data points, explicit cost of inaction",
+      "proficient": "2 data points, inaction addressed",
+      "developing": "Mostly qualitative",
+      "beginning": "Vague, no data"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "A2 Three-lens feasibility",
+     "points": 20,
+     "penalty": false,
+     "levels": {
+      "exemplary": "All three lenses, Pulse-specific, credible",
+      "proficient": "Minor lens thin",
+      "developing": "One lens missing or generic",
+      "beginning": "Feasibility read absent"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "A3 Options",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥3 differentiated options incl. do-nothing, cost + feasibility each",
+      "proficient": "3 options, one thin",
+      "developing": "2 options or do-nothing missing",
+      "beginning": "1 option"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "A4 Recommendation",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Clear choice + tied to feasibility + key assumption named",
+      "proficient": "Clear choice, thin linkage",
+      "developing": "Weak rationale",
+      "beginning": "No clear choice"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "B2 Measurable objectives",
+     "points": 12,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥4, all SMART, covering required areas",
+      "proficient": "4, mostly measurable",
+      "developing": "2+ not measurable/time-bound",
+      "beginning": "Vague aspirations"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "B3 Scope incl. exclusions",
+     "points": 8,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Correct scope + explicit, sensible exclusions",
+      "proficient": "Minor gap",
+      "developing": "Exclusions missing or scope drifts too detailed",
+      "beginning": "Scope unclear"
+     }
+    },
+    {
+     "id": "c7",
+     "name": "B1/B4/B5 Charter completeness",
+     "points": 17,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Purpose + ≥4 risks + milestones + budget, coherent",
+      "proficient": "One element thin",
+      "developing": "Two elements thin/missing",
+      "beginning": "Most elements missing"
+     }
+    },
+    {
+     "id": "c8",
+     "name": "B6 Stakeholders & authority",
+     "points": 8,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Named + explicit authority thresholds + signature",
+      "proficient": "Roles named, authority vague",
+      "developing": "Partial",
+      "beginning": "Missing"
+     }
+    },
+    {
+     "id": "c9",
+     "name": "Professionalism & clarity",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Organized, correct terms, within length",
+      "proficient": "Minor issues",
+      "developing": "Disorganized/over-under length",
+      "beginning": "Hard to follow"
+     }
+    }
+   ],
+   "context": "# Assignment 1 — Feasibility Analysis & Project Charter\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 3 |\n| **Due** | Start of Week 4, Lecture A (submit on Canvas) |\n| **Estimated effort** | 5–7 hours |\n| **Objectives assessed** | CO‑2 (feasibility, business case, charter) |\n| **Reading** | DWT Ch. 3; Week 3 Lecture A; Case Packet v1.0 |\n| **Submission** | One PDF, 4–6 pages (excluding a title page). 11‑pt body font, 1‑inch margins. |\n| **Resources** | Open resources. Generative AI permitted **with an AI‑use note** (see §Academic Integrity). Individual work. |\n\n---\n\n## Scenario\n\nYou are the systems analyst for the Pulse Booking & Membership System (PBMS) project. Before any modeling begins, the steering group (Renee Okafor and the four studio managers) needs a business case and a project charter. Use only the Case Packet plus clearly labeled, reasonable assumptions.\n\n---\n\n## Part A — Feasibility Analysis & Business Case (55 points)\n\n**A1. Problem/opportunity statement (10 pts).** State the business problem in quantified terms using at least three case-packet data points (the ClassSpot deadline, the complaint volume, the no-show rate, the lack of equipment visibility, or the growth constraint). Explain the cost of inaction.\n\n**A2. Three-lens feasibility read (20 pts).** For the full-PBMS option, assess: **technical feasibility** (skills/technology/timeline realism), **economic feasibility** (do benefits plausibly justify the $310K), and **organizational feasibility** (sponsorship, likely resistance points, cultural fit) — a paragraph each, specific to Pulse, not generic.\n\n**A3. Options considered (15 pts).** Present **at least three** options, including **do-nothing**. For each: description, rough cost, and a one-line feasibility read. (Model this on Week 3 Lecture A's worked example, but do not simply copy it — use your own reasoning and numbers within the case packet's ranges.)\n\n**A4. Recommendation (10 pts).** Recommend one option, tied to the feasibility reads, and name the single biggest assumption your recommendation depends on.\n\n---\n\n## Part B — Project Charter (45 points)\n\n**B1. Purpose/justification (5 pts).** Two or three sentences linking the charter to the business case.\n\n**B2. Measurable objectives and success criteria (12 pts).** At least **four** objectives, each specific, measurable, and time-bound. At least one each touching: the hard deadline, the budget, a booking-experience metric, and equipment visibility.\n\n**B3. High-level scope (8 pts).** In-scope capabilities (from the case packet) and an explicit **out-of-scope** list (at least four items).\n\n**B4. High-level risks (6 pts).** Four to six risks, one sentence each, ideally in cause → risk → effect form.\n\n**B5. Summary milestones and budget (6 pts).** A milestone table (feasibility approved, requirements signed off, design-strategy decided, architecture/design approved, construction complete, each studio converted) with target months, and a one-line budget summary against the $310K ceiling.\n\n**B6. Stakeholders, authority, and approval (8 pts).** Name the sponsor and key stakeholders; state your authority level (what you can decide alone vs. what needs steering-group approval); include a signature block.\n\n---\n\n## Deliverable checklist\n\n- [ ] Quantified problem statement with ≥3 case-packet data points\n- [ ] Three-lens feasibility read, Pulse-specific (not generic)\n- [ ] ≥3 options including do-nothing, each with cost + feasibility read\n- [ ] Clear recommendation + named key assumption\n- [ ] ≥4 measurable, time-bound objectives across the required areas\n- [ ] Explicit out-of-scope list (≥4 items)\n- [ ] ≥4 cause→risk→effect risks\n- [ ] Milestone table + budget summary\n- [ ] Named authority thresholds + signature block\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 Problem statement** | Quantified, ≥3 data points, explicit cost of inaction | 2 data points, inaction addressed | Mostly qualitative | Vague, no data | 10 |\n| **A2 Three-lens feasibility** | All three lenses, Pulse-specific, credible | Minor lens thin | One lens missing or generic | Feasibility read absent | 20 |\n| **A3 Options** | ≥3 differentiated options incl. do-nothing, cost + feasibility each | 3 options, one thin | 2 options or do-nothing missing | 1 option | 15 |\n| **A4 Recommendation** | Clear choice + tied to feasibility + key assumption named | Clear choice, thin linkage | Weak rationale | No clear choice | 10 |\n| **B2 Measurable objectives** | ≥4, all SMART, covering required areas | 4, mostly measurable | 2+ not measurable/time-bound | Vague aspirations | 12 |\n| **B3 Scope incl. exclusions** | Correct scope + explicit, sensible exclusions | Minor gap | Exclusions missing or scope drifts too detailed | Scope unclear | 8 |\n| **B1/B4/B5 Charter completeness** | Purpose + ≥4 risks + milestones + budget, coherent | One element thin | Two elements thin/missing | Most elements missing | 17 |\n| **B6 Stakeholders & authority** | Named + explicit authority thresholds + signature | Roles named, authority vague | Partial | Missing | 8 |\n| **Professionalism & clarity** | Organized, correct terms, within length | Minor issues | Disorganized/over-under length | Hard to follow | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. AI may help with structure or prose; the feasibility judgments, objectives, and risks must be yours and defensible. AI-use note required if used.\n"
+  },
+  "assignment-02": {
+   "kind": "levels",
+   "title": "Requirements Determination Plan & Findings",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 Technique coverage",
+     "points": 18,
+     "penalty": false,
+     "levels": {
+      "exemplary": "All 5, each with a real target, strength, and specific risk",
+      "proficient": "4 solid",
+      "developing": "2–3",
+      "beginning": "0–1"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "A2 Sequence & combination",
+     "points": 12,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Reasoned order referencing trade-offs",
+      "proficient": "Order given, reasoning thin",
+      "developing": "List with no order/reasoning",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "B1 Technique attribution",
+     "points": 25,
+     "penalty": false,
+     "levels": {
+      "exemplary": "All 5 plausible and well-justified",
+      "proficient": "4 correct",
+      "developing": "2–3",
+      "beginning": "0–1"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "B2 Requirement derivation",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥5 each of business/functional/nonfunctional, correctly leveled",
+      "proficient": "1 level short of target",
+      "developing": "2 levels short",
+      "beginning": "Mostly missing or mislabeled"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "C1 Requirements table",
+     "points": 20,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥10 rows, clear IDs, real traceability",
+      "proficient": "8–9 rows or traceability thin",
+      "developing": "5–7 rows",
+      "beginning": "<5 rows"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "C2 Nonfunctional targets",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "3 specific, testable targets",
+      "proficient": "2 testable",
+      "developing": "1 testable",
+      "beginning": "None testable"
+     }
+    },
+    {
+     "id": "c7",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Organized, clear, within length",
+      "proficient": "Minor issues",
+      "developing": "Disorganized",
+      "beginning": "Hard to follow"
+     }
+    }
+   ],
+   "context": "# Assignment 2 — Requirements Determination Plan & Findings\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 4 |\n| **Due** | Start of Week 5, Lecture A (submit on Canvas) |\n| **Estimated effort** | 5–7 hours |\n| **Objectives assessed** | CO‑3 (requirements determination) |\n| **Reading** | DWT Ch. 4; Week 4 Lecture B and Week 5 Lecture A; Case Packet v1.0 |\n| **Submission** | One PDF, 3–5 pages. |\n| **Resources** | Open resources. Generative AI permitted with an AI‑use note. Individual work. |\n\n---\n\n## Scenario\n\nWith the charter approved (Assignment 1), you must now plan and (on paper, using the case packet as your only real \"field data\") simulate requirements determination for PBMS.\n\n---\n\n## Part A — Requirements Determination Plan (30 points)\n\n**A1 (18).** For **each** of the five techniques (interviews, JAD, questionnaire, document analysis, observation), state: which Pulse role(s) or artifact(s) it would target, what you expect it to be best at surfacing, and one specific risk/bias for using it on this project.\n**A2 (12).** Justify a **sequence and combination** of techniques for this project (which first, which together) — not just a list, an order with reasoning, referencing the trade-offs (cost, speed, depth, breadth).\n\n---\n\n## Part B — Simulated Findings (40 points)\n\nYou are given **five raw stakeholder quotes** (write these yourself, staying plausible for the named role, e.g., a front-desk associate, an instructor, a studio manager, a member, an equipment coordinator — each complaining about or describing something from the case packet). For **each** quote:\n\n**B1 (5 pts each, 25 total).** Identify which technique most plausibly produced it.\n**B2 (15 total, 3 pts each).** Write one **business requirement**, one **functional requirement**, and one **nonfunctional requirement** derived from at least three of your five quotes (you do not need all three levels for every quote, but must produce at least 5 business, 5 functional, and 5 nonfunctional requirements total across the set).\n\n---\n\n## Part C — Requirements Definition Document Excerpt (30 points)\n\n**C1 (20).** Produce a requirements-definition table with at least **10 functional requirements** (across booking, membership, equipment, and reporting), each with: an ID, the requirement statement, and which stakeholder/quote (if any) it traces to.\n**C2 (10).** Write **3 nonfunctional requirements** with specific, testable targets (not vague quality words).\n\n---\n\n## Deliverable checklist\n\n- [ ] All 5 techniques addressed with target/strength/risk\n- [ ] A justified sequence/combination, not just a list\n- [ ] 5 original, plausible stakeholder quotes\n- [ ] Technique attribution for each quote\n- [ ] ≥5 business, ≥5 functional, ≥5 nonfunctional requirements derived from the quotes\n- [ ] ≥10-row requirements table with IDs and traceability\n- [ ] 3 testable nonfunctional requirements with specific targets\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 Technique coverage** | All 5, each with a real target, strength, and specific risk | 4 solid | 2–3 | 0–1 | 18 |\n| **A2 Sequence & combination** | Reasoned order referencing trade-offs | Order given, reasoning thin | List with no order/reasoning | Not attempted | 12 |\n| **B1 Technique attribution** | All 5 plausible and well-justified | 4 correct | 2–3 | 0–1 | 25 |\n| **B2 Requirement derivation** | ≥5 each of business/functional/nonfunctional, correctly leveled | 1 level short of target | 2 levels short | Mostly missing or mislabeled | 15 |\n| **C1 Requirements table** | ≥10 rows, clear IDs, real traceability | 8–9 rows or traceability thin | 5–7 rows | <5 rows | 20 |\n| **C2 Nonfunctional targets** | 3 specific, testable targets | 2 testable | 1 testable | None testable | 10 |\n| **Professionalism** | Organized, clear, within length | Minor issues | Disorganized | Hard to follow | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. Quotes, technique attributions, and derived requirements must be your own reasoning. AI-use note required if used.\n"
+  },
+  "assignment-03": {
+   "kind": "levels",
+   "title": "Use-Case Model",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 Actors",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥6, all real Pulse roles/systems, primary/supporting distinguished",
+      "proficient": "5",
+      "developing": "3–4",
+      "beginning": "≤2"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "A2 Use cases",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥10, well-scoped (not fragments or subsystems), spanning all 5 areas",
+      "proficient": "8–9 or one area missing",
+      "developing": "5–7",
+      "beginning": "<5"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "A3 Relationships",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥2 include + ≥2 extend, correctly distinguished, ≥1 generalization",
+      "proficient": "One category short",
+      "developing": "Relationships present but misused (sequencing, not shared/conditional)",
+      "beginning": "Missing/absent"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "B Five descriptions",
+     "points": 50,
+     "penalty": false,
+     "levels": {
+      "exemplary": "All 5 complete, correct fields, specific alternate flows",
+      "proficient": "4 complete",
+      "developing": "2–3",
+      "beginning": "≤1"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "C1 Traceability",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "3 correct, specific traces to real requirement IDs",
+      "proficient": "2 correct",
+      "developing": "1 correct",
+      "beginning": "None"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "C2 Reflection",
+     "points": 5,
+     "penalty": false,
+     "levels": {
+      "exemplary": "A real, specific scoping correction described",
+      "proficient": "Vague correction",
+      "developing": "Describes a non-scoping issue",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c7",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Clean diagram, consistent notation, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to read",
+      "beginning": "—"
+     }
+    }
+   ],
+   "context": "# Assignment 3 — Use-Case Model\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 5 |\n| **Due** | Start of Week 6, Lecture A (submit on Canvas) |\n| **Estimated effort** | 6–8 hours |\n| **Objectives assessed** | CO‑4 (use-case modeling) |\n| **Reading** | DWT Ch. 5; Week 5 Lecture B; Case Packet v1.0 |\n| **Submission** | One PDF: the use-case diagram (drawn in draw.io/diagrams.net or any UML tool, or clearly hand-drawn and scanned/photographed) plus the written descriptions. |\n| **Resources** | Open resources. Generative AI permitted with an AI‑use note. Individual work. |\n\n---\n\n## Scenario\n\nWith requirements determined (Assignment 2), build the first formal analysis model for PBMS: the use-case diagram and a set of fully dressed use-case descriptions.\n\n---\n\n## Part A — Use-Case Diagram (35 points)\n\n**A1 (10).** Identify **at least 6 actors** (primary and/or supporting), matching real Pulse roles/systems from the case packet.\n**A2 (15).** Identify **at least 10 use cases** covering membership, booking, front-desk, equipment, and reporting.\n**A3 (10).** Include **at least 2 «include» relationships and 2 «extend» relationships**, each modeling a genuine shared-required or optional-conditional behavior (not just sequencing), plus at least one generalization (actor or use case) if your model supports one.\n\n## Part B — Fully Dressed Use-Case Descriptions (50 points)\n\nWrite **5 fully dressed use-case descriptions** (10 points each) from your diagram, covering at least: booking, cancellation/waitlist, front-desk check-in, and equipment. Each must include: ID and name, primary/supporting actors, brief description, trigger, preconditions, a numbered main flow (≥4 steps), **at least one alternate/exception flow branching off a specific numbered step**, and postconditions.\n\n## Part C — Traceability & Reflection (15 points)\n\n**C1 (10).** For **3** of your use cases, name which Assignment 2 requirement(s) (by ID) each one satisfies.\n**C2 (5).** In ~100 words, identify one use case you initially scoped wrong (too big or too small) and how you fixed it.\n\n---\n\n## Deliverable checklist\n\n- [ ] ≥6 actors matching real Pulse roles/systems\n- [ ] ≥10 use cases spanning membership/booking/front-desk/equipment/reporting\n- [ ] ≥2 «include», ≥2 «extend», correctly modeling shared/conditional behavior (not sequencing)\n- [ ] 5 fully dressed descriptions with all required fields, each with a specific alternate flow\n- [ ] Traceability for 3 use cases to Assignment 2 requirement IDs\n- [ ] A reflection on a scoping correction\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 Actors** | ≥6, all real Pulse roles/systems, primary/supporting distinguished | 5 | 3–4 | ≤2 | 10 |\n| **A2 Use cases** | ≥10, well-scoped (not fragments or subsystems), spanning all 5 areas | 8–9 or one area missing | 5–7 | <5 | 15 |\n| **A3 Relationships** | ≥2 include + ≥2 extend, correctly distinguished, ≥1 generalization | One category short | Relationships present but misused (sequencing, not shared/conditional) | Missing/absent | 10 |\n| **B Five descriptions** | All 5 complete, correct fields, specific alternate flows | 4 complete | 2–3 | ≤1 | 50 |\n| **C1 Traceability** | 3 correct, specific traces to real requirement IDs | 2 correct | 1 correct | None | 10 |\n| **C2 Reflection** | A real, specific scoping correction described | Vague correction | Describes a non-scoping issue | Not attempted | 5 |\n| **Professionalism** | Clean diagram, consistent notation, within length | Minor issues | Hard to read | — | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. AI may help format the diagram or descriptions; the actor/use-case identification and relationship choices must be yours and defensible. AI-use note required if used.\n"
+  },
+  "assignment-04": {
+   "kind": "levels",
+   "title": "Class Diagram (Structural Model)",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 CRC cards",
+     "points": 20,
+     "penalty": false,
+     "levels": {
+      "exemplary": "5 complete, ≥1 self-discovered, real responsibilities/collaborators",
+      "proficient": "4 complete",
+      "developing": "2–3",
+      "beginning": "≤1"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "B1 Classes",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥8, each with ≥3 typed attributes, ≥2 domain operations",
+      "proficient": "6–7 or one underspecified",
+      "developing": "4–5",
+      "beginning": "<4"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "B2 Associations & multiplicity",
+     "points": 20,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥8, all correct and mutually consistent",
+      "proficient": "6–7, or 1 inconsistency",
+      "developing": "4–5, or several inconsistencies",
+      "beginning": "<4 or systematically backwards"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "B3 Aggregation/composition",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Present, correctly justified",
+      "proficient": "Present, weak justification",
+      "developing": "Present, mislabeled",
+      "beginning": "Missing"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "B4 Generalization",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Present, genuine is-a justified",
+      "proficient": "Present, weak justification",
+      "developing": "Present, superficial-similarity only",
+      "beginning": "Missing"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "C1 Traceability",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "3 correct, specific derivations shown",
+      "proficient": "2 correct",
+      "developing": "1 correct",
+      "beginning": "None"
+     }
+    },
+    {
+     "id": "c7",
+     "name": "C2 Consistency check",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "A real, specific gap found and resolved",
+      "proficient": "Vague gap",
+      "developing": "Describes something other than a real gap",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c8",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Clean, consistent notation, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to read",
+      "beginning": "—"
+     }
+    }
+   ],
+   "context": "# Assignment 4 — Class Diagram (Structural Model)\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 6 |\n| **Due** | Start of Week 8, Lecture A (submit on Canvas) |\n| **Estimated effort** | 6–8 hours |\n| **Objectives assessed** | CO‑5 (class diagrams / structural model) |\n| **Reading** | DWT Ch. 6; Week 6 Lectures A and B; your Assignment 3 use-case descriptions |\n| **Submission** | One PDF: the class diagram (draw.io/diagrams.net or any UML tool, or a clear table-based representation per the format note below) plus CRC cards. |\n| **Resources** | Open resources. Generative AI permitted with an AI‑use note. Individual work. |\n\n---\n\n## Format note\nIf you don't draw a visual diagram, a complete **table-based representation** is accepted: one table per class (name, attributes with types, operations) plus one **associations table** (class A, role, multiplicity A-side, multiplicity B-side, class B, relationship type: association/aggregation/composition/generalization). This must fully substitute for a drawn diagram — it will be graded identically.\n\n---\n\n## Scenario\n\nDerive the structural model for PBMS from your own Assignment 3 use-case descriptions (or this course's model descriptions, if you want a clean baseline — state which you used).\n\n---\n\n## Part A — CRC Cards (20 points)\n\n**A1 (20).** Produce CRC cards (Class, Responsibilities, Collaborators) for **5 classes**, at least one of which must be a class you discovered yourself (not directly named in the case packet's starter list).\n\n## Part B — Class Diagram (55 points)\n\n**B1 (15).** At least **8 classes**, each with ≥3 attributes (with types) and ≥2 domain-meaningful operations.\n**B2 (20).** At least **8 associations**, each with **correct multiplicity on both ends**, consistent in both directions (no contradictions — Week 6 Lecture B's flagged defect).\n**B3 (10).** At least **one aggregation or composition relationship**, with a one-sentence justification of which you chose and why.\n**B4 (10).** At least **one generalization** relationship, with a one-sentence justification that it's a genuine is-a relationship, not superficial similarity.\n\n## Part C — Consistency Check (25 points)\n\n**C1 (15).** For **3** of your classes, show the specific use-case description (from Assignment 3) each class's attributes/operations were derived from.\n**C2 (10).** State one thing you found while building the class diagram that revealed a gap or inconsistency in your use-case model (a missing use case, a missing actor, a scoping problem) — and how you resolved it.\n\n---\n\n## Deliverable checklist\n\n- [ ] 5 CRC cards, ≥1 self-discovered class\n- [ ] ≥8 classes with attributes (typed) and domain operations\n- [ ] ≥8 associations, consistent multiplicity both directions\n- [ ] ≥1 aggregation/composition with justification\n- [ ] ≥1 generalization with is-a justification\n- [ ] Traceability for 3 classes back to use-case descriptions\n- [ ] A found-and-fixed consistency gap\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 CRC cards** | 5 complete, ≥1 self-discovered, real responsibilities/collaborators | 4 complete | 2–3 | ≤1 | 20 |\n| **B1 Classes** | ≥8, each with ≥3 typed attributes, ≥2 domain operations | 6–7 or one underspecified | 4–5 | <4 | 15 |\n| **B2 Associations & multiplicity** | ≥8, all correct and mutually consistent | 6–7, or 1 inconsistency | 4–5, or several inconsistencies | <4 or systematically backwards | 20 |\n| **B3 Aggregation/composition** | Present, correctly justified | Present, weak justification | Present, mislabeled | Missing | 10 |\n| **B4 Generalization** | Present, genuine is-a justified | Present, weak justification | Present, superficial-similarity only | Missing | 10 |\n| **C1 Traceability** | 3 correct, specific derivations shown | 2 correct | 1 correct | None | 15 |\n| **C2 Consistency check** | A real, specific gap found and resolved | Vague gap | Describes something other than a real gap | Not attempted | 10 |\n| **Professionalism** | Clean, consistent notation, within length | Minor issues | Hard to read | — | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. AI may help format the diagram/tables; the class discovery, multiplicity, and relationship-type decisions must be yours and defensible. AI-use note required if used.\n"
+  },
+  "assignment-05": {
+   "kind": "levels",
+   "title": "Architecture & Data Design",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 Instability calc",
+     "points": 12,
+     "penalty": false,
+     "levels": {
+      "exemplary": "All 5 correct",
+      "proficient": "4 correct",
+      "developing": "2–3 correct",
+      "beginning": "≤1 correct"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "A2 Diagnostic read",
+     "points": 8,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Correct module + sound architectural reasoning",
+      "proficient": "Correct module, thin reasoning",
+      "developing": "Wrong module, reasoning partly sound",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "A3 Cohesion read",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Real attribute-sharing analysis + a defensible split/no-split call",
+      "proficient": "Analysis present, call thin",
+      "developing": "Superficial",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "B1 Patterns applied",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "2 patterns, new scenarios, correct fit",
+      "proficient": "1 strong + 1 weak",
+      "developing": "Both generic/copy lecture scenario",
+      "beginning": "0–1 correctly applied"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "B2 Physical architecture",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Recommendation tied to ≥3 specific constraints",
+      "proficient": "2 constraints",
+      "developing": "1 constraint",
+      "beginning": "Generic, no constraint tie-in"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "C1 Schema",
+     "points": 25,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥6 tables, correct PK/FK, matches the class diagram",
+      "proficient": "4–5 tables or minor FK errors",
+      "developing": "2–3 tables",
+      "beginning": "<2 or systematically wrong"
+     }
+    },
+    {
+     "id": "c7",
+     "name": "C2 Normalization",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Correct violation identified + correctly fixed",
+      "proficient": "Fixed but violation misidentified",
+      "developing": "Attempted, fix incomplete",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c8",
+     "name": "C3 Junction table",
+     "points": 5,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Correct determination + reasoning",
+      "proficient": "Correct determination, thin reasoning",
+      "developing": "Incorrect determination",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c9",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Organized, clear, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to follow",
+      "beginning": "—"
+     }
+    }
+   ],
+   "context": "# Assignment 5 — Architecture & Data Design\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 11 |\n| **Due** | Start of Week 14, Lecture A (submit on Canvas) |\n| **Estimated effort** | 6–8 hours |\n| **Objectives assessed** | CO‑8 (architecture), CO‑9 (data layer — light) |\n| **Reading** | DWT Ch. 9–10; Week 8 Lecture A, Week 10 Lectures A and B, Week 11 Lectures A and B and Week 13 Lectures A and B; your Assignment 4 class diagram |\n| **Submission** | One PDF. |\n| **Resources** | Open resources; calculator permitted. Generative AI permitted with an AI‑use note. Individual work. |\n\n---\n\n## Scenario\n\nDesign-strategy has been decided (Week 8 Lectures A and B). Now design the architecture and data layer for whichever pieces Pulse is building/configuring itself.\n\n---\n\n## Part A — Coupling & Cohesion Analysis (30 points)\n\nYou are given this module dependency table:\n\n| Module | Depends on (Ce) | Depended on by (Ca) |\n|---|---:|---:|\n| BookingController | 2 | 0 |\n| BookingService | 3 | 2 |\n| MemberRepository | 1 | 4 |\n| NotificationService | 0 | 2 |\n| ReportingService | 2 | 1 |\n\n**A1 (12).** Compute **instability (I = Ce/(Ca+Ce))** for all five modules.\n**A2 (8).** Identify the module whose instability looks \"wrong\" for its apparent architectural role, and explain why in 1–2 sentences.\n**A3 (10).** Pick **one class** from your Assignment 4 class diagram with ≥3 operations. List which attributes each operation would plausibly touch, and compute a simple cohesion read: are the operations tightly related (share attributes) or not? State whether the class should be split, and why.\n\n## Part B — Patterns & Physical Architecture (30 points)\n\n**B1 (15).** Select **two** of the four patterns (Factory, Observer, Strategy, Layered Architecture) and apply each to a specific PBMS scenario **not already used as the lecture's example** — describe the scenario and why the pattern fits.\n**B2 (15).** Recommend a physical architecture (tiers, cloud vs. on-premises, any IoT/edge consideration) and justify it against **at least 3 specific case-packet constraints** (the 8-month deadline, the $310K ceiling, weak studio Wi-Fi, the planned 5th studio).\n\n## Part C — Data Layer Design (40 points)\n\n**C1 (25).** From your Assignment 4 class diagram, produce a relational schema: for **at least 6 tables**, list the table name, its primary key, and any foreign keys (naming which table/column each references).\n**C2 (10).** For **one** table, show it violating a specific normal form (1NF, 2NF, or 3NF) in a \"draft\" version, then show the fixed version.\n**C3 (5).** State whether your schema needs any many-to-many junction table, and if so, name it and its foreign keys (if none is needed, justify why not in one sentence).\n\n---\n\n## Deliverable checklist\n\n- [ ] Instability computed for all 5 modules\n- [ ] One \"wrong-looking\" module identified with reasoning\n- [ ] A real cohesion read on one of your own classes, with a split/no-split decision\n- [ ] Two patterns applied to new (non-lecture) PBMS scenarios\n- [ ] A physical-architecture recommendation tied to ≥3 specific constraints\n- [ ] ≥6-table relational schema with PKs/FKs\n- [ ] A normalization violation-then-fix example\n- [ ] A many-to-many/junction-table determination\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 Instability calc** | All 5 correct | 4 correct | 2–3 correct | ≤1 correct | 12 |\n| **A2 Diagnostic read** | Correct module + sound architectural reasoning | Correct module, thin reasoning | Wrong module, reasoning partly sound | Not attempted | 8 |\n| **A3 Cohesion read** | Real attribute-sharing analysis + a defensible split/no-split call | Analysis present, call thin | Superficial | Not attempted | 10 |\n| **B1 Patterns applied** | 2 patterns, new scenarios, correct fit | 1 strong + 1 weak | Both generic/copy lecture scenario | 0–1 correctly applied | 15 |\n| **B2 Physical architecture** | Recommendation tied to ≥3 specific constraints | 2 constraints | 1 constraint | Generic, no constraint tie-in | 15 |\n| **C1 Schema** | ≥6 tables, correct PK/FK, matches the class diagram | 4–5 tables or minor FK errors | 2–3 tables | <2 or systematically wrong | 25 |\n| **C2 Normalization** | Correct violation identified + correctly fixed | Fixed but violation misidentified | Attempted, fix incomplete | Not attempted | 10 |\n| **C3 Junction table** | Correct determination + reasoning | Correct determination, thin reasoning | Incorrect determination | Not attempted | 5 |\n| **Professionalism** | Organized, clear, within length | Minor issues | Hard to follow | — | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. AI may help with formatting or arithmetic checks; the module diagnosis, pattern choices, and schema design must be yours and defensible. AI-use note required if used.\n"
+  },
+  "assignment-06": {
+   "kind": "levels",
+   "title": "UI Design & Installation/Conversion Plan",
+   "total": 100,
+   "graded_total": 100,
+   "scale": [
+    {
+     "key": "exemplary",
+     "label": "Exemplary",
+     "fraction": 1.0
+    },
+    {
+     "key": "proficient",
+     "label": "Proficient",
+     "fraction": 0.85
+    },
+    {
+     "key": "developing",
+     "label": "Developing",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Beginning",
+     "fraction": 0.25
+    }
+   ],
+   "penalty_scale": [
+    {
+     "key": "exemplary",
+     "label": "No issue",
+     "fraction": 0.0
+    },
+    {
+     "key": "proficient",
+     "label": "Minor",
+     "fraction": 0.3
+    },
+    {
+     "key": "developing",
+     "label": "Moderate",
+     "fraction": 0.6
+    },
+    {
+     "key": "beginning",
+     "label": "Major",
+     "fraction": 1.0
+    }
+   ],
+   "scale_keys": [
+    "exemplary",
+    "proficient",
+    "developing",
+    "beginning"
+   ],
+   "criteria": [
+    {
+     "id": "c1",
+     "name": "A1 Wireframes",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Both screens, both states shown, clear",
+      "proficient": "One screen thin",
+      "developing": "Missing a required state",
+      "beginning": "One or both missing"
+     }
+    },
+    {
+     "id": "c2",
+     "name": "A2 Principles",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "4 total (2/screen), correctly explained with \"how\"",
+      "proficient": "3 correct",
+      "developing": "1–2 correct",
+      "beginning": "0"
+     }
+    },
+    {
+     "id": "c3",
+     "name": "A3 Form validation",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "4 fields, real rules + error messages",
+      "proficient": "3 fields",
+      "developing": "1–2 fields",
+      "beginning": "0 or vague"
+     }
+    },
+    {
+     "id": "c4",
+     "name": "B1 Conversion strategy",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Whole-system rec + differentiated billing/booking reasoning",
+      "proficient": "One of the two thin",
+      "developing": "Single undifferentiated recommendation",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "B2 Rollout sequence",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "Specific studio order + rationale, fits deadline",
+      "proficient": "Order given, rationale thin",
+      "developing": "Vague order",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c6",
+     "name": "B3 Training plan",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "≥3 audiences, differentiated, 1 fast-reference artifact named",
+      "proficient": "2 audiences differentiated",
+      "developing": "1 audience only",
+      "beginning": "Generic \"train everyone\""
+     }
+    },
+    {
+     "id": "c7",
+     "name": "C1 Change-management risks",
+     "points": 15,
+     "penalty": false,
+     "levels": {
+      "exemplary": "2 specific, Pulse-grounded, with real mitigations",
+      "proficient": "1 specific + 1 generic",
+      "developing": "Both generic",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c8",
+     "name": "C2 Reflection",
+     "points": 10,
+     "penalty": false,
+     "levels": {
+      "exemplary": "A real cross-week constraint identified + a concrete redo",
+      "proficient": "Vague constraint",
+      "developing": "Restates work with no reflection",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "c9",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "levels": {
+      "exemplary": "Organized, synthesizes rather than lists, within length",
+      "proficient": "Minor issues",
+      "developing": "Reads as a checklist, not a plan",
+      "beginning": "—"
+     }
+    }
+   ],
+   "context": "# Assignment 6 — UI Design & Installation/Conversion Plan\n\n**IST 420: Systems Analysis and Design**\n\n| | |\n|---|---|\n| **Points** | 100 |\n| **Weight** | ~4.17% of course grade |\n| **Assigned** | Week 13 |\n| **Due** | Finals week, the day before the final exam (submit on Canvas) |\n| **Estimated effort** | 6–8 hours |\n| **Objectives assessed** | CO‑9 (UI design — capstone), CO‑10 (installation/conversion, change management), CO‑11 (social and organizational context of change) |\n| **Reading** | DWT Ch. 11, 13; Week 12 Lectures A and B and Week 15 Lectures A and B |\n| **Submission** | One PDF, 5–7 pages. This is the course's capstone deliverable — synthesize, don't just list. |\n| **Resources** | Open resources. Generative AI permitted with an AI‑use note. Individual work. |\n\n---\n\n## Scenario\n\nConstruction and testing are complete (Week 14 Lectures A and B). You must now finish the interface design for two key screens and produce Pulse's installation/conversion and change-management plan.\n\n---\n\n## Part A — Interface Design (35 points)\n\n**A1 (15).** Produce **two wireframes** (low-fidelity — boxes/labels are fine): the **member-facing \"Book a Class\" screen** and the **front-desk check-in console**. For each, show: what's displayed, what actions are available, and the screen's appearance after both a success case and a full-class/waitlist case.\n**A2 (10).** For each wireframe, name **two specific interface-design principles** (consistency, feedback, error prevention, recognition over recall) it demonstrates, with a one-sentence explanation of *how* — not just naming the principle.\n**A3 (10).** Design a **membership-signup form**: list its fields, and for **4 fields**, state the validation rule (required/optional, type, range, or cross-field) and what the error message says if violated.\n\n## Part B — Installation & Conversion Plan (40 points)\n\n**B1 (15).** Recommend a conversion strategy (direct, parallel, phased, pilot, or a deliberate combination) for PBMS **as a whole**, and separately, justify whether the **billing/membership piece** specifically should use a different risk tolerance than the **booking piece** — referencing the Week 15 Lecture A worked example's reasoning style, applied in your own words, not copied.\n**B2 (15).** Design a **studio-by-studio rollout sequence** (which studio first and why, what order the rest follow, roughly how much time between studios) consistent with the 8-month deadline.\n**B3 (10).** Design a **training plan** naming at least 3 distinct audiences (front-desk, instructors, studio managers) with a different training approach/timing for each, and state one specific documentation artifact for the audience most likely to need a fast reference (not a full manual).\n\n## Part C — Change Management (25 points)\n\n**C1 (15).** Identify **two concrete change-management/social-informatics risks** specific to Pulse (not generic \"people resist change\") and a specific mitigation for each.\n**C2 (10).** Write a ~150-word closing reflection: looking back across the whole semester's models (use cases → class diagram → behavioral models → architecture/data → interface), name **one** place where an earlier decision you made turned out to constrain a later week's design, and what you'd do differently starting over.\n\n---\n\n## Deliverable checklist\n\n- [ ] Two wireframes with success and waitlist/full states shown\n- [ ] Two named, explained principles per wireframe\n- [ ] Signup form with ≥4 fields' validation rules and error messages\n- [ ] A conversion-strategy recommendation with differentiated risk tolerance by piece\n- [ ] A studio-by-studio rollout sequence fitting the 8-month deadline\n- [ ] A training plan for ≥3 audiences with a fast-reference artifact named\n- [ ] Two specific change-management risks with mitigations\n- [ ] A genuine cross-semester reflection\n- [ ] AI-use note if applicable\n\n## Grading rubric (100 points)\n\n| Criterion | Exemplary | Proficient | Developing | Beginning | Pts |\n|---|---|---|---|---|---:|\n| **A1 Wireframes** | Both screens, both states shown, clear | One screen thin | Missing a required state | One or both missing | 15 |\n| **A2 Principles** | 4 total (2/screen), correctly explained with \"how\" | 3 correct | 1–2 correct | 0 | 10 |\n| **A3 Form validation** | 4 fields, real rules + error messages | 3 fields | 1–2 fields | 0 or vague | 10 |\n| **B1 Conversion strategy** | Whole-system rec + differentiated billing/booking reasoning | One of the two thin | Single undifferentiated recommendation | Not attempted | 15 |\n| **B2 Rollout sequence** | Specific studio order + rationale, fits deadline | Order given, rationale thin | Vague order | Not attempted | 15 |\n| **B3 Training plan** | ≥3 audiences, differentiated, 1 fast-reference artifact named | 2 audiences differentiated | 1 audience only | Generic \"train everyone\" | 10 |\n| **C1 Change-management risks** | 2 specific, Pulse-grounded, with real mitigations | 1 specific + 1 generic | Both generic | Not attempted | 15 |\n| **C2 Reflection** | A real cross-week constraint identified + a concrete redo | Vague constraint | Restates work with no reflection | Not attempted | 10 |\n| **Professionalism** | Organized, synthesizes rather than lists, within length | Minor issues | Reads as a checklist, not a plan | — | −10 max penalty |\n\n*Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).*\n\n## Academic integrity & AI use\nIndividual work. This is a reflective, synthesizing capstone — AI may help with structure or prose, but the design judgments and the semester-spanning reflection must be your own and explainable. AI-use note required if used.\n"
+  },
+  "lab-01": {
+   "kind": "points",
+   "title": "Use-Case Model Validator",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: No duplicated logic (one relationship-graph builder, reused by cycle detection)",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, short functions, docstrings kept or improved",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: Errors raised as UseCaseError with a message naming the offending element",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Explains the cycle-detection approach correctly (e.g., DFS with a gray/black coloring, or equivalent)",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Names a real relationship-type mistake from your own Assignment 3 draft this validator would catch, and why",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 01 — Use-Case Model Validator\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 6 · **Tied to:** Week 5 Lecture B (Use-Case Diagrams)\n\n## Background\n\nA use-case model is only useful if its relationships are used correctly: «include» and «extend» connect use cases (not actors), generalization connects two elements of the *same* kind, associations connect an actor to a use case, and the whole model shouldn't have relationship cycles or use cases nobody actually performs. In this lab you build the checker Assignment 3's use-case diagrams are graded against in spirit.\n\n## Data model\n\nA use-case model is a Python dict:\n\n```python\n{\n    \"actors\": [\"Member\", \"Instructor\", \"Payment Gateway\"],\n    \"use_cases\": [\"Book a Class\", \"Join Waitlist\", \"Verify Active Membership\",\n                  \"Cancel a Booking\", \"Schedule PT Session\"],\n    \"associations\": [\n        {\"actor\": \"Member\", \"use_case\": \"Book a Class\"},\n        {\"actor\": \"Member\", \"use_case\": \"Cancel a Booking\"},\n    ],\n    \"relationships\": [\n        {\"type\": \"include\", \"source\": \"Book a Class\", \"target\": \"Verify Active Membership\"},\n        {\"type\": \"extend\", \"source\": \"Join Waitlist\", \"target\": \"Book a Class\"},\n        {\"type\": \"generalization\", \"source\": \"Schedule PT Session\", \"target\": \"Book a Class\"},\n    ],\n}\n```\n\n- `relationships[].type` is one of `\"include\"`, `\"extend\"`, `\"generalization\"` and always connects two **use cases** in this simplified model (`source`/`target` are use-case names).\n- `associations[]` always connects an **actor** to a **use case**.\n\n## What to implement\n\nEdit `starter/usecase_model.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `build_index(model)` | Validates structure; raises `UseCaseError` on a duplicate actor/use-case name, an association or relationship referencing an unknown name, or a relationship whose `source`/`target` isn't a use case. |\n| `relationship_type_counts(index)` | `{\"include\": n, \"extend\": n, \"generalization\": n}`. |\n| `actor_use_case_matrix(index)` | `{actor: sorted [use cases they're associated with]}`. |\n| `orphan_use_cases(index)` | Use cases with **no direct actor association** (sorted). |\n| `has_relationship_cycle(index)` | `True` if following include/extend/generalization edges (as a directed graph) contains a cycle. |\n| `validate(model)` | Orchestrator; never raises; returns a report dict. |\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-01/tests -v\n```\n\n## Submit\n\n- `starter/usecase_model.py`\n- `WRITEUP.md` (≈ ½ page): how you detected the relationship cycle; one relationship-type mistake from your own Assignment 3 draft this validator would have caught (or would catch if you deliberately introduced one); AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  },
+  "lab-02": {
+   "kind": "points",
+   "title": "Class Diagram Checker",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: Multiplicity-token parsing lives in one function, reused by multiplicity_violations",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, short functions, docstrings kept or improved",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: Errors raised as ClassDiagramError with a message naming the offending class",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Runs the checker against a shrunk (5–6 class) version of their own Assignment 4 model and reports the result honestly",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Explains in their own words why a many-valued aggregation \"whole\" is usually a mistake, connecting it to the diamond-placement mis",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 02 — Class Diagram Checker\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 7 · **Tied to:** Week 6 Lectures A and B (Structural Modeling)\n\n## Background\n\nA class diagram has rules a drawing tool won't enforce for you: multiplicity tokens must be well-formed, generalization can't form a cycle, and (this course's modeling convention) an aggregation/composition's \"whole\" side should be at most one — a many-to-many \"whole\" is a sign the relationship was drawn backwards or misclassified, the same kind of defect you practice spotting by hand in Week 6 Lecture B. In this lab you build that checker, and you run it against a shrunk version of your own Assignment 4 class model.\n\n## Data model\n\n```python\n{\n    \"classes\": [\n        {\"name\": \"Member\", \"attributes\": [\"memberId\", \"name\", \"email\"], \"operations\": [\"bookClass()\"]},\n        {\"name\": \"Booking\", \"attributes\": [\"bookingId\", \"status\"], \"operations\": []},\n        {\"name\": \"StaffMember\", \"attributes\": [\"staffId\", \"name\"], \"operations\": []},\n        {\"name\": \"Instructor\", \"attributes\": [\"certifications\"], \"operations\": []},\n    ],\n    \"generalizations\": [\n        {\"child\": \"Instructor\", \"parent\": \"StaffMember\"},\n    ],\n    \"associations\": [\n        {\"kind\": \"association\", \"a\": \"Member\", \"a_mult\": \"1\", \"b\": \"Booking\", \"b_mult\": \"0..*\"},\n    ],\n    \"aggregations\": [\n        {\"kind\": \"aggregation\", \"whole\": \"Studio\", \"whole_mult\": \"1\", \"part\": \"Equipment\", \"part_mult\": \"0..*\"},\n    ],\n}\n```\n\n- `kind` on an aggregation entry is `\"aggregation\"` or `\"composition\"`.\n- Valid multiplicity tokens: `\"0\"`, `\"1\"`, `\"0..1\"`, `\"1..*\"`, `\"0..*\"`, `\"*\"`, or `\"n..m\"` for non-negative integers n ≤ m.\n\n## What to implement\n\nEdit `starter/class_diagram.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `build_index(model)` | Validates structure; raises `ClassDiagramError` on a duplicate class name, a generalization/association/aggregation referencing an unknown class, or a generalization where `child == parent`. |\n| `direct_parent(index, name)` | The class's direct generalization parent, or `None`. |\n| `ancestors(index, name)` | All transitive parents, nearest first. |\n| `has_generalization_cycle(index)` | `True` if the generalization graph has a cycle. |\n| `is_valid_multiplicity(token)` | `True` for a well-formed multiplicity token (see above). |\n| `multiplicity_violations(index)` | `[{\"relationship\", \"end\", \"token\"}, ...]` for every malformed token across associations and aggregations. |\n| `aggregation_whole_violations(index)` | `[{\"whole\", \"part\", \"whole_mult\"}, ...]` for every aggregation/composition whose `whole_mult` is `\"0..*\"` or `\"*\"` (a many-valued whole — this course's red flag for a backwards or misclassified relationship). |\n| `validate(model)` | Orchestrator; never raises; returns a report dict. |\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-02/tests -v\n```\n\n## Submit\n\n- `starter/class_diagram.py`\n- `WRITEUP.md` (≈ ½ page): run the checker against a shrunk version (5–6 classes) of your own Assignment 4 class model; report what it found (even if \"nothing,\" say what you checked), and explain in your own words why a many-valued aggregation \"whole\" is usually a modeling mistake, not a valid design. AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  },
+  "lab-03": {
+   "kind": "points",
+   "title": "State Machine Engine",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: fire is implemented in terms of available_transitions (not a second, separate matching loop)",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, short functions, docstrings kept or improved",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: Errors raised as StateMachineError with a message naming the state and event",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Correctly explains why \"more than one match\" is treated as an error, not resolved by picking the first",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Explicitly connects this to Week 7 Lecture B's overlapping-guard discussion (for example two Confirmed→Cancelled transitions with ",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 03 — State Machine Engine\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 8 · **Tied to:** Week 7 Lecture B (State Machine Diagrams)\n\n## Background\n\nWeek 7 Lecture B gave you the Booking state machine on the board. A state machine diagram is only a *model* until something actually drives an object through it. In this lab you build a small, general finite-state-machine engine, then configure it with the **exact** Booking state machine from lecture — and you make the engine itself reject the one thing Week 7 Lecture B called out as a real modeling defect: **two transitions from the same state, on the same event, whose guards can both be true at once** (ambiguous — which one actually fires?).\n\n## The canonical Booking state machine (reproduced from Week 7 Lecture B)\n\n- **States:** `Requested` (initial), `Confirmed`, `Waitlisted`, `CheckedIn`, `Completed` (final), `Cancelled` (final), `NoShow` (final).\n- **Transitions** — event, guard key (the exact string your context dict should use), target:\n\n| Source | Event | Guard key | Target |\n|---|---|---|---|\n| Requested | `capacityChecked` | `seats_available` | Confirmed |\n| Requested | `capacityChecked` | `class_full` | Waitlisted |\n| Waitlisted | `spotOpened` | `next_in_line` | Confirmed |\n| Waitlisted | `memberCancels` | *(none)* | Cancelled |\n| Confirmed | `memberCancels` | `before_class_start` | Cancelled |\n| Confirmed | `checkIn` | `on_class_day_before_end` | CheckedIn |\n| Confirmed | `classEnds` | `never_checked_in` | NoShow |\n| CheckedIn | `classEnds` | *(none)* | Completed |\n\nA transition with **no guard** always fires when its (source, event) is matched. A transition **with** a guard fires only when the caller-supplied `context` dict has that key set to `True`.\n\n## What to implement\n\nEdit `starter/state_machine.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `build_machine(states, initial, final_states, transitions)` | Validates and returns a machine dict; raises `StateMachineError` on an unknown state referenced anywhere, or `initial` not in `states`. |\n| `available_transitions(machine, state, event, context)` | Every transition matching `(state, event)` whose guard is `None` or `context.get(guard)` is `True`. |\n| `fire(machine, state, event, context=None)` | The new state after firing. Raises `StateMachineError` if zero transitions match (\"no transition\"), or if **more than one** matches (\"ambiguous transition\") — this is the guard-overlap rejection Week 7 Lecture B asked for. |\n| `is_final(machine, state)` | `True` if `state` is in the machine's final states. |\n| `run(machine, state, events)` | Fires a list of `(event, context)` pairs in order starting from `state`; returns the list of states visited (including the start state). Stops and re-raises on the first invalid firing. |\n| `reachable_states(machine)` | Every state reachable from `initial` by following transitions, **ignoring guards** (i.e., treat every transition as available) — used to catch states nobody can ever reach. |\n| `booking_machine()` | Returns the canonical Booking state machine above, built via `build_machine`. |\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-03/tests -v\n```\n\n## Submit\n\n- `starter/state_machine.py`\n- `WRITEUP.md` (≈ ½ page): explain, in your own words, why `fire` treats \"more than one matching transition\" as an error rather than just picking the first match — connect it to Week 7 Lecture B's discussion of overlapping guards. AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  },
+  "lab-04": {
+   "kind": "points",
+   "title": "Coupling & Cohesion Analyzer",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: shared_attribute_pairs/disjoint_attribute_pairs share one pair-iteration helper (not duplicated combinations loops with copy-p",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, short functions, docstrings kept or improved",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: instability_report reuses efferent_coupling/afferent_coupling rather than recomputing inline",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Runs instability_report on a real 5+ module slice of their own Assignment 5 architecture",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Names the most-unstable module and gives a specific, plausible reason it makes sense (or is surprising)",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 04 — Coupling & Cohesion Analyzer\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 10 · **Tied to:** Week 8 Lecture A (Layers, Coupling and Cohesion)\n\n## Background\n\nWeek 8 Lecture A gave you the instability formula (`I = Ce / (Ca + Ce)`) and a simplified LCOM-style cohesion check by hand, on small examples. In this lab you build both as reusable functions, then run them against a slightly bigger module graph and a class with a genuine mixed-responsibility problem — the same shape of analysis you will do by hand in Assignment 5's coupling and cohesion section.\n\n## Data model\n\n**Module dependency graph** — `dict[str, list[str]]` mapping a module name to the list of modules it directly depends on (its efferent edges):\n\n```python\ndeps = {\n    \"BookingController\": [\"BookingService\"],\n    \"BookingService\": [\"MemberRepository\", \"NotificationService\"],\n    \"MemberRepository\": [],\n    \"NotificationService\": [],\n}\n```\n\n`Ce(module)` = number of distinct modules it depends on. `Ca(module)` = number of *other* modules whose dependency list contains it.\n\n**A class definition**, for the cohesion check — one entry per method, listing the attributes that method touches:\n\n```python\nclass_def = {\n    \"methods\": {\n        \"sendBookingConfirmation\": [\"memberEmail\", \"bookingId\"],\n        \"sendWaitlistPromotion\": [\"memberEmail\", \"bookingId\"],\n        \"generateMonthlyInvoicePDF\": [\"memberBillingAddress\", \"invoiceTotal\"],\n    }\n}\n```\n\n## What to implement\n\nEdit `starter/architecture_metrics.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `efferent_coupling(deps, module)` | `Ce` — number of distinct modules `module` depends on. |\n| `afferent_coupling(deps, module)` | `Ca` — number of other modules that list `module` as a dependency. |\n| `instability(deps, module)` | `Ce / (Ce + Ca)`. Raises `ValueError` if `Ce + Ca == 0`. |\n| `instability_report(deps)` | `{module: {\"ce\", \"ca\", \"instability\"}}` for every module, sorted by name in iteration (dict insertion order = sorted). |\n| `dangling_dependencies(deps)` | Sorted list of module names that appear as a dependency **target** somewhere but have no entry of their own as a key in `deps`. |\n| `shared_attribute_pairs(class_def)` | Number of unordered method pairs that share at least one attribute. |\n| `disjoint_attribute_pairs(class_def)` | Number of unordered method pairs that share **no** attribute. |\n| `lcom(class_def)` | `max(0, disjoint_pairs - shared_pairs)`. `0` if the class has fewer than 2 methods. |\n| `is_cohesive(class_def, threshold=0)` | `True` if `lcom(class_def) <= threshold`. |\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-04/tests -v\n```\n\n## Submit\n\n- `starter/architecture_metrics.py`\n- `WRITEUP.md` (≈ ½ page): run `instability_report` on a 5+ module slice of your own Assignment 5 architecture and report which module came out most unstable, whether that surprised you, and why. AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  },
+  "lab-05": {
+   "kind": "points",
+   "title": "CRUD/DAL Prototype (SQLite)",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: delete_member and create_booking reuse get_member/list_bookings_for_member rather than re-querying with raw SQL inline",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, parameterized SQL (no string-formatted queries — SQL-injection risk)",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: Every write path (create_, update_, delete_) commits before returning",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Explains why delete_member refuses a member with bookings rather than cascading",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Ties the refusal to a specific, real Pulse consequence (billing history, no-show tracking, audit trail)",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 05 — CRUD/DAL Prototype (SQLite)\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 12 · **Tied to:** Week 11 Lectures A and B (Data Layer Design)\n\n## Background\n\nWeek 11 Lecture B covered the data access layer (DAL): business logic should talk to one stable interface, not scattered raw SQL, and the DAL is responsible for enforcing the business rules a schema alone can't (e.g., you can't delete a member who still has bookings). In this lab you build a minimal DAL over SQLite for two of Pulse's tables — `members` and `bookings` — directly derived from the `Member \"1\" —— \"0..*\" Booking` association in your Assignment 4 class model.\n\n`sqlite3` ships with Python's standard library — no install needed. Tests run against an in-memory database (`:memory:`), so nothing is written to disk.\n\n## Schema\n\n```sql\nCREATE TABLE members (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    email TEXT NOT NULL UNIQUE\n);\nCREATE TABLE bookings (\n    id INTEGER PRIMARY KEY,\n    member_id INTEGER NOT NULL REFERENCES members(id),\n    class_session TEXT NOT NULL,\n    status TEXT NOT NULL\n);\n```\n\nAllowed `status` values (from Lab 03's Booking state machine): `Requested`, `Confirmed`, `Waitlisted`, `CheckedIn`, `Completed`, `Cancelled`, `NoShow`.\n\n## What to implement\n\nEdit `starter/dal.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `connect(db_path=\":memory:\")` | Returns a `sqlite3.Connection` with `row_factory` set so rows behave like dicts. |\n| `init_schema(conn)` | Creates the two tables above (only if they don't already exist). |\n| `create_member(conn, name, email)` | Inserts a member; returns the new `id`. Raises `ValueError` on an empty `name`/`email` or a duplicate `email`. |\n| `get_member(conn, member_id)` | Returns `{\"id\",\"name\",\"email\"}` or `None` if not found. |\n| `update_member_email(conn, member_id, new_email)` | Raises `ValueError` if the member doesn't exist or `new_email` is already taken by another member. |\n| `delete_member(conn, member_id)` | Raises `ValueError` if the member doesn't exist **or has any bookings** (referential-integrity business rule — delete the bookings first). |\n| `create_booking(conn, member_id, class_session, status=\"Requested\")` | Returns the new booking `id`. Raises `ValueError` if `member_id` doesn't exist or `status` isn't one of the allowed values. |\n| `list_bookings_for_member(conn, member_id)` | Returns a list of booking dicts, ordered by `id`. |\n| `update_booking_status(conn, booking_id, new_status)` | Raises `ValueError` if the booking doesn't exist or `new_status` isn't allowed. |\n| `count_bookings_by_status(conn)` | `{status: count}` across all bookings (omit statuses with zero bookings). |\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-05/tests -v\n```\n\n## Submit\n\n- `starter/dal.py`\n- `WRITEUP.md` (≈ ½ page): explain why `delete_member` refuses to delete a member with bookings rather than cascading the delete, tying it to a real consequence for Pulse (e.g., billing history, no-show tracking) if bookings just vanished. AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  },
+  "lab-06": {
+   "kind": "points",
+   "title": "UI Wireframe & Form Validator",
+   "total": 100.0,
+   "graded_total": 30.0,
+   "criteria": [
+    {
+     "id": "l1",
+     "name": "Code quality: One empty-value helper reused everywhere a field is checked for \"required and missing\" (not repeated inline)",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l2",
+     "name": "Code quality: Readable names, short functions, docstrings kept or improved",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l3",
+     "name": "Code quality: Every error message names what's wrong and, where applicable, an example of a correct value — never a bare \"Invalid\"",
+     "points": 5.0,
+     "penalty": false
+    },
+    {
+     "id": "l4",
+     "name": "Write-up: Runs validate_screen against their own Assignment 6 \"Book a Class\" wireframe description",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l5",
+     "name": "Write-up: Reports honestly whether it was fully covered, and if not, names the specific state they added",
+     "points": 6.0,
+     "penalty": false
+    },
+    {
+     "id": "l6",
+     "name": "Write-up: AI-use note present if AI was used; clarity",
+     "points": 3.0,
+     "penalty": false
+    }
+   ],
+   "skipped": [
+    "Autograder tests (70 pts, autograder)"
+   ],
+   "context": "# Lab 06 — UI Wireframe & Form Validator\n\n**Points:** 100 (autograder 70 · code quality 15 · write-up 15) · **Due:** Week 13 · **Tied to:** Week 12 Lectures A and B (Human-Computer Interaction Layer Design)\n\n## Background\n\nWeek 12 Lecture A's rubric rule for a good error message is specific: it must say **what's wrong and how to fix it**, not just \"Invalid.\" And a wireframe that only shows the happy path — no full-class state, no error state — isn't actually finished, a point Assignment 6's rubric grades directly. In this lab you build a small field-validation engine (the logic behind Assignment 6's signup form) and a checker that a wireframe's screen definition actually covers the states a design is supposed to show.\n\n## Data model\n\n**Field rules:**\n\n```python\nFIELD_RULES = {\n    \"email\": {\"required\": True, \"type\": \"email\"},\n    \"start_date\": {\"required\": True, \"type\": \"date_not_past\"},\n    \"membership_tier\": {\"required\": True, \"type\": \"enum\", \"choices\": [\"Basic\", \"Premium\", \"Elite\"]},\n    \"emergency_phone\": {\"required\": False, \"type\": \"phone\"},\n}\n```\n\n**A screen definition** (for the wireframe-coverage check):\n\n```python\n{\"name\": \"Book a Class\", \"states\": [\"default\", \"success\", \"full_waitlist\"]}\n```\n\n## What to implement\n\nEdit `starter/ui_validation.py`. Implement every function per its docstring:\n\n| Function | Does |\n|---|---|\n| `validate_field(value, rule, today=None)` | List of error-message strings for one field/value pair against its rule (empty list = valid). |\n| `validate_form(values, rules, today=None)` | `{field: [errors]}` — only fields that actually have errors. |\n| `is_valid_form(values, rules, today=None)` | `True` iff `validate_form` returns `{}`. |\n| `missing_states(screen, required_states)` | Sorted list of `required_states` not present in `screen[\"states\"]`. |\n| `validate_screen(screen, required_states)` | `{\"ok\": bool, \"missing_states\": [...]}`. |\n| `is_actionable_message(message)` | `True` if an error message says more than just \"invalid\"/\"error\" — specifically: strips to non-empty, has more than 2 words, and is not (case-insensitively) exactly `\"invalid\"`, `\"error\"`, or `\"invalid input\"`. |\n| `check_error_messages_actionable(error_messages)` | Given `{field: message}`, return the sorted list of field names whose message is **not** actionable. |\n\n## Field-type rules to implement inside `validate_field`\n\n- `required` and the value is empty/missing (`None`, `\"\"`, or whitespace-only) → one error; **skip all other checks** for that field.\n- `type: \"email\"` → must match a simple `local@domain.tld` shape.\n- `type: \"date_not_past\"` → value is an ISO `YYYY-MM-DD` string; must be `>= today` (`today` defaults to `datetime.date.today()` if not passed, but **always pass an explicit `today` in tests** — never call the real clock from a test).\n- `type: \"enum\"` → value must be in `rule[\"choices\"]`.\n- `type: \"phone\"` → if the field is optional and the value is empty, no error (already handled by the required check above only blocking required fields — an optional empty value should skip the phone-format check entirely); otherwise must match a simple digits/`+`/`-`/space/parens pattern of reasonable length.\n\nEach violated rule appends one specific, actionable message (e.g., `\"Enter a valid email address (e.g., name@example.com).\"`) — not just `\"Invalid\"`.\n\n## Run the tests\n\n```bash\ncd course && source .venv/bin/activate\npytest labs/lab-06/tests -v\n```\n\n## Submit\n\n- `starter/ui_validation.py`\n- `WRITEUP.md` (≈ ½ page): run `validate_screen` against your own Assignment 6 \"Book a Class\" wireframe description; report whether it actually covers all the required states, and if you had to add one, say which. AI-use note if applicable.\n\n## Rubric\n\nSee `rubric.md`.\n"
+  }
+ }
+}

@@ -1,0 +1,1031 @@
+{
+  "id": "week-08-quiz",
+  "kind": "quiz",
+  "week": 8,
+  "title": "Week 8 Quiz: Moving into design: verification, layers, coupling, cohesion and strategy",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w08-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#balancing",
+      "objective": "CO-6",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q01-v1",
+          "prompt": "A Pulse Fitness team is running the balancing checks from the verification table on its draft models. The sequence diagram for Hold a Seat sends the message holdSeat() to a ClassSession lifeline. The class model lists only checkCapacity(), addBooking() and removeBooking() on ClassSession. Which check does the draft fail?",
+          "options": [
+            {
+              "id": "use",
+              "t": "Use case to activity or sequence: a step the system performs has no action or message behind it"
+            },
+            {
+              "id": "seq",
+              "t": "Sequence to class: a message or lifeline has no matching operation or class"
+            },
+            {
+              "id": "sta",
+              "t": "State machine to class: an event that changes state has no operation or message behind it"
+            },
+            {
+              "id": "cls",
+              "t": "Class to behavior: a class or operation is used by no use case, and no step needs it"
+            },
+            {
+              "id": "voc",
+              "t": "Vocabulary: the same thing is spelled or named differently across models"
+            }
+          ],
+          "answer": "seq",
+          "explain": "A message must arrive at an operation on the receiver's class, and ClassSession has no holdSeat(). Either the operation is missing from the class model or the diagram is wrong. See Week 8 Lecture A, Balancing.",
+          "feedback": {
+            "use": "The use case step is drawn as a message, so the step itself is covered. The mismatch is between the message and the class that receives it.",
+            "sta": "No state machine is involved in this defect.",
+            "cls": "That check starts from a class nobody uses. Here a message is used, but the class lacks the operation it needs.",
+            "voc": "The name holdSeat() is spelled the same way wherever it appears; what is missing is an operation behind it."
+          }
+        },
+        {
+          "id": "w08-q01-v2",
+          "prompt": "A Pulse Fitness team is running the balancing checks from the verification table on its draft models. The Membership state machine has a transition from Active to Frozen on the event renewalLapsed. No sequence message, class operation or use case step ever produces renewalLapsed. Which check does the draft fail?",
+          "options": [
+            {
+              "id": "use",
+              "t": "Use case to activity or sequence: a step the system performs has no action or message behind it"
+            },
+            {
+              "id": "seq",
+              "t": "Sequence to class: a message or lifeline has no matching operation or class"
+            },
+            {
+              "id": "sta",
+              "t": "State machine to class: an event that changes state has no operation or message behind it"
+            },
+            {
+              "id": "cls",
+              "t": "Class to behavior: a class or operation is used by no use case, and no step needs it"
+            },
+            {
+              "id": "voc",
+              "t": "Vocabulary: the same thing is spelled or named differently across models"
+            }
+          ],
+          "answer": "sta",
+          "explain": "Every event that changes state must correspond to an operation or message somewhere, otherwise the transition can never fire. See Week 8 Lecture A, Balancing.",
+          "feedback": {
+            "use": "The gap is not a use case step missing a diagram element; it is an event on a state machine that nothing triggers.",
+            "seq": "The sequence diagrams are consistent with the class model; the dangling item is on the state machine.",
+            "cls": "No class is unused here; an event is.",
+            "voc": "Nothing is spelled two ways; the event simply has no source."
+          }
+        },
+        {
+          "id": "w08-q01-v3",
+          "prompt": "A Pulse Fitness team is running the balancing checks from the verification table on its draft models. The class model contains a WaiverForm class with attributes and two operations. No use case step, activity, sequence message or state transition mentions waivers anywhere. Which check does the draft fail?",
+          "options": [
+            {
+              "id": "use",
+              "t": "Use case to activity or sequence: a step the system performs has no action or message behind it"
+            },
+            {
+              "id": "seq",
+              "t": "Sequence to class: a message or lifeline has no matching operation or class"
+            },
+            {
+              "id": "sta",
+              "t": "State machine to class: an event that changes state has no operation or message behind it"
+            },
+            {
+              "id": "cls",
+              "t": "Class to behavior: a class or operation is used by no use case, and no step needs it"
+            },
+            {
+              "id": "voc",
+              "t": "Vocabulary: the same thing is spelled or named differently across models"
+            }
+          ],
+          "answer": "cls",
+          "explain": "Everything that exists should have a reason: a class used by no behavior is either gold plating or evidence that a use case was never written. See Week 8 Lecture A, Balancing.",
+          "feedback": {
+            "use": "That check starts from a use case step with nothing behind it. Here the class exists and no step needs it, the opposite direction.",
+            "seq": "No message targets WaiverForm, so there is no message-to-operation mismatch to find.",
+            "sta": "No state machine event is involved.",
+            "voc": "Naming is not the problem; the class has no behavior that needs it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#reading-the-package-diagram",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q02-v1",
+          "prompt": "Pulse Fitness draws its layers as a package diagram. The design rule from the lecture says the problem domain package must not depend on screens, storage or networks, and the foundation depends on nothing above it. Which dependency in this diagram should a reviewer flag? (Booking has been written to call BookingRepository directly.)",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"UML package diagram of Pulse Fitness layers with dashed dependency arrows: Human-computer interaction depends on Problem domain; Data management depends on Problem domain; Physical architecture depends on Problem domain; Problem domain depends on Foundation; Problem domain depends on Data management\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m1\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"20\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"110.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Human-computer interaction</text><text x=\"110.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">MemberApp</text><text x=\"110.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">FrontDeskConsole</text><rect x=\"230\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Data management</text><text x=\"320.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">BookingRepository</text><text x=\"320.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">MemberRepository</text><rect x=\"440\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"440\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"530.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Physical architecture</text><text x=\"530.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">NotificationGateway</text><text x=\"530.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">LocalCache</text><rect x=\"20\" y=\"130\" width=\"600\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"121\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Problem domain</text><text x=\"320.0\" y=\"166\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Member, Booking, ClassSession, Membership</text><rect x=\"20\" y=\"226\" width=\"600\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"217\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"245\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Foundation</text><text x=\"320.0\" y=\"262\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Date, Money, Queue</text><polyline points=\"90,86 90,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m1)\"/><polyline points=\"300,86 300,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m1)\"/><polyline points=\"510,86 510,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m1)\"/><polyline points=\"300,190 300,226\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m1)\"/><polyline points=\"340,130 340,86\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m1)\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Human-computer interaction depends on Problem domain"
+            },
+            {
+              "id": "b",
+              "t": "Data management depends on Problem domain"
+            },
+            {
+              "id": "c",
+              "t": "Physical architecture depends on Problem domain"
+            },
+            {
+              "id": "d",
+              "t": "Problem domain depends on Foundation"
+            },
+            {
+              "id": "e",
+              "t": "Problem domain depends on Data management"
+            }
+          ],
+          "answer": "e",
+          "explain": "The problem domain pointing at data management means a new database would force changes in the business rules. Technology layers should point toward the domain, never the reverse. See Week 8 Lecture A, Reading the package diagram.",
+          "feedback": {
+            "a": "Screens depending on the domain is the intended direction.",
+            "b": "A repository depends on the domain classes it stores, so this arrow is correct.",
+            "c": "Technology layers point toward the domain, so this arrow is correct.",
+            "d": "The domain may use basic types such as Date and Queue from the foundation."
+          }
+        },
+        {
+          "id": "w08-q02-v2",
+          "prompt": "Pulse Fitness draws its layers as a package diagram. The design rule from the lecture says the problem domain package must not depend on screens, storage or networks, and the foundation depends on nothing above it. Which dependency in this diagram should a reviewer flag? (A Booking operation has been written to build the text shown on the member's screen.)",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"UML package diagram of Pulse Fitness layers with dashed dependency arrows: Problem domain depends on Human-computer interaction; Data management depends on Problem domain; Physical architecture depends on Problem domain; Problem domain depends on Foundation; Human-computer interaction depends on Problem domain\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"20\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"110.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Human-computer interaction</text><text x=\"110.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">ManagerDashboard</text><text x=\"110.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">MemberApp</text><rect x=\"230\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Data management</text><text x=\"320.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">EquipmentRepository</text><text x=\"320.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">BookingRepository</text><rect x=\"440\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"440\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"530.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Physical architecture</text><text x=\"530.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">PaymentGatewayClient</text><text x=\"530.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">NotificationGateway</text><rect x=\"20\" y=\"130\" width=\"600\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"121\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Problem domain</text><text x=\"320.0\" y=\"166\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Booking, Equipment, Membership, MaintenanceRecord</text><rect x=\"20\" y=\"226\" width=\"600\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"217\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"245\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Foundation</text><text x=\"320.0\" y=\"262\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Date, DateTime, Money</text><polyline points=\"130,130 130,86\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m2)\"/><polyline points=\"300,86 300,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m2)\"/><polyline points=\"510,86 510,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m2)\"/><polyline points=\"300,190 300,226\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m2)\"/><polyline points=\"90,86 90,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m2)\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Human-computer interaction depends on Problem domain"
+            },
+            {
+              "id": "b",
+              "t": "Data management depends on Problem domain"
+            },
+            {
+              "id": "c",
+              "t": "Problem domain depends on Human-computer interaction"
+            },
+            {
+              "id": "d",
+              "t": "Physical architecture depends on Problem domain"
+            },
+            {
+              "id": "e",
+              "t": "Problem domain depends on Foundation"
+            }
+          ],
+          "answer": "c",
+          "explain": "When a domain class builds screen text it depends on the human-computer interaction layer, so a redesign of the app reaches the business rules. See Week 8 Lecture A, Reading the package diagram.",
+          "feedback": {
+            "a": "Screens depend on the domain classes they display; that is the intended direction.",
+            "b": "Storage classes depend on the domain objects they save, which is correct.",
+            "d": "Gateways and caches depend on the domain, so this arrow is correct.",
+            "e": "Domain classes legitimately use foundation types such as Money."
+          }
+        },
+        {
+          "id": "w08-q02-v3",
+          "prompt": "Pulse Fitness draws its layers as a package diagram. The design rule from the lecture says the problem domain package must not depend on screens, storage or networks, and the foundation depends on nothing above it. Which dependency in this diagram should a reviewer flag? (The Queue class used for waitlist order has been changed to hold Booking objects by name.)",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"UML package diagram of Pulse Fitness layers with dashed dependency arrows: Human-computer interaction depends on Problem domain; Data management depends on Problem domain; Physical architecture depends on Problem domain; Problem domain depends on Foundation; Foundation depends on Problem domain\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m3\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"20\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"110.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Human-computer interaction</text><text x=\"110.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">FrontDeskConsole</text><text x=\"110.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">ManagerDashboard</text><rect x=\"230\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Data management</text><text x=\"320.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">MemberRepository</text><text x=\"320.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">EquipmentRepository</text><rect x=\"440\" y=\"16\" width=\"180\" height=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"440\" y=\"7\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"530.0\" y=\"35\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Physical architecture</text><text x=\"530.0\" y=\"52\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">LocalCache</text><text x=\"530.0\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">NotificationGateway</text><rect x=\"20\" y=\"130\" width=\"600\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"121\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Problem domain</text><text x=\"320.0\" y=\"166\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Member, ClassSession, Booking, Studio</text><rect x=\"20\" y=\"226\" width=\"600\" height=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"217\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"245\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Foundation</text><text x=\"320.0\" y=\"262\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">Date, Money, Queue (waitlist)</text><polyline points=\"90,86 90,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m3)\"/><polyline points=\"300,86 300,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m3)\"/><polyline points=\"510,86 510,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m3)\"/><polyline points=\"300,190 300,226\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m3)\"/><polyline points=\"340,226 340,190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m3)\"/></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Data management depends on Problem domain"
+            },
+            {
+              "id": "b",
+              "t": "Foundation depends on Problem domain"
+            },
+            {
+              "id": "c",
+              "t": "Human-computer interaction depends on Problem domain"
+            },
+            {
+              "id": "d",
+              "t": "Problem domain depends on Foundation"
+            },
+            {
+              "id": "e",
+              "t": "Physical architecture depends on Problem domain"
+            }
+          ],
+          "answer": "b",
+          "explain": "The foundation holds generic classes any application needs, so it must not know about Booking. A foundation class that depends on the problem domain turns the bottom layer into something that changes with business rules. See Week 8 Lecture A, Reading the package diagram.",
+          "feedback": {
+            "a": "Repositories depend on the domain objects they store, which is correct.",
+            "c": "Screens depending on the domain is the intended direction.",
+            "d": "The domain using foundation types such as Queue is expected.",
+            "e": "The physical architecture layer points toward the domain, so this arrow is correct."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q03",
+      "type": "numeric",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#instability",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q03-v1",
+          "prompt": "The table lists a dependency slice of the Pulse Fitness PBMS (Booking slice). Each module lists the modules it depends on. Compute the instability I = Ce / (Ca + Ce) of BookingService, rounded to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Module</th><th>Depends on</th></tr></thead><tbody><tr><td>MemberApp</td><td>BookingService</td></tr><tr><td>KioskApp</td><td>BookingService</td></tr><tr><td>ManagerDashboard</td><td>BookingService, ReportService</td></tr><tr><td>BookingService</td><td>SeatRepository, NoticeService</td></tr><tr><td>ReportService</td><td>SeatRepository</td></tr><tr><td>SeatRepository</td><td>nothing</td></tr><tr><td>NoticeService</td><td>nothing</td></tr></tbody></table>",
+          "answer": 0.4,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce counts the modules BookingService depends on: 2. Ca counts the modules that list it as a dependency: 3. So I = 2 / (3 + 2) = 2/5 = 0.40. Swapping Ca and Ce would give 0.60. See Week 8 Lecture A, Instability."
+        },
+        {
+          "id": "w08-q03-v2",
+          "prompt": "The table lists a dependency slice of the Pulse Fitness PBMS (Equipment slice). Each module lists the modules it depends on. Compute the instability I = Ce / (Ca + Ce) of EquipmentService, rounded to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Module</th><th>Depends on</th></tr></thead><tbody><tr><td>EquipmentScreen</td><td>EquipmentService</td></tr><tr><td>WeeklyReport</td><td>EquipmentService, EquipmentRepository</td></tr><tr><td>EquipmentService</td><td>EquipmentRepository, AlertService, StudioDirectory</td></tr><tr><td>AlertService</td><td>StudioDirectory</td></tr><tr><td>EquipmentRepository</td><td>nothing</td></tr><tr><td>StudioDirectory</td><td>nothing</td></tr></tbody></table>",
+          "answer": 0.6,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce counts the modules EquipmentService depends on: 3. Ca counts the modules that list it as a dependency: 2. So I = 3 / (2 + 3) = 3/5 = 0.60. Swapping Ca and Ce would give 0.40. See Week 8 Lecture A, Instability."
+        },
+        {
+          "id": "w08-q03-v3",
+          "prompt": "The table lists a dependency slice of the Pulse Fitness PBMS (Membership slice). Each module lists the modules it depends on. Compute the instability I = Ce / (Ca + Ce) of MembershipService, rounded to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Module</th><th>Depends on</th></tr></thead><tbody><tr><td>SignupPage</td><td>MembershipService</td></tr><tr><td>FrontDesk</td><td>MembershipService, PaymentClient</td></tr><tr><td>BillingJob</td><td>MembershipService, MemberRepository</td></tr><tr><td>KioskApp</td><td>MembershipService</td></tr><tr><td>MembershipService</td><td>PaymentClient, MemberRepository</td></tr><tr><td>PaymentClient</td><td>nothing</td></tr><tr><td>MemberRepository</td><td>nothing</td></tr></tbody></table>",
+          "answer": 0.33,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce counts the modules MembershipService depends on: 2. Ca counts the modules that list it as a dependency: 4. So I = 2 / (4 + 2) = 2/6 = 0.33. Swapping Ca and Ce would give 0.67. See Week 8 Lecture A, Instability."
+        }
+      ]
+    },
+    {
+      "id": "w08-q04",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#connascence",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q04-v1",
+          "prompt": "The Pulse kiosk app and the manager web app each keep their own copy of the 12 hour cancellation window in a settings file. A manager changes it in one file and not the other, and now the two screens refund differently. Which form of connascence is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Connascence of name"
+            },
+            {
+              "id": "b",
+              "t": "Connascence of type"
+            },
+            {
+              "id": "c",
+              "t": "Connascence of meaning"
+            },
+            {
+              "id": "d",
+              "t": "Connascence of position"
+            },
+            {
+              "id": "e",
+              "t": "Connascence of value"
+            }
+          ],
+          "answer": "e",
+          "explain": "Two components hold values that must always change together, which is connascence of value, a dynamic form. Keeping one copy and asking for it removes the dependency. See Week 8 Lecture A, Connascence.",
+          "feedback": {
+            "a": "Both apps may well use the same setting name; the problem is that two stored values must agree.",
+            "b": "Both copies are the same kind of number, so a type mismatch is not what breaks.",
+            "c": "Nobody is interpreting a code here; the issue is two copies that have to stay equal.",
+            "d": "No argument order is involved."
+          }
+        },
+        {
+          "id": "w08-q04-v2",
+          "prompt": "Developers call createPass(memberId, tierId, startDate, studioId, price, discount), where price and discount are both numbers. A new developer swaps the last two arguments. The code compiles and runs, and every pass is priced wrongly. Which form of connascence caused the trap?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Connascence of name"
+            },
+            {
+              "id": "b",
+              "t": "Connascence of type"
+            },
+            {
+              "id": "c",
+              "t": "Connascence of meaning"
+            },
+            {
+              "id": "d",
+              "t": "Connascence of execution order"
+            },
+            {
+              "id": "e",
+              "t": "Connascence of position"
+            }
+          ],
+          "answer": "e",
+          "explain": "The caller and the method must agree on the order of the arguments, which is connascence of position. Replacing the six arguments with one request object whose fields are named turns it into connascence of name. See Week 8 Lecture A, Connascence.",
+          "feedback": {
+            "a": "The method name is spelled correctly in every call; the failure is about argument order.",
+            "b": "Price and discount are both numbers, so the types agree, which is why the swap compiled.",
+            "c": "The values are not codes with a hidden interpretation; the order is the dependency.",
+            "d": "The calls happen in a sensible order; the argument order is what is wrong."
+          }
+        },
+        {
+          "id": "w08-q04-v3",
+          "prompt": "A Pulse membership table stores a status number: 0 means Active, 1 means Cancelled and 2 means Frozen. The signup screen and a nightly billing job both decode the number themselves. A new status 3 is added and the billing job charges the wrong members. Which form of connascence is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Connascence of name"
+            },
+            {
+              "id": "b",
+              "t": "Connascence of type"
+            },
+            {
+              "id": "c",
+              "t": "Connascence of position"
+            },
+            {
+              "id": "d",
+              "t": "Connascence of algorithm"
+            },
+            {
+              "id": "e",
+              "t": "Connascence of meaning"
+            }
+          ],
+          "answer": "e",
+          "explain": "Both components must agree on what particular values mean, which is connascence of meaning. A named enumeration such as Frozen turns it into connascence of name. See Week 8 Lecture A, Connascence.",
+          "feedback": {
+            "a": "Names are not the issue; the readers must agree on what the bare numbers stand for.",
+            "b": "Both sides treat the status as a whole number, so the types agree.",
+            "c": "No fixed order of arguments is involved.",
+            "d": "Neither side runs a shared calculation; they share an interpretation of codes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q05",
+      "type": "multi",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#cohesion",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q05-v1",
+          "prompt": "A design review of Pulse Fitness classes lists five drafts. Which TWO show a cohesion problem?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A BookingManager class that confirms and waitlists bookings and also formats and prints receipts"
+            },
+            {
+              "id": "b",
+              "t": "A Booking class whose confirm(), waitlist(), cancel() and checkIn() operations all work on the booking's status"
+            },
+            {
+              "id": "c",
+              "t": "An Equipment class with a beltLength attribute used only by treadmills and a cadenceSensor attribute used only by bikes, blank for every other machine"
+            },
+            {
+              "id": "d",
+              "t": "A Money class with add(), subtract() and format() operations on an amount and a currency"
+            },
+            {
+              "id": "e",
+              "t": "Instructor and PersonalTrainer classes that both inherit staffId, name and contactInfo from StaffMember"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The receipt printing mixes unrelated subject matter into a booking class, and the blank attributes mean the class is really several kinds lumped together and wants subclasses. The other three each stand for one thing. See Week 8 Lecture A, Cohesion.",
+          "feedback": {
+            "b": "Every operation serves one purpose, the life of a booking, so this class is cohesive.",
+            "d": "All three operations act on the same amount and currency, so the class stands for one thing.",
+            "e": "Both really are kinds of staff member, so the hierarchy is sound."
+          }
+        },
+        {
+          "id": "w08-q05-v2",
+          "prompt": "A reviewer scans another set of Pulse Fitness drafts. Which TWO show a cohesion problem?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A MembershipTier hierarchy of BasicMembership, PremiumMembership and EliteMembership classes that differ only in a tier name and a price"
+            },
+            {
+              "id": "b",
+              "t": "A ClassSession class with startTime, capacity, checkCapacity() and hasSpace()"
+            },
+            {
+              "id": "c",
+              "t": "A SessionHelper class with bookSeat(), computeInstructorPayroll() and sendNewsletter() operations"
+            },
+            {
+              "id": "d",
+              "t": "A Studio class with address, openingHours and a list of rooms"
+            },
+            {
+              "id": "e",
+              "t": "A MaintenanceRecord class with a date, a description and a technician name"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "A hierarchy whose levels differ only by a label and a number has no real distinction between its levels, and a tier attribute does the same job. A helper that mixes booking, payroll and marketing has several unrelated reasons to change. See Week 8 Lecture A, Cohesion.",
+          "feedback": {
+            "b": "Capacity, time and seat checks all describe one scheduled class, so the class is focused.",
+            "d": "Everything here describes one studio, so the class is cohesive.",
+            "e": "These attributes all describe one maintenance event."
+          }
+        },
+        {
+          "id": "w08-q05-v3",
+          "prompt": "Which TWO of these Pulse Fitness drafts show a cohesion problem?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A MemberService class with updateEmail(), computeTierPrice(), exportPayrollCsv() and drawProfileScreen() operations"
+            },
+            {
+              "id": "b",
+              "t": "A Date class with isBefore(), addDays() and format() operations"
+            },
+            {
+              "id": "c",
+              "t": "ConfirmedBooking, WaitlistedBooking and CancelledBooking classes that differ only in a status value"
+            },
+            {
+              "id": "d",
+              "t": "A PersonalTrainingSession class with trainer, member, startTime and cancel()"
+            },
+            {
+              "id": "e",
+              "t": "An Instructor class that adds certifications to the attributes inherited from StaffMember"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The MemberService mixes member data, pricing, payroll and screen drawing, and the booking subclasses differ only in what a status attribute already records. See Week 8 Lecture A, Cohesion.",
+          "feedback": {
+            "b": "All operations work on one date value, so the class is focused.",
+            "d": "These parts describe one coaching appointment.",
+            "e": "An instructor is a true kind of staff member and adds something of its own, so the hierarchy makes sense."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q06",
+      "type": "numeric",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#building-the-matrix",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q06-v1",
+          "prompt": "A steering group scores acquisition options for Pulse Fitness on a 1 to 5 scale (illustrative numbers). The table shows the criteria weights and scores. Compute the weighted score of the Hybrid option out of 5: the sum of weight times score, divided by the total weight. Round to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Criterion</th><th>Weight</th><th>Packaged</th><th>Hybrid</th></tr></thead><tbody><tr><td>Fit to requirements</td><td>5</td><td>3</td><td>4</td></tr><tr><td>Time to value</td><td>4</td><td>5</td><td>4</td></tr><tr><td>Five-year cost (high is cheap)</td><td>3</td><td>4</td><td>3</td></tr><tr><td>Three-tool integration</td><td>4</td><td>2</td><td>3</td></tr><tr><td>Delivery risk (high is safe)</td><td>4</td><td>4</td><td>3</td></tr></tbody></table>",
+          "answer": 3.45,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Weighted sum for Hybrid: 5x4 + 4x4 + 3x3 + 4x3 + 4x3 = 69. Total weight = 5+4+3+4+4 = 20. So 69 / 20 = 3.45. Forgetting to divide by the total weight gives 69, which is not on the 1 to 5 scale. See Week 8 Lecture B, Building the matrix."
+        },
+        {
+          "id": "w08-q06-v2",
+          "prompt": "A steering group scores acquisition options for Pulse Fitness on a 1 to 5 scale (illustrative numbers). The table shows the criteria weights and scores. Compute the weighted score of the Packaged option out of 5: the sum of weight times score, divided by the total weight. Round to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Criterion</th><th>Weight</th><th>Packaged</th><th>Outsourced</th></tr></thead><tbody><tr><td>Fit to requirements</td><td>6</td><td>3</td><td>4</td></tr><tr><td>Time to value</td><td>8</td><td>5</td><td>2</td></tr><tr><td>Five-year cost (high is cheap)</td><td>5</td><td>4</td><td>2</td></tr><tr><td>Three-tool integration</td><td>3</td><td>2</td><td>4</td></tr><tr><td>Match to in-house skills</td><td>2</td><td>4</td><td>3</td></tr></tbody></table>",
+          "answer": 3.83,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Weighted sum for Packaged: 6x3 + 8x5 + 5x4 + 3x2 + 2x4 = 92. Total weight = 6+8+5+3+2 = 24. So 92 / 24 = 3.83. Forgetting to divide by the total weight gives 92, which is not on the 1 to 5 scale. See Week 8 Lecture B, Building the matrix."
+        },
+        {
+          "id": "w08-q06-v3",
+          "prompt": "A steering group scores acquisition options for Pulse Fitness on a 1 to 5 scale (illustrative numbers). The table shows the criteria weights and scores. Compute the weighted score of the Custom option out of 5: the sum of weight times score, divided by the total weight. Round to two decimals.",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Criterion</th><th>Weight</th><th>Custom</th><th>Hybrid</th></tr></thead><tbody><tr><td>Fit to requirements</td><td>7</td><td>5</td><td>4</td></tr><tr><td>Time to value</td><td>3</td><td>1</td><td>4</td></tr><tr><td>Five-year cost (high is cheap)</td><td>4</td><td>2</td><td>3</td></tr><tr><td>Delivery risk (high is safe)</td><td>4</td><td>2</td><td>3</td></tr><tr><td>Control, low lock-in</td><td>2</td><td>4</td><td>3</td></tr></tbody></table>",
+          "answer": 3.1,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Weighted sum for Custom: 7x5 + 3x1 + 4x2 + 4x2 + 2x4 = 62. Total weight = 7+3+4+4+2 = 20. So 62 / 20 = 3.10. Forgetting to divide by the total weight gives 62, which is not on the 1 to 5 scale. See Week 8 Lecture B, Building the matrix."
+        }
+      ]
+    },
+    {
+      "id": "w08-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#screens-before-scores",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q07-v1",
+          "prompt": "The Pulse Fitness sponsor asks for a recommendation in Month 4. Booking must be ready for conversion by Month 7, the one-time ceiling is $310,000, and equipment tracking is in scope. The table shows each option's weighted score (illustrative). Which option should the analyst recommend?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>Weighted score (out of 5)</th><th>Booking ready (project month)</th><th>One-time total ($K)</th><th>Covers equipment tracking</th></tr></thead><tbody><tr><td>In-house build</td><td>4.2</td><td>9.5</td><td>300</td><td>Yes</td></tr><tr><td>Outsourced build</td><td>3.9</td><td>8.5</td><td>295</td><td>Yes</td></tr><tr><td>Packaged booking platform plus a built equipment module</td><td>3.5</td><td>6.4</td><td>290</td><td>Yes</td></tr><tr><td>Packaged platform with a spreadsheet workaround for equipment</td><td>3.2</td><td>6</td><td>270</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "In-house build"
+            },
+            {
+              "id": "b",
+              "t": "Outsourced build"
+            },
+            {
+              "id": "c",
+              "t": "Packaged booking platform plus a built equipment module"
+            },
+            {
+              "id": "d",
+              "t": "Packaged platform with a spreadsheet workaround for equipment"
+            }
+          ],
+          "answer": "c",
+          "explain": "The deadline is a hard constraint, so it is applied as a pass or fail screen before scores are compared. Among the options that meet it, the recommendation is the best scorer, even though a late option scores higher overall. See Week 8 Lecture B, Screens before scores.",
+          "feedback": {
+            "a": "It has the best weighted score, but it is ready at Month 9.5, after the deadline. A strong score cannot buy back a missed deadline.",
+            "b": "The second best score, but Month 8.5 is still after the deadline, so it fails the screen.",
+            "d": "It meets the deadline and is cheapest, but it scores lower than another option that also passes the screens."
+          }
+        },
+        {
+          "id": "w08-q07-v2",
+          "prompt": "The Pulse Fitness sponsor asks for a recommendation in Month 4. Booking must be ready for conversion by Month 7, the one-time ceiling is $310,000, and equipment tracking is in scope. The table shows each option's weighted score (illustrative). Which option should the analyst recommend?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>Weighted score (out of 5)</th><th>Booking ready (project month)</th><th>One-time total ($K)</th><th>Covers equipment tracking</th></tr></thead><tbody><tr><td>In-house build</td><td>4.3</td><td>10</td><td>305</td><td>Yes</td></tr><tr><td>Outsourced build</td><td>4.0</td><td>8</td><td>300</td><td>Yes</td></tr><tr><td>Vendor B platform with a custom equipment add-on</td><td>3.4</td><td>7.5</td><td>260</td><td>Yes</td></tr><tr><td>Vendor A platform with a built equipment module</td><td>3.1</td><td>6.5</td><td>285</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "In-house build"
+            },
+            {
+              "id": "b",
+              "t": "Outsourced build"
+            },
+            {
+              "id": "c",
+              "t": "Vendor B platform with a custom equipment add-on"
+            },
+            {
+              "id": "d",
+              "t": "Vendor A platform with a built equipment module"
+            }
+          ],
+          "answer": "d",
+          "explain": "The deadline is a hard constraint, so it is applied as a pass or fail screen before scores are compared. Among the options that meet it, the recommendation is the best scorer, even though a late option scores higher overall. See Week 8 Lecture B, Screens before scores.",
+          "feedback": {
+            "a": "Highest score, but Month 10 is well past the deadline.",
+            "b": "Month 8 misses the deadline, whatever its score.",
+            "c": "Cheapest and better scoring than Vendor A, but Month 7.5 is after the deadline, so it is screened out."
+          }
+        },
+        {
+          "id": "w08-q07-v3",
+          "prompt": "The Pulse Fitness sponsor asks for a recommendation in Month 4. Booking must be ready for conversion by Month 7, the one-time ceiling is $310,000, and equipment tracking is in scope. The table shows each option's weighted score (illustrative). Which option should the analyst recommend?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>Weighted score (out of 5)</th><th>Booking ready (project month)</th><th>One-time total ($K)</th><th>Covers equipment tracking</th></tr></thead><tbody><tr><td>In-house build</td><td>4.0</td><td>9.5</td><td>308</td><td>Yes</td></tr><tr><td>Outsourced build</td><td>3.8</td><td>8.5</td><td>302</td><td>Yes</td></tr><tr><td>Packaged platform with the vendor's equipment module</td><td>3.6</td><td>6</td><td>250</td><td>Yes</td></tr><tr><td>Packaged booking platform plus a built equipment module</td><td>3.4</td><td>6.4</td><td>290</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "In-house build"
+            },
+            {
+              "id": "b",
+              "t": "Outsourced build"
+            },
+            {
+              "id": "c",
+              "t": "Packaged platform with the vendor's equipment module"
+            },
+            {
+              "id": "d",
+              "t": "Packaged booking platform plus a built equipment module"
+            }
+          ],
+          "answer": "c",
+          "explain": "The deadline is a hard constraint, so it is applied as a pass or fail screen before scores are compared. Among the options that meet it, the recommendation is the best scorer, even though a late option scores higher overall. See Week 8 Lecture B, Screens before scores.",
+          "feedback": {
+            "a": "Best score but ready at Month 9.5, after the deadline.",
+            "b": "Second best score, but ready at Month 8.5, after the deadline.",
+            "d": "It passes the screens, but a surviving option scores higher, so there is no reason to prefer it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#layers-and-packages",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w08-q08-v1",
+          "prompt": "A reviewer reads this package diagram from the Pulse Fitness design. Each dashed arrow means depends on. Which finding and repair are correct?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 270\" role=\"img\" aria-label=\"Package diagram: Equipment depends on Scheduling and Scheduling depends on Equipment; Reporting depends on both.\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m81\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"40\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><text x=\"125.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"430\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"430\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"515.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Scheduling</text><text x=\"515.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"235\" y=\"190\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"235\" y=\"181\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"209\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Reporting</text><text x=\"320.0\" y=\"226\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><polyline points=\"210,58 430,58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m81)\"/><text x=\"320\" y=\"50\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">finds classes using a broken bike</text><polyline points=\"430,82 210,82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m81)\"/><text x=\"320\" y=\"98\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">checks the room's bikes work</text><polyline points=\"270,190 160,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m81)\"/><text x=\"178\" y=\"152\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">reads downtime</text><polyline points=\"375,190 490,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m81)\"/><text x=\"462\" y=\"152\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">reads attendance</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Equipment and Scheduling depend on each other, forming a cycle; make the dependency run one way, for example by having one side announce an event"
+            },
+            {
+              "id": "b",
+              "t": "Reporting depends on two packages, so it is a god class and should be split into one reporting package per source"
+            },
+            {
+              "id": "c",
+              "t": "Nothing is wrong, because each package uses another one and that is what packages are for"
+            },
+            {
+              "id": "d",
+              "t": "The cycle is acceptable because both packages sit in the problem domain layer, so no repair is needed"
+            },
+            {
+              "id": "e",
+              "t": "Equipment and Scheduling should move into the human-computer interaction layer, where mutual dependencies are safe"
+            }
+          ],
+          "answer": "a",
+          "explain": "The two arrows between Equipment and Scheduling run in both directions, which is a package dependency cycle. Making dependencies one way, with an event or a shared third package, breaks the loop. See Week 8 Lecture B, Layers and packages.",
+          "feedback": {
+            "b": "Reading from two packages in one direction is an ordinary dependency. It is not a cycle and does not make a class do unrelated work.",
+            "c": "Packages are meant to depend on one another, but dependencies should form a tree. A loop means neither package can be understood, tested or changed alone.",
+            "d": "Sharing a layer does not excuse a loop. Two packages in the same layer can still trap each other.",
+            "e": "Moving a loop to another layer leaves the loop in place, and the HCI layer is for screens."
+          }
+        },
+        {
+          "id": "w08-q08-v2",
+          "prompt": "A reviewer reads this later draft of the Pulse Fitness package diagram. Each dashed arrow means depends on. Which finding and repair are correct?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 270\" role=\"img\" aria-label=\"Package diagram: Staff depends on Scheduling, Scheduling depends on Equipment, Equipment depends on Staff; Reporting depends on Scheduling.\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m82\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"40\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Staff</text><text x=\"125.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"430\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"430\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"515.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Scheduling</text><text x=\"515.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"40\" y=\"190\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"181\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"209\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><text x=\"125.0\" y=\"226\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"430\" y=\"190\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"430\" y=\"181\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"515.0\" y=\"209\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Reporting</text><text x=\"515.0\" y=\"226\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><polyline points=\"210,68 430,68\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m82)\"/><text x=\"320\" y=\"60\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">lists the classes each instructor teaches</text><polyline points=\"440,96 200,190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m82)\"/><text x=\"385\" y=\"150\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">needs the room's equipment</text><polyline points=\"125,190 125,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m82)\"/><text x=\"118\" y=\"148\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">assigns a technician</text><polyline points=\"515,190 515,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m82)\"/><text x=\"522\" y=\"148\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">reads attendance</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Staff, Scheduling and Equipment form a loop of three dependencies, so none can change alone; cut one link, for example by moving the shared need into a third package"
+            },
+            {
+              "id": "b",
+              "t": "Only two packages pointing at each other can form a cycle, so this diagram is fine"
+            },
+            {
+              "id": "c",
+              "t": "Reporting and Scheduling form a cycle, so Reporting should stop reading attendance"
+            },
+            {
+              "id": "d",
+              "t": "Scheduling receives the most arrows, so it is a god class and should be split into three packages"
+            },
+            {
+              "id": "e",
+              "t": "The loop is harmless because every arrow is a read, and reads cannot cause a change to ripple"
+            }
+          ],
+          "answer": "a",
+          "explain": "Following the arrows Staff, Scheduling, Equipment and back to Staff returns to the start, so the three packages are locked together. Cycles are found by tracing arrows, not only by looking for two-way pairs. See Week 8 Lecture B, Layers and packages.",
+          "feedback": {
+            "b": "A cycle can run through any number of packages. Following Staff to Scheduling to Equipment and back to Staff returns to the start.",
+            "c": "Reporting depends on Scheduling, but nothing points back from Scheduling to Reporting, so there is no loop there.",
+            "d": "Two arrows into a package is not a god class. A god class is one class with many unrelated operations.",
+            "e": "A package depends on another whenever a change to the other may force a change in it, whether the use is a read or a write."
+          }
+        },
+        {
+          "id": "w08-q08-v3",
+          "prompt": "After another round of edits, the Pulse Fitness package diagram looks like this. Each dashed arrow means depends on. Which finding is correct?",
+          "context": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 270\" role=\"img\" aria-label=\"Package diagram: Staff and Equipment depend on each other; Scheduling depends on both.\" style=\"width:100%;max-width:640px;height:auto;display:block;color:inherit\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"m83\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></marker></defs><rect x=\"40\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"125.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Staff</text><text x=\"125.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"430\" y=\"40\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"430\" y=\"31\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"515.0\" y=\"59\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Equipment</text><text x=\"515.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><rect x=\"235\" y=\"190\" width=\"170\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"235\" y=\"181\" width=\"70\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"209\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">Scheduling</text><text x=\"320.0\" y=\"226\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">package</text><polyline points=\"210,58 430,58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m83)\"/><text x=\"320\" y=\"50\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">records machine certifications</text><polyline points=\"430,82 210,82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m83)\"/><text x=\"320\" y=\"98\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"currentColor\">assigns a technician</text><polyline points=\"270,190 160,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m83)\"/><text x=\"178\" y=\"152\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">reads instructors</text><polyline points=\"375,190 490,96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\" marker-end=\"url(#m83)\"/><text x=\"462\" y=\"152\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">reads room equipment</text></svg>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Staff and Equipment depend on each other, so they form a cycle that should be broken so dependencies run one way"
+            },
+            {
+              "id": "b",
+              "t": "Scheduling depends on both Staff and Equipment, so Scheduling is part of the cycle and should be deleted"
+            },
+            {
+              "id": "c",
+              "t": "Staff and Equipment are too small, so they should be merged with Scheduling into one class"
+            },
+            {
+              "id": "d",
+              "t": "No repair is needed because the cycle is only two packages, and small cycles are acceptable"
+            },
+            {
+              "id": "e",
+              "t": "The mutual dependency shows high cohesion between the packages, which is the goal"
+            }
+          ],
+          "answer": "a",
+          "explain": "Staff and Equipment each use the other, so they form a cycle, while Scheduling is a one-way consumer of both and is not part of it. One repair is for one package to announce an event instead of calling the other. See Week 8 Lecture B, Layers and packages.",
+          "feedback": {
+            "b": "Scheduling points at both packages but nothing points back at it, so it is outside the loop. Deleting it would remove a legitimate consumer.",
+            "c": "Merging the packages into one class would hide the loop and wreck cohesion; the fix is to change how they depend on each other.",
+            "d": "A cycle of any size ties its packages together, so neither can be tested or changed alone.",
+            "e": "Cohesion is about the content inside one module. A two-way dependency between modules is a coupling problem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#illustrative-figures",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q09-v1",
+          "prompt": "Three options deliver the same scope for Pulse Fitness. Using total cost of ownership as core line plus five years of running cost, which option costs least over five years?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>Core line, one-time ($K)</th><th>Running cost per year ($K)</th></tr></thead><tbody><tr><td>Plan Alpha</td><td>120</td><td>70</td></tr><tr><td>Plan Beta</td><td>150</td><td>40</td></tr><tr><td>Plan Gamma</td><td>90</td><td>85</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Plan Alpha"
+            },
+            {
+              "id": "b",
+              "t": "Plan Beta"
+            },
+            {
+              "id": "c",
+              "t": "Plan Gamma"
+            }
+          ],
+          "answer": "b",
+          "explain": "Five-year cost: A = 120 + 5x70 = 470K, B = 150 + 5x40 = 350K, C = 90 + 5x85 = 515K. The option with the highest first invoice is cheapest overall. See Week 8 Lecture B, Illustrative figures.",
+          "feedback": {
+            "a": "Five years of running cost lifts this to 470K, more than Plan Beta.",
+            "c": "It has the lowest first invoice but the highest running cost, so it totals 515K."
+          }
+        },
+        {
+          "id": "w08-q09-v2",
+          "prompt": "Pulse has 4 studios in year 1 and Northside opens, making 5 studios in each of years 2 to 5. The packaged platform charges a fee per studio per year. All three options deliver the same scope. Which option has the lowest five-year total cost of ownership (one-time cost plus five years of annual cost)?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>One-time ($K)</th><th>Annual cost ($K)</th></tr></thead><tbody><tr><td>Packaged platform</td><td>60</td><td>9 per studio per year</td></tr><tr><td>Custom build</td><td>150</td><td>25 maintenance</td></tr><tr><td>Outsourced build</td><td>100</td><td>32 support and hosting</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Packaged platform"
+            },
+            {
+              "id": "b",
+              "t": "Custom build"
+            },
+            {
+              "id": "c",
+              "t": "Outsourced build"
+            }
+          ],
+          "answer": "c",
+          "explain": "Packaged = 60 + 4x9 + 4x(5x9) = 60 + 36 + 180 = 276K. Custom = 150 + 5x25 = 275K. Outsourced = 100 + 5x32 = 260K. The cheapest first invoice grows past the others as studios are added. See Week 8 Lecture B, Illustrative figures.",
+          "feedback": {
+            "a": "It has the lowest one-time cost, but the per-studio fee grows with Northside and reaches 276K.",
+            "b": "Its annual maintenance of 25K a year brings it to 275K, which is more than the outsourced option."
+          }
+        },
+        {
+          "id": "w08-q09-v3",
+          "prompt": "A packaged option needs more integration work than a custom one. All three options deliver the same scope. Counting core line, one-time integration and conversion, and five years of running cost, which option has the lowest total cost of ownership?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Option</th><th>Core line ($K)</th><th>Integration and data conversion, one-time ($K)</th><th>Running cost per year ($K)</th></tr></thead><tbody><tr><td>Plan Pine</td><td>70</td><td>40</td><td>45</td></tr><tr><td>Plan Quartz</td><td>130</td><td>10</td><td>30</td></tr><tr><td>Plan Reed</td><td>95</td><td>25</td><td>45</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Plan Pine"
+            },
+            {
+              "id": "b",
+              "t": "Plan Quartz"
+            },
+            {
+              "id": "c",
+              "t": "Plan Reed"
+            }
+          ],
+          "answer": "b",
+          "explain": "P = 70 + 40 + 5x45 = 335K. Q = 130 + 10 + 5x30 = 290K. R = 95 + 25 + 5x45 = 345K. Q has the largest core line and the lowest total. See Week 8 Lecture B, Illustrative figures.",
+          "feedback": {
+            "a": "The cheapest core line, but integration and running cost bring it to 335K.",
+            "c": "A mid-range core line and a high running cost give 345K."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q10",
+      "type": "short",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#why-hybrid-fits-pulse",
+      "objective": "CO-7",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q10-v1",
+          "prompt": "Pulse Fitness is considering a hybrid: buy a booking and membership platform and build equipment tracking. In two or three sentences, explain what the seam is and why it creates ongoing work for Pulse.",
+          "grading": {
+            "groups": [
+              [
+                "seam",
+                "interface",
+                "glue",
+                "connect",
+                "integration",
+                "adapter",
+                "where the bought",
+                "join"
+              ],
+              [
+                "pulse owns",
+                "pulse builds",
+                "own",
+                "maintain",
+                "upkeep",
+                "responsib",
+                "keep working",
+                "pulse must"
+              ],
+              [
+                "vendor",
+                "platform changes",
+                "platform change",
+                "release",
+                "upgrade",
+                "their schedule",
+                "update"
+              ],
+              [
+                "retest",
+                "re-test",
+                "test",
+                "rework",
+                "break",
+                "fix",
+                "adjust",
+                "change the code",
+                "adapt"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The seam is the set of interfaces and glue code where the bought platform meets the equipment module Pulse builds. Pulse owns and maintains it, and because the vendor changes the platform on its own schedule, each change can force Pulse to adjust and retest the glue.",
+          "explain": "The seam is real work that the buyer owns, and it changes when the vendor changes the platform. See Week 8 Lecture B, Why hybrid fits Pulse."
+        },
+        {
+          "id": "w08-q10-v2",
+          "prompt": "Under the hybrid, Pulse's built reporting module reads the booking export of the bought platform. The vendor announces a new format for that export. In two or three sentences, say who has to respond, and what this shows about the hybrid strategy.",
+          "grading": {
+            "groups": [
+              [
+                "pulse",
+                "we ",
+                "our ",
+                "the buyer",
+                "in-house",
+                "the team",
+                "the analyst"
+              ],
+              [
+                "seam",
+                "interface",
+                "export",
+                "integration",
+                "glue",
+                "connection"
+              ],
+              [
+                "vendor",
+                "their schedule",
+                "outside",
+                "no control",
+                "cannot control",
+                "controls",
+                "own schedule",
+                "platform changes"
+              ],
+              [
+                "update",
+                "adapt",
+                "retest",
+                "re-test",
+                "fix",
+                "rework",
+                "change the",
+                "maintain",
+                "upkeep",
+                "ongoing"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Pulse has to respond, because it built and owns the reporting module on its side of the seam. The vendor sets the timing of the change, so Pulse must update and retest the integration. A hybrid is not free: the seam brings ongoing upkeep that depends on the vendor's schedule.",
+          "explain": "The built side of a hybrid depends on the interfaces of the bought side, and Pulse pays to keep that seam working. See Week 8 Lecture B, Why hybrid fits Pulse."
+        },
+        {
+          "id": "w08-q10-v3",
+          "prompt": "A colleague says that buying the booking platform and building only equipment tracking is cheaper and simpler because the two parts never have to talk. The equipment module actually needs the platform's studio and staff directory. In two or three sentences, say what the colleague has missed and what Pulse should plan for.",
+          "grading": {
+            "groups": [
+              [
+                "seam",
+                "interface",
+                "integration",
+                "glue",
+                "connect",
+                "talk to",
+                "depend",
+                "directory"
+              ],
+              [
+                "build",
+                "design",
+                "maintain",
+                "upkeep",
+                "own",
+                "plan for",
+                "budget",
+                "cost",
+                "effort",
+                "work"
+              ],
+              [
+                "vendor",
+                "platform",
+                "offers",
+                "export",
+                "api",
+                "demonstration",
+                "demo",
+                "test with",
+                "check with",
+                "ask the",
+                "rfp",
+                "contract"
+              ],
+              [
+                "change",
+                "retest",
+                "re-test",
+                "update",
+                "break",
+                "adapt",
+                "fix",
+                "rework"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The colleague missed the seam: the equipment module depends on the platform's interfaces, so the parts do have to talk. Pulse must design, build and maintain that integration, check with vendors in the demonstration that the directory interface exists, and expect to adapt when the vendor changes it.",
+          "explain": "A hybrid creates a seam that the buyer owns, and it is only as good as the interfaces the chosen platform offers. See Week 8 Lecture B, Why hybrid fits Pulse."
+        }
+      ]
+    }
+  ]
+}

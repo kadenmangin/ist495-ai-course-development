@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Fitness Case</title>
+<meta name="description" content="The shared running case packet used by every IST 420 assignment.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Case Packet</span></p><h1>Case Packet — Pulse Fitness "Booking &amp; Membership System" Project</h1><p><strong>IST 420: Systems Analysis and Design</strong> · Shared case for all assignments, labs, and exams
+<strong>Version 1.0 — posted Week 1.</strong> Later assignments add detail; nothing here is contradicted later. When an assignment gives a number that conflicts with your assumptions, the assignment wins.</p>
+<blockquote>
+<p>This is a fictional company built for coursework. Any resemblance to a real fitness chain is coincidental.</p>
+</blockquote>
+<hr />
+<h2>1. The company</h2>
+<p><strong>Pulse Fitness</strong> is a boutique fitness studio chain with <strong>four locations</strong> in a mid-size metro area: <strong>Riverside</strong>, <strong>Uptown</strong>, <strong>Harbor</strong>, and <strong>Eastgate</strong>. Founded in 2014, Pulse now has roughly <strong>9,000 active members</strong> across all four studios.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Locations</td>
+<td>4 (Riverside, Uptown, Harbor, Eastgate); a 5th (<strong>Northside</strong>) is planned to open in ~10 months</td>
+</tr>
+<tr>
+<td>Active members</td>
+<td>~9,000 total, roughly 2,000–2,600 per studio</td>
+</tr>
+<tr>
+<td>Offerings</td>
+<td>Group classes (yoga, cycling, HIIT, strength, Pilates), personal training, open equipment access</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>~20 front-desk associates, ~35 instructors (mostly part-time/contract), ~12 personal trainers, 4 equipment/facilities coordinators (one per studio), 4 studio managers, a small corporate team (owner/GM, 2 ops staff, 1 bookkeeper)</td>
+</tr>
+<tr>
+<td>Classes</td>
+<td>~40 group classes/week per studio, average capacity 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Culture notes: instructors are loyal to the brand but skeptical of "corporate software" — several built personal followings on the current consumer booking app and worry a new system will disrupt their regulars. Front-desk staff turn over often (mostly part-time college students) and need software that is fast to learn. Studio managers want visibility corporate currently can't give them.</p>
+<hr />
+<h2>2. Why now — the problem</h2>
+<ol>
+<li><strong>Vendor sunset, forced timeline.</strong> Class booking currently runs on <strong>ClassSpot</strong>, a consumer-grade scheduling app never designed for multi-location businesses. ClassSpot is discontinuing its small-business tier in <strong>8 months</strong>; after that date Pulse has no booking system unless it migrates.</li>
+<li><strong>Booking chaos.</strong> ClassSpot has no real waitlist or cross-studio visibility. Members double-book, popular classes silently overfill, and the front desk fields an estimated <strong>150+ complaints per month</strong> about booking problems. Class no-show rate is ~12%, partly because there's no reliable cancellation/waitlist flow.</li>
+<li><strong>No equipment visibility.</strong> Each studio tracks equipment condition on a paper binder plus an occasionally-updated spreadsheet. Corporate has no company-wide view of what's broken, what's under warranty, or what needs replacing; members sometimes discover broken equipment before staff do.</li>
+<li><strong>Three disconnected tools.</strong> Membership billing runs on <strong>FitBill</strong> (a payments-focused package), booking on ClassSpot, equipment on paper — none of the three talk to each other. Front-desk staff re-enter the same member information in two systems.</li>
+<li><strong>Growth is blocked on this.</strong> The planned Northside studio can't reasonably launch on the current patchwork; corporate wants one system that scales to a 5th (and eventual 6th) location.</li>
+</ol>
+<hr />
+<h2>3. The project</h2>
+<p><strong>Name:</strong> Pulse Booking &amp; Membership System (<strong>PBMS</strong>).
+<strong>Sponsor:</strong> Renee Okafor, Owner/GM.
+<strong>Systems analyst / project lead (the role you occupy in the assignments):</strong> reports to the sponsor.
+<strong>Steering stakeholders:</strong> the 4 studio managers, the corporate ops lead, and (once selected) a vendor or development partner.</p>
+<h3>Scope (a single integrated system)</h3>
+<ul>
+<li><strong>Membership management</strong> — signup, plan/tier changes (Basic / Premium / Elite), freezes, cancellations, renewal billing (billing <em>processing</em> may still integrate with a payment gateway; Pulse does not want to rebuild payment processing itself).</li>
+<li><strong>Class scheduling &amp; booking</strong> — a member-facing booking experience (app or mobile-responsive web) with real waitlists and cross-studio visibility; an instructor/manager-facing schedule-management view.</li>
+<li><strong>Front-desk check-in console</strong> — fast check-in against a member's booking, walk-in handling, personal-training session check-in.</li>
+<li><strong>Equipment tracking</strong> — an inventory of major equipment per studio with condition status and maintenance history, replacing the paper binder.</li>
+<li><strong>Reporting</strong> — cross-studio utilization (class fill rates, no-show rates, equipment downtime) for corporate.</li>
+</ul>
+<h3>Explicitly out of scope</h3>
+<p>Rebuilding payment/card processing (Pulse keeps its existing payment gateway relationship and PBMS integrates with it, not replaces it), a public marketing website, a loyalty/rewards points program, franchise/multi-owner support (Pulse is single-owner), and nutrition/wellness-tracking features. These may be revisited in a future phase.</p>
+<h3>Hard constraints</h3>
+<ul>
+<li><strong>Booking must be live at all locations before ClassSpot's small-business tier sunsets — 8 months from project start.</strong> This date does not move.</li>
+<li><strong>One-time project budget ceiling: $310,000.</strong> Ongoing hosting/subscription costs are a separate operating line, out of the one-time budget.</li>
+<li><strong>No disruption to active bookings during go-live</strong> — members must not lose existing reservations; conversion must be phased or parallel-run, not a single flip.</li>
+<li><strong>Must support the Northside studio opening</strong> (~10 months out), meaning the data model and architecture must add a 5th (and future) location without a redesign.</li>
+</ul>
+<h3>Key assumptions (as of Version 1.0)</h3>
+<ul>
+<li>Pulse's existing payment gateway (assume a Stripe-like provider) has a usable API; PBMS integrates with it rather than replacing it.</li>
+<li>Front-desk and instructor staff have basic computer literacy but limited patience for complex software — training time is a real constraint, not an afterthought.</li>
+<li>Corporate has <strong>not yet decided</strong> custom-build vs. packaged vs. outsourced — that decision is explicitly Week 8 (Lectures A and B, design strategy) territory, not pre-made in this packet.</li>
+<li>Wi-Fi and basic networking exist at all studios but were not built with a business-critical system in mind; architecture decisions should not assume enterprise-grade connectivity.</li>
+</ul>
+<hr />
+<h2>4. Timeline shape (indicative, not a schedule)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Rough window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project initiation, feasibility, planning</td>
+<td>Months 1–2</td>
+</tr>
+<tr>
+<td>Requirements determination</td>
+<td>Months 2–3</td>
+</tr>
+<tr>
+<td>Analysis (use-case, class, behavioral models)</td>
+<td>Months 3–4</td>
+</tr>
+<tr>
+<td>Design-strategy decision (build/buy/outsource)</td>
+<td>Month 4</td>
+</tr>
+<tr>
+<td>Architecture, data, and UI design</td>
+<td>Months 4–6</td>
+</tr>
+<tr>
+<td>Construction and testing</td>
+<td>Months 5–7</td>
+</tr>
+<tr>
+<td>Installation &amp; conversion (phased by studio)</td>
+<td>Months 7–8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assume the project starts <strong>Month 1 = project kickoff</strong>; the hard ClassSpot deadline falls at <strong>Month 8</strong>.</p>
+<hr />
+<h2>5. Indicative cost picture (for planning; refine in your assignments)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Rough one-time cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysis &amp; design effort</td>
+<td>$55,000</td>
+</tr>
+<tr>
+<td>Core build or license (build/buy/outsource dependent)</td>
+<td>$140,000</td>
+</tr>
+<tr>
+<td>Data migration (membership, booking history, equipment records)</td>
+<td>$30,000</td>
+</tr>
+<tr>
+<td>Front-desk hardware (tablets/kiosks, 4 studios)</td>
+<td>$18,000</td>
+</tr>
+<tr>
+<td>Testing &amp; QA</td>
+<td>$25,000</td>
+</tr>
+<tr>
+<td>Training &amp; change management</td>
+<td>$20,000</td>
+</tr>
+<tr>
+<td>Project management &amp; contingency</td>
+<td>$22,000</td>
+</tr>
+<tr>
+<td><strong>Indicative total</strong></td>
+<td><strong>≈ $310,000</strong> (against the $310K ceiling)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Stakeholder roster (starter — expand in later assignments)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role / interest</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renee Okafor</td>
+<td>Sponsor, Owner/GM</td>
+<td>Wants the ClassSpot deadline hit and members retained; watching the budget closely</td>
+</tr>
+<tr>
+<td>Studio managers (4)</td>
+<td>Run day-to-day operations per location</td>
+<td>Want visibility and a system that doesn't slow down the front desk</td>
+</tr>
+<tr>
+<td>Front-desk associates (~20)</td>
+<td>Use the check-in console constantly</td>
+<td>High interest, low formal power; fast turnover means training must be simple</td>
+</tr>
+<tr>
+<td>Instructors (~35)</td>
+<td>Teach classes, some manage their own following</td>
+<td>Attached to ClassSpot; worried about losing regulars or flexibility</td>
+</tr>
+<tr>
+<td>Personal trainers (~12)</td>
+<td>Book 1:1 sessions</td>
+<td>Want session scheduling that doesn't conflict with class bookings</td>
+</tr>
+<tr>
+<td>Equipment/facilities coordinators (4)</td>
+<td>Track and maintain equipment</td>
+<td>Currently invisible to corporate; want the new system to reduce paperwork, not add it</td>
+</tr>
+<tr>
+<td>Members (~9,000)</td>
+<td>End users of the booking experience</td>
+<td>High interest, no formal power; vote with their feet (cancel membership) if the experience gets worse</td>
+</tr>
+<tr>
+<td>Corporate ops lead</td>
+<td>Wants cross-studio reporting</td>
+<td>Needs utilization and equipment-downtime visibility</td>
+</tr>
+<tr>
+<td>Payment gateway provider</td>
+<td>External dependency</td>
+<td>PBMS integrates with, does not replace</td>
+</tr>
+<tr>
+<td>Candidate vendors / dev partners</td>
+<td>Packaged-software vendors and outsourcing firms bidding for the build-vs-buy decision</td>
+<td>Introduced formally in Week 8 Lectures A and B</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>7. A few concrete numbers you may reuse</h2>
+<ul>
+<li>Classes per week (all studios): <strong>~160</strong> (≈40/studio); average class capacity: <strong>20</strong>.</li>
+<li>Current monthly booking-related complaints: <strong>~150</strong>; target after PBMS: <strong>under 40</strong>.</li>
+<li>Current no-show rate: <strong>~12%</strong>; industry-typical target with a working waitlist/reminder system: <strong>~6–8%</strong>.</li>
+<li>Major equipment items per studio: <strong>~35</strong> (treadmills, bikes, racks, benches, specialty machines).</li>
+<li>Membership tiers (illustrative): <strong>Basic</strong> (off-peak, no personal training discount), <strong>Premium</strong> (any class, small PT discount), <strong>Elite</strong> (any class + priority waitlist + larger PT discount).</li>
+<li>Front-desk check-ins per studio per day: <strong>~180</strong> on weekdays, <strong>~250</strong> on weekends.</li>
+</ul>
+<hr />
+<p><em>End of Case Packet v1.0.</em></p></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

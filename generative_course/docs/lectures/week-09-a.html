@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 Lecture A: Midterm review: Weeks 1 to 8</title>
+<meta name="description" content="Lecture A of week 9 of IST 420: Midterm review: Weeks 1 to 8.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-09.html">Lectures</a> / <span>Week 9 Lecture A</span></p><h1 class="lec-title">Week 9 · Lecture A: Midterm review: Weeks 1 to 8</h1><div class="lec-meta"><span class="badge">~53 min video + 30 min activity</span><span class="badge gap">Gap-filled draft: needs instructor review</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 53:09 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-09/week-09-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">10:10</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-2.mp4"><span class="t">Part 2</span><span class="d">7:23</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-3.mp4"><span class="t">Part 3</span><span class="d">8:27</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-4.mp4"><span class="t">Part 4</span><span class="d">8:13</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-5.mp4"><span class="t">Part 5</span><span class="d">10:00</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-09/week-09-a-part-6.mp4"><span class="t">Part 6</span><span class="d">8:56</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>This is the review lecture for the first half of IST 420, and it teaches no new material. It lays the eight stages of Weeks 1 to 8 out as one connected map, then works through problems of the kinds you will meet on the midterm: choosing a methodology, judging feasibility, classifying requirements, repairing a use-case diagram, reading and repairing a class diagram, tracing a Booking through its state machine, computing instability and running a weighted strategy matrix in which a hard constraint overrides the score. Every problem is set at Pulse Fitness, and every solution shows its reasoning, because on an exam the reasoning is where the points are. An interactive element drills the skill that ties the diagram weeks together: reading a question and choosing the Unified Modeling Language (UML) diagram that answers it. The format, timing and rules of the midterm are on the exam page for Week 9, and nothing in this lecture is an actual exam item. Treat the page as a coach: attempt each problem before you read the solution.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A working systems analyst is rarely asked to recite a definition. The job is to look at a messy situation and decide which tool answers the question in front of you: a feasibility lens, a methodology, a requirement rewrite, a diagram, a metric. A review organized by decision rather than by chapter trains exactly that habit, and it also guards against the most common midterm failure, which is knowing every topic separately and missing the connection between them. A question about which statuses a booking may hold is a state machine question even though the word "class" appears in it, and a question about whether a requirement is covered is a traceability question even though it is written as a use-case question. The connections matter on the job too. A requirement that cannot be traced to a use case, a class that no use case needs and a design that contradicts the lifecycle model are the defects that become expensive when they are found after construction.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Choose and justify a methodology for a Pulse Fitness scenario from stated factors, name the cost of the choice, and judge a proposal on the technical, economic and organizational lenses with a payback check. <span class="co-tag">CO-1</span></li>
+<li>Classify requirement statements, rewrite weak ones so they can be tested, match gathering techniques to situations and read a traceability matrix for gaps and orphans. <span class="co-tag">CO-3</span></li>
+<li>Repair a flawed use-case diagram and a flawed class diagram, covering actors, include and extend, multiplicity, aggregation, composition and generalization. <span class="co-tag">CO-5</span></li>
+<li>Choose the UML diagram that a question calls for, trace events through the Booking state machine and detect overlapping guards. <span class="co-tag">CO-6</span></li>
+<li>Compute instability from a table of efferent and afferent counts, and run a weighted decision matrix with hard-constraint screens applied before scoring. <span class="co-tag">CO-7</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Concept map</dt><dd>a diagram of the stages of a body of knowledge, each tagged with the question it answers, so that a topic is remembered by its job and not only by its name.</dd></div><div class="termcard"><dt>Predictive and adaptive methodology</dt><dd>a predictive method plans the whole effort in advance and changes through formal control; an adaptive method plans in short cycles and expects requirements to move.</dd></div><div class="termcard"><dt>Payback period</dt><dd>the time, counted from go-live, for cumulative net benefit to equal the money invested.</dd></div><div class="termcard"><dt>Functional and non-functional requirement</dt><dd>a functional requirement states what the system does or holds; a non-functional requirement states how well, or under what conditions, it must do it.</dd></div><div class="termcard"><dt>Orphan and gap</dt><dd>in a traceability matrix, an orphan is a downstream item (such as a use case) with no requirement behind it, and a gap is a requirement with nothing that realizes it.</dd></div><div class="termcard"><dt>Include and extend</dt><dd>include marks mandatory, reusable behavior of the base use case; extend marks optional or conditional behavior added at an extension point.</dd></div><div class="termcard"><dt>Multiplicity</dt><dd>the number or range at one end of an association stating how many objects at that end go with one object at the other end.</dd></div><div class="termcard"><dt>Aggregation, composition and generalization</dt><dd>aggregation is a whole-part link whose part can live on without the whole (hollow diamond); composition ties the part's life to one whole (filled diamond); generalization is an is-a link drawn with a hollow triangle at the superclass.</dd></div><div class="termcard"><dt>Overlapping guards</dt><dd>two transitions leaving one state on the same event whose guards can both be true, which makes the state machine ambiguous.</dd></div><div class="termcard"><dt>Deferred event</dt><dd>an event a state lists with defer; it waits in the event pool until the object reaches a state that can handle it.</dd></div><div class="termcard"><dt>Instability</dt><dd>I = Ce / (Ca + Ce), where Ce counts the modules a module depends on and Ca counts the modules that depend on it.</dd></div><div class="termcard"><dt>Hard constraint</dt><dd>a condition an option must meet to be acceptable at all; it is applied as a pass or fail screen before any weighted scoring.</dd></div></dl></section>
+<section class="lsec" id="the-concept-map-of-weeks-1-to-8"><h2>The concept map of Weeks 1 to 8</h2><p>The first half of the course tells one story. A technology lives inside a society and an organization (Weeks 1 and 2). The organization decides whether a system is worth building and how to run the work (Week 3), and the team chooses how it will work (Week 4A). It finds out what the system must do (Weeks 4B and 5A), models what the system does for whom (Week 5B), what it must know (Week 6) and how it behaves over time (Week 7), and then starts turning the models into a design (Week 8). Read the figure left to right and top to bottom. It adds two things to a list of chapters: each box carries the question that stage answers, and the band underneath shows the thread that runs through every box.</p>
+<figure class="diagram" id="fig-w09a-concept-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" role="img" aria-label="Concept map of Weeks 1 to 8 as eight linked boxes in two rows, each with the question it answers and its key ideas, with a band beneath showing the traceability thread from need to requirement, use case, class, behavior model, design element and test"><title>Concept map of Weeks 1 to 8</title><desc>Eight linked boxes, one per stage of the first half of the course, each with the question it answers and its key ideas. Row one: foundations and social context (what is a system), planning and the SDLC (should we build it), methodologies (how do we work), requirements (what must it do). Row two: use cases (who does what), class diagrams (what does it know), behavior diagrams (how does it act), design (how is it built). Arrows run left to right in row one, down from requirements to use cases, then left to right in row two. A band beneath shows the traceability thread from business need through requirement, use case, class, behavior model and design element to test.</desc><defs><marker id="w09a-concept-map-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="10" y="8" width="164" height="168" rx="8"/><text class="dg-muted" x="92.0" y="25" text-anchor="middle" style="font-size:12px;">Weeks 1 to 2</text><text class="dg-text" x="92.0" y="44" text-anchor="middle" style="font-size:14px;font-weight:700;">Foundations</text><text class="dg-muted" x="92.0" y="62" text-anchor="middle" style="font-size:12px;">What is a system?</text><line class="dg-line" x1="20" y1="71" x2="164" y2="71"/><text class="dg-text" x="20" y="91" text-anchor="start" style="font-size:12px;">System, boundary, I/O</text><text class="dg-text" x="20" y="108" text-anchor="start" style="font-size:12px;">Form versus function</text><text class="dg-text" x="20" y="125" text-anchor="start" style="font-size:12px;">Technology and society</text><text class="dg-text" x="20" y="142" text-anchor="start" style="font-size:12px;">TOE and hype cycle</text><text class="dg-text" x="20" y="159" text-anchor="start" style="font-size:12px;">Winners and losers</text><rect class="dg-box" x="202" y="8" width="164" height="168" rx="8"/><text class="dg-muted" x="284.0" y="25" text-anchor="middle" style="font-size:12px;">Week 3</text><text class="dg-text" x="284.0" y="44" text-anchor="middle" style="font-size:14px;font-weight:700;">Planning and SDLC</text><text class="dg-muted" x="284.0" y="62" text-anchor="middle" style="font-size:12px;">Should we build it?</text><line class="dg-line" x1="212" y1="71" x2="356" y2="71"/><text class="dg-text" x="212" y="91" text-anchor="start" style="font-size:12px;">System request</text><text class="dg-text" x="212" y="108" text-anchor="start" style="font-size:12px;">Feasibility: T, E, O</text><text class="dg-text" x="212" y="125" text-anchor="start" style="font-size:12px;">Payback and ROI</text><text class="dg-text" x="212" y="142" text-anchor="start" style="font-size:12px;">Business case, charter</text><text class="dg-text" x="212" y="159" text-anchor="start" style="font-size:12px;">Four phases, roles</text><rect class="dg-box" x="394" y="8" width="164" height="168" rx="8"/><text class="dg-muted" x="476.0" y="25" text-anchor="middle" style="font-size:12px;">Week 4A</text><text class="dg-text" x="476.0" y="44" text-anchor="middle" style="font-size:14px;font-weight:700;">Methodologies</text><text class="dg-muted" x="476.0" y="62" text-anchor="middle" style="font-size:12px;">How do we work?</text><line class="dg-line" x1="404" y1="71" x2="548" y2="71"/><text class="dg-text" x="404" y="91" text-anchor="start" style="font-size:12px;">Predictive or adaptive</text><text class="dg-text" x="404" y="108" text-anchor="start" style="font-size:12px;">Waterfall, RAD, UP</text><text class="dg-text" x="404" y="125" text-anchor="start" style="font-size:12px;">Agile, XP, Scrum</text><text class="dg-text" x="404" y="142" text-anchor="start" style="font-size:12px;">Choose by five factors</text><text class="dg-text" x="404" y="159" text-anchor="start" style="font-size:12px;">Name the trade-off</text><rect class="dg-accent" x="586" y="8" width="164" height="168" rx="8"/><text class="dg-muted" x="668.0" y="25" text-anchor="middle" style="font-size:12px;">Weeks 4B to 5A</text><text class="dg-text" x="668.0" y="44" text-anchor="middle" style="font-size:14px;font-weight:700;">Requirements</text><text class="dg-muted" x="668.0" y="62" text-anchor="middle" style="font-size:12px;">What must it do?</text><line class="dg-line" x1="596" y1="71" x2="740" y2="71"/><text class="dg-text" x="596" y="91" text-anchor="start" style="font-size:12px;">Function versus quality</text><text class="dg-text" x="596" y="108" text-anchor="start" style="font-size:12px;">Five gathering methods</text><text class="dg-text" x="596" y="125" text-anchor="start" style="font-size:12px;">Singular, testable</text><text class="dg-text" x="596" y="142" text-anchor="start" style="font-size:12px;">Traceability matrix</text><text class="dg-text" x="596" y="159" text-anchor="start" style="font-size:12px;">As-is and to-be</text><rect class="dg-accent" x="10" y="208" width="164" height="168" rx="8"/><text class="dg-muted" x="92.0" y="225" text-anchor="middle" style="font-size:12px;">Week 5B</text><text class="dg-text" x="92.0" y="244" text-anchor="middle" style="font-size:14px;font-weight:700;">Use cases</text><text class="dg-muted" x="92.0" y="262" text-anchor="middle" style="font-size:12px;">Who does what?</text><line class="dg-line" x1="20" y1="271" x2="164" y2="271"/><text class="dg-text" x="20" y="291" text-anchor="start" style="font-size:12px;">Actors, system boundary</text><text class="dg-text" x="20" y="308" text-anchor="start" style="font-size:12px;">Include versus extend</text><text class="dg-text" x="20" y="325" text-anchor="start" style="font-size:12px;">Five business models</text><text class="dg-text" x="20" y="342" text-anchor="start" style="font-size:12px;">OO principles</text><rect class="dg-accent" x="202" y="208" width="164" height="168" rx="8"/><text class="dg-muted" x="284.0" y="225" text-anchor="middle" style="font-size:12px;">Week 6</text><text class="dg-text" x="284.0" y="244" text-anchor="middle" style="font-size:14px;font-weight:700;">Class diagrams</text><text class="dg-muted" x="284.0" y="262" text-anchor="middle" style="font-size:12px;">What does it know?</text><line class="dg-line" x1="212" y1="271" x2="356" y2="271"/><text class="dg-text" x="212" y="291" text-anchor="start" style="font-size:12px;">Classes, attributes, ops</text><text class="dg-text" x="212" y="308" text-anchor="start" style="font-size:12px;">Multiplicity both ways</text><text class="dg-text" x="212" y="325" text-anchor="start" style="font-size:12px;">Aggregation, composition</text><text class="dg-text" x="212" y="342" text-anchor="start" style="font-size:12px;">Generalization: is-a</text><rect class="dg-accent" x="394" y="208" width="164" height="168" rx="8"/><text class="dg-muted" x="476.0" y="225" text-anchor="middle" style="font-size:12px;">Week 7</text><text class="dg-text" x="476.0" y="244" text-anchor="middle" style="font-size:14px;font-weight:700;">Behavior models</text><text class="dg-muted" x="476.0" y="262" text-anchor="middle" style="font-size:12px;">How does it act?</text><line class="dg-line" x1="404" y1="271" x2="548" y2="271"/><text class="dg-text" x="404" y="291" text-anchor="start" style="font-size:12px;">Activity: tokens, fork</text><text class="dg-text" x="404" y="308" text-anchor="start" style="font-size:12px;">Sequence: messages</text><text class="dg-text" x="404" y="325" text-anchor="start" style="font-size:12px;">State machine: guards</text><text class="dg-text" x="404" y="342" text-anchor="start" style="font-size:12px;">Defer, entry, exit</text><rect class="dg-box" x="586" y="208" width="164" height="168" rx="8"/><text class="dg-muted" x="668.0" y="225" text-anchor="middle" style="font-size:12px;">Week 8</text><text class="dg-text" x="668.0" y="244" text-anchor="middle" style="font-size:14px;font-weight:700;">Moving to design</text><text class="dg-muted" x="668.0" y="262" text-anchor="middle" style="font-size:12px;">How is it built?</text><line class="dg-line" x1="596" y1="271" x2="740" y2="271"/><text class="dg-text" x="596" y="291" text-anchor="start" style="font-size:12px;">Layers, package diagram</text><text class="dg-text" x="596" y="308" text-anchor="start" style="font-size:12px;">Coupling, cohesion</text><text class="dg-text" x="596" y="325" text-anchor="start" style="font-size:12px;">Connascence</text><text class="dg-text" x="596" y="342" text-anchor="start" style="font-size:12px;">I = Ce / (Ca + Ce)</text><text class="dg-text" x="596" y="359" text-anchor="start" style="font-size:12px;">Custom, buy, outsource</text><path class="dg-line" d="M174.0 92.0 L202.0 92.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M366.0 92.0 L394.0 92.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M558.0 92.0 L586.0 92.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M174.0 292.0 L202.0 292.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M366.0 292.0 L394.0 292.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M558.0 292.0 L586.0 292.0" marker-end="url(#w09a-concept-map-m-open)"/><path class="dg-line" d="M668.0 176.0 L668.0 190.0 L92.0 190.0 L92.0 208.0" marker-end="url(#w09a-concept-map-m-open)"/><rect class="dg-good" x="10" y="392" width="740" height="50" rx="8"/><text class="dg-text" x="380" y="413" text-anchor="middle" style="font-size:13px;font-weight:700;">Traceability thread, followed both ways</text><text class="dg-text" x="380" y="432" text-anchor="middle" style="font-size:12px;">need  &gt;  requirement  &gt;  use case  &gt;  class  &gt;  behavior model  &gt;  design element  &gt;  test</text></svg><figcaption>The first half of the course as one map. The shaded boxes are the modelling stages, and the band beneath is the thread that links them.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>The question it answers</th>
+<th>What you produce</th>
+<th>A typical exam move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundations and social context</td>
+<td>What is this system, and who does it change?</td>
+<td>Block diagram, stakeholder analysis</td>
+<td>Place the boundary, name inputs and outputs, name a winner, a loser and a mitigation</td>
+</tr>
+<tr>
+<td>Planning and the SDLC</td>
+<td>Should we build it?</td>
+<td>System request, feasibility view, business case, charter</td>
+<td>Judge three lenses, compute payback, name the assumption that drives it</td>
+</tr>
+<tr>
+<td>Methodologies</td>
+<td>How will we work?</td>
+<td>A methodology choice for a context</td>
+<td>Choose, justify with named factors, state the cost</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>What must it do?</td>
+<td>Requirement statements, matrix, as-is and to-be view</td>
+<td>Classify, rewrite, trace</td>
+</tr>
+<tr>
+<td>Use cases</td>
+<td>Who does what?</td>
+<td>Actors, use cases, descriptions</td>
+<td>Fix actors, boundary, include and extend</td>
+</tr>
+<tr>
+<td>Class diagrams</td>
+<td>What does it know?</td>
+<td>Classes and associations</td>
+<td>Read multiplicity, choose the symbol, test is-a</td>
+</tr>
+<tr>
+<td>Behavior models</td>
+<td>How does it act?</td>
+<td>Activity, sequence and state machine diagrams</td>
+<td>Choose the diagram, trace tokens or events</td>
+</tr>
+<tr>
+<td>Moving to design</td>
+<td>How is it built, and by whom?</td>
+<td>Layers, packages, metrics, a strategy</td>
+<td>Compute instability, apply screens, read dependency direction</td>
+</tr>
+</tbody>
+</table></div>
+<p>The thread in the band is traceability. A business need leads to a requirement, a requirement to a use case, a use case to classes and behavior, and those to design elements and tests, and you should be able to walk the chain in both directions. Many exam questions are traceability questions in disguise: "which model is missing here?" and "which element has no reason to exist?" are the same question asked from two ends.</p>
+<h3 id="foundations-and-social-context-weeks-1-and-2">Foundations and social context (Weeks 1 and 2)</h3>
+<p>The first two weeks give you vocabulary that every later model assumes. Technology has a form (what it is made of) and a function (what it does), and analysts start from function. A system is a set of interacting elements treated as one whole with a purpose; the boundary is a line someone chose, and inputs and outputs are the flows that cross it, each of which is matter, energy or information. Systems nest, send feedback, and show emergent behavior that no single element has. An information system is best seen as socio-technical: the technical and social sides emerge together and have to be studied together.</p>
+<p>Week 2 added the context. Technology and society shape each other, so a design is never value-neutral: a waitlist rule favors some members and instructors and costs others. Adoption spreads along an S-curve through innovators, early adopters, the early and late majority and laggards. The technology, organization, environment (TOE) framework sorts the factors behind an adoption decision into the three contexts in its name. The Gartner hype cycle describes expectations in five phases: Innovation Trigger, Peak of Inflated Expectations, Trough of Disillusionment, Slope of Enlightenment and Plateau of Productivity. Build, buy or hybrid is decided on needs, lifetime cost, time to market, skills and future needs.</p>
+<p>Try three self-test questions before you move on. First, where is the PBMS boundary, and what crosses it when a membership renews? The payment gateway sits outside, so a charge request leaves PBMS and a confirmation comes back. Second, which TOE context holds each of these: instructors who are loyal to the old booking app, the date on which that app's vendor ends the small-business tier, and the gateway's programming interface? The first is organization (people and culture), the second is environment (a supplier's decision) and the third is technology. Third, who loses when waitlist promotion becomes automatic, and what mitigation would you offer? Instructors who used to manage their regulars informally lose some control, and a rule that lets an instructor hold a few spots for regulars, approved by the studio manager, is one mitigation. The answer to such a question is a pair: a named group and a specific change to the design or plan.</p>
+<h3 id="planning-and-the-sdlc-week-3">Planning and the SDLC (Week 3)</h3>
+<p>The systems development life cycle (SDLC) has four phases, and each answers a different question. Planning asks why build this and how to organize the work, and produces the project plan. Analysis asks who uses the system and what it must do, and produces the system proposal. Design asks how the system will work and produces the system specification. Implementation builds, delivers and supports the system, and produces working software and a support plan. Detail grows by gradual refinement, and loops back to an earlier phase are normal.</p>
+<p>Planning starts with a system request: sponsor, business need, business requirements, business value and special issues. Feasibility analysis then asks three separate questions. Technical feasibility asks whether it can be built or bought with the skills, technology and time available. Economic feasibility asks whether the benefits justify the costs and rests on a cost-benefit view. Organizational feasibility asks whether the people affected will accept it and fold it into their work. A business case compares genuinely different options, always including do nothing, and ends in a recommendation that names its key assumption. The project charter authorizes the work with measurable objectives, explicit exclusions, assumptions, constraints and a named decision authority. An assumption is believed but unconfirmed, and a constraint is a limit that holds until formally changed: ClassSpot's end date is a constraint, and the expectation that the payment gateway has a usable interface is an assumption.</p>
+<h3 id="how-to-study-from-this-map">How to study from this map</h3>
+<p>Reading is the weakest way to prepare. Use the map in three passes instead.</p>
+<ol>
+<li><strong>Cold recall.</strong> Close the notes and redraw the map from memory, adding for each stage its question, one artifact and one common error. Gaps show you where to read.</li>
+<li><strong>Cold problems.</strong> Redo each worked problem below with the solution covered, writing a full answer as you would on the exam, and only then compare. A correct answer with no reasoning earns less than a reasoned answer with a small slip.</li>
+<li><strong>Cross-links.</strong> Pick any two stages that touch and write a sentence about how a change in one reaches the other, for example how a new waitlist rule reaches the use case, the class model and the state machine. The worked example near the end of this page does this for one rule.</li>
+</ol>
+<p>For what the exam looks like, how long it runs and what you may bring, see the exam page rather than relying on this lecture or on a classmate.</p></section>
+<section class="lsec" id="worked-problems-choosing-a-methodology-and-judging-feasibility"><h2>Worked problems: choosing a methodology and judging feasibility</h2><p>These two problems practice the choose-and-justify skill. A grader is not hunting for one right answer so much as for a claim, evidence taken from the scenario, and an honest statement of what the choice costs.</p>
+<h3 id="problem-1-which-methodology">Problem 1: which methodology?</h3>
+<p><em>Scenario A.</em> Pulse needs a payroll export that lists every class each instructor taught in a month so the bookkeeper can pay per-class fees. The pay rules are written in signed contracts and are not expected to change this year. The bookkeeper can review once a week, the auditors expect signed specifications, and two developers will build it.</p>
+<p><em>Scenario B.</em> Pulse wants a redesigned "find a class" screen for members. Nobody can say which layout members will respond to, the team can put a prototype in front of members at the front desk every few days, and the date set by the vendor's sunset is firm.</p>
+<p>Try both before reading on. The method is to rate the five factors and the documentation duty, and then let the ratings point.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Scenario A: payroll export</th>
+<th>Scenario B: find-a-class screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements clarity</td>
+<td>High: rules sit in contracts</td>
+<td>Low: nobody knows what works</td>
+</tr>
+<tr>
+<td>Risk and novelty</td>
+<td>Low: routine calculation</td>
+<td>Medium: member behavior is unknown</td>
+</tr>
+<tr>
+<td>Schedule pressure</td>
+<td>Moderate</td>
+<td>High: the date does not move</td>
+</tr>
+<tr>
+<td>Team size</td>
+<td>Two developers</td>
+<td>A small team</td>
+</tr>
+<tr>
+<td>User availability</td>
+<td>Low: one review a week</td>
+<td>High: users reachable every few days</td>
+</tr>
+<tr>
+<td>Documentation duty</td>
+<td>Yes: signed specifications</td>
+<td>No</td>
+</tr>
+<tr>
+<td>What it points to</td>
+<td>Plan-driven (waterfall)</td>
+<td>Adaptive (agile, with an early throwaway prototype)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A strong answer has four parts: the claim, the evidence, the cost and the mitigation. For A: use a plan-driven approach, because clarity is high, risk is low and the auditors require signed documents, so specifying up front is cheap and has value. The cost is that a change in the contract rules would go through formal change control and take longer, and the mitigation is to keep the rate table in one place so a change touches one place. For B: use an adaptive approach, starting with a throwaway prototype of the screen to settle the biggest unknown, because clarity is low, users are available and the date is fixed. The cost is that scope becomes less predictable, so with time and money fixed the team must flex scope, and the mitigation is a prioritized backlog so the must-haves ship first and a named Product Owner to decide quickly.</p>
+<p>Notice what a weak answer does. It declares one method "best", says agile means no documents, or says waterfall cannot change. Those are slogans. Plan-driven methods favor stable, documented, contract-driven work, adaptive methods favor fuzzy requirements and ready users, and each can be bent. A whole program is often a reasoned hybrid, as in Week 4A, where billing ran plan-driven and the member experience ran agile. A hybrid works only if the seams, such as the shared Member and Booking records, are agreed early.</p>
+<h3 id="problem-2-a-feasibility-judgment">Problem 2: a feasibility judgment</h3>
+<p>After PBMS is live, the steering group considers a QR check-in add-on: a member shows a code on a phone and the front-desk tablet scans it. Only two facts come from the case packet: studio Wi-Fi was not built for a business-critical system, and front-desk staff turn over often. Every figure below is an illustrative assumption for this exercise.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-time cost (build, testing, training)</td>
+<td>$48,000</td>
+</tr>
+<tr>
+<td>Gross monthly benefit (front-desk time saved at peak, fewer abandoned queues)</td>
+<td>$3,500</td>
+</tr>
+<tr>
+<td>Running cost</td>
+<td>$500 per month</td>
+</tr>
+<tr>
+<td>Steering group's rule of thumb</td>
+<td>Payback within 24 months of go-live</td>
+</tr>
+</tbody>
+</table></div>
+<p>Judge it on all three lenses, compute payback and ROI, test the main assumption and make a recommendation.</p>
+<p><em>Economic lens.</em> Net benefit is $3,500 minus $500, which is $3,000 a month. Payback is $48,000 divided by $3,000, which is 16 months, inside the 24-month rule. Over 36 months the benefits are $126,000 and the costs are $48,000 plus $18,000 of running cost, which is $66,000, so ROI is $60,000 divided by $66,000, about 91 percent. The payback clock starts at go-live, not at kickoff. Now stress the assumption that matters most. If only 60 percent of the gross benefit arrives, the gross is $2,100, the net is $1,600 and payback is $48,000 divided by $1,600, which is 30 months, and the rule is broken. The answer to "is it economically feasible?" is therefore "yes if the time saving is real", and the step that matters is naming that assumption.</p>
+<p><em>Technical lens.</em> Scanning needs a camera on the tablet and a live check of the booking. Because the Wi-Fi is unreliable, the design needs a fallback, such as a local copy of today's roster. This is moderate risk, not a blocker.</p>
+<p><em>Organizational lens.</em> High turnover argues for something that is quick to learn, and a QR scan may help; but some members will not have the app or a phone that works, so manual lookup must stay. Acceptance risk is low to moderate.</p>
+<p><em>Recommendation.</em> Approve a pilot at one studio, with manual lookup preserved, and set the pass mark where the rule of thumb breaks. Payback in 24 months needs a net of $2,000 a month, so a gross benefit of $2,500, about 71 percent of the assumption. If the pilot shows at least that, roll out; if not, stop. A recommendation that names its test is worth more than one that says "looks good".</p></section>
+<section class="lsec" id="worked-problems-classifying-requirements-and-tracing-them"><h2>Worked problems: classifying requirements and tracing them</h2><h3 id="problem-3-sort-and-repair-these-statements">Problem 3: sort and repair these statements</h3>
+<p>Classify each statement as a business, functional or non-functional requirement, or as something that is not a requirement at all, and rewrite any that fail the quality tests (singular, verifiable and free of design).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Classification</th>
+<th>Reasoning and repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Members should rarely be surprised by a full class."</td>
+<td>Business requirement, but vague</td>
+<td>States why, not what, and cannot be checked. Anchor it to a measure from the case: booking complaints fall from about 150 to under 40 a month.</td>
+</tr>
+<tr>
+<td>"When a Confirmed booking is cancelled and the class has a waitlist, the system promotes the next member and notifies them."</td>
+<td>Functional</td>
+<td>A step you could demonstrate. It is singular enough to test.</td>
+</tr>
+<tr>
+<td>"Waitlist notifications reach the member within 60 seconds for 95 percent of promotions."</td>
+<td>Non-functional (performance)</td>
+<td>How well, with a number and a condition. The target is illustrative.</td>
+</tr>
+<tr>
+<td>"The roster screen uses a blue header and a drop-down for class type."</td>
+<td>Not a requirement: a design decision</td>
+<td>Describes a screen, not a need. Repair: the front desk can find a class on the roster by type.</td>
+</tr>
+<tr>
+<td>"The system must be easy to use and the check-in screen must load quickly."</td>
+<td>Two non-functional statements, both unverifiable</td>
+<td>Split and measure: a new associate completes check-in unaided after 30 minutes of training; the screen loads within 2 seconds for 95 percent of requests at peak.</td>
+</tr>
+<tr>
+<td>"The system stores card numbers securely."</td>
+<td>Non-functional (security), but vague and out of scope</td>
+<td>Payment processing stays with the existing gateway. Repair: PBMS does not store card numbers, and the gateway holds them.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two habits generalize. The first is to look for the verb: if the statement describes something the system does or holds, it is functional, and if it describes how well or under what condition, it is non-functional, so a single sentence containing both is two requirements. The second is to demand a number from any quality word, such as fast, easy, secure or reliable.</p>
+<h3 id="matching-a-technique-to-a-situation">Matching a technique to a situation</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Best fit</th>
+<th>Main risk to name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn what the Saturday check-in queue is really like, including workarounds nobody wrote down</td>
+<td>Observation</td>
+<td>The Hawthorne effect, and a quiet period giving a misleading picture</td>
+</tr>
+<tr>
+<td>Find out how many of roughly 9,000 members want text alerts for waitlist offers</td>
+<td>Questionnaire</td>
+<td>Self-selection and shallow answers</td>
+</tr>
+<tr>
+<td>Instructors and front-desk staff disagree about waitlist rules</td>
+<td>Joint Application Development (JAD) session</td>
+<td>Facilitator dependence and dominant voices</td>
+</tr>
+<tr>
+<td>Understand the as-is booking process from forms and exports</td>
+<td>Document analysis</td>
+<td>Documents show designed behavior, not actual behavior</td>
+</tr>
+<tr>
+<td>Learn a studio manager's reasons for wanting cross-studio reports</td>
+<td>Interview</td>
+<td>Hierarchy bias and the loudest voice</td>
+</tr>
+</tbody>
+</table></div>
+<p>When an item asks you to order the techniques, give a reason for each position. A defensible Pulse order is document analysis first (cheapest, and it gives vocabulary), then interviews for depth by role, then JAD to settle conflicts in one room, then a questionnaire to test how widespread each need is, then observation to check beliefs against behavior. Other orders are fine if reasoned in terms of cost, depth, breadth and what each step feeds into the next.</p>
+<h3 id="reading-a-small-traceability-matrix">Reading a small traceability matrix</h3>
+<p>A requirements definition links requirements to the use cases that realize them. Read this fragment for defects.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>UC-01 Book a Class</th>
+<th>UC-02 Join Waitlist</th>
+<th>UC-03 Check In</th>
+<th>UC-05 Redeem Loyalty Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01 A member can book a class</td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-02 The next waitlisted member is promoted when a spot opens</td>
+<td></td>
+<td>X</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-03 The front desk can check in a member, and the system emails a receipt and updates the trainer's calendar</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-04 Managers can run a cross-studio utilization report</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Three readings. FR-04 has an empty row, so it is a gap: a requirement with no use case. UC-05 has an empty column, so it is an orphan, and here it is doubly suspect because the case packet lists a loyalty program as out of scope. FR-03 is crowded across three use cases because it hides several functions in one sentence, so it is a compound requirement that should be split before it can be traced or tested. Fixing a matrix means either adding the missing link, deleting the stray item or splitting the crowded row, and then saying which.</p></section>
+<section class="lsec" id="worked-problem-fixing-a-flawed-use-case-diagram"><h2>Worked problem: fixing a flawed use-case diagram</h2><h3 id="five-models-and-four-object-oriented-ideas">Five models and four object-oriented ideas</h3>
+<p>Week 5B gave the vocabulary this problem relies on. UML offers one diagram for each of five business models: the class diagram for structure, the use-case diagram for functions, the activity diagram for processes, the state machine diagram for the life cycle of one object and the sequence diagram for information flows. Structure shows what a system is made of, and behavior shows what happens over time. Separately, a black-box view shows a system only from outside, and a white-box view shows what is inside, so a use-case diagram is behavioral and black-box. Object-oriented thinking adds four ideas: encapsulation bundles data with its operations and protects it, abstraction exposes what a user needs and hides the how, inheritance lets a subclass reuse and extend a superclass, and polymorphism lets different classes answer the same message in their own way. A Booking that exposes <code>checkIn()</code> and keeps its status private shows the first two; Instructor and PersonalTrainer inheriting from StaffMember shows the third.</p>
+<h3 id="problem-4-five-planted-defects-in-a-use-case-diagram">Problem 4: five planted defects in a use-case diagram</h3>
+<p>Here is a use-case diagram a teammate drew for the Pulse booking area. It contains five planted defects. Name each one, say what the diagram claims, and say what the business really means, before you read the key.</p>
+<figure class="diagram" id="fig-w09a-flawed-use-case"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="A use-case diagram inside a system boundary with five numbered defects. An actor named Maria is linked to two use cases. The Payment Gateway actor is drawn inside the boundary. An include arrow runs from Verify Active Membership to Book a Class. Book a Class has an include arrow to Join Waitlist. Check In at Front Desk has an extend arrow to Book a Class."><title>A flawed Pulse Fitness use-case diagram</title><desc>A use-case diagram with five planted defects, each marked with a number. Actor Maria, an individual, is linked to Book a Class and Purchase Membership (defect 1). The Payment Gateway actor is drawn inside the system boundary (defect 2). A dashed include arrow runs from Verify Active Membership to Book a Class, the wrong direction (defect 3). Book a Class has an include arrow to Join Waitlist, which is really optional behavior (defect 4). Check In at Front Desk has an extend arrow to Book a Class, used to mean that it happens afterward (defect 5). The Front-Desk Associate is linked to Check In at Front Desk.</desc><defs><marker id="w09a-flawed-use-case-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-boundary" x="130" y="8" width="470" height="372" rx="4"/><text class="dg-text" x="140" y="26" text-anchor="start" style="font-weight:700;">PBMS</text><circle class="dg-box" cx="60" cy="81.6" r="8.1"/><path class="dg-line" d="M60 89.7V112.2M46.5 97.8H73.5M60 112.2L49.2 130.2M60 112.2L70.8 130.2"/><text class="dg-text" x="60" y="146.4" text-anchor="middle" style="font-size:13px;">Maria</text><circle class="dg-box" cx="62" cy="276.6" r="8.1"/><path class="dg-line" d="M62 284.7V307.2M48.5 292.8H75.5M62 307.2L51.2 325.2M62 307.2L72.8 325.2"/><text class="dg-text" x="62" y="341.4" text-anchor="middle" style="font-size:13px;"></text><text class="dg-text" x="62" y="342" text-anchor="middle" style="font-size:13px;">Front-Desk</text><text class="dg-text" x="62" y="358" text-anchor="middle" style="font-size:13px;">Associate</text><ellipse class="dg-box" cx="260" cy="80" rx="82" ry="27"/><text class="dg-text" x="260" y="85.0" text-anchor="middle" style="font-size:13px;">Book a Class</text><ellipse class="dg-box" cx="500" cy="80" rx="82" ry="27"/><text class="dg-text" x="500" y="85.0" text-anchor="middle" style="font-size:13px;">Join Waitlist</text><ellipse class="dg-box" cx="260" cy="205" rx="90" ry="30"/><text class="dg-text" x="260" y="202.0" text-anchor="middle" style="font-size:13px;">Verify Active</text><text class="dg-text" x="260" y="218.0" text-anchor="middle" style="font-size:13px;">Membership</text><ellipse class="dg-box" cx="500" cy="205" rx="90" ry="27"/><text class="dg-text" x="500" y="202.0" text-anchor="middle" style="font-size:13px;">Check In at</text><text class="dg-text" x="500" y="218.0" text-anchor="middle" style="font-size:13px;">Front Desk</text><ellipse class="dg-box" cx="260" cy="330" rx="90" ry="27"/><text class="dg-text" x="260" y="335.0" text-anchor="middle" style="font-size:13px;">Purchase Membership</text><circle class="dg-box" cx="500" cy="301.6" r="8.1"/><path class="dg-line" d="M500 309.7V332.2M486.5 317.8H513.5M500 332.2L489.2 350.2M500 332.2L510.8 350.2"/><text class="dg-text" x="500" y="366.4" text-anchor="middle" style="font-size:13px;">Payment Gateway</text><path class="dg-line" d="M74.4 99.9 L182.0 88.3"/><path class="dg-line" d="M74.4 117.9 L237.2 303.9"/><path class="dg-line" d="M76.4 293.4 L426.1 220.4"/><path class="dg-line" d="M485.6 321.9 L349.4 326.8"/><path class="dg-dash" d="M260.0 175.0 L260.0 107.0" marker-end="url(#w09a-flawed-use-case-m-open)"/><text class="dg-muted" x="260.0" y="137.0" text-anchor="middle" style="font-size:11px;">«include»</text><path class="dg-dash" d="M342.0 80.0 L418.0 80.0" marker-end="url(#w09a-flawed-use-case-m-open)"/><text class="dg-muted" x="380.0" y="76.0" text-anchor="middle" style="font-size:11px;">«include»</text><path class="dg-dash" d="M455.1 181.6 L303.8 102.8" marker-end="url(#w09a-flawed-use-case-m-open)"/><text class="dg-muted" x="379.44847607346264" y="134.21274795492843" text-anchor="middle" style="font-size:11px;">«extend»</text><circle class="dg-bad" cx="94" cy="70" r="11"/><text class="dg-text" x="94" y="75" text-anchor="middle" style="font-size:13px;font-weight:700;">1</text><circle class="dg-bad" cx="530" cy="296" r="11"/><text class="dg-text" x="530" y="301" text-anchor="middle" style="font-size:13px;font-weight:700;">2</text><circle class="dg-bad" cx="294" cy="158" r="11"/><text class="dg-text" x="294" y="163" text-anchor="middle" style="font-size:13px;font-weight:700;">3</text><circle class="dg-bad" cx="382" cy="104" r="11"/><text class="dg-text" x="382" y="109" text-anchor="middle" style="font-size:13px;font-weight:700;">4</text><circle class="dg-bad" cx="462" cy="150" r="11"/><text class="dg-text" x="462" y="155" text-anchor="middle" style="font-size:13px;font-weight:700;">5</text><text class="dg-muted" x="380" y="408" text-anchor="middle" style="font-size:12px;">Five defects are planted. Name each one and the repair before you read the key in the notes.</text><text class="dg-muted" x="380" y="428" text-anchor="middle" style="font-size:12px;">Use-case numbers mark defects only; they are not part of UML.</text></svg><figcaption>A flawed Pulse Fitness use-case diagram. The numbers mark the planted defects; they are not part of UML.</figcaption></figure>
+<p>Run the review checklist in order: actors, boundary, then each dashed arrow, asking which way it points and whether the base can finish without the target.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>What the diagram shows</th>
+<th>The defect</th>
+<th>Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>An actor named Maria</td>
+<td>An actor is a role, not an individual. Maria plays the role Member, and a role can be played by many people.</td>
+<td>Rename the actor Member.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The Payment Gateway drawn inside the boundary</td>
+<td>Actors are outside the system. The case packet says PBMS integrates with the gateway and does not replace it.</td>
+<td>Move the gateway outside the boundary, on the supporting-actor side.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>An include arrow from Verify Active Membership to Book a Class</td>
+<td>The arrow is reversed. The base reaches out to what it always needs, so include runs from the base to the included use case.</td>
+<td>Draw the include from Book a Class to Verify Active Membership.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Book a Class includes Join Waitlist</td>
+<td>Include means mandatory, and most bookings never join a waitlist. This is optional and conditional behavior.</td>
+<td>Make Join Waitlist extend Book a Class at the extension point "class is full", with the arrow from Join Waitlist to Book a Class.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Check In at Front Desk extends Book a Class</td>
+<td>Extend is not a way to say "happens afterward". Check-in is a separate goal, usually days later, for a different actor.</td>
+<td>Delete the arrow. The link between booking and check-in is the Booking's life cycle, shown on a state machine.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two tests settle almost every include or extend question. The first asks whether the base use case can reach its goal without the second one. If it cannot, and the behavior is shared, it is an include. If it can, and the behavior runs only when a condition holds, it is an extend. The second asks which way the arrow points: include points from the base to the included use case, and extend points from the extension to the base. Because the directions are opposite on purpose, a reversed arrow says the opposite thing, which is why defect 3 is a real error and not a typo.</p>
+<p>Finally, ask whether each use case is a goal an actor cares about. "Click the Book button" is a step, not a use case, and "Choose a tier" is a step inside Purchase Membership. After repair the diagram makes four claims you can read aloud: a Member books a class, booking always verifies membership, a full class optionally leads to the waitlist, and the gateway is an outside actor that helps only when money moves.</p></section>
+<section class="lsec" id="worked-problem-reading-and-fixing-a-class-diagram"><h2>Worked problem: reading and fixing a class diagram</h2><h3 id="the-reading-routine">The reading routine</h3>
+<p>A class diagram carries more claims per square inch than any other diagram, so use a fixed routine. First, read every multiplicity aloud in both directions. The number beside a class counts the objects of that class for one object at the other end. Second, check each symbol: the diamond goes at the whole's end, filled for composition and hollow for aggregation, and the generalization triangle goes at the superclass end. Third, apply the lifetime test to any diamond: does the part have a life of its own, can it be moved or shared, and should it be deleted with the whole? Fourth, look for attributes that are really classes and for stored values that can be computed.</p>
+<h3 id="problem-5-five-planted-defects-in-a-class-diagram">Problem 5: five planted defects in a class diagram</h3>
+<p>This fragment of the Pulse model has five planted defects. Find them.</p>
+<figure class="diagram" id="fig-w09a-flawed-class"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" role="img" aria-label="A class diagram with six classes and five numbered defects. Member and Booking are joined with zero or more at the Member end and one at the Booking end. Studio and Equipment are joined by composition with a filled diamond at Studio. MaintenanceRecord is joined to Equipment by a generalization triangle at Equipment. ClassSession lists an instructor attribute of type String and a stored bookedCount attribute."><title>A flawed Pulse Fitness class diagram</title><desc>A class diagram with five planted defects, each marked with a number. Member and Booking are joined with the multiplicities reversed: zero or more at the Member end and one at the Booking end (defect 1). Studio and Equipment are joined by composition, a filled diamond at Studio (defect 2). MaintenanceRecord is joined to Equipment by a generalization triangle at Equipment (defect 3). ClassSession stores instructor as a String attribute (defect 4) and stores bookedCount as an ordinary attribute (defect 5). Booking and ClassSession are joined by a correct association, zero or more Bookings to one ClassSession.</desc><defs><marker id="w09a-flawed-class-m-diamondfill" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 6L10 1L19 6L10 11Z"/></marker><marker id="w09a-flawed-class-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><rect class="dg-box" x="8" y="24" width="168" height="84"/><line class="dg-line" x1="8" y1="54" x2="176" y2="54"/><line class="dg-line" x1="8" y1="81" x2="176" y2="81"/><text class="dg-text" x="92.0" y="44" text-anchor="middle" style="font-weight:700;">Member</text><text class="dg-mono" x="16" y="71" text-anchor="start">- name : String</text><text class="dg-mono" x="16" y="98" text-anchor="start">+ purchaseMembership()</text><rect class="dg-box" x="240" y="24" width="165" height="84"/><line class="dg-line" x1="240" y1="54" x2="405" y2="54"/><line class="dg-line" x1="240" y1="81" x2="405" y2="81"/><text class="dg-text" x="322.5" y="44" text-anchor="middle" style="font-weight:700;">Booking</text><text class="dg-mono" x="248" y="71" text-anchor="start">- status : String</text><text class="dg-mono" x="248" y="98" text-anchor="start">+ confirm() : void</text><rect class="dg-box" x="525" y="24" width="210" height="135"/><line class="dg-line" x1="525" y1="54" x2="735" y2="54"/><line class="dg-line" x1="525" y1="132" x2="735" y2="132"/><text class="dg-text" x="630.0" y="44" text-anchor="middle" style="font-weight:700;">ClassSession</text><text class="dg-mono" x="533" y="71" text-anchor="start">- startTime : DateTime</text><text class="dg-mono" x="533" y="88" text-anchor="start">- capacity : Integer</text><text class="dg-mono" x="533" y="105" text-anchor="start">- instructor : String</text><text class="dg-mono" x="533" y="122" text-anchor="start">- bookedCount : Integer</text><text class="dg-mono" x="533" y="149" text-anchor="start">+ checkCapacity() : Boolean</text><rect class="dg-box" x="8" y="250" width="140" height="84"/><line class="dg-line" x1="8" y1="280" x2="148" y2="280"/><line class="dg-line" x1="8" y1="307" x2="148" y2="307"/><text class="dg-text" x="78.0" y="270" text-anchor="middle" style="font-weight:700;">Studio</text><text class="dg-mono" x="16" y="297" text-anchor="start">- name : String</text><text class="dg-mono" x="16" y="324" text-anchor="start">+ addEquipment()</text><rect class="dg-box" x="240" y="250" width="195" height="84"/><line class="dg-line" x1="240" y1="280" x2="435" y2="280"/><line class="dg-line" x1="240" y1="307" x2="435" y2="307"/><text class="dg-text" x="337.5" y="270" text-anchor="middle" style="font-weight:700;">Equipment</text><text class="dg-mono" x="248" y="297" text-anchor="start">- status : String</text><text class="dg-mono" x="248" y="324" text-anchor="start">+ markNeedsMaintenance()</text><rect class="dg-box" x="525" y="250" width="210" height="101"/><line class="dg-line" x1="525" y1="280" x2="735" y2="280"/><line class="dg-line" x1="525" y1="324" x2="735" y2="324"/><text class="dg-text" x="630.0" y="270" text-anchor="middle" style="font-weight:700;">MaintenanceRecord</text><text class="dg-mono" x="533" y="297" text-anchor="start">- reportedAt : DateTime</text><text class="dg-mono" x="533" y="314" text-anchor="start">- resolvedAt : DateTime</text><path class="dg-line" d="M176.0 66.0 L240.0 66.0"/><text class="dg-muted" x="192.0" y="81.0" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-muted" x="224.0" y="59.0" text-anchor="middle" style="font-size:12px;">1</text><path class="dg-line" d="M405.0 72.8 L525.0 82.8"/><text class="dg-muted" x="420.03619257046535" y="89.12612511058175" text-anchor="middle" style="font-size:12px;">0..*</text><text class="dg-muted" x="509.96380742953465" y="74.50802123088167" text-anchor="middle" style="font-size:12px;">1</text><path class="dg-line" d="M148.0 292.0 L240.0 292.0" marker-start="url(#w09a-flawed-class-m-diamondfill)"/><text class="dg-muted" x="172" y="310" text-anchor="start" style="font-size:12px;">1</text><text class="dg-muted" x="234" y="310" text-anchor="end" style="font-size:12px;">0..*</text><path class="dg-line" d="M525.0 297.4 L435.0 294.8" marker-end="url(#w09a-flawed-class-m-tri)"/><circle class="dg-bad" cx="208" cy="36" r="11"/><text class="dg-text" x="208" y="41" text-anchor="middle" style="font-size:13px;font-weight:700;">1</text><circle class="dg-bad" cx="194" cy="262" r="11"/><text class="dg-text" x="194" y="267" text-anchor="middle" style="font-size:13px;font-weight:700;">2</text><circle class="dg-bad" cx="480" cy="262" r="11"/><text class="dg-text" x="480" y="267" text-anchor="middle" style="font-size:13px;font-weight:700;">3</text><circle class="dg-bad" cx="749" cy="100" r="11"/><text class="dg-text" x="749" y="105" text-anchor="middle" style="font-size:13px;font-weight:700;">4</text><circle class="dg-bad" cx="749" cy="121" r="11"/><text class="dg-text" x="749" y="126" text-anchor="middle" style="font-size:13px;font-weight:700;">5</text><text class="dg-muted" x="380" y="420" text-anchor="middle" style="font-size:12px;">Five defects are planted. Say what each diagram claims, then say what the business really means.</text><text class="dg-muted" x="380" y="440" text-anchor="middle" style="font-size:12px;">Equipment can be moved between studios or sold. Records are kept as an audit trail.</text></svg><figcaption>A flawed Pulse Fitness class diagram. Equipment can be moved between studios or sold, and maintenance records are kept as an audit trail.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>What the diagram says</th>
+<th>The defect and the repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Zero or more at the Member end, one at the Booking end</td>
+<td>Reading aloud: a booking belongs to many members, and a member has exactly one booking. That is backwards. The numbers belong the other way: 1 beside Member and 0..* beside Booking.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A filled diamond at Studio on the line to Equipment</td>
+<td>Composition claims that a piece of equipment belongs to one studio and is deleted with it. Under the stated assumption that equipment can be moved or sold, the part has a life of its own, so use aggregation: a hollow diamond at Studio, with 1 at the Studio end and 0..* at the Equipment end.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A generalization triangle between MaintenanceRecord and Equipment</td>
+<td>The is-a sentence fails in both directions: a record is not a kind of equipment, and equipment is not a kind of record. The real relationship is has-a. Use a plain association, 1 beside Equipment and 0..* beside MaintenanceRecord.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>instructor : String</code> on ClassSession</td>
+<td>An instructor has attributes and relationships of its own and teaches many sessions, so it is a class. Add Instructor and an association, 1 Instructor to 0..* ClassSession.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>bookedCount : Integer</code> stored on ClassSession</td>
+<td>The value can be computed from the session's Confirmed bookings, and a stored copy drifts out of date whenever a cancellation or promotion forgets to update it. Delete it, or mark it as derived with a leading slash.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Booking to ClassSession line is the one correct association: zero or more bookings for one session, and exactly one session for each booking. Note also what is not a defect: the Equipment to MaintenanceRecord association could be drawn as composition with a stated reason, but because Pulse keeps repair history after a machine is retired, "deleted with the whole" is false, and the plain association is the better reading.</p>
+<h3 id="two-more-decisions-to-practice">Two more decisions to practice</h3>
+<p><em>Generalization or attribute?</em> Suppose a teammate proposes BasicMembership, PremiumMembership and EliteMembership as three subclasses of Membership. Apply the tests. Are they truly different kinds, with attributes and operations the others lack? If they differ only in a tier name and a price, a <code>tier</code> attribute does the same job with less machinery, and the rules that depend on tier, such as priority on the waitlist, can read the attribute. Compare Instructor and PersonalTrainer under StaffMember: each adds attributes and operations the other lacks (certifications and <code>teachClass()</code> against an hourly rate and <code>bookSession()</code>), and both really are staff members, so that hierarchy earns its triangle. A hierarchy is justified by real differences and substitutability, not by similar names.</p>
+<p><em>State the reason.</em> Whenever you draw a diamond, write one sentence naming the whole and what happens to the parts if the whole disappears. A diamond with no reason loses credit even when the symbol is defensible. And whenever many-to-many appears, ask whether the link needs a home for its own facts: Booking sits between Member and ClassSession, and PersonalTrainingSession between Member and PersonalTrainer, for that reason.</p></section>
+<section class="lsec" id="which-diagram-and-tracing-a-state-machine"><h2>Which diagram, and tracing a state machine</h2><h3 id="the-question-picks-the-diagram">The question picks the diagram</h3>
+<p>The most reliable way through the three behavior diagrams is to ignore the topic and read the question. If a question asks what can happen and in what order, which steps can run in parallel, or where the hand-offs between people fall, it asks for an activity diagram. If it asks which object sends which message to which other object in one scenario, it asks for a sequence diagram. If it asks which states one object can be in and which events move it, it asks for a state machine. Structure questions go to the class diagram when they are about what is kept and how many, and to the package diagram when they are about which group of classes depends on which. What the system offers each role goes on a use-case diagram, and where software runs on hardware goes on a deployment diagram, which the course only previews.</p>
+<figure class="diagram" id="fig-w09a-which-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 462" role="img" aria-label="A table of seven UML diagrams, each paired with the question it answers and a Pulse Fitness example, with behavior diagrams shaded"><title>Which diagram answers which question</title><desc>A table of seven UML diagrams, each paired with the question it answers and a Pulse Fitness example. Use case: what does the system do and for whom. Class: what does the business keep and how many of each. Activity: the flow of work with branches, parallel steps and hand-offs. Sequence: which objects send which messages in what order. State machine: which states one object can be in and what moves it. Package: how classes are grouped and which group depends on which. Deployment: which software runs on which hardware.</desc><rect class="dg-accent" x="10" y="8" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="30" text-anchor="middle" style="font-size:14px;font-weight:700;">Use case</text><text class="dg-muted" x="94" y="49" text-anchor="middle" style="font-size:12px;">behavior, black box</text><text class="dg-text" x="194" y="30" text-anchor="start" style="font-size:13px;">What does the system do, and for whom?</text><text class="dg-muted" x="194" y="49" text-anchor="start" style="font-size:12px;">Pulse: a member books a class; an associate checks a member in.</text><rect class="dg-box" x="10" y="68" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="90" text-anchor="middle" style="font-size:14px;font-weight:700;">Class</text><text class="dg-muted" x="94" y="109" text-anchor="middle" style="font-size:12px;">structure</text><text class="dg-text" x="194" y="90" text-anchor="start" style="font-size:13px;">What does the business keep, and how many of each?</text><text class="dg-muted" x="194" y="109" text-anchor="start" style="font-size:12px;">Pulse: one Member has zero or more Bookings.</text><rect class="dg-accent" x="10" y="128" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="150" text-anchor="middle" style="font-size:14px;font-weight:700;">Activity</text><text class="dg-muted" x="94" y="169" text-anchor="middle" style="font-size:12px;">behavior</text><text class="dg-text" x="194" y="150" text-anchor="start" style="font-size:13px;">What is the flow of work: branches, parallel steps, hand-offs?</text><text class="dg-muted" x="194" y="169" text-anchor="start" style="font-size:12px;">Pulse: verify, check capacity, then confirm or waitlist.</text><rect class="dg-accent" x="10" y="188" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="210" text-anchor="middle" style="font-size:14px;font-weight:700;">Sequence</text><text class="dg-muted" x="94" y="229" text-anchor="middle" style="font-size:12px;">behavior</text><text class="dg-text" x="194" y="210" text-anchor="start" style="font-size:13px;">Which objects send which messages, in what order?</text><text class="dg-muted" x="194" y="229" text-anchor="start" style="font-size:12px;">Pulse: BookingService asks ClassSession to check capacity.</text><rect class="dg-accent" x="10" y="248" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="270" text-anchor="middle" style="font-size:14px;font-weight:700;">State machine</text><text class="dg-muted" x="94" y="289" text-anchor="middle" style="font-size:12px;">behavior</text><text class="dg-text" x="194" y="270" text-anchor="start" style="font-size:13px;">Which states can one object be in, and what moves it?</text><text class="dg-muted" x="194" y="289" text-anchor="start" style="font-size:12px;">Pulse: a Booking goes from Requested to Confirmed or Waitlisted.</text><rect class="dg-box" x="10" y="308" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="330" text-anchor="middle" style="font-size:14px;font-weight:700;">Package</text><text class="dg-muted" x="94" y="349" text-anchor="middle" style="font-size:12px;">structure</text><text class="dg-text" x="194" y="330" text-anchor="start" style="font-size:13px;">How are classes grouped, and which group depends on which?</text><text class="dg-muted" x="194" y="349" text-anchor="start" style="font-size:12px;">Pulse: screens, storage and gateways depend on the problem domain.</text><rect class="dg-box" x="10" y="368" width="168" height="52" rx="6"/><text class="dg-text" x="94" y="390" text-anchor="middle" style="font-size:14px;font-weight:700;">Deployment</text><text class="dg-muted" x="94" y="409" text-anchor="middle" style="font-size:12px;">structure</text><text class="dg-text" x="194" y="390" text-anchor="start" style="font-size:13px;">Which software runs on which hardware, over what links?</text><text class="dg-muted" x="194" y="409" text-anchor="start" style="font-size:12px;">Pulse: front-desk tablet, application server and database server.</text><text class="dg-muted" x="380" y="452" text-anchor="middle" style="font-size:12px;">Shaded rows are behavior diagrams. The question being asked chooses the diagram, not the topic.</text></svg><figcaption>Seven diagrams and the question each answers. The shaded rows are behavior diagrams.</figcaption></figure>
+<p>Use the widget to test yourself. It shows a Pulse Fitness question, asks for the diagram, and explains why the tempting wrong answer fails.</p>
+<figure class="widget" id="widget-which-diagram" data-widget="which-diagram"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Read a Pulse Fitness question, choose the UML diagram that answers it, and read the reasoning for the right answer and for the tempting wrong one. A score and a list of your mix-ups appear at the end.</figcaption></figure>
+<p>Two activity-diagram traps are worth a sentence each, because they are classic. A join placed where two decision branches come together waits for a token on both branches, only one of which ever arrives, so the process hangs. A merge placed where two forked flows come together lets the first token through and then the second, so every action after it runs twice. Decision and merge never wait; fork starts everything; join waits for everything. In a sequence diagram, every message is a claim that the receiving object's class has that operation, which is how a sequence diagram tests the class model.</p>
+<h3 id="problem-6-tracing-events-through-the-booking-machine">Problem 6: tracing events through the Booking machine</h3>
+<p>The canonical Booking machine has seven states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow. Memorize it as a table of eight transitions, because every trace is a walk over that table.</p>
+<figure class="diagram" id="fig-w09a-booking-trace"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="The Booking state machine with one trace highlighted in four numbered steps from Requested to Waitlisted, to Confirmed, to CheckedIn and to Completed, plus a note box listing events that are discarded"><title>Tracing one Booking through the state machine</title><desc>The canonical Pulse Fitness Booking state machine with one trace highlighted by heavy lines and numbered steps. Step 1: capacityChecked with class full moves Requested to Waitlisted. Step 2: spotOpened with next in line moves Waitlisted to Confirmed. Step 3: checkIn on class day moves Confirmed to CheckedIn. Step 4: classEnds moves CheckedIn to Completed. A note lists events that have no enabled transition in a state and are therefore discarded, such as memberCancels while CheckedIn and checkIn while Waitlisted.</desc><defs><marker id="w09a-booking-trace-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><circle class="dg-filled" cx="24" cy="103" r="8"/><rect class="dg-box" x="70" y="76" width="112" height="54" rx="16"/><text class="dg-text" x="126.0" y="108.0" text-anchor="middle" style="font-weight:600;">Requested</text><rect class="dg-box" x="300" y="76" width="112" height="54" rx="16"/><text class="dg-text" x="356.0" y="108.0" text-anchor="middle" style="font-weight:600;">Confirmed</text><rect class="dg-box" x="600" y="76" width="112" height="54" rx="16"/><text class="dg-text" x="656.0" y="108.0" text-anchor="middle" style="font-weight:600;">CheckedIn</text><rect class="dg-box" x="70" y="236" width="112" height="54" rx="16"/><text class="dg-text" x="126.0" y="268.0" text-anchor="middle" style="font-weight:600;">Waitlisted</text><rect class="dg-box" x="210" y="386" width="112" height="54" rx="16"/><text class="dg-text" x="266.0" y="418.0" text-anchor="middle" style="font-weight:600;">Cancelled</text><circle class="dg-box" cx="308" cy="400" r="6.5"/><circle class="dg-filled" cx="308" cy="400" r="3"/><rect class="dg-box" x="436" y="386" width="112" height="54" rx="16"/><text class="dg-text" x="492.0" y="418.0" text-anchor="middle" style="font-weight:600;">NoShow</text><circle class="dg-box" cx="534" cy="400" r="6.5"/><circle class="dg-filled" cx="534" cy="400" r="3"/><rect class="dg-box" x="600" y="236" width="112" height="54" rx="16"/><text class="dg-text" x="656.0" y="268.0" text-anchor="middle" style="font-weight:600;">Completed</text><circle class="dg-box" cx="698" cy="250" r="6.5"/><circle class="dg-filled" cx="698" cy="250" r="3"/><path class="dg-line" d="M32 103 L70 103" marker-end="url(#w09a-booking-trace-m-open)"/><path class="dg-line" d="M182 103 L300 103" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="241" y="74" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">capacityChecked</text><text class="dg-text" x="241" y="88" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[seats available]</text><path class="dg-line dg-hl" d="M126 130 L126 236" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="118" y="176" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">capacityChecked</text><text class="dg-text" x="118" y="190" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[class full]</text><path class="dg-line dg-hl" d="M172 236 L318 130" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="225" y="183" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">spotOpened</text><text class="dg-text" x="225" y="197" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[next in line]</text><path class="dg-line" d="M126 290 L126 413 L210 413" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="118" y="350" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">memberCancels</text><path class="dg-line" d="M346 130 L284 386" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="305" y="300" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">memberCancels</text><text class="dg-text" x="305" y="314" text-anchor="end" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[before class start]</text><path class="dg-line" d="M392 130 L392 413 L436 413" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="402" y="250" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">classEnds</text><text class="dg-text" x="402" y="264" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[never checked in]</text><path class="dg-line dg-hl" d="M412 103 L600 103" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="506" y="54" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">checkIn</text><text class="dg-text" x="506" y="68" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">[on class day,</text><text class="dg-text" x="506" y="82" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">before class end]</text><path class="dg-line dg-hl" d="M656 130 L656 236" marker-end="url(#w09a-booking-trace-m-open)"/><text class="dg-text" x="664" y="186" text-anchor="start" style="font-size:12px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">classEnds</text><circle class="dg-accent" cx="150" cy="168" r="10"/><text class="dg-text" x="150" y="172" text-anchor="middle" style="font-size:12px;font-weight:700;">1</text><circle class="dg-accent" cx="266" cy="168" r="10"/><text class="dg-text" x="266" y="172" text-anchor="middle" style="font-size:12px;font-weight:700;">2</text><circle class="dg-accent" cx="506" cy="120" r="10"/><text class="dg-text" x="506" y="124" text-anchor="middle" style="font-size:12px;font-weight:700;">3</text><circle class="dg-accent" cx="636" cy="183" r="10"/><text class="dg-text" x="636" y="187" text-anchor="middle" style="font-size:12px;font-weight:700;">4</text><rect class="dg-note" x="580" y="316" width="170" height="140" rx="6"/><text class="dg-text" x="665" y="336" text-anchor="middle" style="font-size:12px;font-weight:700;">Discarded, no move</text><text class="dg-text" x="590" y="356" text-anchor="start" style="font-size:12px;">checkIn while Waitlisted</text><text class="dg-text" x="590" y="372" text-anchor="start" style="font-size:12px;">memberCancels while</text><text class="dg-text" x="590" y="388" text-anchor="start" style="font-size:12px;">CheckedIn</text><text class="dg-text" x="590" y="404" text-anchor="start" style="font-size:12px;">spotOpened while</text><text class="dg-text" x="590" y="420" text-anchor="start" style="font-size:12px;">Confirmed</text><text class="dg-text" x="590" y="436" text-anchor="start" style="font-size:12px;">memberCancels after</text><text class="dg-text" x="590" y="452" text-anchor="start" style="font-size:12px;">class start (guard false)</text><text class="dg-muted" x="30" y="478" text-anchor="start" style="font-size:12px;">Heavy line: the trace of a booking that starts on a full class. Numbers give the order of the four moves.</text></svg><figcaption>Tracing a booking that starts on a full class. A heavy line marks each move, and the note lists events that find no enabled transition.</figcaption></figure>
+<p>Trace this story. A member books a class that is full. Later a spot opens, the member checks in on class day, and the class ends.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>State before</th>
+<th>Event [guard]</th>
+<th>Guard value</th>
+<th>State after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Requested</td>
+<td>capacityChecked [class full]</td>
+<td>True (the other guard, seats available, is false)</td>
+<td>Waitlisted</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Waitlisted</td>
+<td>spotOpened [next in line]</td>
+<td>True for this booking</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Confirmed</td>
+<td>checkIn [on class day, before class end]</td>
+<td>True</td>
+<td>CheckedIn</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CheckedIn</td>
+<td>classEnds</td>
+<td>No guard</td>
+<td>Completed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now the harder skill, which is saying what does not happen. An event that finds no enabled transition in the current state is discarded, and the state does not change. So <code>memberCancels</code> while CheckedIn is discarded, because the only memberCancels transitions leave Waitlisted and Confirmed. <code>checkIn</code> while Waitlisted is discarded. <code>spotOpened</code> reaching a Confirmed booking is discarded. And <code>memberCancels</code> on a Confirmed booking after the class has started has a guard that is false, so it is discarded too. If that booking then sees <code>classEnds</code> and was never checked in, it moves to NoShow. Completed, Cancelled and NoShow have no way out, so once there, every event is discarded.</p>
+<p>Deferral is the other fate. In the Membership machine, a Frozen membership lists defer for changeTier. A tier-change request that arrives while Frozen is not discarded: it waits in the event pool and is handled once the membership reaches a state that can handle it, for example Active after unfreeze. If the membership is cancelled first, the deferred request is discarded. Deferral parks an event; it never triggers anything by itself.</p>
+<h3 id="spotting-overlapping-guards">Spotting overlapping guards</h3>
+<p>When two transitions leave one state on the same event, their guards must be mutually exclusive. The canonical machine passes: from Requested, <code>capacityChecked</code> has [seats available] and [class full], which cannot both be true. Now study a hypothetical change. A team adds a late-cancellation rule (the two-hour threshold is an illustrative number, not Pulse policy) and draws two transitions from Confirmed on <code>memberCancels</code>: one to Cancelled with the guard [two hours or more before start], and one to a new state, LateCancelled, with the guard [two hours or less before start]. At exactly two hours both guards are true, so the machine does not say which transition fires, and two teams will build two behaviors. The repair is to make the boundary belong to one side: [more than two hours before start] and [two hours or less before start]. The same defect hides in softer wording, such as a guard [class is popular] beside [seats available], which a popular class with seats left satisfies. A good review habit is to test each guard pair at the boundary value. Guards need to be exclusive, not complete: if no guard is true, the event is simply discarded, which may be deliberate.</p>
+<p>One last connection ties this back to use cases. A flow in a use-case description becomes a transition only if it leaves an existing object in a different state. A refusal, such as booking declined because the membership is not active, creates no Booking, so no transition results, and it still belongs in the use-case text.</p></section>
+<section class="lsec" id="design-layers-instability-and-the-strategy-matrix"><h2>Design: layers, instability and the strategy matrix</h2><h3 id="layers-coupling-and-cohesion-in-brief">Layers, coupling and cohesion in brief</h3>
+<p>Week 8 turned the analysis models into a design. Design begins by verifying that the models agree (fidelity) and that behavior and structure match message by message (balancing). The architecture is then drawn in layers: foundation, problem domain, data management, human-computer interaction (HCI) and physical architecture. On a package diagram a dashed arrow from A to B means A depends on B, and the rule to remember is that the screens, the storage and the gateways depend on the problem domain, never the reverse, so a new screen or database leaves the booking rules alone. An arrow that points out of the problem domain toward a screen is the architecture upside down.</p>
+<p>Coupling is how strongly modules depend on each other, and the goal is low coupling; cohesion is how closely the parts of one module belong together, and the goal is high cohesion. Merging everything into one class drives coupling to zero and ruins cohesion, so neither is a goal alone. Connascence compares dependencies: two components are connascent if a change to one requires a change to the other to keep the system correct, described by strength, locality and degree. The rule of thumb is that stronger forms across larger distances are worse, and the fix is usually to turn a strong form into a weaker one, such as replacing the status code 3 with a named value Waitlisted.</p>
+<h3 id="problem-7-compute-instability">Problem 7: compute instability</h3>
+<p>Seven modules and the dependencies among them are drawn below. Each arrow runs from a module to the module it depends on. Compute Ce, Ca and I for every module, then find any arrow that points toward a less stable module.</p>
+<figure class="diagram" id="fig-w09a-instability-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="A dependency graph of seven Pulse Fitness modules with Ce, Ca and instability printed in each box. DashboardUI and FrontDeskApp have instability 1.00, ReportingService 0.67, WaitlistService 0.50, ScheduleService 0.40, and BookingStore and NotifyGateway 0.00. A warning badge marks the arrow from ScheduleService to WaitlistService."><title>Instability of seven Pulse Fitness modules</title><desc>A dependency graph of seven modules with Ce, Ca and instability values. DashboardUI and FrontDeskApp have Ce 2, Ca 0 and I 1.00. ReportingService has Ce 2, Ca 1 and I 0.67. ScheduleService has Ce 2, Ca 3 and I 0.40. WaitlistService has Ce 2, Ca 2 and I 0.50. BookingStore and NotifyGateway have Ce 0 and I 0.00, with Ca 3 and Ca 1. Dashed arrows run from a module to the module it depends on. One arrow, from ScheduleService to WaitlistService, points from a more stable module to a less stable one and is marked with a warning badge.</desc><defs><marker id="w09a-instability-graph-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="40" y="14" width="170" height="54" rx="6"/><text class="dg-text" x="125.0" y="36" text-anchor="middle" style="font-size:13px;font-weight:700;">DashboardUI</text><text class="dg-mono" x="125.0" y="56" text-anchor="middle" style="font-size:12px;">Ce 2  Ca 0  I 1.00</text><rect class="dg-box" x="540" y="14" width="170" height="54" rx="6"/><text class="dg-text" x="625.0" y="36" text-anchor="middle" style="font-size:13px;font-weight:700;">FrontDeskApp</text><text class="dg-mono" x="625.0" y="56" text-anchor="middle" style="font-size:12px;">Ce 2  Ca 0  I 1.00</text><rect class="dg-box" x="10" y="150" width="170" height="54" rx="6"/><text class="dg-text" x="95.0" y="172" text-anchor="middle" style="font-size:13px;font-weight:700;">ReportingService</text><text class="dg-mono" x="95.0" y="192" text-anchor="middle" style="font-size:12px;">Ce 2  Ca 1  I 0.67</text><rect class="dg-accent" x="295" y="150" width="170" height="54" rx="6"/><text class="dg-text" x="380.0" y="172" text-anchor="middle" style="font-size:13px;font-weight:700;">ScheduleService</text><text class="dg-mono" x="380.0" y="192" text-anchor="middle" style="font-size:12px;">Ce 2  Ca 3  I 0.40</text><rect class="dg-accent" x="580" y="150" width="170" height="54" rx="6"/><text class="dg-text" x="665.0" y="172" text-anchor="middle" style="font-size:13px;font-weight:700;">WaitlistService</text><text class="dg-mono" x="665.0" y="192" text-anchor="middle" style="font-size:12px;">Ce 2  Ca 2  I 0.50</text><rect class="dg-box" x="170" y="300" width="170" height="54" rx="6"/><text class="dg-text" x="255.0" y="322" text-anchor="middle" style="font-size:13px;font-weight:700;">BookingStore</text><text class="dg-mono" x="255.0" y="342" text-anchor="middle" style="font-size:12px;">Ce 0  Ca 3  I 0.00</text><rect class="dg-box" x="540" y="300" width="170" height="54" rx="6"/><text class="dg-text" x="625.0" y="322" text-anchor="middle" style="font-size:13px;font-weight:700;">NotifyGateway</text><text class="dg-mono" x="625.0" y="342" text-anchor="middle" style="font-size:12px;">Ce 0  Ca 1  I 0.00</text><path class="dg-dash" d="M119.0 68.0 L101.0 150.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M175.6 68.0 L329.4 150.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M576.4 68.0 L428.6 150.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M632.9 68.0 L657.1 150.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M180.0 177.0 L295.0 177.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M465.0 177.0 L580.0 177.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M123.8 204.0 L226.2 300.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M357.5 204.0 L277.5 300.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M591.2 204.0 L328.8 300.0" marker-end="url(#w09a-instability-graph-m-open)"/><path class="dg-dash" d="M657.8 204.0 L632.2 300.0" marker-end="url(#w09a-instability-graph-m-open)"/><circle class="dg-warn" cx="498" cy="168" r="11"/><text class="dg-text" x="498" y="173" text-anchor="middle" style="font-size:14px;font-weight:700;">!</text><text class="dg-muted" x="380" y="395" text-anchor="middle" style="font-size:12px;">Arrows run from a module to the module it depends on. Ce counts outgoing arrows, Ca counts incoming.</text><text class="dg-muted" x="380" y="415" text-anchor="middle" style="font-size:12px;">Warning badge: ScheduleService (0.40) depends on WaitlistService (0.50), a slightly less stable module.</text></svg><figcaption>Instability of seven modules. Dashed arrows run from a module to the module it depends on.</figcaption></figure>
+<p>Count outgoing arrows for Ce and incoming arrows for Ca, then apply I = Ce / (Ca + Ce).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Depends on</th>
+<th>Depended on by</th>
+<th style="text-align: right;">Ce</th>
+<th style="text-align: right;">Ca</th>
+<th style="text-align: right;">I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DashboardUI</td>
+<td>ReportingService, ScheduleService</td>
+<td>none</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>FrontDeskApp</td>
+<td>ScheduleService, WaitlistService</td>
+<td>none</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>ReportingService</td>
+<td>ScheduleService, BookingStore</td>
+<td>DashboardUI</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td>ScheduleService</td>
+<td>WaitlistService, BookingStore</td>
+<td>DashboardUI, FrontDeskApp, ReportingService</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td>WaitlistService</td>
+<td>BookingStore, NotifyGateway</td>
+<td>FrontDeskApp, ScheduleService</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr>
+<td>BookingStore</td>
+<td>none</td>
+<td>ReportingService, ScheduleService, WaitlistService</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>NotifyGateway</td>
+<td>none</td>
+<td>WaitlistService</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading the result takes judgment, not just arithmetic. Instability is not a grade: screens at 1.00 are natural, since nothing depends on them and they should be easy to change, and a store at 0.00 is natural as long as what it exposes is steady. The warning sign is a dependency that points from a more stable module toward a less stable one. Here exactly one arrow does so, ScheduleService (0.40) to WaitlistService (0.50), and the gap is small, so call it a mild finding and not a defect. It is still worth a sentence, because the waitlist holds the ordering rules that the Elite priority will change, so it is likely to move more often. A reasonable mitigation is for ScheduleService to reach it only through a narrow, stable interface. Remember too that when Ce and Ca are both zero the ratio is undefined, and that instability counts modules, not the strength of each link, so read it together with connascence.</p>
+<h3 id="problem-8-a-weighted-matrix-where-a-constraint-overrides-the-score">Problem 8: a weighted matrix where a constraint overrides the score</h3>
+<p>Pulse is choosing how to get the front-desk check-in console. The case packet warns that studio Wi-Fi was not built for a business-critical system, so, as an exercise rule, the console must keep checking members in for at least 30 minutes with no network. The options are to build it in-house, buy a cloud-only product or outsource it. Weights and scores below are illustrative, from 1 (poor) to 5 (strong), and a high cost score means cheap and a high risk score means safe.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Weight</th>
+<th style="text-align: right;">Build</th>
+<th style="text-align: right;">Buy (cloud-only)</th>
+<th style="text-align: right;">Outsource</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit to requirements</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Time to value</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Total cost (high is cheap)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Delivery risk (high is safe)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Weighted sum</strong></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td><strong>Weighted score (out of 5)</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>3.47</strong></td>
+<td style="text-align: right;"><strong>4.47</strong></td>
+<td style="text-align: right;"><strong>3.07</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>On the matrix alone the cloud-only product wins by a mile. Now apply the hard constraint as a screen. A cloud-only product cannot check anyone in without a network, so it fails the offline rule and is removed before scoring. The survivors are Build at 3.47 and Outsource at 3.07, and Build is the recommendation, with the matrix doing its honest job of ranking what remains.</p>
+<p>Why not simply add "offline operation" as a fifth criterion? Try it with weight 3, scoring Build 5, Buy 1 and Outsource 3. With the new row the total weight is 18, so Build rises to 67 over 18, which is 3.72, and Buy rises to 70 over 18, which is 3.89, so Buy still wins. A weighted sum is compensatory: the cloud-only product's strong scores on time and cost buy back its failure on the one thing that cannot be traded. That is the lesson. Hard constraints are pass or fail, so they are tested first, and only then do the weights rank what is left. A complete answer also adds a sensitivity remark: raise the weight on time to 6 and Build falls to 3.22 against 3.06 for Outsource, so the ranking of the survivors holds, but you should say how far scores can move before it flips. If every option fails a screen, the analyst does not pick the least bad failure. The analyst returns to the sponsor and asks which constraint can change.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>This Pulse Fitness example traces one change request through the first half of the course. The best proof that the first half of the course hangs together is to push a single change through every stage. The sponsor, Renee Okafor, asks that when a spot opens in a full class, Elite members on the waitlist be promoted ahead of other tiers. The case packet already lists a priority waitlist among the Elite benefits, so the rule is a refinement of requirement FR-03 in the Assignment 2 key, which says the system promotes the first Waitlisted member and notifies them. Follow the change through the stages, and notice that it touches almost every model while adding no new use case and no new state.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the change touches</th>
+<th>The check to run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Social context</td>
+<td>Elite members gain a faster route to a seat; Premium and Basic members on the same waitlist lose some chances.</td>
+<td>Name the winners and losers, and mitigate the heaviest loss, for example by publishing the rule at sign-up so it is not a surprise.</td>
+</tr>
+<tr>
+<td>Feasibility and methodology</td>
+<td>A small change with low cost and low technical risk, handled inside the adaptive booking workstream.</td>
+<td>The three lenses still apply: the organizational lens matters most, because Premium members vote with their feet.</td>
+</tr>
+<tr>
+<td>Requirement</td>
+<td>FR-03 must say what "first" means: Elite members before others, and within a tier, the earliest to join.</td>
+<td>Singular, verifiable, free of design. Rewrite, keep the identifier and update the traceability matrix.</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Join Waitlist and the promotion steps gain a rule. The diagram is unchanged: Join Waitlist still extends Book a Class at "class is full".</td>
+<td>An extend is not a place for ordering rules. Update the description text, not the include and extend arrows.</td>
+</tr>
+<tr>
+<td>Class model</td>
+<td>Membership already has a tier, and Booking already has a creation time. Together they are enough to compute the order.</td>
+<td>Do not store a "position" attribute: it is derived and would drift. Let an operation compute it.</td>
+</tr>
+<tr>
+<td>Activity and sequence</td>
+<td>The promotion flow gains an action that chooses the next waitlisted booking, and a message from the booking service to the session.</td>
+<td>Balancing: whichever class receives that message must own the operation, so ClassSession gains it in the class model.</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>No new states or transitions. The guard [next in line] on the move from Waitlisted to Confirmed now depends on the ordering rule.</td>
+<td>Guards across bookings stay exclusive: when a spot opens, every waitlisted booking gets the event, but exactly one has a true guard.</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>The ordering rule belongs in the problem domain, not in a screen or a database query. Booking now reads Membership.</td>
+<td>Check dependency direction. Membership already consults bookings when a freeze is requested, so two packages may now depend on each other, a cycle to break with a one-way dependency.</td>
+</tr>
+<tr>
+<td>Design strategy</td>
+<td>If PBMS is a bought platform, it must support tier-based waitlist order.</td>
+<td>Put it in the scripted vendor demonstration, since a hard requirement belongs in a screen, not in a weighted score.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read down the right-hand column and you will see the thread from the concept map in action. One new sentence in a requirement reaches the use-case text, the class model, two behavior diagrams, a state machine guard, the layer assignment and the sourcing decision, and each reach has a specific check. A student who can run those checks on a change request has the skill the midterm is trying to measure, whichever form the question takes.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Reading a diagram's symbols from the wrong end. The include arrow runs from the base, the extend arrow runs from the extension, diamonds sit at the whole's end and triangles at the superclass end, and multiplicity counts the objects next to it for one object at the other end. Read every end aloud before you judge a diagram.</li>
+<li>Answering a "choose and justify" question with a claim and no cost. For a methodology, a feasibility call or a sourcing decision, name the evidence from the scenario, then say what the choice gives up and how you would reduce that loss.</li>
+<li>Letting a score or a payback figure hide its weakness. A weighted sum is compensatory, so a hard constraint must be a pass or fail screen applied first, and a payback number is only as good as the one assumption that drives it, which you should name and stress.</li>
+<li>Choosing a diagram by topic instead of by question, and mishandling events. A question about statuses is a state machine question even when it mentions bookings, and an event with no enabled transition is discarded, which is different from a deferred event waiting in the pool. Guards that can both be true at the boundary make a machine ambiguous.</li>
+<li>Reading instability as a grade or counting it backwards. Ce counts what a module depends on and Ca counts what depends on it. A value of 1.00 is not bad and 0.00 is not good; the warning is a dependency that points toward a less stable module.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">A member's membership must be confirmed as active every time a class is booked, and the same check is needed when a personal training session is scheduled. How should the use-case diagram show this?</p><div class="copts"><button type="button" class="copt" data-i="0">An extend arrow from Book a Class to Verify Active Membership</button><button type="button" class="copt" data-i="1">An include arrow from Book a Class to Verify Active Membership</button><button type="button" class="copt" data-i="2">An include arrow from Verify Active Membership to Book a Class</button></div><p class="cwhy"><b class="cverdict"></b> The check is mandatory and shared, so it is an include, and an include arrow runs from the base use case to the included one. Extend is for optional, conditional behavior such as joining a waitlist.</p></div>
+<div class="check" data-correct="2"><p class="cq">A Pulse module depends on two other modules and six modules depend on it. What is its instability, and what does the value suggest?</p><div class="copts"><button type="button" class="copt" data-i="0">0.75, so it is very easy to change</button><button type="button" class="copt" data-i="1">0.33, so it is moderately unstable</button><button type="button" class="copt" data-i="2">0.25, so it is fairly stable and costly to change</button></div><p class="cwhy"><b class="cverdict"></b> Ce is 2 and Ca is 6, so I is 2 divided by 8, which is 0.25. A low value means many modules depend on it, so a change would be felt widely.</p></div>
+<div class="check" data-correct="0"><p class="cq">Which pair of guards on the same event leaving the same Booking state is safe?</p><div class="copts"><button type="button" class="copt" data-i="0">[more than two hours before start] and [two hours or less before start]</button><button type="button" class="copt" data-i="1">[two hours or more before start] and [two hours or less before start]</button><button type="button" class="copt" data-i="2">[seats available] and [class is popular]</button></div><p class="cwhy"><b class="cverdict"></b> The first pair gives each value a single side, so exactly one guard can be true. The second pair overlaps at exactly two hours, and the third overlaps for a popular class that still has seats.</p></div>
+<div class="check" data-correct="3"><p class="cq">A weighted matrix ranks a cloud-only product first, but the console must keep working for 30 minutes without a network and this product cannot. What is the right step?</p><div class="copts"><button type="button" class="copt" data-i="0">Keep the product and raise the weight of the offline criterion until it loses</button><button type="button" class="copt" data-i="1">Average its score with the offline requirement</button><button type="button" class="copt" data-i="2">Choose it, because its weighted score is the highest</button><button type="button" class="copt" data-i="3">Screen it out as failing a hard constraint, then rank the remaining options</button></div><p class="cwhy"><b class="cverdict"></b> A hard constraint is pass or fail. A weighted sum is compensatory, so a high score elsewhere can hide a failure that cannot be traded off, which is why screens come before scores.</p></div>
+<div class="check" data-correct="1"><p class="cq">A class diagram shows a hollow diamond at the Equipment end of the line to Studio. What does it claim?</p><div class="copts"><button type="button" class="copt" data-i="0">Equipment is a part of a Studio and can be moved to another</button><button type="button" class="copt" data-i="1">Equipment is the whole and a Studio is one of its parts</button><button type="button" class="copt" data-i="2">A Studio is a kind of Equipment</button></div><p class="cwhy"><b class="cverdict"></b> Diamonds sit at the whole's end, so a diamond at Equipment makes Equipment the whole. The intended claim is the opposite: the diamond belongs at the Studio end.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> Pulse Fitness wants a substitute-instructor feature (an illustrative idea, not part of the case packet). When an instructor cannot teach a session, a studio manager raises a substitute request, qualified instructors are offered the session, and one accepts. Your team plays the analysis team and runs a mini-midterm on this feature, using the stages of the concept map. Use the Pulse Fitness case packet for facts, and label every estimate as an assumption.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 5 minutes) Choose a methodology for the feature and justify it with two named factors, the cost you accept and one mitigation. Write one sentence on each feasibility lens.</li>
+<li>(5 to 12 minutes) Sketch a use-case diagram with roles as actors. Include at least one include and one extend, and write the include or extend test that justifies each arrow. Name one candidate use case that is really a step, and reject it.</li>
+<li>(12 to 19 minutes) Draw a class fragment with SubstituteRequest, ClassSession and Instructor. Read each multiplicity aloud in both directions, and justify one aggregation, composition or generalization choice, or justify using a plain association, in one sentence.</li>
+<li>(19 to 26 minutes) Draw a state machine for SubstituteRequest with an initial state and at least one ending state. Make every guard on a shared event exclusive and test it at the boundary. Trace one full life and name one event that is discarded.</li>
+<li>(26 to 30 minutes) Swap pages with another team, run the defect checklist on their model, and write two findings, each naming the diagram, the problem and the repair.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the five parts above and the two review findings you wrote, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Notation is correct (arrow directions, diamond ends, multiplicity read from the far end), guards are exclusive, and the include or extend tests are applied correctly</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Facts come from the case packet, estimates are labeled as assumptions, and the feature connects to existing classes such as ClassSession and Instructor</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Each choice has a stated reason and cost, the trace is easy to follow, and each review finding names a diagram, a problem and a repair</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>The first half of the course is one connected storyline: a technology in its social context, a decision to build and a way to work, an account of the required behavior, models of what it does, what it knows and how it behaves, and the first steps of design. Each stage answers a question and produces an artifact, and traceability links the artifacts in both directions. The worked problems showed the recurring moves. Choose a methodology from named factors and state its cost. Judge feasibility on three lenses and name the assumption that drives payback. Classify requirements by verb and demand numbers from quality words. Repair use-case diagrams by checking actors, boundary and arrow direction, and class diagrams by reading multiplicity both ways and testing every diamond and triangle. Choose a diagram by the question it answers, trace events through the Booking machine, including what is discarded and what is deferred, and keep guards exclusive. In design, read dependency direction, compute instability from Ce and Ca, and apply hard constraints as screens before any weighted score. Study by recall and cold problems, not by rereading.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 9B is the midterm exam session, with no lecture video: its page gives the format, the allowed materials and the link to the exam, so read it before the day. The midterm itself is in Week 9 and covers Weeks 1 to 8. After the exam the course turns to class and method design in Week 10, where the layers from Week 8 are filled in with class specifications, design patterns and contracts. Before then, redo the worked problems on this page with the solutions covered, and use the which-diagram widget until you can explain every answer without hints.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>: the chapters on planning, requirements, use-case, structural and behavioral modeling, and moving to design (layers, coupling, cohesion, connascence, strategies) that this review draws on.</li>
+<li>Pulse Fitness Case Packet v1.0 and the Assignment 2, 3 and 4 solution keys: the facts, requirement identifiers, use cases and the 11-class model used in every problem here.</li>
+<li>Object Management Group, <em>Unified Modeling Language (UML) Specification</em>: notation for use-case, class, activity, sequence, state machine and package diagrams.</li>
+<li>Robert C. Martin's writing on package design: the instability measure I = Ce / (Ca + Ce) and the idea that dependencies should point toward more stable modules.</li>
+<li>Tornatzky and Fleischer (1990), <em>The Processes of Technological Innovation</em>, and the Agile Manifesto: the sources behind the TOE framework and the adaptive methodologies reviewed in the first stages of the map.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-09-a-script.html">Script and scenes</a><a href="week-09-a-transcript.html">Transcript</a><a href="week-09-a-outline.html">Slides outline</a><a href="scripts/week-09-a-scenes.json">scenes.json</a><a href="scripts/week-09-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-09-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/which-diagram.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

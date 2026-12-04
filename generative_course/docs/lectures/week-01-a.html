@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Lecture A: Welcome, how the course works, and the Pulse Fitness case</title>
+<meta name="description" content="Lecture A of week 1 of IST 420: Welcome, how the course works, and the Pulse Fitness case.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-01.html">Lectures</a> / <span>Week 1 Lecture A</span></p><h1 class="lec-title">Week 1 · Lecture A: Welcome, how the course works, and the Pulse Fitness case</h1><div class="lec-meta"><span class="badge">~50 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 50:16 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-01/week-01-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:21</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-2.mp4"><span class="t">Part 2</span><span class="d">7:58</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-3.mp4"><span class="t">Part 3</span><span class="d">6:02</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-4.mp4"><span class="t">Part 4</span><span class="d">9:06</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-5.mp4"><span class="t">Part 5</span><span class="d">9:18</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-01/week-01-a-part-6.mp4"><span class="t">Part 6</span><span class="d">9:31</span></button></li></ol></div><section class="videoembed"><h2>IST 420 syllabus walkthrough (10:30)</h2><p>A 10-minute narrated walkthrough of the syllabus. Click play; use CC for captions and 1x to change speed.</p><div class="videoframe"><iframe src="../videos/week-01-lecture.html" title="IST 420 syllabus walkthrough (10:30)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><p class="videolink"><a href="../videos/week-01-lecture.html" target="_blank" rel="noopener">Open the video in its own tab ↗</a></p></section><section class="lsec" id="overview"><h2>Overview</h2><p>IST 420 teaches systems analysis and design: the work of understanding a business problem well enough that a team can build the right system for it. This first lecture does two jobs. It shows you how the course runs, including the weekly rhythm, the six graded components, the policies that affect your workload and the map of all fifteen weeks. It also introduces Pulse Fitness, the fictional four-studio fitness chain that serves as the one running case for every assignment, lab, quiz scenario and exam. Pulse is in trouble: its booking tool is being discontinued in eight months, and its billing, booking and equipment records live in three tools that do not talk to each other. The system you will analyze and design across the term, the Pulse Booking &amp; Membership System (PBMS), is the proposed fix. By the end of the hour you should be able to plan your semester, compute a grade, and read the Pulse case the way an analyst reads a client brief.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst's first week on any project looks a lot like your first week in this course: learn how the engagement works, learn the client's situation, and separate what is known from what is merely believed. Analysts who skip that step build the wrong thing quickly. The same habit pays off inside the course, because every deliverable you submit is built on facts, estimates and constraints taken from one case packet, and a misread number in Week 1 will quietly distort a model in Week 6. Knowing how grades, deadlines and policies work also lets you spread effort sensibly across a term in which several deliverables are in progress at once.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Describe how IST 420 is organized: the weekly rhythm of two lectures, the graded components with their weights, and the late-work, integrity and AI policies that shape your plan for the term. <span class="co-tag">CO-1</span></li>
+<li>Compute a course grade from component scores, applying the weights and the drop-lowest rules. <span class="co-tag">CO-1</span></li>
+<li>Summarize the Pulse Fitness company, its three disconnected tools, the eight-month ClassSpot deadline and the scope and hard constraints of the PBMS project. <span class="co-tag">CO-2</span></li>
+<li>Classify statements from a case as fact, estimate, assumption, constraint, out-of-scope item or open decision, and name the stakeholder each one affects. <span class="co-tag">CO-3</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Systems analyst</dt><dd>the person who investigates a business problem, models what a system must do, and works between the business and the technical team to get the right system built.</dd></div><div class="termcard"><dt>Stakeholder</dt><dd>any person or group affected by the system or able to influence it, whether or not they will ever touch the software.</dd></div><div class="termcard"><dt>Sponsor</dt><dd>the stakeholder who champions the project and has the authority to fund it; at Pulse Fitness, the owner and general manager (GM).</dd></div><div class="termcard"><dt>PBMS</dt><dd>the Pulse Booking &amp; Membership System, the single integrated system the course analyzes and designs.</dd></div><div class="termcard"><dt>Scope</dt><dd>the list of capabilities a project will deliver, together with an explicit list of what it will not.</dd></div><div class="termcard"><dt>Constraint</dt><dd>a limit the project must live within, such as a fixed date or budget ceiling; it is imposed, not chosen.</dd></div><div class="termcard"><dt>Assumption</dt><dd>something the team treats as true in order to plan, without having confirmed it; it carries risk until it is checked.</dd></div><div class="termcard"><dt>Vendor sunset</dt><dd>a supplier's decision to stop offering a product or service tier on a stated date.</dd></div><div class="termcard"><dt>Deliverable</dt><dd>any graded item with a due date: an assignment, a lab, a quiz or an exam.</dd></div><div class="termcard"><dt>Running case</dt><dd>one fictional organization used across every assignment, so each model you build is consistent with the last.</dd></div></dl></section>
+<section class="lsec" id="what-a-systems-analyst-does-and-what-this-course-is-for"><h2>What a systems analyst does, and what this course is for</h2><p>Every information system begins as a problem that somebody can describe only roughly. A front-desk associate says members are double-booking. A manager says the numbers never match. An owner says the old tool is going away and something must replace it. The systems analyst turns those rough descriptions into a precise, shared understanding of what the new system must do, then helps the team move from that understanding to a design. The analyst does not need to be the best programmer in the room, or the sharpest businessperson. The skill is structured investigation, careful modeling and translation in both directions, so that the business hears its own needs described accurately and the builders receive instructions they can act on.</p>
+<p>This course teaches that skill in four moves. First you learn to <em>frame</em> a project: what a system is, what a feasibility study asks, and how development methodologies differ. Next you learn to <em>discover</em> requirements by interviewing, observing and surveying people. Then you <em>model</em> what you found using the Unified Modeling Language (UML), a standard family of diagrams: use-case diagrams for what the system does for whom, class diagrams for the things the system keeps track of, and behavioral diagrams for how things happen and how they change state over time. Finally you <em>design and deliver</em>: architecture, data storage, screens, testing, installation and the human side of change. The textbook, Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, anchors the readings, and each lecture page lists its own sources.</p>
+<p>The course is object-oriented, meaning that systems are described as collaborating objects (a member, a booking, a class session) rather than as boxes of processing joined by arrows of data. You will see why that choice matters from Week 5 onward. For now the point is practical: one vocabulary runs from the first interview to the last test case, so the "Booking" you discover in analysis is the same Booking a developer builds.</p></section>
+<section class="lsec" id="the-course-map"><h2>The course map</h2><p>The semester has fifteen weeks plus finals week. Each week has two lectures, A and B, which gives thirty sessions. Week 9 contains a review lecture and the midterm exam session, so there are twenty-nine narrated lectures. Eleven of the thirty sessions were drafted without a class deck and are flagged as gap-filled drafts until an instructor reviews them; the page badge tells you which.</p>
+<figure class="diagram" id="fig-w01a-course-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Timeline of the fifteen weeks plus finals week, grouped into foundations, plan and discover, model, design, and build and deliver, with rows for weekly quizzes, labs and assignments"><title>IST 420 course map</title><desc>A fifteen-week timeline plus finals. Top band groups the weeks into five movements: Foundations, Plan and discover, Model, Design, and Build and deliver, with the midterm in week 9. Below are rows for weekly quizzes, labs and assignments, each drawn as a bar from the week it is assigned to the week it is due.</desc><text class="dg-muted" x="110.0" y="16" text-anchor="middle" style="font-size:12px;">1</text><text class="dg-muted" x="150.0" y="16" text-anchor="middle" style="font-size:12px;">2</text><text class="dg-muted" x="190.0" y="16" text-anchor="middle" style="font-size:12px;">3</text><text class="dg-muted" x="230.0" y="16" text-anchor="middle" style="font-size:12px;">4</text><text class="dg-muted" x="270.0" y="16" text-anchor="middle" style="font-size:12px;">5</text><text class="dg-muted" x="310.0" y="16" text-anchor="middle" style="font-size:12px;">6</text><text class="dg-muted" x="350.0" y="16" text-anchor="middle" style="font-size:12px;">7</text><text class="dg-muted" x="390.0" y="16" text-anchor="middle" style="font-size:12px;">8</text><text class="dg-muted" x="430.0" y="16" text-anchor="middle" style="font-size:12px;">9</text><text class="dg-muted" x="470.0" y="16" text-anchor="middle" style="font-size:12px;">10</text><text class="dg-muted" x="510.0" y="16" text-anchor="middle" style="font-size:12px;">11</text><text class="dg-muted" x="550.0" y="16" text-anchor="middle" style="font-size:12px;">12</text><text class="dg-muted" x="590.0" y="16" text-anchor="middle" style="font-size:12px;">13</text><text class="dg-muted" x="630.0" y="16" text-anchor="middle" style="font-size:12px;">14</text><text class="dg-muted" x="670.0" y="16" text-anchor="middle" style="font-size:12px;">15</text><text class="dg-muted" x="710.0" y="16" text-anchor="middle" style="font-size:12px;">Fin</text><rect class="dg-accent" x="91" y="26" width="78" height="44" rx="6"/><text class="dg-text" x="130.0" y="53" text-anchor="middle" style="font-size:12px;">Foundations</text><rect class="dg-accent" x="171" y="26" width="78" height="44" rx="6"/><text class="dg-text" x="210.0" y="44" text-anchor="middle" style="font-size:12px;">Plan and</text><text class="dg-text" x="210.0" y="60" text-anchor="middle" style="font-size:12px;">discover</text><rect class="dg-accent" x="251" y="26" width="158" height="44" rx="6"/><text class="dg-text" x="330.0" y="53" text-anchor="middle" style="font-size:12px;">Model</text><rect class="dg-warn" x="411" y="26" width="38" height="44" rx="6"/><text class="dg-text" x="430.0" y="44" text-anchor="middle" style="font-size:12px;">Mid-</text><text class="dg-text" x="430.0" y="60" text-anchor="middle" style="font-size:12px;">term</text><rect class="dg-accent" x="451" y="26" width="158" height="44" rx="6"/><text class="dg-text" x="530.0" y="53" text-anchor="middle" style="font-size:12px;">Design</text><rect class="dg-accent" x="611" y="26" width="78" height="44" rx="6"/><text class="dg-text" x="650.0" y="44" text-anchor="middle" style="font-size:12px;">Build and</text><text class="dg-text" x="650.0" y="60" text-anchor="middle" style="font-size:12px;">deliver</text><rect class="dg-warn" x="691" y="26" width="38" height="44" rx="6"/><text class="dg-text" x="710.0" y="53" text-anchor="middle" style="font-size:12px;">Final</text><text class="dg-muted" x="6" y="52" text-anchor="start">Phase</text><text class="dg-text" x="6" y="104" text-anchor="start" style="font-size:13px;">Quizzes</text><rect class="dg-good" x="103.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="143.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="183.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="223.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="263.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="303.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="343.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="383.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="463.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="503.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="543.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="583.0" y="92" width="14" height="14" rx="7"/><rect class="dg-good" x="623.0" y="92" width="14" height="14" rx="7"/><text class="dg-muted" x="430.0" y="104" text-anchor="middle" style="font-size:11px;">none</text><text class="dg-muted" x="670.0" y="104" text-anchor="middle" style="font-size:11px;">none</text><text class="dg-muted" x="710.0" y="104" text-anchor="middle" style="font-size:11px;">none</text><text class="dg-text" x="6" y="138" text-anchor="start" style="font-size:13px;">Exams</text><rect class="dg-warn" x="413" y="123" width="34" height="22" rx="5"/><text class="dg-text" x="430.0" y="138" text-anchor="middle" style="font-size:12px;">M</text><rect class="dg-warn" x="693" y="123" width="34" height="22" rx="5"/><text class="dg-text" x="710.0" y="138" text-anchor="middle" style="font-size:12px;">F</text><text class="dg-text" x="6" y="183" text-anchor="start" style="font-size:12px;">Labs</text><rect class="dg-box" x="92" y="168" width="36" height="24" rx="5"/><text class="dg-text" x="110.0" y="184" text-anchor="middle" style="font-size:12px;">L0</text><rect class="dg-box" x="252" y="168" width="76" height="24" rx="5"/><text class="dg-text" x="290.0" y="184" text-anchor="middle" style="font-size:12px;">L1</text><rect class="dg-box" x="292" y="198" width="76" height="24" rx="5"/><text class="dg-text" x="330.0" y="214" text-anchor="middle" style="font-size:12px;">L2</text><rect class="dg-box" x="332" y="168" width="76" height="24" rx="5"/><text class="dg-text" x="370.0" y="184" text-anchor="middle" style="font-size:12px;">L3</text><rect class="dg-box" x="372" y="198" width="116" height="24" rx="5"/><text class="dg-text" x="430.0" y="214" text-anchor="middle" style="font-size:12px;">L4</text><rect class="dg-box" x="492" y="168" width="76" height="24" rx="5"/><text class="dg-text" x="530.0" y="184" text-anchor="middle" style="font-size:12px;">L5</text><rect class="dg-box" x="532" y="198" width="76" height="24" rx="5"/><text class="dg-text" x="570.0" y="214" text-anchor="middle" style="font-size:12px;">L6</text><text class="dg-text" x="6" y="273" text-anchor="start" style="font-size:12px;">Assignments</text><rect class="dg-accent" x="172" y="258" width="76" height="24" rx="5"/><text class="dg-text" x="210.0" y="274" text-anchor="middle" style="font-size:12px;">A1</text><rect class="dg-accent" x="212" y="288" width="76" height="24" rx="5"/><text class="dg-text" x="250.0" y="304" text-anchor="middle" style="font-size:12px;">A2</text><rect class="dg-accent" x="252" y="258" width="76" height="24" rx="5"/><text class="dg-text" x="290.0" y="274" text-anchor="middle" style="font-size:12px;">A3</text><rect class="dg-accent" x="292" y="288" width="116" height="24" rx="5"/><text class="dg-text" x="350.0" y="304" text-anchor="middle" style="font-size:12px;">A4</text><rect class="dg-accent" x="492" y="258" width="156" height="24" rx="5"/><text class="dg-text" x="570.0" y="274" text-anchor="middle" style="font-size:12px;">A5</text><rect class="dg-accent" x="572" y="288" width="156" height="24" rx="5"/><text class="dg-text" x="650.0" y="304" text-anchor="middle" style="font-size:12px;">A6</text><rect class="dg-good" x="90" y="323" width="14" height="14" rx="7"/><text class="dg-muted" x="110" y="334" text-anchor="start" style="font-size:12px;">quiz in that week</text><rect class="dg-box" x="214" y="323" width="22" height="14" rx="3"/><text class="dg-muted" x="242" y="334" text-anchor="start" style="font-size:12px;">lab</text><rect class="dg-accent" x="286" y="323" width="22" height="14" rx="3"/><text class="dg-muted" x="314" y="334" text-anchor="start" style="font-size:12px;">assignment</text><text class="dg-muted" x="90" y="352" text-anchor="start" style="font-size:12px;">Bars run from the week assigned to the week due. L0 to L6 are labs; A1 to A6 are assignments.</text></svg><figcaption>The semester at a glance. Bars run from the week an item is assigned to the week it is due; green circles mark quiz weeks. Week 6 is the most crowded.</figcaption></figure>
+<p>Read the map from the top down. The upper band groups the weeks into movements. Foundations (Weeks 1 and 2) covers technology, systems and the social setting in which systems live. Plan and discover (Weeks 3 and 4) covers the development life cycle, feasibility, methodologies and requirements determination. Model (Weeks 5 to 8) is where you draw use-case, class, activity, sequence and state machine diagrams, and where Week 8 begins the bridge into design. The midterm sits alone in Week 9. Design (Weeks 10 to 13) covers class and method design, the data layer, the human-computer interaction layer and physical architecture. Build and deliver (Weeks 14 and 15) covers construction, testing, installation and organizational change, and finals week closes the term.</p>
+<p>Below the band, the rows show what you hand in. Notice how the bars overlap. A deliverable is assigned several days or weeks before it is due, so at any moment more than one is usually in progress. The widget below counts them for you.</p>
+<figure class="widget" id="widget-course-map" data-widget="course-map"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Pick any week, or press &quot;Find the busiest week&quot;, to see its lectures, deliverables and Pulse Fitness focus. Turn labs or assignments off to see how the load changes.</figcaption></figure>
+<p>The busiest stretch is Week 6, when two labs and two assignments are all in progress at once, even though only Lab 01 and Assignment 03 are due that week. The lesson is that work should start when an item is assigned, not when it is due.</p></section>
+<section class="lsec" id="how-a-week-works"><h2>How a week works</h2><p>Every lecture comes as a bundle: a lecture page (the notes you are reading now), a narrated video of about an hour, a script and transcript for the video, interactive diagrams, ungraded "check yourself" questions, and a 30-minute team activity with its own rubric. A typical week follows a rhythm.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+<th>Graded?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lecture A and Lecture B</td>
+<td>Page plus video, with a reading from DWT or a supplement</td>
+<td>No, but quizzes draw on them</td>
+</tr>
+<tr>
+<td>Check yourself</td>
+<td>Three to five instant-feedback questions on each page</td>
+<td>No</td>
+</tr>
+<tr>
+<td>In-class activity</td>
+<td>A 30-minute team exercise on Pulse Fitness, scored out of 25</td>
+<td>Yes, counts toward participation</td>
+</tr>
+<tr>
+<td>Weekly quiz</td>
+<td>About ten questions drawn from both lectures that week</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Lab</td>
+<td>A short Python tool-building task with an automatic test suite</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>A two-to-five page deliverable on the Pulse case, scored with a rubric</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Discussion post</td>
+<td>A short Canvas post on that week's prompt</td>
+<td>Yes, counts toward participation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The labs deserve a word, because "Python" can sound alarming. The labs build small tools that analysts and developers rely on, such as a use-case model validator and a class diagram checker. You do not need to be a strong programmer: each lab ships with starter code, an autograder you can run as often as you like, and a reference solution released after the due date. Lab 00, due in Week 1, only checks that your environment works, so you find setup problems early rather than in Week 5.</p>
+<p>The assignments follow the project. Assignment 01 asks for a feasibility analysis and charter for PBMS, Assignment 02 a requirements plan and findings, Assignment 03 a use-case model, Assignment 04 a class diagram, Assignment 05 an architecture and data design, and Assignment 06 a user interface design with an installation and conversion plan. By the end you will have a complete, consistent analysis and design for one system.</p></section>
+<section class="lsec" id="how-grades-add-up"><h2>How grades add up</h2><p>Six components make up the grade, and their weights total one hundred percent.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>How it is counted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly quizzes</td>
+<td>10%</td>
+<td>13 quizzes; the lowest 2 are dropped, so the best 11 count</td>
+</tr>
+<tr>
+<td>Assignments</td>
+<td>25%</td>
+<td>6 assignments, about 4.17% each</td>
+</tr>
+<tr>
+<td>Labs</td>
+<td>25%</td>
+<td>Lab 00 is credit or no credit (1%); Labs 01 to 06 are 4% each</td>
+</tr>
+<tr>
+<td>Midterm exam</td>
+<td>15%</td>
+<td>Week 9, covers Weeks 1 to 8, 75 minutes</td>
+</tr>
+<tr>
+<td>Final exam</td>
+<td>20%</td>
+<td>Finals week, cumulative with about 65% of the points from Weeks 9 to 15, 110 minutes</td>
+</tr>
+<tr>
+<td>Participation and discussion</td>
+<td>5%</td>
+<td>Discussion posts 3% (12 counted of 13, lowest 1 dropped) plus in-class activities 2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things stand out. First, labs and assignments together carry half the grade, and both are about doing the work in the Pulse case, not recalling facts. Second, the drop rules are a safety net, not a plan: dropping two of thirteen quizzes covers one bad week and one missed week, but a student who skips quizzes deliberately gives that cushion away.</p>
+<p>Here is a hypothetical student to show the arithmetic. Quizzes: the best eleven average 85 percent, so 10 x 0.85 = 8.5 points. Assignments average 88 percent: 25 x 0.88 = 22.0. Labs: full credit on Lab 00 (1 point) plus a 90 percent average on Labs 01 to 06: 24 x 0.90 = 21.6, for 22.6. Midterm 78 percent: 15 x 0.78 = 11.7. Final 82 percent: 20 x 0.82 = 16.4. Participation 90 percent: 5 x 0.90 = 4.5. The total is 8.5 + 22.0 + 22.6 + 11.7 + 16.4 + 4.5 = 85.7, which falls in the B band (83 to 86.9). Grades are not curved, and the instructor may adjust them upward but never downward.</p></section>
+<section class="lsec" id="policies-worth-knowing-on-day-one"><h2>Policies worth knowing on day one</h2><p>The syllabus is the authority, and your instructor may post adjustments on Canvas, but the course is built around these defaults.</p>
+<ul>
+<li><strong>Late work.</strong> Assignments and labs are accepted up to 72 hours late, with 10 percent of the earned score deducted for each 24 hours or part of a day. Quizzes cannot be taken late, which is what the dropped-quiz rule is for. Exam makeups need a documented, university-recognized conflict arranged in advance.</li>
+<li><strong>Extensions.</strong> Ask at least 48 hours before the deadline. A first extension of up to 72 hours is granted routinely, without penalty.</li>
+<li><strong>Attendance and activities.</strong> Attendance is expected. The 2 percent in-class engagement component rewards the hands-on team activity in each lecture; excused absences do not count against you, and a missed activity can be made up within a week.</li>
+<li><strong>Academic integrity.</strong> Assignments and exams are individual unless labeled otherwise. You may discuss the approach to a lab, but the code and write-up you submit must be your own.</li>
+<li><strong>Generative AI.</strong> Permitted with attribution on labs and assignments (a short note naming the tool, what you asked and what you changed). Prohibited on quizzes and exams. You are responsible for everything you submit: a diagram you cannot explain in your own words is an integrity problem.</li>
+<li><strong>Time.</strong> A three-credit course expects roughly nine hours a week in total, about two and a half in class and six and a half outside it. Weeks with a major deliverable run higher.</li>
+</ul></section>
+<section class="lsec" id="meet-pulse-fitness"><h2>Meet Pulse Fitness</h2><p>Pulse Fitness is a boutique fitness studio chain founded in 2014 with four locations in a mid-size metro area: Riverside, Uptown, Harbor and Eastgate. It has roughly 9,000 active members, about 2,000 to 2,600 per studio. Members take group classes (yoga, cycling, high-intensity interval training or HIIT, strength and Pilates), book personal training, and use open equipment. The company employs about 20 front-desk associates, about 35 instructors (mostly part-time or contract), about 12 personal trainers, four equipment and facilities coordinators (one per studio), four studio managers and a small corporate team: the owner and general manager, Renee Okafor, two operations staff and one bookkeeper. Each studio runs about 40 group classes a week with an average capacity of 20, and a fifth studio, Northside, is planned to open in roughly ten months.</p>
+<figure class="diagram" id="fig-w01a-pulse-one-pager"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-label="One-page picture of Pulse Fitness showing four studios plus a planned fifth, three unconnected tools for booking, billing and equipment, and the front desk typing the same member details into two systems"><title>Pulse Fitness company one-pager</title><desc>Pulse Fitness has four studios: Riverside, Uptown, Harbor and Eastgate, with a fifth, Northside, planned in about ten months. Three tools serve the front desk and none of them talk to each other: ClassSpot for class booking, FitBill for membership billing, and a paper binder plus spreadsheet for equipment. Front-desk staff re-enter member information in two systems.</desc><defs><marker id="w01a-pulse-one-pager-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-accent" x="10" y="8" width="740" height="60" rx="8"/><text class="dg-text" x="380" y="32" text-anchor="middle" style="font-size:15px;font-weight:700;">Pulse Fitness: boutique studio chain, founded 2014</text><text class="dg-muted" x="380" y="54" text-anchor="middle" style="font-size:13px;">About 9,000 active members. Group classes, personal training, open equipment access.</text><rect class="dg-box" x="10" y="84" width="136" height="62" rx="6"/><text class="dg-text" x="78" y="108" text-anchor="middle" style="font-weight:700;">Riverside</text><text class="dg-muted" x="78" y="128" text-anchor="middle" style="font-size:11px;">about 40 classes a week</text><rect class="dg-box" x="158" y="84" width="136" height="62" rx="6"/><text class="dg-text" x="226" y="108" text-anchor="middle" style="font-weight:700;">Uptown</text><text class="dg-muted" x="226" y="128" text-anchor="middle" style="font-size:11px;">about 40 classes a week</text><rect class="dg-box" x="306" y="84" width="136" height="62" rx="6"/><text class="dg-text" x="374" y="108" text-anchor="middle" style="font-weight:700;">Harbor</text><text class="dg-muted" x="374" y="128" text-anchor="middle" style="font-size:11px;">about 40 classes a week</text><rect class="dg-box" x="454" y="84" width="136" height="62" rx="6"/><text class="dg-text" x="522" y="108" text-anchor="middle" style="font-weight:700;">Eastgate</text><text class="dg-muted" x="522" y="128" text-anchor="middle" style="font-size:11px;">about 40 classes a week</text><rect class="dg-box" x="602" y="84" width="148" height="62" rx="6"/><rect class="dg-dash" x="602" y="84" width="148" height="62" rx="6"/><text class="dg-text" x="676" y="108" text-anchor="middle" style="font-weight:700;">Northside</text><text class="dg-muted" x="676" y="128" text-anchor="middle" style="font-size:11px;">planned, about 10 months</text><text class="dg-text" x="10" y="178" text-anchor="start" style="font-size:14px;font-weight:700;">Three tools today, none connected</text><rect class="dg-bad" x="10" y="192" width="214" height="96" rx="8"/><text class="dg-text" x="117.0" y="216" text-anchor="middle" style="font-weight:700;">ClassSpot</text><text class="dg-text" x="117.0" y="236" text-anchor="middle" style="font-size:13px;">Class booking</text><text class="dg-muted" x="117.0" y="256" text-anchor="middle" style="font-size:11px;">No real waitlist, no cross-studio view</text><text class="dg-muted" x="117.0" y="274" text-anchor="middle" style="font-size:11px;">Small-business tier ends in 8 months</text><rect class="dg-box" x="269" y="192" width="214" height="96" rx="8"/><text class="dg-text" x="376.0" y="216" text-anchor="middle" style="font-weight:700;">FitBill</text><text class="dg-text" x="376.0" y="236" text-anchor="middle" style="font-size:13px;">Membership billing</text><text class="dg-muted" x="376.0" y="256" text-anchor="middle" style="font-size:11px;">Payments-focused package</text><rect class="dg-warn" x="528" y="192" width="214" height="96" rx="8"/><text class="dg-text" x="635.0" y="216" text-anchor="middle" style="font-weight:700;">Binder + spreadsheet</text><text class="dg-text" x="635.0" y="236" text-anchor="middle" style="font-size:13px;">Equipment condition</text><text class="dg-muted" x="635.0" y="256" text-anchor="middle" style="font-size:11px;">No company-wide view</text><text class="dg-muted" x="635.0" y="274" text-anchor="middle" style="font-size:11px;">Updated now and then</text><line class="dg-dash" x1="228" y1="240" x2="265" y2="240"/><text class="dg-muted" x="246" y="232" text-anchor="middle" style="font-size:11px;">no link</text><line class="dg-dash" x1="487" y1="240" x2="524" y2="240"/><text class="dg-muted" x="505" y="232" text-anchor="middle" style="font-size:11px;">no link</text><rect class="dg-accent" x="60" y="330" width="380" height="50" rx="8"/><text class="dg-text" x="250" y="352" text-anchor="middle" style="font-weight:700;">Front-desk associate</text><text class="dg-muted" x="250" y="370" text-anchor="middle" style="font-size:12px;">re-enters the same member details twice</text><path class="dg-line" d="M117.0 330.0 L117.0 288.0" marker-end="url(#w01a-pulse-one-pager-m-open)"/><path class="dg-line" d="M376.0 330.0 L376.0 288.0" marker-end="url(#w01a-pulse-one-pager-m-open)"/><text class="dg-muted" x="130" y="312" text-anchor="start" style="font-size:11px;">types in</text><text class="dg-muted" x="389" y="312" text-anchor="start" style="font-size:11px;">types in</text><text class="dg-text" x="10" y="410" text-anchor="start" style="font-size:14px;font-weight:700;">What each part of the company wants</text><text class="dg-muted" x="10" y="430" text-anchor="start" style="font-size:13px;">Instructors: loyal to the brand, wary of corporate software.</text><text class="dg-muted" x="10" y="447" text-anchor="start" style="font-size:13px;">Front desk: fast turnover, so the software must be quick to learn.</text><text class="dg-muted" x="10" y="464" text-anchor="start" style="font-size:13px;">Studio managers: want visibility corporate does not have today.</text></svg><figcaption>Pulse Fitness on one page. The dashed boxes mark what is planned or missing: Northside is not open yet, and no tool is linked to another.</figcaption></figure>
+<p>The people matter as much as the numbers. Instructors are loyal to the brand but skeptical of corporate software, and several have built personal followings on the current consumer booking app. Front-desk associates are mostly part-time college students, so turnover is high and the software must be fast to learn. Studio managers want visibility that corporate cannot give them today. These are not decoration. A design that is technically perfect but that instructors refuse to use, or that the front desk cannot learn in a shift, has failed.</p></section>
+<section class="lsec" id="why-now-the-problem-in-numbers"><h2>Why now: the problem in numbers</h2><p>The case packet gives five reasons the project cannot wait.</p>
+<ol>
+<li><strong>A forced timeline.</strong> Class booking runs on ClassSpot, a consumer scheduling app never designed for multi-location businesses. ClassSpot is discontinuing its small-business tier in eight months. After that date Pulse has no booking system unless it has migrated.</li>
+<li><strong>Booking chaos.</strong> ClassSpot has no real waitlist and no cross-studio visibility. Members double-book, popular classes silently overfill, and the front desk fields an estimated 150 or more complaints a month about booking. About 12 percent of booked class places go unused because members do not show up, partly because there is no reliable cancellation and waitlist flow.</li>
+<li><strong>No equipment visibility.</strong> Each studio tracks equipment condition in a paper binder and an occasionally updated spreadsheet. Corporate cannot see what is broken, under warranty or due for replacement, and members sometimes find broken equipment before staff do.</li>
+<li><strong>Three disconnected tools.</strong> Billing runs on FitBill, a payments-focused package; booking runs on ClassSpot; equipment is on paper. None of them talks to the others, and front-desk staff re-enter the same member information in two systems.</li>
+<li><strong>Growth is blocked.</strong> Northside cannot sensibly launch on this patchwork, and corporate wants one system that can scale to a fifth and eventually a sixth studio.</li>
+</ol>
+<p>Notice that the five reasons are not the same kind of statement. The first is an external fact with a date attached. The second contains estimates. The fifth is an intention. Sorting these correctly is a core analyst habit, and the next two sections give you the vocabulary.</p></section>
+<section class="lsec" id="the-pbms-project-scope-constraints-and-assumptions"><h2>The PBMS project: scope, constraints and assumptions</h2><p>The sponsor, Renee Okafor, has launched the Pulse Booking &amp; Membership System project. You occupy the role of systems analyst and project lead, reporting to her. The steering group is the four studio managers, the corporate operations lead and, once selected, a vendor or development partner.</p>
+<figure class="diagram" id="fig-w01a-pbms-scope"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="Scope diagram with five capabilities inside the PBMS boundary, an existing payment gateway outside it, a list of out-of-scope items and the three hard constraints"><title>PBMS scope and boundary</title><desc>Informal scope diagram, not UML. Inside the PBMS boundary are five capabilities: membership management, class scheduling and booking, front-desk check-in console, equipment tracking, and reporting. The existing payment gateway sits outside the boundary and PBMS integrates with it. A list of out-of-scope items sits outside the boundary.</desc><defs><marker id="w01a-pbms-scope-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-boundary" x="10" y="10" width="470" height="420" rx="4"/><text class="dg-text" x="20" y="28" text-anchor="start" style="font-weight:700;">PBMS (Pulse Booking &amp; Membership System)</text><rect class="dg-accent" x="30" y="36" width="430" height="64" rx="8"/><text class="dg-text" x="245" y="62" text-anchor="middle" style="font-weight:700;">Membership management</text><text class="dg-muted" x="245" y="83" text-anchor="middle" style="font-size:12px;">sign-up, Basic/Premium/Elite, freeze, cancel, renewals</text><rect class="dg-accent" x="30" y="114" width="430" height="64" rx="8"/><text class="dg-text" x="245" y="140" text-anchor="middle" style="font-weight:700;">Class scheduling and booking</text><text class="dg-muted" x="245" y="161" text-anchor="middle" style="font-size:12px;">member booking, real waitlists, cross-studio view</text><rect class="dg-accent" x="30" y="192" width="430" height="64" rx="8"/><text class="dg-text" x="245" y="218" text-anchor="middle" style="font-weight:700;">Front-desk check-in console</text><text class="dg-muted" x="245" y="239" text-anchor="middle" style="font-size:12px;">check-in, walk-ins, training check-in</text><rect class="dg-accent" x="30" y="270" width="430" height="64" rx="8"/><text class="dg-text" x="245" y="296" text-anchor="middle" style="font-weight:700;">Equipment tracking</text><text class="dg-muted" x="245" y="317" text-anchor="middle" style="font-size:12px;">inventory, condition status, maintenance history</text><rect class="dg-accent" x="30" y="348" width="430" height="64" rx="8"/><text class="dg-text" x="245" y="374" text-anchor="middle" style="font-weight:700;">Reporting</text><text class="dg-muted" x="245" y="395" text-anchor="middle" style="font-size:12px;">fill rates, no-show rates, equipment downtime</text><rect class="dg-box" x="540" y="36" width="210" height="70" rx="8"/><text class="dg-text" x="645" y="62" text-anchor="middle" style="font-size:13px;font-weight:700;">Existing payment gateway</text><text class="dg-muted" x="645" y="84" text-anchor="middle" style="font-size:12px;">external, kept as is</text><path class="dg-line" d="M460.0 69.6 L540.0 70.2" marker-end="url(#w01a-pbms-scope-m-open)"/><text class="dg-text" x="500.0" y="61.912499999999994" text-anchor="middle" style="font-size:12px;">billing integrates</text><text class="dg-text" x="540" y="150" text-anchor="start" style="font-size:14px;font-weight:700;">Explicitly out of scope</text><rect class="dg-bad" x="540" y="164" width="210" height="28" rx="6"/><text class="dg-text" x="645" y="183" text-anchor="middle" style="font-size:12px;">Rebuilding card processing</text><rect class="dg-bad" x="540" y="200" width="210" height="28" rx="6"/><text class="dg-text" x="645" y="219" text-anchor="middle" style="font-size:12px;">Public marketing website</text><rect class="dg-bad" x="540" y="236" width="210" height="28" rx="6"/><text class="dg-text" x="645" y="255" text-anchor="middle" style="font-size:12px;">Loyalty or rewards program</text><rect class="dg-bad" x="540" y="272" width="210" height="28" rx="6"/><text class="dg-text" x="645" y="291" text-anchor="middle" style="font-size:12px;">Franchise or multi-owner support</text><rect class="dg-bad" x="540" y="308" width="210" height="28" rx="6"/><text class="dg-text" x="645" y="327" text-anchor="middle" style="font-size:12px;">Nutrition and wellness tracking</text><text class="dg-text" x="540" y="372" text-anchor="start" style="font-size:14px;font-weight:700;">Hard constraints</text><text class="dg-muted" x="540" y="392" text-anchor="start" style="font-size:12px;">Live at all studios in 8 months</text><text class="dg-muted" x="540" y="408" text-anchor="start" style="font-size:12px;">One-time budget ceiling: $310,000</text><text class="dg-muted" x="540" y="424" text-anchor="start" style="font-size:12px;">No lost bookings at go-live</text></svg><figcaption>PBMS scope at a glance. This is an informal block diagram, not UML. Billing processing stays with the existing gateway; PBMS integrates with it.</figcaption></figure>
+<p><strong>In scope</strong> is a single integrated system with five capabilities. Membership management covers sign-up, tier changes among Basic, Premium and Elite, freezes, cancellations and renewal billing. Class scheduling and booking gives members an app or mobile-responsive web experience with real waitlists and cross-studio visibility, plus a schedule view for instructors and managers. The front-desk check-in console handles fast check-in against a booking, walk-ins and personal-training check-in. Equipment tracking replaces the paper binder with an inventory, condition status and maintenance history. Reporting gives corporate cross-studio class fill rates, no-show rates and equipment downtime.</p>
+<p><strong>Out of scope</strong>, explicitly: rebuilding payment and card processing (PBMS integrates with the existing gateway instead), a public marketing website, a loyalty or rewards program, franchise or multi-owner support, and nutrition or wellness tracking. These may return in a future phase. Writing down what is out matters as much as what is in, because it is how a project resists scope creep.</p>
+<p><strong>Hard constraints</strong> are limits the team did not choose:</p>
+<ul>
+<li>Booking must be live at every studio before ClassSpot's small-business tier ends, eight months after project start. This date does not move.</li>
+<li>The one-time project budget ceiling is $310,000. Ongoing hosting and subscriptions are a separate operating cost.</li>
+<li>Active bookings must not be disrupted during go-live, so conversion must be phased or run in parallel, not flipped in a single step.</li>
+<li>The design must allow the Northside studio, and later ones, to be added without a redesign.</li>
+</ul>
+<p><strong>Key assumptions</strong>, current as of the case packet's first version: the existing payment gateway has a usable application programming interface (API); front-desk and instructor staff have basic computer literacy but limited patience for complex software, so training time is a real constraint; corporate has not yet decided whether to build, buy or outsource, a choice you will analyze later; and Wi-Fi and networking at the studios were not built for a business-critical system, so the architecture should not assume enterprise-grade connectivity.</p>
+<p>The indicative one-time cost picture adds up to the ceiling: analysis and design effort $55,000, core build or license $140,000, data migration $30,000, front-desk hardware $18,000, testing and quality assurance $25,000, training and change management $20,000, and project management and contingency $22,000, for about $310,000. The packet also gives an indicative timeline in which the eight months run from initiation through requirements, analysis, a design-strategy decision, architecture, construction and phased installation, ending at the deadline.</p></section>
+<section class="lsec" id="reading-a-case-like-an-analyst"><h2>Reading a case like an analyst</h2><p>A case packet looks like a pile of facts, but it is really a mixture of different kinds of statement, and each kind should be treated differently. Six labels cover almost everything.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Pulse Fitness example</th>
+<th>How to treat it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fact</td>
+<td>Verifiable and stated as certain</td>
+<td>Pulse has four studios: Riverside, Uptown, Harbor and Eastgate</td>
+<td>Use it directly</td>
+</tr>
+<tr>
+<td>Estimate</td>
+<td>An approximate figure ("about", "roughly", "estimated")</td>
+<td>About 35 major equipment items per studio</td>
+<td>Use it for reasoning, and carry the uncertainty along</td>
+</tr>
+<tr>
+<td>Assumption</td>
+<td>Believed true for planning, not confirmed</td>
+<td>Studio Wi-Fi is basic and was not built for a business-critical system</td>
+<td>Record it, test it early, and note what breaks if it is wrong</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>A limit imposed on the project</td>
+<td>The design must add Northside without a redesign</td>
+<td>Treat as a requirement on the solution</td>
+</tr>
+<tr>
+<td>Out of scope</td>
+<td>Deliberately excluded</td>
+<td>Nutrition and wellness tracking</td>
+<td>Do not design for it; log requests for later</td>
+</tr>
+<tr>
+<td>Open decision</td>
+<td>A choice nobody has made yet</td>
+<td>Which vendor or development partner will be used</td>
+<td>Identify who decides, and when</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stakeholders deserve the same discipline. A simple way to start is to ask two questions of each group: how much does this system affect them (interest), and how much can they shape or block it (power)? The sponsor has high power and high interest. Members have high interest and almost no formal power, but they vote with their feet by cancelling if the experience gets worse. Front-desk associates also have high interest and low formal power, yet they use the check-in console constantly, so their experience decides whether the system works on a Saturday morning. Instructors have moderate formal power and strong informal influence, because their followings are part of why members come. The payment gateway provider has little interest in Pulse's project but is a dependency: PBMS integrates with it and does not replace it.</p>
+<p>You will refine this roster in Assignments 01 and 02 and in Week 2's discussion of adoption. For now the habit to build is simple: before modeling anything, know who is affected, and label each statement you rely on.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p><strong>Task:</strong> turn the case packet's numbers into a first, quantified problem statement, using labels honestly.</p>
+<p>Start with the seats. Pulse runs about 160 group classes a week across four studios (about 40 per studio) at an average capacity of 20. Multiplying gives 3,200 class places a week. This is an illustrative assumption for the exercise: it treats every class as full, which the packet does not say. Under that assumption, a no-show rate of about 12 percent means roughly 384 booked places a week go unused (3,200 x 0.12 = 384). The packet gives an industry-typical target of 6 to 8 percent with a working waitlist and reminders, which would be 192 to 256 places (3,200 x 0.06 = 192; 3,200 x 0.08 = 256). Moving from 12 percent to the target range would return between 128 and 192 places a week to members who currently cannot book them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Source</th>
+<th>Label</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group classes per week, all studios</td>
+<td>Packet: about 40 per studio, four studios</td>
+<td>Estimate</td>
+<td>about 160</td>
+</tr>
+<tr>
+<td>Average capacity</td>
+<td>Packet</td>
+<td>Estimate</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Class places per week</td>
+<td>160 x 20</td>
+<td>Derived, assumes full classes</td>
+<td>3,200</td>
+</tr>
+<tr>
+<td>Current no-show rate</td>
+<td>Packet</td>
+<td>Estimate</td>
+<td>about 12%</td>
+</tr>
+<tr>
+<td>Unused booked places per week</td>
+<td>3,200 x 0.12</td>
+<td>Derived</td>
+<td>about 384</td>
+</tr>
+<tr>
+<td>Target no-show rate</td>
+<td>Packet, industry-typical</td>
+<td>Estimate</td>
+<td>6 to 8%</td>
+</tr>
+<tr>
+<td>Complaints per month</td>
+<td>Packet, estimated</td>
+<td>Estimate</td>
+<td>about 150, target under 40</td>
+</tr>
+<tr>
+<td>Deadline</td>
+<td>Packet</td>
+<td>Constraint</td>
+<td>8 months, fixed</td>
+</tr>
+<tr>
+<td>One-time budget</td>
+<td>Packet</td>
+<td>Constraint</td>
+<td>$310,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The complaint target is a drop from about 150 to under 40 a month, a reduction of more than 73 percent (110 / 150 = 0.733). A first problem statement might read:</p>
+<blockquote>
+<p>Pulse Fitness must replace ClassSpot at all four studios within eight months. Today, booking runs without a real waitlist or cross-studio view; about 150 booking complaints reach the front desk each month, and about 12 percent of booked class places go unused. PBMS aims to bring complaints under 40 a month and the no-show rate toward 6 to 8 percent, within a one-time budget of $310,000 and without losing any existing booking at go-live.</p>
+</blockquote>
+<p>Notice what the statement does and does not do. It uses only numbers from the packet or clearly derived from it. It names the deadline and budget as constraints rather than aspirations. It states targets as aims, not guarantees. And it says nothing about screens, databases or technology, because the analyst's job at this stage is to state the problem, not to jump to a solution. Later weeks will trace this statement forward: a use case such as "Book a Class" in Week 5, a Booking class in Week 6, and the lifecycle of a Booking in Week 7 each exist because of a sentence in it.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li><strong>Starting work in the week it is due.</strong> Deliverables overlap, and the busiest weeks have four items in progress. Begin when an item is assigned.</li>
+<li><strong>Treating "about" as "exactly".</strong> The packet's figures are approximate. Use them for reasoning, say when a number is derived, and never invent a number the packet does not give.</li>
+<li><strong>Confusing a constraint with an assumption.</strong> The ClassSpot date is a constraint; the payment gateway having a usable API is an assumption. Mixing them hides risk, because assumptions can be tested and constraints cannot be negotiated.</li>
+<li><strong>Designing for the loudest stakeholder.</strong> The sponsor and managers are easy to hear. Front-desk associates and members have little formal power but decide whether the system succeeds.</li>
+<li><strong>Drifting out of scope.</strong> A loyalty program or a nutrition tracker may be appealing, but they are explicitly out of scope. Log the idea; do not model it.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="0"><p class="cq">Which statement from the Pulse Fitness case is a hard constraint?</p><div class="copts"><button type="button" class="copt" data-i="0">Booking must be live at all studios before ClassSpot's small-business tier ends, and that date does not move</button><button type="button" class="copt" data-i="1">The payment gateway has a usable API</button><button type="button" class="copt" data-i="2">Front-desk staff have limited patience for complex software</button><button type="button" class="copt" data-i="3">Corporate has not yet decided whether to build, buy or outsource</button></div><p class="cwhy"><b class="cverdict"></b> A constraint is an imposed limit that the project must live within. The other statements are an assumption, an assumption about people, and an open decision.</p></div>
+<div class="check" data-correct="1"><p class="cq">The course has 13 weekly quizzes and drops the lowest 2. How many quizzes count toward the 10% quiz component?</p><div class="copts"><button type="button" class="copt" data-i="0">13</button><button type="button" class="copt" data-i="1">11</button><button type="button" class="copt" data-i="2">10</button><button type="button" class="copt" data-i="3">2</button></div><p class="cwhy"><b class="cverdict"></b> Dropping the lowest two of thirteen leaves the best eleven. Each counted quiz is worth a little under one percentage point of the course grade.</p></div>
+<div class="check" data-correct="2"><p class="cq">A lab is submitted 30 hours after its deadline. Under the default late policy, what happens to the earned score?</p><div class="copts"><button type="button" class="copt" data-i="0">It is not accepted</button><button type="button" class="copt" data-i="1">It loses 10 percent</button><button type="button" class="copt" data-i="2">It loses 20 percent</button><button type="button" class="copt" data-i="3">It loses 30 percent</button></div><p class="cwhy"><b class="cverdict"></b> The deduction is 10 percent of the earned score for each 24 hours or part of a day. Thirty hours covers two such periods, so 20 percent is deducted. Work is accepted up to 72 hours late.</p></div>
+<div class="check" data-correct="2"><p class="cq">Which item is explicitly out of scope for PBMS?</p><div class="copts"><button type="button" class="copt" data-i="0">A real waitlist for full classes</button><button type="button" class="copt" data-i="1">Condition status and maintenance history for equipment</button><button type="button" class="copt" data-i="2">Rebuilding card-payment processing</button><button type="button" class="copt" data-i="3">Cross-studio reports of class fill rates</button></div><p class="cwhy"><b class="cverdict"></b> Pulse keeps its existing payment gateway, and PBMS integrates with it instead of replacing it. The other three are in scope.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes, team based.</p>
+<p><strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario:</strong> You are the Pulse Fitness project team preparing for the first steering meeting. Renee Okafor wants to know, in plain terms, what is known, what is guessed and who needs to be heard.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>(5 min) Re-read the "Meet Pulse Fitness" and "Why now" sections. Agree on a one-sentence description of the company and of the project.</li>
+<li>(10 min) Classify each statement below as Fact, Estimate, Assumption, Constraint, Out of scope or Open decision. Write a one-line reason for each.
+   - Booking must be live at all four studios before the ClassSpot tier ends, and the date does not move.
+   - Pulse has roughly 9,000 active members.
+   - The existing payment gateway has a usable API.
+   - Corporate has not yet chosen between building, buying and outsourcing.
+   - A loyalty points program is not part of this project.
+   - The one-time budget ceiling is $310,000.
+   - The class no-show rate is about 12 percent.
+   - Front-desk staff have basic computer literacy but little patience for complex software.
+   - Pulse offers yoga, cycling, HIIT, strength and Pilates classes.
+   - Members must not lose existing reservations during go-live.</li>
+<li>(8 min) Pick three stakeholders from the roster. For each, write what they need from PBMS, one risk if they are ignored, and whether their interest and power are high or low.</li>
+<li>(5 min) Write a three-sentence problem statement that uses at least two numbers from the packet and names at least one constraint.</li>
+<li>(2 min) Swap with another team and mark one place where a label or number could be questioned.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page, submitted by the team: the ten labeled statements with reasons, the three-stakeholder table, and the problem statement.</p>
+<p><strong>Rubric:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Each of the ten statements carries a defensible label with a one-line reason; numbers are quoted correctly</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Stakeholders come from the case roster, needs and risks are specific to Pulse, and the problem statement uses real case figures</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Page is readable, concise and free of invented facts; constraint is named as a constraint</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>IST 420 runs on a weekly rhythm of two lectures, a quiz, regular labs and assignments, and a 30-minute team activity, all pointed at one running case. Six graded components make up the grade, with drop rules for quizzes and discussion posts, a defined late policy, and a rule that generative AI is allowed with attribution on labs and assignments but not on quizzes or exams. Because deliverables overlap, start work when it is assigned. Pulse Fitness is a four-studio chain with three disconnected tools, a booking vendor sunsetting in eight months, a $310,000 one-time budget and a fixed go-live date. PBMS is the single integrated system that fixes this, with five in-scope capabilities and clearly stated exclusions. Reading the case well means labeling each statement as a fact, estimate, assumption, constraint, out-of-scope item or open decision, and keeping track of every stakeholder, including the quiet ones.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 1B, "Fundamentals: technology, systems and information systems," builds the vocabulary under everything that follows. You will separate a technology's form from its function, learn what a system's boundary, inputs and outputs are, see how technological systems move matter, energy and information, and meet three ways of viewing an information system. You will also see what it means to integrate technology. Before it, skim DWT Chapter 1 and the Krupczak (2024) reading, post your first discussion contribution, and start Lab 00.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, A., Wixom, B. H., and Tegarden, D. <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em> (Wiley). Chapter 1 introduces the analyst's role and the development life cycle. Chapter numbers vary by edition, so confirm against the one you adopt.</li>
+<li>Krupczak, J. (2024). <em>Understanding Technological Systems</em>. The Week 1 supplement on technology as a system; it supports Lecture 1B.</li>
+<li>The Pulse Fitness Case Packet (Version 1.0, posted in Week 1): the single source for every company fact and number used in this course. Where a later assignment gives a conflicting number, the assignment wins.</li>
+<li>The IST 420 syllabus: grading weights, policies and the weekly schedule. Treat it as the authority if it differs from anything summarized here.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-01-a-script.html">Script and scenes</a><a href="week-01-a-transcript.html">Transcript</a><a href="week-01-a-outline.html">Slides outline</a><a href="scripts/week-01-a-scenes.json">scenes.json</a><a href="scripts/week-01-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-01-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/course-map.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

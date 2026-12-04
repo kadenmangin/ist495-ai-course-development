@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03 — State Machine Engine</title>
+<meta name="description" content="Lab 03 — State Machine Engine for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 03 — State Machine Engine</span></p><h1>Lab 03 — State Machine Engine</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 8 · <strong>Tied to:</strong> Week 7 Lecture B (State Machine Diagrams)</p>
+<h2>Background</h2>
+<p>Week 7 Lecture B gave you the Booking state machine on the board. A state machine diagram is only a <em>model</em> until something actually drives an object through it. In this lab you build a small, general finite-state-machine engine, then configure it with the <strong>exact</strong> Booking state machine from lecture — and you make the engine itself reject the one thing Week 7 Lecture B called out as a real modeling defect: <strong>two transitions from the same state, on the same event, whose guards can both be true at once</strong> (ambiguous — which one actually fires?).</p>
+<h2>The canonical Booking state machine (reproduced from Week 7 Lecture B)</h2>
+<ul>
+<li><strong>States:</strong> <code>Requested</code> (initial), <code>Confirmed</code>, <code>Waitlisted</code>, <code>CheckedIn</code>, <code>Completed</code> (final), <code>Cancelled</code> (final), <code>NoShow</code> (final).</li>
+<li><strong>Transitions</strong> — event, guard key (the exact string your context dict should use), target:</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Event</th>
+<th>Guard key</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requested</td>
+<td><code>capacityChecked</code></td>
+<td><code>seats_available</code></td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Requested</td>
+<td><code>capacityChecked</code></td>
+<td><code>class_full</code></td>
+<td>Waitlisted</td>
+</tr>
+<tr>
+<td>Waitlisted</td>
+<td><code>spotOpened</code></td>
+<td><code>next_in_line</code></td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Waitlisted</td>
+<td><code>memberCancels</code></td>
+<td><em>(none)</em></td>
+<td>Cancelled</td>
+</tr>
+<tr>
+<td>Confirmed</td>
+<td><code>memberCancels</code></td>
+<td><code>before_class_start</code></td>
+<td>Cancelled</td>
+</tr>
+<tr>
+<td>Confirmed</td>
+<td><code>checkIn</code></td>
+<td><code>on_class_day_before_end</code></td>
+<td>CheckedIn</td>
+</tr>
+<tr>
+<td>Confirmed</td>
+<td><code>classEnds</code></td>
+<td><code>never_checked_in</code></td>
+<td>NoShow</td>
+</tr>
+<tr>
+<td>CheckedIn</td>
+<td><code>classEnds</code></td>
+<td><em>(none)</em></td>
+<td>Completed</td>
+</tr>
+</tbody>
+</table></div>
+<p>A transition with <strong>no guard</strong> always fires when its (source, event) is matched. A transition <strong>with</strong> a guard fires only when the caller-supplied <code>context</code> dict has that key set to <code>True</code>.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/state_machine.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_machine(states, initial, final_states, transitions)</code></td>
+<td>Validates and returns a machine dict; raises <code>StateMachineError</code> on an unknown state referenced anywhere, or <code>initial</code> not in <code>states</code>.</td>
+</tr>
+<tr>
+<td><code>available_transitions(machine, state, event, context)</code></td>
+<td>Every transition matching <code>(state, event)</code> whose guard is <code>None</code> or <code>context.get(guard)</code> is <code>True</code>.</td>
+</tr>
+<tr>
+<td><code>fire(machine, state, event, context=None)</code></td>
+<td>The new state after firing. Raises <code>StateMachineError</code> if zero transitions match ("no transition"), or if <strong>more than one</strong> matches ("ambiguous transition") — this is the guard-overlap rejection Week 7 Lecture B asked for.</td>
+</tr>
+<tr>
+<td><code>is_final(machine, state)</code></td>
+<td><code>True</code> if <code>state</code> is in the machine's final states.</td>
+</tr>
+<tr>
+<td><code>run(machine, state, events)</code></td>
+<td>Fires a list of <code>(event, context)</code> pairs in order starting from <code>state</code>; returns the list of states visited (including the start state). Stops and re-raises on the first invalid firing.</td>
+</tr>
+<tr>
+<td><code>reachable_states(machine)</code></td>
+<td>Every state reachable from <code>initial</code> by following transitions, <strong>ignoring guards</strong> (i.e., treat every transition as available) — used to catch states nobody can ever reach.</td>
+</tr>
+<tr>
+<td><code>booking_machine()</code></td>
+<td>Returns the canonical Booking state machine above, built via <code>build_machine</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-03/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/state_machine.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): explain, in your own words, why <code>fire</code> treats "more than one matching transition" as an error rather than just picking the first match — connect it to Week 7 Lecture B's discussion of overlapping guards. AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>state_machine.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/state_machine.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 03 — State Machine Engine.
+
+A machine is built from:
+    states: set[str]
+    initial: str (must be in states)
+    final_states: set[str] (subset of states)
+    transitions: list[{"source": str, "event": str, "guard": str | None, "target": str}]
+
+A transition matches a (state, event) pair if transition["source"] == state and
+transition["event"] == event. It is AVAILABLE given a context dict if, in
+addition, transition["guard"] is None or context.get(transition["guard"]) is True.
+
+Implement every function below. Run:  pytest labs/lab-03/tests -v
+"""
+from __future__ import annotations
+
+BOOKING_STATES = {"Requested", "Confirmed", "Waitlisted", "CheckedIn", "Completed", "Cancelled", "NoShow"}
+BOOKING_INITIAL = "Requested"
+BOOKING_FINAL_STATES = {"Completed", "Cancelled", "NoShow"}
+BOOKING_TRANSITIONS = [
+    {"source": "Requested", "event": "capacityChecked", "guard": "seats_available", "target": "Confirmed"},
+    {"source": "Requested", "event": "capacityChecked", "guard": "class_full", "target": "Waitlisted"},
+    {"source": "Waitlisted", "event": "spotOpened", "guard": "next_in_line", "target": "Confirmed"},
+    {"source": "Waitlisted", "event": "memberCancels", "guard": None, "target": "Cancelled"},
+    {"source": "Confirmed", "event": "memberCancels", "guard": "before_class_start", "target": "Cancelled"},
+    {"source": "Confirmed", "event": "checkIn", "guard": "on_class_day_before_end", "target": "CheckedIn"},
+    {"source": "Confirmed", "event": "classEnds", "guard": "never_checked_in", "target": "NoShow"},
+    {"source": "CheckedIn", "event": "classEnds", "guard": None, "target": "Completed"},
+]
+
+
+class StateMachineError(ValueError):
+    """Raised for an invalid machine definition or an invalid firing."""
+
+
+def build_machine(states: set, initial: str, final_states: set, transitions: list) -&gt; dict:
+    """Return {"states", "initial", "final_states", "transitions"}.
+
+    Raise StateMachineError if:
+      - initial is not in states
+      - any state in final_states is not in states
+      - any transition's "source" or "target" is not in states
+    """
+    raise NotImplementedError
+
+
+def available_transitions(machine: dict, state: str, event: str, context: dict) -&gt; list:
+    """Every transition in machine["transitions"] whose source == state and
+    event == event, and whose guard is None or context.get(guard) is True.
+    context may be None (treat as {}).
+    """
+    raise NotImplementedError
+
+
+def fire(machine: dict, state: str, event: str, context: dict = None) -&gt; str:
+    """Return the target state of the single available transition.
+
+    Raise StateMachineError if available_transitions returns:
+      - zero matches: "no transition from {state!r} on event {event!r}"
+      - more than one match: "ambiguous transition from {state!r} on event {event!r}"
+    """
+    raise NotImplementedError
+
+
+def is_final(machine: dict, state: str) -&gt; bool:
+    """True if state is one of the machine's final states."""
+    raise NotImplementedError
+
+
+def run(machine: dict, state: str, events: list) -&gt; list:
+    """events is a list of (event, context) tuples. Starting at state, fire each
+    in turn. Return the list of states visited, starting with the initial state
+    passed in (length == len(events) + 1 on success). Propagate any
+    StateMachineError raised by fire (the returned list is irrelevant in that case).
+    """
+    raise NotImplementedError
+
+
+def reachable_states(machine: dict) -&gt; set:
+    """Every state reachable from machine["initial"] by following transitions,
+    ignoring guards entirely (treat every transition as available). Includes
+    the initial state itself.
+    """
+    raise NotImplementedError
+
+
+def booking_machine() -&gt; dict:
+    """Return the canonical Booking state machine, built via build_machine
+    from BOOKING_STATES, BOOKING_INITIAL, BOOKING_FINAL_STATES, BOOKING_TRANSITIONS.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 20). The 20 tests, grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_machine</code></td>
+<td style="text-align: right;">4</td>
+<td>basic construction; unknown initial/final/transition-state rejected</td>
+</tr>
+<tr>
+<td><code>available_transitions</code> / <code>fire</code> basics</td>
+<td style="text-align: right;">3</td>
+<td>unguarded match; happy-path firing; no-match error</td>
+</tr>
+<tr>
+<td>ambiguity rejection</td>
+<td style="text-align: right;">2</td>
+<td>two unconditional transitions on the same (state, event); two guarded transitions both true at once</td>
+</tr>
+<tr>
+<td><code>is_final</code></td>
+<td style="text-align: right;">1</td>
+<td>final vs. non-final</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td style="text-align: right;">2</td>
+<td>multi-step happy path; propagates an error on a bad event</td>
+</tr>
+<tr>
+<td><code>reachable_states</code></td>
+<td style="text-align: right;">2</td>
+<td>toy machine; a deliberately unreachable state is excluded</td>
+</tr>
+<tr>
+<td>the canonical Booking machine</td>
+<td style="text-align: right;">6</td>
+<td>states/initial/final match Week 7 Lecture B exactly; confirmed path; waitlist path; no-show path; overlapping capacity guards rejected; every state reachable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). Getting <code>build_machine</code>, <code>available_transitions</code>, and <code>fire</code> right earns the bulk of the points even before <code>booking_machine</code> is attempted.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fire</code> is implemented in terms of <code>available_transitions</code> (not a second, separate matching loop)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Errors raised as <code>StateMachineError</code> with a message naming the state and event</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctly explains why "more than one match" is treated as an error, not resolved by picking the first</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Explicitly connects this to Week 7 Lecture B's overlapping-guard discussion (for example two Confirmed→Cancelled transitions with overlapping guards)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li><code>fire</code> re-implements the (state, event, guard) matching logic separately from <code>available_transitions</code> → −5 code quality even if tests pass.</li>
+<li><code>reachable_states</code> that only looks one hop deep instead of traversing the whole graph → autograder test fails (already counted).</li>
+<li>Guard keys hardcoded with different spelling than the table in the README (e.g., <code>seatsAvailable</code> instead of <code>seats_available</code>) → every Booking-machine test fails; check spelling first if that whole group is red.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-03/tests -v</code> runs the reference solution (20/20).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>state_machine.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/state_machine.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 03 — State Machine Engine (reference solution)."""
+from __future__ import annotations
+
+BOOKING_STATES = {"Requested", "Confirmed", "Waitlisted", "CheckedIn", "Completed", "Cancelled", "NoShow"}
+BOOKING_INITIAL = "Requested"
+BOOKING_FINAL_STATES = {"Completed", "Cancelled", "NoShow"}
+BOOKING_TRANSITIONS = [
+    {"source": "Requested", "event": "capacityChecked", "guard": "seats_available", "target": "Confirmed"},
+    {"source": "Requested", "event": "capacityChecked", "guard": "class_full", "target": "Waitlisted"},
+    {"source": "Waitlisted", "event": "spotOpened", "guard": "next_in_line", "target": "Confirmed"},
+    {"source": "Waitlisted", "event": "memberCancels", "guard": None, "target": "Cancelled"},
+    {"source": "Confirmed", "event": "memberCancels", "guard": "before_class_start", "target": "Cancelled"},
+    {"source": "Confirmed", "event": "checkIn", "guard": "on_class_day_before_end", "target": "CheckedIn"},
+    {"source": "Confirmed", "event": "classEnds", "guard": "never_checked_in", "target": "NoShow"},
+    {"source": "CheckedIn", "event": "classEnds", "guard": None, "target": "Completed"},
+]
+
+
+class StateMachineError(ValueError):
+    """Raised for an invalid machine definition or an invalid firing."""
+
+
+def build_machine(states: set, initial: str, final_states: set, transitions: list) -&gt; dict:
+    if initial not in states:
+        raise StateMachineError(f"initial state {initial!r} is not in states")
+    unknown_final = final_states - states
+    if unknown_final:
+        raise StateMachineError(f"final_states contains unknown state(s): {sorted(unknown_final)}")
+    for t in transitions:
+        if t["source"] not in states:
+            raise StateMachineError(f"transition references unknown source state {t['source']!r}")
+        if t["target"] not in states:
+            raise StateMachineError(f"transition references unknown target state {t['target']!r}")
+
+    return {
+        "states": set(states),
+        "initial": initial,
+        "final_states": set(final_states),
+        "transitions": list(transitions),
+    }
+
+
+def available_transitions(machine: dict, state: str, event: str, context: dict) -&gt; list:
+    ctx = context or {}
+    return [
+        t for t in machine["transitions"]
+        if t["source"] == state and t["event"] == event
+        and (t["guard"] is None or ctx.get(t["guard"]) is True)
+    ]
+
+
+def fire(machine: dict, state: str, event: str, context: dict = None) -&gt; str:
+    matches = available_transitions(machine, state, event, context)
+    if len(matches) == 0:
+        raise StateMachineError(f"no transition from {state!r} on event {event!r}")
+    if len(matches) &gt; 1:
+        raise StateMachineError(f"ambiguous transition from {state!r} on event {event!r}")
+    return matches[0]["target"]
+
+
+def is_final(machine: dict, state: str) -&gt; bool:
+    return state in machine["final_states"]
+
+
+def run(machine: dict, state: str, events: list) -&gt; list:
+    visited = [state]
+    current = state
+    for event, context in events:
+        current = fire(machine, current, event, context)
+        visited.append(current)
+    return visited
+
+
+def reachable_states(machine: dict) -&gt; set:
+    seen = {machine["initial"]}
+    stack = [machine["initial"]]
+    while stack:
+        cur = stack.pop()
+        for t in machine["transitions"]:
+            if t["source"] == cur and t["target"] not in seen:
+                seen.add(t["target"])
+                stack.append(t["target"])
+    return seen
+
+
+def booking_machine() -&gt; dict:
+    return build_machine(BOOKING_STATES, BOOKING_INITIAL, BOOKING_FINAL_STATES, BOOKING_TRANSITIONS)
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-03", "title": "Lab 03 \u2014 State Machine Engine"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-07-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

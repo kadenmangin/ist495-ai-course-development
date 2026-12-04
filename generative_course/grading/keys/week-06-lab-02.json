@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-02",
+ "title": "Class Diagram Checker",
+ "week": 6,
+ "due": 7,
+ "source": "course/labs/lab-02/rubric.md",
+ "solution_file": "course/labs/lab-02/solution",
+ "context_files": [
+  "course/labs/lab-02/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-02/tests",
+  "tests": 28,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "build_index structure",
+    "tests": 1,
+    "focus": "classes indexed correctly"
+   },
+   {
+    "group": "build_index errors",
+    "tests": 4,
+    "focus": "duplicate class, unknown refs (generalization/association/aggregation), self-generalization"
+   },
+   {
+    "group": "generalization helpers",
+    "tests": 3,
+    "focus": "`direct_parent`/`ancestors`; cycle detection on clean and cyclic models"
+   },
+   {
+    "group": "multiplicity validity",
+    "tests": 13,
+    "focus": "parametrized valid (7) and invalid (6) token checks"
+   },
+   {
+    "group": "multiplicity violations",
+    "tests": 2,
+    "focus": "detects a bad token; empty on a valid model"
+   },
+   {
+    "group": "aggregation whole check",
+    "tests": 2,
+    "focus": "flags a many-valued whole; empty on a valid model"
+   },
+   {
+    "group": "validate orchestrator",
+    "tests": 2,
+    "focus": "clean model reports `ok: True`; structural error soft-fails"
+   }
+  ]
+ },
+ "grader_notes": "- `ancestors` that infinite-loops on a cyclic model instead of capping steps → autograder test may pass by luck but code-quality deduction if reviewed; the starter docstring explicitly asks for a step cap.\n- Treating `\"*\"` alone as invalid (forgetting it's shorthand for `\"0..*\"`) → autograder test fails (already counted).\n- Duplicating the multiplicity-regex logic inline in both `multiplicity_violations` and elsewhere → −5 code quality.\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-02/tests -v` runs the reference solution (28/28).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "Multiplicity-token parsing lives in one function, reused by `multiplicity_violations`",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Multiplicity-token parsing lives in one function, reused by `multiplicity_violations`"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, short functions, docstrings kept or improved",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, short functions, docstrings kept or improved"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "Errors raised as `ClassDiagramError` with a message naming the offending class",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Errors raised as `ClassDiagramError` with a message naming the offending class"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): run the checker against a shrunk version (5–6 classes) of your own Assignment 4 class model; report what it found (even if \"nothing,\" say what you checked), and explain in your own words why a many-valued aggregation \"whole\" is usually a modeling mistake, not a valid design. AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Runs the checker against a shrunk (5–6 class) version of their own Assignment 4 model and reports the result honestly",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Runs the checker against a shrunk (5–6 class) version of their own Assignment 4 model and reports the result honestly"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Explains in their own words why a many-valued aggregation \"whole\" is usually a mistake, connecting it to the diamond-placement mistake covered in Week 6 Lecture B",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Explains in their own words why a many-valued aggregation \"whole\" is usually a mistake, connecting it to the diamond-placement mistake covered in Week 6 Lecture B"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-06-lab-02"
+}

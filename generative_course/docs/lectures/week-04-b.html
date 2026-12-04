@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 Lecture B: Requirements determination</title>
+<meta name="description" content="Lecture B of week 4 of IST 420: Requirements determination.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-04.html">Lectures</a> / <span>Week 4 Lecture B</span></p><h1 class="lec-title">Week 4 · Lecture B: Requirements determination</h1><div class="lec-meta"><span class="badge">~53 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 52:40 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-04/week-04-b-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">7:50</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-2.mp4"><span class="t">Part 2</span><span class="d">8:10</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-3.mp4"><span class="t">Part 3</span><span class="d">9:43</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-4.mp4"><span class="t">Part 4</span><span class="d">8:02</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-5.mp4"><span class="t">Part 5</span><span class="d">7:38</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-04/week-04-b-part-6.mp4"><span class="t">Part 6</span><span class="d">11:17</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Requirements determination is the work of finding out what a new system must do and how well it must do it, then writing that down so everyone can build, test and judge the system against it. A requirement is a statement about the system, and it answers a "what" question rather than a "how" question. Requirements come in two broad kinds: functional requirements describe things the system does or holds, and non-functional requirements describe qualities such as speed, security and ease of use. Analysts gather them with five core techniques (interviews, Joint Application Development (JAD) sessions, questionnaires, document analysis and observation), and each technique sees the problem from a different angle with its own blind spots. Storyboarding and prototyping help stakeholders react to something concrete, and artificial intelligence (AI) tools can speed up the paperwork if you verify every output. This lecture follows the Pulse Fitness Booking and Membership System (PBMS) project from raw complaints to testable requirement statements. It also prepares you for Assignment 2, the Requirements Determination Plan and Findings, which is due at the start of Week 5.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst is hired to turn vague organizational pain into something a team can build. At Pulse Fitness nobody walks in and says "we need a waitlist state machine"; they say "booking is a mess" or "I shout names across the lobby." The quality of what the analyst writes down in the next few weeks decides whether the design, the code and the tests aim at the right target. A missed requirement found late is expensive because models, screens and data structures already depend on the wrong assumption. Choosing the wrong technique is just as costly: ask only the studio managers and you will design for the people who watch the problem instead of the people who live inside it. The same skills carry into every later assignment, because use cases, class models and test plans all start from the requirement list you build now.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Classify a requirement statement as functional, non-functional or mixed, and rewrite a vague statement into a testable one. <span class="co-tag">CO-3</span></li>
+<li>Plan and run each of the five gathering techniques, including the habits that protect against its typical bias. <span class="co-tag">CO-3</span></li>
+<li>Compare the techniques on depth, breadth, integration of information, user involvement and cost, and justify a sequence for a given project. <span class="co-tag">CO-3</span></li>
+<li>Explain when storyboarding, prototyping and AI assistance help requirements work, and what cautions apply to each. <span class="co-tag">CO-3</span></li>
+<li>Derive business, functional and non-functional requirements from a raw stakeholder quote and trace each back to its source. <span class="co-tag">CO-3</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Requirement</dt><dd>A statement of what a system must do or what quality it must have, written so it can be checked.</dd></div><div class="termcard"><dt>Requirements determination</dt><dd>The process of gathering, analyzing and documenting what stakeholders need from a new system.</dd></div><div class="termcard"><dt>Business requirement</dt><dd>A statement of why the organization needs something, written in business terms and independent of any system feature.</dd></div><div class="termcard"><dt>Functional requirement</dt><dd>A requirement for a process the system performs or information it must contain.</dd></div><div class="termcard"><dt>Non-functional requirement</dt><dd>A requirement for a behavioral property or quality of the system, such as performance, security, usability or reliability.</dd></div><div class="termcard"><dt>Joint Application Development (JAD)</dt><dd>A structured, facilitated working session that brings many stakeholders and analysts together to define requirements.</dd></div><div class="termcard"><dt>Closed, open and probing questions</dt><dd>Questions that ask for a specific fact, invite a broad answer, or dig deeper into an earlier answer.</dd></div><div class="termcard"><dt>As-is system</dt><dd>The current way work is done, with its tools, forms and workarounds, as opposed to the to-be system that will replace it.</dd></div><div class="termcard"><dt>Hawthorne effect</dt><dd>The tendency of people to change their behavior because they know they are being observed.</dd></div><div class="termcard"><dt>Future enhancements list</dt><dd>A parking lot for valid needs that fall outside the current project scope.</dd></div><div class="termcard"><dt>Traceability</dt><dd>The ability to follow a requirement back to its source and forward to the models, code and tests that satisfy it.</dd></div></dl></section>
+<section class="lsec" id="what-a-requirement-is-and-the-two-kinds"><h2>What a requirement is and the two kinds</h2><p>A requirement is a statement about the system that you could, in principle, check. "The system lets a member cancel a booking" can be checked by trying it. "Members love the app" cannot. Requirements determination is the work of gathering, analyzing and documenting these statements from the people who will use, pay for, run and be affected by the system. Its purpose is to turn the high-level business need that justified the project (the system request and the charter you wrote for Assignment 1) into detailed statements precise enough to feed models, screens and code.</p>
+<p>Notice what a requirement is not. It is not a design. "A dropdown lists the waitlisted members" is a screen decision; "the front desk can see who is on the waitlist for a class" is the need behind it. Keeping to the "what" leaves the design team free to find a good "how."</p>
+<h3 id="functional-requirements">Functional requirements</h3>
+<p>A <strong>functional requirement</strong> describes something the system does or something it must hold. It names an action, a calculation, a rule, an output or a piece of information. The usual test is whether you could demonstrate it by walking someone through the system. Pulse Fitness examples:</p>
+<ul>
+<li>A member can join the waitlist when a class is full.</li>
+<li>When a Confirmed booking is cancelled, the system promotes the first Waitlisted member and notifies them.</li>
+<li>An equipment coordinator can record that a treadmill is out of service and add a note about the fault.</li>
+<li>A studio manager can produce a report of class fill rates across all four studios.</li>
+</ul>
+<h3 id="non-functional-requirements">Non-functional requirements</h3>
+<p>A <strong>non-functional requirement</strong> describes how well the system must do its work or under what conditions. Textbooks group them into families, and the groups give you a checklist of questions to ask stakeholders:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>What it asks</th>
+<th>Pulse Fitness example (illustrative targets)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>How fast, how many at once?</td>
+<td>Check-in takes 5 seconds or less for 95 percent of members at peak.</td>
+</tr>
+<tr>
+<td>Usability and accessibility</td>
+<td>How easy, for whom?</td>
+<td>A new front-desk associate completes check-in unaided after 30 minutes of training. Booking screens meet WCAG 2.1 level AA, the Web Content Accessibility Guidelines.</td>
+</tr>
+<tr>
+<td>Reliability and availability</td>
+<td>How dependable?</td>
+<td>Booking is available 99.9 percent of studio opening hours.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Who may see or do what, and how is data protected?</td>
+<td>Card numbers are encrypted in storage and in transit.</td>
+</tr>
+<tr>
+<td>Scalability and maintainability</td>
+<td>Can it grow and be changed cheaply?</td>
+<td>Northside, the fifth studio, can be added without redesigning the data model.</td>
+</tr>
+<tr>
+<td>Constraints and environment</td>
+<td>What must it fit into?</td>
+<td>PBMS integrates with the existing payment gateway instead of replacing it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The numbers above are starting points chosen for teaching; in a real project you would agree each number with the stakeholders who will live with it. Case packet facts (four studios, a fifth planned, the existing payment gateway) are real parts of the Pulse Fitness case.</p>
+<h3 id="three-levels-not-two">Three levels, not two</h3>
+<p>Assignment 2 asks for business, functional and non-functional requirements, so keep the three levels straight. A <strong>business requirement</strong> states why: "Members should start classes on time." A functional requirement states what the system does to serve that goal. A non-functional requirement states the quality that makes the function acceptable. One complaint can produce all three, as the figure shows.</p>
+<figure class="diagram" id="fig-w04b-quote-to-requirements"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="A quote from a front-desk associate on the left with arrows to three boxes: a business requirement about queues at peak, a functional requirement to find and check in a member by typing the first letters of a name, and a non-functional requirement of five seconds or less for ninety-five percent of members at peak"><title>From one stakeholder quote to three requirements</title><desc>A front-desk associate's quote on the left leads, with arrows, to a business requirement (why), a functional requirement (what the system does) and a non-functional requirement (how well it does it), each traced back to the quote by an identifier.</desc><defs><marker id="w04b-quote-to-requirements-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker></defs><path class="dg-note" d="M14 80H202L214 92V250H14Z"/><path class="dg-line" d="M202 80V92H214"/><text class="dg-muted" x="114.0" y="170.0" text-anchor="middle"></text><text class="dg-text" x="26" y="112" text-anchor="start">"On a Saturday rush</text><text class="dg-text" x="26" y="131" text-anchor="start">I call names across</text><text class="dg-text" x="26" y="150" text-anchor="start">the lobby because</text><text class="dg-text" x="26" y="169" text-anchor="start">the tablet is slow</text><text class="dg-text" x="26" y="188" text-anchor="start">to find anyone."</text><text class="dg-muted" x="114" y="268" text-anchor="middle" style="font-size:12px;">Quote Q1: front-desk associate</text><text class="dg-muted" x="114" y="286" text-anchor="middle" style="font-size:12px;">(interview and observation)</text><rect class="dg-accent" x="300" y="14" width="400" height="84" rx="6"/><text class="dg-text" x="500.0" y="61.0" text-anchor="middle"></text><text class="dg-text" x="314" y="38" text-anchor="start" style="font-weight:700;">Business requirement  (why)</text><text class="dg-text" x="314" y="58" text-anchor="start" style="font-size:13px;">BR-1  Members should start classes on time,</text><text class="dg-text" x="314" y="74" text-anchor="start" style="font-size:13px;">so front-desk check-in must not form a queue</text><text class="dg-text" x="314" y="90" text-anchor="start" style="font-size:13px;">at peak.</text><rect class="dg-box" x="300" y="118" width="400" height="92" rx="6"/><text class="dg-text" x="500.0" y="169.0" text-anchor="middle"></text><text class="dg-text" x="314" y="142" text-anchor="start" style="font-weight:700;">Functional requirement  (what the system does)</text><text class="dg-text" x="314" y="162" text-anchor="start" style="font-size:13px;">FR-1  The system shall let an associate find a</text><text class="dg-text" x="314" y="178" text-anchor="start" style="font-size:13px;">member's booking by typing the first letters</text><text class="dg-text" x="314" y="194" text-anchor="start" style="font-size:13px;">of the member's name, and check them in.</text><rect class="dg-box" x="300" y="230" width="400" height="84" rx="6"/><text class="dg-text" x="500.0" y="277.0" text-anchor="middle"></text><text class="dg-text" x="314" y="254" text-anchor="start" style="font-weight:700;">Non-functional requirement  (how well)</text><text class="dg-text" x="314" y="274" text-anchor="start" style="font-size:13px;">NFR-1  From search to confirmation, check-in</text><text class="dg-text" x="314" y="290" text-anchor="start" style="font-size:13px;">shall take 5 seconds or less for 95 percent of</text><text class="dg-text" x="314" y="306" text-anchor="start" style="font-size:13px;">members at peak.</text><path class="dg-line" d="M214.0 136.8 L351.3 98.0" marker-end="url(#w04b-quote-to-requirements-m-filled)"/><path class="dg-line" d="M214.0 164.7 L300.0 164.5" marker-end="url(#w04b-quote-to-requirements-m-filled)"/><path class="dg-line" d="M214.0 192.7 L348.5 230.0" marker-end="url(#w04b-quote-to-requirements-m-filled)"/></svg><figcaption>One raw quote can yield a business requirement (why), a functional requirement (what) and a non-functional requirement (how well), each traceable to the same source.</figcaption></figure>
+<h3 id="practice-sorting">Practice sorting</h3>
+<p>Sorting is easier than it sounds until a sentence hides two requirements. Try the sorter, and watch for the "mixed" statements.</p>
+<figure class="widget" id="widget-requirement-sorter" data-widget="requirement-sorter"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Classify fifteen Pulse Fitness statements as functional, non-functional or mixed; each answer shows the reasoning and, for vague or mixed statements, a better wording.</figcaption></figure></section>
+<section class="lsec" id="requirement-quality"><h2>Requirement quality</h2><p>Gathering statements is not enough; each one has to be good enough to design and test against. Standards for requirements engineering, such as ISO/IEC/IEEE 29148, describe the same set of qualities in slightly different words. A practical version for this course:</p>
+<ul>
+<li><strong>Necessary</strong>: someone with authority needs it, and dropping it would leave a real gap.</li>
+<li><strong>Unambiguous</strong>: two readers cannot reasonably understand it differently.</li>
+<li><strong>Singular</strong>: one statement carries one requirement, so it can be accepted, rejected, tested and traced on its own.</li>
+<li><strong>Verifiable</strong>: you can describe a test, a measurement or a demonstration that would show it is met.</li>
+<li><strong>Feasible</strong>: it can be built within the budget, the schedule and the technology available.</li>
+<li><strong>Free of design</strong>: it states the need, not the screen layout or the database table.</li>
+<li><strong>Traceable</strong>: it has an identifier and a known source.</li>
+</ul>
+<p>Vague words are the most common quality failure. Compare:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Weak statement</th>
+<th>Problem</th>
+<th>Stronger version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The system should be fast.</td>
+<td>No measure; "fast" is a feeling.</td>
+<td>Class search results appear within 2 seconds for 95 percent of searches during peak hours.</td>
+</tr>
+<tr>
+<td>The system handles waitlists.</td>
+<td>Verb is too broad to test.</td>
+<td>When a Confirmed booking is cancelled and the class has Waitlisted bookings, the system moves the first Waitlisted booking to Confirmed and notifies the member.</td>
+</tr>
+<tr>
+<td>The front desk can check members in quickly and the screen is easy to read.</td>
+<td>Two requirements, one vague.</td>
+<td>FR: the front desk can check in a member from the class roster. NFR: roster text is legible at arm's length on the front-desk tablet.</td>
+</tr>
+<tr>
+<td>Use a dropdown to choose the class.</td>
+<td>A design decision posing as a need.</td>
+<td>A member can select a class session to book.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two habits make this practical. First, write every non-functional requirement with a number and a condition, because "how well" can only be checked against a measure. Second, give each statement an identifier, a priority, and a source, so later work can point back to it. A minimal requirements table looks like this:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Statement</th>
+<th>Type</th>
+<th>Priority</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-03</td>
+<td>The system promotes the first Waitlisted member when a spot opens and notifies them.</td>
+<td>Functional</td>
+<td>High</td>
+<td>Case packet</td>
+</tr>
+<tr>
+<td>NFR-01</td>
+<td>Check-in takes 5 seconds or less for 95 percent of members at peak.</td>
+<td>Non-functional</td>
+<td>High</td>
+<td>Q1, front-desk interview</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use "shall" for statements that are mandatory, and keep the same verb throughout a document so readers can tell requirements from commentary.</p></section>
+<section class="lsec" id="best-practices-while-gathering"><h2>Best practices while gathering</h2><h3 id="collect-now-classify-later">Collect now, classify later</h3>
+<p>Know the difference between the two kinds, but do not make stakeholders wrestle with it. If you stop a studio manager mid-sentence to ask "is that functional or non-functional?", you interrupt the flow of ideas, and the manager has no reason to care about the answer. Write the statement in their words, keep the source, and sort it afterward in your own notes. The sorter above is the later step; it is for you, not for them. The same logic lets you split mixed statements after the meeting rather than during it.</p>
+<h3 id="control-scope-and-keep-a-future-enhancements-list">Control scope, and keep a future enhancements list</h3>
+<p>Requirements gathering continues through the analysis phase, because answers raise new questions. That openness has a danger: every conversation can add wishes, and a project with a fixed budget and a fixed date cannot absorb them all. The antidote is the scope in your charter. For Pulse Fitness the case packet already lists what is out of scope: rebuilding payment processing, a public marketing website, a loyalty or rewards program, support for multiple owners and nutrition tracking.</p>
+<p>When a member says "I'd love points for attending classes," the right response is not "no" and not "yes." It is: record it, note who asked, and place it on a <strong>future enhancements list</strong>. A need that is valid but outside the current scope should be visible, dated and revisited at the next planning point. Everyone who raised an idea can see it was heard, and the project boundary holds.</p></section>
+<section class="lsec" id="interviews"><h2>Interviews</h2><p>An interview is the most familiar technique: ask a stakeholder questions and listen. It is flexible, produces depth, and lets you follow surprises. It also costs real hours, because you must schedule people, talk with them one at a time, and write the notes up. The process has five steps.</p>
+<ol>
+<li><strong>Select the people and build a schedule.</strong> Cover the hierarchy, not just the top. At Pulse Fitness that means front-desk associates, instructors, personal trainers, equipment coordinators and studio managers, plus the sponsor. Managers see the problem from a distance; associates fight with it every shift.</li>
+<li><strong>Design the questions.</strong> Decide the goals of this particular interview and choose the mix of question types below.</li>
+<li><strong>Prepare.</strong> Decide how structured the session will be. An unstructured interview has goals but few set questions and suits early exploration. A structured interview follows a prepared list in a logical order and suits comparison across many people. Read the documents first, so you do not waste an hour asking what a form already says. Prepare the person too: tell them the purpose and how long it will take.</li>
+<li><strong>Conduct.</strong> Explain why you are there, listen more than you speak, and take notes (or record with permission). Choose an order, top-down or bottom-up, as described below.</li>
+<li><strong>Follow up.</strong> Write up your notes while memory is fresh, send a short summary back, and ask the interviewee to correct anything you misunderstood. Corrections at this stage cost minutes; the same corrections after design cost weeks.</li>
+</ol>
+<h3 id="three-kinds-of-question">Three kinds of question</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it does</th>
+<th>Pulse Fitness example</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed</td>
+<td>Asks for a specific fact or a choice.</td>
+<td>How many classes at Uptown fill up in a typical week?</td>
+<td>Gives exact answers but nothing beyond what you thought to ask.</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>Invites a broad answer in the person's words.</td>
+<td>What parts of your shift take longer than they should?</td>
+<td>Answers wander; you have to steer without leading.</td>
+</tr>
+<tr>
+<td>Probing</td>
+<td>Follows up on what was just said.</td>
+<td>Can you give me an example? What happens next?</td>
+<td>Needs a listener who is paying attention rather than reading the next question.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good interview mixes all three: open questions to discover, closed questions to pin down numbers, and probing questions to reach the reason beneath an offhand remark. Avoid leading questions such as "Wouldn't a waitlist fix this?"; they teach the person what you want to hear.</p>
+<h3 id="top-down-and-bottom-up">Top-down and bottom-up</h3>
+<p>In a <strong>top-down</strong> interview you begin with broad, general questions and narrow to specifics. In a <strong>bottom-up</strong> interview you begin with specific, concrete questions and work toward the bigger picture. Top-down suits a person who has a clear view of goals and wants to talk about them; bottom-up suits someone who is nervous or who lives in the details, such as a front-desk associate who would rather describe yesterday's rush than discuss strategy. Many interviews start one way and switch.</p>
+<figure class="diagram" id="fig-w04b-interview-levels"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Three stacked boxes from very general to very specific with Pulse Fitness questions, a downward arrow labeled top-down on the left and an upward arrow labeled bottom-up on the right"><title>Top-down and bottom-up interview question order</title><desc>Three levels of interview question from very general to very specific, with Pulse Fitness examples. A top-down interview starts at the general level and moves down; a bottom-up interview starts with specific questions and moves up.</desc><defs><marker id="w04b-interview-levels-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker></defs><rect class="dg-box" x="110.0" y="40" width="500" height="78" rx="6"/><text class="dg-text" x="360" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;">High level, very general</text><text class="dg-muted" x="360" y="92" text-anchor="middle" style="font-size:12px;">How could booking work better at Pulse?</text><rect class="dg-box" x="130.0" y="140" width="460" height="78" rx="6"/><text class="dg-text" x="360" y="168" text-anchor="middle" style="font-size:13px;font-weight:700;">Medium level, moderately specific</text><text class="dg-muted" x="360" y="192" text-anchor="middle" style="font-size:12px;">How could we cut class no-shows?</text><rect class="dg-box" x="150.0" y="240" width="420" height="78" rx="6"/><text class="dg-text" x="360" y="268" text-anchor="middle" style="font-size:13px;font-weight:700;">Low level, very specific</text><text class="dg-muted" x="360" y="292" text-anchor="middle" style="font-size:12px;">What reminder would have stopped your last no-show?</text><text class="dg-text" x="360" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">Interview question levels</text><path class="dg-line" d="M70.0 60.0 L70.0 300.0" marker-end="url(#w04b-interview-levels-m-filled)"/><text class="dg-text" x="70" y="322" text-anchor="middle" style="font-size:13px;font-weight:700;">Top-down</text><text class="dg-muted" x="70" y="46" text-anchor="middle" style="font-size:12px;">start general</text><path class="dg-line" d="M650.0 300.0 L650.0 60.0" marker-end="url(#w04b-interview-levels-m-filled)"/><text class="dg-text" x="650" y="322" text-anchor="middle" style="font-size:13px;font-weight:700;">Bottom-up</text><text class="dg-muted" x="650" y="46" text-anchor="middle" style="font-size:12px;">end general</text></svg><figcaption>The same topic asked at three levels. Top-down moves from the general question to the specific one; bottom-up moves the other way.</figcaption></figure>
+<p>The loudest-voice trap applies here. If you only interview people who are easy to schedule or high in the organization, your requirements will reflect their view. Plan the interview list deliberately.</p></section>
+<section class="lsec" id="jad-sessions-and-questionnaires"><h2>JAD sessions and questionnaires</h2><h3 id="joint-application-development">Joint Application Development</h3>
+<p><strong>Joint Application Development</strong> (JAD) replaces a string of separate interviews with one structured, facilitated meeting where analysts and stakeholders work on requirements together. The strength is integration: when the instructor who wants flexible booking rules hears the front-desk lead explain what flexibility costs at the desk, the conflict is surfaced and negotiated in the room, and the whole group hears the same debate.</p>
+<p>The elements that make a JAD session work:</p>
+<ul>
+<li><strong>A trained facilitator</strong> who stays neutral, keeps to the agenda, draws out quiet participants and stops one voice from dominating. This is the hardest skill in the technique.</li>
+<li><strong>About 10 to 20 users</strong>, chosen to represent the roles that matter. Fewer and you miss perspectives; many more and nobody gets to speak.</li>
+<li><strong>One or two scribes</strong> who record decisions and open issues so the facilitator can concentrate on the conversation.</li>
+<li><strong>Ground rules</strong> agreed at the start: stay on the agenda, one conversation at a time, criticize ideas rather than people, decisions are recorded, open issues are parked.</li>
+<li><strong>Careful planning</strong>: a clear purpose, a published agenda, advance reading, and participants who bring the documents or manuals they actually use.</li>
+<li><strong>Remote options.</strong> If people cannot meet in one place, video-based sessions work, but the facilitator must work harder to manage turn-taking and to keep documents visible.</li>
+</ul>
+<p>At Pulse Fitness, a JAD session might include two front-desk associates, two instructors, a personal trainer, an equipment coordinator, two studio managers and the corporate operations lead, with the analyst as facilitator or with an outside facilitator and the analyst as a scribe. It is expensive in people-hours, so it earns its place when there are real conflicts to resolve.</p>
+<h3 id="questionnaires">Questionnaires</h3>
+<p>A <strong>questionnaire</strong> is a written set of questions given to many people. It can be paper or electronic. Its strengths are reach and cost per respondent: you can ask all roughly 20 front-desk associates, or a sample of the roughly 9,000 members, at the same time. It suits situations where you need both facts and opinions from a large group, and it is often the only practical option when the users are outside the organization, as members are.</p>
+<p>Its weaknesses are shallowness and no chance to probe. Respondents interpret questions their own way and you cannot ask them what they meant. A questionnaire also cannot surface what nobody thought to put on it. Good practice:</p>
+<ul>
+<li>Write mostly closed questions (multiple choice, rating scales, rankings) so answers can be tallied, and add one or two open comment boxes.</li>
+<li>Keep it short and ask one thing per question.</li>
+<li>Pilot it with a few people before sending; ambiguity is easy to see from outside.</li>
+<li>Plan who you will send it to and how you will follow up. Watch for <strong>self-selection</strong>: if only the most annoyed members reply, the results overstate the pain.</li>
+</ul></section>
+<section class="lsec" id="document-analysis-and-observation"><h2>Document analysis and observation</h2><h3 id="document-analysis">Document analysis</h3>
+<p><strong>Document analysis</strong> studies the artifacts of the current system to learn how work is really done today, the as-is system. Technical documents (if any exist) and user documents both help: forms, reports, internal messages, policy manuals, and logs. At Pulse Fitness the candidates are the ClassSpot configuration and exports, FitBill's report templates, the paper equipment binder and spreadsheet, the complaint log, and any written policies for cancellations.</p>
+<p>What to look for:</p>
+<ul>
+<li><strong>Fields people added.</strong> A hand-written note in a margin, a sticky note stuck to a form, or an extra column in the equipment spreadsheet shows a need the official system never served.</li>
+<li><strong>Fields nobody uses.</strong> A box that is always blank may reflect a requirement that no longer exists.</li>
+<li><strong>Rules in writing.</strong> A cancellation policy may say members can cancel up to two hours before class; check whether that is what the front desk really does.</li>
+<li><strong>Data you will need to migrate.</strong> The documents reveal what information exists and how clean it is.</li>
+</ul>
+<p>Document analysis needs no one's time and no special training, so it is a good first step. Its limit is that documents record the designed process, not the lived one. They tell you what, not why, and they can be out of date.</p>
+<h3 id="observation">Observation</h3>
+<p><strong>Observation</strong> means watching people do the work, either from the side or by shadowing them for part of a shift. People forget parts of their routine, describe the official version, or do things so automatically they never mention them. Observation catches the gap between what people say and what they do, and it is a useful check on information from interviews and questionnaires. Watching a Saturday-morning rush at one studio would likely show a workaround, a shouted head count or a sticky note, that nobody would think to describe.</p>
+<p>Observation has its own cautions:</p>
+<ul>
+<li><strong>The Hawthorne effect.</strong> People who know they are being watched often change their behavior, usually by working more carefully or following the official procedure. The name comes from productivity studies at the Hawthorne Works, a Western Electric factory, in the early twentieth century; how those studies should be interpreted is debated, but the practical lesson is sound. Reduce the effect by explaining your purpose, staying in the background, observing for long enough that people relax, and not interrupting or correcting.</li>
+<li><strong>Periodic activity.</strong> A single shift misses what happens weekly, monthly or seasonally. Month-end billing runs, the January membership surge and the quarterly equipment inspection do not appear on a random Tuesday. Ask what happens at other times, and schedule observation to catch the rare but important events.</li>
+<li><strong>Limited breadth.</strong> You can only be in one place at a time, so a day at one studio does not tell you how Eastgate differs.</li>
+</ul></section>
+<section class="lsec" id="comparing-techniques-and-building-a-plan"><h2>Comparing techniques and building a plan</h2><p>No technique does everything. To compare them, ask five questions about how each works:</p>
+<ul>
+<li><strong>Depth</strong>: How much detail and reasoning does it give about each topic?</li>
+<li><strong>Breadth</strong>: How many people or how much of the organization does it reach?</li>
+<li><strong>Integration of information</strong>: Does it bring different views together and resolve conflicts, or leave you to reconcile separate pieces afterward?</li>
+<li><strong>User involvement</strong>: How much do users take part in shaping the requirements rather than being asked or watched?</li>
+<li><strong>Cost</strong>: How much analyst and stakeholder time and money does it consume?</li>
+</ul>
+<p>The heatmap shows a reasoned rating for each. These are relative and typical; how you run a technique shifts them, and you should be able to defend any rating by explaining why it follows from how the technique works.</p>
+<figure class="diagram" id="fig-w04b-technique-heatmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-label="A grid of five techniques against depth, breadth, integration, user involvement and cost, each cell labeled low, medium or high and shaded by amount. Interviews and JAD are high on depth; questionnaires and document analysis are high on breadth; JAD is high on integration and user involvement."><title>Technique comparison heatmap</title><desc>Heatmap of five requirements-gathering techniques rated Low, Medium or High on depth, breadth, integration of information, user involvement and cost. Interviews: high depth, low breadth, low integration, medium involvement, medium cost. JAD: high depth, medium breadth, high integration, high involvement, medium cost. Questionnaires: low depth, high breadth, low integration, low involvement, low cost. Document analysis: low depth, high breadth, low integration, low involvement, low cost. Observation: medium depth, low breadth, low integration, low involvement, medium cost.</desc><text class="dg-text" x="222.0" y="52" text-anchor="middle" style="font-size:13px;font-weight:600;">Depth</text><text class="dg-text" x="326.0" y="52" text-anchor="middle" style="font-size:13px;font-weight:600;">Breadth</text><text class="dg-text" x="430.0" y="52" text-anchor="middle" style="font-size:13px;font-weight:600;">Integration</text><text class="dg-text" x="534.0" y="42" text-anchor="middle" style="font-size:13px;font-weight:600;">User</text><text class="dg-text" x="534.0" y="58" text-anchor="middle" style="font-size:13px;font-weight:600;">involvement</text><text class="dg-text" x="638.0" y="52" text-anchor="middle" style="font-size:13px;font-weight:600;">Cost</text><text class="dg-text" x="20" y="97.0" text-anchor="start" style="font-size:13px;font-weight:600;">Interviews</text><rect class="dg-line" x="172" y="72" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="222.0" y="97.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="276" y="72" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="326.0" y="97.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="380" y="72" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="430.0" y="97.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="484" y="72" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="534.0" y="97.0" text-anchor="middle" style="font-size:13px;">Medium</text><rect class="dg-line" x="588" y="72" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="638.0" y="97.0" text-anchor="middle" style="font-size:13px;">Medium</text><text class="dg-text" x="20" y="141.0" text-anchor="start" style="font-size:13px;font-weight:600;">JAD</text><rect class="dg-line" x="172" y="116" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="222.0" y="141.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="276" y="116" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="326.0" y="141.0" text-anchor="middle" style="font-size:13px;">Medium</text><rect class="dg-line" x="380" y="116" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="430.0" y="141.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="484" y="116" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="534.0" y="141.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="588" y="116" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="638.0" y="141.0" text-anchor="middle" style="font-size:13px;">Medium</text><text class="dg-text" x="20" y="185.0" text-anchor="start" style="font-size:13px;font-weight:600;">Questionnaires</text><rect class="dg-line" x="172" y="160" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="222.0" y="185.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="276" y="160" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="326.0" y="185.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="380" y="160" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="430.0" y="185.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="484" y="160" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="534.0" y="185.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="588" y="160" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="638.0" y="185.0" text-anchor="middle" style="font-size:13px;">Low</text><text class="dg-text" x="20" y="229.0" text-anchor="start" style="font-size:13px;font-weight:600;">Document analysis</text><rect class="dg-line" x="172" y="204" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="222.0" y="229.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="276" y="204" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-text" x="326.0" y="229.0" text-anchor="middle" style="font-size:13px;">High</text><rect class="dg-line" x="380" y="204" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="430.0" y="229.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="484" y="204" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="534.0" y="229.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="588" y="204" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="638.0" y="229.0" text-anchor="middle" style="font-size:13px;">Low</text><text class="dg-text" x="20" y="273.0" text-anchor="start" style="font-size:13px;font-weight:600;">Observation</text><rect class="dg-line" x="172" y="248" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="222.0" y="273.0" text-anchor="middle" style="font-size:13px;">Medium</text><rect class="dg-line" x="276" y="248" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="326.0" y="273.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="380" y="248" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="430.0" y="273.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="484" y="248" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-text" x="534.0" y="273.0" text-anchor="middle" style="font-size:13px;">Low</text><rect class="dg-line" x="588" y="248" width="100" height="40" rx="6" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-text" x="638.0" y="273.0" text-anchor="middle" style="font-size:13px;">Medium</text><text class="dg-muted" x="20" y="314" text-anchor="start" style="font-size:12px;">Shade shows how much of each quantity a technique typically gives. For Cost, darker means more expensive.</text><text class="dg-muted" x="20" y="334" text-anchor="start" style="font-size:12px;">Relative ratings reasoned from how each technique works; real projects shift them.</text><rect class="dg-line" x="170" y="348" width="22" height="16" rx="3" style="fill:color-mix(in srgb, var(--accent) 6%, var(--surface));stroke-width:1"/><text class="dg-muted" x="200" y="361" text-anchor="start" style="font-size:12px;">Low</text><rect class="dg-line" x="300" y="348" width="22" height="16" rx="3" style="fill:color-mix(in srgb, var(--accent) 28%, var(--surface));stroke-width:1"/><text class="dg-muted" x="330" y="361" text-anchor="start" style="font-size:12px;">Medium</text><rect class="dg-line" x="430" y="348" width="22" height="16" rx="3" style="fill:color-mix(in srgb, var(--accent) 52%, var(--surface));stroke-width:1"/><text class="dg-muted" x="460" y="361" text-anchor="start" style="font-size:12px;">High</text></svg><figcaption>Technique comparison. Darker cells mean more of the quantity (for cost, more expensive).</figcaption></figure>
+<p>Reasoning behind the cells:</p>
+<ul>
+<li><strong>Interviews</strong> are deep because you can probe, but narrow because each takes an hour of one person's time. Notes from separate interviews are not reconciled until you do it yourself, so integration is low. User involvement is medium: people answer your questions but do not shape the agenda. Cost is medium because of analyst hours.</li>
+<li><strong>JAD</strong> is deep and involves users heavily because they work on requirements themselves. It is the best at integration because disagreements surface live. Breadth is medium: more people than an interview, but only the 10 to 20 who attend. Cost is medium: many people-hours at once and a facilitator, offset by replacing many separate interviews.</li>
+<li><strong>Questionnaires</strong> have the widest reach for the lowest cost per respondent, but depth is low and users are only answering, not collaborating.</li>
+<li><strong>Document analysis</strong> covers the whole formal process, often years of history across all studios, at low cost. It is shallow about people's reasons and involves no users.</li>
+<li><strong>Observation</strong> gives fairly rich insight into actual behavior, though only about what happens to occur in the observed window. Breadth is low and, for analyst time spent waiting, cost is medium.</li>
+</ul>
+<p>Where information comes from also differs. Document analysis and observation describe the as-is system. Interviews, JAD and questionnaires can also ask about problems and improvements, and interviews and JAD can explore the to-be system.</p>
+<h3 id="combine-and-put-them-in-order">Combine, and put them in order</h3>
+<p>A plan combines techniques so that the strengths of one cover the weaknesses of another, and the order matters because early steps make later ones cheaper. A defensible sequence for Pulse Fitness, which is the kind of reasoning Assignment 2 Part A2 asks for:</p>
+<figure class="diagram" id="fig-w04b-pulse-sequence"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="A five-step vertical chain: document analysis, interviews, JAD session, questionnaire, observation, each with a one-line reason"><title>Suggested technique sequence for Pulse Fitness</title><desc>Five requirements-gathering techniques in order: document analysis, interviews, JAD session, member questionnaire, observation, each with a one-line reason for its position.</desc><defs><marker id="w04b-pulse-sequence-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker></defs><rect class="dg-accent" x="14" y="14" width="190" height="52" rx="6"/><text class="dg-text" x="109.0" y="45.0" text-anchor="middle">1  Document analysis</text><text class="dg-text" x="226" y="36" text-anchor="start" style="font-size:13px;">Cheapest step, needs no one's calendar, and</text><text class="dg-text" x="226" y="53" text-anchor="start" style="font-size:13px;">sharpens the questions for the interviews.</text><rect class="dg-box" x="14" y="90" width="190" height="52" rx="6"/><text class="dg-text" x="109.0" y="121.0" text-anchor="middle">2  Interviews</text><text class="dg-text" x="226" y="112" text-anchor="start" style="font-size:13px;">Depth by role: front desk, instructors,</text><text class="dg-text" x="226" y="129" text-anchor="start" style="font-size:13px;">coordinators and studio managers.</text><path class="dg-line" d="M109.0 66.0 L109.0 90.0" marker-end="url(#w04b-pulse-sequence-m-filled)"/><rect class="dg-box" x="14" y="166" width="190" height="52" rx="6"/><text class="dg-text" x="109.0" y="197.0" text-anchor="middle">3  JAD session</text><text class="dg-text" x="226" y="188" text-anchor="start" style="font-size:13px;">Settle conflicts, such as instructor flexibility</text><text class="dg-text" x="226" y="205" text-anchor="start" style="font-size:13px;">versus front-desk speed, in one room.</text><path class="dg-line" d="M109.0 142.0 L109.0 166.0" marker-end="url(#w04b-pulse-sequence-m-filled)"/><rect class="dg-box" x="14" y="242" width="190" height="52" rx="6"/><text class="dg-text" x="109.0" y="273.0" text-anchor="middle">4  Questionnaire</text><text class="dg-text" x="226" y="264" text-anchor="start" style="font-size:13px;">Test how widespread each need is across</text><text class="dg-text" x="226" y="281" text-anchor="start" style="font-size:13px;">about 9,000 members.</text><path class="dg-line" d="M109.0 218.0 L109.0 242.0" marker-end="url(#w04b-pulse-sequence-m-filled)"/><rect class="dg-box" x="14" y="318" width="190" height="52" rx="6"/><text class="dg-text" x="109.0" y="349.0" text-anchor="middle">5  Observation</text><text class="dg-text" x="226" y="340" text-anchor="start" style="font-size:13px;">Ground truth: compare what people said with</text><text class="dg-text" x="226" y="357" text-anchor="start" style="font-size:13px;">what they do during a peak shift.</text><path class="dg-line" d="M109.0 294.0 L109.0 318.0" marker-end="url(#w04b-pulse-sequence-m-filled)"/></svg><figcaption>A suggested order for PBMS, with a reason for each position.</figcaption></figure>
+<ol>
+<li><strong>Document analysis first</strong>: it costs the least, needs no one's calendar, and gives you the vocabulary and questions for the interviews.</li>
+<li><strong>Interviews next</strong>: depth by role, across the hierarchy.</li>
+<li><strong>JAD</strong>: bring the conflicts to one room (instructor flexibility versus front-desk speed).</li>
+<li><strong>Questionnaire</strong>: test how widespread each need is among members and staff.</li>
+<li><strong>Observation</strong>: confirm what you believe against real behavior at a peak shift.</li>
+</ol>
+<p>There are good arguments for other orders. You might observe earlier if you suspect the documents are far from reality, or run the questionnaire first to decide where interviews should dig. What matters is that the order is reasoned, mentions cost, speed, depth or breadth, and says what each step feeds into the next.</p>
+<p>The right plan also depends on who the users are. For a system customers use from outside the organization, as members do, a questionnaire or a prototype test with real members matters more, because you cannot put 9,000 customers in a JAD room.</p>
+<p>Every technique also carries a specific bias risk, which you must name in Assignment 2 Part A1: loudest-voice or hierarchy bias for interviews, facilitator dependency and dominance for JAD, self-selection for questionnaires, designed-versus-actual behavior for document analysis, and the Hawthorne effect and periodic activity for observation.</p></section>
+<section class="lsec" id="storyboarding-prototyping-and-ai-assisted-requirements-work"><h2>Storyboarding, prototyping and AI-assisted requirements work</h2><h3 id="storyboarding">Storyboarding</h3>
+<p>A <strong>storyboard</strong> is a short sequence of sketches or screens that shows a user moving through a task, like a comic strip. It makes a requirement visible before any code exists. A Pulse Fitness storyboard might show a member opening the app, finding a full cycling class, tapping to join the waitlist, receiving a notification when a spot opens, and confirming. Showing it to a few members and instructors reveals missing steps quickly, for example "I would want to see my place in line." It is cheap and fast, but it shows only the path you drew.</p>
+<h3 id="prototyping">Prototyping</h3>
+<p>A <strong>prototype</strong> is an early, partial version of the system, from paper sketches and wireframes to a clickable mock-up. People who cannot describe what they want can usually tell you what is wrong with something in front of them. A paper prototype of the front-desk check-in screen, tried by two associates during a quiet hour, can expose layout and wording problems that an interview would never find. Lecture 4A covered prototyping as a development methodology; here the point is narrower: a prototype is an elicitation tool.</p>
+<p>Cautions: a polished prototype makes stakeholders believe the system is nearly finished; people react to colors and fonts rather than function; and each reaction can sneak a new feature past your scope. Use the lowest fidelity that answers the question, say clearly what the prototype does not cover, and record every request on the requirements list or the future enhancements list.</p>
+<h3 id="ai-assisted-requirements-work">AI-assisted requirements work</h3>
+<p>Generative AI tools can help with several gathering techniques, particularly where there is a lot of text. Uses worth knowing:</p>
+<ul>
+<li><strong>Summarize</strong> a meeting or interview transcript.</li>
+<li><strong>Extract</strong> the questions that were asked, the questions still open, and action items.</li>
+<li><strong>Organize</strong> findings into tables, for example a candidate requirements table with columns for statement, type, priority and source.</li>
+<li><strong>Support traceability</strong> by linking each draft requirement to the passage that produced it.</li>
+<li><strong>Draft documents</strong>, such as a first version of a requirements definition or an interview guide.</li>
+</ul>
+<p>The same tools create new risks, and you remain accountable for the result:</p>
+<ul>
+<li><strong>Verify.</strong> An AI summary can drop a qualification, smooth a disagreement into false consensus, or invent a requirement nobody stated. Imagine an assistant summarizing a front-desk interview and adding "the system shall support wallet-pass check-in" when the associate never mentioned it. Treat each AI-drafted requirement as unconfirmed until you can point to the source passage. If you cannot, delete it.</li>
+<li><strong>Protect privacy.</strong> Transcripts contain names, opinions and sometimes member information. Use only tools your organization or course approves, remove or mask identifying detail where you can, and get consent before recording or uploading someone's words.</li>
+<li><strong>Beware of hallucinated detail.</strong> Numbers, standards and technical claims in AI output need checking against real sources, especially performance targets.</li>
+<li><strong>Disclose.</strong> Assignment 2 requires an AI-use note describing what you used and how you checked it.</li>
+</ul>
+<p>AI speeds up the clerical work of requirements. It does not replace talking to stakeholders, watching real work, or the judgment about what matters.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>Here is one pass through the workflow for Pulse Fitness, from a raw observation to traceable requirements and a technique choice. Suppose the analyst shadows a front-desk associate at Uptown on a Saturday morning (observation) and then follows up in an interview. The associate says: "When the rush hits I call names across the lobby, because the tablet takes forever to find anyone." The analyst also reads the ClassSpot export (document analysis) and notices a free-text "notes" field where associates have typed phone numbers, a workaround for a missing field.</p>
+<p><strong>Step 1: capture.</strong> Record the quote verbatim as Q1 with its source (front-desk associate, Uptown, observation plus interview) and date. Do not classify it yet.</p>
+<p><strong>Step 2: derive and classify.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Statement</th>
+<th>Level</th>
+<th>Priority</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-1</td>
+<td>Members start classes on time, so check-in must not create a queue at peak.</td>
+<td>Business</td>
+<td>High</td>
+<td>Q1</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>An associate can find a member's booking by typing the first letters of the member's name and check the member in.</td>
+<td>Functional</td>
+<td>High</td>
+<td>Q1</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>From search to confirmation, check-in takes 5 seconds or less for 95 percent of members at peak (illustrative target).</td>
+<td>Non-functional</td>
+<td>High</td>
+<td>Q1, case packet check-in volumes</td>
+</tr>
+<tr>
+<td>FR-13</td>
+<td>The system stores a member's phone number as its own field.</td>
+<td>Functional</td>
+<td>Moderate</td>
+<td>ClassSpot notes field</td>
+</tr>
+<tr>
+<td>FE-01</td>
+<td>A member earns points for attending classes.</td>
+<td>Future enhancement</td>
+<td>Low</td>
+<td>Member comment; outside scope</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 3: check quality.</strong> FR-12 is singular and verifiable. NFR-04 has a measure, a percentage and a condition. The original quote said "forever", which is feeling, so the number is a proposal to confirm with the studio managers; mark it as provisional.</p>
+<p><strong>Step 4: pick the next technique.</strong> A single associate's view at a single studio is thin. A short questionnaire to all front-desk staff would test whether slow lookup is common (breadth), and a JAD session with associates and instructors would settle what information the roster should show first (integration). The plan feeds back: the numbers and wording from this step become questions in the next.</p>
+<p>Notice what happened. One complaint produced three levels of requirement, a data requirement came from a document workaround, a nice idea went to the future list without derailing scope, and every row can be traced to a source. That decomposition is the skill Assignment 2 grades.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Writing non-functional requirements with vague quality words ("fast", "easy", "secure") and no measure. If you cannot imagine the test, you have not written a requirement.</li>
+<li>Stopping stakeholders to classify what they say, or arguing over labels, instead of collecting first and sorting later.</li>
+<li>Putting a design decision into a requirement ("use a dropdown") or packing two requirements into one sentence, which makes testing and tracing ambiguous.</li>
+<li>Relying on one technique or one level of the organization, for instance only interviewing managers, which hides how work is actually done and gives you the loudest voice instead of the whole picture.</li>
+<li>Pasting AI-generated requirements into a document without checking each against a source, or uploading transcripts that identify people to an unapproved tool.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="2"><p class="cq">Which Pulse Fitness statement is a non-functional requirement?</p><div class="copts"><button type="button" class="copt" data-i="0">A member can join the waitlist when a class is full</button><button type="button" class="copt" data-i="1">The system sends a confirmation message when a booking is Confirmed</button><button type="button" class="copt" data-i="2">Check-in takes 5 seconds or less for 95 percent of members at peak</button><button type="button" class="copt" data-i="3">An equipment coordinator can record that a treadmill is out of service</button></div><p class="cwhy"><b class="cverdict"></b> A measurable response-time target says how well check-in must perform. The other statements describe things the system does.</p></div>
+<div class="check" data-correct="1"><p class="cq">A studio manager says, &quot;The booking page must let members book a class and respond quickly.&quot; What is the best response from the analyst?</p><div class="copts"><button type="button" class="copt" data-i="0">Ask the manager to decide whether it is functional or non-functional before continuing</button><button type="button" class="copt" data-i="1">Record it in the manager's words, then later split it into a booking function and a response-time requirement with a number</button><button type="button" class="copt" data-i="2">Discard it because it contains the word &quot;quickly&quot;</button><button type="button" class="copt" data-i="3">Copy it into the requirements table as one functional requirement</button></div><p class="cwhy"><b class="cverdict"></b> Collect now and classify later. The statement hides two requirements, and splitting them after the meeting keeps each testable and traceable without interrupting the stakeholder.</p></div>
+<div class="check" data-correct="3"><p class="cq">Instructors and front-desk staff disagree about how flexible booking rules should be. Which technique is best at resolving this directly?</p><div class="copts"><button type="button" class="copt" data-i="0">Questionnaire sent to all staff</button><button type="button" class="copt" data-i="1">Document analysis of the ClassSpot export</button><button type="button" class="copt" data-i="2">Observation of one Saturday shift</button><button type="button" class="copt" data-i="3">A JAD session with both groups in the room and a neutral facilitator</button></div><p class="cwhy"><b class="cverdict"></b> JAD scores highest on integration of information because conflicting views are raised and negotiated live. A questionnaire or document review cannot resolve a disagreement, and observation only shows current behavior.</p></div>
+<div class="check" data-correct="0"><p class="cq">An analyst watches a front-desk associate for ten minutes, and the associate follows every step of the official procedure perfectly. What is the most likely explanation to consider first?</p><div class="copts"><button type="button" class="copt" data-i="0">The Hawthorne effect, because the associate knows they are being watched</button><button type="button" class="copt" data-i="1">The official procedure is already ideal</button><button type="button" class="copt" data-i="2">Document analysis would have shown the same behavior</button><button type="button" class="copt" data-i="3">Periodic activity, because the associate works every day</button></div><p class="cwhy"><b class="cverdict"></b> People often change their behavior when observed, typically by being more careful. Extend the observation, stay unobtrusive and compare it with interviews and documents.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 4 students, each taking one Pulse Fitness stakeholder role: front-desk associate, instructor, member, equipment coordinator.</p>
+<p><strong>Scenario.</strong> PBMS is in its requirements phase. Your team must produce a first requirements table and a technique plan from the four stakeholder perspectives.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 5 minutes) Assign roles. Each person rereads the stakeholder row for their role in the case packet and jots two pain points in that person's voice.</li>
+<li>(5 to 15 minutes) Each person writes two functional and two non-functional requirements for their role, giving every statement an ID, a priority (High, Moderate or Low) and a source ("Requested by"). Non-functional statements need a number and a condition.</li>
+<li>(15 to 20 minutes) Swap tables clockwise. Check each statement against the quality list: singular, verifiable, free of design, necessary. Fix or flag any that fail, and move one out-of-scope wish onto a future enhancements list.</li>
+<li>(20 to 27 minutes) As a team, choose a sequence of at least three of the five techniques to firm up these requirements. Write one sentence of reasoning per step referencing depth, breadth, integration, involvement or cost, and one named bias risk.</li>
+<li>(27 to 30 minutes) Pick your best functional and non-functional requirement to share with the class.</li>
+</ol>
+<p><strong>Deliverable:</strong> One team table with 16 requirement rows (columns: ID, requirement, priority, requested by) plus a short technique strategy of three or more steps with reasons, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Statements are correctly typed, singular and testable; non-functional statements carry numbers and conditions.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Requirements come from the case packet roles and facts, and out-of-scope items go to the future list.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>IDs, priorities and sources are complete; the technique plan has a reasoned order and names at least one bias risk.</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Requirements determination turns organizational pain into statements a team can design, build and test. Functional requirements describe what the system does or holds; non-functional requirements describe how well and under what conditions; business requirements explain why. Good statements are singular, verifiable, free of design and traceable, and non-functional ones carry numbers. While gathering, collect first and classify later, and protect the project with a scope and a future enhancements list. Interviews give depth, JAD gives integration, questionnaires give breadth, document analysis shows the as-is system cheaply, and observation reveals what people actually do, subject to the Hawthorne effect and periodic activity. Plans combine techniques in a reasoned order. Storyboards and prototypes let people react to something concrete, and AI can speed up summaries and tables when every output is verified, privacy is protected and use is disclosed.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 5A, Requirements follow-through, takes the raw findings from this week into a requirements definition document and develops traceability and the difference between the as-is and to-be systems. Before then, complete Assignment 2, due at the start of Week 5: the plan for the five techniques, five simulated quotes with derived requirements, and a table with at least ten functional requirements and three testable non-functional ones.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden, <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em> (DWT): the chapter on requirements determination, for the techniques, the interview and JAD process, and the technique comparison.</li>
+<li>ISO/IEC/IEEE 29148, <em>Systems and software engineering: Life cycle processes: Requirements engineering</em>: the characteristics of well-formed requirements and the vocabulary used in industry.</li>
+<li>World Wide Web Consortium, <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>: the published accessibility standard used as an example of a testable non-functional target.</li>
+<li>Pulse Fitness Case Packet v1.0 and Assignment 2 (Requirements Determination Plan and Findings): the facts and tasks used throughout this lecture.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-04-b-script.html">Script and scenes</a><a href="week-04-b-transcript.html">Transcript</a><a href="week-04-b-outline.html">Slides outline</a><a href="scripts/week-04-b-scenes.json">scenes.json</a><a href="scripts/week-04-b-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../assignments/assignment-02.html" rel="next">Next: Assignment 2<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/requirement-sorter.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

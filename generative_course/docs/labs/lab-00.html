@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 00 — Environment Setup</title>
+<meta name="description" content="Lab 00 — Environment Setup for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 00 — Environment Setup</span></p><h1>Lab 00 — Environment Setup</h1><p><strong>Points:</strong> credit / no-credit (1% of the course grade) · <strong>Due:</strong> end of Week 1 · <strong>Tied to:</strong> Week 1 Lecture A</p>
+<h2>Goal</h2>
+<p>Confirm your Python environment works and you can run the autograder. You will implement two tiny functions that preview ideas this course returns to later (a use case's definition, and Week 8 Lecture A's instability formula).</p>
+<h2>Setup</h2>
+<p>From the <code>course/</code> directory:</p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r labs/requirements.txt
+python3 --version                  # must be 3.10+
+</code></pre>
+<h2>Task</h2>
+<p>Open <code>starter/sad_toolkit.py</code> and implement the two functions marked <code>TODO</code>:</p>
+<ol>
+<li>
+<p><code>is_use_case(is_complete_interaction: bool, delivers_value: bool) -&gt; bool</code>
+   Return <code>True</code> only if <strong>both</strong> inputs are <code>True</code> (a use case is a complete interaction <em>and</em> delivers value to an actor).</p>
+</li>
+<li>
+<p><code>instability(ce: int, ca: int) -&gt; float</code>
+   Return efferent coupling <code>ce</code> divided by total coupling <code>ce + ca</code>, as a float (the instability metric from Week 8 Lecture A: <code>I = Ce / (Ca + Ce)</code>).
+   Raise <code>ValueError</code> if <code>ce &lt; 0</code>, if <code>ca &lt; 0</code>, or if <code>ce + ca == 0</code> (an isolated module's instability is undefined).</p>
+</li>
+</ol>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course
+source .venv/bin/activate
+pytest labs/lab-00/tests -v
+</code></pre>
+<p>All tests green = full credit.</p>
+<h2>Submit</h2>
+<p><code>starter/sad_toolkit.py</code> only.</p><h3>Starter: <code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — tiny SAD toolkit. Implement the two TODO functions."""
+
+
+def is_use_case(is_complete_interaction: bool, delivers_value: bool) -&gt; bool:
+    """Return True only if the interaction is BOTH complete AND delivers value to an actor.
+
+    &gt;&gt;&gt; is_use_case(True, True)
+    True
+    &gt;&gt;&gt; is_use_case(True, False)
+    False
+    """
+    # TODO: replace with your implementation
+    raise NotImplementedError
+
+
+def instability(ce: int, ca: int) -&gt; float:
+    """Return ce / (ce + ca) as a float (Week 10's I = Ce / (Ca + Ce)).
+
+    Raise ValueError if ce &lt; 0, ca &lt; 0, or ce + ca == 0.
+
+    &gt;&gt;&gt; instability(3, 1)
+    0.75
+    """
+    # TODO: replace with your implementation
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><p><strong>Credit / no-credit</strong> (1% of course grade).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autograder</td>
+<td>All tests in <code>tests/test_sad_toolkit.py</code> pass</td>
+</tr>
+<tr>
+<td>Submission</td>
+<td><code>starter/sad_toolkit.py</code> submitted on Canvas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Credit</strong> = all 6 tests pass. <strong>No-credit</strong> = otherwise. There is no partial credit and no write-up for Lab 00. If your environment will not run the tests, contact the instructor during Week 1 — that is the point of this lab.</p>
+<p>Instructor note: to grade against the reference solution, run <code>GRADE_SOLUTION=1 pytest labs/lab-00/tests -v</code>.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>sad_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/sad_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — reference solution."""
+
+
+def is_use_case(is_complete_interaction: bool, delivers_value: bool) -&gt; bool:
+    return bool(is_complete_interaction) and bool(delivers_value)
+
+
+def instability(ce: int, ca: int) -&gt; float:
+    if ce &lt; 0:
+        raise ValueError("ce must be non-negative")
+    if ca &lt; 0:
+        raise ValueError("ca must be non-negative")
+    if ce + ca == 0:
+        raise ValueError("instability is undefined when ce + ca == 0")
+    return ce / (ce + ca)
+</code></pre></div></div></details><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-01-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13 Lecture A: Physical architecture layer: server-based, client-based and client-server, cloud and IoT</title>
+<meta name="description" content="Lecture A of week 13 of IST 420: Physical architecture layer: server-based, client-based and client-server, cloud and IoT.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-13.html">Lectures</a> / <span>Week 13 Lecture A</span></p><h1 class="lec-title">Week 13 · Lecture A: Physical architecture layer: server-based, client-based and client-server, cloud and IoT</h1><div class="lec-meta"><span class="badge">~57 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 57:25 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-13/week-13-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:40</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-2.mp4"><span class="t">Part 2</span><span class="d">8:45</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-3.mp4"><span class="t">Part 3</span><span class="d">7:55</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-4.mp4"><span class="t">Part 4</span><span class="d">10:23</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-5.mp4"><span class="t">Part 5</span><span class="d">9:35</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-13/week-13-a-part-6.mp4"><span class="t">Part 6</span><span class="d">12:07</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>The physical architecture layer answers a plain question: which parts of the software run on which machines, and how do those machines talk to each other? Every application does four jobs, storing data, reaching the data, applying business rules and talking to the user, and the layer assigns those jobs to client computers, servers and the network between them. This lecture compares the three families of architecture, server-based, client-based and client-server, and then splits client-server into two-tier, three-tier and n-tier designs. It adds the modern options of cloud computing and the Internet of Things (IoT), touches on green IT, and shows how to specify and select hardware and software. The choice does not come from taste. It flows from the nonfunctional requirements: operational, performance, security, and cultural and political. We finish with the deployment diagram, the Unified Modeling Language (UML) picture that records the result, and draw one for the Pulse Booking and Membership System (PBMS). Lecture 13B turns the same ideas into a workshop.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst is the person who stands between what the business needs and what the technical team builds, and few decisions are as expensive to reverse as where the software runs. Put the booking rules on every front-desk computer and each rule change becomes a visit to four studios. Put everything in one server room and a power cut stops all four. Pick a cloud service without asking who is responsible for security, and an audit finds the gap for you. The architecture also sets the budget lines the case packet cares about: one-time hardware for the studios versus ongoing hosting, and how much work a fifth studio will cost. You will use this directly in Assignment 5, which asks you to recommend a physical architecture and defend it against specific case constraints, and in Lecture 13B, where you draw and defend a full deployment diagram.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Name the four software functions and three hardware components, and place each function on a machine in server-based, client-based, two-tier, three-tier and n-tier designs. <span class="co-tag">CO-8</span></li>
+<li>Compare the architectures on cost, development effort, interface capability, control and security, and scalability, and choose one for a described system with reasons. <span class="co-tag">CO-8</span></li>
+<li>Explain cloud computing (service models and deployment models), the Internet of Things and green IT, and state one benefit and one risk of each for Pulse Fitness. <span class="co-tag">CO-8</span></li>
+<li>Write measurable operational, performance, security, and cultural and political requirements and say how each affects the architecture. <span class="co-tag">CO-8</span></li>
+<li>Read and draw a UML deployment diagram using nodes, devices, artifacts, components, interfaces and communication paths. <span class="co-tag">CO-8</span><span class="co-tag">CO-9</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Physical architecture layer</dt><dd>The design layer that assigns the software to hardware and networks, derived mainly from the nonfunctional requirements.</dd></div><div class="termcard"><dt>Presentation logic</dt><dd>The software that shows information to the user and accepts the user's input; the user interface part of an application.</dd></div><div class="termcard"><dt>Application logic</dt><dd>The business rules and processing, taken from the functional and behavioral models.</dd></div><div class="termcard"><dt>Data access logic and data storage</dt><dd>Access logic turns requests into reads and writes, usually with Structured Query Language (SQL) statements; storage keeps the data durably, as files or in a database, with backup.</dd></div><div class="termcard"><dt>Server-based architecture</dt><dd>An architecture in which the server performs all four functions and the client is only a display and keyboard.</dd></div><div class="termcard"><dt>Client-based architecture</dt><dd>An architecture in which the client computers run the presentation, application and data access logic and a file server only stores the files.</dd></div><div class="termcard"><dt>Client-server architecture</dt><dd>An architecture that divides the work between clients and one or more servers; it comes as two-tier, three-tier and n-tier.</dd></div><div class="termcard"><dt>Thin client and thick client</dt><dd>A thin client does presentation only. A thick (or fat) client also runs application logic.</dd></div><div class="termcard"><dt>Middleware</dt><dd>Software that sits between client and server software and hides differences in operating systems, protocols and products.</dd></div><div class="termcard"><dt>Cloud computing</dt><dd>Renting computing resources over a network on demand, with the provider running the shared hardware; offered as infrastructure, platform or software services.</dd></div><div class="termcard"><dt>Internet of Things (IoT)</dt><dd>Everyday objects with computing and network capability built in, such as phones, wearables, sensors and door readers.</dd></div><div class="termcard"><dt>Deployment diagram</dt><dd>A UML diagram showing the nodes (hardware or execution environments), the artifacts deployed on them and the communication paths between them.</dd></div></dl></section>
+<section class="lsec" id="the-physical-architecture-layer-what-it-decides-and-where-it-comes-from"><h2>The physical architecture layer: what it decides and where it comes from</h2><h3 id="one-question-three-outputs">One question, three outputs</h3>
+<p>The physical architecture layer decides what parts of the application software are assigned to what hardware. Its outputs are an <strong>architecture design</strong> (the pattern, such as three-tier), a <strong>hardware and software specification</strong> (what each machine must have), and a <strong>deployment diagram</strong> that records both. It sits beside the other design layers you have met. The problem domain layer says what the system is, the data management layer says how data persists, the human-computer interaction layer says how people use it, and the physical architecture layer says where all of it runs.</p>
+<h3 id="it-flows-from-nonfunctional-requirements">It flows from nonfunctional requirements</h3>
+<p>The functional requirements say what the system does. The layer we design today is driven mostly by the other kind, the nonfunctional requirements. Four groups matter here: <strong>operational</strong> (where and with what the system must run), <strong>performance</strong> (how fast, how many, how often available), <strong>security</strong> (who may do what, and how well protected) and <strong>cultural and political</strong> (local customs, laws and power inside the organization). A design that ignores them can have a perfect class diagram and still fail on a Saturday morning. We return to each group later in this lecture, after we know what choices exist.</p></section>
+<section class="lsec" id="the-four-software-functions-and-three-hardware-components"><h2>The four software functions and three hardware components</h2><h3 id="four-things-every-application-does">Four things every application does</h3>
+<p>Every application, from a spreadsheet to PBMS, performs four functions.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentation logic</td>
+<td>Shows information and reads the user's input</td>
+<td>The Book button and class list on the member app; the check-in console</td>
+</tr>
+<tr>
+<td>Application logic</td>
+<td>Applies business rules from the analysis models</td>
+<td>A booking becomes Confirmed if seats remain, Waitlisted if the class is full</td>
+</tr>
+<tr>
+<td>Data access logic</td>
+<td>Reaches stored data on request, usually with SQL</td>
+<td>Counting the Confirmed and CheckedIn bookings for a session; inserting a new booking</td>
+</tr>
+<tr>
+<td>Data storage</td>
+<td>Keeps data durably, with backups</td>
+<td>Members, class sessions and bookings that all four studios share</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that the table lists them in the order data flows from the user inward. This is also how the tiers in a layered architecture stack.</p>
+<h3 id="three-kinds-of-hardware">Three kinds of hardware</h3>
+<p>Hardware comes in three kinds. <strong>Client computers</strong> are the input and output devices people touch: desktops, laptops, tablets, phones. <strong>Servers</strong> are larger or shared computers that store software and data and serve requests from many clients. The <strong>network</strong> connects them, and it varies enormously in speed and reliability, from a wired gigabit link in a server room to a studio's Wi-Fi to a member's mobile data. The case packet says that Wi-Fi exists at every studio but was not built for a business-critical system. That single sentence will decide several things later.</p>
+<p>The architecture is simply an answer to the question: which function runs on which kind of hardware? The rest of the lecture is the family of answers.</p>
+<figure class="diagram" id="fig-w13a-function-placement"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 392" role="img" aria-label="A grid with five columns for server-based, client-based, two-tier, three-tier and n-tier architectures and four rows for presentation, application, data access and storage, showing which machine runs each function, with a final row naming what crosses the network"><title>Where the four software functions run in each architecture</title><desc>A grid with five columns (server-based, client-based, two-tier client-server, three-tier client-server, n-tier client-server) and four rows (presentation logic, application logic, data access logic, data storage). In server-based, the server runs all four. In client-based, the client runs presentation, application and data access logic and a file server holds the data. In two-tier, the client runs presentation and application logic and the database server runs data access and storage. In three-tier, an application server takes the application logic. In n-tier, web and application servers share the application logic. A bottom row says what crosses the network in each: keystrokes and screens, whole files, queries and results, requests then queries, and the same over more hops.</desc><rect class="dg-box" x="130" y="8" width="116" height="46" rx="5"/><text class="dg-text" x="188.0" y="35.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Server-based</text><rect class="dg-box" x="252" y="8" width="116" height="46" rx="5"/><text class="dg-text" x="310.0" y="35.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Client-based</text><rect class="dg-box" x="374" y="8" width="116" height="46" rx="5"/><text class="dg-text" x="432.0" y="27.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Two-tier</text><text class="dg-text" x="432.0" y="43.0" text-anchor="middle" style="font-size:12px;font-weight:700;">client-server</text><rect class="dg-box" x="496" y="8" width="116" height="46" rx="5"/><text class="dg-text" x="554.0" y="27.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Three-tier</text><text class="dg-text" x="554.0" y="43.0" text-anchor="middle" style="font-size:12px;font-weight:700;">client-server</text><rect class="dg-box" x="618" y="8" width="116" height="46" rx="5"/><text class="dg-text" x="676.0" y="27.0" text-anchor="middle" style="font-size:12px;font-weight:700;">N-tier</text><text class="dg-text" x="676.0" y="43.0" text-anchor="middle" style="font-size:12px;font-weight:700;">client-server</text><text class="dg-text" x="8" y="92" text-anchor="start" style="font-size:12px;font-weight:700;">Presentation logic</text><rect class="dg-box" x="130" y="62" width="116" height="46" rx="5"/><text class="dg-text" x="188.0" y="89.0" text-anchor="middle" style="font-size:12px;">Server</text><rect class="dg-accent" x="252" y="62" width="116" height="46" rx="5"/><text class="dg-text" x="310.0" y="89.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-accent" x="374" y="62" width="116" height="46" rx="5"/><text class="dg-text" x="432.0" y="89.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-accent" x="496" y="62" width="116" height="46" rx="5"/><text class="dg-text" x="554.0" y="89.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-accent" x="618" y="62" width="116" height="46" rx="5"/><text class="dg-text" x="676.0" y="89.0" text-anchor="middle" style="font-size:12px;">Client</text><text class="dg-text" x="8" y="146" text-anchor="start" style="font-size:12px;font-weight:700;">Application logic</text><rect class="dg-box" x="130" y="116" width="116" height="46" rx="5"/><text class="dg-text" x="188.0" y="143.0" text-anchor="middle" style="font-size:12px;">Server</text><rect class="dg-accent" x="252" y="116" width="116" height="46" rx="5"/><text class="dg-text" x="310.0" y="143.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-accent" x="374" y="116" width="116" height="46" rx="5"/><text class="dg-text" x="432.0" y="143.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-box" x="496" y="116" width="116" height="46" rx="5"/><text class="dg-text" x="554.0" y="135.0" text-anchor="middle" style="font-size:12px;">Application</text><text class="dg-text" x="554.0" y="151.0" text-anchor="middle" style="font-size:12px;">server</text><rect class="dg-box" x="618" y="116" width="116" height="46" rx="5"/><text class="dg-text" x="676.0" y="135.0" text-anchor="middle" style="font-size:12px;">Web + app</text><text class="dg-text" x="676.0" y="151.0" text-anchor="middle" style="font-size:12px;">servers</text><text class="dg-text" x="8" y="200" text-anchor="start" style="font-size:12px;font-weight:700;">Data access logic</text><rect class="dg-box" x="130" y="170" width="116" height="46" rx="5"/><text class="dg-text" x="188.0" y="197.0" text-anchor="middle" style="font-size:12px;">Server</text><rect class="dg-accent" x="252" y="170" width="116" height="46" rx="5"/><text class="dg-text" x="310.0" y="197.0" text-anchor="middle" style="font-size:12px;">Client</text><rect class="dg-box" x="374" y="170" width="116" height="46" rx="5"/><text class="dg-text" x="432.0" y="189.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="432.0" y="205.0" text-anchor="middle" style="font-size:12px;">server</text><rect class="dg-box" x="496" y="170" width="116" height="46" rx="5"/><text class="dg-text" x="554.0" y="189.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="554.0" y="205.0" text-anchor="middle" style="font-size:12px;">server</text><rect class="dg-box" x="618" y="170" width="116" height="46" rx="5"/><text class="dg-text" x="676.0" y="189.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="676.0" y="205.0" text-anchor="middle" style="font-size:12px;">server</text><text class="dg-text" x="8" y="254" text-anchor="start" style="font-size:12px;font-weight:700;">Data storage</text><rect class="dg-box" x="130" y="224" width="116" height="46" rx="5"/><text class="dg-text" x="188.0" y="251.0" text-anchor="middle" style="font-size:12px;">Server</text><rect class="dg-box" x="252" y="224" width="116" height="46" rx="5"/><text class="dg-text" x="310.0" y="251.0" text-anchor="middle" style="font-size:12px;">File server</text><rect class="dg-box" x="374" y="224" width="116" height="46" rx="5"/><text class="dg-text" x="432.0" y="243.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="432.0" y="259.0" text-anchor="middle" style="font-size:12px;">server</text><rect class="dg-box" x="496" y="224" width="116" height="46" rx="5"/><text class="dg-text" x="554.0" y="243.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="554.0" y="259.0" text-anchor="middle" style="font-size:12px;">server</text><rect class="dg-box" x="618" y="224" width="116" height="46" rx="5"/><text class="dg-text" x="676.0" y="243.0" text-anchor="middle" style="font-size:12px;">Database</text><text class="dg-text" x="676.0" y="259.0" text-anchor="middle" style="font-size:12px;">server</text><text class="dg-text" x="8" y="318" text-anchor="start" style="font-size:12px;font-weight:700;">Crosses the</text><text class="dg-text" x="8" y="334" text-anchor="start" style="font-size:12px;font-weight:700;">network</text><rect class="dg-box" x="130" y="282" width="116" height="70" rx="5"/><text class="dg-text" x="188.0" y="313.0" text-anchor="middle" style="font-size:12px;">Keystrokes in,</text><text class="dg-text" x="188.0" y="329.0" text-anchor="middle" style="font-size:12px;">screens out</text><rect class="dg-box" x="252" y="282" width="116" height="70" rx="5"/><text class="dg-text" x="310.0" y="305.0" text-anchor="middle" style="font-size:12px;">Whole files,</text><text class="dg-text" x="310.0" y="321.0" text-anchor="middle" style="font-size:12px;">even to read</text><text class="dg-text" x="310.0" y="337.0" text-anchor="middle" style="font-size:12px;">one record</text><rect class="dg-box" x="374" y="282" width="116" height="70" rx="5"/><text class="dg-text" x="432.0" y="313.0" text-anchor="middle" style="font-size:12px;">Queries out,</text><text class="dg-text" x="432.0" y="329.0" text-anchor="middle" style="font-size:12px;">results back</text><rect class="dg-box" x="496" y="282" width="116" height="70" rx="5"/><text class="dg-text" x="554.0" y="305.0" text-anchor="middle" style="font-size:12px;">Requests, then</text><text class="dg-text" x="554.0" y="321.0" text-anchor="middle" style="font-size:12px;">queries and</text><text class="dg-text" x="554.0" y="337.0" text-anchor="middle" style="font-size:12px;">results</text><rect class="dg-box" x="618" y="282" width="116" height="70" rx="5"/><text class="dg-text" x="676.0" y="305.0" text-anchor="middle" style="font-size:12px;">Same, with</text><text class="dg-text" x="676.0" y="321.0" text-anchor="middle" style="font-size:12px;">more hops</text><text class="dg-text" x="676.0" y="337.0" text-anchor="middle" style="font-size:12px;">between servers</text><text class="dg-muted" x="375" y="378" text-anchor="middle" style="font-size:12px;">Blue cells run on the user's own device. Plain cells run on a server.</text></svg><figcaption>Where the four functions run in each architecture. Blue cells run on the user's own device. The bottom row shows the network cost of each design.</figcaption></figure></section>
+<section class="lsec" id="server-based-and-client-based-architectures"><h2>Server-based and client-based architectures</h2><h3 id="server-based-one-machine-does-everything">Server-based: one machine does everything</h3>
+<p>In the earliest architecture the server performs all four functions. The client is a <strong>terminal</strong>, a display and keyboard with no logic, and it only sends keystrokes and receives finished screens. The server could be a mainframe or any central computer, and a modern web browser can play the terminal's role when a site does everything on the server.</p>
+<p>The strengths are real. It is simple, there is one place to secure and one place to change a rule, and it works well when demand is modest. The weaknesses show up with growth. Every user makes the server do all the work, so response time falls as demand rises, and the only way to scale is to buy a bigger server. The server is also a single point of failure. Pulse's current situation resembles this in one respect: if the central system is down, nothing works anywhere.</p>
+<h3 id="client-based-the-client-does-the-thinking">Client-based: the client does the thinking</h3>
+<p>When desktop computers became cheap, the pattern flipped. In a <strong>client-based</strong> architecture the client computers run presentation, application and data access logic. The server has only one job, storing files, which is why it is called a file server.</p>
+<p>Here is the catch. The file server does not understand the data. It cannot run a query. So when the client needs to know how many seats are left in session 812, it asks for the entire bookings file, receives all of it across the network, counts for itself, and, if it adds a booking, sends the changed file back. Traffic grows with the size of the file, not with the size of the question. Add users and the network saturates. Two clients that change the file at the same time can overwrite each other unless the file is locked, and a lock stops everyone else.</p>
+<p>A rule change also means installing new software on every client. A shared spreadsheet on a network drive is the everyday example. It is a perfectly good answer for the equipment coordinator at one studio, one user and a few hundred rows. It is the wrong answer for 9,000 members across four studios.</p>
+<h3 id="a-note-on-a-common-mislabel">A note on a common mislabel</h3>
+<p>Some course material labels the two-tier arrangement, in which the client keeps presentation and application logic while a database server handles data, as "client-based" and calls it the most common architecture today. That is incorrect on both counts. Two-tier is a form of client-server, as the next section shows, and the mainstream pattern today is three-tier or n-tier client-server, increasingly hosted in the cloud. If a diagram has a database server answering queries, it is client-server, not client-based.</p></section>
+<section class="lsec" id="client-server-two-tier-three-tier-and-n-tier"><h2>Client-server: two-tier, three-tier and n-tier</h2><h3 id="the-idea">The idea</h3>
+<p>Client-server splits the work between client machines and one or more servers so that each does what it is best at. The key difference from client-based is that the server now understands the data: it receives a question and returns an answer, not a whole file. How many kinds of server there are determines the tier count.</p>
+<h3 id="two-tier">Two-tier</h3>
+<p>In a <strong>two-tier</strong> design the client runs the presentation logic and the application logic, and a database server runs the data access logic and the storage. This is the classic desktop program talking to a database. Traffic is small, because queries go out and results come back. But the rules live on every client, so a rule change must still be installed everywhere, and every client needs direct network access to the database, which is awkward to secure. It suits an internal program on a modest number of managed computers. It is awkward for thousands of member phones that Pulse neither owns nor controls.</p>
+<p>A client that holds the application logic is a <strong>thick client</strong>. A client that only presents is a <strong>thin client</strong>. Two-tier clients are thick.</p>
+<h3 id="three-tier">Three-tier</h3>
+<p>In a <strong>three-tier</strong> design the client runs only the presentation logic, an <strong>application server</strong> runs the application logic, and a separate <strong>database server</strong> runs the data access logic and storage. The client sends one short request, such as "book session 812", the application server applies the rules and asks the database what it needs, and the answer comes back as a short reply.</p>
+<p>This pattern earns its popularity. A rule change is installed on the application server only. Clients can be anything that can display a screen and make a request: a phone, a tablet, a browser. The database can sit behind the application server on a private link so that clients never reach it. Each tier can be scaled and secured independently. The costs are more machines to run, more development work to build the layers and connect them, and more places for something to go wrong.</p>
+<h3 id="n-tier">N-tier</h3>
+<p>An <strong>n-tier</strong> design uses more than three sets of computers by spreading the application logic across two or more kinds of server. The common case is a web server that handles sessions, requests and the shape of the reply, and a separate application server that holds the business rules, with a database server behind them. Web-facing and business-rule changes can be released and scaled separately. The price is still more servers to monitor and keep consistent, and more hops for every request.</p>
+<p>More tiers are not automatically better. Each tier adds a network hop, a machine and a failure mode. Add a tier when it gives you something specific, such as independent scaling or independent release, and not before.</p>
+<h3 id="middleware">Middleware</h3>
+<p>Software in different places is rarely written by the same people with the same products. <strong>Middleware</strong> sits between the client and server software, translates between them and hides differences in operating systems, protocols and database products. A database connectivity driver is a small example. Middleware is one reason client-server designs can mix operating systems and vendors, but it adds one more layer to configure and test.</p>
+<h3 id="comparing-and-selecting">Comparing and selecting</h3>
+<p>Textbook comparisons rate the three families on six characteristics, and the ratings are typical tendencies, not laws.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>What you are rating</th>
+<th>Server-based</th>
+<th>Client-based</th>
+<th>Client-server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room to scale</td>
+<td>Low</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Hardware and network spend</td>
+<td>Very high</td>
+<td>Medium</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Development cost</td>
+<td>Medium</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>How easy the build is</td>
+<td>Low</td>
+<td>High</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Richness of the screens</td>
+<td>Low</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Central control and security</td>
+<td>High</td>
+<td>Low</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the table as trade-offs. Client-server wins on infrastructure cost and scalability because commodity servers can be added, but it costs the most to develop because several pieces must be built and joined. Client-based is cheapest and easiest to build, and weak on control and growth. Server-based gives the most control and the least interface richness. The right choice depends on which row your requirements care about most, and the next widget lets you set those weights yourself.</p>
+<figure class="widget" id="widget-tier-explorer" data-widget="tier-explorer"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Three tabs: pick an architecture and step a Pulse Fitness booking request through its machines, weight six characteristics to see which architecture fits, and explore the Pulse deployment diagram by selecting nodes and cutting a studio's internet link</figcaption></figure></section>
+<section class="lsec" id="cloud-computing"><h2>Cloud computing</h2><h3 id="what-the-cloud-changes">What the cloud changes</h3>
+<p>Cloud computing treats computing as a utility, much like electricity: you rent resources over a network, pay for what you use and let the provider run the hardware. In architecture terms it is the latest version of client-server in which the servers live in the provider's data centers and the clients are anywhere. It builds on virtualization, which lets one physical machine behave as many, and on service-oriented design. The National Institute of Standards and Technology (NIST) describes the essential characteristics as on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Elasticity is the one analysts feel most. Capacity can grow for a busy Sunday evening and shrink on Tuesday.</p>
+<h3 id="three-service-models">Three service models</h3>
+<p>The service models differ in how much of the stack the provider runs.</p>
+<ul>
+<li><strong>Infrastructure as a service (IaaS)</strong> rents virtual machines, storage and networks. You install and manage the operating system, runtime and application.</li>
+<li><strong>Platform as a service (PaaS)</strong> adds the operating system and runtime. You deploy your application and data.</li>
+<li><strong>Software as a service (SaaS)</strong> delivers a complete application. You configure it and manage your own content and users.</li>
+</ul>
+<p>The usual shorthand is that IaaS gives you the hardware, not "all IT services", which would describe an outsourcer. The further right you move, the less work you do and the less control you have.</p>
+<figure class="diagram" id="fig-w13a-cloud-responsibility"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 300" role="img" aria-label="A grid with four columns for on premises, IaaS, PaaS and SaaS and six rows from application down to storage and network, shaded to show who manages each layer"><title>Who manages each layer: on premises, IaaS, PaaS and SaaS</title><desc>A grid with four columns (on premises, IaaS, PaaS, SaaS) and six rows (application, data, runtime and middleware, operating system, servers and virtualization, storage and network). On premises, the customer manages every row. With IaaS, the customer manages application, data, runtime and operating system, and the provider manages servers and virtualization and storage and network. With PaaS, the customer manages application and data and the provider manages the rest. With SaaS, the provider manages everything except the customer's own content and settings.</desc><rect class="dg-box" x="187" y="8" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="29.0" text-anchor="middle" style="font-size:13px;font-weight:700;">On premises</text><rect class="dg-box" x="328" y="8" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="29.0" text-anchor="middle" style="font-size:13px;font-weight:700;">IaaS</text><rect class="dg-box" x="469" y="8" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="29.0" text-anchor="middle" style="font-size:13px;font-weight:700;">PaaS</text><rect class="dg-box" x="610" y="8" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="29.0" text-anchor="middle" style="font-size:13px;font-weight:700;">SaaS</text><text class="dg-text" x="8" y="72" text-anchor="start" style="font-size:12px;font-weight:700;">Application</text><rect class="dg-accent" x="187" y="48" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="69.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="328" y="48" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="69.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="469" y="48" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="69.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-box" x="610" y="48" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="69.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><text class="dg-text" x="8" y="111" text-anchor="start" style="font-size:12px;font-weight:700;">Data</text><rect class="dg-accent" x="187" y="87" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="108.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="328" y="87" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="108.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="469" y="87" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="108.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-warn" x="610" y="87" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="108.0" text-anchor="middle" style="font-size:12px;">You: content only</text><text class="dg-text" x="8" y="150" text-anchor="start" style="font-size:12px;font-weight:700;">Runtime, middleware</text><rect class="dg-accent" x="187" y="126" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="147.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="328" y="126" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="147.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-box" x="469" y="126" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="147.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="610" y="126" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="147.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><text class="dg-text" x="8" y="189" text-anchor="start" style="font-size:12px;font-weight:700;">Operating system</text><rect class="dg-accent" x="187" y="165" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="186.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-accent" x="328" y="165" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="186.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-box" x="469" y="165" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="186.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="610" y="165" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="186.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><text class="dg-text" x="8" y="228" text-anchor="start" style="font-size:12px;font-weight:700;">Servers, virtualization</text><rect class="dg-accent" x="187" y="204" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="225.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-box" x="328" y="204" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="225.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="469" y="204" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="225.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="610" y="204" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="225.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><text class="dg-text" x="8" y="267" text-anchor="start" style="font-size:12px;font-weight:700;">Storage, network</text><rect class="dg-accent" x="187" y="243" width="136" height="34" rx="5"/><text class="dg-text" x="255.0" y="264.0" text-anchor="middle" style="font-size:12px;">You manage</text><rect class="dg-box" x="328" y="243" width="136" height="34" rx="5"/><text class="dg-text" x="396.0" y="264.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="469" y="243" width="136" height="34" rx="5"/><text class="dg-text" x="537.0" y="264.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><rect class="dg-box" x="610" y="243" width="136" height="34" rx="5"/><text class="dg-text" x="678.0" y="264.0" text-anchor="middle" style="font-size:12px;">Provider manages</text><text class="dg-muted" x="375" y="296" text-anchor="middle" style="font-size:12px;">More control to the left, less work to the right. Your data and who may see it stay your responsibility everywhere.</text></svg><figcaption>Who manages each layer. Control shrinks and workload shrinks as you move from on premises to SaaS. Your data and who may see it stay your responsibility in every column.</figcaption></figure>
+<h3 id="deployment-models">Deployment models</h3>
+<p>A <strong>public cloud</strong> is run by a provider for many customers. A <strong>private cloud</strong> is dedicated to one organization, on its own premises or hosted. A <strong>hybrid cloud</strong> combines the two, for example keeping sensitive records private while using public capacity for peaks. NIST also lists a community cloud shared by organizations with common concerns.</p>
+<h3 id="benefits-and-challenges">Benefits and challenges</h3>
+<p>For a business like Pulse the benefits are concrete. There are no server rooms at four studios and no one on staff to run them. Capacity is rented as needed, a new studio is a configuration change, and hosting appears as an operating cost, which the case packet keeps separate from the one-time budget ceiling. Cloud also makes outsourcing much easier, because a vendor can run the platform you design.</p>
+<p>The challenges are real too. Performance depends on a provider and on the studio's internet link. A vendor can become hard to leave, which is called lock-in. Security becomes a <strong>shared responsibility</strong>: the provider secures its data centers and platform, and you remain responsible for your accounts, configuration, data and who is allowed to see it. Members' payment and personal data do not become someone else's problem because they sit in someone else's building.</p></section>
+<section class="lsec" id="the-internet-of-things-and-green-it"><h2>The Internet of Things and green IT</h2><h3 id="things-with-computers-inside">Things with computers inside</h3>
+<p>The Internet of Things means objects with computing and network capability built in. There are two broad kinds. The first is <strong>general-purpose devices</strong> such as phones and tablets, which run many applications. The second is <strong>specialized devices</strong>, sometimes called enchanted objects: wearables, smart locks, sensors, thermostats, equipment monitors. Specialized devices recede into the background and do one thing well.</p>
+<p>For architecture, IoT adds a class of client that is small, numerous, often battery powered and sometimes hard to update. A deployment diagram must show them, and the design must say where their data goes. Pulse examples are easy to imagine, though none is in scope today: heart-rate straps in cycling classes, a door reader that records check-in, or sensors on treadmills that report running hours to the equipment record. Each raises the same questions. How does the device reach the network? Where is data filtered, at the device, at a nearby gateway or in the cloud? Who may see it? A member's heart rate is personal data, and the privacy question comes before the technology.</p>
+<h3 id="affordances-and-constraints">Affordances and constraints</h3>
+<p>A useful way to think about any new technology is through its <strong>affordances</strong>, what it lets people do, and its <strong>constraints</strong>, what it prevents or makes harder. The Technology Affordances and Constraints Theory (TACT) frames digital technologies this way. A smart door reader affords hands-free check-in and constrains the member who forgot the card. Managers implementing a technology should ask what behavior it will enable, what it will limit, and who bears the limits.</p>
+<h3 id="green-it">Green IT</h3>
+<p><strong>Green IT</strong> covers anything that reduces the environmental impact of IT and anything IT does to reduce impact elsewhere. Topics include electronic waste, energy-efficient data centers, smart power grids, paperless operations and IT for sustainability. Architecture choices matter. Shared cloud infrastructure can run at higher utilization than four small server rooms, devices with longer useful lives create less waste, and Pulse's paper equipment binder disappears when maintenance records move into PBMS. It is fair to claim a direction, not a number, unless you have measurements. Say that a choice should reduce energy and waste, and name what you would measure.</p></section>
+<section class="lsec" id="hardware-and-software-specification-and-selection"><h2>Hardware and software specification and selection</h2><h3 id="four-steps">Four steps</h3>
+<p>Once the architecture is chosen, the analyst turns it into a specification.</p>
+<ol>
+<li><strong>Decide the software</strong> each machine will run.</li>
+<li><strong>List the hardware</strong> needed to run that software.</li>
+<li><strong>Describe the minimum requirements</strong> for each piece of hardware.</li>
+<li><strong>Evaluate vendor proposals</strong> against those minimums.</li>
+</ol>
+<p>The organization needs a metric at each step, otherwise the evaluation becomes opinion. The specification for each machine type states the operating system, special software, memory, storage, processor and network connection, using realistic values. A "standard front-desk tablet" or a "standard database server" is described once and bought many times.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Front-desk tablet</th>
+<th>Manager laptop</th>
+<th>Application server</th>
+<th>Database server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Current tablet OS</td>
+<td>Current desktop OS</td>
+<td>Linux</td>
+<td>Linux</td>
+</tr>
+<tr>
+<td>Special software</td>
+<td>frontdesk-console, local cache</td>
+<td>Web browser</td>
+<td>Web and service runtime</td>
+<td>Relational database system</td>
+</tr>
+<tr>
+<td>Processor and memory</td>
+<td>4 GB memory</td>
+<td>Intel Core i5, 16 GB memory</td>
+<td>4 virtual CPUs, 16 GB memory</td>
+<td>8 virtual CPUs, 32 GB memory</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>64 GB flash</td>
+<td>512 GB solid state drive</td>
+<td>100 GB solid state drive</td>
+<td>500 GB solid state drive, daily backup</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Wi-Fi</td>
+<td>Wi-Fi or Ethernet</td>
+<td>Private cloud network</td>
+<td>Private link to application server</td>
+</tr>
+</tbody>
+</table></div>
+<p>These figures are illustrative assumptions for an exercise, sized to be realistic, and a real specification starts from measured load. Processors such as the Intel Core i5 and i7 are common client and server choices; there is no "Core i6", and a database server for a few thousand members does not need hundreds of gigabytes of memory. Check any value you write against what actually ships.</p>
+<h3 id="selection-criteria">Selection criteria</h3>
+<p>Several factors separate one acceptable option from another.</p>
+<ul>
+<li><strong>Functions and features:</strong> does it do what the requirements say, such as screen size or software features?</li>
+<li><strong>Performance:</strong> how fast does it work, for example database writes per second?</li>
+<li><strong>Legacy systems:</strong> how well does it work with existing databases and tools? The Pulse payment gateway and FitBill data are examples.</li>
+<li><strong>Hardware and operating system strategy:</strong> does it fit the organization's direction, such as standardizing on one vendor?</li>
+<li><strong>Cost of ownership:</strong> what does it cost beyond purchase: licenses, maintenance, training, staff time?</li>
+<li><strong>Political preferences:</strong> people are creatures of habit, so a choice that changes less is easier to adopt.</li>
+<li><strong>Vendor performance:</strong> a vendor's reputation and prospects may differ from the product it sells today.</li>
+</ul>
+<p>Cost of ownership deserves the most attention because it is the least visible. The case packet separates the one-time project budget from ongoing hosting and subscription costs. A cheap purchase with a heavy license and a staff training bill can cost more over five years than a pricier one that is simple to run.</p></section>
+<section class="lsec" id="nonfunctional-requirements-that-drive-the-architecture"><h2>Nonfunctional requirements that drive the architecture</h2><p>Nonfunctional requirements are stated as a type, a definition and a measurable example. This is where the architecture gets its facts.</p>
+<h3 id="operational-requirements">Operational requirements</h3>
+<p>Operational requirements describe the environment the system must work in.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Pulse example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technical environment</td>
+<td>Special hardware, software or network needed because of the business</td>
+<td>Members book from their own phones and browsers; front desk uses tablets</td>
+</tr>
+<tr>
+<td>System integration</td>
+<td>How the system works with other systems</td>
+<td>Call the payment gateway; import FitBill records during migration</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Need to run in other environments later</td>
+<td>Add a fifth studio without redesign</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Expected changes the system must absorb</td>
+<td>Booking rules and class types change every term</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="performance-requirements">Performance requirements</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Pulse example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed</td>
+<td>Time within which the system must respond</td>
+<td>A check-in lookup returns in under two seconds for 95 percent of requests (assumed target)</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>Number of users and volume of data, total and at peak</td>
+<td>About 9,000 members; roughly 250 check-ins per studio on a weekend day</td>
+</tr>
+<tr>
+<td>Availability and reliability</td>
+<td>How often the system must be usable and how many failures are tolerable</td>
+<td>Check-in works during studio Wi-Fi outages</td>
+</tr>
+</tbody>
+</table></div>
+<p>Availability targets are easy to misread. An availability of 99 percent allows 1 percent of the year down: 1 percent of 8,760 hours is 87.6 hours, about 3.65 days. Raise it to 99.9 percent and the allowance is about 8.76 hours. Each extra nine usually costs more. For Pulse, the more interesting question is which functions need it. The seat count must be right, but check-in must keep working even if the link is down.</p>
+<h3 id="security-requirements">Security requirements</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Pulse example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System value</td>
+<td>What the system and its data are worth to the business</td>
+<td>An outage at peak time costs lost bookings and complaints (estimate with managers)</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>Who may see and change what</td>
+<td>Front desk sees today's bookings at their studio; managers see reports; only the system writes seat counts</td>
+</tr>
+<tr>
+<td>Encryption and authentication</td>
+<td>What is encrypted where and how users prove who they are</td>
+<td>All traffic uses HTTPS; staff sign in; the app never stores card numbers</td>
+</tr>
+<tr>
+<td>Malware control</td>
+<td>How harmful files and messages are stopped</td>
+<td>Uploaded profile photos are scanned</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cultural-and-political-requirements">Cultural and political requirements</h3>
+<p>These cover the human environment. They include <strong>customization</strong> (what local users may change), <strong>legal</strong> requirements (laws and regulations), <strong>multilingual</strong> needs and unstated norms such as date formats or how formal screens should be. At Pulse the political side is the instructors' loyalty to the old booking app and the front desk's high turnover: software must be quick to learn, and a design that makes instructors feel watched or replaced is a risk to adoption. Legal examples include privacy rules for personal and payment data.</p>
+<p>A requirement that cannot be tested is not yet a requirement. "The system should be fast" gives a vendor nothing to be measured against. "A check-in lookup returns within two seconds at the Saturday peak" does.</p></section>
+<section class="lsec" id="deployment-diagrams"><h2>Deployment diagrams</h2><h3 id="what-the-diagram-shows">What the diagram shows</h3>
+<p>A <strong>deployment diagram</strong> records the physical architecture: which hardware nodes exist, which software artifacts are installed on them and how the nodes communicate. It is the one diagram where hardware appears. Teams use it to check that each piece of software has somewhere to run and enough resources to run well, to see which networks and devices are needed, to find dependencies, and to talk to the people who will buy and operate the hardware.</p>
+<h3 id="notation">Notation</h3>
+<figure class="diagram" id="fig-w13a-deployment-notation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 360" role="img" aria-label="Eight notation elements: a node, a device, an execution environment, an artifact, a component, an interface drawn as a lollipop and socket, a communication path labeled with a protocol, and a dashed deploy dependency from an artifact to a node"><title>Deployment diagram notation</title><desc>Eight notation elements for UML deployment diagrams. Row one: a node, a device, an execution environment and an artifact. Row two: a component, an interface drawn as a lollipop and a socket, a communication path (a solid line labeled with a protocol), and a dashed arrow labeled deploy from an artifact to a node.</desc><defs><marker id="w13a-deployment-notation-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><path class="dg-box" d="M26 20L36 10H166V76L156 86H26Z"/><path class="dg-line" d="M26 20H156V86M156 20L166 10"/><text class="dg-muted" x="91.0" y="36" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="91.0" y="54" text-anchor="middle" style="font-size:13px;font-weight:700;">Server</text><text class="dg-text" x="96.0" y="122" text-anchor="middle" style="font-size:13px;font-weight:700;">Node</text><text class="dg-muted" x="96.0" y="139" text-anchor="middle" style="font-size:12px;">Any computing resource</text><text class="dg-muted" x="96.0" y="155" text-anchor="middle" style="font-size:12px;">that can host artifacts</text><path class="dg-box" d="M212 20L222 10H352V76L342 86H212Z"/><path class="dg-line" d="M212 20H342V86M342 20L352 10"/><text class="dg-muted" x="277.0" y="36" text-anchor="middle" style="font-size:11px;">«device»</text><text class="dg-text" x="277.0" y="54" text-anchor="middle" style="font-size:13px;font-weight:700;">Tablet</text><text class="dg-text" x="282.0" y="122" text-anchor="middle" style="font-size:13px;font-weight:700;">Device</text><text class="dg-muted" x="282.0" y="139" text-anchor="middle" style="font-size:12px;">A physical node: phone,</text><text class="dg-muted" x="282.0" y="155" text-anchor="middle" style="font-size:12px;">tablet, laptop, sensor</text><path class="dg-box" d="M388 20L398 10H548V76L538 86H388Z"/><path class="dg-line" d="M388 20H538V86M538 20L548 10"/><text class="dg-muted" x="463.0" y="36" text-anchor="middle" style="font-size:11px;">«executionEnvironment»</text><text class="dg-text" x="463.0" y="54" text-anchor="middle" style="font-size:13px;font-weight:700;">Web browser</text><text class="dg-text" x="468.0" y="122" text-anchor="middle" style="font-size:13px;font-weight:700;">Execution environment</text><text class="dg-muted" x="468.0" y="139" text-anchor="middle" style="font-size:12px;">Software that runs other</text><text class="dg-muted" x="468.0" y="155" text-anchor="middle" style="font-size:12px;">software: OS, browser</text><rect class="dg-box" x="589" y="20" width="130" height="56" rx="2"/><text class="dg-muted" x="654" y="41" text-anchor="middle" style="font-size:11px;">«artifact»</text><text class="dg-mono" x="654" y="61" text-anchor="middle" style="font-size:13px;">pulse-db</text><text class="dg-text" x="654.0" y="122" text-anchor="middle" style="font-size:13px;font-weight:700;">Artifact</text><text class="dg-muted" x="654.0" y="139" text-anchor="middle" style="font-size:12px;">A physical file: executable,</text><text class="dg-muted" x="654.0" y="155" text-anchor="middle" style="font-size:12px;">library, script, config</text><rect class="dg-box" x="46" y="200" width="110" height="50"/><rect class="dg-box" x="38" y="210" width="16" height="9"/><rect class="dg-box" x="38" y="225" width="16" height="9"/><text class="dg-text" x="101.0" y="230.0" text-anchor="middle" style="font-size:13px;">Booking</text><text class="dg-text" x="96.0" y="292" text-anchor="middle" style="font-size:13px;font-weight:700;">Component</text><text class="dg-muted" x="96.0" y="309" text-anchor="middle" style="font-size:12px;">A modular part of the</text><text class="dg-muted" x="96.0" y="325" text-anchor="middle" style="font-size:12px;">system; artifacts realize it</text><rect class="dg-box" x="200" y="204" width="56" height="44" rx="2"/><text class="dg-text" x="228" y="230" text-anchor="middle" style="font-size:12px;">App</text><line class="dg-line" x1="256" y1="226" x2="284" y2="226"/><circle class="dg-box" cx="292" cy="226" r="8"/><path class="dg-line" d="M300 212A15 15 0 0 0 300 240"/><line class="dg-line" x1="300" y1="226" x2="312" y2="226"/><rect class="dg-box" x="312" y="204" width="56" height="44" rx="2"/><text class="dg-text" x="340" y="230" text-anchor="middle" style="font-size:12px;">API</text><text class="dg-text" x="282.0" y="292" text-anchor="middle" style="font-size:13px;font-weight:700;">Interface</text><text class="dg-muted" x="282.0" y="309" text-anchor="middle" style="font-size:12px;">Lollipop: provides it.</text><text class="dg-muted" x="282.0" y="325" text-anchor="middle" style="font-size:12px;">Socket: needs it.</text><rect class="dg-box" x="382" y="200" width="52" height="44" rx="4"/><rect class="dg-box" x="502" y="200" width="52" height="44" rx="4"/><text class="dg-text" x="408" y="226" text-anchor="middle" style="font-size:12px;">Phone</text><text class="dg-text" x="528" y="226" text-anchor="middle" style="font-size:12px;">Server</text><line class="dg-line" x1="434" y1="222" x2="502" y2="222"/><text class="dg-muted" x="468" y="214" text-anchor="middle" style="font-size:11px;">«HTTPS»</text><text class="dg-text" x="468.0" y="292" text-anchor="middle" style="font-size:13px;font-weight:700;">Communication path</text><text class="dg-muted" x="468.0" y="309" text-anchor="middle" style="font-size:12px;">A solid line between nodes;</text><text class="dg-muted" x="468.0" y="325" text-anchor="middle" style="font-size:12px;">label the protocol</text><rect class="dg-box" x="566" y="202" width="62" height="40" rx="2"/><text class="dg-mono" x="597" y="226" text-anchor="middle" style="font-size:12px;">app.bin</text><path class="dg-dash" d="M628.0 222.0 L694.0 222.0" marker-end="url(#w13a-deployment-notation-m-open)"/><rect class="dg-box" x="694" y="202" width="48" height="40" rx="4"/><text class="dg-text" x="718" y="226" text-anchor="middle" style="font-size:12px;">Server</text><text class="dg-muted" x="661" y="214" text-anchor="middle" style="font-size:11px;">«deploy»</text><text class="dg-text" x="654.0" y="292" text-anchor="middle" style="font-size:13px;font-weight:700;">Dependency</text><text class="dg-muted" x="654.0" y="309" text-anchor="middle" style="font-size:12px;">Dashed arrow: this depends</text><text class="dg-muted" x="654.0" y="325" text-anchor="middle" style="font-size:12px;">on that. «deploy» is one kind</text></svg><figcaption>The UML deployment notation used in this course. Nodes are three-dimensional boxes, artifacts are rectangles, and communication paths are solid lines labeled with a protocol.</figcaption></figure>
+<ul>
+<li>A <strong>node</strong> is a computing resource that can host software. It is drawn as a three-dimensional box. A <strong>device</strong> is a physical node, such as a phone, tablet or server, and a stereotype shows the difference: «device». An <strong>execution environment</strong> is software that hosts other software, such as an operating system or a web browser, shown as a node with «executionEnvironment».</li>
+<li>An <strong>artifact</strong> is a physical piece of information: an executable, a library, a script, a configuration file or a database file. It is a rectangle marked «artifact». Artifacts are placed inside the node they run on, or tied to it with a dependency arrow marked «deploy».</li>
+<li>A <strong>component</strong> is a modular, replaceable part of the system. Artifacts realize components, so the component is the design idea and the artifact is the file.</li>
+<li>An <strong>interface</strong> is a contract. A small circle (a lollipop) shows an interface a component provides, and a half circle (a socket) shows one it needs.</li>
+<li>A <strong>communication path</strong> is a solid line between nodes. Label it with the protocol, such as HTTPS or SQL over TLS. Add a multiplicity at an end if there are many, for example one application server and many phones.</li>
+<li>A <strong>dependency</strong> is a dashed arrow. It is not a communication path, and slides sometimes mix them up. A solid line is a link that carries traffic. A dashed arrow says one element depends on another, as an artifact depends on the node it is deployed to.</li>
+</ul>
+<p>A diagram can be drawn at the <strong>type</strong> level, where a node is named "Front-desk tablet", or the <strong>instance</strong> level, where each node is named like <code>harbor-desk-1 : Front-desk tablet</code> with the name underlined. For architecture work, type level with a note on how many of each is usually enough.</p>
+<h3 id="steps-to-draw-one">Steps to draw one</h3>
+<ol>
+<li>Identify the nodes and artifacts: list every device, server and piece of software.</li>
+<li>Understand the relationships: who talks to whom, and why.</li>
+<li>Gather the requirements: hardware needs, network conditions and special rules.</li>
+<li>Draw the nodes, then place the artifacts inside them.</li>
+<li>Connect the nodes with labeled communication paths.</li>
+<li>Add detail: specifications, protocols, counts.</li>
+<li>Document the assumptions and decisions the picture cannot show, such as why this tier exists.</li>
+</ol>
+<p>Draw it rough first. The value of the diagram is the argument it starts: "why is the database not on the tablet?" is a question that should be asked now and not in month seven.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p><strong>A first deployment diagram for PBMS.</strong> The task: choose an architecture for PBMS, place the software and draw the first deployment diagram. The facts come from the case packet: four studios and a fifth, Northside, planned in about ten months; roughly 9,000 active members; about 160 classes a week at an average capacity of 20; around 180 front-desk check-ins per studio on a weekday and 250 at weekends; Wi-Fi that was not built for a business-critical system; booking live before ClassSpot's small-business tier ends in 8 months; and a one-time budget of $310,000, with hosting counted separately.</p>
+<p><strong>Step 1: read the requirements for architecture signals.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Requirement (type)</th>
+<th>What it signals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Members book on their own phones (operational: technical environment)</td>
+<td>Clients are devices Pulse does not control, so keep rules off the client</td>
+</tr>
+<tr>
+<td>A fifth studio without redesign (operational: portability)</td>
+<td>Central, studio-aware services rather than per-site servers</td>
+</tr>
+<tr>
+<td>Rules change each term (operational: maintainability)</td>
+<td>One place to change a rule, so an application tier</td>
+</tr>
+<tr>
+<td>Check-in works during Wi-Fi drops (performance: availability)</td>
+<td>A small local cache on the front-desk tablet</td>
+</tr>
+<tr>
+<td>Seat counts must never be double-given (performance and integrity)</td>
+<td>Booking decisions made centrally, in one database transaction</td>
+</tr>
+<tr>
+<td>Roles and payment data (security)</td>
+<td>Database behind the application tier; HTTPS; card handling left to the gateway</td>
+</tr>
+<tr>
+<td>Instructors skeptical, front desk turns over (cultural)</td>
+<td>Familiar, fast clients; managers use a browser with nothing to install</td>
+</tr>
+<tr>
+<td>Eight-month deadline and $310,000 ceiling (case constraints)</td>
+<td>Rented cloud capacity instead of server rooms in each studio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Capacity, notably, is not the hard part. At most 160 classes of 20 seats is 3,200 seats a week, and if, as an illustrative assumption, 600 members tapped Book in the two minutes after weekly booking opens, that is about five requests per second. One modest application server handles that easily. The design is driven by availability, control and change, not by raw load.</p>
+<p><strong>Step 2: choose the architecture.</strong> Server-based fails on scalability and on the weak Wi-Fi, because every tap needs a live link. Client-based fails because a shared file cannot enforce seat limits for concurrent users, and rules would need installing on member phones. Two-tier fails because the rules would live on devices Pulse does not own and every phone would need a path to the database. The choice is <strong>three-tier client-server, hosted in the cloud</strong>: clients present, an application server holds the booking rules, and a database server stores the data. It can grow to n-tier later by splitting web handling from business rules.</p>
+<p><strong>Step 3: place the software.</strong> The member phone holds <code>member-app</code>. The front-desk tablet holds <code>frontdesk-console</code> and <code>local-cache.db</code>. The manager's laptop uses a web browser. In the cloud hosting provider, the application server holds <code>pbms-web</code>, <code>pbms-services</code> and <code>pbms-gateways</code>, the physical-architecture classes such as NotificationGateway and PaymentGatewayClient from Week 8. A database server holds <code>pulse-db</code>. Two external nodes, the payment gateway and a message provider, are reached over HTTPS.</p>
+<figure class="diagram" id="fig-w13a-pulse-deployment"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="A deployment diagram with three client devices on the left connected over HTTPS to an application server inside a cloud hosting provider node, which connects over SQL on a private link to a database server, and over HTTPS to external payment gateway and message provider nodes"><title>Pulse Fitness deployment diagram: three-tier, cloud-hosted</title><desc>UML deployment diagram for the Pulse Booking and Membership System. On the left, three device nodes: a member phone running member-app, a front-desk tablet running frontdesk-console and local-cache, and a manager laptop whose browser opens the web pages. Each device connects over HTTPS to an application server node inside a cloud provider node. The application server holds pbms-web, pbms-services and pbms-gateways. It connects over SQL on a private link to a database server node that holds pulse-db. Two external nodes on the right, a payment gateway and a message provider, connect to the application server by HTTPS API calls.</desc><path class="dg-box" d="M8 24L18 14H162V112L152 122H8Z"/><path class="dg-line" d="M8 24H152V122M152 24L162 14"/><text class="dg-muted" x="80.0" y="40" text-anchor="middle" style="font-size:11px;">«device»</text><text class="dg-text" x="80.0" y="58" text-anchor="middle" style="font-size:13px;font-weight:700;">Member phone</text><rect class="dg-box" x="22" y="68" width="124" height="34" rx="2"/><text class="dg-mono" x="84" y="90" text-anchor="middle" style="font-size:12px;">member-app</text><path class="dg-box" d="M8 156L18 146H162V286L152 296H8Z"/><path class="dg-line" d="M8 156H152V296M152 156L162 146"/><text class="dg-muted" x="80.0" y="172" text-anchor="middle" style="font-size:11px;">«device»</text><text class="dg-text" x="80.0" y="190" text-anchor="middle" style="font-size:13px;font-weight:700;">Front-desk tablet</text><rect class="dg-box" x="22" y="200" width="124" height="30" rx="2"/><text class="dg-mono" x="84" y="220" text-anchor="middle" style="font-size:11px;">frontdesk-console</text><rect class="dg-box" x="22" y="238" width="124" height="30" rx="2"/><text class="dg-mono" x="84" y="258" text-anchor="middle" style="font-size:12px;">local-cache.db</text><path class="dg-box" d="M8 330L18 320H162V418L152 428H8Z"/><path class="dg-line" d="M8 330H152V428M152 330L162 320"/><text class="dg-muted" x="80.0" y="346" text-anchor="middle" style="font-size:11px;">«device»</text><text class="dg-text" x="80.0" y="364" text-anchor="middle" style="font-size:13px;font-weight:700;">Manager laptop</text><rect class="dg-box" x="22" y="374" width="124" height="34" rx="2"/><text class="dg-mono" x="84" y="396" text-anchor="middle" style="font-size:12px;">web browser</text><path class="dg-box" d="M252 20L262 10H570V422L560 432H252Z"/><path class="dg-line" d="M252 20H560V432M560 20L570 10"/><text class="dg-muted" x="406.0" y="36" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="406.0" y="54" text-anchor="middle" style="font-size:13px;font-weight:700;">Cloud hosting provider</text><path class="dg-box" d="M268 86L278 76H554V262L544 272H268Z"/><path class="dg-line" d="M268 86H544V272M544 86L554 76"/><text class="dg-muted" x="406.0" y="102" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="406.0" y="120" text-anchor="middle" style="font-size:13px;font-weight:700;">Application server</text><rect class="dg-box" x="284" y="134" width="254" height="34" rx="2"/><text class="dg-mono" x="411" y="156" text-anchor="middle" style="font-size:12px;">pbms-web</text><rect class="dg-box" x="284" y="178" width="254" height="34" rx="2"/><text class="dg-mono" x="411" y="200" text-anchor="middle" style="font-size:12px;">pbms-services</text><rect class="dg-box" x="284" y="222" width="254" height="34" rx="2"/><text class="dg-mono" x="411" y="244" text-anchor="middle" style="font-size:12px;">pbms-gateways</text><path class="dg-box" d="M268 322L278 312H554V410L544 420H268Z"/><path class="dg-line" d="M268 322H544V420M544 322L554 312"/><text class="dg-muted" x="406.0" y="338" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="406.0" y="356" text-anchor="middle" style="font-size:13px;font-weight:700;">Database server</text><rect class="dg-box" x="284" y="366" width="254" height="34" rx="2"/><text class="dg-mono" x="411" y="388" text-anchor="middle" style="font-size:12px;">pulse-db</text><path class="dg-box" d="M626 90L636 80H756V154L746 164H626Z"/><path class="dg-line" d="M626 90H746V164M746 90L756 80"/><text class="dg-muted" x="686.0" y="106" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="686.0" y="124" text-anchor="middle" style="font-size:13px;font-weight:700;">Payment gateway</text><path class="dg-box" d="M626 210L636 200H756V274L746 284H626Z"/><path class="dg-line" d="M626 210H746V284M746 210L756 200"/><text class="dg-muted" x="686.0" y="226" text-anchor="middle" style="font-size:11px;">«node»</text><text class="dg-text" x="686.0" y="244" text-anchor="middle" style="font-size:13px;font-weight:700;">Message provider</text><line class="dg-line" x1="162" y1="68" x2="268" y2="130"/><rect class="dg-box" x="191.0" y="90.0" width="48" height="17" rx="4"/><text class="dg-muted" x="215.0" y="103.0" text-anchor="middle" style="font-size:11px;">HTTPS</text><line class="dg-line" x1="162" y1="220" x2="268" y2="190"/><rect class="dg-box" x="191.0" y="196.0" width="48" height="17" rx="4"/><text class="dg-muted" x="215.0" y="209.0" text-anchor="middle" style="font-size:11px;">HTTPS</text><line class="dg-line" x1="162" y1="374" x2="268" y2="250"/><rect class="dg-box" x="191.0" y="303.0" width="48" height="17" rx="4"/><text class="dg-muted" x="215.0" y="316.0" text-anchor="middle" style="font-size:11px;">HTTPS</text><line class="dg-line" x1="411" y1="272" x2="411" y2="312"/><rect class="dg-box" x="368.0" y="283.0" width="86" height="17" rx="4"/><text class="dg-muted" x="411.0" y="296.0" text-anchor="middle" style="font-size:11px;">SQL over TLS</text><line class="dg-line" x1="554" y1="140" x2="626" y2="126"/><rect class="dg-box" x="568.0" y="124.0" width="44" height="17" rx="4"/><text class="dg-muted" x="590.0" y="137.0" text-anchor="middle" style="font-size:11px;">HTTPS</text><line class="dg-line" x1="554" y1="220" x2="626" y2="242"/><rect class="dg-box" x="568.0" y="222.0" width="44" height="17" rx="4"/><text class="dg-muted" x="590.0" y="235.0" text-anchor="middle" style="font-size:11px;">HTTPS</text><text class="dg-muted" x="690" y="322" text-anchor="middle" style="font-size:12px;">Outside Pulse's</text><text class="dg-muted" x="690" y="338" text-anchor="middle" style="font-size:12px;">control: the payment</text><text class="dg-muted" x="690" y="354" text-anchor="middle" style="font-size:12px;">and message nodes,</text><text class="dg-muted" x="690" y="370" text-anchor="middle" style="font-size:12px;">and members' phones</text></svg><figcaption>The first Pulse Fitness deployment diagram. The three clients present, the application server decides, the database stores. Paths are labeled with protocols.</figcaption></figure>
+<p><strong>Step 4: test the design with failures.</strong> If the Harbor link drops, the tablet keeps checking members in from its cache and queues the check-ins, while new bookings wait, because seat counts must be decided centrally. If the application server fails, every client loses booking, so it is the node worth running as more than one copy, which is cheap in the cloud. If the payment gateway fails, sign-ups queue and existing bookings are unaffected. Each answer is a sentence an owner can understand, which is the point of drawing the picture.</p>
+<p><strong>Step 5: write the specification and the open items.</strong> The specification table above sizes each node. Assumptions to confirm: the tablet cache size, how long a queued check-in may wait before staff are alerted, and the conflict rule if a member cancels online while the desk is offline and has already checked them in. Lecture 13B takes this diagram further, adds the fifth studio and traces each requirement to a decision.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Calling two-tier client-server "client-based". Client-based means the file server only stores files and the client does the data access; once a database server answers queries, it is client-server.</li>
+<li>Believing more tiers are always better. Each tier adds a machine, a hop and a failure mode, so add one only for a named reason such as independent scaling or release.</li>
+<li>Treating "the cloud" as a place that solves security and availability. The service model decides who manages each layer, and your data, accounts and access rules stay your responsibility.</li>
+<li>Mixing up deployment diagram notation: drawing classes instead of nodes, using a dashed line for a communication path, or leaving protocols off the paths. Nodes host artifacts, a solid line carries traffic, and a dashed arrow is a dependency.</li>
+<li>Writing vague or impossible specifications, such as "a fast server" or a processor that does not exist, and choosing hardware before the nonfunctional requirements are written. State measurable values and check them against real products.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">In a design, the client computers run presentation, application and data access logic, and a file server only stores the data files. Which architecture is this?</p><div class="copts"><button type="button" class="copt" data-i="0">Server-based</button><button type="button" class="copt" data-i="1">Client-based</button><button type="button" class="copt" data-i="2">Two-tier client-server</button><button type="button" class="copt" data-i="3">Three-tier client-server</button></div><p class="cwhy"><b class="cverdict"></b> When the client does all three upper functions and the server only stores files, the server cannot answer queries, which is the mark of client-based. A server that runs data access logic makes it client-server.</p></div>
+<div class="check" data-correct="2"><p class="cq">Pulse wants member phones to hold no booking rules and no database login, so one change to the Elite waitlist rule is released once. Which design places the rules where this is possible?</p><div class="copts"><button type="button" class="copt" data-i="0">Two-tier, with the rules on each client</button><button type="button" class="copt" data-i="1">Client-based, with the rules in a shared file</button><button type="button" class="copt" data-i="2">Three-tier, with the rules on an application server</button><button type="button" class="copt" data-i="3">Server-based, with the rules on a terminal</button></div><p class="cwhy"><b class="cverdict"></b> Only a middle application tier keeps rules off the client while letting many client types reach a protected database. Two-tier and client-based put the rules on devices Pulse cannot update centrally.</p></div>
+<div class="check" data-correct="2"><p class="cq">Pulse rents virtual machines from a provider and installs its own operating system, runtime and booking software on them. Which cloud service model is this?</p><div class="copts"><button type="button" class="copt" data-i="0">Software as a service</button><button type="button" class="copt" data-i="1">Platform as a service</button><button type="button" class="copt" data-i="2">Infrastructure as a service</button><button type="button" class="copt" data-i="3">Private cloud</button></div><p class="cwhy"><b class="cverdict"></b> Renting virtual machines while managing the operating system and everything above it is infrastructure as a service. Platform as a service would hand you the operating system and runtime, and a private cloud is a deployment model, not a service model.</p></div>
+<div class="check" data-correct="0"><p class="cq">A requirement reads &quot;A check-in lookup returns within two seconds at the Saturday peak.&quot; Which type of nonfunctional requirement is it?</p><div class="copts"><button type="button" class="copt" data-i="0">Performance, a speed requirement</button><button type="button" class="copt" data-i="1">Operational, a portability requirement</button><button type="button" class="copt" data-i="2">Security, an access control requirement</button><button type="button" class="copt" data-i="3">Cultural, a customization requirement</button></div><p class="cwhy"><b class="cverdict"></b> Time to respond is a speed requirement, which is part of performance. It is measurable, which makes it testable and lets vendors be compared against it.</p></div>
+<div class="check" data-correct="1"><p class="cq">In a UML deployment diagram, what does a solid line between a front-desk tablet node and an application server node, labeled HTTPS, represent?</p><div class="copts"><button type="button" class="copt" data-i="0">A dependency of the tablet on the server</button><button type="button" class="copt" data-i="1">A communication path using that protocol</button><button type="button" class="copt" data-i="2">The deployment of an artifact onto the server</button><button type="button" class="copt" data-i="3">An interface provided by the server</button></div><p class="cwhy"><b class="cverdict"></b> A solid line between nodes is a communication path, labeled with the protocol. A dashed arrow would be a dependency, and a deployment is shown by nesting an artifact or by a dashed arrow marked deploy.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> Northside will open in about ten months, and the steering group wants your team's recommendation for PBMS's physical architecture before the build begins. You have the case packet, today's notes and the tier explorer. Any figure you add must be labeled as an assumption.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) In the tier explorer, step one booking request through each of the five architectures. For each, write one sentence on what crosses the network and one on how a rule change reaches users.</li>
+<li>(6 to 12 minutes) On the Compare tab, set your own weights for the six characteristics for PBMS. Record the ranking and one weight you changed after discussing with the team.</li>
+<li>(12 to 20 minutes) Write eight nonfunctional requirements, two from each of operational, performance, security, and cultural and political. Each must be measurable or checkable and tied to a case-packet fact.</li>
+<li>(20 to 27 minutes) Sketch a first deployment diagram on paper: nodes, the artifacts on them and labeled paths. Include the member phone, the front-desk tablet, the manager laptop, the application server, the database server and the payment gateway.</li>
+<li>(27 to 30 minutes) Cut the studio internet link in the Pulse deployment tab. State what your design lets staff do, what it does not, and the one question you would take to the studio managers.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the recommended architecture and a three-sentence justification, the eight requirements, the sketched diagram and the outage answer, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Functions are placed correctly for the chosen architecture, the four requirement groups are used correctly, and diagram notation (nodes, artifacts, solid paths with protocols) is right</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Justification uses at least three case-packet facts, requirements are tied to real constraints, and the outage and the fifth studio are addressed</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Requirements are measurable, the diagram is readable, and assumptions are labeled</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>The physical architecture layer assigns the four software functions, presentation, application logic, data access logic and data storage, to client computers, servers and the network, driven by operational, performance, security, and cultural and political requirements. Server-based puts everything on one server. Client-based puts the logic on the clients and uses a file server only for files. Client-server splits the work among clients and servers that understand the data, in two-tier, three-tier and n-tier forms, and three-tier or n-tier is the mainstream pattern, often hosted in the cloud. Cloud computing rents infrastructure, platform or software as a service and shares responsibility with the provider. The Internet of Things adds many small, specialized clients, and green IT asks what a design costs the environment. Specifications state realistic, measurable minimums, and selection weighs features, performance, legacy fit, cost of ownership and vendor risk. A deployment diagram records the result with nodes, artifacts, interfaces and labeled communication paths. For Pulse, a cloud-hosted three-tier design with a small cache at the front desk fits the constraints.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 13B is a workshop. You will draw a complete deployment diagram for PBMS, including Northside, and practice mapping each nonfunctional requirement to a specific architecture decision and writing the justification an owner would accept. Bring your sketch and requirements from today's activity. Assignment 5, Architecture and Data Design, includes the physical architecture recommendation in Part B, so read its Part B2 now and note the case constraints it asks you to cite; its due date is on the week overview.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, Chapter 11: physical architecture layer design, architecture options, nonfunctional requirements, hardware and software specification and deployment diagrams.</li>
+<li>Pulse Fitness Case Packet v1.0 and Assignment 5, Part B2: the studios, volumes, Wi-Fi constraint, deadline and budget used in this lecture.</li>
+<li>NIST Special Publication 800-145, <em>The NIST Definition of Cloud Computing</em>: the essential characteristics, three service models and four deployment models.</li>
+<li>UML specification, deployment diagrams chapter, from the Object Management Group: the formal notation for nodes, devices, execution environments, artifacts and communication paths.</li>
+<li>Technology Affordances and Constraints Theory (TACT): an organizational research lens for what a digital technology enables and limits; useful when deciding how IoT devices will change behavior.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-13-a-script.html">Script and scenes</a><a href="week-13-a-transcript.html">Transcript</a><a href="week-13-a-outline.html">Slides outline</a><a href="scripts/week-13-a-scenes.json">scenes.json</a><a href="scripts/week-13-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-13-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/tier-explorer.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

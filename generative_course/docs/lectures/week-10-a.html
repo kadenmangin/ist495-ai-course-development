@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 Lecture A: Class and method design: specifications, patterns, contracts</title>
+<meta name="description" content="Lecture A of week 10 of IST 420: Class and method design: specifications, patterns, contracts.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-10.html">Lectures</a> / <span>Week 10 Lecture A</span></p><h1 class="lec-title">Week 10 · Lecture A: Class and method design: specifications, patterns, contracts</h1><div class="lec-meta"><span class="badge">~55 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 55:07 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-10/week-10-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Class and Method Design of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-1.mp4" aria-current=true><span class="t">Class and Method Design</span><span class="d">8:38</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-2.mp4"><span class="t">Constraints and Contracts</span><span class="d">10:17</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-3.mp4"><span class="t">Creational Patterns</span><span class="d">9:25</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-4.mp4"><span class="t">Patterns, Part 4</span><span class="d">6:43</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-5.mp4"><span class="t">Reuse, Optimization, and OCL</span><span class="d">9:12</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-10/week-10-a-part-6.mp4"><span class="t">Method Specifications</span><span class="d">10:52</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Class and method design is the last modeling step before programmers start writing code. It takes the class model from analysis and adds enough detail that two developers reading it would build the same thing. We begin with levels of abstraction, then add four kinds of specification: checking that the classes are necessary and sufficient, setting visibility, fixing every method signature, and stating constraints. Next comes reuse, through seven design patterns (Singleton, Builder, Factory, Facade, Adapter, Strategy and Observer) and through libraries, frameworks and components. We then look at six ways to optimize a design, and at why you should hold back until you have evidence. The last two topics are contracts written in the Object Constraint Language (OCL) and the method specification, which turns a sequence diagram and an activity diagram into instructions for a programmer. Every example comes from the Pulse Booking and Membership System (PBMS), and Lecture 10B is a workshop in which you apply all of it.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A class diagram says that Booking has a <code>cancel</code> operation, and nothing more. It does not say who may call it, what must be true when they do, what the caller can rely on afterward, or what happens when the rules are broken. Programmers fill those gaps by guessing, and two programmers guess differently, so the member app and the front-desk console end up treating the same booking in different ways. A systems analyst who writes the specifications closes that gap on paper, where a correction costs a conversation instead of a release. Pattern vocabulary matters for a related reason: when a designer says "put a facade in front of booking," a whole team understands the structure, its purpose and its price. And the habit of asking "is this optimization justified?" protects a project with a fixed deadline and a fixed budget from spending effort on speed that nobody needs.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Review a class model for necessary and sufficient classes, attributes and methods, then finalize visibility and the signature of each method. <span class="co-tag">CO-5</span></li>
+<li>Write preconditions, postconditions and invariants for an operation in plain language and in basic Object Constraint Language, and choose how a violation is handled. <span class="co-tag">CO-8</span></li>
+<li>Choose among Singleton, Builder, Factory, Facade, Adapter, Strategy and Observer from a problem description, and state the structure and one trade-off of each. <span class="co-tag">CO-8</span></li>
+<li>Distinguish a library, a framework and a component, and apply six design optimization checks without optimizing too early. <span class="co-tag">CO-8</span></li>
+<li>Write a method specification from a sequence diagram and an activity diagram, covering general information, events, message passing and the algorithm. <span class="co-tag">CO-6</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Signature</dt><dd>The name of a method plus its parameter list, meaning the number of parameters, their order and their types.</dd></div><div class="termcard"><dt>Visibility</dt><dd>The rule for which other code may use an attribute or method: private, protected, public (and package in some languages).</dd></div><div class="termcard"><dt>Precondition</dt><dd>A condition that must be true when a method is called; the caller's obligation.</dd></div><div class="termcard"><dt>Postcondition</dt><dd>A condition that the method guarantees is true when it finishes, provided the precondition held; the supplier's obligation.</dd></div><div class="termcard"><dt>Invariant</dt><dd>A condition about an object's state that must be true whenever no operation on it is running, before and after every call.</dd></div><div class="termcard"><dt>Contract</dt><dd>The set of preconditions, postconditions and invariants that formalizes what a client and a supplier owe each other.</dd></div><div class="termcard"><dt>Object Constraint Language (OCL)</dt><dd>A formal, side-effect-free language, part of the Unified Modeling Language (UML) family, for writing constraints on model elements.</dd></div><div class="termcard"><dt>Design pattern</dt><dd>A named, reusable solution to a general design problem in a context, described by its problem, structure and consequences.</dd></div><div class="termcard"><dt>Framework</dt><dd>A reusable skeleton of classes that runs the application and calls your code at defined points, unlike a library, which your code calls.</dd></div><div class="termcard"><dt>Component and API</dt><dd>A self-contained, replaceable unit of software used through an application programming interface (API), the set of operations it offers.</dd></div><div class="termcard"><dt>Fan-out</dt><dd>The number of messages a method sends, directly, and indirectly through the methods it calls.</dd></div><div class="termcard"><dt>Method specification</dt><dd>A written description of one method that a programmer can implement: general information, events, message passing and algorithm.</dd></div></dl></section>
+<section class="lsec" id="levels-of-abstraction-and-the-first-three-specifications"><h2>Levels of abstraction and the first three specifications</h2><h3 id="levels-of-abstraction">Levels of abstraction</h3>
+<p>An object-oriented system can be described at several levels, and each level answers a different question. The system is the whole. It divides into packages, the groups of related classes that Lecture 8A called partitions and layers. Packages hold classes, and a class describes the objects that will exist at run time. Inside a class sit its attributes, which hold data, and its methods, which hold behavior. A library is a package that somebody else wrote and you reuse. Design effort moves down this ladder. Lecture 8A worked at the package level (which classes belong together, which layers depend on which). This lecture works at the two lowest levels: what exactly each class, attribute and method must look like, and what each one promises. UML has notation for all of it, and you already use some in the class diagrams from Week 6.</p>
+<h3 id="pass-1-are-the-classes-necessary-and-sufficient">Pass 1: are the classes necessary and sufficient?</h3>
+<p>The first specification pass is a review, and it asks two questions in opposite directions. <em>Necessary</em>: does every class, attribute and method exist because some use case step, message or requirement needs it? <em>Sufficient</em>: does every use case step, message and event have a home in the model? You met the same two directions in Lecture 6B and in the balancing checks of Lecture 8A. Here you apply them at the finest grain, class by class.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>A defect looks like</th>
+<th>Pulse Fitness illustration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does each attribute have a user?</td>
+<td>An attribute no method reads or writes and no report needs</td>
+<td>A draft that adds <code>Member.favoriteInstructor</code> when no use case uses it (a hypothetical addition)</td>
+</tr>
+<tr>
+<td>Does each method have a caller?</td>
+<td>An operation that no sequence diagram message or use case step ever invokes</td>
+<td>A hypothetical <code>Studio.closeForHoliday()</code> that no scenario calls</td>
+</tr>
+<tr>
+<td>Does each rule have the data it needs?</td>
+<td>A guard or event that mentions a fact the class does not store</td>
+<td>The Booking state machine says check-in is allowed "before class end," but ClassSession stores only <code>startTime</code>, so it needs an end time or a duration</td>
+</tr>
+<tr>
+<td>Is each fact in the right class?</td>
+<td>An attribute that belongs to a different class</td>
+<td><code>capacity</code> belongs to ClassSession, not to each Booking</td>
+</tr>
+<tr>
+<td>Does each method receive only what it needs?</td>
+<td>Parameters that the method never uses</td>
+<td><code>cancel(requestedAt, member, session)</code> when the booking already knows its member and session</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row ends in a decision, not a feeling: add, remove, move, or keep with a stated reason. The goal is a model that is not larger than the problem. Extra attributes get implemented, tested, stored and migrated, so each one has a running cost.</p>
+<h3 id="pass-2-visibility">Pass 2: visibility</h3>
+<p>Visibility decides which other code may touch an attribute or call a method. UML marks it with a symbol in front of each member: plus for public, minus for private, number sign for protected, and tilde for package. The meanings differ across languages, which is why the design records the intent and the programmer maps it.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>What it offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>private (the class only), package-private by default, protected (subclasses and the same package), public</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>private, protected (subclasses and declared friends), public</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>private, protected, internal (the same assembly), public, and combinations</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>No enforcement; a leading underscore means "internal, please do not touch," and a double underscore mangles the name</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that protected is not identical everywhere. In Java it also opens the member to every class in the same package, so "visible only to subclasses" is the C++ and C# meaning, not a universal one. A good default is the least visibility that works: attributes private, and operations public only when they are part of the contract that other classes may rely on. In Pulse Fitness, <code>Booking.status</code> is private so that nothing outside the class can skip the state machine; <code>confirm()</code>, <code>waitlist()</code>, <code>cancel()</code> and <code>checkIn()</code> are public because they are the legal ways to change it; <code>StaffMember.contactInfo</code> could be protected so that Instructor and PersonalTrainer can use it; and a helper that recomputes seat counts is private. A caution: making every attribute private and then adding a public getter and setter for each one is public visibility in disguise. Prefer operations that mean something in the business, such as <code>confirm()</code>, over <code>setStatus()</code>.</p>
+<h3 id="pass-3-method-signatures">Pass 3: method signatures</h3>
+<p>A method's <strong>signature</strong> is its name plus its parameter list: how many parameters, in what order, and of what types. In Java and C++, parameter names and the return type are not part of the signature that the compiler uses to tell methods apart. UML still writes both, in the form <code>name(parameter : Type, ...) : ReturnType</code>, because a human reader needs them.</p>
+<p>Two methods in one class may share a name if their signatures differ. That is <strong>overloading</strong>. <code>cancel(requestedAt : DateTime)</code> and <code>cancel(requestedAt : DateTime, reason : String)</code> can coexist, since the parameter lists differ. Overloading is different from overriding, where a subclass redefines a method with the same signature, and different from two unrelated classes using the same name. Use overloading when the versions do the same conceptual job. Python does not overload by signature, so the same intent is written with a default value.</p>
+<p>Signature design is also dependency design. A method with five positional parameters of similar types, such as <code>book(String, String, String, Integer, Integer)</code>, is a trap, because swapping two arguments compiles and misbehaves. That is the connascence of position from Lecture 8A. Fewer parameters, distinct types, or a builder repair it.</p>
+<figure class="diagram" id="fig-w10a-class-specified"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" role="img" aria-label="UML class Booking with three private typed attributes and four public operations, numbered callouts for visibility and for the signature of cancel, and a note holding an OCL precondition and postcondition for cancel and an invariant for ClassSession"><title>A class after the specification passes</title><desc>UML class Booking with three typed private attributes and four public operations, followed by numbered callouts for visibility, a method signature and constraints, and a note holding two Object Constraint Language contracts: a precondition and postcondition for cancel, and an invariant for ClassSession.</desc><rect class="dg-box" x="20" y="14" width="340" height="169"/><text class="dg-text" x="190.0" y="34" text-anchor="middle" style="font-weight:700;">Booking</text><line class="dg-line" x1="20" y1="44" x2="360" y2="44"/><text class="dg-mono" x="28" y="61" text-anchor="start">- bookingId : String</text><text class="dg-mono" x="28" y="78" text-anchor="start">- status : BookingStatus</text><text class="dg-mono" x="28" y="95" text-anchor="start">- createdAt : DateTime</text><line class="dg-line" x1="20" y1="105" x2="360" y2="105"/><text class="dg-mono" x="28" y="122" text-anchor="start">+ confirm() : void</text><text class="dg-mono" x="28" y="139" text-anchor="start">+ waitlist() : Integer</text><text class="dg-mono" x="28" y="156" text-anchor="start">+ cancel(requestedAt : DateTime) : void</text><text class="dg-mono" x="28" y="173" text-anchor="start">+ checkIn(at : DateTime) : void</text><circle class="dg-accent" cx="376" cy="74" r="9"/><text class="dg-text" x="376" y="78" text-anchor="middle" style="font-size:12px;font-weight:700;">1</text><circle class="dg-accent" cx="376" cy="115" r="9"/><text class="dg-text" x="376" y="119" text-anchor="middle" style="font-size:12px;font-weight:700;">2</text><circle class="dg-accent" cx="376" cy="152" r="9"/><text class="dg-text" x="376" y="156" text-anchor="middle" style="font-size:12px;font-weight:700;">3</text><circle class="dg-accent" cx="408" cy="30" r="9"/><text class="dg-text" x="408" y="34" text-anchor="middle" style="font-size:12px;font-weight:700;">1</text><text class="dg-text" x="426" y="34" text-anchor="start" style="font-size:12px;">Visibility, minus: private. Only Booking's own</text><text class="dg-text" x="426" y="49" text-anchor="start" style="font-size:12px;">code can change status, so nothing outside can</text><text class="dg-text" x="426" y="64" text-anchor="start" style="font-size:12px;">skip the state machine.</text><circle class="dg-accent" cx="408" cy="92" r="9"/><text class="dg-text" x="408" y="96" text-anchor="middle" style="font-size:12px;font-weight:700;">2</text><text class="dg-text" x="426" y="96" text-anchor="start" style="font-size:12px;">Visibility, plus: public. These four</text><text class="dg-text" x="426" y="111" text-anchor="start" style="font-size:12px;">operations are the only doors in, so they are</text><text class="dg-text" x="426" y="126" text-anchor="start" style="font-size:12px;">the contract other classes rely on.</text><circle class="dg-accent" cx="408" cy="150" r="9"/><text class="dg-text" x="408" y="154" text-anchor="middle" style="font-size:12px;font-weight:700;">3</text><text class="dg-text" x="426" y="154" text-anchor="start" style="font-size:12px;">Signature: the name plus the ordered, typed</text><text class="dg-text" x="426" y="169" text-anchor="start" style="font-size:12px;">parameter list. The return type is written</text><text class="dg-text" x="426" y="184" text-anchor="start" style="font-size:12px;">beside it but does not tell overloads apart in</text><text class="dg-text" x="426" y="199" text-anchor="start" style="font-size:12px;">Java or C++.</text><path class="dg-note" d="M20 226H688L700 238V352H20Z"/><path class="dg-line" d="M688 226V238H700"/><text class="dg-mono" x="30.0" y="246" text-anchor="start">context Booking::cancel(requestedAt : DateTime)</text><text class="dg-mono" x="44.5" y="262" text-anchor="start">pre:  status = Waitlisted or</text><text class="dg-mono" x="88.0" y="278" text-anchor="start">(status = Confirmed and session.startTime &gt; requestedAt)</text><text class="dg-mono" x="44.5" y="294" text-anchor="start">post: status = Cancelled</text><text class="dg-mono" x="30.0" y="310" text-anchor="start">context ClassSession</text><text class="dg-mono" x="44.5" y="326" text-anchor="start">inv:  bookings-&gt;select(b | b.status = Confirmed or b.status = CheckedIn)</text><text class="dg-mono" x="102.5" y="342" text-anchor="start">-&gt;size() &lt;= capacity</text><line class="dg-dash" x1="190" y1="183" x2="190" y2="226"/><circle class="dg-accent" cx="678" cy="244" r="9"/><text class="dg-text" x="678" y="248" text-anchor="middle" style="font-size:12px;font-weight:700;">4</text><text class="dg-muted" x="20" y="364" text-anchor="start" style="font-size:12px;">4  Constraints in Object Constraint Language: pre and post for one operation, an invariant for one class.</text></svg><figcaption>One class after the first three specification passes and the first constraints. Callouts 1 to 3 show visibility and signature; callout 4 is the constraint note.</figcaption></figure></section>
+<section class="lsec" id="constraints-preconditions-postconditions-and-invariants"><h2>Constraints: preconditions, postconditions and invariants</h2><h3 id="three-kinds-of-constraint">Three kinds of constraint</h3>
+<p>The fourth specification pass records the rules an object must keep. There are three kinds, and the difference is about timing.</p>
+<ul>
+<li>A <strong>precondition</strong> must be true when a method is called. It restricts what callers may do. <code>Booking.cancel</code> requires that the booking is Waitlisted, or Confirmed with the class not yet started. That is the same pair of guards as the Booking state machine, written as a condition.</li>
+<li>A <strong>postcondition</strong> is what the method guarantees when it returns, assuming its precondition held. After <code>cancel</code>, the status is Cancelled, and if the booking had been Confirmed, the class has one more free seat.</li>
+<li>An <strong>invariant</strong> is a condition about an object that holds whenever no operation on it is mid-flight: before every call and after every return. For ClassSession, the number of Confirmed and CheckedIn bookings never exceeds the capacity. Invariants may be briefly false inside a method while it works, but never when it finishes.</li>
+</ul>
+<p>A constraint is also a way to catch the missing attributes from Pass 1. If you cannot write the postcondition because the data does not exist, the model is not sufficient yet.</p>
+<h3 id="who-is-responsible">Who is responsible</h3>
+<p>Think of each call as a contract between a client (the caller) and a supplier (the object whose method runs). The precondition is the client's obligation and the supplier's protection: if the client breaks it, the supplier owes nothing. The postcondition is the supplier's obligation and the client's protection. The invariant is the class's promise to itself. This idea, called design by contract, comes from Bertrand Meyer's work. It makes blame precise. A failed precondition is a bug in the caller or bad input from a person. A failed postcondition is a bug in the supplier. A failed invariant is a bug in the class. A subclass that overrides a method must keep the parent's contract, so it may accept more than the parent did (a weaker precondition) and promise at least as much (an equal or stronger postcondition).</p>
+<figure class="diagram" id="fig-w10a-contract"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="A client MemberApp calls cancel on a supplier Booking, and three cards beneath describe the precondition owed by the caller, the postcondition owed by the supplier and the invariant owed by the class, each with a Pulse Fitness wording and what a violation means"><title>A contract between a caller and a supplier</title><desc>Diagram of a client calling Booking.cancel on a supplier. Three cards beneath show the precondition owed by the caller, the postcondition owed by the supplier and the invariant owed by the class before and after every call, each with its Pulse Fitness wording and what a violation means.</desc><defs><marker id="w10a-contract-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker><marker id="w10a-contract-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="20" y="24" width="150" height="54"/><text class="dg-text" x="95.0" y="56.0" text-anchor="middle" style="font-size:14px;font-weight:700;">MemberApp</text><rect class="dg-box" x="550" y="24" width="150" height="54"/><text class="dg-text" x="625.0" y="56.0" text-anchor="middle" style="font-size:14px;font-weight:700;">Booking</text><text class="dg-muted" x="95" y="96" text-anchor="middle">client (caller)</text><text class="dg-muted" x="625" y="96" text-anchor="middle">supplier</text><path class="dg-line" d="M170.0 42.0 L550.0 42.0" marker-end="url(#w10a-contract-m-filled)"/><text class="dg-text" x="360" y="36" text-anchor="middle" style="font-size:13px;">cancel(requestedAt)</text><path class="dg-dash" d="M550.0 66.0 L170.0 66.0" marker-end="url(#w10a-contract-m-open)"/><text class="dg-muted" x="360" y="86" text-anchor="middle" style="font-size:12px;">returns normally, or the call is refused</text><rect class="dg-accent" x="20" y="128" width="214" height="188" rx="6"/><text class="dg-text" x="32" y="152" text-anchor="start" style="font-weight:700;">Precondition</text><text class="dg-muted" x="32" y="170" text-anchor="start" style="font-size:12px;">owed by the caller</text><text class="dg-text" x="32" y="198" text-anchor="start" style="font-size:12.5px;">The booking is Waitlisted, or</text><text class="dg-text" x="32" y="215" text-anchor="start" style="font-size:12.5px;">Confirmed with class not yet</text><text class="dg-text" x="32" y="232" text-anchor="start" style="font-size:12.5px;">started.</text><text class="dg-text" x="32" y="259" text-anchor="start" style="font-size:12.5px;font-weight:600;">Violated: the caller broke the</text><text class="dg-text" x="32" y="276" text-anchor="start" style="font-size:12.5px;">contract. Refuse the call and</text><text class="dg-text" x="32" y="293" text-anchor="start" style="font-size:12.5px;">leave the object unchanged.</text><rect class="dg-good" x="253" y="128" width="214" height="188" rx="6"/><text class="dg-text" x="265" y="152" text-anchor="start" style="font-weight:700;">Postcondition</text><text class="dg-muted" x="265" y="170" text-anchor="start" style="font-size:12px;">owed by the supplier</text><text class="dg-text" x="265" y="198" text-anchor="start" style="font-size:12.5px;">status is Cancelled, and a</text><text class="dg-text" x="265" y="215" text-anchor="start" style="font-size:12.5px;">Confirmed seat has been given</text><text class="dg-text" x="265" y="232" text-anchor="start" style="font-size:12.5px;">back to the class.</text><text class="dg-text" x="265" y="259" text-anchor="start" style="font-size:12.5px;font-weight:600;">Violated: the supplier has a</text><text class="dg-text" x="265" y="276" text-anchor="start" style="font-size:12.5px;">bug. The caller did nothing</text><text class="dg-text" x="265" y="293" text-anchor="start" style="font-size:12.5px;">wrong.</text><rect class="dg-warn" x="486" y="128" width="214" height="188" rx="6"/><text class="dg-text" x="498" y="152" text-anchor="start" style="font-weight:700;">Invariant</text><text class="dg-muted" x="498" y="170" text-anchor="start" style="font-size:12px;">owed by the class</text><text class="dg-text" x="498" y="198" text-anchor="start" style="font-size:12.5px;">Seats taken never exceed</text><text class="dg-text" x="498" y="215" text-anchor="start" style="font-size:12.5px;">capacity, before the call and</text><text class="dg-text" x="498" y="232" text-anchor="start" style="font-size:12.5px;">after it returns.</text><text class="dg-text" x="498" y="259" text-anchor="start" style="font-size:12.5px;font-weight:600;">Violated: the class lets its</text><text class="dg-text" x="498" y="276" text-anchor="start" style="font-size:12.5px;">own state become illegal.</text><text class="dg-text" x="498" y="293" text-anchor="start" style="font-size:12.5px;">Treat as a defect.</text></svg><figcaption>A contract in three parts. Each part names who owes it, and a violation points at a different party.</figcaption></figure>
+<h3 id="handling-a-violation">Handling a violation</h3>
+<p>The designer must also decide what the system does when a constraint fails, because that is part of the specification. Three honest options exist.</p>
+<ol>
+<li><strong>Refuse the call.</strong> The method stops, raises an error or returns a failure, and leaves the object exactly as it was. This is right when the caller is another part of the program, because it exposes the bug near its source.</li>
+<li><strong>Tell the person and let them fix it.</strong> Input from people is often wrong, and that is normal, not exceptional. The screen checks the condition at the boundary, explains it ("this class has already started"), and offers another choice. The human-computer interaction (HCI) work of Week 12 builds on this.</li>
+<li><strong>Recover by a documented rule.</strong> The contract is widened so that the situation is no longer a violation. Booking a full class is the example: instead of failing, <code>requestBooking</code> puts the member on the waitlist, and the postcondition says "Confirmed or Waitlisted."</li>
+</ol>
+<p>What you should not do is carry on silently as though the constraint held, because the next failure appears far from its cause. Choose by asking whether the situation is expected. A full class is expected, so it belongs in the contract. A cancellation after class start is a predictable user error, so the screen explains it. A class with 21 confirmed seats out of 20 is a defect, so the system should fail loudly and log it.</p></section>
+<section class="lsec" id="design-patterns-the-creational-three"><h2>Design patterns: the creational three</h2><h3 id="what-a-pattern-is">What a pattern is</h3>
+<p>A <strong>design pattern</strong> is a reusable solution to a general design problem in a context. It is not a library you import or code you copy. It is a named description of a problem, a structure of collaborating classes that solves it, and the consequences of choosing it. The best-known catalog is the 1994 book <em>Design Patterns</em> by Gamma, Helm, Johnson and Vlissides, nicknamed the Gang of Four book, with twenty-three patterns sorted into three families:</p>
+<ul>
+<li><strong>Creational</strong> patterns are about how objects get made. Today: Singleton, Builder and Factory.</li>
+<li><strong>Structural</strong> patterns are about how classes and objects are put together. Today: Facade and Adapter.</li>
+<li><strong>Behavioral</strong> patterns are about how objects communicate and share work. Today: Strategy and Observer.</li>
+</ul>
+<p>Each pattern below follows the same format: the problem, the structure, a Pulse Fitness example and the trade-offs. Patterns have costs, so the trade-offs are not optional reading. A pattern applied to a problem you do not have is just extra code.</p>
+<h3 id="singleton">Singleton</h3>
+<p><em>Problem.</em> Exactly one object of a class must exist, and every part of the system has to reach that same object.</p>
+<p><em>Structure.</em> The class has a private constructor, so nobody can write <code>new</code>. It keeps its one instance in a private static attribute and hands it out through a public static <code>getInstance()</code> operation. In UML, static members are underlined.</p>
+<p><em>Pulse example.</em> An <code>AppSettings</code> object holds the payment gateway address and the timeouts, loaded once at startup. Every module calls <code>AppSettings.getInstance()</code> and sees the same values, so there is no second copy that could drift out of step.</p>
+<p><em>Trade-offs.</em> Singleton is the most overused pattern, because it is the easiest to misuse. It creates a hidden global: callers depend on it without saying so, which is the "common" coupling from Lecture 8A. Tests have trouble swapping in a fake, and in a multithreaded program two threads can race to create the instance. If the only requirement is "one copy," the better design is often to create the object once at startup and pass it to the classes that need it. Use a singleton only when the single instance is a real rule of the problem.</p>
+<h3 id="builder">Builder</h3>
+<p><em>Problem.</em> An object has many parts or optional settings, and a constructor with a long parameter list invites mistakes.</p>
+<p><em>Structure.</em> A builder class collects the parts through named steps and finishes with <code>build()</code>, which creates the product. The Gang of Four form adds a director and a builder interface so that different builders can produce different products. The common modern form, drawn here, is a fluent builder in which each setter returns the builder so calls chain.</p>
+<p><em>Pulse example.</em> A studio manager schedules a class. Studio, topic and start time are required; instructor, capacity and a repeat pattern are optional. <code>ClassSessionBuilder</code> collects them, applies defaults such as the average capacity of twenty from the case packet, and its <code>build()</code> refuses a capacity of zero. The object is therefore created only in a valid state, which makes the builder a natural place to enforce an invariant.</p>
+<p><em>Trade-offs.</em> Construction becomes readable and null arguments disappear. The cost is an extra class that mirrors the product. For an object with two or three simple fields, a plain constructor is better.</p>
+<h3 id="factory">Factory</h3>
+<p><em>Problem.</em> Callers should not decide which concrete class or configuration to create, and that decision keeps changing.</p>
+<p><em>Structure.</em> A factory has a creation operation, often static, that returns the product. Callers depend on the product type and never name the concrete class. The Gang of Four catalog has two formal variants, Factory Method (a subclass decides what to create) and Abstract Factory (a family of related products). The form used in practice and in this lecture is the simple factory, a single class with a <code>create</code> operation.</p>
+<p><em>Pulse example.</em> Pulse sells Basic, Premium and Elite tiers, and the tiers differ in which classes a member may book and whether the waitlist gives priority. If the sign-up screen, the data import from ClassSpot and the upgrade flow each contain their own if-else on the tier code, a change to Elite means three edits and one missed edit. <code>MembershipFactory.create(tier, member)</code> returns a Membership with the right tier rules attached, and the three callers each make one call. Because a member can change tier, the factory attaches the rules to a Membership rather than making a different class per tier, since an existing object cannot change its class.</p>
+<p><em>Trade-offs.</em> Creation logic lives in one place, callers depend only on the result type, and a new tier changes one file. The cost is one more class between caller and product, and a simple factory can grow a long if-else chain if nobody splits it. Builder and Factory are different tools: a builder assembles one object from many optional parts in several steps, and a factory makes one choice among kinds in a single call.</p>
+<figure class="diagram" id="fig-w10a-patterns-creational"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" role="img" aria-label="Three UML sketches. Singleton: SettingsScreen depends on AppSettings, which has a private static instance, a private constructor and a static getInstance. Builder: ScheduleScreen depends on ClassSessionBuilder, which has setters and build and creates a ClassSession. Factory: SignUpScreen depends on MembershipFactory, whose static create operation creates a Membership with TierRules"><title>Singleton, Builder and Factory for Pulse Fitness</title><desc>Three UML structure sketches stacked vertically. Singleton: a client calls the static getInstance operation of AppSettings, which holds one private static instance and a private constructor. Builder: a client calls a ClassSessionBuilder that collects parts and has a build operation that creates a ClassSession. Factory: a client calls the static create operation of MembershipFactory, which creates a Membership configured with the right tier rules.</desc><defs><marker id="w10a-patterns-creational-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><text class="dg-text" x="10" y="18" text-anchor="start" style="font-size:15px;font-weight:700;">Singleton</text><text class="dg-muted" x="10" y="36" text-anchor="start">One shared instance, one way to get it</text><rect class="dg-box" x="10" y="80" width="120" height="36"/><text class="dg-text" x="70.0" y="103.0" text-anchor="middle" style="font-size:13px;font-weight:700;">SettingsScreen</text><rect class="dg-box" x="250" y="44" width="270" height="118"/><text class="dg-text" x="385.0" y="64" text-anchor="middle" style="font-weight:700;">AppSettings</text><line class="dg-line" x1="250" y1="74" x2="520" y2="74"/><text class="dg-mono" x="258" y="91" text-anchor="start">- instance : AppSettings</text><line class="dg-line" style="stroke-width:1" x1="258" y1="94" x2="432.0" y2="94"/><line class="dg-line" x1="250" y1="101" x2="520" y2="101"/><text class="dg-mono" x="258" y="118" text-anchor="start">- AppSettings()</text><text class="dg-mono" x="258" y="135" text-anchor="start">+ getInstance() : AppSettings</text><line class="dg-line" style="stroke-width:1" x1="258" y1="138" x2="468.2" y2="138"/><text class="dg-mono" x="258" y="152" text-anchor="start">+ value(key : String) : String</text><path class="dg-dash" d="M130.0 99.0 L250.0 100.9" marker-end="url(#w10a-patterns-creational-m-open)"/><text class="dg-text" x="190.0" y="91.9047619047619" text-anchor="middle" style="font-size:12px;">getInstance()</text><path class="dg-note" d="M548 54H736L748 66V132H548Z"/><path class="dg-line" d="M736 54V66H748"/><text class="dg-text" x="558.0" y="74" text-anchor="start" style="font-size:12px;">Callers never write</text><text class="dg-text" x="558.0" y="90" text-anchor="start" style="font-size:12px;">new AppSettings(). Each</text><text class="dg-text" x="558.0" y="106" text-anchor="start" style="font-size:12px;">call to getInstance()</text><text class="dg-text" x="558.0" y="122" text-anchor="start" style="font-size:12px;">returns the same object.</text><line class="dg-dash" x1="10" y1="182" x2="750" y2="182"/><text class="dg-text" x="10" y="204" text-anchor="start" style="font-size:15px;font-weight:700;">Builder</text><text class="dg-muted" x="10" y="222" text-anchor="start">Build a complex object in steps</text><rect class="dg-box" x="10" y="256" width="120" height="36"/><text class="dg-text" x="70.0" y="279.0" text-anchor="middle" style="font-size:13px;font-weight:700;">ScheduleScreen</text><rect class="dg-box" x="250" y="212" width="220" height="125"/><text class="dg-text" x="360.0" y="232" text-anchor="middle" style="font-weight:700;">ClassSessionBuilder</text><line class="dg-line" x1="250" y1="242" x2="470" y2="242"/><text class="dg-mono" x="258" y="259" text-anchor="start">+ studio(s : Studio)</text><text class="dg-mono" x="258" y="276" text-anchor="start">+ topic(t : String)</text><text class="dg-mono" x="258" y="293" text-anchor="start">+ startsAt(t : DateTime)</text><text class="dg-mono" x="258" y="310" text-anchor="start">+ capacity(n : Integer)</text><text class="dg-mono" x="258" y="327" text-anchor="start">+ build() : ClassSession</text><rect class="dg-box" x="556" y="230" width="192" height="91"/><text class="dg-text" x="652.0" y="250" text-anchor="middle" style="font-weight:700;">ClassSession</text><line class="dg-line" x1="556" y1="260" x2="748" y2="260"/><text class="dg-mono" x="564" y="277" text-anchor="start">- topic : String</text><text class="dg-mono" x="564" y="294" text-anchor="start">- startTime : DateTime</text><text class="dg-mono" x="564" y="311" text-anchor="start">- capacity : Integer</text><path class="dg-dash" d="M130.0 274.1 L250.0 274.3" marker-end="url(#w10a-patterns-creational-m-open)"/><path class="dg-dash" d="M470.0 274.9 L556.0 275.2" marker-end="url(#w10a-patterns-creational-m-open)"/><text class="dg-text" x="513.0" y="267.0239726027397" text-anchor="middle" style="font-size:12px;">«create»</text><text class="dg-muted" x="250" y="361" text-anchor="start" style="font-size:12px;">Each setter returns the builder so calls chain. build() checks the invariants first.</text><line class="dg-dash" x1="10" y1="372" x2="750" y2="372"/><text class="dg-text" x="10" y="394" text-anchor="start" style="font-size:15px;font-weight:700;">Factory</text><text class="dg-muted" x="10" y="412" text-anchor="start">Ask for a result, not a class</text><rect class="dg-box" x="10" y="436" width="120" height="36"/><text class="dg-text" x="70.0" y="459.0" text-anchor="middle" style="font-size:13px;font-weight:700;">SignUpScreen</text><rect class="dg-box" x="170" y="420" width="372" height="57"/><text class="dg-text" x="356.0" y="440" text-anchor="middle" style="font-weight:700;">MembershipFactory</text><line class="dg-line" x1="170" y1="450" x2="542" y2="450"/><text class="dg-mono" x="178" y="467" text-anchor="start">+ create(tier : String, m : Member) : Membership</text><line class="dg-line" style="stroke-width:1" x1="178" y1="470" x2="526.0" y2="470"/><rect class="dg-box" x="596" y="414" width="156" height="74"/><text class="dg-text" x="674.0" y="434" text-anchor="middle" style="font-weight:700;">Membership</text><line class="dg-line" x1="596" y1="444" x2="752" y2="444"/><text class="dg-mono" x="604" y="461" text-anchor="start">- tier : String</text><text class="dg-mono" x="604" y="478" text-anchor="start">- rules : TierRules</text><path class="dg-dash" d="M130.0 452.8 L170.0 452.1" marker-end="url(#w10a-patterns-creational-m-open)"/><path class="dg-dash" d="M542.0 450.0 L596.0 450.4" marker-end="url(#w10a-patterns-creational-m-open)"/><text class="dg-text" x="569.0" y="442.17452830188677" text-anchor="middle" style="font-size:12px;">«create»</text><text class="dg-muted" x="170" y="500" text-anchor="start" style="font-size:12px;">The tier branching lives here once, not in every screen and import job.</text></svg><figcaption>The creational patterns for Pulse Fitness. Underlined members are static; the dashed arrows are dependencies.</figcaption></figure></section>
+<section class="lsec" id="structural-and-behavioral-patterns"><h2>Structural and behavioral patterns</h2><h3 id="facade">Facade</h3>
+<p><em>Problem.</em> A group of collaborating classes is hard to use correctly, and many callers repeat the same sequence of calls.</p>
+<p><em>Structure.</em> A facade class offers a few simple operations and calls the classes behind it. Callers depend on the facade only. The dependency arrows run from the facade to the subsystem classes.</p>
+<p><em>Pulse example.</em> Booking a class involves checking the membership, checking capacity, creating the booking, confirming or waitlisting it, and sending a message, in that order. <code>BookingFacade.bookClass(member, session)</code> does the whole sequence, so the member app and the front-desk console each make one call. The <code>BookingService</code> of Lecture 8A plays this role.</p>
+<p><em>Trade-offs.</em> Each caller has fewer dependencies, and the classes behind the facade can change. But a facade can swell into a god class that does everything, which destroys cohesion. It also hides the subsystem without preventing direct access, so discipline is still needed.</p>
+<h3 id="adapter">Adapter</h3>
+<p><em>Problem.</em> Code you want to reuse has the wrong interface for the code that needs to call it.</p>
+<p><em>Structure.</em> The client depends on an interface it likes, here <code>PaymentPort</code>. The adapter implements that interface (a hollow-triangle realization arrow) and holds the incompatible class, the adaptee. When called, it translates and delegates.</p>
+<p><em>Pulse example.</em> The case packet says Pulse keeps its existing payment gateway and that PBMS integrates with it. Billing code wants <code>charge(member, money)</code>, while the vendor's software development kit (SDK) wants <code>createCharge(cents, token)</code>. <code>PaymentGatewayAdapter</code> converts money to cents, finds the card token and maps the vendor's error codes into the errors the domain understands. If Pulse changes gateway, only the adapter changes, and tests can use a fake <code>PaymentPort</code>.</p>
+<p><em>Trade-offs.</em> Vendor types stay out of the problem domain, which is the physical architecture layer of Lecture 8A doing its job. The cost is another layer and mapping code. Differences that do not map neatly, such as timeouts and partial failures, still need decisions. Adapter and Facade are easy to confuse: an adapter makes one interface fit another, while a facade offers a simpler front to many classes.</p>
+<figure class="diagram" id="fig-w10a-patterns-structural"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img" aria-label="Two UML sketches. Adapter: BillingService uses the PaymentPort interface, PaymentGatewayAdapter realizes it and uses GatewaySdk, whose createCharge takes cents and a token. Facade: MemberApp and FrontDeskConsole use BookingFacade, which depends on Membership, ClassSession, Booking and NotificationGateway"><title>Adapter and Facade for Pulse Fitness</title><desc>Two UML structure sketches. Adapter: BillingService depends on a PaymentPort interface with a charge operation. PaymentGatewayAdapter realizes PaymentPort and holds a GatewaySdk, translating charge into the vendor's createCharge with cents and a token. Facade: MemberApp and FrontDeskConsole depend only on BookingFacade, which depends on Membership, ClassSession, Booking and NotificationGateway.</desc><defs><marker id="w10a-patterns-structural-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker><marker id="w10a-patterns-structural-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><text class="dg-text" x="10" y="18" text-anchor="start" style="font-size:15px;font-weight:700;">Adapter</text><text class="dg-muted" x="10" y="36" text-anchor="start">Make an interface you do not control look like the one you want</text><rect class="dg-box" x="10" y="70" width="130" height="38"/><text class="dg-text" x="75.0" y="94.0" text-anchor="middle" style="font-size:14px;font-weight:700;">BillingService</text><rect class="dg-box" x="190" y="50" width="260" height="71"/><text class="dg-muted" x="320.0" y="65" text-anchor="middle" style="font-size:11px;">«interface»</text><text class="dg-text" x="320.0" y="83" text-anchor="middle" style="font-weight:700;">PaymentPort</text><line class="dg-line" x1="190" y1="94" x2="450" y2="94"/><text class="dg-mono" x="198" y="111" text-anchor="start">+ charge(m : Member, amt : Money)</text><rect class="dg-box" x="190" y="160" width="260" height="57"/><text class="dg-text" x="320.0" y="180" text-anchor="middle" style="font-weight:700;">PaymentGatewayAdapter</text><line class="dg-line" x1="190" y1="190" x2="450" y2="190"/><text class="dg-mono" x="198" y="207" text-anchor="start">+ charge(m : Member, amt : Money)</text><rect class="dg-box" x="498" y="160" width="214" height="57"/><text class="dg-text" x="605.0" y="180" text-anchor="middle" style="font-weight:700;">GatewaySdk</text><line class="dg-line" x1="498" y1="190" x2="712" y2="190"/><text class="dg-mono" x="506" y="207" text-anchor="start">+ createCharge(cents, token)</text><path class="dg-line" d="M140.0 88.1 L190.0 87.4" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-dash" d="M320.0 160.0 L320.0 121.0" marker-end="url(#w10a-patterns-structural-m-tri)"/><path class="dg-line" d="M450.0 188.5 L498.0 188.5" marker-end="url(#w10a-patterns-structural-m-open)"/><text class="dg-muted" x="10" y="150" text-anchor="start" style="font-size:12px;">Vendor types stay</text><text class="dg-muted" x="10" y="166" text-anchor="start" style="font-size:12px;">behind the adapter.</text><text class="dg-muted" x="498" y="232" text-anchor="start" style="font-size:12px;">The adaptee: the vendor's own</text><text class="dg-muted" x="498" y="248" text-anchor="start" style="font-size:12px;">cents and card-token types.</text><line class="dg-dash" x1="10" y1="260" x2="710" y2="260"/><text class="dg-text" x="10" y="282" text-anchor="start" style="font-size:15px;font-weight:700;">Facade</text><text class="dg-muted" x="10" y="300" text-anchor="start">One simple front door onto a group of collaborating classes</text><rect class="dg-box" x="10" y="326" width="140" height="36"/><text class="dg-text" x="80.0" y="349.0" text-anchor="middle" style="font-size:14px;font-weight:700;">MemberApp</text><rect class="dg-box" x="10" y="390" width="140" height="36"/><text class="dg-text" x="80.0" y="413.0" text-anchor="middle" style="font-size:13px;font-weight:700;">FrontDeskConsole</text><rect class="dg-box" x="215" y="326" width="230" height="91"/><text class="dg-text" x="330.0" y="346" text-anchor="middle" style="font-weight:700;">BookingFacade</text><line class="dg-line" x1="215" y1="356" x2="445" y2="356"/><text class="dg-mono" x="223" y="373" text-anchor="start">+ bookClass(m, s)</text><text class="dg-mono" x="223" y="390" text-anchor="start">+ cancelBooking(b)</text><text class="dg-mono" x="223" y="407" text-anchor="start">+ checkIn(b)</text><rect class="dg-box" x="520" y="310" width="192" height="32"/><text class="dg-text" x="616.0" y="331.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Membership</text><rect class="dg-box" x="520" y="352" width="192" height="32"/><text class="dg-text" x="616.0" y="373.0" text-anchor="middle" style="font-size:13px;font-weight:700;">ClassSession</text><rect class="dg-box" x="520" y="394" width="192" height="32"/><text class="dg-text" x="616.0" y="415.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Booking</text><rect class="dg-box" x="520" y="436" width="192" height="32"/><text class="dg-text" x="616.0" y="457.0" text-anchor="middle" style="font-size:13px;font-weight:700;">NotificationGateway</text><path class="dg-line" d="M150.0 351.7 L215.0 358.9" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-line" d="M150.0 397.8 L215.0 388.3" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-dash" d="M445.0 337.1 L482.0 326.0 L520.0 326.0" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-dash" d="M445.0 368.9 L482.0 368.0 L520.0 368.0" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-dash" d="M445.0 400.6 L482.0 410.0 L520.0 410.0" marker-end="url(#w10a-patterns-structural-m-open)"/><path class="dg-dash" d="M415.9 417.0 L482.0 452.0 L520.0 452.0" marker-end="url(#w10a-patterns-structural-m-open)"/></svg><figcaption>The structural patterns for Pulse Fitness. The adapter converts one interface; the facade simplifies many.</figcaption></figure>
+<h3 id="strategy">Strategy</h3>
+<p><em>Problem.</em> A behavior has several interchangeable versions, and the choice must be made at run time without conditional code in the caller.</p>
+<p><em>Structure.</em> An interface declares the operation, here <code>NotificationStrategy.send</code>. Each version is a class that implements it. The context class, here <code>Notifier</code>, holds a reference to the interface and calls it.</p>
+<p><em>Pulse example.</em> Members choose email, SMS (short message service) or push messages for reminders. <code>Notifier</code> holds a <code>NotificationStrategy</code> chosen from the member's preference. A chat channel next year is a new class and no change to the reminder code. The waitlist promotion order is another candidate: if studio managers want to try different orders each season, each order becomes a strategy.</p>
+<p><em>Trade-offs.</em> The design stays open to new variants, each variant can be tested alone, and long if-else chains disappear. The cost is more classes, and somebody, often a factory, must still pick the strategy. For two stable variants, a plain if statement is simpler and clearer. Strategy is not Observer: a strategy is one chosen worker, while observers are many listeners.</p>
+<h3 id="observer">Observer</h3>
+<p><em>Problem.</em> When one object changes, several others must react, and the changing object should not know who they are.</p>
+<p><em>Structure.</em> The subject keeps a list of observers and offers <code>attach</code> and <code>detach</code>. Observers implement an interface with one operation, here <code>onChange</code>. When the subject's state changes it calls <code>onChange</code> on every observer in its list, passing an event object that describes the change. In the diagram the subject points to the interface with multiplicity 0..*.</p>
+<p><em>Pulse example.</em> When a Booking changes status, three things must happen: <code>MemberNotifier</code> sends the member a message, <code>RosterView</code> refreshes the front-desk list, and <code>FillRateCounter</code> updates the utilization figure that corporate reads. Without the pattern, <code>Booking</code> would call all three directly, and its efferent coupling from Lecture 8A would rise by three. With it, Booking depends on one interface. Adding a fourth observer, such as an equipment dashboard, edits no existing class.</p>
+<p><em>Trade-offs.</em> The subject depends only on the interface, and observers come and go freely. The costs are real. The order of updates is not guaranteed, a slow observer slows a subject that notifies synchronously, a forgotten <code>detach</code> leaks memory, and a chain of observers that trigger more changes is hard to trace in a debugger.</p>
+<figure class="diagram" id="fig-w10a-patterns-behavioral"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Two UML sketches. Strategy: Notifier holds a NotificationStrategy interface with a send operation, realized by EmailNotification, SmsNotification and PushNotification. Observer: Booking has attach, detach and a status, and points with multiplicity 0..* to the BookingObserver interface, realized by MemberNotifier, RosterView and FillRateCounter"><title>Strategy and Observer for Pulse Fitness</title><desc>Two UML structure sketches. Strategy: a Notifier holds one NotificationStrategy; EmailNotification, SmsNotification and PushNotification each realize the interface and implement send. Observer: Booking keeps a list of zero or more BookingObserver objects and calls onChange on each when its status changes; MemberNotifier, RosterView and FillRateCounter realize the BookingObserver interface.</desc><defs><marker id="w10a-patterns-behavioral-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker><marker id="w10a-patterns-behavioral-m-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path class="dg-head-hollow" d="M1 1L13 7L1 13Z"/></marker></defs><text class="dg-text" x="10" y="18" text-anchor="start" style="font-size:15px;font-weight:700;">Strategy</text><text class="dg-muted" x="10" y="36" text-anchor="start">Swap one algorithm for another behind a shared interface</text><rect class="dg-box" x="10" y="56" width="316" height="84"/><text class="dg-text" x="168.0" y="76" text-anchor="middle" style="font-weight:700;">Notifier</text><line class="dg-line" x1="10" y1="86" x2="326" y2="86"/><text class="dg-mono" x="18" y="103" text-anchor="start">- channel : NotificationStrategy</text><line class="dg-line" x1="10" y1="113" x2="326" y2="113"/><text class="dg-mono" x="18" y="130" text-anchor="start">+ notifyMember(m : Member, text : String)</text><rect class="dg-box" x="410" y="50" width="330" height="71"/><text class="dg-muted" x="575.0" y="65" text-anchor="middle" style="font-size:11px;">«interface»</text><text class="dg-text" x="575.0" y="83" text-anchor="middle" style="font-weight:700;">NotificationStrategy</text><line class="dg-line" x1="410" y1="94" x2="740" y2="94"/><text class="dg-mono" x="418" y="111" text-anchor="start">+ send(m : Member, text : String)</text><path class="dg-line" d="M326.0 93.1 L410.0 90.6" marker-end="url(#w10a-patterns-behavioral-m-open)"/><text class="dg-text" x="368.0" y="83.85749385749386" text-anchor="middle" style="font-size:12px;">channel</text><rect class="dg-box" x="392" y="172" width="118" height="34"/><text class="dg-text" x="451.0" y="194.0" text-anchor="middle" style="font-size:12px;font-weight:700;">EmailNotification</text><path class="dg-dash" d="M471.4 172.0 L532.5 121.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><rect class="dg-box" x="514" y="172" width="118" height="34"/><text class="dg-text" x="573.0" y="194.0" text-anchor="middle" style="font-size:12px;font-weight:700;">SmsNotification</text><path class="dg-dash" d="M573.3 172.0 L574.3 121.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><rect class="dg-box" x="636" y="172" width="118" height="34"/><text class="dg-text" x="695.0" y="194.0" text-anchor="middle" style="font-size:12px;font-weight:700;">PushNotification</text><path class="dg-dash" d="M675.3 172.0 L616.2 121.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><text class="dg-muted" x="10" y="196" text-anchor="start" style="font-size:12px;">The caller holds the interface,</text><text class="dg-muted" x="10" y="212" text-anchor="start" style="font-size:12px;">never a concrete channel.</text><line class="dg-dash" x1="10" y1="252" x2="750" y2="252"/><text class="dg-text" x="10" y="274" text-anchor="start" style="font-size:15px;font-weight:700;">Observer</text><text class="dg-muted" x="10" y="292" text-anchor="start">A subject announces changes without knowing who is listening</text><rect class="dg-box" x="10" y="306" width="280" height="152"/><text class="dg-text" x="150.0" y="326" text-anchor="middle" style="font-weight:700;">Booking</text><line class="dg-line" x1="10" y1="336" x2="290" y2="336"/><text class="dg-mono" x="18" y="353" text-anchor="start">- status : BookingStatus</text><text class="dg-mono" x="18" y="370" text-anchor="start">- observers : List</text><line class="dg-line" x1="10" y1="380" x2="290" y2="380"/><text class="dg-mono" x="18" y="397" text-anchor="start">+ attach(o : BookingObserver)</text><text class="dg-mono" x="18" y="414" text-anchor="start">+ detach(o : BookingObserver)</text><text class="dg-mono" x="18" y="431" text-anchor="start">+ confirm() : void</text><text class="dg-mono" x="18" y="448" text-anchor="start">- notifyObservers() : void</text><rect class="dg-box" x="420" y="300" width="320" height="71"/><text class="dg-muted" x="580.0" y="315" text-anchor="middle" style="font-size:11px;">«interface»</text><text class="dg-text" x="580.0" y="333" text-anchor="middle" style="font-weight:700;">BookingObserver</text><line class="dg-line" x1="420" y1="344" x2="740" y2="344"/><text class="dg-mono" x="428" y="361" text-anchor="start">+ onChange(e : BookingChanged)</text><path class="dg-line" d="M290.0 366.9 L420.0 352.8" marker-end="url(#w10a-patterns-behavioral-m-open)"/><text class="dg-text" x="355.0" y="349.8313953488372" text-anchor="middle" style="font-size:12px;">observers</text><text class="dg-muted" x="414" y="314" text-anchor="end" style="font-size:12px;">0..*</text><rect class="dg-box" x="400" y="420" width="114" height="34"/><text class="dg-text" x="457.0" y="442.0" text-anchor="middle" style="font-size:12px;font-weight:700;">MemberNotifier</text><path class="dg-dash" d="M477.6 420.0 L537.0 371.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><rect class="dg-box" x="518" y="420" width="114" height="34"/><text class="dg-text" x="575.0" y="442.0" text-anchor="middle" style="font-size:12px;font-weight:700;">RosterView</text><path class="dg-dash" d="M575.8 420.0 L578.3 371.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><rect class="dg-box" x="636" y="420" width="114" height="34"/><text class="dg-text" x="693.0" y="442.0" text-anchor="middle" style="font-size:12px;font-weight:700;">FillRateCounter</text><path class="dg-dash" d="M674.1 420.0 L619.5 371.0" marker-end="url(#w10a-patterns-behavioral-m-tri)"/><text class="dg-muted" x="10" y="494" text-anchor="start" style="font-size:12px;">BookingChanged carries the booking, the old status and the new status.</text></svg><figcaption>The behavioral patterns for Pulse Fitness. In both, the caller depends on an interface, never on a concrete class.</figcaption></figure>
+<h3 id="choosing-a-pattern">Choosing a pattern</h3>
+<p>Start from the problem sentence, not the pattern name. These are the tell-tale phrases.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>If the problem says...</th>
+<th>Think about</th>
+<th>And watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"exactly one, reachable from everywhere"</td>
+<td>Singleton</td>
+<td>A hidden global; passing the object in may be better</td>
+</tr>
+<tr>
+<td>"many optional parts, long constructor"</td>
+<td>Builder</td>
+<td>Overkill for a small object</td>
+</tr>
+<tr>
+<td>"callers keep deciding which kind to create"</td>
+<td>Factory</td>
+<td>A growing if-else chain</td>
+</tr>
+<tr>
+<td>"everyone repeats the same sequence of calls"</td>
+<td>Facade</td>
+<td>A god class</td>
+</tr>
+<tr>
+<td>"the interface does not match the one we use"</td>
+<td>Adapter</td>
+<td>Hiding differences that need real decisions</td>
+</tr>
+<tr>
+<td>"several interchangeable ways to do one job"</td>
+<td>Strategy</td>
+<td>Needless classes for two stable variants</td>
+</tr>
+<tr>
+<td>"when X changes, many things must react"</td>
+<td>Observer</td>
+<td>Order, cascades and leaks</td>
+</tr>
+</tbody>
+</table></div>
+<p>A fair answer to a design problem is sometimes "no pattern." A stateless helper does not need a singleton, and a late-fee rule with one version does not need a strategy. Use the widget to practice. Its pattern cards show the problem, UML structure, Pulse example and trade-offs for each of the seven patterns, and its "which pattern fits?" mode gives you ten Pulse Fitness problems to match, including two where the right answer is no pattern. The same widget holds the contract builder that you will use after the section on contracts.</p>
+<figure class="widget" id="widget-pattern-cards" data-widget="pattern-cards"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Open a pattern card for each pattern, then switch to Which pattern fits? to match ten Pulse Fitness problems to patterns (two need no pattern). The Contract builder tab, used after the contracts section, lets you sort clauses into preconditions, postconditions and invariants for three operations and then call each operation to see who broke the contract.</figcaption></figure></section>
+<section class="lsec" id="libraries-frameworks-and-components-and-optimizing-the-design"><h2>Libraries, frameworks and components, and optimizing the design</h2><h3 id="reuse-beyond-patterns">Reuse beyond patterns</h3>
+<p>A pattern reuses a design idea. Software can also be reused as working code, and three kinds of reusable code differ in who is in charge.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it is</th>
+<th>Who calls whom</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Library</td>
+<td>A collection of ready-made classes and functions for a job such as date handling, money, file management or statistics</td>
+<td>Your code calls the library</td>
+<td>A date-time library in the foundation layer so that Pulse does not write its own calendar arithmetic</td>
+</tr>
+<tr>
+<td>Framework</td>
+<td>A skeleton that provides the structure of an application and calls your code at defined points</td>
+<td>The framework calls your code</td>
+<td>A web application framework that receives requests and calls your booking logic</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>A self-contained, encapsulated unit that can be plugged into a system and used only through its interface</td>
+<td>You call its API</td>
+<td>The payment gateway's SDK, or a calendar widget on the schedule screen</td>
+</tr>
+</tbody>
+</table></div>
+<p>The idea that a framework calls you is called inversion of control, and it is the quickest way to tell a framework from a library. A component's <strong>API</strong> is its contract: the set of operations you may call, with what each requires and promises. That means everything about contracts in this lecture applies to the API of every library and component you adopt. When a vendor changes an API, your contract changes.</p>
+<p>Reuse is valuable, since it saves effort and often brings code more tested than yours would be. It also adds an efferent dependency, a learning cost, license terms, a stream of security updates, and the risk of lock-in. The defense is one you have already seen: put the vendor's interface behind your own, as the payment adapter does, so that the dependency sits in one class.</p>
+<h3 id="optimizing-the-design">Optimizing the design</h3>
+<p>Optimization here means improving the design for speed or simplicity of operation, usually by trading away some structure. Six checks come up.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>The question</th>
+<th>Typical move</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access paths</td>
+<td>Does a frequent message travel a long way through several objects to reach its target?</td>
+<td>Add a direct association or shortcut</td>
+<td>A redundant link that must be kept consistent</td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td>Which methods use this attribute, and which objects call those methods?</td>
+<td>Move the attribute or method next to its main user</td>
+<td>May break the class's focus if done blindly</td>
+</tr>
+<tr>
+<td>Fan-out</td>
+<td>How many messages does this method send, directly and through the methods it calls?</td>
+<td>Delegate, introduce a facade, or publish an event instead of calling each listener</td>
+<td>A new indirection</td>
+</tr>
+<tr>
+<td>Execution order</td>
+<td>In a heavily used method, can cheap tests run before expensive ones?</td>
+<td>Reorder the statements</td>
+<td>Readability, if the order hides the intent</td>
+</tr>
+<tr>
+<td>Derived attributes</td>
+<td>Is the same value recomputed again and again?</td>
+<td>Store it, keep it up to date, and mark it with a slash</td>
+<td>Stale values if updates are missed</td>
+</tr>
+<tr>
+<td>One-to-one associations</td>
+<td>Do two classes always exist together and always get used together?</td>
+<td>Merge them into one class</td>
+<td>A larger class with weaker cohesion if they are not really one thing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several of these deserve a Pulse Fitness reading. <em>Fan-out</em> of a method is the number of messages it sends. The draft <code>requestBooking</code> of Lecture 7A sends six on the confirm path: <code>isActive</code>, create, <code>checkCapacity</code>, <code>confirm</code>, <code>addBooking</code> and <code>notifyConfirmed</code>. If three observers are attached to Booking, <code>confirm</code> adds three more messages that the caller never sees, which is why you count indirect fan-out too. <em>Derived attribute</em>: ClassSession could store <code>/seatsTaken : Integer</code>, drawn with a leading slash, and update it on every confirm and cancel, rather than counting bookings each time. The stored value then needs an invariant, <code>seatsTaken = bookings-&gt;select(...)-&gt;size()</code>, so that a missed update is a detectable defect. <em>Execution order</em>: in <code>checkIn</code>, test the cheap local conditions (status is Confirmed, class is today) before the step that reads from storage. <em>One-to-one</em>: if every Booking had exactly one <code>CheckInRecord</code> that could not exist without it, and was always read together with it, merging the record's fields into Booking would remove a message. That applies only to a true one-to-one. If the second object is optional (0..1), merging leaves empty fields.</p>
+<p>The restraint matters as much as the checks. Every optimization above buys speed by adding redundancy, coupling or complexity. Do them only for a path that is measured to be slow and that people notice. The case packet gives the scale: about 180 check-ins per studio on a weekday and 250 on a weekend. As an extreme and purely illustrative case, if a whole weekday's check-ins arrived within one hour, that is one request every twenty seconds. A well-designed method will not strain at that rate, and the front-desk delay that members actually feel comes from weak Wi-Fi and from people, not from method call counts. Good design first, measured optimization second.</p></section>
+<section class="lsec" id="contracts-and-ocl"><h2>Contracts and OCL</h2><p>A contract formalizes what a client object may count on from a supplier object, in three kinds of statement: preconditions, postconditions and invariants. English is fine for a first draft, but English leaves room for doubt. The <strong>Object Constraint Language</strong> removes it. OCL is part of the UML family and was standardized by the Object Management Group. It is declarative, so an expression says what holds without saying how to compute it, and expressions never change the model.</p>
+<h3 id="the-skeleton">The skeleton</h3>
+<p>Every constraint hangs on a context, the class or operation it describes, and has a keyword. Inside an expression, <code>self</code> is the object, <code>result</code> is the returned value, and a name followed by <code>@pre</code> means the value before the operation ran.</p>
+<pre><code>context Booking::cancel(requestedAt : DateTime)
+pre:  status = Waitlisted or (status = Confirmed and session.startTime &gt; requestedAt)
+post: status = Cancelled
+post: status@pre = Confirmed implies session.seatsTaken() = session.seatsTaken@pre() - 1
+
+context ClassSession
+inv:  bookings-&gt;select(b | b.status = Confirmed or b.status = CheckedIn)-&gt;size() &lt;= capacity
+</code></pre>
+<p>To keep lines short, the examples write <code>Confirmed</code> where strict OCL writes <code>BookingStatus::Confirmed</code>. Notice that <code>cancel</code> takes the request time as a parameter. OCL has no built-in clock, and a method that reads the system clock hides a dependency, so passing the time in makes the contract testable.</p>
+<h3 id="the-four-families-of-operator">The four families of operator</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Operators</th>
+<th>A Pulse Fitness use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparison</td>
+<td><code>=</code>  <code>&lt;&gt;</code>  <code>&lt;</code>  <code>&lt;=</code>  <code>&gt;</code>  <code>&gt;=</code></td>
+<td><code>capacity &gt; 0</code>. Equality is a single <code>=</code>, and not-equal is <code>&lt;&gt;</code></td>
+</tr>
+<tr>
+<td>Logical</td>
+<td><code>and</code>  <code>or</code>  <code>not</code>  <code>xor</code>  <code>implies</code>  <code>if ... then ... else ... endif</code></td>
+<td><code>status = Confirmed implies session.seatsTaken() &gt; 0</code></td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><code>+</code>  <code>-</code>  <code>*</code>  <code>/</code></td>
+<td><code>balanceOwed * 0.01</code></td>
+</tr>
+<tr>
+<td>Collection</td>
+<td><code>size()</code>  <code>isEmpty()</code>  <code>includes()</code>  <code>sum()</code>  <code>select()</code>  <code>forAll()</code>, applied with an arrow <code>-&gt;</code></td>
+<td><code>charges-&gt;collect(amount)-&gt;sum()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The deck's list of comparison operators writes "greater than or equal" as <code>=&gt;</code>. The correct OCL symbol is <code>&gt;=</code>. The arrow <code>-&gt;</code> is what marks a collection operation as opposed to an ordinary property access with a dot.</p>
+<h3 id="a-worked-rule-the-late-fee">A worked rule: the late fee</h3>
+<p>Here is a business rule in plain English: if the balance owed is 100.00 or less, the late fee is 1 percent. As OCL:</p>
+<pre><code>context Membership::lateFee() : Money
+pre:  balanceOwed &gt;= 0
+post: balanceOwed &lt;= 100.00 implies result = balanceOwed * 0.01
+post: balanceOwed = balanceOwed@pre
+</code></pre>
+<p>Three things are worth seeing. First, the <code>implies</code> operator means that if the left side is false, the clause is true no matter what the result is. So for a balance of 250.00 this contract says nothing about the fee. The contract is incomplete, and the writer must decide on purpose whether that is acceptable or whether a clause for larger balances is missing. The case packet gives no late-fee policy, so this is an illustrative exercise and not a Pulse rule. Second, <code>&lt;=</code> makes the boundary explicit: a balance of exactly 100.00 gets the fee. The wrong operator would change the answer for one value only, which is exactly the kind of bug a contract exists to expose. Third, the last clause is a frame condition. A query that computes a fee must not change the balance, and saying so costs one line.</p>
+<p>Open the contract builder in the widget above. For three operations you sort candidate clauses into precondition, postcondition, invariant, or "not part of the contract," watch the OCL assemble, and then call the operation in several situations to see which party broke the contract and how the system should respond.</p>
+<p>In practice, if a team does not have a tool that checks OCL, the same clauses are written as plain sentences and turned into assertions and tests. The gain comes from writing the clause, because writing it exposes the missing data and the missing cases.</p></section>
+<section class="lsec" id="method-specification"><h2>Method specification</h2><p>A class diagram and a contract describe what a method promises. The <strong>method specification</strong> describes what a programmer must build, and it is written for each method that is not obvious. It has four parts, and every part can be taken from a model you already have.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it records</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General information</td>
+<td>Method name, class, visibility, parameters and return type, the use case or requirement it serves, and its contract</td>
+<td>The class diagram, the use case, and the contract from the previous section</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>What triggers the method: a person's action (a tap, a form submission), a message from another object, or the passage of time</td>
+<td>The use case flow, the state machine events, and the user interface design</td>
+</tr>
+<tr>
+<td>Message passing</td>
+<td>The messages the method receives and the messages it sends, with their arguments and return values</td>
+<td>The sequence diagram: arrows into and out of the method's lifeline</td>
+</tr>
+<tr>
+<td>Algorithm specification</td>
+<td>The steps, decisions and loops the method follows, written in pseudocode, structured English or a decision table</td>
+<td>The activity diagram: actions become statements and decision nodes become conditions</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Verify against DWT:</em> the exact fields of the method specification form in the course textbook (Dennis, Wixom and Tegarden, DWT) differ between editions, so check the layout your edition uses. The four parts above are the ones this lecture's deck lists.</p>
+<p>Two habits keep the specification useful. Describe behavior, not syntax: the algorithm says "if the class has space, confirm the booking," not "call <code>booking.confirm()</code> inside an <code>if</code> block." And keep it consistent with the other models. Each message in the specification should appear in the sequence diagram, each decision in the activity diagram, and each guard in the state machine, which is the balancing from Lecture 8A applied once more at the finest level. The worked example below writes one in full, and Lecture 10B is a workshop in which you write several.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>This Pulse Fitness example puts one class pair, Booking and ClassSession, through the whole lecture. The names, the late-fee rule and the counts that are not in the case packet are design illustrations, not measured facts.</p>
+<p><strong>Step 1: necessary and sufficient.</strong> Walking the Booking state machine against ClassSession shows that the guard "before class end" and the event <code>classEnds</code> need an end time, and the class stores only <code>startTime</code>. Add <code>durationMinutes : Integer</code>, or <code>endTime : DateTime</code>. The waitlist position is already derivable from <code>createdAt</code>, and Elite priority is reachable through Booking, Member and Membership, so no new attribute is needed there. Nothing is removed in this pair.</p>
+<p><strong>Step 2: visibility and signatures.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Member</th>
+<th>Visibility and signature</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking</td>
+<td>status</td>
+<td><code>- status : BookingStatus</code></td>
+<td>Only Booking may change it, so the state machine cannot be bypassed</td>
+</tr>
+<tr>
+<td>Booking</td>
+<td>confirm, waitlist, cancel, checkIn</td>
+<td><code>+ confirm() : void</code>, <code>+ waitlist() : Integer</code>, <code>+ cancel(requestedAt : DateTime) : void</code>, <code>+ checkIn(at : DateTime) : void</code></td>
+<td>The legal transitions; time is passed in, not read from a clock</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>capacity, startTime, durationMinutes</td>
+<td>all private</td>
+<td>Changed only through the session's own operations</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>hasSpace, addBooking</td>
+<td><code>+ hasSpace() : Boolean</code>, <code>+ addBooking(b : Booking) : void</code></td>
+<td>Used by the booking flow</td>
+</tr>
+<tr>
+<td>ClassSession</td>
+<td>seatsTaken</td>
+<td><code>+ seatsTaken() : Integer</code>, derived</td>
+<td>Counted from bookings (see step 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 3: contracts.</strong> The <code>cancel</code> contract is the OCL block from the contracts section. For <code>addBooking</code>, the precondition is <code>hasSpace()</code> and the postcondition is that <code>seatsTaken()</code> grew by one. The class invariant says seats taken never exceed capacity. The specification adds one note: when two members tap Book for the last seat at once, the capacity check and the add must happen as one indivisible step, otherwise the invariant can break.</p>
+<p><strong>Step 4: patterns, including the ones not used.</strong> The team applies Observer to Booking status changes, with <code>MemberNotifier</code>, <code>RosterView</code> and <code>FillRateCounter</code> as observers. It puts a <code>PaymentPort</code> adapter around the payment gateway for renewal billing. It writes a <code>BookingFacade</code> over the booking steps. It uses a factory for Membership creation, and it does not use a builder for Booking, because creating a Booking takes three required values and no options. It does not use a singleton for settings: the settings object is created at startup and passed in. A strategy is held back until a second notification channel is requested.</p>
+<p><strong>Step 5: optimization, with restraint.</strong> The team keeps <code>seatsTaken</code> derived and uncached for now, because a class has about twenty bookings and counting is cheap. It records a note: if roster screens prove slow in testing, store <code>/seatsTaken</code> and add the invariant that ties it to the count. No access path or ordering change is made.</p>
+<p><strong>Step 6: a method specification.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th><code>BookingService.requestBooking</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General information</td>
+<td><code>+ requestBooking(memberId : String, sessionId : String) : Booking</code>. Serves Book a Class, main flow and waitlist alternate. Pre: the member and the session exist. Post: if the membership is active, one new Booking exists for this member and session, with status Confirmed or Waitlisted; otherwise no booking is created and the caller is told the membership is inactive.</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>The member taps Book in the member app.</td>
+</tr>
+<tr>
+<td>Messages received</td>
+<td><code>requestBooking(memberId, sessionId)</code> from MemberApp.</td>
+</tr>
+<tr>
+<td>Messages sent</td>
+<td><code>isActive()</code> to Membership, returns Boolean. Create a Booking. <code>hasSpace()</code> to ClassSession, returns Boolean. <code>confirm()</code> to Booking, then <code>addBooking(b)</code> to ClassSession, then <code>notifyConfirmed()</code>. Or <code>waitlist()</code> to Booking, returns a position, then <code>notifyWaitlisted()</code>.</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>1. Load the member and the session. 2. If the membership is not active, report it and stop. 3. Create a Booking in the Requested state. 4. If the session has space, confirm the booking, add it to the session and send the confirmation. 5. Otherwise waitlist the booking and send the waitlist message with its position. 6. Return the booking.</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Direct fan-out is six on the confirm path. Steps 4 and 5 must be indivisible. A status change publishes the event to Booking's observers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each message in the table can be found in the Lecture 7A sequence diagram, and each step in the activity diagram. That is the consistency check, and it takes minutes.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Making every attribute private and then adding a public getter and setter for each, or leaving visibility out of the specification. Decide visibility on purpose, and prefer business operations such as <code>confirm()</code> to a bare <code>setStatus()</code>.</li>
+<li>Treating the return type or the parameter names as part of the signature, or confusing overloading (same name, different parameter lists in one class) with overriding (a subclass redefines the same signature).</li>
+<li>Mixing up the three constraints, for example writing "status is Cancelled" as a precondition of <code>cancel</code>, or letting a method silently repair its own violated precondition. Ask who owes it and when it must be true.</li>
+<li>Applying a pattern by name instead of by problem: Singleton for a stateless helper, Strategy for one rule that never varies, or Facade where an Adapter is needed. Start from the problem sentence and accept that "no pattern" is sometimes the right answer.</li>
+<li>Optimizing early. Caching, shortcuts and merged classes add redundancy and coupling, so use them only for a path that is measured to be slow, and protect any redundant value with an invariant.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="2"><p class="cq">In Java, which of these helps the compiler tell two overloaded versions of a method apart?</p><div class="copts"><button type="button" class="copt" data-i="0">The return type</button><button type="button" class="copt" data-i="1">The names of the parameters</button><button type="button" class="copt" data-i="2">The number and types of the parameters, in order</button><button type="button" class="copt" data-i="3">Whether the method is public or private</button></div><p class="cwhy"><b class="cverdict"></b> A signature is the name plus the ordered list of parameter types. Return type, parameter names and visibility do not distinguish overloads, even though UML records the return type and the parameter names for readers.</p></div>
+<div class="check" data-correct="1"><p class="cq">A member asks to cancel a Confirmed booking ten minutes after the class started, and Booking.cancel refuses the call. Whose obligation was broken?</p><div class="copts"><button type="button" class="copt" data-i="0">The supplier's postcondition, because cancel did not return Cancelled</button><button type="button" class="copt" data-i="1">The caller's precondition, because cancelling is only allowed before class start</button><button type="button" class="copt" data-i="2">The class invariant, because seats taken now exceeds capacity</button><button type="button" class="copt" data-i="3">Nobody's, because a refusal is always a design defect</button></div><p class="cwhy"><b class="cverdict"></b> The state machine allows Confirmed to Cancelled only before class start, so the precondition was false when the call was made. The caller broke the contract, the operation owes nothing, and the screen should explain this to the member.</p></div>
+<div class="check" data-correct="3"><p class="cq">Billing code calls charge(member, money), but the payment vendor's SDK offers only createCharge(cents, token). Which pattern fits best?</p><div class="copts"><button type="button" class="copt" data-i="0">Facade, to simplify many classes behind one operation</button><button type="button" class="copt" data-i="1">Observer, to announce the payment to listeners</button><button type="button" class="copt" data-i="2">Strategy, to swap the payment algorithm at run time</button><button type="button" class="copt" data-i="3">Adapter, to make the vendor interface fit the one the billing code expects</button></div><p class="cwhy"><b class="cverdict"></b> One existing interface must be converted into another, which is the Adapter problem. A facade simplifies several classes, and neither Observer nor Strategy addresses a mismatch of interfaces.</p></div>
+<div class="check" data-correct="0"><p class="cq">Which OCL clause states that if the balance owed is 100.00 or less, the late fee is 1 percent of the balance?</p><div class="copts"><button type="button" class="copt" data-i="0">post: balanceOwed &lt;= 100.00 implies result = balanceOwed * 0.01</button><button type="button" class="copt" data-i="1">pre: balanceOwed &lt;= 100.00 and result = balanceOwed * 0.01</button><button type="button" class="copt" data-i="2">inv: result = balanceOwed * 0.01</button><button type="button" class="copt" data-i="3">post: balanceOwed =&gt; 100.00 implies result = balanceOwed * 0.01</button></div><p class="cwhy"><b class="cverdict"></b> A promise about the returned value is a postcondition, and the rule is a conditional, which `implies` expresses. A precondition cannot mention the result, the unconditional invariant ignores the 100.00 limit, and `=&gt;` is not an OCL comparison.</p></div>
+<div class="check" data-correct="2"><p class="cq">Pulse sees about 180 check-ins per studio on a weekday. A teammate wants to restructure the check-in classes with several cached values for speed. What should happen first?</p><div class="copts"><button type="button" class="copt" data-i="0">Add the caches now, because redundancy is always cheap</button><button type="button" class="copt" data-i="1">Merge the classes involved, since fewer objects are always faster</button><button type="button" class="copt" data-i="2">Measure where the time goes, then change only the path that is shown to be slow</button><button type="button" class="copt" data-i="3">Skip optimization entirely and never revisit it</button></div><p class="cwhy"><b class="cverdict"></b> Optimizations add redundancy and coupling, so they need evidence. At this volume the delay members feel is more likely to come from the network and from people than from method calls. If a path is shown to be slow, a derived attribute guarded by an invariant is a sensible fix.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> The Pulse Fitness equipment team is specifying the Equipment and MaintenanceRecord classes from the Assignment 4 key. Equipment has <code>equipmentId</code>, <code>name</code>, <code>status</code> and <code>purchaseDate</code>, and the operations <code>markNeedsMaintenance()</code> and <code>markInService()</code>. MaintenanceRecord has <code>recordId</code>, <code>description</code>, <code>reportedAt</code> and <code>resolvedAt</code>, and it is append-only. When a coordinator logs an issue, the coordinator must be told, the equipment dashboard must refresh, and the downtime report must be updated.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) Audit the two classes for necessary and sufficient. Name one attribute or operation you would add and one you would question, with the use case step or report that justifies each.</li>
+<li>(6 to 12 minutes) Write a table of visibility and signature for the four operations you will keep, in UML form (<code>name(param : Type) : Return</code>). Say which members are private and why.</li>
+<li>(12 to 20 minutes) For <code>markNeedsMaintenance(description : String, reportedAt : DateTime)</code>, write one precondition, one postcondition and one invariant in plain language, then in OCL. Decide how a violation of the precondition is handled and by whom.</li>
+<li>(20 to 26 minutes) Take the three notification needs in the scenario and choose one pattern for the main problem. Then pick one pattern from each family (creational, structural, behavioral) and write a one-line problem and one trade-off for each, in a table.</li>
+<li>(26 to 30 minutes) Name one place in this design where you would deliberately not use a pattern, and say why. Lecture 10B applies patterns and method specifications in depth, so stop at the decision.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the audit, the signature table, the contract in plain language and OCL with the violation decision, the three-row pattern table and the "no pattern here" note, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Signatures, visibility and OCL are correct; each constraint is filed under the right kind; the patterns match their problems</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>The audit, contract and patterns use the equipment classes and the case packet, not generic examples</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>The table and the contract are readable, and each decision has a one-line reason</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Class and method design adds the detail that makes a model buildable. Levels of abstraction run from system to package to class to attribute and method, and this lecture works at the lowest two. The first specification pass checks that classes are necessary and sufficient, the second sets visibility, the third fixes signatures by name, parameter count, order and type, and the fourth records constraints: preconditions owed by callers, postconditions owed by suppliers, and invariants owed by the class, along with a decision about what happens when one fails. Design patterns reuse proven structures: Singleton, Builder and Factory for creation, Facade and Adapter for structure, Strategy and Observer for behavior. Each has a problem, a structure and a cost, and sometimes no pattern is the right call. Libraries, frameworks and components reuse code, and their APIs are contracts. Six optimization checks can improve a design, but only measured problems justify them. Contracts become precise in OCL, and the method specification turns the sequence diagram and the activity diagram into instructions for a programmer.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 10B is a workshop that applies this lecture to Pulse Fitness: you place patterns into the booking and membership design and write method specifications from the models you have built. Lab 04, the coupling and cohesion analyzer, is due this week, and the week overview shows the exact date. Assignment 5 is assigned in Week 11, and its Part B asks you to apply two patterns to PBMS scenarios that are not the ones used in these lectures, so do not reuse the membership factory, the notification strategy, the booking observer, the payment adapter or the booking facade from here. Read the assignment page ahead of time so that you notice good scenarios as we go.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, the chapter on class and method design: levels of abstraction, the four specification steps, reuse and patterns, optimization, contracts and the method specification. Check the method specification form in your edition.</li>
+<li>Gamma, Helm, Johnson and Vlissides (1994), <em>Design Patterns</em> (subtitle: elements of reusable object-oriented software): the Gang of Four catalog of twenty-three patterns in creational, structural and behavioral families, including the Factory Method and Abstract Factory variants mentioned above.</li>
+<li>Meyer (1992), "Applying Design by Contract," <em>IEEE Computer</em>: the origin of preconditions, postconditions and invariants as a contract between client and supplier.</li>
+<li>Warmer and Kleppe, <em>The Object Constraint Language</em>, and the Object Management Group's OCL specification: the language reference for the constraint syntax used here.</li>
+<li>Refactoring Guru's online design pattern catalog: free descriptions and diagrams of each pattern, useful for the activity and for Assignment 5.</li>
+<li>Pulse Fitness Case Packet v1.0, the Assignment 4 solution key, the Assignment 5 page and Lecture 7A: the class model, the Booking state machine, the check-in volumes and the Book a Class sequence used throughout.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-10-a-script.html">Script and scenes</a><a href="week-10-a-transcript.html">Transcript</a><a href="week-10-a-outline.html">Slides outline</a><a href="scripts/week-10-a-scenes.json">scenes.json</a><a href="scripts/week-10-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-10-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/pattern-cards.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

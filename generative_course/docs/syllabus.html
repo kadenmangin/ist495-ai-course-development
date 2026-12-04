@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus</title>
+<meta name="description" content="IST 420 course syllabus: description, objectives, grading, policies, and the schedule.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="index.html">IST 420</a><nav class="nav-links"><a href="syllabus.html">Syllabus</a><a href="lectures/week-01.html">Lectures</a><a href="quizzes/week-01-quiz.html">Quizzes</a><a href="assignments/assignment-01.html">Assignments</a><a href="labs/lab-00.html">Labs</a><a href="exams/midterm.html">Exams</a><a href="grades.html">Grades</a><a href="troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="index.html">Course Home</a> / <span>Syllabus</span></p><h1>IST 420: Systems Analysis and Design — An Object-Oriented Approach</h1><p class="chip accent" style="display:inline-block;margin-bottom:1rem"><a href="lectures/week-01-a.html" style="text-decoration:none;color:inherit">▶ Watch the 10-minute syllabus walkthrough (Week 1, Lecture A)</a></p><p><strong>College of Information Sciences and Technology, The Pennsylvania State University</strong>
+Instructor: [Instructor Name]
+Term: [Term Year] · Credits: 3 · Format: [In person, 2 × 75 min/week] · Prerequisites: [an introductory programming course; junior standing in IST or a related major]</p>
+<blockquote>
+<p>Placeholders in brackets (term, meeting times, room, instructor, office hours, LMS links) are set by
+the instructor before publishing. Course content is modeled on Penn State IST 420; everything else
+is complete.</p>
+</blockquote>
+<hr />
+<h2>1. Course Description</h2>
+<p>Every information system starts as a business problem someone has to understand before anyone can build anything. This course teaches the discipline of <strong>systems analysis and design</strong> — how to investigate a business need, model it precisely using the Unified Modeling Language (UML), and turn that model into an architecture, a database, an interface, and a working, tested, installed system.</p>
+<p>The course follows the <strong>object-oriented approach</strong>: systems are modeled as interacting objects (use cases, classes, states, sequences) rather than as flowcharts of data moving between processes. Students practice the full systems development life cycle (SDLC) — planning, analysis, design, implementation — on a single running case study: <strong>Pulse Fitness</strong>, a four-location boutique fitness studio chain (group classes, personal training, equipment) replacing its patchwork of spreadsheets, a consumer scheduling app never meant for business use, and a paper equipment-maintenance log with a custom-built <strong>Pulse Booking &amp; Membership System (PBMS)</strong> — one system for membership, class booking, and equipment tracking across all four studios.</p>
+<p>The course is methodology-aware rather than methodology-dogmatic: students compare Waterfall, Rapid Application Development (RAD), Agile approaches (XP, Scrum), DevOps, and the Unified Process, and learn to justify a methodology choice rather than assume one is universally correct. Several labs use short Python programs to build the kind of tooling a systems analyst or developer relies on (a use-case model validator, a class-diagram checker, a finite-state-machine engine, a coupling/cohesion analyzer, a minimal data access layer). No prior Python beyond one introductory programming course is assumed; every lab ships with starter code and a worked solution.</p>
+<!-- BEGIN:course-shape -->
+<p>The course runs fifteen weeks. Every week has two lectures (A and B), and each lecture has a narrated one-hour video, a script, interactive diagrams, ungraded check-yourself questions and a 30-minute team activity. That is 29 narrated lectures plus an exam session. 11 of the 30 sessions were drafted without a class deck and are marked as gap-filled drafts until reviewed.</p>
+<!-- END:course-shape -->
+
+<p><strong>Anchor text:</strong> Alan Dennis, Barbara Haley Wixom, and David Tegarden, <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em> (Wiley), 5th or 6th edition. <strong>Chapter numbers in this syllabus follow the common 5th/6th edition layout but are not held with high confidence</strong> — this textbook has reorganized its chapters across editions, so verify chapter references against the edition you adopt before publishing. Supplemental readings (Krupczak, <em>Understanding Technological Systems</em>; Tornatzky &amp; Fleischer on technology adoption; social informatics papers; the OMG UML plain-language guides) are listed in each lecture's <em>Sources &amp; further reading</em> block.</p>
+<hr />
+<h2>2. Learning Objectives</h2>
+<!-- BEGIN:objectives -->
+<p>By the end of the course, a successful student can:</p>
+<ol>
+<li><strong>CO-1.</strong> Explain SDLC phases and compare predictive and adaptive methodologies; justify a methodology choice for a context.</li>
+<li><strong>CO-2.</strong> Assess feasibility (technical, economic, organizational) and produce a business case and project charter.</li>
+<li><strong>CO-3.</strong> Elicit and document requirements with the five gathering techniques and evaluate their trade-offs.</li>
+<li><strong>CO-4.</strong> Model functionality with UML use-case diagrams and fully dressed use-case descriptions.</li>
+<li><strong>CO-5.</strong> Build an object-oriented structural model (class diagram) with attributes, operations, associations, multiplicity and generalization.</li>
+<li><strong>CO-6.</strong> Build behavioral models (activity, sequence and state machine diagrams) that specify process, interaction and lifecycle.</li>
+<li><strong>CO-7.</strong> Evaluate custom-build, packaged and outsourced alternatives and justify a design strategy.</li>
+<li><strong>CO-8.</strong> Design architecture and class/method specifications: layers, coupling, cohesion, connascence, design patterns, contracts, and physical architecture (client-server, cloud, IoT).</li>
+<li><strong>CO-9.</strong> Design the data management layer (persistence, data access layer, CRUD, ORM) and a usable human-computer interaction layer (wireframes, navigation, input validation).</li>
+<li><strong>CO-10.</strong> Plan construction, testing, documentation, installation, conversion and organizational change.</li>
+<li><strong>CO-11.</strong> Analyze the social and organizational context of technology: adoption and diffusion, technology and society, and the social informatics ideas.</li>
+</ol>
+<!-- END:objectives -->
+
+<p>Each lecture page lists the objectives it advances, with its own measurable lecture-level objectives.</p>
+<hr />
+<h2>3. Required Materials &amp; Tools</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dennis, Wixom &amp; Tegarden, <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em></td>
+<td>5th or 6th edition acceptable. Library reserve copies available.</td>
+<td>~$50–120 (rental cheaper)</td>
+</tr>
+<tr>
+<td>Laptop with Python 3.10+</td>
+<td>Any OS. Setup verified in Lab 00.</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>A UML diagramming tool</td>
+<td><strong>draw.io / diagrams.net</strong> (free, no account required, has UML shape libraries) is recommended; Lucidchart's free tier is an acceptable alternative.</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>LMS (Canvas)</td>
+<td>All submissions, quizzes, grades, discussion.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>SQLite (used in Lab 05) ships with Python's standard library — no separate install. Students who cannot access a required tool should contact the instructor in Week 1; free alternatives exist for every item.</p>
+<hr />
+<h2>4. Grading</h2>
+<!-- BEGIN:grading -->
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly quizzes</td>
+<td>10%</td>
+<td>13 quizzes (Weeks 1–8, 10–14; none in the midterm-session or final-wrap-up weeks). Lowest <strong>2</strong> dropped. About 10 items each, drawn from both lectures that week; shuffled and varied on every attempt; auto-graded.</td>
+</tr>
+<tr>
+<td>Assignments (6)</td>
+<td>25%</td>
+<td>The Pulse Fitness case, 4.17% each.</td>
+</tr>
+<tr>
+<td>Labs (7)</td>
+<td>25%</td>
+<td>Lab 00 setup (credit/no-credit, 1%) + Labs 01–06 (4% each).</td>
+</tr>
+<tr>
+<td>Midterm exam</td>
+<td>15%</td>
+<td>Week 9, covers Weeks 1–8. About 40 items, 75 minutes.</td>
+</tr>
+<tr>
+<td>Final exam</td>
+<td>20%</td>
+<td>Finals week. Cumulative, about 65% weighted toward Weeks 9–15. About 60 items, 110 minutes.</td>
+</tr>
+<tr>
+<td>Participation &amp; discussion</td>
+<td>5%</td>
+<td>Canvas discussion (3%, 12 counted posts out of 13 prompts; lowest 1 dropped) + in-class activity engagement (2%, the 30-minute team activity in each lecture, scored out of 25).</td>
+</tr>
+</tbody>
+</table></div>
+<!-- END:grading -->
+
+<p><strong>Letter grades</strong> (Penn State standard): A 93–100 · A− 90–92.9 · B+ 87–89.9 · B 83–86.9 · B− 80–82.9 · C+ 77–79.9 · C 70–76.9 · D 60–69.9 · F &lt;60. Not curved; may be adjusted upward at the instructor's discretion, never downward.</p>
+<hr />
+<h2>5. Policies</h2>
+<h3>5.1 Attendance &amp; Participation</h3>
+<p>Attendance is expected. The in-class-engagement portion of participation (2%) is scored on hands-on class segments; 4+ unexcused absences from a day with a graded in-class exercise will reduce it. Excused absences (illness, university-sanctioned travel, religious observance, family emergency) do not count against you — notify the instructor in advance when possible. A missed in-class exercise can be made up within one week for full credit.</p>
+<h3>5.2 Late Work</h3>
+<ul>
+<li><strong>Assignments and labs:</strong> accepted up to 72 hours late at 10% of the earned score per 24 hours (or part thereof). After 72 hours, submit anyway — a late-but-only-missing submission at semester's end may still earn up to 50%, instructor discretion, one-time.</li>
+<li><strong>Quizzes:</strong> no late submissions (the dropped-quizzes rule covers this). A documented emergency during a quiz window is handled individually.</li>
+<li><strong>Exams:</strong> makeups only for documented, university-recognized conflicts, arranged in advance.</li>
+<li><strong>Extensions:</strong> request at least 48 hours before the deadline; a first extension of up to 72 hours is granted routinely, no penalty.</li>
+</ul>
+<h3>5.3 Academic Integrity</h3>
+<p>Governed by the Penn State Academic Integrity policy and the College of IST honor code. Assignments and exams are individual work unless labeled otherwise. Labs may be discussed in approach, but the code and write-up submitted must be your own — do not share solution files. Cite any source you quote, paraphrase, or adapt code or diagrams from.</p>
+<h3>5.4 Generative AI Policy</h3>
+<p>Generative AI tools are <strong>permitted with attribution</strong> on labs and assignments (add a short "AI Use" note: tool, what you asked for, what you changed), and <strong>prohibited</strong> on quizzes and exams. You are responsible for everything you submit — an AI-generated diagram or answer you cannot explain in your own words is treated as an integrity issue, not a shield.</p>
+<h3>5.5 Disability Accommodations</h3>
+<p>Contact Student Disability Resources (SDR) to establish accommodations, then share your accommodation letter with the instructor as early as possible. Accommodations are not retroactive.</p>
+<h3>5.6 Communication</h3>
+<p>Email is the primary channel (reply within 1 business day, Mon–Fri; put the course code in the subject). Announcements go through Canvas. Grading questions: wait 24 hours after a grade posts, then email within one week with a specific description of what you want re-reviewed.</p>
+<h3>5.7 Weekly Time Expectation</h3>
+<p>A 3-credit course expects roughly <strong>9 hours/week</strong> total: ~2.5 in class, ~6.5 outside (reading, quiz, lab or assignment work, discussion). Weeks with a major deliverable due run higher.</p>
+<h3>5.8 Counseling &amp; Well-Being</h3>
+<p>Penn State Counseling and Psychological Services (CAPS) is free and confidential. Tell the instructor as much or as little as you want; deadlines can be adjusted for genuine emergencies.</p>
+<hr />
+<h2>6. Assessment Formats</h2>
+<!-- BEGIN:formats -->
+
+<ul>
+<li><strong>Quizzes:</strong> about 10 items each, multiple choice, multiple answer, numeric and short answer. Each question has two or three variants; question order, answer order and the variant are chosen per attempt from a stored seed, so an attempt can be re-graded and reproduced.</li>
+<li><strong>Assignments:</strong> 2–5 page deliverables on the Pulse Fitness case, graded by rubric (each assignment page has a rubric scorer).</li>
+<li><strong>Labs:</strong> a Python module plus a short write-up. Graded by an autograder (<code>pytest</code>, ~70% of lab points) and a rubric for code quality and the write-up (~30%).</li>
+<li><strong>Midterm:</strong> 75 minutes, about 40 items from a shuffled, varied bank. One double-sided page of notes; no devices.</li>
+<li><strong>Final:</strong> 110 minutes, about 60 items, cumulative. Two double-sided pages of notes.</li>
+<li><strong>Auto-grading:</strong> quizzes and exams grade in the browser. Short answers are graded by keyword rules; when the rules cannot decide, the answer is marked <em>needs instructor review</em> instead of guessed.</li>
+</ul>
+<!-- END:formats -->
+
+<hr />
+<h2>7. Weekly Schedule</h2>
+<p>Readings are from Dennis, Wixom &amp; Tegarden (DWT) unless noted; see the edition caveat in §1. "Due" items are due at the start of the first class of the week shown, except quizzes (due before the following week). Each week has two lectures (A and B). The Pulse Fitness case packet is posted in Week 1 and used throughout.</p>
+<!-- BEGIN:schedule -->
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Reading</th>
+<th>Due this week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Foundations of technological and information systems.</strong> <strong>A.</strong> Welcome, how the course works, and the Pulse Fitness case. <strong>B.</strong> Fundamentals: technology, systems and information systems.</td>
+<td>DWT Ch. 1; Krupczak (2024)</td>
+<td><strong>Lab 00: Environment Setup</strong> due; Quiz 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Technology, society and organizational adoption.</strong> <strong>A.</strong> Technology and society, diffusion, TOE and the hype cycle. <strong>B.</strong> Social informatics lead-in: technology and society as a two-way process.</td>
+<td>Tornatzky &amp; Fleischer (1990); DWT Ch. 1 (build vs. buy)</td>
+<td>Quiz 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Planning the project and meeting the SDLC.</strong> <strong>A.</strong> SDLC context: planning, project initiation, feasibility and the business case. <strong>B.</strong> Introduction to systems analysis and design: the SDLC and analyst roles.</td>
+<td>DWT Ch. 2, Ch. 1</td>
+<td>Assignment 01 assigned; Quiz 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Methodologies and requirements determination.</strong> <strong>A.</strong> Systems development methodologies. <strong>B.</strong> Requirements determination.</td>
+<td>DWT Ch. 1 (methodologies); DWT Ch. 3</td>
+<td><strong>Assignment 01: Feasibility Analysis &amp; Project Charter</strong> due; Assignment 02 assigned; Quiz 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Requirements follow-through and business modelling with UML.</strong> <strong>A.</strong> Requirements follow-through: definition document, traceability and as-is vs to-be. <strong>B.</strong> Business modelling and UML: object-oriented ideas and use-case diagrams.</td>
+<td>DWT Ch. 3, Ch. 4</td>
+<td>Lab 01 assigned; <strong>Assignment 02: Requirements Determination Plan &amp; Findings</strong> due; Assignment 03 assigned; Quiz 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Structural modelling: classes and class diagrams.</strong> <strong>A.</strong> Structural modelling: objects, classes and class diagrams. <strong>B.</strong> Class diagram practice: CRC cards, aggregation, generalization and common mistakes.</td>
+<td>DWT Ch. 5</td>
+<td><strong>Lab 01: Use-Case Model Validator</strong> due; Lab 02 assigned; <strong>Assignment 03: Use-Case Model</strong> due; Assignment 04 assigned; Quiz 6</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Behavioral modelling: activities, interactions and state.</strong> <strong>A.</strong> Behavioral modelling: activity diagrams and sequence diagrams. <strong>B.</strong> State machine diagrams.</td>
+<td>DWT Ch. 4, Ch. 6</td>
+<td><strong>Lab 02: Class Diagram Checker</strong> due; Lab 03 assigned; Quiz 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Moving into design: verification, layers, coupling, cohesion and strategy.</strong> <strong>A.</strong> Moving to design: verifying models, layers, coupling, cohesion and design strategies. <strong>B.</strong> Design strategy in depth and design-model review workshop.</td>
+<td>DWT Ch. 7</td>
+<td><strong>Lab 03: State Machine Engine</strong> due; Lab 04 assigned; <strong>Assignment 04: Class Diagram (Structural Model)</strong> due; Quiz 8</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Midterm review and midterm exam.</strong> <strong>A.</strong> Midterm review: Weeks 1 to 8. <strong>B.</strong> Midterm exam session.</td>
+<td>Review Weeks 1 to 8</td>
+<td><strong>Midterm exam</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Class and method design.</strong> <strong>A.</strong> Class and method design: specifications, patterns, contracts. <strong>B.</strong> Applying patterns and writing method specifications (workshop).</td>
+<td>DWT Ch. 8</td>
+<td><strong>Lab 04: Coupling &amp; Cohesion Analyzer</strong> due; Quiz 10</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Data management and data access layers.</strong> <strong>A.</strong> Data management layer: persistence, files, relational and NoSQL databases. <strong>B.</strong> Data access layer: separation of concerns, mapping, ORM and CRUD.</td>
+<td>DWT Ch. 9</td>
+<td>Lab 05 assigned; Assignment 05 assigned; Quiz 11</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Human-computer interaction layer design.</strong> <strong>A.</strong> Human-computer interaction layer: interface principles, navigation, input and output. <strong>B.</strong> Wireframes.</td>
+<td>DWT Ch. 10</td>
+<td><strong>Lab 05: CRUD/DAL Prototype (SQLite)</strong> due; Lab 06 assigned; Quiz 12</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Physical architecture layer design.</strong> <strong>A.</strong> Physical architecture layer: server-based, client-based and client-server, cloud and IoT. <strong>B.</strong> Deployment diagram workshop and nonfunctional requirements to architecture decisions.</td>
+<td>DWT Ch. 11</td>
+<td><strong>Lab 06: UI Wireframe &amp; Form Validator</strong> due; Assignment 06 assigned; Quiz 13</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>System construction and testing.</strong> <strong>A.</strong> System construction: programming, documentation and testing. <strong>B.</strong> Test planning and defect tracking workshop.</td>
+<td>DWT Ch. 12</td>
+<td><strong>Assignment 05: Architecture &amp; Data Design</strong> due; Quiz 14</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Installation, change and social informatics.</strong> <strong>A.</strong> Installation and operation: conversion, change management and post-implementation. <strong>B.</strong> Social informatics and course synthesis.</td>
+<td>DWT Ch. 13; Social informatics readings</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Finals</td>
+<td><strong>Final exam.</strong> Cumulative, integrative design-review scenario.</td>
+<td>—</td>
+<td><strong>Final exam</strong>; <strong>Assignment 06: UI Design &amp; Installation/Conversion Plan</strong> due</td>
+</tr>
+</tbody>
+</table></div>
+<!-- END:schedule -->
+
+<h3>Deliverable count summary</h3>
+<!-- BEGIN:deliverables -->
+
+<ul>
+<li><strong>13 quizzes</strong> (Weeks 1–8, 10–14; lowest 2 dropped)</li>
+<li><strong>6 assignments</strong> (running <em>Pulse Fitness</em> case): Feasibility Analysis &amp; Project Charter → Requirements Determination Plan &amp; Findings → Use-Case Model → Class Diagram (Structural Model) → Architecture &amp; Data Design → UI Design &amp; Installation/Conversion Plan</li>
+<li><strong>7 labs</strong>: Environment Setup, Use-Case Model Validator, Class Diagram Checker, State Machine Engine, Coupling &amp; Cohesion Analyzer, CRUD/DAL Prototype (SQLite), UI Wireframe &amp; Form Validator</li>
+<li><strong>Midterm</strong> (Week 9) and <strong>Final</strong> (finals week)</li>
+<li><strong>Weeks with two deliverables due:</strong> Week 6 (Lab 1 + Assignment 3); Week 8 (Lab 3 + Assignment 4). Every other week has at most one lab or assignment due, plus the weekly quiz.</li>
+</ul>
+<!-- END:deliverables -->
+
+<h3>Mapping of assessments to objectives</h3>
+<!-- BEGIN:mapping -->
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Quizzes</th>
+<th>Assignments</th>
+<th>Labs</th>
+<th>Exams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO-1: Explain SDLC phases and compare predictive and adaptive methodologies</td>
+<td>Q1, Q3–4</td>
+<td>—</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-2: Assess feasibility (technical, economic, organizational) and produce a</td>
+<td>Q1–3, Q5</td>
+<td>A1</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-3: Elicit and document requirements with the five gathering techniques an</td>
+<td>Q1, Q4–5, Q13</td>
+<td>A2</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-4: Model functionality with UML use-case diagrams and fully dressed use-c</td>
+<td>Q5–7, Q12</td>
+<td>A3</td>
+<td>L01</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-5: Build an object-oriented structural model (class diagram) with attribu</td>
+<td>Q5–6, Q10–11</td>
+<td>A4</td>
+<td>L02</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-6: Build behavioral models (activity, sequence and state machine diagrams</td>
+<td>Q5, Q7–8, Q10, Q12, Q14</td>
+<td>—</td>
+<td>L03</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-7: Evaluate custom-build, packaged and outsourced alternatives and justif</td>
+<td>Q2, Q8</td>
+<td>—</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-8: Design architecture and class/method specifications: layers, coupling,</td>
+<td>Q1, Q8, Q10–13</td>
+<td>A5</td>
+<td>L04</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-9: Design the data management layer (persistence, data access layer, CRUD</td>
+<td>Q11–13</td>
+<td>A5, A6</td>
+<td>L05, L06</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-10: Plan construction, testing, documentation, installation, conversion an</td>
+<td>Q14</td>
+<td>A6</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>CO-11: Analyze the social and organizational context of technology: adoption</td>
+<td>Q1–2, Q14</td>
+<td>A6</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+</tbody>
+</table></div>
+<!-- END:mapping -->
+
+<hr />
+<h2>8. Schedule Disclaimer</h2>
+<p>This schedule is a plan, not a contract. The instructor may adjust readings, deadlines, or topic emphasis to serve the class; any change will be announced on Canvas and, for graded items, given with at least one week's notice.</p></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

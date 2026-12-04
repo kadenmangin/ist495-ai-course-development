@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-03",
+ "title": "Use-Case Model",
+ "week": 5,
+ "due": 6,
+ "points": 100,
+ "source": "course/assignments/assignment-03.md",
+ "solution_file": "course/assignments/assignment-03-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: Use-Case Diagram",
+   "prompt": "## Part A — Use-Case Diagram (35 points)\n\n**A1 (10).** Identify **at least 6 actors** (primary and/or supporting), matching real Pulse roles/systems from the case packet.\n**A2 (15).** Identify **at least 10 use cases** covering membership, booking, front-desk, equipment, and reporting.\n**A3 (10).** Include **at least 2 «include» relationships and 2 «extend» relationships**, each modeling a genuine shared-required or optional-conditional behavior (not just sequencing), plus at least one generalization (actor or use case) if your model supports one.",
+   "points": 35,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 Actors",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "≥6, all real Pulse roles/systems, primary/supporting distinguished",
+     "levels": {
+      "exemplary": "≥6, all real Pulse roles/systems, primary/supporting distinguished",
+      "proficient": "5",
+      "developing": "3–4",
+      "beginning": "≤2"
+     }
+    },
+    {
+     "id": "A2",
+     "name": "A2 Use cases",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "≥10, well-scoped (not fragments or subsystems), spanning all 5 areas",
+     "levels": {
+      "exemplary": "≥10, well-scoped (not fragments or subsystems), spanning all 5 areas",
+      "proficient": "8–9 or one area missing",
+      "developing": "5–7",
+      "beginning": "<5"
+     }
+    },
+    {
+     "id": "A3",
+     "name": "A3 Relationships",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "≥2 include + ≥2 extend, correctly distinguished, ≥1 generalization",
+     "levels": {
+      "exemplary": "≥2 include + ≥2 extend, correctly distinguished, ≥1 generalization",
+      "proficient": "One category short",
+      "developing": "Relationships present but misused (sequencing, not shared/conditional)",
+      "beginning": "Missing/absent"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Fully Dressed Use-Case Descriptions",
+   "prompt": "## Part B — Fully Dressed Use-Case Descriptions (50 points)\n\nWrite **5 fully dressed use-case descriptions** (10 points each) from your diagram, covering at least: booking, cancellation/waitlist, front-desk check-in, and equipment. Each must include: ID and name, primary/supporting actors, brief description, trigger, preconditions, a numbered main flow (≥4 steps), **at least one alternate/exception flow branching off a specific numbered step**, and postconditions.",
+   "points": 50,
+   "criteria": [
+    {
+     "id": "B",
+     "name": "B Five descriptions",
+     "points": 50,
+     "penalty": false,
+     "full_credit": "All 5 complete, correct fields, specific alternate flows",
+     "levels": {
+      "exemplary": "All 5 complete, correct fields, specific alternate flows",
+      "proficient": "4 complete",
+      "developing": "2–3",
+      "beginning": "≤1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-c",
+   "title": "Part C: Traceability & Reflection",
+   "prompt": "## Part C — Traceability & Reflection (15 points)\n\n**C1 (10).** For **3** of your use cases, name which Assignment 2 requirement(s) (by ID) each one satisfies.\n**C2 (5).** In ~100 words, identify one use case you initially scoped wrong (too big or too small) and how you fixed it.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "C1 Traceability",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "3 correct, specific traces to real requirement IDs",
+     "levels": {
+      "exemplary": "3 correct, specific traces to real requirement IDs",
+      "proficient": "2 correct",
+      "developing": "1 correct",
+      "beginning": "None"
+     }
+    },
+    {
+     "id": "C2",
+     "name": "C2 Reflection",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "A real, specific scoping correction described",
+     "levels": {
+      "exemplary": "A real, specific scoping correction described",
+      "proficient": "Vague correction",
+      "developing": "Describes a non-scoping issue",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Clean diagram, consistent notation, within length",
+     "levels": {
+      "exemplary": "Clean diagram, consistent notation, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to read",
+      "beginning": "—"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 35,
+  "B": 50,
+  "C": 15
+ },
+ "id": "week-05-assignment-03"
+}

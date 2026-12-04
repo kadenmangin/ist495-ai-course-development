@@ -1,0 +1,1261 @@
+{
+ "version": 1,
+ "note": "Server-only. Never published, never sent to the browser.",
+ "rubrics": {
+  "week-01-quiz/w01-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-01-quiz",
+    "item": "w01-q10",
+    "variant": "w01-q10-v1"
+   },
+   "question": "Renee Okafor asks: \"If we buy one packaged product that replaces ClassSpot, FitBill and the equipment binder, will Pulse be integrated?\" In two to four sentences, answer using the two senses of technology integration.",
+   "reference_answer": "Not necessarily. Integration has two senses. One is connecting technologies at their layers: whether booking, billing and equipment share one record at the data layer, call each other through interfaces, or present one front end. The other is fitting the technology to the organization: roles, procedures and training for front-desk associates and instructors. A single product can still leave people and procedures disconnected, and it may still need an interface to the payment gateway, so buying one product does not guarantee integration.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Integration of the technologies",
+     "points": 4,
+     "full_credit": "Explains integration across technology layers: shared data, calling each other through interfaces, or one front end, for example booking, billing and equipment sharing one record."
+    },
+    {
+     "name": "Fit with the organization",
+     "points": 3,
+     "full_credit": "Names the second sense: fitting the technology to the organization, meaning roles, procedures and training for the people who use it."
+    },
+    {
+     "name": "One product is no guarantee",
+     "points": 3,
+     "full_credit": "Concludes that buying one product does not guarantee integration, because either sense can still be missing."
+    }
+   ],
+   "content_hash": "326b273e82b21ac1d51c05c772b7d8d45153e84dbe13b230dae37d7242b15dde"
+  },
+  "week-01-quiz/w01-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-01-quiz",
+    "item": "w01-q10",
+    "variant": "w01-q10-v2"
+   },
+   "question": "A vendor demo shows Pulse's booking, billing and equipment screens all reading from one shared database. Renee wants to cut the training budget to zero because the software is now connected. In two to four sentences, explain whether she should, using the two senses of technology integration.",
+   "reference_answer": "She should not cut it. A shared database is integration of technologies at the data layer, which removes the retyping of member data. The second sense is integrating the technology with the organization, which covers roles, procedures and training. Front-desk associates turn over often and instructors are skeptical, so without training and clear procedures the connected software will not be used well. Technical integration alone is not enough.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Shared database is technical integration",
+     "points": 4,
+     "full_credit": "Identifies the shared database as integration of technologies at the data layer, which removes retyping of member data."
+    },
+    {
+     "name": "Fit with the organization",
+     "points": 3,
+     "full_credit": "Names the second sense: fitting the technology to the organization, meaning roles, procedures and training."
+    },
+    {
+     "name": "Technical integration is not enough",
+     "points": 3,
+     "full_credit": "Concludes the training budget should not be cut, because technical integration alone does not make the software used well."
+    }
+   ],
+   "content_hash": "221c87a3aac17716b4aaa31324ca577b84c9aa9c5ae86fd3d9e0c4d0a842faa0"
+  },
+  "week-02-quiz/w02-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-02-quiz",
+    "item": "w02-q10",
+    "variant": "w02-q10-v1"
+   },
+   "question": "A studio manager asks that PBMS record how many seconds each front-desk associate spends on every check-in and display a ranked list to all managers. In two to four sentences, name the questions you would raise before agreeing, drawing on the ethics checklist.",
+   "reference_answer": "I would first ask what goal the data serves and whether we need per-associate timings or only an average per studio. Then I would ask who can see the ranking and whether that is the smallest group that needs it, how long the logs are kept, and whether associates will be told in writing what the data is used for. I would also check that the ranking does not treat associates unfairly, for example by blaming them for slow busy-hour lines caused by a bad console.",
+   "max_points": 10,
+   "full_credit_at": 6.0,
+   "criteria": [
+    {
+     "name": "Purpose",
+     "points": 2,
+     "full_credit": "Asks what goal the data serves, or whether it is needed at all or a smaller amount would do."
+    },
+    {
+     "name": "Access",
+     "points": 2,
+     "full_credit": "Asks who can see the data and whether that is the smallest group that needs it."
+    },
+    {
+     "name": "Retention",
+     "points": 2,
+     "full_credit": "Asks how long the data is kept, or how it can be corrected or removed."
+    },
+    {
+     "name": "Transparency",
+     "points": 2,
+     "full_credit": "Asks whether the people affected are told what the data is used for."
+    },
+    {
+     "name": "Fairness",
+     "points": 2,
+     "full_credit": "Asks whether the practice treats people fairly or could be misused beyond its stated purpose."
+    }
+   ],
+   "content_hash": "793adbaad95d8b52e4a28b4dd4c045c28a845387cc7464c63b934b20cde23fff"
+  },
+  "week-02-quiz/w02-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-02-quiz",
+    "item": "w02-q10",
+    "variant": "w02-q10-v2"
+   },
+   "question": "The owner wants PBMS to keep every member's full attendance history indefinitely and send instructors a weekly list of members with the most no-shows by name. In two to four sentences, describe the questions you would raise first, drawing on the ethics checklist.",
+   "reference_answer": "I would ask what purpose the full history and named lists serve, and whether instructors need names or only class-level no-show rates. I would ask who can see the lists, how long attendance data is kept and how a member can correct it, and whether members are told how it is used. I would also ask whether publicly naming people treats members fairly and whether the rule would be easy to explain to the member it affects.",
+   "max_points": 10,
+   "full_credit_at": 6.0,
+   "criteria": [
+    {
+     "name": "Purpose",
+     "points": 2,
+     "full_credit": "Asks what goal the data serves, or whether it is needed at all or a smaller amount would do."
+    },
+    {
+     "name": "Access",
+     "points": 2,
+     "full_credit": "Asks who can see the data and whether that is the smallest group that needs it."
+    },
+    {
+     "name": "Retention",
+     "points": 2,
+     "full_credit": "Asks how long the data is kept, or how it can be corrected or removed."
+    },
+    {
+     "name": "Transparency",
+     "points": 2,
+     "full_credit": "Asks whether the people affected are told what the data is used for."
+    },
+    {
+     "name": "Fairness",
+     "points": 2,
+     "full_credit": "Asks whether the practice treats people fairly or could be misused beyond its stated purpose."
+    }
+   ],
+   "content_hash": "e366b25ae1ad7858717f4664b988ccaadfd3421cc7a679582be17e4ef21c915c"
+  },
+  "week-02-quiz/w02-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-02-quiz",
+    "item": "w02-q10",
+    "variant": "w02-q10-v3"
+   },
+   "question": "Pulse is considering a photo at check-in so front-desk associates can verify members quickly. In two to four sentences, name the questions you would raise before agreeing, drawing on the ethics checklist.",
+   "reference_answer": "I would ask whether a photo is necessary to meet the stated goal or whether the existing check-in against a booking is enough. I would ask who can see the stored photos, how long they are kept and how a member can have one removed or corrected, and whether members are clearly told what the photo is used for. I would also ask whether the process works equally well for all members and could not be used for anything other than the reason we gave.",
+   "max_points": 10,
+   "full_credit_at": 6.0,
+   "criteria": [
+    {
+     "name": "Purpose",
+     "points": 2,
+     "full_credit": "Asks what goal the data serves, or whether it is needed at all or a smaller amount would do."
+    },
+    {
+     "name": "Access",
+     "points": 2,
+     "full_credit": "Asks who can see the data and whether that is the smallest group that needs it."
+    },
+    {
+     "name": "Retention",
+     "points": 2,
+     "full_credit": "Asks how long the data is kept, or how it can be corrected or removed."
+    },
+    {
+     "name": "Transparency",
+     "points": 2,
+     "full_credit": "Asks whether the people affected are told what the data is used for."
+    },
+    {
+     "name": "Fairness",
+     "points": 2,
+     "full_credit": "Asks whether the practice treats people fairly or could be misused beyond its stated purpose."
+    }
+   ],
+   "content_hash": "aef3a1ba12e00e04dcf2880cfe139c1f37ad76ade2badfc4412d42139f0b16dd"
+  },
+  "week-03-quiz/w03-q05-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-03-quiz",
+    "item": "w03-q05",
+    "variant": "w03-q05-v1"
+   },
+   "question": "Pulse Fitness will take payments through an outside payment gateway that the team has never connected to, and the schedule is tight. In two or three sentences, give a technical feasibility read for this part of the project: name which risk factor applies, state the evidence, and say what the team should do about it.",
+   "reference_answer": "The main risk is familiarity with the technology (and compatibility with the existing setup): the gateway interface is assumed usable but unproven for this team. Moderate risk, reduced by testing the interface early, for example pushing sample transactions through the provider's test environment in the first month, before the schedule depends on it.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the risk factor",
+     "points": 4,
+     "full_credit": "Names familiarity with the technology (or compatibility with the existing setup) as the applicable risk factor."
+    },
+    {
+     "name": "States the evidence",
+     "points": 3,
+     "full_credit": "Says the gateway interface is assumed usable but unproven for this team."
+    },
+    {
+     "name": "Recommends early testing",
+     "points": 3,
+     "full_credit": "Recommends testing or prototyping the interface early, for example with sample transactions in the provider's test environment."
+    }
+   ],
+   "content_hash": "9fbff8b3958f8b0527fb84174e08d5ab77049cd9095b6c9d7c76ea4f675e6364"
+  },
+  "week-03-quiz/w03-q05-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-03-quiz",
+    "item": "w03-q05",
+    "variant": "w03-q05-v2"
+   },
+   "question": "Pulse Fitness members, bookings and equipment records live in three disconnected tools, and the new system must load data from them. In two or three sentences, give a technical feasibility read for this part of the project: name which risk factor applies, state the evidence you would look for, and say what the team should do about it.",
+   "reference_answer": "The risk factor is compatibility with what already exists. The evidence is the quality of the old records: duplicates, missing fields and inconsistent names across the three tools. Respond by pulling a sample of real records early and checking them, then budget the cleanup in the migration line.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the risk factor",
+     "points": 4,
+     "full_credit": "Names compatibility with what already exists (the legacy data) as the risk factor."
+    },
+    {
+     "name": "States the evidence",
+     "points": 3,
+     "full_credit": "Names evidence to look for in the old records: duplicates, missing fields or inconsistent names across the three tools."
+    },
+    {
+     "name": "Recommends sampling early",
+     "points": 3,
+     "full_credit": "Recommends pulling and checking a sample of real records early, and budgeting the cleanup in the migration line."
+    }
+   ],
+   "content_hash": "67c7eaadda15f428c1dafbb3bdc697ab19e719bb3e4f41d53add4d61740df47b"
+  },
+  "week-03-quiz/w03-q05-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-03-quiz",
+    "item": "w03-q05",
+    "variant": "w03-q05-v3"
+   },
+   "question": "Pulse Fitness is leaning toward a packaged product from a vendor whose software nobody on the team has used before. In two or three sentences, give a technical feasibility read: name which risk factor applies, what evidence you would gather, and what the team should do about it.",
+   "reference_answer": "The risk factor is familiarity with the technology: nobody has used this product, so learning time and hidden defects are likely. Gather evidence from vendor reference customers of similar size, ideally multi-site businesses, and ask what went wrong in their rollouts. Respond with a skills inventory and a plan to train, hire or contract for gaps, and try a demo or test environment before committing.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the risk factor",
+     "points": 4,
+     "full_credit": "Names familiarity with the technology, since nobody on the team has used the product."
+    },
+    {
+     "name": "States the evidence to gather",
+     "points": 3,
+     "full_credit": "Proposes evidence from vendor reference customers of similar size or multi-site businesses and what went wrong in their rollouts."
+    },
+    {
+     "name": "Recommends a response",
+     "points": 3,
+     "full_credit": "Recommends contacting references or trying a demo or test environment before committing, with a plan for skills gaps."
+    }
+   ],
+   "content_hash": "4a13970f86f25e2744a9f3462e102dae075d3d23075b2724d6e097224376e5b9"
+  },
+  "week-04-quiz/w04-q07-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-04-quiz",
+    "item": "w04-q07",
+    "variant": "w04-q07-v1"
+   },
+   "question": "A draft Pulse Fitness requirement reads: \"The check-in screen should be fast and easy to read.\" In two or three sentences, explain what is wrong with it and how you would rewrite it.",
+   "reference_answer": "The statement packs two requirements into one sentence (speed and legibility) and uses vague words, so neither can be tested. Split it, then give each a measure and a condition, for example: check-in takes 5 seconds or less for 95 percent of members at peak, and roster text is legible at arm's length on the front-desk tablet.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Spots the vagueness",
+     "points": 3,
+     "full_credit": "Says the wording is vague or subjective, so it cannot be tested."
+    },
+    {
+     "name": "Splits the requirement",
+     "points": 3,
+     "full_credit": "Separates the combined requirements into separate statements."
+    },
+    {
+     "name": "Adds a measure",
+     "points": 2,
+     "full_credit": "Gives each rewritten requirement a number or other measurable criterion."
+    },
+    {
+     "name": "Adds a condition",
+     "points": 2,
+     "full_credit": "States the condition under which the measure applies, such as peak load or the situation that triggers it."
+    }
+   ],
+   "content_hash": "c314fc5174fbe8e8e0a6be9cecb12e9834874955f081fb0443157c55a2bc9275"
+  },
+  "week-04-quiz/w04-q07-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-04-quiz",
+    "item": "w04-q07",
+    "variant": "w04-q07-v2"
+   },
+   "question": "A draft requirement for the Pulse Fitness booking app says: \"The app should handle waitlists and respond quickly.\" In two or three sentences, explain what is wrong with it and how you would improve it.",
+   "reference_answer": "It combines a function (handle waitlists) and a quality (respond quickly) in one sentence, and both are vague. Split them: when a Confirmed booking is cancelled and the class has Waitlisted bookings, the system moves the first Waitlisted booking to Confirmed and notifies the member; class search results appear within 2 seconds for 95 percent of searches during peak hours.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Spots the vagueness",
+     "points": 3,
+     "full_credit": "Says the wording is vague or subjective, so it cannot be tested."
+    },
+    {
+     "name": "Splits the requirement",
+     "points": 3,
+     "full_credit": "Separates the combined requirements into separate statements."
+    },
+    {
+     "name": "Adds a measure",
+     "points": 2,
+     "full_credit": "Gives each rewritten requirement a number or other measurable criterion."
+    },
+    {
+     "name": "Adds a condition",
+     "points": 2,
+     "full_credit": "States the condition under which the measure applies, such as peak load or the situation that triggers it."
+    }
+   ],
+   "content_hash": "a95c42c3f60bd5e3184229b9b3dff02a99f6deffce389ac2929add4e2651bc6c"
+  },
+  "week-04-quiz/w04-q07-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-04-quiz",
+    "item": "w04-q07",
+    "variant": "w04-q07-v3"
+   },
+   "question": "A draft Pulse Fitness requirement says: \"Members should find the system secure and reliable.\" In two or three sentences, explain the problem and how you would rewrite it.",
+   "reference_answer": "It bundles two qualities (security and reliability) and names them with feelings rather than measures, so no test could show it is met. Write separate statements, each with a measure and a condition, for example: card numbers are encrypted in storage and in transit, and booking is available 99.9 percent of studio opening hours.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Spots the vagueness",
+     "points": 3,
+     "full_credit": "Says the wording is vague or subjective, so it cannot be tested."
+    },
+    {
+     "name": "Splits the requirement",
+     "points": 3,
+     "full_credit": "Separates the combined requirements into separate statements."
+    },
+    {
+     "name": "Adds a measure",
+     "points": 2,
+     "full_credit": "Gives each rewritten requirement a number or other measurable criterion."
+    },
+    {
+     "name": "Adds a condition",
+     "points": 2,
+     "full_credit": "States the condition under which the measure applies, such as peak load or the situation that triggers it."
+    }
+   ],
+   "content_hash": "ddc98bccc9ce5cfb5b3a23c9c284e8c69154b27de7bb74ec8b16a35fadb112bd"
+  },
+  "week-05-quiz/w05-q03-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-05-quiz",
+    "item": "w05-q03",
+    "variant": "w05-q03-v1"
+   },
+   "question": "While reviewing the Pulse Fitness traceability matrix, you find that the use case Redeem Loyalty Points has no requirement behind it, and the case packet lists a loyalty program as out of scope. In two or three sentences, name what this pattern is and say what the analyst should do.",
+   "reference_answer": "This is an orphan: a use case with no requirement behind it. Because loyalty is out of scope it is gold plating (unapproved extra scope), so the analyst drops it from the model and logs the idea as a future enhancement with the name of whoever asked. If it had been a real need, the fix would be to add the missing requirement instead.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Names the pattern",
+     "points": 3,
+     "full_credit": "Names it an orphan: a use case with no requirement behind it (an empty column in the matrix)."
+    },
+    {
+     "name": "Explains gold plating",
+     "points": 3,
+     "full_credit": "Explains it may be gold plating, meaning unapproved extra scope nobody asked for."
+    },
+    {
+     "name": "Resolution if not needed",
+     "points": 2,
+     "full_credit": "Says to drop it or log it as a future enhancement, ideally with who asked for it."
+    },
+    {
+     "name": "Resolution if it is needed",
+     "points": 2,
+     "full_credit": "Says that if it is a real need, a missing requirement should be added with its source."
+    }
+   ],
+   "content_hash": "b5b41e453d5299c9281cdd9b1cd8d9ebe61ddd2b146485728726a14a422c2c12"
+  },
+  "week-05-quiz/w05-q03-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-05-quiz",
+    "item": "w05-q03",
+    "variant": "w05-q03-v2"
+   },
+   "question": "A teammate's draft model for Pulse Fitness includes the use case Send Birthday Coupon. No row in the requirements table mentions coupons or birthdays, and nobody can name who asked for it. In two or three sentences, name the pattern and explain how you would resolve it.",
+   "reference_answer": "A use case with no requirement behind it is an orphan, shown as an empty column in the matrix. It is either gold plating, extra scope nobody approved, or a sign that a real requirement is missing, so ask the sponsor and stakeholders who wanted it. If nobody did, drop it or log it as a future enhancement; if someone did, add a requirement with its source.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Names the pattern",
+     "points": 3,
+     "full_credit": "Names it an orphan: a use case with no requirement behind it (an empty column in the matrix)."
+    },
+    {
+     "name": "Explains gold plating",
+     "points": 3,
+     "full_credit": "Explains it may be gold plating, meaning unapproved extra scope nobody asked for."
+    },
+    {
+     "name": "Resolution if not needed",
+     "points": 2,
+     "full_credit": "Says to drop it or log it as a future enhancement, ideally with who asked for it."
+    },
+    {
+     "name": "Resolution if it is needed",
+     "points": 2,
+     "full_credit": "Says that if it is a real need, a missing requirement should be added with its source."
+    }
+   ],
+   "content_hash": "974bae8f938683ee784ce60cbf1cca75e0117e25dd1c82e802e97e24e5523756"
+  },
+  "week-05-quiz/w05-q03-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-05-quiz",
+    "item": "w05-q03",
+    "variant": "w05-q03-v3"
+   },
+   "question": "In a student's Assignment 3 matrix, the use case Share Workout Playlists has an empty column, while every requirement row has at least one mark. In two or three sentences, say what the empty column means and what the student should do about it.",
+   "reference_answer": "The empty column is an orphan: the use case answers to no requirement. Check whether it is unapproved extra scope, which is gold plating and should be dropped or logged as a future enhancement, or whether a real requirement was never written down, in which case add it with its source. Keeping it unexamined would let unapproved scope into the model.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Names the pattern",
+     "points": 3,
+     "full_credit": "Names it an orphan: a use case with no requirement behind it (an empty column in the matrix)."
+    },
+    {
+     "name": "Explains gold plating",
+     "points": 3,
+     "full_credit": "Explains it may be gold plating, meaning unapproved extra scope nobody asked for."
+    },
+    {
+     "name": "Resolution if not needed",
+     "points": 2,
+     "full_credit": "Says to drop it or log it as a future enhancement, ideally with who asked for it."
+    },
+    {
+     "name": "Resolution if it is needed",
+     "points": 2,
+     "full_credit": "Says that if it is a real need, a missing requirement should be added with its source."
+    }
+   ],
+   "content_hash": "caaa9b8446f26eb86c673abf42d21803ce1e612f37743131ec931e3f15e0b7ab"
+  },
+  "week-06-quiz/w06-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-06-quiz",
+    "item": "w06-q10",
+    "variant": "w06-q10-v1"
+   },
+   "question": "A teammate gives Booking an attribute sessionId : String and also keeps the association line from Booking to ClassSession (1 beside ClassSession, 0..* beside Booking). In two or three sentences, say what is wrong and what you would change.",
+   "reference_answer": "The association line already says that each booking is linked to one class session, so sessionId duplicates the relationship and can drift out of step with it. A key like this is database thinking that belongs in an ERD or the design stage, not in the analysis class diagram. Remove the attribute and keep the line.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Association already shows the link",
+     "points": 3,
+     "full_credit": "Says the association line already shows the relationship between the two classes."
+    },
+    {
+     "name": "Foreign keys are database design",
+     "points": 3,
+     "full_credit": "Identifies the id attribute as a foreign key, which belongs to database design (an ERD) and not the analysis class model."
+    },
+    {
+     "name": "The attribute duplicates the line",
+     "points": 2,
+     "full_credit": "Says the attribute is redundant and could drift out of step with the association."
+    },
+    {
+     "name": "Fix",
+     "points": 2,
+     "full_credit": "Says to remove the attribute and keep the association."
+    }
+   ],
+   "content_hash": "036f4405b9898455fde428b47f1d90773b91785c36b79c5f1093e79770f417d6"
+  },
+  "week-06-quiz/w06-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-06-quiz",
+    "item": "w06-q10",
+    "variant": "w06-q10-v2"
+   },
+   "question": "A PersonalTrainingSession class in a student's diagram lists memberId : String and trainerId : String as attributes, and is also joined to Member and PersonalTrainer by associations. Explain the problem and the fix in two or three sentences.",
+   "reference_answer": "The two associations already show which member and trainer a session belongs to, so the memberId and trainerId attributes say the same thing a second time. Those identifiers are foreign keys, which belong to the database design in an ERD, not to the analysis class model. Delete both attributes and keep the associations.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Association already shows the link",
+     "points": 3,
+     "full_credit": "Says the association line already shows the relationship between the two classes."
+    },
+    {
+     "name": "Foreign keys are database design",
+     "points": 3,
+     "full_credit": "Identifies the id attribute as a foreign key, which belongs to database design (an ERD) and not the analysis class model."
+    },
+    {
+     "name": "The attribute duplicates the line",
+     "points": 2,
+     "full_credit": "Says the attribute is redundant and could drift out of step with the association."
+    },
+    {
+     "name": "Fix",
+     "points": 2,
+     "full_credit": "Says to remove the attribute and keep the association."
+    }
+   ],
+   "content_hash": "73e6361752b6fbfde0cbe4ecd3a24a0f770ff04fba4dc73bc79fd1e9fe041819"
+  },
+  "week-06-quiz/w06-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-06-quiz",
+    "item": "w06-q10",
+    "variant": "w06-q10-v3"
+   },
+   "question": "A developer asks why the Pulse class diagram has no session_id column in Booking, since the database will need one. In two or three sentences, explain why the analysis diagram leaves it out.",
+   "reference_answer": "The association between Booking and ClassSession, with its multiplicity, already says each booking is linked to one session, so a key attribute would only repeat it and could contradict it. Foreign keys are a database design detail: when the class model becomes an ERD, the one-to-many association is implemented as a session_id foreign key on the Booking table.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Association already says it",
+     "points": 3,
+     "full_credit": "Says the association with its multiplicity already shows each booking is linked to one class session."
+    },
+    {
+     "name": "Foreign keys are database design",
+     "points": 3,
+     "full_credit": "Says foreign keys are a database design detail and not part of the analysis diagram."
+    },
+    {
+     "name": "A key would be redundant",
+     "points": 2,
+     "full_credit": "Says a key attribute would only repeat the association and could contradict it."
+    },
+    {
+     "name": "It is mapped later",
+     "points": 2,
+     "full_credit": "Says that when the class model becomes an ERD the association becomes a foreign key on the Booking table."
+    }
+   ],
+   "content_hash": "9bd2ecec67f3544766fd522b62d403de5c31ad0db258d48a19a03dc8ba2f11d9"
+  },
+  "week-07-quiz/w07-q09-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-07-quiz",
+    "item": "w07-q09",
+    "variant": "w07-q09-v1"
+   },
+   "question": "In the Pulse Fitness Membership machine, the Frozen state lists defer / changeTier. A frozen member asks to move up to Elite, and two weeks later unfreezes. In two or three sentences, explain what the machine does with the request in the meantime and when it is finally handled.",
+   "reference_answer": "Frozen does not handle changeTier, so the request is not applied and not thrown away. It waits in the event pool. When unfreeze moves the membership to Active, a state that does not defer it and can handle it, the request is handled as if it had just arrived, including a check of its guard.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Held in the event pool",
+     "points": 3,
+     "full_credit": "Says the request is neither applied nor discarded: it waits in the event pool."
+    },
+    {
+     "name": "Handled after unfreezing",
+     "points": 3,
+     "full_credit": "Says that when unfreeze moves the membership to Active, a state that can handle the request, it is dealt with."
+    },
+    {
+     "name": "Handled as if just arrived",
+     "points": 2,
+     "full_credit": "Says the held request is handled as if it had just arrived, including a check of its guard."
+    },
+    {
+     "name": "No transition in Frozen",
+     "points": 2,
+     "full_credit": "Says Frozen has no transition for changeTier, so the request does not trigger anything while frozen."
+    }
+   ],
+   "content_hash": "05b739e401a9c6b0d9e86196fcbfdb1ecb7bfeb5f2b2fb4e6c84078ae96dd98b"
+  },
+  "week-07-quiz/w07-q09-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-07-quiz",
+    "item": "w07-q09",
+    "variant": "w07-q09-v2"
+   },
+   "question": "The PastDue state of the Membership machine also defers changeTier. A member whose renewal failed asks for Premium while still past due, and a week later paymentCleared arrives. In two or three sentences, describe where the tier request waits and what happens to it when the payment clears.",
+   "reference_answer": "PastDue lists changeTier as deferred, so the request is neither applied nor discarded; it waits in the event pool. When paymentCleared moves the member to Active, which can handle changeTier, the held request is handled as if it had just arrived and its guard is checked.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Held in the event pool",
+     "points": 3,
+     "full_credit": "Says the request is neither applied nor discarded: it waits in the event pool while the member is past due."
+    },
+    {
+     "name": "Handled when payment clears",
+     "points": 3,
+     "full_credit": "Says that when paymentCleared moves the member to Active, which can handle changeTier, the request is dealt with."
+    },
+    {
+     "name": "Handled as if just arrived",
+     "points": 2,
+     "full_credit": "Says the held request is handled as if it had just arrived, including a check of its guard."
+    },
+    {
+     "name": "No transition in PastDue",
+     "points": 2,
+     "full_credit": "Says PastDue has no transition for changeTier, so it does not trigger anything while past due."
+    }
+   ],
+   "content_hash": "d9d0f0bfa7a40be3bf9d41004f3682c413dee0e6fcd26eff6caaf28c63452266"
+  },
+  "week-07-quiz/w07-q09-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-07-quiz",
+    "item": "w07-q09",
+    "variant": "w07-q09-v3"
+   },
+   "question": "Frozen defers changeTier. A frozen member asks for Elite, and then cancels the membership before unfreezing, so it reaches Cancelled, a final state. In two or three sentences, say what happens to the request and why.",
+   "reference_answer": "The request waits in the event pool while the membership is Frozen. Cancelled is a final state with no outgoing transitions, so nothing can ever handle the held request, and it is discarded when the object reaches that ending.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Waits in the event pool",
+     "points": 4,
+     "full_credit": "Says the request is held in the event pool while the membership is Frozen."
+    },
+    {
+     "name": "Cancelled is a final state",
+     "points": 3,
+     "full_credit": "Says Cancelled is a final state with no outgoing transitions, so nothing can ever handle the request."
+    },
+    {
+     "name": "The held request is discarded",
+     "points": 3,
+     "full_credit": "Says the held request is discarded when the object reaches its ending."
+    }
+   ],
+   "content_hash": "23935d384c35b61c705655c3fcb7eca6611c30c72cc1de3dc18a541d4e0165b8"
+  },
+  "week-08-quiz/w08-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-08-quiz",
+    "item": "w08-q10",
+    "variant": "w08-q10-v1"
+   },
+   "question": "Pulse Fitness is considering a hybrid: buy a booking and membership platform and build equipment tracking. In two or three sentences, explain what the seam is and why it creates ongoing work for Pulse.",
+   "reference_answer": "The seam is the set of interfaces and glue code where the bought platform meets the equipment module Pulse builds. Pulse owns and maintains it, and because the vendor changes the platform on its own schedule, each change can force Pulse to adjust and retest the glue.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Defines the seam",
+     "points": 3,
+     "full_credit": "Defines the seam as the interfaces and glue code where the bought platform meets the module Pulse builds."
+    },
+    {
+     "name": "Pulse owns it",
+     "points": 3,
+     "full_credit": "Says Pulse owns and maintains the seam."
+    },
+    {
+     "name": "The vendor changes the platform",
+     "points": 2,
+     "full_credit": "Says the vendor changes the platform on its own schedule."
+    },
+    {
+     "name": "Adjust and retest",
+     "points": 2,
+     "full_credit": "Says each vendor change can force Pulse to adjust and retest the glue, which is ongoing work."
+    }
+   ],
+   "content_hash": "23b71a0a3884468df0e1b96a7a1aeff555746a45a5976aea0af63558dd46a3cd"
+  },
+  "week-08-quiz/w08-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-08-quiz",
+    "item": "w08-q10",
+    "variant": "w08-q10-v2"
+   },
+   "question": "Under the hybrid, Pulse's built reporting module reads the booking export of the bought platform. The vendor announces a new format for that export. In two or three sentences, say who has to respond, and what this shows about the hybrid strategy.",
+   "reference_answer": "Pulse has to respond, because it built and owns the reporting module on its side of the seam. The vendor sets the timing of the change, so Pulse must update and retest the integration. A hybrid is not free: the seam brings ongoing upkeep that depends on the vendor's schedule.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Pulse has to respond",
+     "points": 3,
+     "full_credit": "Says Pulse has to respond, because it built and owns the reporting module on its side of the seam."
+    },
+    {
+     "name": "Names the seam",
+     "points": 3,
+     "full_credit": "Names the seam or interface between the bought platform and the built module as the source of the work."
+    },
+    {
+     "name": "Vendor sets the timing",
+     "points": 2,
+     "full_credit": "Says the vendor decides when the change happens, outside Pulse's control."
+    },
+    {
+     "name": "Update and retest; hybrid is not free",
+     "points": 2,
+     "full_credit": "Says Pulse must update and retest, and that a hybrid brings ongoing upkeep."
+    }
+   ],
+   "content_hash": "8f19a8402c3aa37d470d6a778ac2ea80aca85ec7c05ba9d0f4d39bf4d7d0dfb6"
+  },
+  "week-08-quiz/w08-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-08-quiz",
+    "item": "w08-q10",
+    "variant": "w08-q10-v3"
+   },
+   "question": "A colleague says that buying the booking platform and building only equipment tracking is cheaper and simpler because the two parts never have to talk. The equipment module actually needs the platform's studio and staff directory. In two or three sentences, say what the colleague has missed and what Pulse should plan for.",
+   "reference_answer": "The colleague missed the seam: the equipment module depends on the platform's interfaces, so the parts do have to talk. Pulse must design, build and maintain that integration, check with vendors in the demonstration that the directory interface exists, and expect to adapt when the vendor changes it.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Identifies the missed seam",
+     "points": 3,
+     "full_credit": "Says the colleague missed the seam: the equipment module depends on the platform's interfaces, so the parts do have to talk."
+    },
+    {
+     "name": "Design, build and maintain",
+     "points": 3,
+     "full_credit": "Says Pulse must design, build and maintain the integration."
+    },
+    {
+     "name": "Check the vendor offers it",
+     "points": 2,
+     "full_credit": "Says to check with vendors, for example in the demonstration, that the needed directory interface exists."
+    },
+    {
+     "name": "Expect to adapt",
+     "points": 2,
+     "full_credit": "Says Pulse should expect to adapt and retest when the vendor changes the interface."
+    }
+   ],
+   "content_hash": "1b1b9f271823fe327c892cd9541e1671b8ffa2986648da50b1cd449975a5a701"
+  },
+  "week-10-quiz/w10-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-10-quiz",
+    "item": "w10-q10",
+    "variant": "w10-q10-v1"
+   },
+   "question": "While writing the specification for Booking.checkIn, a team finds that the use case says the class must not have started, but the Booking state machine allows check-in until the class ends. In two or three sentences, say what the specification should do and why.",
+   "reference_answer": "The specification should follow the canonical state machine, allowing check-in until the class ends. It should log the conflict as a change request to the use case and a question for the front-desk stakeholders, instead of quietly picking the reading it prefers.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Follows the canonical state machine",
+     "points": 3,
+     "full_credit": "Says the specification should follow the state machine and allow check-in until the class ends."
+    },
+    {
+     "name": "Logs a change request or question",
+     "points": 3,
+     "full_credit": "Says to log a change request to the use case and a question for the stakeholders."
+    },
+    {
+     "name": "Names the conflict",
+     "points": 2,
+     "full_credit": "Names the inconsistency between the use case and the state machine."
+    },
+    {
+     "name": "Does not quietly pick a side",
+     "points": 2,
+     "full_credit": "Says the use case should be updated or revisited instead of silently choosing the preferred reading."
+    }
+   ],
+   "content_hash": "9e1bb63fc1d3c9a84859185b402c330d843289576f10b71490586dc3d340a3c4"
+  },
+  "week-10-quiz/w10-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-10-quiz",
+    "item": "w10-q10",
+    "variant": "w10-q10-v2"
+   },
+   "question": "The use case for cancelling checks the class start time for every cancel, but the Booking state machine applies that guard only to Confirmed bookings. In two or three sentences, say what the cancel specification should do and why.",
+   "reference_answer": "The specification should follow the state machine, so a Waitlisted booking may be cancelled after the class starts. That is harmless because it holds no seat. The difference from the use case is logged for the sponsor.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Follows the state machine",
+     "points": 3,
+     "full_credit": "Says the specification should follow the state machine."
+    },
+    {
+     "name": "Waitlisted bookings may be cancelled",
+     "points": 3,
+     "full_credit": "Says a Waitlisted booking may be cancelled after the class starts."
+    },
+    {
+     "name": "It holds no seat",
+     "points": 2,
+     "full_credit": "Says that is harmless because a Waitlisted booking holds no seat."
+    },
+    {
+     "name": "Logs the difference",
+     "points": 2,
+     "full_credit": "Says the difference from the use case is logged for the sponsor."
+    }
+   ],
+   "content_hash": "7b845d9130f5e0e88530082fda4c377fe482518f5bc676ffd6fe3c9fff40906f"
+  },
+  "week-10-quiz/w10-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-10-quiz",
+    "item": "w10-q10",
+    "variant": "w10-q10-v3"
+   },
+   "question": "A draft specification lists a message notifyConfirmed() in its message-passing part, but that message does not appear on the sequence diagram. In two or three sentences, say what the team should do and why.",
+   "reference_answer": "Either the specification is wrong or the sequence diagram is missing a message. The team should decide which, correct that model so the two agree, and note the finding. A specification should never contain content that cannot be found in a model.",
+   "max_points": 10,
+   "full_credit_at": 7.5,
+   "criteria": [
+    {
+     "name": "Notices the missing message",
+     "points": 3,
+     "full_credit": "Notices that the message is not on the sequence diagram."
+    },
+    {
+     "name": "Either model may be wrong",
+     "points": 3,
+     "full_credit": "Says either the specification is wrong or the sequence diagram is missing a message."
+    },
+    {
+     "name": "Corrects one so they agree",
+     "points": 2,
+     "full_credit": "Says the team should decide which and correct that model so the two agree."
+    },
+    {
+     "name": "Notes the finding",
+     "points": 2,
+     "full_credit": "Says the finding should be noted or logged."
+    }
+   ],
+   "content_hash": "bc41743b9d2999a8d4386aa8ea0ef65133021bd4d67cda669fe9813e8d86af26"
+  },
+  "week-11-quiz/w11-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-11-quiz",
+    "item": "w11-q10",
+    "variant": "w11-q10-v1"
+   },
+   "question": "Cancelling a Pulse booking and promoting the next waitlisted member are two UPDATE statements, each in its own data access method. In two or three sentences, say who should own the transaction boundary and what it protects against.",
+   "reference_answer": "The service that knows the use case should own the boundary and wrap both updates in one transaction. If the server stops between them, the rollback undoes the first change, so no seat is left empty with a waiting member unaware.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "The service owns the boundary",
+     "points": 4,
+     "full_credit": "Says the service that knows the use case should own the transaction boundary."
+    },
+    {
+     "name": "Both updates in one transaction",
+     "points": 3,
+     "full_credit": "Says both updates belong in one transaction."
+    },
+    {
+     "name": "Protects against a failure between them",
+     "points": 3,
+     "full_credit": "Says that if the server stops between them, the rollback undoes the first change."
+    }
+   ],
+   "content_hash": "6f500264c17cc439a30399c702e48f028615d2f09ce7884f67cec9c2bc5fcc2e"
+  },
+  "week-11-quiz/w11-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-11-quiz",
+    "item": "w11-q10",
+    "variant": "w11-q10-v2"
+   },
+   "question": "Booking the last seat in a Pulse class means counting the confirmed bookings and then inserting a new booking. In two or three sentences, say where the transaction boundary belongs and what goes wrong without it.",
+   "reference_answer": "The service that runs the booking use case should put the count and the insert in one transaction. Without it, two members can both read one seat left and both be confirmed, overfilling the class.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "The service owns the boundary",
+     "points": 4,
+     "full_credit": "Says the service that runs the booking use case owns the transaction boundary."
+    },
+    {
+     "name": "Count and insert together",
+     "points": 3,
+     "full_credit": "Says the count and the insert belong in one transaction."
+    },
+    {
+     "name": "Two members take the last seat",
+     "points": 3,
+     "full_credit": "Says that without it two members can both see one seat left and both be confirmed, overfilling the class."
+    }
+   ],
+   "content_hash": "b5342652ca4a7606787522aa29c464eb722481ab00a8d3e527e5fe01be86ecc1"
+  },
+  "week-11-quiz/w11-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-11-quiz",
+    "item": "w11-q10",
+    "variant": "w11-q10-v3"
+   },
+   "question": "Under the class-table mapping, adding a new Pulse instructor means inserting a row into staff_members and a row into instructors. In two or three sentences, say how the two inserts should be handled and what a failure of the second must not leave behind.",
+   "reference_answer": "Both inserts should run inside one transaction that commits only if both succeed. If the second insert fails, the first is rolled back, so there is no staff_members row with no matching instructor details.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Both inserts together",
+     "points": 4,
+     "full_credit": "Says both inserts run inside one transaction that commits only if both succeed."
+    },
+    {
+     "name": "Roll back on failure",
+     "points": 3,
+     "full_credit": "Says that if the second insert fails the first is rolled back."
+    },
+    {
+     "name": "No orphaned row",
+     "points": 3,
+     "full_credit": "Says there must be no staff_members row left without its instructor details, and that one service method handles both."
+    }
+   ],
+   "content_hash": "9a486ee33359ca9eed60efbaa5643820d4db930efd7156f854fc136140cab165"
+  },
+  "week-12-quiz/w12-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-12-quiz",
+    "item": "w12-q10",
+    "variant": "w12-q10-v1"
+   },
+   "question": "A teammate's Book a class wireframe shows only the default browsing state, where every card has a live Book button. In two or three sentences, say which state is missing and how the card should change, and why.",
+   "reference_answer": "The full-class state is missing, and it comes from the Join Waitlist extension in the use case. On a full class the card should show Join waitlist instead of Book, so the member cannot tap an action that will fail.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Ties the state to the use case",
+     "points": 4,
+     "full_credit": "Says the missing state comes from an alternate flow or extension in the use case (Join Waitlist)."
+    },
+    {
+     "name": "Names the full-class state",
+     "points": 3,
+     "full_credit": "Names the full-class state as the one that is missing."
+    },
+    {
+     "name": "Replaces Book with Join waitlist",
+     "points": 3,
+     "full_credit": "Says the card should show Join waitlist instead of Book, so the member cannot tap an action that will fail."
+    }
+   ],
+   "content_hash": "47276eae46a0f1b67a19e3a4cd71b6ccabbe2c66312f3100f4e85b9e8c2bd59d"
+  },
+  "week-12-quiz/w12-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-12-quiz",
+    "item": "w12-q10",
+    "variant": "w12-q10-v2"
+   },
+   "question": "A teammate's front-desk console wireframe shows only the roster with a Confirmed member and a live Check in button. In two or three sentences, say what state is missing for a member with no booking today and how the row action should change.",
+   "reference_answer": "The no-booking-today state from alternate flow 2a is missing. The row should offer a walk-in booking instead of a Check in button that is certain to fail.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Ties the state to the use case",
+     "points": 4,
+     "full_credit": "Says the missing state comes from alternate flow 2a of the use case."
+    },
+    {
+     "name": "Names the no-booking state",
+     "points": 3,
+     "full_credit": "Names the no-booking-today state as the one that is missing."
+    },
+    {
+     "name": "Offers a walk-in booking",
+     "points": 3,
+     "full_credit": "Says the row should offer a walk-in booking instead of a Check in button that is certain to fail."
+    }
+   ],
+   "content_hash": "8e4598791aa47fdbf292df0a84f0e4bf43ccf5bb49eb674678cd61d5b73839e3"
+  },
+  "week-12-quiz/w12-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-12-quiz",
+    "item": "w12-q10",
+    "variant": "w12-q10-v3"
+   },
+   "question": "A teammate's Book a class wireframe shows no drawing for a Basic member looking at a class limited to Premium plans. In two or three sentences, say what the card should show instead of a live Book button and why.",
+   "reference_answer": "The not-allowed-on-this-plan state is missing. The card should replace Book with a plain reason such as Premium plans only, so the member never taps something that will fail and no booking is created.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Ties the state to the use case",
+     "points": 4,
+     "full_credit": "Says the missing state comes from an alternate flow or extension in the use case."
+    },
+    {
+     "name": "Names the plan-restricted state",
+     "points": 3,
+     "full_credit": "Names the not-allowed-on-this-plan state as the one that is missing."
+    },
+    {
+     "name": "Replaces Book with a plain reason",
+     "points": 3,
+     "full_credit": "Says the card should replace Book with a plain reason such as Premium plans only, so no failing action is offered."
+    }
+   ],
+   "content_hash": "332fe471663d87b1fe5acf5d4a28975a3f4a10c47819fc75226622a8e68a3051"
+  },
+  "week-13-quiz/w13-q10-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-13-quiz",
+    "item": "w13-q10",
+    "variant": "w13-q10-v1"
+   },
+   "question": "Pulse runs two application instances behind a managed, redundant load balancer, but only one database server. A manager calls the design highly available. In two or three sentences, say whether you agree and why.",
+   "reference_answer": "I disagree. The single database server is a single point of failure: if it goes down, booking stops even though both application instances are healthy. Replicating one tier does not help unless every tier in the chain is replicated, for example with a standby database.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the single database server",
+     "points": 4,
+     "full_credit": "Disagrees and names the single database server (the data tier) as the weakness."
+    },
+    {
+     "name": "Single point of failure",
+     "points": 3,
+     "full_credit": "Says that if it goes down booking stops even though the application instances are healthy."
+    },
+    {
+     "name": "Replicate every tier",
+     "points": 3,
+     "full_credit": "Says replicating one tier does not help unless every tier is replicated, for example with a standby database."
+    }
+   ],
+   "content_hash": "d5a597eff8d0d9bb9e64f258fe9adbe4e64803286ca20affae090ddd44b50b1c"
+  },
+  "week-13-quiz/w13-q10-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-13-quiz",
+    "item": "w13-q10",
+    "variant": "w13-q10-v2"
+   },
+   "question": "Pulse runs two application instances and a standby database, but only one load balancer in front of the instances. In two or three sentences, explain what weakness a reviewer should flag and how to address it.",
+   "reference_answer": "The single load balancer is a single point of failure: if it fails, nobody can reach either application instance, so the pair is wasted. Use a redundant or managed balancing service, or record the risk with the hosting partner.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the single load balancer",
+     "points": 4,
+     "full_credit": "Names the single load balancer in front of the instances as the weakness."
+    },
+    {
+     "name": "Single point of failure",
+     "points": 3,
+     "full_credit": "Says that if it fails nobody can reach either application instance."
+    },
+    {
+     "name": "Make it redundant",
+     "points": 3,
+     "full_credit": "Recommends a redundant or managed balancing service, or recording the risk with the hosting partner."
+    }
+   ],
+   "content_hash": "891ee9487c657f1d10f15a7b3f2eaf3d6fa8786fd1289cab43e99a04bb8b5530"
+  },
+  "week-13-quiz/w13-q10-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-13-quiz",
+    "item": "w13-q10",
+    "variant": "w13-q10-v3"
+   },
+   "question": "A manager says that because PBMS is hosted by a cloud provider it will always be available, even though it runs on one virtual machine. In two or three sentences, respond.",
+   "reference_answer": "A cloud provider offers building blocks, not the quality. One virtual machine is still a single point of failure, so if it fails the service stops. Pulse has to choose to run a second instance or a standby, and show it in the diagram and the log.",
+   "max_points": 10,
+   "full_credit_at": 10.0,
+   "criteria": [
+    {
+     "name": "Names the single virtual machine",
+     "points": 4,
+     "full_credit": "Says one virtual machine is still a single point of failure."
+    },
+    {
+     "name": "Provider gives building blocks",
+     "points": 3,
+     "full_credit": "Says a cloud provider offers building blocks and not availability by itself, so the service stops if the machine fails."
+    },
+    {
+     "name": "Run a second instance or standby",
+     "points": 3,
+     "full_credit": "Says Pulse must choose to run a second instance or a standby, and show it in the diagram or log."
+    }
+   ],
+   "content_hash": "521d4b94afedf6852f1ee5e6f543a02b0717c34ac422484cba5816e140287b5b"
+  },
+  "week-14-quiz/w14-q05-v1": {
+   "status": "draft",
+   "source": {
+    "bank": "week-14-quiz",
+    "item": "w14-q05",
+    "variant": "w14-q05-v1"
+   },
+   "question": "After the first cycle, a Pulse project manager says 'all 120 tests passed, so the booking service has no bugs'. In two or three sentences, explain why that conclusion is not supported and what testing is actually for.",
+   "reference_answer": "A finite set of tests cannot prove that a system with a huge number of possible inputs is flawless; a passing run only shows that the chosen cases did not find a difference. Testing exists to expose gaps between how the system behaves and how it should behave, so testers should look for the cases that break it.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Tests are finite",
+     "points": 4,
+     "full_credit": "Says a finite set of tests cannot cover every possible input."
+    },
+    {
+     "name": "A pass only shows the chosen cases",
+     "points": 3,
+     "full_credit": "Says a passing run only shows that the chosen cases found no difference or defect."
+    },
+    {
+     "name": "Testing exposes gaps",
+     "points": 3,
+     "full_credit": "Says testing exists to expose gaps between actual and expected behavior, by looking for the cases that break the system."
+    }
+   ],
+   "content_hash": "26b9c10783c8ac9ae1c782496b984e552588fd611714e2535d4fdda4c55d8325"
+  },
+  "week-14-quiz/w14-q05-v2": {
+   "status": "draft",
+   "source": {
+    "bank": "week-14-quiz",
+    "item": "w14-q05",
+    "variant": "w14-q05-v2"
+   },
+   "question": "A Pulse sponsor asks the analyst to guarantee that the system has no defects once the test plan is complete. In two or three sentences, explain why the analyst cannot give that guarantee and how testers should think instead.",
+   "reference_answer": "No finite set of tests can cover the near-infinite space of inputs, so a complete plan still only shows that the chosen cases found no difference. Testers should hunt for the case that breaks the system and expose gaps between actual and expected behavior.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Tests are finite",
+     "points": 4,
+     "full_credit": "Says a finite set of tests cannot cover every possible input."
+    },
+    {
+     "name": "A pass only shows the chosen cases",
+     "points": 3,
+     "full_credit": "Says a passing run only shows that the chosen cases found no difference or defect."
+    },
+    {
+     "name": "Testing exposes gaps",
+     "points": 3,
+     "full_credit": "Says testing exists to expose gaps between actual and expected behavior, by looking for the cases that break the system."
+    }
+   ],
+   "content_hash": "2d7af8fe937570e3e67de02c87e410ee474aae4283b47a19bd44ee31c541b98d"
+  },
+  "week-14-quiz/w14-q05-v3": {
+   "status": "draft",
+   "source": {
+    "bank": "week-14-quiz",
+    "item": "w14-q05",
+    "variant": "w14-q05-v3"
+   },
+   "question": "A teammate writes a Pulse test suite that contains only valid inputs and legal state changes, and it passes 100 percent. In two or three sentences, say what the pass rate does and does not show, and what kind of cases the suite is missing.",
+   "reference_answer": "A 100 percent pass rate only shows that these chosen cases found no difference; it does not show the system is correct. The suite is missing negative cases, such as invalid inputs and illegal state changes, which are the cases most likely to expose gaps.",
+   "max_points": 10,
+   "full_credit_at": 6.5,
+   "criteria": [
+    {
+     "name": "Negative cases are missing",
+     "points": 4,
+     "full_credit": "Says the suite is missing negative cases, such as invalid inputs and illegal state changes."
+    },
+    {
+     "name": "A pass only shows the chosen cases",
+     "points": 3,
+     "full_credit": "Says a 100 percent pass rate only shows that these chosen cases found no difference, not that the system is correct."
+    },
+    {
+     "name": "Testing exposes gaps",
+     "points": 3,
+     "full_credit": "Says the missing cases are the ones most likely to expose gaps between actual and expected behavior."
+    }
+   ],
+   "content_hash": "eb2eb7a5378a772fca2b33952360290734c8b6c53b80e9413383a5b03e0d6b4c"
+  }
+ }
+}

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02 — Class Diagram Checker</title>
+<meta name="description" content="Lab 02 — Class Diagram Checker for IST 420 Systems Analysis and Design: instructions, starter code, rubric, and solution.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 02 — Class Diagram Checker</span></p><h1>Lab 02 — Class Diagram Checker</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 7 · <strong>Tied to:</strong> Week 6 Lectures A and B (Structural Modeling)</p>
+<h2>Background</h2>
+<p>A class diagram has rules a drawing tool won't enforce for you: multiplicity tokens must be well-formed, generalization can't form a cycle, and (this course's modeling convention) an aggregation/composition's "whole" side should be at most one — a many-to-many "whole" is a sign the relationship was drawn backwards or misclassified, the same kind of defect you practice spotting by hand in Week 6 Lecture B. In this lab you build that checker, and you run it against a shrunk version of your own Assignment 4 class model.</p>
+<h2>Data model</h2>
+<pre><code class="language-python">{
+    &quot;classes&quot;: [
+        {&quot;name&quot;: &quot;Member&quot;, &quot;attributes&quot;: [&quot;memberId&quot;, &quot;name&quot;, &quot;email&quot;], &quot;operations&quot;: [&quot;bookClass()&quot;]},
+        {&quot;name&quot;: &quot;Booking&quot;, &quot;attributes&quot;: [&quot;bookingId&quot;, &quot;status&quot;], &quot;operations&quot;: []},
+        {&quot;name&quot;: &quot;StaffMember&quot;, &quot;attributes&quot;: [&quot;staffId&quot;, &quot;name&quot;], &quot;operations&quot;: []},
+        {&quot;name&quot;: &quot;Instructor&quot;, &quot;attributes&quot;: [&quot;certifications&quot;], &quot;operations&quot;: []},
+    ],
+    &quot;generalizations&quot;: [
+        {&quot;child&quot;: &quot;Instructor&quot;, &quot;parent&quot;: &quot;StaffMember&quot;},
+    ],
+    &quot;associations&quot;: [
+        {&quot;kind&quot;: &quot;association&quot;, &quot;a&quot;: &quot;Member&quot;, &quot;a_mult&quot;: &quot;1&quot;, &quot;b&quot;: &quot;Booking&quot;, &quot;b_mult&quot;: &quot;0..*&quot;},
+    ],
+    &quot;aggregations&quot;: [
+        {&quot;kind&quot;: &quot;aggregation&quot;, &quot;whole&quot;: &quot;Studio&quot;, &quot;whole_mult&quot;: &quot;1&quot;, &quot;part&quot;: &quot;Equipment&quot;, &quot;part_mult&quot;: &quot;0..*&quot;},
+    ],
+}
+</code></pre>
+<ul>
+<li><code>kind</code> on an aggregation entry is <code>"aggregation"</code> or <code>"composition"</code>.</li>
+<li>Valid multiplicity tokens: <code>"0"</code>, <code>"1"</code>, <code>"0..1"</code>, <code>"1..*"</code>, <code>"0..*"</code>, <code>"*"</code>, or <code>"n..m"</code> for non-negative integers n ≤ m.</li>
+</ul>
+<h2>What to implement</h2>
+<p>Edit <code>starter/class_diagram.py</code>. Implement every function per its docstring:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index(model)</code></td>
+<td>Validates structure; raises <code>ClassDiagramError</code> on a duplicate class name, a generalization/association/aggregation referencing an unknown class, or a generalization where <code>child == parent</code>.</td>
+</tr>
+<tr>
+<td><code>direct_parent(index, name)</code></td>
+<td>The class's direct generalization parent, or <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>ancestors(index, name)</code></td>
+<td>All transitive parents, nearest first.</td>
+</tr>
+<tr>
+<td><code>has_generalization_cycle(index)</code></td>
+<td><code>True</code> if the generalization graph has a cycle.</td>
+</tr>
+<tr>
+<td><code>is_valid_multiplicity(token)</code></td>
+<td><code>True</code> for a well-formed multiplicity token (see above).</td>
+</tr>
+<tr>
+<td><code>multiplicity_violations(index)</code></td>
+<td><code>[{"relationship", "end", "token"}, ...]</code> for every malformed token across associations and aggregations.</td>
+</tr>
+<tr>
+<td><code>aggregation_whole_violations(index)</code></td>
+<td><code>[{"whole", "part", "whole_mult"}, ...]</code> for every aggregation/composition whose <code>whole_mult</code> is <code>"0..*"</code> or <code>"*"</code> (a many-valued whole — this course's red flag for a backwards or misclassified relationship).</td>
+</tr>
+<tr>
+<td><code>validate(model)</code></td>
+<td>Orchestrator; never raises; returns a report dict.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-02/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/class_diagram.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): run the checker against a shrunk version (5–6 classes) of your own Assignment 4 class model; report what it found (even if "nothing," say what you checked), and explain in your own words why a many-valued aggregation "whole" is usually a modeling mistake, not a valid design. AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>class_diagram.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/class_diagram.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 02 — Class Diagram Checker.
+
+Model shape:
+    {"classes": [{"name","attributes","operations"}, ...],
+     "generalizations": [{"child","parent"}, ...],
+     "associations": [{"kind":"association","a","a_mult","b","b_mult"}, ...],
+     "aggregations": [{"kind":"aggregation"|"composition",
+                        "whole","whole_mult","part","part_mult"}, ...]}
+
+Valid multiplicity tokens: "0", "1", "0..1", "1..*", "0..*", "*", or "n..m"
+for non-negative integers n &lt;= m.
+
+Implement every function below. Run:  pytest labs/lab-02/tests -v
+"""
+from __future__ import annotations
+import re
+
+_MULT_RANGE = re.compile(r"^(\d+)\.\.(\d+)$")
+_MULT_STAR_UPPER = re.compile(r"^(\d+)\.\.\*$")
+
+
+class ClassDiagramError(ValueError):
+    """Raised when a class diagram cannot be built (structural problem)."""
+
+
+def build_index(model: dict) -&gt; dict:
+    """Return {"classes": {name: {...}}, "generalizations": [...],
+    "associations": [...], "aggregations": [...]}.
+
+    Raise ClassDiagramError on:
+      - a duplicate class name
+      - a generalization/association/aggregation referencing an unknown class name
+      - a generalization where child == parent
+    """
+    raise NotImplementedError
+
+
+def direct_parent(index: dict, name: str) -&gt; str | None:
+    """The class's direct generalization parent, or None if it has none."""
+    raise NotImplementedError
+
+
+def ancestors(index: dict, name: str) -&gt; list:
+    """All transitive generalization parents of name, nearest first.
+    Empty list if name has no parent. Does not raise on a cycle (see
+    has_generalization_cycle for that check) — cap at len(index["classes"])
+    steps to avoid an infinite loop if called on a cyclic model.
+    """
+    raise NotImplementedError
+
+
+def has_generalization_cycle(index: dict) -&gt; bool:
+    """True if the generalization graph (child -&gt; parent edges) has a cycle."""
+    raise NotImplementedError
+
+
+def is_valid_multiplicity(token: str) -&gt; bool:
+    """True for a well-formed multiplicity token: "0", "1", "0..1", "1..*",
+    "0..*", "*", or "n..m" where n and m are non-negative integers and n &lt;= m.
+    """
+    raise NotImplementedError
+
+
+def multiplicity_violations(index: dict) -&gt; list:
+    """Scan every association and aggregation/composition end. Return
+    [{"relationship": str, "end": str, "token": str}, ...] for every malformed
+    token, sorted by relationship description then end. "relationship" should
+    describe the pair, e.g. "Member--Booking" or "Studio&lt;&gt;Equipment"; "end" is
+    "a"/"b" for associations or "whole"/"part" for aggregations.
+    """
+    raise NotImplementedError
+
+
+def aggregation_whole_violations(index: dict) -&gt; list:
+    """Return [{"whole": str, "part": str, "whole_mult": str}, ...] for every
+    aggregation/composition entry whose whole_mult is "0..*" or "*" (a
+    many-valued whole), sorted by whole then part.
+    """
+    raise NotImplementedError
+
+
+def validate(model: dict) -&gt; dict:
+    """Never raise. Return:
+        {"ok": bool, "errors": [str], "multiplicity_violations": [...],
+         "aggregation_whole_violations": [...], "has_generalization_cycle": bool or None}
+    If build_index raises ClassDiagramError, return ok=False, errors=[message],
+    both violation lists=[], has_generalization_cycle=None.
+    Otherwise ok is True iff there are no violations of either kind and no cycle.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 28). The 28 collected tests (parametrized cases each count individually), grouped:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index</code> structure</td>
+<td style="text-align: right;">1</td>
+<td>classes indexed correctly</td>
+</tr>
+<tr>
+<td><code>build_index</code> errors</td>
+<td style="text-align: right;">4</td>
+<td>duplicate class, unknown refs (generalization/association/aggregation), self-generalization</td>
+</tr>
+<tr>
+<td>generalization helpers</td>
+<td style="text-align: right;">3</td>
+<td><code>direct_parent</code>/<code>ancestors</code>; cycle detection on clean and cyclic models</td>
+</tr>
+<tr>
+<td>multiplicity validity</td>
+<td style="text-align: right;">13</td>
+<td>parametrized valid (7) and invalid (6) token checks</td>
+</tr>
+<tr>
+<td>multiplicity violations</td>
+<td style="text-align: right;">2</td>
+<td>detects a bad token; empty on a valid model</td>
+</tr>
+<tr>
+<td>aggregation whole check</td>
+<td style="text-align: right;">2</td>
+<td>flags a many-valued whole; empty on a valid model</td>
+</tr>
+<tr>
+<td><code>validate</code> orchestrator</td>
+<td style="text-align: right;">2</td>
+<td>clean model reports <code>ok: True</code>; structural error soft-fails</td>
+</tr>
+</tbody>
+</table></div>
+<p>Partial credit is automatic (per-test). A submission that only implements <code>build_index</code> and the generalization helpers still earns a meaningful share of autograder points.</p>
+<h2>Code quality — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiplicity-token parsing lives in one function, reused by <code>multiplicity_violations</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Errors raised as <code>ClassDiagramError</code> with a message naming the offending class</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Write-up — 15 points</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs the checker against a shrunk (5–6 class) version of their own Assignment 4 model and reports the result honestly</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Explains in their own words why a many-valued aggregation "whole" is usually a mistake, connecting it to the diamond-placement mistake covered in Week 6 Lecture B</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Common deductions</h2>
+<ul>
+<li><code>ancestors</code> that infinite-loops on a cyclic model instead of capping steps → autograder test may pass by luck but code-quality deduction if reviewed; the starter docstring explicitly asks for a step cap.</li>
+<li>Treating <code>"*"</code> alone as invalid (forgetting it's shorthand for <code>"0..*"</code>) → autograder test fails (already counted).</li>
+<li>Duplicating the multiplicity-regex logic inline in both <code>multiplicity_violations</code> and elsewhere → −5 code quality.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-02/tests -v</code> runs the reference solution (28/28).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>class_diagram.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/class_diagram.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 02 — Class Diagram Checker (reference solution)."""
+from __future__ import annotations
+import re
+
+_MULT_RANGE = re.compile(r"^(\d+)\.\.(\d+)$")
+_MULT_STAR_UPPER = re.compile(r"^(\d+)\.\.\*$")
+
+
+class ClassDiagramError(ValueError):
+    """Raised when a class diagram cannot be built (structural problem)."""
+
+
+def build_index(model: dict) -&gt; dict:
+    classes: dict[str, dict] = {}
+    for c in model.get("classes", []):
+        name = c["name"]
+        if name in classes:
+            raise ClassDiagramError(f"duplicate class name: {name!r}")
+        classes[name] = c
+
+    generalizations = list(model.get("generalizations", []))
+    for g in generalizations:
+        if g["child"] == g["parent"]:
+            raise ClassDiagramError(f"class cannot generalize itself: {g['child']!r}")
+        if g["child"] not in classes:
+            raise ClassDiagramError(f"generalization references unknown class {g['child']!r}")
+        if g["parent"] not in classes:
+            raise ClassDiagramError(f"generalization references unknown class {g['parent']!r}")
+
+    associations = list(model.get("associations", []))
+    for a in associations:
+        if a["a"] not in classes:
+            raise ClassDiagramError(f"association references unknown class {a['a']!r}")
+        if a["b"] not in classes:
+            raise ClassDiagramError(f"association references unknown class {a['b']!r}")
+
+    aggregations = list(model.get("aggregations", []))
+    for agg in aggregations:
+        if agg["whole"] not in classes:
+            raise ClassDiagramError(f"aggregation references unknown class {agg['whole']!r}")
+        if agg["part"] not in classes:
+            raise ClassDiagramError(f"aggregation references unknown class {agg['part']!r}")
+
+    return {
+        "classes": classes,
+        "generalizations": generalizations,
+        "associations": associations,
+        "aggregations": aggregations,
+    }
+
+
+def direct_parent(index: dict, name: str) -&gt; str | None:
+    for g in index["generalizations"]:
+        if g["child"] == name:
+            return g["parent"]
+    return None
+
+
+def ancestors(index: dict, name: str) -&gt; list:
+    out = []
+    current = direct_parent(index, name)
+    seen = set()
+    steps = 0
+    limit = len(index["classes"])
+    while current is not None and steps &lt;= limit:
+        if current in seen:
+            break
+        out.append(current)
+        seen.add(current)
+        current = direct_parent(index, current)
+        steps += 1
+    return out
+
+
+def has_generalization_cycle(index: dict) -&gt; bool:
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = {name: WHITE for name in index["classes"]}
+
+    def visit(node: str) -&gt; bool:
+        color[node] = GRAY
+        parent = direct_parent(index, node)
+        if parent is not None:
+            if color[parent] == GRAY:
+                return True
+            if color[parent] == WHITE and visit(parent):
+                return True
+        color[node] = BLACK
+        return False
+
+    return any(color[name] == WHITE and visit(name) for name in index["classes"])
+
+
+def is_valid_multiplicity(token: str) -&gt; bool:
+    if token in {"0", "1", "0..1", "1..*", "0..*", "*"}:
+        return True
+    m = _MULT_RANGE.match(token)
+    if m:
+        lo, hi = int(m.group(1)), int(m.group(2))
+        return lo &lt;= hi
+    m = _MULT_STAR_UPPER.match(token)
+    if m:
+        return True
+    return False
+
+
+def multiplicity_violations(index: dict) -&gt; list:
+    out = []
+    for a in index["associations"]:
+        label = f"{a['a']}--{a['b']}"
+        if not is_valid_multiplicity(a["a_mult"]):
+            out.append({"relationship": label, "end": "a", "token": a["a_mult"]})
+        if not is_valid_multiplicity(a["b_mult"]):
+            out.append({"relationship": label, "end": "b", "token": a["b_mult"]})
+    for agg in index["aggregations"]:
+        label = f"{agg['whole']}&lt;&gt;{agg['part']}"
+        if not is_valid_multiplicity(agg["whole_mult"]):
+            out.append({"relationship": label, "end": "whole", "token": agg["whole_mult"]})
+        if not is_valid_multiplicity(agg["part_mult"]):
+            out.append({"relationship": label, "end": "part", "token": agg["part_mult"]})
+    out.sort(key=lambda v: (v["relationship"], v["end"]))
+    return out
+
+
+def aggregation_whole_violations(index: dict) -&gt; list:
+    out = [
+        {"whole": agg["whole"], "part": agg["part"], "whole_mult": agg["whole_mult"]}
+        for agg in index["aggregations"]
+        if agg["whole_mult"] in {"0..*", "*"}
+    ]
+    out.sort(key=lambda v: (v["whole"], v["part"]))
+    return out
+
+
+def validate(model: dict) -&gt; dict:
+    try:
+        index = build_index(model)
+    except ClassDiagramError as exc:
+        return {
+            "ok": False,
+            "errors": [str(exc)],
+            "multiplicity_violations": [],
+            "aggregation_whole_violations": [],
+            "has_generalization_cycle": None,
+        }
+
+    mult_violations = multiplicity_violations(index)
+    agg_violations = aggregation_whole_violations(index)
+    cycle = has_generalization_cycle(index)
+    return {
+        "ok": not mult_violations and not agg_violations and not cycle,
+        "errors": [],
+        "multiplicity_violations": mult_violations,
+        "aggregation_whole_violations": agg_violations,
+        "has_generalization_cycle": cycle,
+    }
+</code></pre></div></div></details><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "lab-02", "title": "Lab 02 \u2014 Class Diagram Checker"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../quizzes/week-06-quiz.html" rel="next">Next: Quiz<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

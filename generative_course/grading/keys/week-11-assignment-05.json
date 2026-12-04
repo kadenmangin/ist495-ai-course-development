@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-05",
+ "title": "Architecture & Data Design",
+ "week": 11,
+ "due": 14,
+ "points": 100,
+ "source": "course/assignments/assignment-05.md",
+ "solution_file": "course/assignments/assignment-05-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: Coupling & Cohesion Analysis",
+   "prompt": "## Part A — Coupling & Cohesion Analysis (30 points)\n\nYou are given this module dependency table:\n\n| Module | Depends on (Ce) | Depended on by (Ca) |\n|---|---:|---:|\n| BookingController | 2 | 0 |\n| BookingService | 3 | 2 |\n| MemberRepository | 1 | 4 |\n| NotificationService | 0 | 2 |\n| ReportingService | 2 | 1 |\n\n**A1 (12).** Compute **instability (I = Ce/(Ca+Ce))** for all five modules.\n**A2 (8).** Identify the module whose instability looks \"wrong\" for its apparent architectural role, and explain why in 1–2 sentences.\n**A3 (10).** Pick **one class** from your Assignment 4 class diagram with ≥3 operations. List which attributes each operation would plausibly touch, and compute a simple cohesion read: are the operations tightly related (share attributes) or not? State whether the class should be split, and why.",
+   "points": 30,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 Instability calc",
+     "points": 12,
+     "penalty": false,
+     "full_credit": "All 5 correct",
+     "levels": {
+      "exemplary": "All 5 correct",
+      "proficient": "4 correct",
+      "developing": "2–3 correct",
+      "beginning": "≤1 correct"
+     }
+    },
+    {
+     "id": "A2",
+     "name": "A2 Diagnostic read",
+     "points": 8,
+     "penalty": false,
+     "full_credit": "Correct module + sound architectural reasoning",
+     "levels": {
+      "exemplary": "Correct module + sound architectural reasoning",
+      "proficient": "Correct module, thin reasoning",
+      "developing": "Wrong module, reasoning partly sound",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "A3",
+     "name": "A3 Cohesion read",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Real attribute-sharing analysis + a defensible split/no-split call",
+     "levels": {
+      "exemplary": "Real attribute-sharing analysis + a defensible split/no-split call",
+      "proficient": "Analysis present, call thin",
+      "developing": "Superficial",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Patterns & Physical Architecture",
+   "prompt": "## Part B — Patterns & Physical Architecture (30 points)\n\n**B1 (15).** Select **two** of the four patterns (Factory, Observer, Strategy, Layered Architecture) and apply each to a specific PBMS scenario **not already used as the lecture's example** — describe the scenario and why the pattern fits.\n**B2 (15).** Recommend a physical architecture (tiers, cloud vs. on-premises, any IoT/edge consideration) and justify it against **at least 3 specific case-packet constraints** (the 8-month deadline, the $310K ceiling, weak studio Wi-Fi, the planned 5th studio).",
+   "points": 30,
+   "criteria": [
+    {
+     "id": "B1",
+     "name": "B1 Patterns applied",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "2 patterns, new scenarios, correct fit",
+     "levels": {
+      "exemplary": "2 patterns, new scenarios, correct fit",
+      "proficient": "1 strong + 1 weak",
+      "developing": "Both generic/copy lecture scenario",
+      "beginning": "0–1 correctly applied"
+     }
+    },
+    {
+     "id": "B2",
+     "name": "B2 Physical architecture",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "Recommendation tied to ≥3 specific constraints",
+     "levels": {
+      "exemplary": "Recommendation tied to ≥3 specific constraints",
+      "proficient": "2 constraints",
+      "developing": "1 constraint",
+      "beginning": "Generic, no constraint tie-in"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-c",
+   "title": "Part C: Data Layer Design",
+   "prompt": "## Part C — Data Layer Design (40 points)\n\n**C1 (25).** From your Assignment 4 class diagram, produce a relational schema: for **at least 6 tables**, list the table name, its primary key, and any foreign keys (naming which table/column each references).\n**C2 (10).** For **one** table, show it violating a specific normal form (1NF, 2NF, or 3NF) in a \"draft\" version, then show the fixed version.\n**C3 (5).** State whether your schema needs any many-to-many junction table, and if so, name it and its foreign keys (if none is needed, justify why not in one sentence).",
+   "points": 40,
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "C1 Schema",
+     "points": 25,
+     "penalty": false,
+     "full_credit": "≥6 tables, correct PK/FK, matches the class diagram",
+     "levels": {
+      "exemplary": "≥6 tables, correct PK/FK, matches the class diagram",
+      "proficient": "4–5 tables or minor FK errors",
+      "developing": "2–3 tables",
+      "beginning": "<2 or systematically wrong"
+     }
+    },
+    {
+     "id": "C2",
+     "name": "C2 Normalization",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "Correct violation identified + correctly fixed",
+     "levels": {
+      "exemplary": "Correct violation identified + correctly fixed",
+      "proficient": "Fixed but violation misidentified",
+      "developing": "Attempted, fix incomplete",
+      "beginning": "Not attempted"
+     }
+    },
+    {
+     "id": "C3",
+     "name": "C3 Junction table",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Correct determination + reasoning",
+     "levels": {
+      "exemplary": "Correct determination + reasoning",
+      "proficient": "Correct determination, thin reasoning",
+      "developing": "Incorrect determination",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Organized, clear, within length",
+     "levels": {
+      "exemplary": "Organized, clear, within length",
+      "proficient": "Minor issues",
+      "developing": "Hard to follow",
+      "beginning": "—"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 30,
+  "B": 30,
+  "C": 40
+ },
+ "id": "week-11-assignment-05"
+}

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 5</title>
+<meta name="description" content="Assignment 5 for IST 420 Systems Analysis and Design, with rubric and solution key.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Assignment 5</span></p><h1>Assignment 5 — Architecture &amp; Data Design</h1><p class="chip accent" style="display:inline-block;margin-bottom:1rem"><a href="case-pulse-fitness.html" style="text-decoration:none;color:inherit">📁 Pulse Fitness case packet</a></p><p><strong>IST 420: Systems Analysis and Design</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Points</strong></td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>~4.17% of course grade</td>
+</tr>
+<tr>
+<td><strong>Assigned</strong></td>
+<td>Week 11</td>
+</tr>
+<tr>
+<td><strong>Due</strong></td>
+<td>Start of Week 14, Lecture A (submit on Canvas)</td>
+</tr>
+<tr>
+<td><strong>Estimated effort</strong></td>
+<td>6–8 hours</td>
+</tr>
+<tr>
+<td><strong>Objectives assessed</strong></td>
+<td>CO‑8 (architecture), CO‑9 (data layer — light)</td>
+</tr>
+<tr>
+<td><strong>Reading</strong></td>
+<td>DWT Ch. 9–10; Week 8 Lecture A, Week 10 Lectures A and B, Week 11 Lectures A and B and Week 13 Lectures A and B; your Assignment 4 class diagram</td>
+</tr>
+<tr>
+<td><strong>Submission</strong></td>
+<td>One PDF.</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Open resources; calculator permitted. Generative AI permitted with an AI‑use note. Individual work.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Scenario</h2>
+<p>Design-strategy has been decided (Week 8 Lectures A and B). Now design the architecture and data layer for whichever pieces Pulse is building/configuring itself.</p>
+<hr />
+<h2>Part A — Coupling &amp; Cohesion Analysis (30 points)</h2>
+<p>You are given this module dependency table:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align: right;">Depends on (Ce)</th>
+<th style="text-align: right;">Depended on by (Ca)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BookingController</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>BookingService</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>MemberRepository</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>NotificationService</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ReportingService</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A1 (12).</strong> Compute <strong>instability (I = Ce/(Ca+Ce))</strong> for all five modules.
+<strong>A2 (8).</strong> Identify the module whose instability looks "wrong" for its apparent architectural role, and explain why in 1–2 sentences.
+<strong>A3 (10).</strong> Pick <strong>one class</strong> from your Assignment 4 class diagram with ≥3 operations. List which attributes each operation would plausibly touch, and compute a simple cohesion read: are the operations tightly related (share attributes) or not? State whether the class should be split, and why.</p>
+<h2>Part B — Patterns &amp; Physical Architecture (30 points)</h2>
+<p><strong>B1 (15).</strong> Select <strong>two</strong> of the four patterns (Factory, Observer, Strategy, Layered Architecture) and apply each to a specific PBMS scenario <strong>not already used as the lecture's example</strong> — describe the scenario and why the pattern fits.
+<strong>B2 (15).</strong> Recommend a physical architecture (tiers, cloud vs. on-premises, any IoT/edge consideration) and justify it against <strong>at least 3 specific case-packet constraints</strong> (the 8-month deadline, the $310K ceiling, weak studio Wi-Fi, the planned 5th studio).</p>
+<h2>Part C — Data Layer Design (40 points)</h2>
+<p><strong>C1 (25).</strong> From your Assignment 4 class diagram, produce a relational schema: for <strong>at least 6 tables</strong>, list the table name, its primary key, and any foreign keys (naming which table/column each references).
+<strong>C2 (10).</strong> For <strong>one</strong> table, show it violating a specific normal form (1NF, 2NF, or 3NF) in a "draft" version, then show the fixed version.
+<strong>C3 (5).</strong> State whether your schema needs any many-to-many junction table, and if so, name it and its foreign keys (if none is needed, justify why not in one sentence).</p>
+<hr />
+<h2>Deliverable checklist</h2>
+<ul>
+<li>[ ] Instability computed for all 5 modules</li>
+<li>[ ] One "wrong-looking" module identified with reasoning</li>
+<li>[ ] A real cohesion read on one of your own classes, with a split/no-split decision</li>
+<li>[ ] Two patterns applied to new (non-lecture) PBMS scenarios</li>
+<li>[ ] A physical-architecture recommendation tied to ≥3 specific constraints</li>
+<li>[ ] ≥6-table relational schema with PKs/FKs</li>
+<li>[ ] A normalization violation-then-fix example</li>
+<li>[ ] A many-to-many/junction-table determination</li>
+<li>[ ] AI-use note if applicable</li>
+</ul>
+<h2>Grading rubric (100 points)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Beginning</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 Instability calc</strong></td>
+<td>All 5 correct</td>
+<td>4 correct</td>
+<td>2–3 correct</td>
+<td>≤1 correct</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><strong>A2 Diagnostic read</strong></td>
+<td>Correct module + sound architectural reasoning</td>
+<td>Correct module, thin reasoning</td>
+<td>Wrong module, reasoning partly sound</td>
+<td>Not attempted</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>A3 Cohesion read</strong></td>
+<td>Real attribute-sharing analysis + a defensible split/no-split call</td>
+<td>Analysis present, call thin</td>
+<td>Superficial</td>
+<td>Not attempted</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>B1 Patterns applied</strong></td>
+<td>2 patterns, new scenarios, correct fit</td>
+<td>1 strong + 1 weak</td>
+<td>Both generic/copy lecture scenario</td>
+<td>0–1 correctly applied</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>B2 Physical architecture</strong></td>
+<td>Recommendation tied to ≥3 specific constraints</td>
+<td>2 constraints</td>
+<td>1 constraint</td>
+<td>Generic, no constraint tie-in</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>C1 Schema</strong></td>
+<td>≥6 tables, correct PK/FK, matches the class diagram</td>
+<td>4–5 tables or minor FK errors</td>
+<td>2–3 tables</td>
+<td>&lt;2 or systematically wrong</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td><strong>C2 Normalization</strong></td>
+<td>Correct violation identified + correctly fixed</td>
+<td>Fixed but violation misidentified</td>
+<td>Attempted, fix incomplete</td>
+<td>Not attempted</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>C3 Junction table</strong></td>
+<td>Correct determination + reasoning</td>
+<td>Correct determination, thin reasoning</td>
+<td>Incorrect determination</td>
+<td>Not attempted</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Professionalism</strong></td>
+<td>Organized, clear, within length</td>
+<td>Minor issues</td>
+<td>Hard to follow</td>
+<td>—</td>
+<td style="text-align: right;">−10 max penalty</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Late policy per syllabus §5.2. AI-use note required if AI used (§5.4).</em></p>
+<h2>Academic integrity &amp; AI use</h2>
+<p>Individual work. AI may help with formatting or arithmetic checks; the module diagnosis, pattern choices, and schema design must be yours and defensible. AI-use note required if used.</p><details class="solution"><summary>Solution &amp; grading key</summary><div class="solution-body"><p><strong>IST 420: Systems Analysis and Design</strong> · 100 points · Instructor / TA key</p>
+<hr />
+<h2>Part A — Coupling &amp; Cohesion (model)</h2>
+<h3>A1 — Instability</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align: right;">Ce</th>
+<th style="text-align: right;">Ca</th>
+<th style="text-align: right;">I = Ce/(Ca+Ce)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BookingController</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>1.00</strong></td>
+</tr>
+<tr>
+<td>BookingService</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>0.60</strong></td>
+</tr>
+<tr>
+<td>MemberRepository</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>0.20</strong></td>
+</tr>
+<tr>
+<td>NotificationService</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>0.00</strong></td>
+</tr>
+<tr>
+<td>ReportingService</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>0.67</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>A2 — Diagnostic read</h3>
+<p><strong>ReportingService</strong> looks architecturally suspicious: a reporting module's normal role is to <em>consume</em> data from services/repositories and present a summary — nothing should typically need to depend <em>on</em> it (Ca should be close to 0, like BookingController). Having <strong>Ca = 1</strong> here suggests something else in the system calls into the reporting module, which is backwards for its role and worth investigating (is another module wrongly pulling aggregate data through Reporting instead of going to the repository directly?). <em>(Accept a well-reasoned case for BookingService instead — its Ce = 3 is the highest efferent count in the table, which could be flagged as "doing too much" for a mid-layer service; grade the reasoning, not only the module named.)</em></p>
+<h3>A3 — Cohesion read (model, using <code>Booking</code>)</h3>
+<p><code>Booking</code>'s operations: <code>confirm()</code>, <code>waitlist()</code>, <code>cancel()</code>, <code>checkIn()</code>. All four touch the same attribute — <code>status</code> — and implicitly <code>bookingId</code> to identify the record. Every method pair shares at least one attribute access, so cohesion is <strong>high</strong>; no split is warranted. <em>(Contrast: if a class's operations split into two attribute-disjoint groups, as in Week 8 Lecture A's "waitlist logic + PDF card generation" example, that's the signal to split — a student who picks such a class should recommend splitting it.)</em></p>
+<hr />
+<h2>Part B — Patterns &amp; Physical Architecture (model)</h2>
+<h3>B1 — Two patterns, new scenarios</h3>
+<ul>
+<li><strong>Factory:</strong> A <code>ReportFactory</code> creates the right report object (<code>UtilizationReport</code>, <code>EquipmentDowntimeReport</code>, <code>NoShowReport</code>) from a report-type code, so <code>ReportingService</code> doesn't need type-specific branching scattered through its code — new report types can be added by adding a factory case, not touching calling code.</li>
+<li><strong>Observer:</strong> When <code>Equipment</code> transitions <code>InService → NeedsMaintenance</code>, an Observer pattern lets the studio-manager dashboard, a corporate cross-studio rollup, and a parts-reorder reminder all react independently — <code>Equipment</code> never needs to know any of them exist, matching the loose-coupling goal directly.</li>
+</ul>
+<h3>B2 — Physical architecture</h3>
+<p>Recommend a <strong>3-tier, cloud-hosted</strong> architecture (presentation: front-desk console + member web app; business logic: a cloud-hosted application tier; data: a managed cloud database), justified against:</p>
+<ol>
+<li><strong>The 8-month deadline</strong> — cloud hosting avoids building and provisioning per-studio on-premises infrastructure, which would consume schedule the project doesn't have.</li>
+<li><strong>The $310K ceiling</strong> — managed cloud infrastructure trades capital hardware spend for operating cost, fitting a fixed one-time budget better than buying servers for 4 (soon 5) studios.</li>
+<li><strong>Weak studio Wi-Fi</strong> — the front-desk client should queue check-ins/bookings locally and sync when connectivity returns, rather than assume an always-on link to the cloud tier.</li>
+<li><strong>The planned 5th studio</strong> — a cloud-hosted, multi-studio-aware design scales to Northside by adding a studio record, not new per-site hardware.</li>
+</ol>
+<hr />
+<h2>Part C — Data Layer Design (model)</h2>
+<h3>C1 — Relational schema (from the Assignment 4 canonical class diagram)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Primary key</th>
+<th>Foreign keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>members</td>
+<td>id</td>
+<td>—</td>
+</tr>
+<tr>
+<td>memberships</td>
+<td>id</td>
+<td>member_id → members.id</td>
+</tr>
+<tr>
+<td>studios</td>
+<td>id</td>
+<td>—</td>
+</tr>
+<tr>
+<td>staff_members</td>
+<td>id</td>
+<td><em>(discriminator column <code>role</code>: Instructor/PersonalTrainer — single-table generalization mapping)</em></td>
+</tr>
+<tr>
+<td>class_sessions</td>
+<td>id</td>
+<td>studio_id → studios.id; instructor_id → staff_members.id</td>
+</tr>
+<tr>
+<td>bookings</td>
+<td>id</td>
+<td>member_id → members.id; class_session_id → class_sessions.id</td>
+</tr>
+<tr>
+<td>equipment</td>
+<td>id</td>
+<td>studio_id → studios.id</td>
+</tr>
+<tr>
+<td>maintenance_records</td>
+<td>id</td>
+<td>equipment_id → equipment.id</td>
+</tr>
+<tr>
+<td>personal_training_sessions</td>
+<td>id</td>
+<td>member_id → members.id; trainer_id → staff_members.id</td>
+</tr>
+</tbody>
+</table></div>
+<p>(9 tables shown, ≥6 required.)</p>
+<h3>C2 — Normalization violation and fix</h3>
+<p><strong>Draft (violates 3NF):</strong> <code>class_sessions(id, studio_id, topic, start_time, instructor_name, instructor_certifications)</code> — <code>instructor_name</code> and <code>instructor_certifications</code> depend on the instructor, not the session, and would duplicate/drift across every session that instructor teaches.
+<strong>Fixed:</strong> <code>class_sessions(id, studio_id, topic, start_time, instructor_id)</code>, with <code>instructor_id</code> referencing <code>staff_members</code>, which owns <code>name</code> and <code>certifications</code> in one place.</p>
+<h3>C3 — Junction table determination</h3>
+<p>No many-to-many relationship is required in this schema as scoped — every studio-facing role (instructor, equipment) is tied through a mediating entity (<code>class_sessions</code>, <code>equipment</code> itself) rather than a direct M:N. If Pulse later wants to track which studios an instructor is generally <em>authorized</em> to work at (independent of any one scheduled session), a <code>studio_instructors(studio_id, staff_id)</code> junction table would become necessary — but nothing in the current scope requires it.</p>
+<hr />
+<h2>Per-criterion grading guidance</h2>
+<ul>
+<li><strong>A1 (12):</strong> −2.4 per wrong value.</li>
+<li><strong>A2 (8):</strong> full credit for ReportingService with the stated reasoning, or a well-reasoned alternate (BookingService) — no credit for a module named with no architectural reasoning.</li>
+<li><strong>A3 (10):</strong> must actually check attribute-sharing across the chosen class's own operations, not just assert an answer; must state a split/no-split call.</li>
+<li><strong>B1 (15):</strong> 7.5 per pattern; scenario must be genuinely new (not a restatement of the lecture's MembershipFactory/Booking-notification/NotificationStrategy examples) and the pattern must actually fit (e.g., Observer requires multiple independent reactors, not just one).</li>
+<li><strong>B2 (15):</strong> 5 per constraint tie-in (cap 3); a recommendation with no specific constraint referenced is generic and capped at 5 total.</li>
+<li><strong>C1 (25):</strong> −4 per table below 6; FK direction must be correct (on the "many" side); a discriminator/generalization-mapping choice should be stated, not silently assumed.</li>
+<li><strong>C2 (10):</strong> the violation must be a real transitive-dependency/duplication issue (not a 1NF atomicity issue mislabeled), and the fix must actually resolve it via a foreign key.</li>
+<li><strong>C3 (5):</strong> either determination (needed or not needed) earns full credit with real reasoning; a bare "no" or "yes" with no reasoning earns half.</li>
+<li><strong>Professionalism (−10 max):</strong> inconsistent table formats, missing AI-use note.</li>
+</ul>
+<h3>Score bands</h3>
+<ul>
+<li><strong>90–100:</strong> all instability values correct with a sound diagnostic; real cohesion analysis; two well-fitted new-scenario patterns; architecture tied to ≥3 real constraints; ≥6-table schema with correct FKs; a real normalization fix; a reasoned junction-table call.</li>
+<li><strong>75–89:</strong> solid but one pattern scenario echoes the lecture, or the architecture recommendation is generic on one constraint.</li>
+<li><strong>60–74:</strong> schema has FK errors, or cohesion/consistency analysis is superficial.</li>
+<li><strong>&lt;60:</strong> instability miscalculated broadly; patterns misapplied; schema doesn't match the student's own class diagram.</li>
+</ul></div></details><h2>Score this rubric</h2><p>Self-assess your draft against each criterion below before you submit. This maps your picks to an estimated score using a fixed convention — see the note inside the tool.</p><div id="rubricroot"></div><script>window.RUBRIC = {"id": "assignment-05", "totalPoints": 100, "scale": [{"key": "exemplary", "label": "Exemplary", "fraction": 1.0}, {"key": "proficient", "label": "Proficient", "fraction": 0.85}, {"key": "developing", "label": "Developing", "fraction": 0.6}, {"key": "beginning", "label": "Beginning", "fraction": 0.25}], "penaltyScale": [{"key": "exemplary", "label": "No issue", "fraction": 0.0}, {"key": "proficient", "label": "Minor", "fraction": 0.3}, {"key": "developing", "label": "Moderate", "fraction": 0.6}, {"key": "beginning", "label": "Major", "fraction": 1.0}], "criteria": [{"id": "c1", "name": "A1 Instability calc", "points": 12, "penalty": false, "levels": {"exemplary": "All 5 correct", "proficient": "4 correct", "developing": "2–3 correct", "beginning": "≤1 correct"}}, {"id": "c2", "name": "A2 Diagnostic read", "points": 8, "penalty": false, "levels": {"exemplary": "Correct module + sound architectural reasoning", "proficient": "Correct module, thin reasoning", "developing": "Wrong module, reasoning partly sound", "beginning": "Not attempted"}}, {"id": "c3", "name": "A3 Cohesion read", "points": 10, "penalty": false, "levels": {"exemplary": "Real attribute-sharing analysis + a defensible split/no-split call", "proficient": "Analysis present, call thin", "developing": "Superficial", "beginning": "Not attempted"}}, {"id": "c4", "name": "B1 Patterns applied", "points": 15, "penalty": false, "levels": {"exemplary": "2 patterns, new scenarios, correct fit", "proficient": "1 strong + 1 weak", "developing": "Both generic/copy lecture scenario", "beginning": "0–1 correctly applied"}}, {"id": "c5", "name": "B2 Physical architecture", "points": 15, "penalty": false, "levels": {"exemplary": "Recommendation tied to ≥3 specific constraints", "proficient": "2 constraints", "developing": "1 constraint", "beginning": "Generic, no constraint tie-in"}}, {"id": "c6", "name": "C1 Schema", "points": 25, "penalty": false, "levels": {"exemplary": "≥6 tables, correct PK/FK, matches the class diagram", "proficient": "4–5 tables or minor FK errors", "developing": "2–3 tables", "beginning": "<2 or systematically wrong"}}, {"id": "c7", "name": "C2 Normalization", "points": 10, "penalty": false, "levels": {"exemplary": "Correct violation identified + correctly fixed", "proficient": "Fixed but violation misidentified", "developing": "Attempted, fix incomplete", "beginning": "Not attempted"}}, {"id": "c8", "name": "C3 Junction table", "points": 5, "penalty": false, "levels": {"exemplary": "Correct determination + reasoning", "proficient": "Correct determination, thin reasoning", "developing": "Incorrect determination", "beginning": "Not attempted"}}, {"id": "c9", "name": "Professionalism", "points": 10, "penalty": true, "levels": {"exemplary": "Organized, clear, within length", "proficient": "Minor issues", "developing": "Hard to follow", "beginning": "—"}}]};</script><script src="../assets/grades-core.js"></script><script src="../assets/rubric-scorer.js"></script><link rel="stylesheet" href="../assets/dropbox.css"><section class="dropbox" aria-labelledby="dbh"><h2 id="dbh">Submit your work</h2><p>Upload your finished file here. It goes to your instructor, and you get a receipt number. An AI assistant may also give you a provisional score against the rubric above.</p><div id="dropboxroot"></div></section><script>window.DROPBOX = {"itemId": "assignment-05", "title": "Assignment 5"};</script><script src="../assets/dropbox.js"></script><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../labs/lab-05.html" rel="next">Next: Lab 05<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

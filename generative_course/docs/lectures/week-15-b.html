@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15 Lecture B: Social informatics and course synthesis</title>
+<meta name="description" content="Lecture B of week 15 of IST 420: Social informatics and course synthesis.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-15.html">Lectures</a> / <span>Week 15 Lecture B</span></p><h1 class="lec-title">Week 15 · Lecture B: Social informatics and course synthesis</h1><div class="lec-meta"><span class="badge">~60 min video + 30 min activity</span><span class="badge gap">Gap-filled draft: needs instructor review</span></div><div class="videopanel" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">60 min</span></div><div class="soon"><b>Video coming soon</b><span>This lecture will have a 60-minute narrated video. Until it is published, use the lecture notes below and the <a href="week-15-b-transcript.html">Read the transcript</a>.</span></div><ol class="chapters" aria-label="Chapters"><li><span class="t">00:00</span>A paper note beside the console</li><li><span class="t">01:06</span>What you will be able to do</li><li><span class="t">02:08</span>Social informatics in one page</li><li><span class="t">07:14</span>Ideas 1 to 4 revisited</li><li><span class="t">13:26</span>Pause and try: a red flag beside a name</li><li><span class="t">15:48</span>Idea 5: configurability and optionality</li><li><span class="t">21:45</span>Idea 6: trajectories and path dependence</li><li><span class="t">27:19</span>Idea 7: co-evolution of design, development and use</li><li><span class="t">32:42</span>Pause and try: Northside opens</li><li><span class="t">35:05</span>Applying the seven ideas, and the whole course on one map</li><li><span class="t">42:04</span>One requirement through the whole lifecycle, and the final review</li><li><span class="t">48:55</span>Pulse Fitness worked example: extending the priority waitlist</li><li><span class="t">54:28</span>Common mistakes</li><li><span class="t">56:35</span>Summary and what comes next</li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>This is the last lecture of IST 420, and it does two jobs. First, it completes the study of social informatics, the field that asks how information and communication technologies (ICTs) and their settings shape one another. You met four of its ideas in Lecture 2B; here you get all seven, including the three that only make sense once you have watched a project unfold: configurability, trajectories and co-evolution. Second, it pulls the entire course into one picture by following a single Pulse Fitness requirement, FR-03, from the first complaint to the post-implementation review. Along the way you will use a whole-course SDLC map, predict the ripple of a change across the lifecycle, and learn a decision guide that matches a question to the right tool. The aim is not new content but connection, so that on the final and on the job you reach for the right model, check it against its neighbors and ask who the system will help and who it will cost. Because Pulse Fitness is fictional, every number that is not in the case packet is an illustrative assumption.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>Most of what decides whether a system succeeds happens after the models are signed off. A correct design still meets a vendor that retires a version, an instructor who asks for a feature nobody planned, and a measure that people learn to game. An analyst who knows the seven ideas can predict where that pressure will come from and write the answer into the plan: an owner for every setting, an adapter at every outside boundary, a review at ninety days. The synthesis half matters for a different reason. Sponsors, employers and exam writers all test whether you can choose a tool for a question, trace a requirement across artifacts and explain a trade-off in a minute. Practicing that on one case, now, is the cheapest rehearsal you will get.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Explain each of the seven social informatics ideas in your own words and apply each to a Pulse Booking and Membership System (PBMS) situation, naming the evidence that would show it at work. <span class="co-tag">CO-11</span></li>
+<li>Analyze how configurability, trajectories and co-evolution turn early design decisions into later constraints, and propose analyst moves that keep options open. <span class="co-tag">CO-11</span></li>
+<li>Predict the ripple of a change across the lifecycle artifacts, from requirement to post-implementation review, and name the earliest artifact that must change. <span class="co-tag">CO-1</span></li>
+<li>Trace one Pulse Fitness requirement through the SDLC and state, for each phase, the artifact, the check that verifies it and the question it answers. <span class="co-tag">CO-1</span></li>
+<li>Choose the right model or method for a lifecycle question and plan the review that compares outcomes with the business case. <span class="co-tag">CO-10</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Social informatics</dt><dd>the study of how ICTs are designed, configured, used and changed inside their social and institutional settings, and what results for organizations and groups.</dd></div><div class="termcard"><dt>Context of use</dt><dd>the people, rules, history, power relations and physical setting in which a system is actually used; it changes what the system means and does.</dd></div><div class="termcard"><dt>Value-neutral</dt><dd>the disputed claim that a technology has no values of its own; social informatics holds that design choices embed values and so create winners and losers.</dd></div><div class="termcard"><dt>Paradoxical effect</dt><dd>an outcome that runs against the purpose of the technology in the situation where it is used.</dd></div><div class="termcard"><dt>Configurability</dt><dd>the property that an ICT system is assembled from distinct components, many of them nearly commodities, and set up in a way that is unique to each organization.</dd></div><div class="termcard"><dt>Sociotechnical network</dt><dd>the web of people, practices, rules and technical components that together make up a working system in one organization.</dd></div><div class="termcard"><dt>Trajectory</dt><dd>the history and expected future of a component, seen as a series of versions, which limits the choices available later.</dd></div><div class="termcard"><dt>Path dependence</dt><dd>the effect by which choices made earlier, such as a data format or a vendor, narrow the options available later.</dd></div><div class="termcard"><dt>Co-evolution</dt><dd>the process by which the design, development and use of a system shape one another over time, so the system in use differs from the system as delivered.</dd></div><div class="termcard"><dt>Technology-in-use</dt><dd>what a system becomes in daily practice, including workarounds and new routines, as opposed to what its designers intended.</dd></div><div class="termcard"><dt>Traceability</dt><dd>the ability to follow a requirement forward to the models, code, tests and rollout that realize it, and back to its source.</dd></div><div class="termcard"><dt>Post-implementation review</dt><dd>a planned look at a live system, usually some months after go-live, that compares outcomes with the business case and feeds the next round of change.</dd></div></dl></section>
+<section class="lsec" id="social-informatics-in-one-page"><h2>Social informatics in one page</h2><p>Social informatics treats an information system as a social object as well as a technical one. Its central claim is that an ICT never exists alone. The culture and institutions around it affect how it is developed, which configurations are workable, how it is put into use and what happens to the organizations and groups that live with it. That is why the same package can thrive in one company and be quietly abandoned in another, and why no amount of technical correctness guarantees adoption. You first saw this as the socio-technical view in Week 1 and as mutual shaping in Lecture 2B. Today it becomes a working checklist.</p>
+<h3 id="three-consequences-of-icts">Three consequences of ICTs</h3>
+<p>Social informatics studies start from three observations about what ICTs do inside organizations.</p>
+<ol>
+<li><strong>People interpret and use them differently.</strong> The Pulse check-in console is a speed tool to a front-desk associate, a window into operations to a studio manager and possibly a form of watching to an instructor with a loyal following.</li>
+<li><strong>They enable and constrain.</strong> A booking system lets a member reserve a seat from a phone and also limits that member to the capacity and cancellation rules built into it.</li>
+<li><strong>They change who controls what.</strong> Whoever can see a roster, override a booking or read a report holds a different kind of power after PBMS than before it.</li>
+</ol>
+<h3 id="the-seven-ideas">The seven ideas</h3>
+<p>The seven key ideas are the findings that follow from those observations. Treat them as questions to carry into every project, not as laws that predict outcomes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idea</th>
+<th>What it says</th>
+<th>Question for the analyst</th>
+<th>Where first met</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Context affects meaning</td>
+<td>Where and how a system is used changes what it means and what role it plays.</td>
+<td>Where will this be used, by whom and under what pressure?</td>
+<td>Lecture 2B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Not value-neutral</td>
+<td>Design choices favor some people, so use creates winners and losers.</td>
+<td>Who benefits, who pays and who decided?</td>
+<td>Lecture 2B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Paradoxical effects</td>
+<td>Use has multiple effects, some intended, some unintended, some the opposite of the purpose.</td>
+<td>What will a reasonable person do in response to this rule?</td>
+<td>Lecture 2B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ethical aspects</td>
+<td>Building and using systems raises questions of privacy, access and fairness.</td>
+<td>Do we need this data, who sees it and why?</td>
+<td>Lecture 2B</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Configurable, with options</td>
+<td>Systems are assembled from components into a unique configuration for each organization.</td>
+<td>What did we choose, what did we configure and who owns each setting?</td>
+<td>Today</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Follows trajectories</td>
+<td>Components evolve through versions, so history and future constrain the present.</td>
+<td>Where is each component heading, and what does that do to our plan?</td>
+<td>Today</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Co-evolution</td>
+<td>Design, development and use shape each other over the whole life of a system.</td>
+<td>How will we hear what use teaches us, and who decides what changes?</td>
+<td>Today</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram" id="fig-w15b-seven-ideas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="A rounded boundary labeled context holds two groups of boxes: ideas 2 to 4 on use and its consequences, and ideas 5 to 7 on structure and time, with a strip naming the three consequences of ICTs along the bottom"><title>The seven key ideas of social informatics</title><desc>A large rounded boundary labeled context holds two groups. The left group, use and its consequences, holds three boxes: technology is not value-neutral, use has multiple and often paradoxical effects, and use has ethical aspects. The right group, structure and time, holds three boxes: systems are configurable and offer optionality, systems follow trajectories, and design, development and use co-evolve. A strip at the bottom names the three consequences of information and communication technologies for organizations: different people interpret them differently, they enable and constrain, and they move control. Each box carries a Pulse Fitness example.</desc><rect class="dg-boundary" x="8" y="8" width="704" height="404" rx="16"/><text class="dg-text" x="24" y="34" text-anchor="start" style="font-size:13px;font-weight:700;">Idea 1: context. Every idea below happens inside a setting that shapes meaning.</text><text class="dg-muted" x="190" y="66" text-anchor="middle" style="font-size:12px;">Use and its consequences (ideas 2 to 4)</text><text class="dg-muted" x="530" y="66" text-anchor="middle" style="font-size:12px;">Structure and time (ideas 5 to 7)</text><rect class="dg-lane" x="24" y="76" width="332" height="262" rx="10"/><rect class="dg-lane" x="364" y="76" width="332" height="262" rx="10"/><rect class="dg-box" x="40" y="92" width="300" height="66" rx="8"/><text class="dg-text" x="190.0" y="121.0" text-anchor="middle" style="font-size:13px;font-weight:700;">2  Not value-neutral</text><text class="dg-text" x="190.0" y="137.0" text-anchor="middle" style="font-size:12px;">Pulse: waitlist order favors some members</text><rect class="dg-box" x="40" y="172" width="300" height="66" rx="8"/><text class="dg-text" x="190.0" y="201.0" text-anchor="middle" style="font-size:13px;font-weight:700;">3  Paradoxical effects</text><text class="dg-text" x="190.0" y="217.0" text-anchor="middle" style="font-size:12px;">Pulse: a waitlist that raises no-shows</text><rect class="dg-box" x="40" y="252" width="300" height="66" rx="8"/><text class="dg-text" x="190.0" y="281.0" text-anchor="middle" style="font-size:13px;font-weight:700;">4  Ethical aspects</text><text class="dg-text" x="190.0" y="297.0" text-anchor="middle" style="font-size:12px;">Pulse: attendance data and who may see it</text><rect class="dg-accent" x="380" y="92" width="300" height="66" rx="8"/><text class="dg-text" x="530.0" y="121.0" text-anchor="middle" style="font-size:13px;font-weight:700;">5  Configurable, with options</text><text class="dg-text" x="530.0" y="137.0" text-anchor="middle" style="font-size:12px;">Pulse: package + custom module + gateway</text><rect class="dg-accent" x="380" y="172" width="300" height="66" rx="8"/><text class="dg-text" x="530.0" y="201.0" text-anchor="middle" style="font-size:13px;font-weight:700;">6  Follows trajectories</text><text class="dg-text" x="530.0" y="217.0" text-anchor="middle" style="font-size:12px;">Pulse: ClassSpot ends, versions march on</text><rect class="dg-accent" x="380" y="252" width="300" height="66" rx="8"/><text class="dg-text" x="530.0" y="281.0" text-anchor="middle" style="font-size:13px;font-weight:700;">7  Co-evolves with use</text><text class="dg-text" x="530.0" y="297.0" text-anchor="middle" style="font-size:12px;">Pulse: waitlist rules rewritten after launch</text><rect class="dg-box" x="24" y="350" width="672" height="50" rx="10"/><text class="dg-text" x="360" y="371" text-anchor="middle" style="font-size:12px;font-weight:700;">Three consequences of ICTs for organizations (the lens for ideas 2 to 4)</text><text class="dg-muted" x="360" y="389" text-anchor="middle" style="font-size:12px;">people interpret them differently  |  they enable and constrain  |  they move control</text></svg><figcaption>The seven ideas as one picture. Idea 1 is the frame, ideas 2 to 4 describe what use produces, and ideas 5 to 7 describe what a system is made of and how it changes through time.</figcaption></figure>
+<p>Read the picture from the outside in. Idea 1 is the frame: everything else happens inside a setting. Ideas 2 to 4 describe what use produces: values that favor someone, effects that surprise, obligations that follow from data. Ideas 5 to 7 describe the system itself: a configuration of parts, each with a history, changing together with its users. The first four you have practiced. The next sections sharpen them with new Pulse situations and then spend most of their time on the last three.</p></section>
+<section class="lsec" id="ideas-1-to-4-revisited-context-values-paradox-and-ethics"><h2>Ideas 1 to 4 revisited: context, values, paradox and ethics</h2><p>Lecture 2B built these four with the priority waitlist, the fill-rate report and the downtime loop. Here each one gets a new Pulse situation and a working test, so that you hold it as a tool and not as a vocabulary word.</p>
+<h3 id="idea-1-context-changes-what-a-system-means">Idea 1: context changes what a system means</h3>
+<p>Picture the same check-in console on a Saturday morning at two studios. At Riverside a part-time student at the desk sees a screen that must answer in two seconds because a queue is forming. At Harbor, where the case packet warns that Wi-Fi was not built for a business-critical system, the same screen is a source of anxiety because it might freeze. The software is identical and the meaning is not. Context has a physical layer (Wi-Fi, room layout), a social layer (turnover, who trusts whom) and an institutional layer: instructors are mostly part-time or on contract, the vendor contract sets what can be changed, and habits decide who may override a booking.</p>
+<p>A useful test is to describe one feature three times, once for each of three roles or studios. If the three descriptions disagree about what the feature is for, you have found a context problem, and the requirements gathered from only one of those roles describe a different system from the one the others will meet. Observation helps here, with one caution that applies to the observation technique from Week 4: people behave differently when they know they are being watched, the Hawthorne effect, so pair observation with other techniques.</p>
+<h3 id="idea-2-values-with-a-short-audit">Idea 2: values, with a short audit</h3>
+<p>Lecture 2B showed a table of embedded values. In practice an analyst needs something quicker, so use three questions on any rule, default or report: who benefits, who pays and who decided. Add a fourth for the long run: can it be changed later, and by whom?</p>
+<p>Apply it to cancellation. The canonical Booking state machine lets a Confirmed booking be cancelled by the member before class start. Suppose a sponsor wants a stricter cutoff, for example two hours before class instead of any time before it (an illustrative change). That is a design choice with a winner: studios that dislike empty bikes and members on waitlists who gain seats earlier. It also has a payer: members with unpredictable days, such as shift workers and parents. Neither side is wicked. The decision encodes whose uncertainty counts, and it lives in a guard on a transition, which is why it belongs in the requirements and not in a developer's head. If a packaged platform ships with a default cutoff, someone else has already answered the first question for you.</p>
+<h3 id="idea-3-paradox-and-how-it-arises">Idea 3: paradox, and how it arises</h3>
+<p>A paradoxical effect has a recognizable mechanism. A rule changes what is cheap or costly. People respond sensibly. The response defeats the purpose of the rule. Take auto-promotion from the waitlist, the heart of FR-03, which exists to lower the no-show rate from the case packet's baseline of about 12 percent toward the 6 to 8 percent target. Suppose joining a waitlist costs nothing. A member who wants a 6 p.m. class joins the waitlists for three classes that evening, intending to take whichever offer arrives first. The other two promotions go to someone who has already made other plans and does not show. The feature built to cut no-shows manufactures a new kind of them. This is an illustration, not a prediction, but notice how a reasonable person produced it.</p>
+<p>Two habits catch such effects. Before go-live, run a pre-mortem: assume it is six months later, the no-show rate has not moved, and list the reasons. After go-live, hold a post-implementation review that compares the measured result with the business case instead of assuming the case came true. Keep three words apart: an intended effect is in the business case, an unintended effect is a side effect nobody planned (harmless, helpful or harmful), and a paradoxical effect is the special case where the outcome works against the purpose.</p>
+<h3 id="idea-4-ethics-as-a-design-property">Idea 4: ethics as a design property</h3>
+<p>Ethics is not a separate phase. PBMS will hold attendance and lateness, which associate checked whom in, and equipment logs that name coordinators. The six-question checklist from Lecture 2B (need, access, purpose, retention and accuracy, fairness, transparency) still applies. What is worth adding at the end of the course is where in the lifecycle each question gets its answer, because an ethical commitment that is not built into an artifact is only a wish.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ethical question</th>
+<th>Where the answer is built</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do we need this data, and for what purpose?</td>
+<td>Requirements and use-case descriptions</td>
+<td>Record a purpose for each personal data item, or drop the item</td>
+</tr>
+<tr>
+<td>Who may see it?</td>
+<td>Architecture and screens</td>
+<td>Role-based access: front desk sees today's roster, not payment history</td>
+</tr>
+<tr>
+<td>How long do we keep it?</td>
+<td>Data management layer</td>
+<td>A retention rule for cancelled members' booking history</td>
+</tr>
+<tr>
+<td>Is the rule fair?</td>
+<td>Business rules, guards, state machine</td>
+<td>The waitlist ordering rule is explicit and explainable to a member</td>
+</tr>
+<tr>
+<td>Can we explain it plainly?</td>
+<td>Screens, training, policy</td>
+<td>A short notice saying what check-in records about the associate</td>
+</tr>
+</tbody>
+</table></div>
+<p>The data layer work of Week 11 suggests a simple principle: a column that is never created can never leak. Law is a floor, not a ceiling, and the Association for Computing Machinery (ACM) Code of Ethics and Professional Conduct asks professionals to avoid harm, be fair and respect privacy. An analyst's practical duty is to raise the concern, document it and make sure the sponsor has heard it.</p></section>
+<section class="lsec" id="idea-5-configurability-and-optionality"><h2>Idea 5: configurability and optionality</h2><h3 id="a-system-is-an-assembly">A system is an assembly</h3>
+<p>The first four ideas are about use. The fifth is about what the system is. An ICT system is rarely one thing. It is a collection of distinct components, many nearly commodities, assembled into a collection that is unique to each organization. Two companies can buy the same booking package and end up with different systems, because they pair it with different gateways, hardware and networks, set it up with different rules, and wrap different people and routines around it. The unit that matters is the sociotechnical network, the technical parts plus the practices and people that make them work.</p>
+<h3 id="pulses-configuration">Pulse's configuration</h3>
+<p>Suppose Pulse follows the Week 8 worked example and buys a packaged booking and membership platform while building equipment tracking and reporting itself. The technical part of the configuration then includes the platform, the custom equipment module, the existing payment gateway (kept, as the case packet requires), a notification provider, a cloud host, tablets at four desks and the studio Wi-Fi. The people part includes the desk routine, a super-user on each shift, the managers' weekly review and instructors' habits for holding seats. Put them together and you have a configuration nobody else has. The old configuration was ClassSpot, FitBill and a paper binder, and it had the same property.</p>
+<h3 id="choosing-and-configuring">Choosing and configuring</h3>
+<p>Options appear twice. Before the build you choose components: which platform, which gateway, which host. After the build you configure settings: the waitlist ordering rule, the cancellation cutoff, the notification timing, the tier priorities, the definition of a no-show in reports. Each setting is a small design decision with its own winners and losers, so each needs an owner. Imagine the Eastgate manager sets a six-hour cancellation cutoff while the other studios use twelve (both illustrative) and members who train at two studios discover the difference by being refused. The tension is real: local flexibility pleases managers, and a cross-studio system promises consistency. Neither answer is wrong, but someone must decide it on purpose.</p>
+<h3 id="optionality-has-a-price">Optionality has a price</h3>
+<p>An option is a way of keeping a future open. An adapter around the payment gateway means Pulse could switch providers by changing one class, the Adapter pattern from Week 10 and the low-coupling principle from Week 8. That option is not free: it costs design and testing effort now. The practical rule is to pay for options at boundaries that are likely to move, such as the gateway, the notification provider and hosting, and not everywhere. A system with an option at every joint is expensive to build and hard to understand.</p>
+<p>What the analyst does with this idea:</p>
+<ul>
+<li>Keep a configuration inventory: every component, its version, its owner and every setting that someone can change.</li>
+<li>Give each setting a named owner and a change process, so that local tuning does not quietly become a policy.</li>
+<li>Draw the configuration honestly, including nodes that other parties run, as the deployment diagram workshop required.</li>
+<li>Distrust the sentence "they use the same package, so we will get their results".</li>
+</ul></section>
+<section class="lsec" id="idea-6-trajectories-and-path-dependence"><h2>Idea 6: trajectories and path dependence</h2><h3 id="components-have-histories-and-futures">Components have histories and futures</h3>
+<p>Every component of a configuration is a series of versions with a past and an expected future. Vendors publish roadmaps, announce end-of-support dates and change their prices. Pulse already lives inside a trajectory that ended: ClassSpot is discontinuing its small-business tier in eight months, and that fact, not a strategy workshop, is why PBMS exists. A component's trajectory can become your project.</p>
+<figure class="diagram" id="fig-w15b-trajectories"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="A timeline from month 0 to month 16 with four rows: Pulse milestones, ClassSpot ending at month 8, three releases of an illustrative booking platform, and an illustrative payment gateway interface whose version 2 is retired at month 14 after version 3 appears at month 9"><title>Component trajectories around a Pulse Fitness project</title><desc>A timeline from month zero to month sixteen with four rows. The first row shows Pulse milestones: kickoff at month one, the build or buy decision at month four, conversion in months seven and eight, and the Northside studio opening at about month ten. The second row shows ClassSpot's small-business tier ending at month eight. The third row shows three releases of an illustrative packaged booking platform. The fourth row shows an illustrative payment gateway interface, version two, overlapping with version three before version two is retired at month fourteen. A note says that all rows except ClassSpot's month eight end date and the Northside opening are illustrative.</desc><line class="dg-line" x1="150" y1="58" x2="694" y2="58"/><line class="dg-line" x1="150" y1="54" x2="150" y2="62"/><text class="dg-muted" x="150" y="46" text-anchor="middle" style="font-size:12px;">0</text><line class="dg-line" x1="218" y1="54" x2="218" y2="62"/><text class="dg-muted" x="218" y="46" text-anchor="middle" style="font-size:12px;">2</text><line class="dg-line" x1="286" y1="54" x2="286" y2="62"/><text class="dg-muted" x="286" y="46" text-anchor="middle" style="font-size:12px;">4</text><line class="dg-line" x1="354" y1="54" x2="354" y2="62"/><text class="dg-muted" x="354" y="46" text-anchor="middle" style="font-size:12px;">6</text><line class="dg-line" x1="422" y1="54" x2="422" y2="62"/><text class="dg-muted" x="422" y="46" text-anchor="middle" style="font-size:12px;">8</text><line class="dg-line" x1="490" y1="54" x2="490" y2="62"/><text class="dg-muted" x="490" y="46" text-anchor="middle" style="font-size:12px;">10</text><line class="dg-line" x1="558" y1="54" x2="558" y2="62"/><text class="dg-muted" x="558" y="46" text-anchor="middle" style="font-size:12px;">12</text><line class="dg-line" x1="626" y1="54" x2="626" y2="62"/><text class="dg-muted" x="626" y="46" text-anchor="middle" style="font-size:12px;">14</text><line class="dg-line" x1="694" y1="54" x2="694" y2="62"/><text class="dg-muted" x="694" y="46" text-anchor="middle" style="font-size:12px;">16</text><text class="dg-muted" x="24" y="46" text-anchor="start" style="font-size:12px;">Month</text><text class="dg-text" x="24" y="86" text-anchor="start" style="font-size:12px;font-weight:600;">Pulse milestones</text><line class="dg-dash" x1="24" y1="132" x2="696" y2="132"/><text class="dg-text" x="24" y="158" text-anchor="start" style="font-size:12px;font-weight:600;">ClassSpot small-business tier</text><line class="dg-dash" x1="24" y1="204" x2="696" y2="204"/><text class="dg-text" x="24" y="218" text-anchor="start" style="font-size:12px;font-weight:600;">Booking platform releases (illustrative)</text><line class="dg-dash" x1="24" y1="264" x2="696" y2="264"/><text class="dg-text" x="24" y="278" text-anchor="start" style="font-size:12px;font-weight:600;">Payment gateway interface versions (illustrative)</text><line class="dg-dash" x1="24" y1="324" x2="696" y2="324"/><circle class="dg-accent" cx="184" cy="102" r="7"/><text class="dg-text" x="184" y="126" text-anchor="middle" style="font-size:12px;">Kickoff</text><circle class="dg-accent" cx="286" cy="102" r="7"/><text class="dg-text" x="286" y="126" text-anchor="middle" style="font-size:12px;">Build or buy</text><circle class="dg-accent" cx="405" cy="102" r="7"/><text class="dg-text" x="405.0" y="126" text-anchor="middle" style="font-size:12px;">Conversion</text><circle class="dg-accent" cx="490" cy="102" r="7"/><text class="dg-text" x="490" y="126" text-anchor="middle" style="font-size:12px;">Northside</text><rect class="dg-accent" x="388" y="96" width="34" height="12" rx="3"/><rect class="dg-box" x="150" y="160" width="272" height="24" rx="4"/><text class="dg-text" x="286.0" y="177" text-anchor="middle" style="font-size:12px;">ClassSpot works, then is withdrawn</text><rect class="dg-bad" x="422" y="160" width="272" height="24" rx="4"/><text class="dg-text" x="558.0" y="177" text-anchor="middle" style="font-size:12px;">no booking system unless migrated</text><rect class="dg-box" x="151" y="220" width="168" height="24" rx="4"/><text class="dg-text" x="235.0" y="237" text-anchor="middle" style="font-size:12px;">release 4</text><rect class="dg-box" x="321" y="220" width="202" height="24" rx="4"/><text class="dg-text" x="422.0" y="237" text-anchor="middle" style="font-size:12px;">release 5</text><rect class="dg-box" x="525" y="220" width="168" height="24" rx="4"/><text class="dg-text" x="609.0" y="237" text-anchor="middle" style="font-size:12px;">release 6</text><rect class="dg-box" x="150" y="280" width="476" height="20" rx="4"/><text class="dg-text" x="388.0" y="295" text-anchor="middle" style="font-size:12px;">version 2 supported</text><rect class="dg-bad" x="626" y="280" width="68" height="20" rx="4"/><text class="dg-text" x="660.0" y="295" text-anchor="middle" style="font-size:12px;">v2 gone</text><rect class="dg-good" x="456" y="304" width="238" height="20" rx="4"/><text class="dg-text" x="575.0" y="319" text-anchor="middle" style="font-size:12px;">version 3 available</text><text class="dg-muted" x="24" y="346" text-anchor="start" style="font-size:12px;">Only ClassSpot's month 8 end and the Northside opening (about month 10) come from the case packet.</text></svg><figcaption>Pulse's decisions sit among component trajectories that run on other parties' schedules. Only ClassSpot's month 8 end and the Northside opening at about month 10 come from the case packet; the other bars are illustrative.</figcaption></figure>
+<p>Read the diagram by rows. The platform's releases arrive on the vendor's calendar, so the Northside opening lands in the middle of release 5, and a regression test plan has to expect that. The gateway shows an overlap window in which both versions work. That window is a gift, because migration can happen at a calm moment, and an analyst who has asked for the support dates in advance can plan to use it. The last bar, the point where version 2 disappears, is a deadline set by someone else.</p>
+<h3 id="path-dependence-inside-your-own-project">Path dependence inside your own project</h3>
+<p>Trajectories are not only outside the project. Each decision you make narrows later ones, and the narrowing grows as data accumulates. A choice that cost an afternoon on paper in Week 6 costs a migration once 9,000 members' bookings are live. The reflection in Assignment 6 asks you to name one such decision from your own work. These are Pulse examples to compare against yours.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>When</th>
+<th>What it later constrained</th>
+<th>How to keep the cost down</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking status modeled as seven named states</td>
+<td>Weeks 6 and 7</td>
+<td>Screen messages, reports, notifications, test cases</td>
+<td>Keep one list of states and derive the rest from it</td>
+</tr>
+<tr>
+<td>Waitlist order stored as tier and time of joining, not a position number</td>
+<td>Week 11</td>
+<td>Promotions after cancellations, the position shown to a member</td>
+<td>Compute position when needed, so a joiner does not rewrite everyone's row</td>
+</tr>
+<tr>
+<td>Payment gateway reached through an adapter</td>
+<td>Week 10</td>
+<td>Any future gateway change</td>
+<td>Test the adapter against the real interface on a schedule</td>
+</tr>
+<tr>
+<td>Hybrid strategy: buy the platform, build equipment tracking</td>
+<td>Week 8</td>
+<td>Upkeep of the custom module stays with Pulse for good</td>
+<td>Put its maintenance in the operating budget from the start</td>
+</tr>
+<tr>
+<td>Cloud hosting with a standby database</td>
+<td>Week 13</td>
+<td>Recurring cost, backup routine, who restores</td>
+<td>Keep these in the operating line and in the decision log</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="analyst-moves-for-trajectories">Analyst moves for trajectories</h3>
+<ul>
+<li>Ask each vendor for its roadmap, its support dates and its terms for exporting your data. The Week 8 demonstration conditions (data export, a price for a fifth studio) were trajectory questions in disguise.</li>
+<li>Wrap outside components, so that a new version touches one place.</li>
+<li>Record versions and end-of-support dates in the decision log and the configuration inventory.</li>
+<li>Budget for maintenance. The case packet's $310,000 is a one-time ceiling, with hosting and subscriptions on a separate operating line, and trajectories live on the operating line.</li>
+<li>Do not treat a roadmap as destiny. Vendors change their minds, so hedge with exit rights and clean interfaces.</li>
+</ul></section>
+<section class="lsec" id="idea-7-co-evolution-of-design-development-and-use"><h2>Idea 7: co-evolution of design, development and use</h2><h3 id="the-system-in-use-is-not-the-system-delivered">The system in use is not the system delivered</h3>
+<p>The seventh idea says the first six keep interacting for the whole life of a system. Design, development and use shape each other. Design is an ongoing conversation among developers and between developers and the people who will use the system. Even project selection is shaped by politics and strategy: who sponsors, which problem gets funded, what the sponsor must show the owner. Implementation is a social process. The result is technology-in-use, which is what the system becomes in daily practice, workarounds included.</p>
+<p>Follow it at Pulse. A week after the Riverside go-live, the front desk keeps a paper note beside the console listing regulars who need a seat held. That note is a workaround, and a workaround is a requirement that nobody has written yet. Two months later, instructors ask for a way to pin seats for their regulars, the worry the case packet recorded on day one. Six months later managers redefine what the weekly report counts as a no-show. None of this means the analysis was poor. It means use taught something the analysis could not.</p>
+<h3 id="three-loops">Three loops</h3>
+<ul>
+<li><strong>Use to requirements.</strong> Workarounds and requests reveal needs. Treat them as discovery.</li>
+<li><strong>Use to context.</strong> Once members get automatic promotion at Riverside, they expect it at Eastgate, so the setting changes.</li>
+<li><strong>Design to use.</strong> Rules teach people how to behave, as the waitlist hedging example showed.</li>
+</ul>
+<h3 id="governing-co-evolution">Governing co-evolution</h3>
+<p>Change after launch is certain, so the question is whether it is governed. A helpful triage question for a request is: does it serve a goal in the business case, or does it reveal a goal we missed, and who loses if we grant it? Calling every request scope creep ignores the second possibility. Four practices make change governable:</p>
+<ul>
+<li>A channel for requests, and a named owner who decides.</li>
+<li>A cadence: a review at about ninety days, then at regular intervals.</li>
+<li>Living artifacts: keep the traceability matrix and the models current, so that you can judge a change by its ripple.</li>
+<li>Tests as memory: an automated test records what was agreed, so a change that breaks agreed behavior is noticed.</li>
+</ul>
+<p>Adaptive methods from Week 4 build co-evolution into the process through short cycles and user feedback. A predictive plan needs an explicit change-control process and maintenance releases to do the same job. After go-live, both become the support, maintenance and assessment work that Lecture 15A described.</p>
+<h3 id="putting-numbers-on-the-review">Putting numbers on the review</h3>
+<p>A post-implementation review compares measured results with the business case. For Pulse that means booking complaints against the target of under 40 a month (from about 150), no-shows against 6 to 8 percent (from about 12 percent) and members retained, the assumption on which most of the Lecture 3A payback figure rested. Co-evolution adds one more duty. If behavior has changed so much that a metric no longer measures what it was meant to, say so and revise the metric instead of forcing the data to fit.</p></section>
+<section class="lsec" id="applying-the-seven-ideas-across-the-lifecycle"><h2>Applying the seven ideas across the lifecycle</h2><p>The ideas are not a phase. They are a pass you make over the work at each phase, asking where each idea is most likely to bite and where you will record the answer.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Ideas most likely to bite</th>
+<th>Question to ask</th>
+<th>Where you record the answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning</td>
+<td>1, 2, 6</td>
+<td>Who surrounds the system, who gains or loses, and which components have fixed end dates?</td>
+<td>Stakeholder analysis, business case assumptions</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>1, 2, 4</td>
+<td>Have we heard the groups that lose? Why do we need each item of personal data?</td>
+<td>Requirements, use-case descriptions, trace notes</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>2, 4, 5, 6</td>
+<td>Which defaults encode values? Where are the component boundaries?</td>
+<td>Strategy recommendation, method specifications, deployment diagram, decision log</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>1, 3, 4</td>
+<td>Do tests include reasonable misuse? Do training and policy fit each setting?</td>
+<td>Test plan, conversion and training plan</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>3, 6, 7</td>
+<td>Did the target move for the right reason? What is changing under us? Who decides changes?</td>
+<td>Post-implementation review, change queue, configuration inventory</td>
+</tr>
+</tbody>
+</table></div>
+<p>A five-minute pass before each sign-off uses seven short questions, one per idea: Where will this be used and by whom? Who benefits, who pays and who decided? What will a reasonable person do in response? Do we need this data and who sees it? What did we choose, what did we configure and who owns it? Where is each component heading? How will we hear what use teaches us? If you cannot answer one, that is the finding.</p></section>
+<section class="lsec" id="the-whole-course-on-one-map"><h2>The whole course on one map</h2><p>The SDLC from Week 3 has four phases: planning, analysis, design and implementation. Every week of the course produced an artifact that belongs in one of them, and the artifacts are not independent. Each is built from earlier ones and checked against them.</p>
+<figure class="diagram" id="fig-w15b-course-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 544" role="img" aria-label="A concept map with a foundations band across the top, four SDLC phase columns listing the course topics and weeks, a dashed arrow showing findings returning to earlier phases, and a social informatics band across the bottom"><title>The whole course on one SDLC map</title><desc>A concept map of the course. A foundations band across the top covers systems, information systems, technology and society. Below it are four columns for the SDLC phases. Planning holds the business case and feasibility, and methodology choice. Analysis holds requirements and traceability, use cases, the class model, and the activity, sequence and state models. Design holds strategy and layers, class and method design, the data layers, the human interaction layer and the physical architecture. Implementation holds construction and testing, conversion and change management, and support and post-implementation review. Arrows run left to right between phases and a dashed arrow runs back, showing that findings return to earlier phases. A band across the bottom shows social informatics running through every phase.</desc><defs><marker id="w15b-course-map-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker><marker id="w15b-course-map-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-accent" x="10" y="10" width="720" height="46" rx="10"/><text class="dg-text" x="370" y="31" text-anchor="middle" style="font-size:13px;font-weight:700;">Foundations: systems, information systems, technology and society, adoption</text><text class="dg-muted" x="370" y="48" text-anchor="middle" style="font-size:12px;">Weeks 1 and 2: boundary, inputs and outputs, three views, diffusion, TOE, hype cycle</text><rect class="dg-accent" x="11" y="74" width="160" height="34" rx="8"/><text class="dg-text" x="91.0" y="95.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Planning</text><rect class="dg-box" x="11" y="122" width="160" height="44" rx="8"/><text class="dg-text" x="91.0" y="148.0" text-anchor="middle" style="font-size:12px;">Context and stakeholders</text><rect class="dg-box" x="11" y="174" width="160" height="44" rx="8"/><text class="dg-text" x="91.0" y="192.0" text-anchor="middle" style="font-size:12px;">Business case, feasibility</text><text class="dg-text" x="91.0" y="208.0" text-anchor="middle" style="font-size:12px;">W2, W3</text><rect class="dg-box" x="11" y="226" width="160" height="44" rx="8"/><text class="dg-text" x="91.0" y="244.0" text-anchor="middle" style="font-size:12px;">Methodology choice</text><text class="dg-text" x="91.0" y="260.0" text-anchor="middle" style="font-size:12px;">W3, W4</text><rect class="dg-accent" x="197" y="74" width="160" height="34" rx="8"/><text class="dg-text" x="277.0" y="95.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Analysis</text><rect class="dg-box" x="197" y="122" width="160" height="44" rx="8"/><text class="dg-text" x="277.0" y="140.0" text-anchor="middle" style="font-size:12px;">Requirements, traceability</text><text class="dg-text" x="277.0" y="156.0" text-anchor="middle" style="font-size:12px;">W4, W5</text><rect class="dg-box" x="197" y="174" width="160" height="44" rx="8"/><text class="dg-text" x="277.0" y="192.0" text-anchor="middle" style="font-size:12px;">Use-case model</text><text class="dg-text" x="277.0" y="208.0" text-anchor="middle" style="font-size:12px;">W5</text><rect class="dg-box" x="197" y="226" width="160" height="44" rx="8"/><text class="dg-text" x="277.0" y="244.0" text-anchor="middle" style="font-size:12px;">Class model</text><text class="dg-text" x="277.0" y="260.0" text-anchor="middle" style="font-size:12px;">W6</text><rect class="dg-box" x="197" y="278" width="160" height="44" rx="8"/><text class="dg-text" x="277.0" y="296.0" text-anchor="middle" style="font-size:12px;">Activity, sequence, state</text><text class="dg-text" x="277.0" y="312.0" text-anchor="middle" style="font-size:12px;">W7</text><rect class="dg-accent" x="383" y="74" width="160" height="34" rx="8"/><text class="dg-text" x="463.0" y="95.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Design</text><rect class="dg-box" x="383" y="122" width="160" height="44" rx="8"/><text class="dg-text" x="463.0" y="140.0" text-anchor="middle" style="font-size:12px;">Strategy and layers</text><text class="dg-text" x="463.0" y="156.0" text-anchor="middle" style="font-size:12px;">W8</text><rect class="dg-box" x="383" y="174" width="160" height="44" rx="8"/><text class="dg-text" x="463.0" y="192.0" text-anchor="middle" style="font-size:12px;">Class and method design</text><text class="dg-text" x="463.0" y="208.0" text-anchor="middle" style="font-size:12px;">W10</text><rect class="dg-box" x="383" y="226" width="160" height="44" rx="8"/><text class="dg-text" x="463.0" y="244.0" text-anchor="middle" style="font-size:12px;">Data and access layers</text><text class="dg-text" x="463.0" y="260.0" text-anchor="middle" style="font-size:12px;">W11</text><rect class="dg-box" x="383" y="278" width="160" height="44" rx="8"/><text class="dg-text" x="463.0" y="296.0" text-anchor="middle" style="font-size:12px;">Human interaction layer</text><text class="dg-text" x="463.0" y="312.0" text-anchor="middle" style="font-size:12px;">W12</text><rect class="dg-box" x="383" y="330" width="160" height="44" rx="8"/><text class="dg-text" x="463.0" y="348.0" text-anchor="middle" style="font-size:12px;">Physical architecture</text><text class="dg-text" x="463.0" y="364.0" text-anchor="middle" style="font-size:12px;">W13</text><rect class="dg-accent" x="569" y="74" width="160" height="34" rx="8"/><text class="dg-text" x="649.0" y="95.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Implementation</text><rect class="dg-box" x="569" y="122" width="160" height="44" rx="8"/><text class="dg-text" x="649.0" y="140.0" text-anchor="middle" style="font-size:12px;">Construction, testing</text><text class="dg-text" x="649.0" y="156.0" text-anchor="middle" style="font-size:12px;">W14</text><rect class="dg-box" x="569" y="174" width="160" height="44" rx="8"/><text class="dg-text" x="649.0" y="192.0" text-anchor="middle" style="font-size:12px;">Conversion, change plan</text><text class="dg-text" x="649.0" y="208.0" text-anchor="middle" style="font-size:12px;">W15A</text><rect class="dg-box" x="569" y="226" width="160" height="44" rx="8"/><text class="dg-text" x="649.0" y="244.0" text-anchor="middle" style="font-size:12px;">Support, assessment</text><text class="dg-text" x="649.0" y="260.0" text-anchor="middle" style="font-size:12px;">W15A</text><path class="dg-line" d="M171.0 91.0 L197.0 91.0" marker-end="url(#w15b-course-map-m-filled)"/><path class="dg-line" d="M357.0 91.0 L383.0 91.0" marker-end="url(#w15b-course-map-m-filled)"/><path class="dg-line" d="M543.0 91.0 L569.0 91.0" marker-end="url(#w15b-course-map-m-filled)"/><path class="dg-dash" d="M650.0 410.0 L90.0 410.0" marker-end="url(#w15b-course-map-m-open)"/><text class="dg-text" x="370.0" y="402.0" text-anchor="middle" style="font-size:12px;">findings return to earlier phases</text><text class="dg-muted" x="370" y="436" text-anchor="middle" style="font-size:12px;">Each artifact is checked against its neighbors: balancing across models, traceability back to requirements.</text><rect class="dg-warn" x="10" y="452" width="720" height="52" rx="10"/><text class="dg-text" x="370" y="474" text-anchor="middle" style="font-size:13px;font-weight:700;">Social informatics runs through every phase</text><text class="dg-muted" x="370" y="492" text-anchor="middle" style="font-size:12px;">Week 2 asks who gains and loses; Week 15 names all seven ideas and the closing review</text><text class="dg-muted" x="370" y="530" text-anchor="middle" style="font-size:12px;">Midterm review (Week 9) and final review (this lecture) cut across the columns instead of adding a phase.</text></svg><figcaption>The whole course on one map. Planning, analysis, design and implementation hold the artifacts. The dashed arrow reminds you that findings travel backward, and the bottom band shows that social informatics runs through every phase.</figcaption></figure>
+<h3 id="what-each-phase-produces-and-how-it-is-checked">What each phase produces and how it is checked</h3>
+<ul>
+<li><strong>Planning</strong> produces a decision to proceed. It is checked by the three feasibility lenses (technical, economic, organizational), a payback check and an honest do-nothing option.</li>
+<li><strong>Analysis</strong> produces requirements and models: use cases, a class model and behavioral models. They are checked by traceability (every use case traces to a requirement, every requirement to a model) and by balancing (every state machine event appears as a message somewhere, every class is used by some behavior).</li>
+<li><strong>Design</strong> turns the models into a buildable plan: strategy, layers, method specifications, data, screens and architecture. It is checked by verifying fidelity back to analysis, by coupling, cohesion and instability, and by tracing each nonfunctional requirement to an architecture decision.</li>
+<li><strong>Implementation</strong> builds, tests and delivers. Four levels of testing each point back to something specified: unit tests to method specifications, integration tests to the architecture, system tests to the requirements and nonfunctional targets, and acceptance tests to the users' needs. Conversion and change management then move the people and the data.</li>
+</ul>
+<p>Verification asks whether we built it right. Validation asks whether we built the right thing. The checks above include both, and the social informatics pass is mostly validation.</p>
+<h3 id="three-threads-through-every-phase">Three threads through every phase</h3>
+<ol>
+<li><strong>Traceability.</strong> If you can follow a requirement from its source to its test and rollout, you can judge any change by its ripple.</li>
+<li><strong>Trade-offs written down.</strong> The strategy matrix with constraints screened before scores, the decision log with serve-and-strain marks and the owners of accepted tensions are all the same habit.</li>
+<li><strong>Social context.</strong> The seven ideas, applied as a pass at each phase.</li>
+</ol>
+<figure class="widget" id="widget-course-sdlc-map" data-widget="course-sdlc-map"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Explore the fourteen artifacts of the course. Pick a Pulse change, mark the artifacts you think must change, reveal the ripple and compare, or switch to the seven-ideas view to see where each idea bites and what the analyst does.</figcaption></figure>
+<p>Use the widget in three steps. In the plain map, select a few artifacts and read what each answers and what feeds it. In Apply a change, choose a change before you look at any answer, mark the artifacts you expect to be rewritten, then reveal the ripple. Pay attention to how few cells light up for the Northside change and how many for the instructor request. In the seven-ideas view, pick an idea and see the artifacts where it bites hardest.</p></section>
+<section class="lsec" id="one-requirement-through-the-whole-lifecycle"><h2>One requirement through the whole lifecycle</h2><p>The best way to see the course as one thing is to follow one requirement all the way through. Take FR-03 from Assignment 2: the system shall auto-promote the next waitlisted member when a spot opens.</p>
+<figure class="diagram" id="fig-w15b-requirement-thread"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 372" role="img" aria-label="Twelve boxes in three rows follow FR-03 from the booking complaints problem through requirement, use case, class model, state machine, build or buy demonstration, method specification, data, screen, architecture, test and rollout"><title>One requirement through the whole lifecycle</title><desc>Twelve boxes in three rows of four, read left to right and top to bottom, follow the Pulse Fitness requirement FR-03, automatically promote the next waitlisted member when a spot opens. Step one is the problem, about 150 booking complaints a month. Step two is the requirement. Step three is the Join Waitlist use case extending Book a Class. Step four is the class model. Step five is the Booking state machine transition from Waitlisted to Confirmed. Step six is the build or buy demonstration. Step seven is the method specification. Step eight is stored waitlist data. Step nine is the screen. Step ten is the architecture. Step eleven is the test. Step twelve is conversion and the post-implementation review.</desc><defs><marker id="w15b-requirement-thread-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker></defs><rect class="dg-box" x="10" y="14" width="160" height="66" rx="8"/><text class="dg-text" x="90.0" y="35.0" text-anchor="middle" style="font-size:13px;font-weight:700;">1  Problem</text><text class="dg-text" x="90.0" y="51.0" text-anchor="middle" style="font-size:12px;">About 150 booking</text><text class="dg-text" x="90.0" y="67.0" text-anchor="middle" style="font-size:12px;">complaints a month</text><rect class="dg-accent" x="194" y="14" width="160" height="66" rx="8"/><text class="dg-text" x="274.0" y="35.0" text-anchor="middle" style="font-size:13px;font-weight:700;">2  Requirement</text><text class="dg-text" x="274.0" y="51.0" text-anchor="middle" style="font-size:12px;">FR-03: promote next</text><text class="dg-text" x="274.0" y="67.0" text-anchor="middle" style="font-size:12px;">waitlisted member</text><rect class="dg-box" x="378" y="14" width="160" height="66" rx="8"/><text class="dg-text" x="458.0" y="35.0" text-anchor="middle" style="font-size:13px;font-weight:700;">3  Use case</text><text class="dg-text" x="458.0" y="51.0" text-anchor="middle" style="font-size:12px;">Join Waitlist extends</text><text class="dg-text" x="458.0" y="67.0" text-anchor="middle" style="font-size:12px;">Book a Class</text><rect class="dg-box" x="562" y="14" width="160" height="66" rx="8"/><text class="dg-text" x="642.0" y="35.0" text-anchor="middle" style="font-size:13px;font-weight:700;">4  Class model</text><text class="dg-text" x="642.0" y="51.0" text-anchor="middle" style="font-size:12px;">ClassSession has many</text><text class="dg-text" x="642.0" y="67.0" text-anchor="middle" style="font-size:12px;">Bookings with status</text><rect class="dg-accent" x="10" y="132" width="160" height="66" rx="8"/><text class="dg-text" x="90.0" y="153.0" text-anchor="middle" style="font-size:13px;font-weight:700;">5  State machine</text><text class="dg-text" x="90.0" y="169.0" text-anchor="middle" style="font-size:12px;">Waitlisted to Confirmed</text><text class="dg-text" x="90.0" y="185.0" text-anchor="middle" style="font-size:12px;">on spotOpened</text><rect class="dg-accent" x="194" y="132" width="160" height="66" rx="8"/><text class="dg-text" x="274.0" y="153.0" text-anchor="middle" style="font-size:13px;font-weight:700;">6  Strategy</text><text class="dg-text" x="274.0" y="169.0" text-anchor="middle" style="font-size:12px;">Demo must show Elite</text><text class="dg-text" x="274.0" y="185.0" text-anchor="middle" style="font-size:12px;">priority waitlist</text><rect class="dg-accent" x="378" y="132" width="160" height="66" rx="8"/><text class="dg-text" x="458.0" y="153.0" text-anchor="middle" style="font-size:13px;font-weight:700;">7  Method spec</text><text class="dg-text" x="458.0" y="169.0" text-anchor="middle" style="font-size:12px;">promoteNext: pre and</text><text class="dg-text" x="458.0" y="185.0" text-anchor="middle" style="font-size:12px;">postconditions</text><rect class="dg-accent" x="562" y="132" width="160" height="66" rx="8"/><text class="dg-text" x="642.0" y="153.0" text-anchor="middle" style="font-size:13px;font-weight:700;">8  Data</text><text class="dg-text" x="642.0" y="169.0" text-anchor="middle" style="font-size:12px;">Join time and tier</text><text class="dg-text" x="642.0" y="185.0" text-anchor="middle" style="font-size:12px;">stored, read in order</text><rect class="dg-box" x="10" y="250" width="160" height="66" rx="8"/><text class="dg-text" x="90.0" y="271.0" text-anchor="middle" style="font-size:13px;font-weight:700;">9  Screen</text><text class="dg-text" x="90.0" y="287.0" text-anchor="middle" style="font-size:12px;">Class full: join waitlist</text><text class="dg-text" x="90.0" y="303.0" text-anchor="middle" style="font-size:12px;">and show position</text><rect class="dg-box" x="194" y="250" width="160" height="66" rx="8"/><text class="dg-text" x="274.0" y="271.0" text-anchor="middle" style="font-size:13px;font-weight:700;">10  Architecture</text><text class="dg-text" x="274.0" y="287.0" text-anchor="middle" style="font-size:12px;">Promotion runs on server,</text><text class="dg-text" x="274.0" y="303.0" text-anchor="middle" style="font-size:12px;">notice via provider</text><rect class="dg-accent" x="378" y="250" width="160" height="66" rx="8"/><text class="dg-text" x="458.0" y="271.0" text-anchor="middle" style="font-size:13px;font-weight:700;">11  Test</text><text class="dg-text" x="458.0" y="287.0" text-anchor="middle" style="font-size:12px;">Cancel in full class;</text><text class="dg-text" x="458.0" y="303.0" text-anchor="middle" style="font-size:12px;">first in line confirmed</text><rect class="dg-box" x="562" y="250" width="160" height="66" rx="8"/><text class="dg-text" x="642.0" y="271.0" text-anchor="middle" style="font-size:13px;font-weight:700;">12  Rollout, review</text><text class="dg-text" x="642.0" y="287.0" text-anchor="middle" style="font-size:12px;">Phased by studio; watch</text><text class="dg-text" x="642.0" y="303.0" text-anchor="middle" style="font-size:12px;">no-show rate vs 12%</text><path class="dg-line" d="M170.0 47.0 L194.0 47.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M354.0 47.0 L378.0 47.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M538.0 47.0 L562.0 47.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M642.0 80.0 L642.0 106.0 L90.0 106.0 L90.0 132.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M170.0 165.0 L194.0 165.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M354.0 165.0 L378.0 165.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M538.0 165.0 L562.0 165.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M642.0 198.0 L642.0 224.0 L90.0 224.0 L90.0 250.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M170.0 283.0 L194.0 283.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M354.0 283.0 L378.0 283.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><path class="dg-line" d="M538.0 283.0 L562.0 283.0" marker-end="url(#w15b-requirement-thread-m-filled)"/><text class="dg-muted" x="370" y="352" text-anchor="middle" style="font-size:12px;">Shaded boxes all depend on one definition of next in line: Elite priority first, then time of joining.</text></svg><figcaption>One requirement, twelve artifacts. The shaded boxes all depend on one definition of next in line, Elite priority first and then time of joining.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Weeks</th>
+<th>Artifact</th>
+<th>What verifies it</th>
+<th>Idea most likely to bite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Problem</td>
+<td>1 to 3</td>
+<td>About 150 booking complaints a month; target under 40</td>
+<td>Business case and feasibility lenses</td>
+<td>6 (the ClassSpot end date)</td>
+</tr>
+<tr>
+<td>2. Requirement</td>
+<td>4 and 5</td>
+<td>FR-03 with a source in the case packet</td>
+<td>Quality checks; entry in the traceability matrix</td>
+<td>2 (whose queue order?)</td>
+</tr>
+<tr>
+<td>3. Use case</td>
+<td>5</td>
+<td>Join Waitlist extends Book a Class at the extension point class is full</td>
+<td>Include versus extend rules; trace to FR-03</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4. Class model</td>
+<td>6</td>
+<td>ClassSession holds Bookings; Booking has a status</td>
+<td>Check against use cases; multiplicities</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5. State machine</td>
+<td>7</td>
+<td>Waitlisted to Confirmed on spotOpened when next in line</td>
+<td>Guards do not overlap; events appear in sequences</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>6. Strategy</td>
+<td>8</td>
+<td>A demonstration of the Elite priority waitlist before any contract</td>
+<td>Hard-constraint screen, then weighted matrix</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>7. Method spec</td>
+<td>10</td>
+<td>promoteNext with a precondition (a seat opened) and a postcondition (one booking confirmed)</td>
+<td>Contract review</td>
+<td>5</td>
+</tr>
+<tr>
+<td>8. Data</td>
+<td>11</td>
+<td>Tier and join time stored; order computed when needed</td>
+<td>Mapping from the class model</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9. Screen</td>
+<td>12</td>
+<td>Class-full screen with join-waitlist and the member's position</td>
+<td>Six interface principles audit</td>
+<td>1, 4</td>
+</tr>
+<tr>
+<td>10. Architecture</td>
+<td>13</td>
+<td>Promotion runs on the server; notices go through an outside provider</td>
+<td>Nonfunctional trace; failure walkthrough</td>
+<td>6</td>
+</tr>
+<tr>
+<td>11. Test</td>
+<td>14</td>
+<td>Cancel in a full class and check that the first in line is confirmed</td>
+<td>Test plan traced to FR-03</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12. Rollout and review</td>
+<td>15</td>
+<td>Phased by studio; no-show rate watched against the 12 percent baseline</td>
+<td>Post-implementation review</td>
+<td>3, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three observations make the table useful. First, the phrase next in line appears in at least six of these artifacts. If each author defines it separately, the definitions drift, which is exactly what the Week 8 review log found when it showed that the waitlist order was undefined in the models. A single definition, written once and traced, removes the drift. Second, the idea column is never empty: no step is purely technical. Third, a change to the rule, such as the one in the worked example below, touches every shaded box, and the traceability matrix is what tells you which ones before you begin.</p></section>
+<section class="lsec" id="final-review-choosing-the-right-tool"><h2>Final review: choosing the right tool</h2><p>The midterm review in Lecture 9A organized the first half of the course by decision, and the same approach works for the whole course. Instead of memorizing topics, learn to hear a question and name the tool that answers it.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>If the question is</th>
+<th>Reach for</th>
+<th>Taught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is this worth doing, and can we?</td>
+<td>Three feasibility lenses, business case, payback and its key assumption</td>
+<td>Week 3</td>
+</tr>
+<tr>
+<td>How should we run the work?</td>
+<td>Methodology fit by clarity, risk, urgency and team; most programs are hybrid</td>
+<td>Week 4</td>
+</tr>
+<tr>
+<td>What do users need, and how well?</td>
+<td>The five gathering techniques; functional versus nonfunctional; quality checks</td>
+<td>Week 4</td>
+</tr>
+<tr>
+<td>Does every requirement lead somewhere?</td>
+<td>Traceability matrix, as-is and to-be</td>
+<td>Week 5</td>
+</tr>
+<tr>
+<td>What can each actor do?</td>
+<td>Use-case diagram and fully dressed description</td>
+<td>Week 5</td>
+</tr>
+<tr>
+<td>What must the system know?</td>
+<td>Class diagram, CRC cards</td>
+<td>Week 6</td>
+</tr>
+<tr>
+<td>What happens, in what order, and how does an object's life run?</td>
+<td>Activity, sequence, state machine</td>
+<td>Week 7</td>
+</tr>
+<tr>
+<td>Build, buy or outsource?</td>
+<td>Strategy matrix with hard-constraint screens first</td>
+<td>Week 8</td>
+</tr>
+<tr>
+<td>Is the design tangled?</td>
+<td>Coupling, cohesion, connascence, instability</td>
+<td>Week 8</td>
+</tr>
+<tr>
+<td>How exactly does a class behave, and has this problem been solved?</td>
+<td>Contracts, specifications, design patterns</td>
+<td>Week 10</td>
+</tr>
+<tr>
+<td>How do we store and reach the data?</td>
+<td>Persistence choice, data access layer, CRUD mapping</td>
+<td>Week 11</td>
+</tr>
+<tr>
+<td>Is the screen usable?</td>
+<td>Six interface principles, navigation, input validation, wireframes</td>
+<td>Week 12</td>
+</tr>
+<tr>
+<td>Where does it run and what does failure cost?</td>
+<td>NFR targets, architecture decisions, deployment diagram</td>
+<td>Week 13</td>
+</tr>
+<tr>
+<td>Does it work?</td>
+<td>Unit, integration, system and acceptance testing; defect tracking</td>
+<td>Week 14</td>
+</tr>
+<tr>
+<td>How do we move people and data over?</td>
+<td>Conversion strategy, change management, training</td>
+<td>Week 15, Lecture A</td>
+</tr>
+<tr>
+<td>What will it do to people and the organization over time?</td>
+<td>The seven social informatics ideas</td>
+<td>Weeks 2 and 15</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="distinctions-to-keep-straight">Distinctions to keep straight</h3>
+<ul>
+<li><strong>Include versus extend.</strong> Include is mandatory, reusable behavior of the base use case; extend is optional or conditional behavior added at an extension point. Verify Active Membership is included in Book a Class; Join Waitlist extends it.</li>
+<li><strong>Aggregation versus composition.</strong> Aggregation is a whole-part link in which the part can outlive the whole (hollow diamond). Composition ties the part's life to one whole (filled diamond).</li>
+<li><strong>Class diagram versus database diagram.</strong> A class diagram models what the business knows and does; a database diagram models storage.</li>
+<li><strong>Precondition, postcondition, invariant.</strong> What must hold before a call, what the call guarantees afterward, and what is always true.</li>
+<li><strong>Deferred event.</strong> A deferred event is held in a pool until the object reaches a state that can handle it.</li>
+<li><strong>Coupling, cohesion and instability.</strong> Between modules (keep low), within a module (keep high), and I = Ce / (Ca + Ce).</li>
+<li><strong>Architectures.</strong> Server-based, client-based (clients do presentation, application and data-access logic and the file server only stores files) and client-server in two-tier, three-tier and n-tier form. Three-tier or n-tier client-server, often on a cloud, is the mainstream pattern today.</li>
+<li><strong>NoSQL.</strong> MongoDB is a document store with JSON-like documents, not an object-oriented database; time-series stores are another NoSQL family.</li>
+<li><strong>Scrum.</strong> A lightweight framework with defined roles (Product Owner, Scrum Master, developers) and self-managing teams. It is one Agile framework, not a synonym for Agile.</li>
+<li><strong>Hype cycle.</strong> After the peak of inflated expectations comes the Trough of Disillusionment, then the slope of enlightenment and the plateau of productivity.</li>
+<li><strong>Conversion.</strong> Direct versus parallel is the style; pilot, phased and simultaneous is the location; whole system versus modular is the scope. The document is a conversion plan.</li>
+<li><strong>Hawthorne effect.</strong> People change their behavior when they know they are observed, which is a caution for the observation technique.</li>
+</ul>
+<h3 id="five-habits-of-a-good-analyst">Five habits of a good analyst</h3>
+<ol>
+<li>Trace it: know where each requirement came from and where it went.</li>
+<li>Check each artifact against its neighbors before you trust it.</li>
+<li>Put constraints before scores, so a hard limit cannot be bought off with points.</li>
+<li>Write the trade-off down with an owner, including the ones you accept.</li>
+<li>Plan to look after go-live, because the system will keep changing and so will its setting.</li>
+</ol>
+<p>To study, take the map and tell the story of one requirement from FR-03 to the review without notes, then tell it again for a second requirement such as FR-08, equipment issue logging in under two minutes. Wherever you stall, that is the week to reread.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>At Pulse Fitness, the sponsor, Renee Okafor, proposes a change after the first quarter of operation: extend the priority waitlist from Elite members to Premium members, so that Premium members also go ahead of Basic members when a seat opens. You are the systems analyst. Work through the change with the ripple view and the seven-idea pass. All member names and queue arrangements below are illustrative assumptions for the exercise; the tier names and the Elite priority come from the case packet.</p>
+<p><strong>Step 1: make the rule concrete.</strong> A full class has six people waiting, in order of joining: Ana (Basic), Ben (Premium), Chen (Elite), Dee (Basic), Eli (Premium) and Fay (Elite). The current rule puts Elite first and then everyone else by time of joining. The proposed rule ranks Elite, then Premium, then Basic, with time of joining inside each tier.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Place in the promotion order</th>
+<th>Current rule</th>
+<th>Proposed rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chen (Elite)</td>
+<td>Chen (Elite)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fay (Elite)</td>
+<td>Fay (Elite)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ana (Basic)</td>
+<td>Ben (Premium)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ben (Premium)</td>
+<td>Eli (Premium)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dee (Basic)</td>
+<td>Ana (Basic)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Eli (Premium)</td>
+<td>Dee (Basic)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If two or three seats typically open before a full class (an illustrative figure), Ana, who joined first, is promoted under the current rule when three seats open and under the proposed rule only when five open. In this queue a Basic member would almost never get in. That is the winners and losers pattern from Lecture 2B in six lines.</p>
+<p><strong>Step 2: find the ripple.</strong> Use the map. Four artifacts must change and several need review.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Effect</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement FR-03</td>
+<td>Must change: the wording and every trace link</td>
+<td>Edit the requirement first, then follow the matrix forward</td>
+</tr>
+<tr>
+<td>Booking state machine</td>
+<td>Must change: the guard next in line needs a new definition</td>
+<td>Redefine the guard once and refer to it from the sequence diagrams</td>
+</tr>
+<tr>
+<td>promoteNext method specification</td>
+<td>Must change: ordering rule and postcondition</td>
+<td>Keep the order as a replaceable sort key</td>
+</tr>
+<tr>
+<td>Test plan</td>
+<td>Must change: ordering cases</td>
+<td>Add mixed-tier cases like the table above</td>
+</tr>
+<tr>
+<td>Vendor demonstration (Week 8 condition)</td>
+<td>Review: the platform must support two priority tiers</td>
+<td>Repeat the scripted demonstration</td>
+</tr>
+<tr>
+<td>Data layer</td>
+<td>Review: queries sort by tier rank, then time</td>
+<td>Check indexes; keep join time and tier, compute position</td>
+</tr>
+<tr>
+<td>Screens and communication</td>
+<td>Review: position shown to a member now means something new</td>
+<td>Reword the position text; tell members before the rule applies</td>
+</tr>
+</tbody>
+</table></div>
+<p>The architecture needs no change. That is itself information.</p>
+<p><strong>Step 3: run the seven-idea pass.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Context</td>
+<td>Instructors whose regulars are Basic members will hear about the rule at the desk, not from corporate.</td>
+</tr>
+<tr>
+<td>2 Not value-neutral</td>
+<td>The rule moves access toward higher-paying members and away from Basic members who joined first.</td>
+</tr>
+<tr>
+<td>3 Paradox</td>
+<td>If Basic members stop trusting the waitlist they may book more classes as a hedge or leave, which raises no-shows or churn.</td>
+</tr>
+<tr>
+<td>4 Ethics</td>
+<td>Treating members by tier is lawful and still needs a plain explanation they would accept.</td>
+</tr>
+<tr>
+<td>5 Configurability</td>
+<td>The tier order should be a setting with an owner and a change process, not code.</td>
+</tr>
+<tr>
+<td>6 Trajectories</td>
+<td>Decide whether a member who upgrades while waiting moves up. The platform's roadmap may or may not support that.</td>
+</tr>
+<tr>
+<td>7 Co-evolution</td>
+<td>This is one of many rule changes to come. A governed channel and a 90-day review make it routine.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 4: recommend.</strong> Do not ship the change as asked. Present the arithmetic to Renee and recommend a one-studio pilot with a measure agreed in advance, for example Basic member cancellations and complaints compared with the other three studios. Define next in line once, in one named rule, and reference it everywhere. Record the upgrade-while-waiting decision, the owner of the setting and the review date in the decision log. If the pilot shows a cost that the sponsor still accepts, the change goes ahead with its cost written down, which is what deciding knowingly means.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li><strong>Treating social informatics as a stakeholder meeting at the end.</strong> The ideas are a pass you make at every phase, and the cheapest time to find a loser is before the design hardens.</li>
+<li><strong>Reading "not value-neutral" as "technology decides" or as "every choice is a villain".</strong> The same waitlist can be run fairly or unfairly. The claim is only that design choices favor someone, and that the analyst should notice and make them visible.</li>
+<li><strong>Calling every post-launch request scope creep.</strong> Use teaches things analysis could not. Triage by asking whether the request serves a goal in the business case or reveals a missing one, and who loses.</li>
+<li><strong>Choosing a component without looking at its trajectory.</strong> Ask for the roadmap, the support dates and the export terms, and wrap the component so that a new version touches one place.</li>
+<li><strong>Studying the course as separate topics.</strong> If you cannot follow one requirement across the artifacts, the models will drift apart in practice and in the exam.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="0"><p class="cq">Two fitness chains buy the same booking package and get different results. Which social informatics idea explains this best?</p><div class="copts"><button type="button" class="copt" data-i="0">Systems are configurable, so each organization assembles its own mix of components, settings and routines</button><button type="button" class="copt" data-i="1">Technology is value-neutral, so results depend only on how hard people try</button><button type="button" class="copt" data-i="2">Systems follow trajectories, so the older chain always has the better version</button></div><p class="cwhy"><b class="cverdict"></b> Configurability says an ICT system is a unique assembly of parts and practices for each organization, so the same package produces different networks. Trajectories concern how components change over versions, which is a different question.</p></div>
+<div class="check" data-correct="1"><p class="cq">The payment gateway announces that its current interface version will stop working on a fixed date. What is the best analyst response, and which idea is it?</p><div class="copts"><button type="button" class="copt" data-i="0">Wait for the date and then fix whatever breaks; this is a paradoxical effect</button><button type="button" class="copt" data-i="1">Plan the migration inside the overlap window and confine the change behind the payment adapter; this is a trajectory</button><button type="button" class="copt" data-i="2">Ask the sponsor to add a new feature to compensate; this is co-evolution</button></div><p class="cwhy"><b class="cverdict"></b> A component's version history and end dates are its trajectory. An adapter limits the change to one place, and an overlap window gives time to migrate. Waiting wastes the option you paid for.</p></div>
+<div class="check" data-correct="0"><p class="cq">Waitlists grow, yet the no-show rate does not fall, because members join several waitlists and take whichever offer comes first. What is this?</p><div class="copts"><button type="button" class="copt" data-i="0">A paradoxical effect, because a feature meant to reduce no-shows produces a new kind of no-show</button><button type="button" class="copt" data-i="1">An ethical violation by the members who hedge</button><button type="button" class="copt" data-i="2">Proof that the waitlist requirement was wrong and should be removed</button></div><p class="cwhy"><b class="cverdict"></b> The members responded sensibly to a rule that costs nothing, and the response works against the purpose of the feature. The fix is to examine the incentive, for example with a confirm window, and then measure again.</p></div>
+<div class="check" data-correct="1"><p class="cq">Two months after go-live, instructors ask to pin seats for their regulars. Which reading best fits co-evolution?</p><div class="copts"><button type="button" class="copt" data-i="0">It is scope creep, so the request should be declined because the requirements were signed off</button><button type="button" class="copt" data-i="1">It is a signal from technology-in-use, so triage it against the business case and run it through the lifecycle as a new requirement</button><button type="button" class="copt" data-i="2">It is a defect in the original design, so the analyst should patch the database directly</button></div><p class="cwhy"><b class="cverdict"></b> Co-evolution says use reveals needs that analysis could not. Treat the request as a candidate requirement with an owner and a winners and losers check, then follow its ripple through the artifacts.</p></div>
+<div class="check" data-correct="2"><p class="cq">The sponsor changes the rule behind FR-03. Which artifact is the earliest one that must change?</p><div class="copts"><button type="button" class="copt" data-i="0">The test plan, because tests run last</button><button type="button" class="copt" data-i="1">The deployment diagram, because rules run on servers</button><button type="button" class="copt" data-i="2">The requirement FR-03 itself, because every later artifact traces back to it</button></div><p class="cwhy"><b class="cverdict"></b> A change that alters what the system must do starts at the requirement and flows forward through the traced models, specifications and tests. The deployment diagram usually does not change for a rule change.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 or 4 students.</p>
+<p><strong>Scenario.</strong> It is 90 days after the Riverside go-live of PBMS. The steering group asks you to run the first post-implementation review. Your team receives six observations. Each one is an illustrative scenario for the exercise.</p>
+<ol>
+<li>Front-desk staff at Harbor keep a paper list of regulars next to the console.</li>
+<li>Waitlists have doubled in length, but the no-show rate has not fallen from the 12 percent baseline.</li>
+<li>The booking platform's vendor announces that the next major release will drop the export format that the equipment module reads.</li>
+<li>The Eastgate manager set a six-hour cancellation cutoff while the other studios use twelve, and members who train at two studios are complaining.</li>
+<li>Instructors want to hold seats for regulars, and nobody owns the decision.</li>
+<li>A manager used check-in times to criticize a part-time associate in front of the team.</li>
+</ol>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 8 minutes) For each observation, name the one or two social informatics ideas that best explain it, and write a one-sentence reason that points to something in the observation.</li>
+<li>(8 to 15 minutes) Using the course SDLC map, mark for each observation the artifact that should have anticipated it and the artifact that must now be updated. Name the earliest one.</li>
+<li>(15 to 23 minutes) Write a response for each: what changes, who owns the decision, and one measure that will show whether the response worked.</li>
+<li>(23 to 28 minutes) Choose the two observations with the highest risk to members or staff, and write one sentence on who loses and how you would reduce the loss.</li>
+<li>(28 to 30 minutes) Swap with another team and check that every response has an owner and a measure.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page with a six-row table (idea, earliest artifact affected, response, owner, measure) and two sentences on the highest-risk observations.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Ideas are matched to evidence in each observation; artifacts named on the map are correct and the earliest affected one is identified</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Responses use case facts (tiers, studios, the 12 percent baseline, front-desk turnover) and respect the constraints of the project</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>One readable page; every response has an owner and a measurable check; the highest-risk items are easy to find</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Social informatics says that an information system is a social object as well as a technical one. Its seven ideas are that context affects meaning, that design is not value-neutral, that use has multiple and sometimes paradoxical effects, that systems raise ethical questions, that systems are configurable assemblies, that components follow trajectories, and that design, development and use co-evolve. The last three are structural and temporal: each organization ends up with a unique configuration, every component has a history that narrows later choices, and the system in use keeps changing with its users. The whole course is one chain of artifacts, each built from earlier ones and checked against them, and following FR-03 shows how a single idea such as next in line has to stay identical in six places. A change enters the chain at its earliest affected artifact and flows forward, which is why traceability and a post-implementation review matter. The final review is a decision guide: hear a question, name the tool.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>This is the last lecture. Finish Assignment 6, which asks you to synthesize your UI design, conversion plan and change risks across the semester; the week overview shows the due date. Then use the map and the distinctions list to prepare for the final exam, whose format and rules are on the exam page. After the course, the same habits apply in any project: trace it, check it, write the trade-off down, and look again after launch.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, the installation and operations chapter (Chapter 13 in the course reading plan): conversion, change management and post-implementation activities that frame the social context of a system.</li>
+<li>Kling, R., Rosenbaum, H. and Sawyer, S. (2005). <em>Understanding and Communicating Social Informatics</em>. A book-length introduction that organizes the field's key ideas; the basis for the seven ideas in this lecture. Verify exact citation details against the assigned social informatics readings.</li>
+<li>Orlikowski, W. J. (2000). Using technology and constituting structures: a practice lens for studying technology in organizations. <em>Organization Science</em>. The source of the practice view behind technology-in-use: people shape what a system becomes by how they use it.</li>
+<li>Association for Computing Machinery, <em>ACM Code of Ethics and Professional Conduct</em>. The professional standard behind the ethics checklist: avoid harm, be fair, respect privacy and be honest.</li>
+<li>Pulse Fitness case packet (course materials): the company, the PBMS scope, the constraints and the baseline figures. The ClassSpot end date and the Northside opening are case facts. Every other figure in this lecture, including release and gateway dates, queue examples and review intervals, is an illustrative assumption for the exercise.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-15-b-script.html">Script and scenes</a><a href="week-15-b-transcript.html">Transcript</a><a href="week-15-b-outline.html">Slides outline</a><a href="scripts/week-15-b-scenes.json">scenes.json</a><a href="scripts/week-15-b-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../exams/final.html" rel="next">Next: Final exam<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/course-sdlc-map.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.venv/
+course/**/__pycache__/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+node_modules/
+
+# Lecture-video pipeline: keep the final mp4 and the lightweight slide PNGs,
+# but not the bulky intermediate narration audio (regenerate with
+# scripts/video/lecture_video.py).
+media/*/audio/
+
+# Instructor-supplied reference material (not published; used only for topics, sequence, depth)
+reference/
+
+# Multi-part lecture videos supplied by the instructor (large; keep them out of git,
+# copy them into media/week-NN/ and run build_pages.py, which copies them into docs/media/)
+media/week-*/*-part-*.mp4
+docs/media/week-*/*-part-*.mp4
+
+# AI-grader output: reports contain student work and provisional scores; keep them out of git
+grading/reports/
+grading/submissions/
+
+# Secrets: never commit a real key
+.env
+.env.*
+!.env.example
+
+# Local secrets for any helper host (the helper currently runs in server/ and api/; these are for a future Worker)
+worker/.dev.vars

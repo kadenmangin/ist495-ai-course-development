@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "kind": "assignment",
+ "item": "assignment-02",
+ "title": "Requirements Determination Plan & Findings",
+ "week": 4,
+ "due": 5,
+ "points": 100,
+ "source": "course/assignments/assignment-02.md",
+ "solution_file": "course/assignments/assignment-02-solutions.md",
+ "context_files": [
+  "course/assignments/CASE-pulse-fitness.md"
+ ],
+ "objective": [],
+ "autograder": null,
+ "written": [
+  {
+   "id": "part-a",
+   "title": "Part A: Requirements Determination Plan",
+   "prompt": "## Part A — Requirements Determination Plan (30 points)\n\n**A1 (18).** For **each** of the five techniques (interviews, JAD, questionnaire, document analysis, observation), state: which Pulse role(s) or artifact(s) it would target, what you expect it to be best at surfacing, and one specific risk/bias for using it on this project.\n**A2 (12).** Justify a **sequence and combination** of techniques for this project (which first, which together) — not just a list, an order with reasoning, referencing the trade-offs (cost, speed, depth, breadth).",
+   "points": 30,
+   "criteria": [
+    {
+     "id": "A1",
+     "name": "A1 Technique coverage",
+     "points": 18,
+     "penalty": false,
+     "full_credit": "All 5, each with a real target, strength, and specific risk",
+     "levels": {
+      "exemplary": "All 5, each with a real target, strength, and specific risk",
+      "proficient": "4 solid",
+      "developing": "2–3",
+      "beginning": "0–1"
+     }
+    },
+    {
+     "id": "A2",
+     "name": "A2 Sequence & combination",
+     "points": 12,
+     "penalty": false,
+     "full_credit": "Reasoned order referencing trade-offs",
+     "levels": {
+      "exemplary": "Reasoned order referencing trade-offs",
+      "proficient": "Order given, reasoning thin",
+      "developing": "List with no order/reasoning",
+      "beginning": "Not attempted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-b",
+   "title": "Part B: Simulated Findings",
+   "prompt": "## Part B — Simulated Findings (40 points)\n\nYou are given **five raw stakeholder quotes** (write these yourself, staying plausible for the named role, e.g., a front-desk associate, an instructor, a studio manager, a member, an equipment coordinator — each complaining about or describing something from the case packet). For **each** quote:\n\n**B1 (5 pts each, 25 total).** Identify which technique most plausibly produced it.\n**B2 (15 total, 3 pts each).** Write one **business requirement**, one **functional requirement**, and one **nonfunctional requirement** derived from at least three of your five quotes (you do not need all three levels for every quote, but must produce at least 5 business, 5 functional, and 5 nonfunctional requirements total across the set).",
+   "points": 40,
+   "criteria": [
+    {
+     "id": "B1",
+     "name": "B1 Technique attribution",
+     "points": 25,
+     "penalty": false,
+     "full_credit": "All 5 plausible and well-justified",
+     "levels": {
+      "exemplary": "All 5 plausible and well-justified",
+      "proficient": "4 correct",
+      "developing": "2–3",
+      "beginning": "0–1"
+     }
+    },
+    {
+     "id": "B2",
+     "name": "B2 Requirement derivation",
+     "points": 15,
+     "penalty": false,
+     "full_credit": "≥5 each of business/functional/nonfunctional, correctly leveled",
+     "levels": {
+      "exemplary": "≥5 each of business/functional/nonfunctional, correctly leveled",
+      "proficient": "1 level short of target",
+      "developing": "2 levels short",
+      "beginning": "Mostly missing or mislabeled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "part-c",
+   "title": "Part C: Requirements Definition Document Excerpt",
+   "prompt": "## Part C — Requirements Definition Document Excerpt (30 points)\n\n**C1 (20).** Produce a requirements-definition table with at least **10 functional requirements** (across booking, membership, equipment, and reporting), each with: an ID, the requirement statement, and which stakeholder/quote (if any) it traces to.\n**C2 (10).** Write **3 nonfunctional requirements** with specific, testable targets (not vague quality words).",
+   "points": 30,
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "C1 Requirements table",
+     "points": 20,
+     "penalty": false,
+     "full_credit": "≥10 rows, clear IDs, real traceability",
+     "levels": {
+      "exemplary": "≥10 rows, clear IDs, real traceability",
+      "proficient": "8–9 rows or traceability thin",
+      "developing": "5–7 rows",
+      "beginning": "<5 rows"
+     }
+    },
+    {
+     "id": "C2",
+     "name": "C2 Nonfunctional targets",
+     "points": 10,
+     "penalty": false,
+     "full_credit": "3 specific, testable targets",
+     "levels": {
+      "exemplary": "3 specific, testable targets",
+      "proficient": "2 testable",
+      "developing": "1 testable",
+      "beginning": "None testable"
+     }
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "title": "Overall quality",
+   "prompt": "Judge the whole submission for the overall quality and presentation items below (organisation, correct terms, notation, length). These are not tied to one part.",
+   "points": 0,
+   "criteria": [
+    {
+     "id": "professionalism",
+     "name": "Professionalism",
+     "points": 10,
+     "penalty": true,
+     "full_credit": "Organized, clear, within length",
+     "levels": {
+      "exemplary": "Organized, clear, within length",
+      "proficient": "Minor issues",
+      "developing": "Disorganized",
+      "beginning": "Hard to follow"
+     }
+    }
+   ]
+  }
+ ],
+ "part_points": {
+  "A": 30,
+  "B": 40,
+  "C": 30
+ },
+ "id": "week-04-assignment-02"
+}

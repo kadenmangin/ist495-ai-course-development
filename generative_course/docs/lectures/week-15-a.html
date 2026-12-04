@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15 Lecture A: Installation and operation: conversion, change management and post-implementation</title>
+<meta name="description" content="Lecture A of week 15 of IST 420: Installation and operation: conversion, change management and post-implementation.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-15.html">Lectures</a> / <span>Week 15 Lecture A</span></p><h1 class="lec-title">Week 15 · Lecture A: Installation and operation: conversion, change management and post-implementation</h1><div class="lec-meta"><span class="badge">~52 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 52:20 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-15/week-15-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">7:19</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-2.mp4"><span class="t">Part 2</span><span class="d">9:11</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-3.mp4"><span class="t">Part 3</span><span class="d">10:16</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-4.mp4"><span class="t">Part 4</span><span class="d">7:47</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-5.mp4"><span class="t">Part 5</span><span class="d">8:52</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-15/week-15-a-part-6.mp4"><span class="t">Part 6</span><span class="d">8:55</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>A system that passes every test has still not been installed. Installation and operation cover the work of moving an organization from its old way of working to a new system and then keeping that system useful. This lecture starts with the three-stage model of change, unfreeze, move and refreeze, and with the cultural differences that shape how people take up a new technology. It then covers conversion, the technical side of the move: direct versus parallel conversion, pilot, phased and simultaneous rollout across locations, and whole-system versus modular conversion, together with the risk, cost and time trade-offs of each. DevOps and continuous delivery show what happens to conversion when releases become small and frequent. The people side follows: the sponsor, the change agent and the adopters, revising management policies, weighing costs and benefits stakeholder by stakeholder, motivating adoption and choosing training modes. We finish with post-implementation work (support, maintenance and project assessment) and apply everything to the go-live of the Pulse Booking and Membership System (PBMS) across four studios.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>Most of what a systems analyst produces is a plan for something that has not happened yet, and the conversion plan and the change management plan are the last two plans in the project. They decide whether the people who must use the system on Monday morning can do their jobs, whether the members at Pulse Fitness keep their reservations, and whether the money spent on analysis, design and construction ever turns into better work. A correct and tested system can still fail because the front desk was trained too late, because the one group that lost something never heard why, or because nobody owned the system once the project team left. You will use this lecture directly in Assignment 6, Part B and Part C, where you recommend a conversion strategy, sequence a rollout, design a training plan and name specific change risks, and in the final exam, which includes a conversion-strategy recommendation. Lecture 15B then steps back to ask why technology and the social setting around it shape each other.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Describe the unfreeze, move and refreeze stages and say which project activities belong to each, including the cultural factors that change how a group adopts a system. <span class="co-tag">CO-11</span></li>
+<li>Distinguish direct from parallel conversion, pilot from phased from simultaneous conversion, and whole-system from modular conversion, and rate each on risk, cost and time. <span class="co-tag">CO-10</span></li>
+<li>Recommend a conversion strategy for a described system, justify it against stated constraints, and explain when different pieces of one system deserve different strategies. <span class="co-tag">CO-10</span></li>
+<li>Build a change management plan that names the sponsor, change agent and adopters, revises policies, compares costs and benefits for each stakeholder group, chooses between informational and political motivation, and matches training modes to audiences. <span class="co-tag">CO-10</span><span class="co-tag">CO-11</span></li>
+<li>Explain system support, system maintenance and project assessment, and say how they help a new way of working become the normal one. <span class="co-tag">CO-10</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Unfreeze, move, refreeze</dt><dd>A three-stage model of organizational change: loosen existing habits, shift to the new system, then make the new way the routine one.</dd></div><div class="termcard"><dt>Migration plan</dt><dd>The plan for the move stage, with a technical part (install and convert data) and an organizational part (understanding and motivation).</dd></div><div class="termcard"><dt>Conversion plan</dt><dd>The technical plan for installing hardware, installing software and converting data so users can switch from the as-is system to the to-be system.</dd></div><div class="termcard"><dt>Direct conversion</dt><dd>The new system is switched on and the old one is switched off at the same moment.</dd></div><div class="termcard"><dt>Parallel conversion</dt><dd>Old and new systems both run, on the same real work, until the new one is trusted.</dd></div><div class="termcard"><dt>Pilot, phased and simultaneous conversion</dt><dd>Three ways to roll out across locations: try one location first, convert locations in sequence, or convert all at once.</dd></div><div class="termcard"><dt>Whole-system and modular conversion</dt><dd>Install every part of the new system at once, or one self-contained module at a time.</dd></div><div class="termcard"><dt>Continuous delivery</dt><dd>A DevOps practice in which every change is kept ready for release and updates reach users in many small, frequent steps.</dd></div><div class="termcard"><dt>Change management plan</dt><dd>The organizational counterpart of the conversion plan: revise policies, assess costs and benefits, motivate adoption and train.</dd></div><div class="termcard"><dt>Sponsor, change agent and adopter</dt><dd>The three roles in any major change: the person with authority who backs it, the person who leads it day to day, and each person who must change.</dd></div><div class="termcard"><dt>Informational and political strategies</dt><dd>Two ways to motivate adoption: persuade with evidence that the change is worth it, or use organizational power to require it.</dd></div><div class="termcard"><dt>Post-implementation activities</dt><dd>Support, maintenance and project assessment, which carry the system through its working life.</dd></div></dl></section>
+<section class="lsec" id="installation-is-a-change-problem-unfreeze-move-refreeze"><h2>Installation is a change problem: unfreeze, move, refreeze</h2><h3 id="three-stages-not-one-event">Three stages, not one event</h3>
+<p>Moving to a new system, whether or not a computer is involved, is among the hardest things an organization does. People have habits, shortcuts and relationships built around the as-is system, and a new system rearranges all three. A widely used way to think about this is the model of change associated with the social psychologist Kurt Lewin, which describes three stages.</p>
+<p><strong>Unfreeze.</strong> Before anything changes, the habits and norms that hold the old way in place have to loosen. In project terms this starts long before installation: people learn that a new system is being built, some of them take part in requirements work and testing, and leaders say plainly why the old way is no longer enough. Unfreezing is not an announcement made the week of go-live. It is the groundwork that makes people willing to be moved.</p>
+<p><strong>Move.</strong> The organization shifts to the new system by following a <strong>migration plan</strong>. That plan has two parts that must run side by side. The technical part decides how the new system is installed and how data in the as-is system gets into the to-be system. The organizational part helps people understand the change and gives them reasons to adopt it. This lecture's long middle sections take the technical part (conversion) and the organizational part (change management) in turn.</p>
+<p><strong>Refreeze.</strong> A move that does not stick is not a success. The new system has to become the habitual way of doing the work, so that the old route is closed, the new one is the one everybody teaches, measures and rewards, and nobody keeps the former tool open "just in case". Refreeze is one of the main goals of the post-implementation activities at the end of this lecture.</p>
+<h3 id="plan-the-move-while-the-code-is-being-written">Plan the move while the code is being written</h3>
+<p>Teams that wait until construction finishes to plan conversion and change lose months they do not have. Most organizations start the conversion plan and the change management plan while programmers are still building, because several things depend on early decisions: training needs finished screens and a date, data conversion needs rehearsals, and unfreezing needs a long run of honest communication. The Pulse case makes this concrete. Installation and conversion sits at Months 7 to 8 of the indicative timeline, but the case also sets an immovable ClassSpot sunset at Month 8. A plan that begins at Month 7 has no room for a rehearsal that fails.</p>
+<figure class="diagram" id="fig-w15a-change-curve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 372" role="img" aria-label="A line chart of how well work is going over time. A flat as-is level, a small dip during unfreeze, a deeper dip at the move, recovery during refreeze to a level above the old one, and a dashed line that slides back to the old level when the move is rushed and nothing is refrozen"><title>The change curve: unfreeze, move and refreeze</title><desc>A conceptual line chart of how well work is going over time. A dashed horizontal line marks the old level. In the unfreeze stage the curve dips slightly. At go-live, in the move stage, it dips much deeper, then climbs through the refreeze stage to a plateau above the old level. A dashed branch shows a rushed move: recovery stalls and the line settles slightly below the old level as habits and workarounds return. Notes under each stage list the work that belongs to it.</desc><rect class="dg-lane-head" x="60" y="58" width="180" height="26" rx="0"/><text class="dg-text" x="150.0" y="76" text-anchor="middle" style="font-size:14px;font-weight:700;">Unfreeze</text><rect class="dg-lane-head" x="240" y="58" width="190" height="26" rx="0"/><text class="dg-text" x="335.0" y="76" text-anchor="middle" style="font-size:14px;font-weight:700;">Move</text><rect class="dg-lane-head" x="430" y="58" width="290" height="26" rx="0"/><text class="dg-text" x="575.0" y="76" text-anchor="middle" style="font-size:14px;font-weight:700;">Refreeze</text><line class="dg-dash" x1="240" y1="84" x2="240" y2="300"/><line class="dg-dash" x1="430" y1="84" x2="430" y2="300"/><line class="dg-line" x1="60" y1="84" x2="60" y2="300"/><line class="dg-line" x1="60" y1="300" x2="722" y2="300"/><text class="dg-text" x="60" y="46" text-anchor="start" style="font-size:13px;font-weight:700;">How well the work is going (conceptual scale)</text><text class="dg-muted" x="722" y="320" text-anchor="end" style="font-size:12px;">Time</text><line class="dg-dash" x1="60" y1="170" x2="722" y2="170"/><text class="dg-muted" x="66" y="162" text-anchor="start" style="font-size:12px;">Old level (as-is system)</text><path class="dg-line dg-hl" d="M60 170 L120 170 C170 170 205 180 240 190 C268 198 285 238 318 250 C360 262 395 222 430 190 C470 155 520 128 575 121 C630 116 680 116 720 116"/><path class="dg-dash" d="M400 206 C440 190 470 182 510 180 C570 180 620 190 660 198 L720 206"/><line class="dg-dash" x1="300" y1="200" x2="300" y2="300"/><text class="dg-text" x="300" y="316" text-anchor="middle" style="font-size:12px;font-weight:700;">Go-live</text><text class="dg-text" x="720" y="104" text-anchor="end" style="font-size:12px;">Done well: ends above the old level</text><text class="dg-muted" x="720" y="232" text-anchor="end" style="font-size:12px;">Rushed: old habits and workarounds return</text><text class="dg-muted" x="352" y="284" text-anchor="start" style="font-size:12px;">Deepest dip</text><text class="dg-text" x="150" y="344" text-anchor="middle" style="font-size:12px;">Explain why, involve</text><text class="dg-text" x="150" y="360" text-anchor="middle" style="font-size:12px;">users, start training</text><text class="dg-text" x="335" y="344" text-anchor="middle" style="font-size:12px;">Convert data, train,</text><text class="dg-text" x="335" y="360" text-anchor="middle" style="font-size:12px;">give hypercare support</text><text class="dg-text" x="575" y="344" text-anchor="middle" style="font-size:12px;">Close the old route, rewrite</text><text class="dg-text" x="575" y="360" text-anchor="middle" style="font-size:12px;">procedures, support, measure</text></svg><figcaption>The three stages as a change curve. The vertical scale is a conceptual illustration, not measured data. Support, training and policy work are aimed at the dip.</figcaption></figure>
+<h3 id="reading-the-curve">Reading the curve</h3>
+<p>The change curve above is a teaching picture, not a measurement. It shows a pattern change practitioners describe: effectiveness often falls while people learn the new tools and lose the old shortcuts, and then recovers. The analyst's job is to make the dip shallow and short, and to make sure the recovery ends above the old level and not below it. The dashed line shows the failure mode. If the move is rushed and nothing is refrozen, people drift back to the old habits and workarounds and the organization pays for the new system without getting its benefits.</p></section>
+<section class="lsec" id="cultural-issues-in-adoption"><h2>Cultural issues in adoption</h2><p>Technology does not land in an empty room. The values, expectations and routines of a group shape how it hears about a new system, how fast it learns and what it fears. Several frameworks help an analyst ask the right questions, and the best known is Geert Hofstede's research on national cultural dimensions. Edward Hall's work on context and time adds to it. Treat every item below as a question to ask a group, not as a label to stick on it. A national average says little about the individual in front of you, and the cultures that matter most at Pulse are organizational and occupational ones: part-time front-desk students, independent instructors and corporate staff each have their own.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lens</th>
+<th>The question it raises</th>
+<th>Pulse Fitness illustration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed of message</td>
+<td>How much detail do people expect in documentation and training, and how quickly do they want it?</td>
+<td>Front-desk staff want a one-page card. Studio managers will read a ten-page guide on reports.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Do people expect the whole picture and how a system fits the enterprise, or just their own task?</td>
+<td>Corporate wants the cross-studio design explained. A new associate wants to know how to check someone in.</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Should training be compressed or spread out, and is schedule flexibility valued?</td>
+<td>Instructors teach on set hours and cannot attend long sessions. Training must fit around classes.</td>
+</tr>
+<tr>
+<td>Power distance</td>
+<td>How are decisions about the system made, and do people expect to be consulted or told?</td>
+<td>Do instructors expect Renee Okafor to decide, or expect a vote? That changes how the rollout is announced.</td>
+</tr>
+<tr>
+<td>Uncertainty avoidance</td>
+<td>How much risk is the group willing to absorb on a new project?</td>
+<td>A group that dislikes surprises will prefer a pilot and a visible fallback over a single cutover.</td>
+</tr>
+<tr>
+<td>Individualism and collectivism</td>
+<td>Do the benefits fall on individuals or on the group as a whole?</td>
+<td>Instructors with personal followings feel losses individually. Studio managers see benefits for the studio.</td>
+</tr>
+<tr>
+<td>Masculinity and femininity</td>
+<td>Does the culture stress competition and achievement, or cooperation and care, and who gains or loses by the system?</td>
+<td>Hofstede's labels are historical. The practical question is whether every group gets fair access and benefit.</td>
+</tr>
+<tr>
+<td>Long and short orientation</td>
+<td>Is the system seen as a short-term fix or a long-term investment?</td>
+<td>ClassSpot was a quick fit. PBMS must also support Northside and a possible sixth studio.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The practical use is modest and powerful. Before you write the training plan, ask what each lens says about each audience. The result is a rollout in which the message, the pace and the decision process fit the people who must live with them.</p></section>
+<section class="lsec" id="conversion-what-moves-and-how"><h2>Conversion: what moves and how</h2><h3 id="three-technical-jobs">Three technical jobs</h3>
+<p><strong>Conversion</strong> is the technical process by which users move from the as-is system to the to-be system. In the Unified Process it belongs to the deployment workflow and to the configuration and change management workflow, and it runs beside the change management plan. A <strong>conversion plan</strong> (note the spelling: it is a plan for converting, not a "conversation plan") has three components:</p>
+<ol>
+<li><strong>Install the hardware.</strong> Tablets or kiosks at the front desk, readers, network changes, and any servers or cloud accounts.</li>
+<li><strong>Install the software.</strong> The application, its configuration, its connections to the payment gateway, and the accounts and permissions for each role.</li>
+<li><strong>Convert the data.</strong> Move members, memberships, class schedules, future bookings and equipment records from the old stores into the new design, and check the result. Data conversion is where schedules usually slip, because real data is messier than the sample data used in testing.</li>
+</ol>
+<p>The strategy for doing these three jobs is chosen on three independent axes: style, location and modules. You choose one option on each axis, so a complete plan is a combination.</p>
+<h3 id="style-direct-or-parallel">Style: direct or parallel</h3>
+<p><strong>Direct conversion</strong> switches the new system on and the old one off at the same moment. It is the simplest and cheapest approach, and it is what happens when you update a phone app or install a new version of commercial software. It is also the riskiest, because any defect that testing missed lands on everybody immediately, with no fallback.</p>
+<p><strong>Parallel conversion</strong> runs the old and the new system side by side on the same real work. Staff enter the same bookings or transactions in both, and someone compares the outputs. If the new system misbehaves it is switched off, repaired, and the conversion starts over, and the organization has lost little. The price is the cost of doing everything twice: extra labor, extra systems and more time, and the extra effort is often underestimated. Parallel conversion is most valuable where mistakes are expensive, such as money.</p>
+<h3 id="location-pilot-phased-or-simultaneous">Location: pilot, phased or simultaneous</h3>
+<p>When an organization has several locations or work groups, a second choice is where and when to convert them.</p>
+<p><strong>Pilot conversion</strong> converts one location or work group first. If the system passes the pilot, it is installed everywhere else. The pilot gives real-world testing at a small scale, and it gives the team lessons to apply to the remaining rollouts. Its cost is that different locations temporarily run different versions or different systems.</p>
+<p><strong>Phased conversion</strong> installs the system at locations in sequence: a first set, then a second, then a third, until all are done. It has the same strengths and the same temporary mismatch as a pilot, and it takes longer. A pilot is a special phased conversion in which the first wave is deliberately small and treated as a test.</p>
+<p><strong>Simultaneous conversion</strong> converts every location at the same moment on a set date, and is usually combined with direct conversion. It is fast, and it concentrates all the risk on one day.</p>
+<h3 id="modules-whole-system-or-modular">Modules: whole system or modular</h3>
+<p>The last choice is how much of the system moves at once. <strong>Whole-system conversion</strong> installs the entire system in one step. It is the most common, it is simple to understand, and it is hard on users when the system is large, because they must learn everything together. <strong>Modular conversion</strong> moves one self-contained module at a time, when the modules are separate and distinct. It reduces the training needed before people can start, and it extends the total timeline and adds interfaces between the old and new parts while both exist.</p>
+<p>Pulse's PBMS has natural seams: booking and check-in, membership and billing, equipment tracking and reporting. Whether to cut along those seams is a real decision, not a formality, because each seam adds a temporary interface between a new module and an old tool.</p></section>
+<section class="lsec" id="choosing-a-conversion-strategy-risk-cost-and-time"><h2>Choosing a conversion strategy: risk, cost and time</h2><h3 id="the-comparison">The comparison</h3>
+<p>Textbook comparisons rate each option on three characteristics. <strong>Risk</strong> covers every aspect of the system, its integration and each of its modules: how bad is the damage if something has escaped detection? <strong>Cost</strong> covers items such as salaries, travel and duplicated work. <strong>Time</strong> is how long it takes to get from the old system to the new one. The ratings below are typical tendencies and not laws.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Axis</th>
+<th>Risk</th>
+<th>Cost</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>Style</td>
+<td>High</td>
+<td>Low</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>Style</td>
+<td>Low</td>
+<td>High</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>Location</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Phased</td>
+<td>Location</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>Simultaneous</td>
+<td>Location</td>
+<td>High</td>
+<td>High</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>Whole system</td>
+<td>Modules</td>
+<td>High</td>
+<td>Medium</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>Modular</td>
+<td>Modules</td>
+<td>Medium</td>
+<td>High</td>
+<td>Long</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram" id="fig-w15a-conversion-axes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 424" role="img" aria-label="Three groups of options for style, location and modules, each shown with its risk, cost and time rating as a colored cell. Direct and parallel are in the first group, pilot, phased and simultaneous in the second, whole system and modular in the third"><title>Conversion options on three axes, rated on risk, cost and time</title><desc>A table-like chart. Rows are the seven conversion options grouped by axis: style (direct, parallel), location (pilot, phased, simultaneous) and modules (whole system, modular). Columns are risk, cost and time. Direct: high risk, low cost, short time. Parallel: low risk, high cost, long time. Pilot: low risk, medium cost, medium time. Phased: medium risk, medium cost, long time. Simultaneous: high risk, high cost, short time. Whole system: high risk, medium cost, short time. Modular: medium risk, high cost, long time. Green cells are better for the organization and red cells are worse.</desc><text class="dg-text" x="289.0" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">Risk</text><text class="dg-muted" x="289.0" y="40" text-anchor="middle" style="font-size:12px;">how bad if wrong</text><text class="dg-text" x="445.0" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">Cost</text><text class="dg-muted" x="445.0" y="40" text-anchor="middle" style="font-size:12px;">money and effort</text><text class="dg-text" x="601.0" y="22" text-anchor="middle" style="font-size:14px;font-weight:700;">Time</text><text class="dg-muted" x="601.0" y="40" text-anchor="middle" style="font-size:12px;">calendar to switch</text><text class="dg-text" x="8" y="66" text-anchor="start" style="font-size:13px;font-weight:700;">Style: how old and new overlap</text><text class="dg-text" x="8" y="95" text-anchor="start" style="font-size:13px;">Direct</text><rect class="dg-bad" x="214" y="74" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="93.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-good" x="370" y="74" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="93.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Low</text><rect class="dg-good" x="526" y="74" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="93.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Short</text><text class="dg-text" x="8" y="131" text-anchor="start" style="font-size:13px;">Parallel</text><rect class="dg-good" x="214" y="110" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="129.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Low</text><rect class="dg-bad" x="370" y="110" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="129.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-bad" x="526" y="110" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="129.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Long</text><text class="dg-text" x="8" y="168" text-anchor="start" style="font-size:13px;font-weight:700;">Location: which sites move when</text><text class="dg-text" x="8" y="197" text-anchor="start" style="font-size:13px;">Pilot</text><rect class="dg-good" x="214" y="176" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="195.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Low</text><rect class="dg-warn" x="370" y="176" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="195.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><rect class="dg-warn" x="526" y="176" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="195.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><text class="dg-text" x="8" y="233" text-anchor="start" style="font-size:13px;">Phased</text><rect class="dg-warn" x="214" y="212" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="231.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><rect class="dg-warn" x="370" y="212" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="231.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><rect class="dg-bad" x="526" y="212" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="231.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Long</text><text class="dg-text" x="8" y="269" text-anchor="start" style="font-size:13px;">Simultaneous</text><rect class="dg-bad" x="214" y="248" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="267.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-bad" x="370" y="248" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="267.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-good" x="526" y="248" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="267.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Short</text><text class="dg-text" x="8" y="306" text-anchor="start" style="font-size:13px;font-weight:700;">Modules: how much moves at once</text><text class="dg-text" x="8" y="335" text-anchor="start" style="font-size:13px;">Whole system</text><rect class="dg-bad" x="214" y="314" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="333.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-warn" x="370" y="314" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="333.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><rect class="dg-good" x="526" y="314" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="333.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Short</text><text class="dg-text" x="8" y="371" text-anchor="start" style="font-size:13px;">Modular</text><rect class="dg-warn" x="214" y="350" width="150" height="30" rx="5"/><text class="dg-text" x="289.0" y="369.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Medium</text><rect class="dg-bad" x="370" y="350" width="150" height="30" rx="5"/><text class="dg-text" x="445.0" y="369.0" text-anchor="middle" style="font-size:13px;font-weight:600;">High</text><rect class="dg-bad" x="526" y="350" width="150" height="30" rx="5"/><text class="dg-text" x="601.0" y="369.0" text-anchor="middle" style="font-size:13px;font-weight:600;">Long</text><text class="dg-muted" x="8" y="404" text-anchor="start" style="font-size:12px;">Green is better for the organization, amber is middling, red is worse.</text><text class="dg-muted" x="8" y="422" text-anchor="start" style="font-size:12px;">The ratings are typical tendencies, not laws. A plan combines one option from each axis.</text></svg><figcaption>The seven options on three independent axes, rated on risk, cost and time. Darker red cells are worse for the organization; green cells are better.</figcaption></figure>
+<h3 id="reading-the-table-as-trade-offs">Reading the table as trade-offs</h3>
+<p>Look at the pattern, not the cells. No option is best on all three characteristics. The fast options (direct, simultaneous, whole system) are the risky ones, and the safe options (parallel, pilot) spend either money or time to buy that safety. The cost of safety is not fixed, either: pilot and phased are a better risk-for-cost bargain than parallel because they limit how many people a mistake can reach, while parallel catches mistakes by repeating the work.</p>
+<p>Three further points matter in practice.</p>
+<ul>
+<li><strong>The axes combine.</strong> "Pilot with direct conversion of the whole system at one studio" is a real plan, and so is "parallel, phased, modular". A plan has a style, a location choice and a module choice, and the profile of the plan comes from all three. A plan that is cautious on two axes and reckless on the third has a reckless spot.</li>
+<li><strong>Constraints come before preferences.</strong> The case packet says members must not lose existing reservations and that conversion must be phased or parallel-run, not a single flip. That rule removes direct simultaneous conversion before any trade-off is discussed. The window of about Months 7 and 8 removes plans that need more calendar time than exists. Only the plans that survive are ranked by what the steering group cares about most.</li>
+<li><strong>The strategy need not be uniform.</strong> Different pieces of one system can carry different risk. A booking glitch is annoying, while a billing error costs members money and trust. The same project can run the booking piece with a direct switch after acceptance testing and the billing piece in parallel with the old billing tool. Choose by piece, deliberately.</li>
+</ul>
+<figure class="widget" id="widget-conversion-chart" data-widget="conversion-chart"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Pick a style, a location and a module approach, set what matters most (risk, cost or time), and see the profile of your plan, its estimated duration, and a ranked list of all twelve combinations after the Pulse rules remove the ones that break the case</figcaption></figure></section>
+<section class="lsec" id="devops-and-continuous-delivery"><h2>DevOps and continuous delivery</h2><p>Everything so far describes conversion as an event: a day or a series of days when the organization moves. In a <strong>DevOps</strong> approach, software updates are deployed continuously, in small pieces, so that "go-live" becomes a steady rhythm and not a single date. DevOps brings operations staff into the development team and joins the work of building, testing, releasing and running software. <strong>Continuous delivery</strong> means every change that passes the automated checks is kept ready to be released; <strong>continuous deployment</strong> goes a step further and releases each passing change to users automatically.</p>
+<p>This shift follows the move toward service-based architectures and microservices, in which a system is a set of small services that can each be released on its own. It is common across industries, and it has prerequisites that are easy to underestimate:</p>
+<ul>
+<li><strong>Infrastructure</strong> that can create, copy and discard environments on demand, such as a cloud platform.</li>
+<li><strong>Automation</strong> of building, testing and deploying, so that a release is a routine, repeatable step and not a weekend ordeal.</li>
+<li><strong>Domain understanding</strong> within the team, because small and frequent changes only help if the people making them know the business well enough to judge their effect.</li>
+<li><strong>Project management discipline</strong> to prioritize, sequence and coordinate many small changes and to keep a clear view of what each environment contains.</li>
+</ul>
+<p>For the analyst, continuous delivery changes the questions. Each release is a small conversion, so risk per release falls, and a mistake can be rolled back quickly. But the change management work never ends: users face a steady flow of changes, so release notes, short training updates and a way to give feedback become permanent parts of operations, and "change fatigue" is a real hazard. A vendor-hosted PBMS would arrive this way. Pulse would not control the release date, so it would need a routine for reading release notes, checking the screens the front desk depends on and telling staff before they see something new.</p></section>
+<section class="lsec" id="change-management-roles-resistance-policies-and-cost-benefit"><h2>Change management: roles, resistance, policies and cost-benefit</h2><h3 id="three-roles">Three roles</h3>
+<p>Every major organizational change has three kinds of people.</p>
+<ul>
+<li>The <strong>sponsor</strong> has the authority and the budget. For PBMS that is Renee Okafor, the owner and general manager. A sponsor's visible, repeated backing is what makes unfreezing believable, and it must continue after kickoff.</li>
+<li>The <strong>change agent</strong> leads the change day to day: planning, communicating, training, removing obstacles. At Pulse the systems analyst and project lead fills much of this role, together with studio managers who carry the message to their own staff.</li>
+<li>The <strong>adopters</strong> are all the people who must change how they work: front-desk associates, instructors, personal trainers, equipment coordinators, studio managers and members.</li>
+</ul>
+<h3 id="resistance-is-usually-rational">Resistance is usually rational</h3>
+<p>People usually have sound reasons for resisting a change, because a gain for the organization can be a loss for the individuals inside it. An instructor who built a personal following on the old booking app is not being difficult when she worries that a new system will disrupt her regulars. She is reading her situation accurately. The useful response is to find out what each group stands to lose and gain, not to label people as resistant.</p>
+<h3 id="revising-management-policies">Revising management policies</h3>
+<p>No information system is successfully adopted unless management policies support it. Policies set goals, define how work is done and determine how people are rewarded. There are three tools for changing them.</p>
+<ul>
+<li><strong>Standard operating procedures (SOPs)</strong> are the habitual routines for how work is done, formal or informal. Rewrite them so the new system is the way: check-in happens in the console, the paper sign-in sheet is retired on a stated date, class changes are entered in PBMS.</li>
+<li><strong>Assigning meaning to events</strong> means shaping what counts as good work. If managers praise fewer booking disputes and a full waitlist handled well, staff learn what matters. If they still ask for the old spreadsheet, staff learn that too.</li>
+<li><strong>Resource allocations</strong> change behavior quickly because they are visible. Paid time for training, a floor-walker during the first week, and a hypercare contact are resources that tell people the change is real. The case packet budgets $20,000 for training and change management, and how it is spent is a policy statement.</li>
+</ul>
+<h3 id="cost-benefit-by-stakeholder">Cost-benefit by stakeholder</h3>
+<p>Analysts already know cost-benefit analysis from the feasibility work in Week 3, which looked at the organization as a whole. Change management repeats it from the point of view of each group of adopters, including both the people who use the front end and those who rely on the back end. A system can be worth it for the organization and still cost one group more than it gives them, and that group is where the trouble will start. The analysis should end in actions for the people affected, not just a table.</p>
+<figure class="diagram" id="fig-w15a-adoption-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-label="A scatter plot with perceived benefit on the horizontal axis and perceived cost on the vertical axis, a diagonal line where benefit equals cost, and six Pulse Fitness stakeholder groups placed on it. Groups below the line are labeled informational strategy and groups above are labeled political strategy"><title>Illustrative cost-benefit map of PBMS adopters</title><desc>A scatter plot. The horizontal axis is perceived benefit to the group from low to high. The vertical axis is perceived cost from low to high. A dashed diagonal line marks where benefit equals cost. Below the line, where benefits exceed costs, are members, equipment coordinators, studio managers, front-desk associates and personal trainers, labeled informational strategy. Above the line, where costs exceed benefits, are instructors, labeled political strategy paired with ways to reduce their costs. Placements are the analyst's judgment for the exercise.</desc><line class="dg-line" x1="70" y1="360" x2="670" y2="360"/><line class="dg-line" x1="70" y1="360" x2="70" y2="36"/><line class="dg-dash" x1="70" y1="360" x2="660" y2="40"/><text class="dg-text" x="70" y="24" text-anchor="start" style="font-size:13px;font-weight:700;">Perceived cost to the group</text><text class="dg-text" x="370" y="392" text-anchor="middle" style="font-size:13px;font-weight:700;">Perceived benefit to the group</text><text class="dg-muted" x="64" y="374" text-anchor="end" style="font-size:12px;">low</text><text class="dg-muted" x="64" y="48" text-anchor="end" style="font-size:12px;">high</text><text class="dg-muted" x="670" y="376" text-anchor="end" style="font-size:12px;">high</text><text class="dg-text" x="90" y="66" text-anchor="start" style="font-size:12px;font-weight:700;">Costs exceed benefits:</text><text class="dg-muted" x="90" y="82" text-anchor="start" style="font-size:12px;">political strategy, with real</text><text class="dg-muted" x="90" y="98" text-anchor="start" style="font-size:12px;">ways to reduce the costs</text><text class="dg-text" x="666" y="336" text-anchor="end" style="font-size:12px;font-weight:700;">Benefits exceed costs:</text><text class="dg-muted" x="666" y="352" text-anchor="end" style="font-size:12px;">informational strategy</text><rect class="dg-accent" x="539.0" y="289.4" width="124" height="26" rx="5"/><text class="dg-text" x="601.0" y="306.4" text-anchor="middle" style="font-size:12px;font-weight:600;">Members</text><rect class="dg-accent" x="450.5" y="251.0" width="124" height="26" rx="5"/><text class="dg-text" x="512.5" y="268.0" text-anchor="middle" style="font-size:12px;font-weight:600;">Coordinators</text><rect class="dg-accent" x="450.5" y="171.0" width="124" height="26" rx="5"/><text class="dg-text" x="512.5" y="188.0" text-anchor="middle" style="font-size:12px;font-weight:600;">Studio managers</text><rect class="dg-accent" x="391.5" y="219.0" width="124" height="26" rx="5"/><text class="dg-text" x="453.5" y="236.0" text-anchor="middle" style="font-size:12px;font-weight:600;">Front desk</text><rect class="dg-accent" x="303.0" y="283.0" width="124" height="26" rx="5"/><text class="dg-text" x="365.0" y="300.0" text-anchor="middle" style="font-size:12px;font-weight:600;">Trainers</text><rect class="dg-warn" x="214.5" y="123.0" width="124" height="26" rx="5"/><text class="dg-text" x="276.5" y="140.0" text-anchor="middle" style="font-size:12px;font-weight:600;">Instructors</text><text class="dg-muted" x="8" y="410" text-anchor="start" style="font-size:12px;">Placements are the analyst's judgment for the exercise, not survey data.</text></svg><figcaption>An illustrative cost-benefit map for PBMS adopters. The placements are the analyst's judgment for this exercise, not survey data.</figcaption></figure></section>
+<section class="lsec" id="motivating-and-enabling-adoption"><h2>Motivating and enabling adoption</h2><h3 id="informational-and-political-strategies">Informational and political strategies</h3>
+<p>Each prospective adopter has to believe that the new system gives more than it takes, and that belief starts with clear evidence that change is needed. There are two strategies, and the cost-benefit work above tells you which to use for whom.</p>
+<ul>
+<li>An <strong>informational strategy</strong> persuades adopters that they will be better off. It works when the group's benefits exceed its costs: show the evidence, demonstrate the improvement, answer questions.</li>
+<li>A <strong>political strategy</strong> uses organizational power, not information. It is used when a group's costs exceed its benefits and evidence alone will not move it: a stated expectation from the sponsor, a deadline after which the old route is closed, a change to the reward system.</li>
+</ul>
+<p>Using the wrong one backfires. Pushing people who would gladly adopt makes enemies; trying to persuade people who lose something real with brochures looks like denial. A fair plan often combines both, with the political strategy used honestly and paired with ways to reduce the group's costs, such as keeping valuable workflows or involving its members in design.</p>
+<h3 id="training-what-who-and-how">Training: what, who and how</h3>
+<p>Training provides the skills and knowledge adopters need, and it is the most commonly overlooked part of an information system project. Plan two things: <strong>what</strong> to train, which means the tasks each audience performs and not a tour of every feature, and <strong>who</strong> to train, because audiences differ in prior knowledge, time and tolerance for complexity. Then pick a <strong>mode</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Cost to develop</th>
+<th>Cost to deliver</th>
+<th>Impact</th>
+<th>Reach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-on-one</td>
+<td>Low to medium</td>
+<td>High</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Classroom</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Medium to high</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Computer-based</td>
+<td>High</td>
+<td>Low</td>
+<td>Low to medium</td>
+<td>High</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the table as a trade-off again. One-on-one training is cheap to prepare and expensive to deliver, and it works best for a few people whose success matters a great deal, such as studio managers. Computer-based training is costly to build and cheap to run, and it suits large or constantly renewed audiences, such as front-desk staff who turn over often. Classroom sessions are the middle path. Mixed plans are normal.</p></section>
+<section class="lsec" id="post-implementation-support-maintenance-and-assessment"><h2>Post-implementation: support, maintenance and assessment</h2><p>Once the system is live, the project team is no longer the owner. Three activities carry the system forward.</p>
+<p><strong>System support</strong> begins at the formal handover to the operating group, which takes over running the system from the project team that built it. Support means helping users use the system: a help desk or named contact, online help, a way to report problems, and management of any vendor. Without a planned handover, problems land on the people who know the least about the system.</p>
+<p><strong>System maintenance</strong> is refining the system so it continues to meet business needs. It includes updates, inspections and repairs that keep the system efficient, secure and reliable. A common classification separates corrective (fix defects), adaptive (adjust to a new environment or rule), perfective (improve features or performance) and preventive (reduce future problems) maintenance. Maintenance never ends, which is one reason the five-year cost of a system is larger than its one-time cost.</p>
+<p><strong>Project assessment</strong> asks what went well and should be repeated, and what should change next time. It looks at both the system (does it meet its objectives?) and the project (how well did the plan, estimates and communication work?). It is the point at which the numbers from the business case come back: are complaints and no-shows moving toward their targets?</p>
+<p>These three also finish the refreeze. Good support makes the new system easier than the old one, maintenance keeps it from decaying into workarounds, and assessment shows the organization that the change was worth it, which is the most convincing way to make it permanent.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p><strong>Planning the PBMS go-live at Pulse Fitness.</strong> The task: recommend a conversion strategy for PBMS, differentiating booking from billing; sequence the four studios; plan training and motivation for each audience; and say how Pulse will know the change has stuck. Facts come from the case packet. Everything labeled as an assumption is made up for the exercise.</p>
+<p><strong>Step 1: apply the hard constraints.</strong> The ClassSpot sunset is at Month 8 and does not move. Active bookings must not be lost during go-live, so conversion must be phased or parallel-run and not a single flip. The one-time budget includes $30,000 for data migration and $20,000 for training and change management. Direct simultaneous conversion of the whole system fails the second rule before anything else is weighed.</p>
+<p><strong>Step 2: choose by piece.</strong> Treat booking and billing as separate decisions.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Consequence of an error</th>
+<th>Strategy</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booking and check-in</td>
+<td>A wrong seat count or a missing reservation is annoying and fixable at the desk</td>
+<td>Pilot, then phased by studio, with a direct switch at each studio after acceptance testing</td>
+<td>The pilot supplies real-world testing. ClassSpot keeps running at the other studios as a fallback until each one switches.</td>
+</tr>
+<tr>
+<td>Billing and membership</td>
+<td>Charging the wrong amount costs members money and trust</td>
+<td>Parallel with the old FitBill process at the pilot studio for one full billing cycle (assumed to be monthly), then a direct switch</td>
+<td>A repeated comparison finds errors before anyone is charged twice.</td>
+</tr>
+<tr>
+<td>Equipment records</td>
+<td>A wrong record is an inconvenience</td>
+<td>Direct, studio by studio, as part of each studio's go-live</td>
+<td>The paper binder is retired when the new records are verified.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 3: sequence the studios.</strong> Riverside goes first (an assumption: it has the most representative mix of classes), with a stabilization period of about three weeks and hypercare support. After a go or no-go review, Uptown and Harbor follow about two weeks apart, and Eastgate goes last. In weeks counted from Riverside's go-live, an illustrative plan is: Riverside in week 1, review at the end of week 3, Uptown in week 4, Harbor in week 6, Eastgate in week 7, and a final buffer week before the sunset at the end of week 8. This leaves one week of slack, which is thin. The lesson for the steering group is that a slip in the pilot or acceptance testing spends the buffer, so the pilot start date is the date to protect. Northside, opening later, uses the proven playbook.</p>
+<figure class="diagram" id="fig-w15a-pulse-rollout"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 396" role="img" aria-label="A weekly timeline for eight weeks showing Riverside go-live in week one, a three-week stabilization and review gate, Uptown in week four, Harbor in week six, Eastgate in week seven, a billing parallel run beside FitBill for the Riverside members in weeks one to four, a buffer week, and the ClassSpot sunset at the end of week eight"><title>Illustrative Pulse Fitness rollout in eight weeks</title><desc>A weekly timeline for weeks one to eight. Riverside is the pilot: go-live in week one then stabilization through week three, followed by a go or no-go review at the end of week three. Uptown goes live in week four with hypercare in week five. Harbor goes live in week six with hypercare in week seven. Eastgate goes live in week seven with hypercare in week eight. Billing for the Riverside members runs in parallel with FitBill for weeks one to four, then switches when the totals match. ClassSpot stays running as the fallback until the sunset at the end of week eight. Week eight is the only buffer.</desc><text class="dg-text" x="210.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 1</text><line class="dg-dash" x1="176" y1="32" x2="176" y2="330"/><text class="dg-text" x="278.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 2</text><line class="dg-dash" x1="244" y1="32" x2="244" y2="330"/><text class="dg-text" x="346.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 3</text><line class="dg-dash" x1="312" y1="32" x2="312" y2="330"/><text class="dg-text" x="414.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 4</text><line class="dg-dash" x1="380" y1="32" x2="380" y2="330"/><text class="dg-text" x="482.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 5</text><line class="dg-dash" x1="448" y1="32" x2="448" y2="330"/><text class="dg-text" x="550.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 6</text><line class="dg-dash" x1="516" y1="32" x2="516" y2="330"/><text class="dg-text" x="618.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 7</text><line class="dg-dash" x1="584" y1="32" x2="584" y2="330"/><text class="dg-text" x="686.0" y="22" text-anchor="middle" style="font-size:12px;font-weight:700;">Week 8</text><line class="dg-dash" x1="652" y1="32" x2="652" y2="330"/><line class="dg-dash" x1="720" y1="32" x2="720" y2="330"/><text class="dg-text" x="8" y="62" text-anchor="start" style="font-size:13px;">Riverside (pilot)</text><text class="dg-text" x="8" y="102" text-anchor="start" style="font-size:13px;">Go or no-go review</text><text class="dg-text" x="8" y="142" text-anchor="start" style="font-size:13px;">Uptown</text><text class="dg-text" x="8" y="182" text-anchor="start" style="font-size:13px;">Harbor</text><text class="dg-text" x="8" y="222" text-anchor="start" style="font-size:13px;">Eastgate</text><text class="dg-text" x="8" y="262" text-anchor="start" style="font-size:13px;">Billing at Riverside</text><text class="dg-text" x="8" y="302" text-anchor="start" style="font-size:13px;">ClassSpot (fallback)</text><rect class="dg-accent" x="178" y="42" width="64" height="30" rx="5"/><text class="dg-text" x="210.0" y="61.0" text-anchor="middle" style="font-size:11px;">Go-live</text><rect class="dg-box" x="246" y="42" width="132" height="30" rx="5"/><text class="dg-text" x="312.0" y="61.0" text-anchor="middle" style="font-size:11px;">Stabilize, support</text><path class="dg-box" d="M380 82.0L398.0 97L380 112.0L362.0 97Z"/><rect class="dg-lane" x="406" y="85" width="186" height="24" rx="5"/><text class="dg-text" x="499.0" y="101.0" text-anchor="middle" style="font-size:12px;">Lessons applied, then go</text><rect class="dg-accent" x="382" y="122" width="64" height="30" rx="5"/><text class="dg-text" x="414.0" y="141.0" text-anchor="middle" style="font-size:11px;">Go-live</text><rect class="dg-box" x="450" y="122" width="64" height="30" rx="5"/><text class="dg-text" x="482.0" y="141.0" text-anchor="middle" style="font-size:11px;">Support</text><rect class="dg-accent" x="518" y="162" width="64" height="30" rx="5"/><text class="dg-text" x="550.0" y="181.0" text-anchor="middle" style="font-size:11px;">Go-live</text><rect class="dg-box" x="586" y="162" width="64" height="30" rx="5"/><text class="dg-text" x="618.0" y="181.0" text-anchor="middle" style="font-size:11px;">Support</text><rect class="dg-accent" x="586" y="202" width="64" height="30" rx="5"/><text class="dg-text" x="618.0" y="221.0" text-anchor="middle" style="font-size:11px;">Go-live</text><rect class="dg-box" x="654" y="202" width="64" height="30" rx="5"/><text class="dg-text" x="686.0" y="221.0" text-anchor="middle" style="font-size:11px;">Support</text><rect class="dg-warn" x="178" y="242" width="268" height="30" rx="5"/><text class="dg-text" x="312.0" y="261.0" text-anchor="middle" style="font-size:11px;">Parallel run with FitBill</text><path class="dg-box" d="M448 242.0L466.0 257L448 272.0L430.0 257Z"/><rect class="dg-lane" x="474" y="245" width="168" height="24" rx="5"/><text class="dg-text" x="558.0" y="261.0" text-anchor="middle" style="font-size:12px;">Totals match, switch</text><rect class="dg-box" x="178" y="282" width="540" height="30" rx="5"/><text class="dg-text" x="448.0" y="301.0" text-anchor="middle" style="font-size:11px;">Still running where studios have not yet converted</text><rect class="dg-bad" x="718" y="32" width="5" height="298" rx="1"/><text class="dg-text" x="720" y="350" text-anchor="end" style="font-size:12px;font-weight:700;">ClassSpot sunset</text><text class="dg-muted" x="720" y="366" text-anchor="end" style="font-size:12px;">(end of Month 8)</text><text class="dg-muted" x="8" y="350" text-anchor="start" style="font-size:12px;">Week 8 holds the only slack: a slip in the pilot spends it.</text><text class="dg-muted" x="8" y="370" text-anchor="start" style="font-size:12px;">Illustrative plan: the case packet fixes the sunset, not these weeks.</text></svg><figcaption>The illustrative Pulse rollout. Studios convert in sequence after a pilot, billing runs in parallel at the pilot studio for one assumed monthly cycle, and one week of buffer remains before the sunset.</figcaption></figure>
+<p><strong>Step 4: cost-benefit and motivation by audience.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Main gain</th>
+<th>Main cost</th>
+<th>Strategy and training</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front-desk associates (about 20)</td>
+<td>One entry, not two; fast check-in</td>
+<td>Learn a new console; high turnover</td>
+<td>Informational. Short task-based classroom session in the week before their studio's go-live, a one-page quick-reference card at the console, and a computer-based module for new hires.</td>
+</tr>
+<tr>
+<td>Instructors (about 35)</td>
+<td>Roster and waitlist visibility</td>
+<td>Loss of their own booking relationship with regulars</td>
+<td>Informational first, then political: involve instructor representatives in the pilot review, keep valuable workflows, and have Renee Okafor state the date after which bookings run only through PBMS. A brief classroom session on their own schedule and roster.</td>
+</tr>
+<tr>
+<td>Studio managers (4)</td>
+<td>Cross-studio visibility and reports</td>
+<td>New routines, rollout work</td>
+<td>Informational. One-on-one training on reports and schedule management, and a seat in each go or no-go review.</td>
+</tr>
+<tr>
+<td>Equipment coordinators (4)</td>
+<td>Less paperwork once the binder retires</td>
+<td>Entering history</td>
+<td>Informational. One-on-one session, with the binder retired only after the records are checked.</td>
+</tr>
+<tr>
+<td>Members (about 9,000)</td>
+<td>Real waitlists, fewer double bookings</td>
+<td>Relearn the booking flow</td>
+<td>Informational. Notice by email and at the studio, in-app prompts, and desk staff ready to help.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 5: plan the refreeze and the assessment.</strong> Retire the ClassSpot account and the paper sign-in sheet on stated dates, put PBMS reports into the studio managers' weekly meeting, and hand the system to a named operating owner. Judge the project against the case targets: booking complaints from about 150 a month toward under 40, and no-shows from about 12 percent toward the 6 to 8 percent range. Record lessons from the pilot before the later studios convert, and again after Eastgate.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Treating go-live as the end. Conversion is the middle of the change. Without refreeze work (closing the old route, rewriting procedures, support and measurement), people drift back to old habits.</li>
+<li>Choosing one strategy for the whole system by default. Pieces with different consequences of error deserve different strategies, and constraints in the case should remove options before preferences rank the rest.</li>
+<li>Reading the risk, cost and time table as a ranking. No option wins on all three, and the ratings are tendencies. Say which characteristic matters most and why.</li>
+<li>Running an informational campaign for people who lose something real, or pushing with authority on people who would gladly adopt. Do the stakeholder cost-benefit first, then choose the strategy.</li>
+<li>Leaving training to the last week, treating it as one session for everyone, or skipping support after go-live. Match the mode and timing to each audience and plan hypercare.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">Pulse runs ClassSpot and PBMS side by side for the same bookings at one studio until the totals agree, then turns ClassSpot off there. Which conversion style is this?</p><div class="copts"><button type="button" class="copt" data-i="0">Direct conversion</button><button type="button" class="copt" data-i="1">Parallel conversion</button><button type="button" class="copt" data-i="2">Simultaneous conversion</button><button type="button" class="copt" data-i="3">Modular conversion</button></div><p class="cwhy"><b class="cverdict"></b> Running old and new systems together on the same work is parallel conversion. It lowers risk by catching errors with the old system as a check, and it costs more because the work is done twice.</p></div>
+<div class="check" data-correct="0"><p class="cq">Which option describes converting one studio first, learning from it, and then installing the system at the remaining studios?</p><div class="copts"><button type="button" class="copt" data-i="0">Pilot conversion</button><button type="button" class="copt" data-i="1">Whole-system conversion</button><button type="button" class="copt" data-i="2">Direct conversion</button><button type="button" class="copt" data-i="3">Simultaneous conversion</button></div><p class="cwhy"><b class="cverdict"></b> A pilot converts one location or work group first and installs elsewhere only if it passes. Simultaneous conversion would convert all studios at once.</p></div>
+<div class="check" data-correct="1"><p class="cq">Instructors would lose their personal booking relationships and would gain only roster visibility, so their costs exceed their benefits. Which motivation strategy does the lecture say fits this group best?</p><div class="copts"><button type="button" class="copt" data-i="0">A purely informational strategy, because the facts will persuade them</button><button type="button" class="copt" data-i="1">A political strategy, paired with ways to reduce their costs</button><button type="button" class="copt" data-i="2">No strategy, because resistance is irrational</button><button type="button" class="copt" data-i="3">A computer-based training module only</button></div><p class="cwhy"><b class="cverdict"></b> When costs outweigh benefits, information alone rarely moves a group, so organizational power is used, ideally with steps that reduce what the group loses. Resistance here is rational, not irrational.</p></div>
+<div class="check" data-correct="1"><p class="cq">Pulse needs fast, low-cost training for about twenty front-desk associates, with new hires arriving all year. Which mode fits the constantly renewed audience best?</p><div class="copts"><button type="button" class="copt" data-i="0">One-on-one coaching for every associate</button><button type="button" class="copt" data-i="1">Computer-based training</button><button type="button" class="copt" data-i="2">A single long classroom session</button><button type="button" class="copt" data-i="3">No training; the interface is simple</button></div><p class="cwhy"><b class="cverdict"></b> Computer-based training costs more to build but little to deliver and reaches many people repeatedly, which suits high turnover. One-on-one coaching has high delivery cost and low reach.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> The steering group will vote next week on how PBMS goes live. Your team prepares a one-page go-live recommendation. Use the case packet and the conversion chart. Any figure you add must be labeled as an assumption.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) In the conversion chart, set the window to eight weeks and find every plan that passes the Pulse rules. Record the three best plans for the priorities your team chooses, and one plan that fails and why.</li>
+<li>(6 to 12 minutes) Separate booking from billing. For each, pick a style, a location approach and a module approach, and write one sentence on why the consequence of an error justifies it.</li>
+<li>(12 to 20 minutes) Build a cost-benefit table for five stakeholder groups: one gain, one cost, informational or political strategy, and one action for each.</li>
+<li>(20 to 27 minutes) Write a training plan for three audiences (front desk, instructors, studio managers) naming the mode, the timing and one artifact for the audience that needs a fast reference.</li>
+<li>(27 to 30 minutes) Name two signs that the change has been refrozen and two post-implementation measures, using case-packet targets where possible.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page per team with the strategy recommendation for booking and for billing, the five-row stakeholder table, the three-audience training plan and the refreeze signs and measures, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Styles, locations and modules are used correctly, strategies and training modes match the trade-offs, and informational and political strategies are matched to cost-benefit</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Uses at least three case-packet facts, separates booking from billing, respects the no-single-flip rule and the Month 8 sunset, and labels assumptions</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>The recommendation reads in under three minutes, the table is complete, and every choice has a stated reason</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Installing a system is a change process in three stages. Unfreeze prepares people by involving them early, move installs the system and converts data under a migration plan with a technical part and an organizational part, and refreeze makes the new way the routine one. Cultural lenses such as speed of message, context, time, power distance, uncertainty, individualism, masculinity and orientation help predict how a group will respond. A conversion plan installs hardware and software and converts data, using a style (direct or parallel), a location approach (pilot, phased or simultaneous) and a module approach (whole or modular), each with typical risk, cost and time ratings. Constraints in the case remove options first, and different pieces of a system can use different strategies. DevOps and continuous delivery turn conversion into a stream of small releases and make change management permanent. Change management names the sponsor, change agent and adopters, revises policies, compares costs and benefits for each stakeholder group, chooses informational or political motivation and picks training modes. Post-implementation support, maintenance and assessment complete the refreeze. For Pulse, a pilot-then-phased booking rollout with a parallel billing run at the pilot studio fits the constraints.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 15B continues Week 15 with social informatics: seven ideas about how technology and its social setting shape each other, from context and unequal benefit to paradoxical effects, ethics, configurability, trajectories and co-evolution. You have already met several of them in this lecture, in the winners and losers of a change and in the way a policy can make or break adoption. The lecture then closes the course with a review of the whole system development life cycle, so bring your Assignment 6 draft, especially Parts B and C, and your own list of the course decisions that most constrained later work. The due date for Assignment 6 is on the week overview.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, Chapter 13: installation and operation, the migration plan, conversion style, location and modules, change management, and post-implementation activities.</li>
+<li>Pulse Fitness Case Packet v1.0 and Assignment 6, Parts B and C: the studios, the Month 8 ClassSpot sunset, the no-disruption constraint, the budget lines and the stakeholder roster used in this lecture.</li>
+<li>Hofstede's cultural dimensions (power distance, uncertainty avoidance, individualism and collectivism, masculinity and femininity, long-term orientation): a framework for asking how national and organizational cultures shape technology adoption. Treat the dimensions as questions, not stereotypes.</li>
+<li>Kurt Lewin's unfreeze, move and refreeze model of change: the three-stage frame for organizational change used in this lecture.</li>
+<li>The Agile Manifesto (2001): the principle of delivering working software frequently, which is the background to continuous delivery and DevOps practice.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-15-a-script.html">Script and scenes</a><a href="week-15-a-transcript.html">Transcript</a><a href="week-15-a-outline.html">Slides outline</a><a href="scripts/week-15-a-scenes.json">scenes.json</a><a href="scripts/week-15-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-15-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/conversion-chart.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+{
+ "version": 1,
+ "note": "Tier 1 rules for the Troubleshooting helper. Rules are data: docs/assets/troubleshoot.js evaluates them offline. Each rule has tests (positive and negative) that tests/test_troubleshoot.py runs.",
+ "rules": [
+  {
+   "id": "grade-not-showing-unsubmitted-blanks",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "scores",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there",
+    "recorded",
+    "tracker"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "unsubmitted_with_blanks"
+   ],
+   "priority": 90,
+   "needs_instructor": false,
+   "answer": "Your {quiz} attempt is saved but not submitted: {blank} of {total} questions are blank. Answer them, press Submit, and your score will appear on the Grades page. If it still doesn't show, tell me what the results screen says.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    },
+    {
+     "label": "{quiz}",
+     "href": "{quiz_href}"
+    }
+   ],
+   "tests": [
+    {
+     "question": "why isnt my grade showing up",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": false,
+        "answered": 8,
+        "total": 10,
+        "attempts": 0,
+        "inGrades": false,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "2 of 10 questions are blank"
+    },
+    {
+     "question": "why isnt my grade showing up",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch"
+    },
+    {
+     "question": "how do I change dark mode",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": false,
+        "answered": 8,
+        "total": 10,
+        "attempts": 0,
+        "inGrades": false,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "grade-not-showing-unsubmitted-complete",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "scores",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there",
+    "recorded",
+    "tracker"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "unsubmitted_all_answered"
+   ],
+   "priority": 89,
+   "needs_instructor": false,
+   "answer": "Every question on your {quiz} attempt is answered, but it has not been submitted yet, so there is no score. Scroll to the bottom of the quiz and press Submit. Your score will then appear on the Grades page.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    },
+    {
+     "label": "{quiz}",
+     "href": "{quiz_href}"
+    }
+   ],
+   "tests": [
+    {
+     "question": "my score is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": false,
+        "answered": 10,
+        "total": 10,
+        "attempts": 0,
+        "inGrades": false,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "not been submitted"
+    },
+    {
+     "question": "my score is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": false,
+        "answered": 8,
+        "total": 10,
+        "attempts": 0,
+        "inGrades": false,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch",
+     "contains": "x"
+    }
+   ]
+  },
+  {
+   "id": "grade-not-showing-submitted-unrecorded",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "scores",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there",
+    "recorded",
+    "tracker"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "submitted_not_in_grades"
+   ],
+   "priority": 88,
+   "needs_instructor": false,
+   "answer": "Your {quiz} was submitted, but this browser has no record of it on the Grades page. Check that you are in the same browser and device you took it on, not in a private window, and that site storage is not blocked. Open the quiz and use the Download my result button on the results screen to keep a copy.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    },
+    {
+     "label": "{quiz}",
+     "href": "{quiz_href}"
+    }
+   ],
+   "tests": [
+    {
+     "question": "my quiz score is missing from grades",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 0,
+        "inGrades": false,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "no record of it"
+    },
+    {
+     "question": "my quiz score is missing from grades",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "storage-blocked",
+   "topics": [
+    "grades",
+    "site"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "scores",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there",
+    "recorded",
+    "tracker",
+    "save",
+    "saved",
+    "saving",
+    "progress",
+    "lost",
+    "disappear"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "storage_blocked"
+   ],
+   "priority": 95,
+   "needs_instructor": false,
+   "answer": "This browser is blocking site storage, so quiz progress and grades cannot be saved here. Allow site data for this site (or leave private browsing), then reload the page. Until then, use Export on the Grades page to keep a copy.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "my progress is not saving",
+     "state": {
+      "storage": "blocked",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "blocking site storage"
+    },
+    {
+     "question": "my progress is not saving",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "grade-not-showing-no-attempts",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "scores",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there",
+    "recorded",
+    "tracker"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "nothing_started"
+   ],
+   "priority": 70,
+   "needs_instructor": false,
+   "answer": "I don't see any quiz attempts on this device yet. A score appears on the Grades page only after you press Submit on a quiz, in the same browser on the same device. If you took quizzes somewhere else, they won't show here, and your official grades are in Canvas.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "why isn't my grade showing up",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "don't see any quiz attempts"
+    },
+    {
+     "question": "why isn't my grade showing up",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "grade-not-showing-general",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "grade",
+    "grades",
+    "score",
+    "showing",
+    "show up",
+    "shows up",
+    "missing",
+    "appear",
+    "not there"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 20,
+   "needs_instructor": false,
+   "answer": "Scores appear on the Grades page after you press Submit on a quiz, in the same browser on the same device. Your submitted quizzes are recorded there; the Grades page is a practice tracker and your official grades are in Canvas. Tell me which quiz it is and what its results screen says, and I can be more specific.",
+   "links": [
+    {
+     "label": "Grades",
+     "href": "grades.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "where is my grade",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "Submit on a quiz"
+    },
+    {
+     "question": "the video will not play",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "quiz-graded-wrong",
+   "topics": [
+    "grades"
+   ],
+   "keywords_any": [
+    "graded wrong",
+    "marked wrong",
+    "wrong grade",
+    "incorrect",
+    "unfair",
+    "mistake",
+    "should be right",
+    "should have been correct",
+    "wasn't marked right",
+    "regrade"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 60,
+   "needs_instructor": true,
+   "answer": "Every quiz result explains each question and links to the lecture section it comes from, so re-read that first. The seed on the results screen reopens the exact same paper, and you can download the result as a file. If you still think a question was marked wrong, send your instructor the quiz name and the seed: the syllabus asks you to wait 24 hours after a grade posts, then email within one week with a specific description. Your instructor decides on any change.",
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "I think quiz 3 graded wrong",
+     "state": {
+      "storage": "ok",
+      "quizzes": [
+       {
+        "id": "week-03-quiz",
+        "label": "Week 3 quiz",
+        "week": 3,
+        "started": true,
+        "submitted": true,
+        "answered": 10,
+        "total": 10,
+        "attempts": 1,
+        "inGrades": true,
+        "at": "2026-10-20T15:00:00Z"
+       }
+      ],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "seed"
+    },
+    {
+     "question": "the page is blank",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "quiz-answers-request",
+   "topics": [
+    "grades",
+    "other"
+   ],
+   "keywords_any": [
+    "what is the answer",
+    "what's the answer",
+    "give me the answer",
+    "give me the answers",
+    "answers to the quiz",
+    "quiz answers",
+    "answer to question",
+    "tell me the answer"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 99,
+   "needs_instructor": false,
+   "answer": "I can't give out quiz or exam answers, but I can help you learn the idea. After you submit a quiz, each question explains its answer and points to the lecture section to review. Tell me which concept is confusing and I'll point you to the right lecture page.",
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "what's the answer to question 4",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "can't give out"
+    },
+    {
+     "question": "what time is the midterm",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "grade-change-request",
+   "topics": [
+    "grades",
+    "other"
+   ],
+   "keywords_any": [
+    "change my grade",
+    "raise my grade",
+    "bump my grade",
+    "give me a 100",
+    "give me an a",
+    "give me full",
+    "better grade",
+    "boost my grade",
+    "round up",
+    "extra credit"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 98,
+   "needs_instructor": true,
+   "answer": "I can't change grades or make grading exceptions: your instructor decides those. I can tell you the stated policy, which is in the syllabus. If you'd like to ask for a change, use the Draft a message button below and send the draft to your instructor yourself.",
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "give me a 100 on lab 3",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "instructor decides"
+    },
+    {
+     "question": "how do I run lab 3",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "extension-or-accommodation",
+   "topics": [
+    "other",
+    "assignments"
+   ],
+   "keywords_any": [
+    "extension",
+    "more time",
+    "accommodation",
+    "accommodations",
+    "excused",
+    "sick",
+    "emergency",
+    "late penalty",
+    "make up",
+    "makeup",
+    "miss the deadline",
+    "missed the deadline"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 80,
+   "needs_instructor": true,
+   "answer": "Extensions, make-ups, late penalties and accommodations are decided by your instructor, and I can only share what the syllabus says. Late work, extensions and make-ups are covered in the syllabus policies, including how far ahead to ask. Use the Draft a message button below to prepare a note, then send it yourself.",
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "can I get an extension on assignment 2",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "decided by your instructor"
+    },
+    {
+     "question": "my autograder fails",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "due-date",
+   "topics": [
+    "assignments",
+    "labs",
+    "grades",
+    "other"
+   ],
+   "keywords_any": [
+    "due",
+    "deadline",
+    "when is",
+    "when do",
+    "when does",
+    "what week",
+    "due date"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "mentions_item"
+   ],
+   "priority": 75,
+   "needs_instructor": false,
+   "answer": "{item_text} Check the weekly overview page for everything due that week, and the syllabus for the late-work policy.",
+   "links": [
+    {
+     "label": "Syllabus",
+     "href": "syllabus.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "when is assignment 3 due",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "Assignment 3 is assigned in Week 5 and due Week 6"
+    },
+    {
+     "question": "when is the video due",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "lab-autograder-failing",
+   "topics": [
+    "labs"
+   ],
+   "keywords_any": [
+    "autograder",
+    "tests fail",
+    "test fails",
+    "tests failing",
+    "test failing",
+    "failing test",
+    "failed test",
+    "tests failed",
+    "red",
+    "assertionerror",
+    "not passing",
+    "won't pass",
+    "wont pass",
+    "pytest fails",
+    "pytest failed",
+    "pytest error",
+    "pytest says"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 65,
+   "needs_instructor": false,
+   "answer": "Read the first failing test: it prints the test name and why it failed. Fix that one first, then run the tests again with {run}. You can run a single test with pytest -k and part of its name. The lab README's What to implement section says what each function must do, and partial credit is awarded per passing test. (GRADE_SOLUTION=1 only checks the instructor's reference solution, so it won't help with your own file.)",
+   "links": [
+    {
+     "label": "{lab}",
+     "href": "{lab_href}"
+    }
+   ],
+   "tests": [
+    {
+     "question": "my lab autograder fails",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "first failing test"
+    },
+    {
+     "question": "my lab 2 autograder fails",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "labs/lab-02/tests"
+    },
+    {
+     "question": "my grade is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch",
+     "contains": "x"
+    }
+   ]
+  },
+  {
+   "id": "lab-where-to-start",
+   "topics": [
+    "labs"
+   ],
+   "keywords_any": [
+    "don't understand",
+    "dont understand",
+    "where to start",
+    "confused",
+    "stuck",
+    "how do i start",
+    "what do i do",
+    "help with lab"
+   ],
+   "keywords_all": [],
+   "requires": [
+    "mentions_lab"
+   ],
+   "priority": 64,
+   "needs_instructor": false,
+   "answer": "{lab} builds on {tied_to}. If it feels unfamiliar, review those lecture pages first, then re-read the lab README's What to implement section and run the tests to see what is still failing. {uses}",
+   "links": [
+    {
+     "label": "{lab}",
+     "href": "{lab_href}"
+    }
+   ],
+   "tests": [
+    {
+     "question": "I'm confused where to start on lab 2",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "Lab 02 builds on"
+    },
+    {
+     "question": "I'm confused where to start",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "lab-setup",
+   "topics": [
+    "labs",
+    "site"
+   ],
+   "keywords_any": [
+    "install",
+    "venv",
+    "pip",
+    "modulenotfound",
+    "no module",
+    "python not found",
+    "environment",
+    "setup",
+    "set up",
+    "importerror"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 66,
+   "needs_instructor": false,
+   "answer": "You need Python 3.10 or newer. From the course folder create a virtual environment, activate it, and install the lab requirements, then run the lab's tests again. Lab 00 is the setup check: all of its tests must pass for credit. If a command is not found, check that the environment is activated in the same terminal window.",
+   "links": [
+    {
+     "label": "Lab 00",
+     "href": "labs/lab-00.html"
+    }
+   ],
+   "tests": [
+    {
+     "question": "pip install fails and I get no module named pytest",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "Python 3.10"
+    },
+    {
+     "question": "my grade is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "video-not-playing",
+   "topics": [
+    "lectures",
+    "site"
+   ],
+   "keywords_any": [
+    "video",
+    "videos",
+    "won't play",
+    "wont play",
+    "not playing",
+    "black screen",
+    "no sound",
+    "audio",
+    "skip ahead",
+    "can't skip",
+    "cant skip",
+    "scrub",
+    "buffering",
+    "stuck on part",
+    "part 1"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 60,
+   "needs_instructor": false,
+   "answer": "Recorded lectures are split into parts: use the Part buttons under the player, and the next part starts by itself. If scrubbing snaps back to the start, the site is being served without range support: run python3 scripts/serve.py instead of python3 -m http.server. If the panel says Video coming soon, no recording is published for that lecture yet. If the player stays black, try another browser.",
+   "links": [],
+   "tests": [
+    {
+     "question": "the video won't play",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "Part buttons"
+    },
+    {
+     "question": "my grade is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "blank-page",
+   "topics": [
+    "site"
+   ],
+   "keywords_any": [
+    "blank",
+    "white page",
+    "nothing loads",
+    "not loading",
+    "broken",
+    "won't load",
+    "wont load",
+    "doesn't load",
+    "javascript"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 58,
+   "needs_instructor": false,
+   "answer": "Try a hard refresh first: Cmd+Shift+R on a Mac, Ctrl+Shift+R on Windows. Open the site by its address instead of double-clicking a file, and make sure JavaScript is on. If it still looks wrong, try another browser and tell me what you see.",
+   "links": [],
+   "tests": [
+    {
+     "question": "the page is blank",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "hard refresh"
+    },
+    {
+     "question": "my grade is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "stale-cache",
+   "topics": [
+    "site"
+   ],
+   "keywords_any": [
+    "old version",
+    "outdated",
+    "stale",
+    "not updating",
+    "didn't update",
+    "didnt update",
+    "cache",
+    "same as before"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 57,
+   "needs_instructor": false,
+   "answer": "Your browser may be showing saved copies of old files. Do a hard refresh: Cmd+Shift+R on a Mac, Ctrl+Shift+R on Windows. If it still shows the old version, clear this site's cached files in your browser settings.",
+   "links": [],
+   "tests": [
+    {
+     "question": "I see an old version of the site",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "hard refresh"
+    },
+    {
+     "question": "when is lab 1 due",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  },
+  {
+   "id": "dark-or-phone",
+   "topics": [
+    "site"
+   ],
+   "keywords_any": [
+    "dark mode",
+    "light mode",
+    "theme",
+    "phone",
+    "mobile",
+    "small screen",
+    "layout",
+    "zoom",
+    "too small",
+    "can't read"
+   ],
+   "keywords_all": [],
+   "requires": [],
+   "priority": 56,
+   "needs_instructor": false,
+   "answer": "Use the half-circle button in the page header to switch between light and dark. The pages adapt to phone width; if a table is wide, scroll it sideways inside its box. If something still looks wrong, tell me the page and your device.",
+   "links": [],
+   "tests": [
+    {
+     "question": "dark mode looks wrong on my phone",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "match",
+     "contains": "half-circle button"
+    },
+    {
+     "question": "my grade is not showing",
+     "state": {
+      "storage": "ok",
+      "quizzes": [],
+      "labs": []
+     },
+     "expect": "nomatch"
+    }
+   ]
+  }
+ ]
+}

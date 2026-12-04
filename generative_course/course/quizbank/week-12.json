@@ -1,0 +1,1108 @@
+{
+  "id": "week-12-quiz",
+  "kind": "quiz",
+  "week": 12,
+  "title": "Week 12 Quiz: Human-computer interaction layer design",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w12-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#auditing-a-screen-against-the-principles",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q01-v1",
+          "prompt": "In an audit of the Pulse Fitness apps, a reviewer finds that the member app says Freeze membership, the front-desk console says Pause membership and the confirmation email says Hold membership, all for the same action. Which principle is mainly broken?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout"
+            },
+            {
+              "id": "con",
+              "t": "Content awareness"
+            },
+            {
+              "id": "aes",
+              "t": "Aesthetics"
+            },
+            {
+              "id": "ux",
+              "t": "User experience"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "eff",
+              "t": "Minimal user effort"
+            }
+          ],
+          "answer": "cons",
+          "explain": "One action has three names, so users cannot guess what a word means from another screen. That is a consistency defect. See Week 12 Lecture A, Consistency.",
+          "feedback": {
+            "lay": "The screen areas are not the issue; the wording of one action differs.",
+            "con": "Each screen may tell users where they are; the problem is that the same thing is named three ways.",
+            "aes": "Nothing here is about how pleasing the screens look.",
+            "ux": "This is not about novices versus experts; the vocabulary simply disagrees.",
+            "eff": "No extra clicks or typing are described."
+          }
+        },
+        {
+          "id": "w12-q01-v2",
+          "prompt": "A reviewer opens a Pulse member screen whose only title is Results. It does not say which studio or which week is shown, and a hidden filter is removing half the classes. Which principle is mainly broken?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout"
+            },
+            {
+              "id": "con",
+              "t": "Content awareness"
+            },
+            {
+              "id": "aes",
+              "t": "Aesthetics"
+            },
+            {
+              "id": "ux",
+              "t": "User experience"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "eff",
+              "t": "Minimal user effort"
+            }
+          ],
+          "answer": "con",
+          "explain": "Users cannot tell what the screen contains or where they are. Content awareness asks for a descriptive title, a visible location and visible filters. See Week 12 Lecture A, Content awareness.",
+          "feedback": {
+            "lay": "The areas could be in the right places and the defect would remain; the information inside is unclear.",
+            "aes": "The complaint is about missing information, not about visual appeal.",
+            "ux": "The screen fails both novices and experts, but the core defect is not knowing what is shown.",
+            "cons": "No term or control is inconsistent between screens here.",
+            "eff": "The key fault is unclear content, not the number of steps."
+          }
+        },
+        {
+          "id": "w12-q01-v3",
+          "prompt": "On the Pulse booking screen a member must select their home studio and type today's date every time, although the system already holds both. Which principle is mainly broken?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout"
+            },
+            {
+              "id": "con",
+              "t": "Content awareness"
+            },
+            {
+              "id": "aes",
+              "t": "Aesthetics"
+            },
+            {
+              "id": "ux",
+              "t": "User experience"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "eff",
+              "t": "Minimal user effort"
+            }
+          ],
+          "answer": "eff",
+          "explain": "The system makes the user supply what it already knows, so every booking costs extra taps and keystrokes. That breaks minimal user effort; sensible defaults fix it. See Week 12 Lecture A, Minimal user effort.",
+          "feedback": {
+            "lay": "Nothing is wrong with where the screen areas sit.",
+            "con": "The screen may be perfectly clear about its contents; the cost is in the work asked of the member.",
+            "aes": "Appearance is not the problem described.",
+            "ux": "Both novice and expert members are slowed, but the specific defect is avoidable effort.",
+            "cons": "No term or control differs between screens."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q02",
+      "type": "numeric",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#minimal-user-effort",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q02-v1",
+          "prompt": "Each of four Pulse studios handles about 180 check-ins on a weekday (illustrative). The current console needs two extra clicks per check-in, and a redesign opens on today's roster so those clicks disappear. How many clicks per weekday does the redesign save across all four studios?",
+          "answer": 1440,
+          "tolerance": 0,
+          "unit": "clicks",
+          "explain": "Check-ins per weekday: 4 x 180 = 720. Extra clicks removed per check-in: 2. Saved clicks: 720 x 2 = 1,440. See Week 12 Lecture A, Minimal user effort."
+        },
+        {
+          "id": "w12-q02-v2",
+          "prompt": "Three Pulse studios each handle about 150 check-ins on a weekday (illustrative). The draft console needs three extra clicks per check-in, and the redesign removes them by defaulting to today's roster. How many clicks per weekday does the redesign save across the three studios?",
+          "answer": 1350,
+          "tolerance": 0,
+          "unit": "clicks",
+          "explain": "Check-ins per weekday: 3 x 150 = 450. Extra clicks removed per check-in: 3. Saved clicks: 450 x 3 = 1,350. See Week 12 Lecture A, Minimal user effort."
+        },
+        {
+          "id": "w12-q02-v3",
+          "prompt": "Five Pulse studios each handle about 120 check-ins on a weekday (illustrative). A draft console needs four extra clicks per check-in because the associate must search for the member first, and the redesign removes them. How many clicks per weekday does the redesign save across the five studios?",
+          "answer": 2400,
+          "tolerance": 0,
+          "unit": "clicks",
+          "explain": "Check-ins per weekday: 5 x 120 = 600. Extra clicks removed per check-in: 4. Saved clicks: 600 x 4 = 2,400. See Week 12 Lecture A, Minimal user effort."
+        }
+      ]
+    },
+    {
+      "id": "w12-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#input-validation-five-checks",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q03-v1",
+          "prompt": "A member enters the promo code SPRING25 at checkout. The code is typed correctly and is not blank, but the system's records show this member already redeemed it once. Which validation check fails?",
+          "options": [
+            {
+              "id": "comp",
+              "t": "Completeness"
+            },
+            {
+              "id": "form",
+              "t": "Format"
+            },
+            {
+              "id": "rng",
+              "t": "Range"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "db",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "db",
+          "explain": "The value is present, well formed and within limits; it conflicts with stored data. That is a database compatibility check, which needs the server. See Week 12 Lecture A, Input validation: five checks.",
+          "feedback": {
+            "comp": "The field has a value.",
+            "form": "The code has the right shape; the problem is the history behind it.",
+            "rng": "No allowed limits are exceeded.",
+            "cons": "No other field in the same transaction disagrees with it; the conflict is with stored records."
+          }
+        },
+        {
+          "id": "w12-q03-v2",
+          "prompt": "A new member types 555-CALL-NOW into the emergency phone field on the sign-up form. The field is filled in, and no limits are set on it. Which validation check fails?",
+          "options": [
+            {
+              "id": "comp",
+              "t": "Completeness"
+            },
+            {
+              "id": "form",
+              "t": "Format"
+            },
+            {
+              "id": "rng",
+              "t": "Range"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "db",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "form",
+          "explain": "Letters where a phone number is expected mean the value is not the right kind of thing in the right shape. That is a format check, which can run in the browser. See Week 12 Lecture A, Input validation: five checks.",
+          "feedback": {
+            "comp": "The field is not empty.",
+            "rng": "A phone number has no numeric limits to exceed; the shape is what is wrong.",
+            "cons": "No other field in the form is contradicted.",
+            "db": "No stored record is involved in this failure."
+          }
+        },
+        {
+          "id": "w12-q03-v3",
+          "prompt": "A manager sets the capacity of a Saturday yoga class to 300 on the schedule screen. The number is typed correctly, but Pulse's room limit for the class is 30. Which validation check fails?",
+          "options": [
+            {
+              "id": "comp",
+              "t": "Completeness"
+            },
+            {
+              "id": "form",
+              "t": "Format"
+            },
+            {
+              "id": "rng",
+              "t": "Range"
+            },
+            {
+              "id": "cons",
+              "t": "Consistency"
+            },
+            {
+              "id": "db",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "rng",
+          "explain": "The value is a valid number but outside the allowed limits, which is a range check. It needs only the field and a known limit, so it can run in the browser too. See Week 12 Lecture A, Input validation: five checks.",
+          "feedback": {
+            "comp": "A value is present.",
+            "form": "It is a well-formed number; it is the size that is wrong.",
+            "cons": "The failure does not depend on a disagreement with another field.",
+            "db": "No stored record is needed to see that 300 exceeds the limit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#where-checks-run-and-what-the-message-says",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q04-v1",
+          "prompt": "A team lists five rules for the Pulse freeze request form. Following the lecture's order of validation checks, which TWO need more than the field being typed, so they are the ones the browser cannot do on its own?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The freeze end date is not blank"
+            },
+            {
+              "id": "b",
+              "t": "The freeze end date is written as YYYY-MM-DD"
+            },
+            {
+              "id": "c",
+              "t": "The freeze lasts no more than 90 days"
+            },
+            {
+              "id": "d",
+              "t": "The freeze end date is after the freeze start date"
+            },
+            {
+              "id": "e",
+              "t": "The member has no other active freeze on file"
+            }
+          ],
+          "answer": [
+            "d",
+            "e"
+          ],
+          "explain": "Consistency compares fields and database compatibility compares stored records, so those two rely on data beyond the single field and run on the server. The server repeats all five anyway. See Week 12 Lecture A, Where checks run and what the message says.",
+          "feedback": {
+            "a": "Whether a field is filled in can be seen in the field itself.",
+            "b": "The shape of one value can be checked as the member types.",
+            "c": "A fixed limit on one field needs nothing beyond that field."
+          }
+        },
+        {
+          "id": "w12-q04-v2",
+          "prompt": "A walk-in booking form at the front desk has five rules. Which TWO need data beyond the single field, so they are not purely browser checks?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member has been chosen"
+            },
+            {
+              "id": "b",
+              "t": "The seat count contains only digits"
+            },
+            {
+              "id": "c",
+              "t": "The walk-in date is not earlier than today"
+            },
+            {
+              "id": "d",
+              "t": "The membership status of the chosen member is active"
+            },
+            {
+              "id": "e",
+              "t": "The member is not already booked into this class"
+            }
+          ],
+          "answer": [
+            "d",
+            "e"
+          ],
+          "explain": "A status check compares the form with the member's stored data, and a duplicate-booking check compares it with stored bookings. Both need the server, which should repeat every check anyway. See Week 12 Lecture A, Where checks run and what the message says.",
+          "feedback": {
+            "a": "Completeness is visible in the field itself.",
+            "b": "Format needs only the typed characters.",
+            "c": "A range check against today's date needs only the field and the clock."
+          }
+        },
+        {
+          "id": "w12-q04-v3",
+          "prompt": "A sign-up form for a Pulse membership has five rules. Which TWO cannot be settled by looking at the single field alone?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The email address is not blank"
+            },
+            {
+              "id": "b",
+              "t": "The emergency phone contains only digits and dashes"
+            },
+            {
+              "id": "c",
+              "t": "The age is between 16 and 100"
+            },
+            {
+              "id": "d",
+              "t": "A payment method is entered whenever the Premium tier is chosen"
+            },
+            {
+              "id": "e",
+              "t": "The card number is not already linked to another account"
+            }
+          ],
+          "answer": [
+            "d",
+            "e"
+          ],
+          "explain": "A rule that links two fields is a consistency check and a rule that compares to stored accounts is a database check, so both rely on more than the one field. See Week 12 Lecture A, Where checks run and what the message says.",
+          "feedback": {
+            "a": "Completeness needs only the field.",
+            "b": "Format needs only the typed characters.",
+            "c": "Range checks need only the field and the limits."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#types-of-output",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q05-v1",
+          "prompt": "The Pulse equipment coordinator wants one list each morning showing only the machines that have been out of service for more than 7 days, instead of reading the status of all 120 machines. Which output type fits best?",
+          "options": [
+            {
+              "id": "det",
+              "t": "Detailed report"
+            },
+            {
+              "id": "sum",
+              "t": "Summary report"
+            },
+            {
+              "id": "exc",
+              "t": "Exception report"
+            },
+            {
+              "id": "turn",
+              "t": "Turnaround document"
+            },
+            {
+              "id": "gr",
+              "t": "Graph"
+            }
+          ],
+          "answer": "exc",
+          "explain": "Listing only items outside the normal range manages information load, which is what an exception report does. See Week 12 Lecture A, Types of output.",
+          "feedback": {
+            "det": "A detailed report would list every machine, which is the load the coordinator wants to avoid.",
+            "sum": "Totals and groupings would hide which machines are the problem.",
+            "turn": "Nothing needs to come back as input.",
+            "gr": "A chart would show a trend, not name the machines."
+          }
+        },
+        {
+          "id": "w12-q05-v2",
+          "prompt": "Corporate wants each Monday to see, for each of the four studios, the total no-show rate and fill rate for the past week, without individual bookings. Which output type fits best?",
+          "options": [
+            {
+              "id": "det",
+              "t": "Detailed report"
+            },
+            {
+              "id": "sum",
+              "t": "Summary report"
+            },
+            {
+              "id": "exc",
+              "t": "Exception report"
+            },
+            {
+              "id": "turn",
+              "t": "Turnaround document"
+            },
+            {
+              "id": "gr",
+              "t": "Graph"
+            }
+          ],
+          "answer": "sum",
+          "explain": "Totals and groupings without every record are a summary report. See Week 12 Lecture A, Types of output.",
+          "feedback": {
+            "det": "A detailed report would list every booking, which corporate does not need.",
+            "exc": "An exception report would show only studios outside a range, not the totals for all four.",
+            "turn": "Nothing is sent out to be completed and returned.",
+            "gr": "A graph could support the idea, but the stated need is totals per studio."
+          }
+        },
+        {
+          "id": "w12-q05-v3",
+          "prompt": "A Pulse technician receives a printed inspection sheet for a treadmill, ticks off each check and signs it, and the coordinator later enters the results into PBMS. What type of output is the sheet?",
+          "options": [
+            {
+              "id": "det",
+              "t": "Detailed report"
+            },
+            {
+              "id": "sum",
+              "t": "Summary report"
+            },
+            {
+              "id": "exc",
+              "t": "Exception report"
+            },
+            {
+              "id": "turn",
+              "t": "Turnaround document"
+            },
+            {
+              "id": "gr",
+              "t": "Graph"
+            }
+          ],
+          "answer": "turn",
+          "explain": "An output that is sent out and later returns as input is a turnaround document. See Week 12 Lecture A, Types of output.",
+          "feedback": {
+            "det": "It is more than a printed list; it comes back with new information.",
+            "sum": "It does not give totals or groupings.",
+            "exc": "It lists every check, not only items outside a range.",
+            "gr": "No trend or comparison is displayed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#choose-the-lowest-fidelity-that-answers-the-question",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q06-v1",
+          "prompt": "The Pulse team wants to know whether the label Hold my spot makes members think they already have a seat. What is the lowest fidelity that can answer this question?",
+          "options": [
+            {
+              "id": "low",
+              "t": "A low-fidelity sketch of boxes and labels"
+            },
+            {
+              "id": "mid",
+              "t": "A mid-fidelity wireframe with real labels and sample data"
+            },
+            {
+              "id": "high",
+              "t": "A high-fidelity wireframe with colour, type and emphasis"
+            },
+            {
+              "id": "spec",
+              "t": "A written specification with no drawing"
+            }
+          ],
+          "answer": "mid",
+          "explain": "The question is about real wording and status words, so generic labels are not enough, but no colour or polish is needed. See Week 12 Lecture B, Choose the lowest fidelity that answers the question.",
+          "feedback": {
+            "low": "Generic labels such as Action cannot show how real words are understood.",
+            "high": "Colour and polish are not needed to judge wording, and they would add cost.",
+            "spec": "Members react to what they see on a screen, so a drawing is needed."
+          }
+        },
+        {
+          "id": "w12-q06-v2",
+          "prompt": "The Pulse team is deciding whether the front-desk console needs three top-level destinations (Roster, Walk-in, PT sessions) or only one combined screen. What is the lowest fidelity that can answer this question?",
+          "options": [
+            {
+              "id": "low",
+              "t": "A low-fidelity sketch of boxes and labels"
+            },
+            {
+              "id": "mid",
+              "t": "A mid-fidelity wireframe with real labels and sample data"
+            },
+            {
+              "id": "high",
+              "t": "A high-fidelity wireframe with colour, type and emphasis"
+            },
+            {
+              "id": "spec",
+              "t": "A written specification with no drawing"
+            }
+          ],
+          "answer": "low",
+          "explain": "This is a structure and navigation question, which labelled boxes can settle quickly and cheaply. See Week 12 Lecture B, Choose the lowest fidelity that answers the question.",
+          "feedback": {
+            "mid": "Real sample data is not needed to compare two structures.",
+            "high": "Polish adds cost and invites debate about colour instead of structure.",
+            "spec": "A drawing is needed to make the structure visible to stakeholders."
+          }
+        },
+        {
+          "id": "w12-q06-v3",
+          "prompt": "The Pulse team wants to know whether a Waitlisted label stands out enough from Confirmed on a phone in bright morning light. What is the lowest fidelity that can answer this question?",
+          "options": [
+            {
+              "id": "low",
+              "t": "A low-fidelity sketch of boxes and labels"
+            },
+            {
+              "id": "mid",
+              "t": "A mid-fidelity wireframe with real labels and sample data"
+            },
+            {
+              "id": "high",
+              "t": "A high-fidelity wireframe with colour, type and emphasis"
+            },
+            {
+              "id": "spec",
+              "t": "A written specification with no drawing"
+            }
+          ],
+          "answer": "high",
+          "explain": "Contrast and emphasis are visual properties that only appear once colour and type are applied. See Week 12 Lecture B, Choose the lowest fidelity that answers the question.",
+          "feedback": {
+            "low": "A sketch has no colour or type to test.",
+            "mid": "Mid fidelity is unstyled, so it cannot show contrast.",
+            "spec": "A text description cannot be viewed in bright light."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#five-things-every-wireframe-needs",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q07-v1",
+          "prompt": "On a mid-fidelity Book a class wireframe, a note beside the Join waitlist button reads: Does not hold a seat; member is confirmed only if a spot opens. Which of the five parts of a wireframe is this note?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout regions"
+            },
+            {
+              "id": "nav",
+              "t": "Navigation"
+            },
+            {
+              "id": "con",
+              "t": "Content"
+            },
+            {
+              "id": "int",
+              "t": "Interactive elements"
+            },
+            {
+              "id": "ann",
+              "t": "Annotations"
+            }
+          ],
+          "answer": "ann",
+          "explain": "A written explanation of behavior that the drawing cannot show is an annotation. See Week 12 Lecture B, Five things every wireframe needs.",
+          "feedback": {
+            "lay": "Regions are the big areas of the screen, not a note about behavior.",
+            "nav": "The note does not help the person move elsewhere.",
+            "con": "Content is the information the screen displays, not a note for reviewers.",
+            "int": "The button is the interactive element; the note beside it is the explanation."
+          }
+        },
+        {
+          "id": "w12-q07-v2",
+          "prompt": "On the front-desk console wireframe, the left column lists Roster, Walk-in and PT sessions. Which of the five parts of a wireframe is this column?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout regions"
+            },
+            {
+              "id": "nav",
+              "t": "Navigation"
+            },
+            {
+              "id": "con",
+              "t": "Content"
+            },
+            {
+              "id": "int",
+              "t": "Interactive elements"
+            },
+            {
+              "id": "ann",
+              "t": "Annotations"
+            }
+          ],
+          "answer": "nav",
+          "explain": "It shows how a person moves to other places in the system, which is navigation. See Week 12 Lecture B, Five things every wireframe needs.",
+          "feedback": {
+            "lay": "The column sits in a layout region, but what it contains is the way to move around.",
+            "con": "It lists destinations, not the information the task displays.",
+            "int": "The links are clickable, but the part's role is moving between places.",
+            "ann": "It is part of the screen itself, not a note about it."
+          }
+        },
+        {
+          "id": "w12-q07-v3",
+          "prompt": "A roster row on the front-desk wireframe reads: Sam Ortiz, Yoga 7:30 a.m., Waitlisted. Which of the five parts of a wireframe is this row's text?",
+          "options": [
+            {
+              "id": "lay",
+              "t": "Layout regions"
+            },
+            {
+              "id": "nav",
+              "t": "Navigation"
+            },
+            {
+              "id": "con",
+              "t": "Content"
+            },
+            {
+              "id": "int",
+              "t": "Interactive elements"
+            },
+            {
+              "id": "ann",
+              "t": "Annotations"
+            }
+          ],
+          "answer": "con",
+          "explain": "Real names, class names, times and Booking states are the information the screen shows, which is content. See Week 12 Lecture B, Five things every wireframe needs.",
+          "feedback": {
+            "lay": "Layout regions are the big areas, not the words inside them.",
+            "nav": "The row text does not move the user anywhere.",
+            "int": "An action on the row would be the interactive element; the text is information.",
+            "ann": "An annotation is a note about behavior, not the sample data itself."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#from-screens-to-a-screen-flow",
+      "objective": "CO-6",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w12-q08-v1",
+          "prompt": "A reviewer checks a draft screen flow for booking a class against the canonical Booking state machine. Which transition should the reviewer flag?",
+          "context": "<p><b>Screen to Booking state</b>: Booked is Confirmed, On waitlist is Waitlisted, Cancelled is Cancelled.</p><table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>From screen</th><th>Event [guard]</th><th>To screen</th></tr></thead><tbody><tr><td>Class detail</td><td>tap Book [seats available]</td><td>Booked</td></tr><tr><td>Class detail</td><td>tap Book [class full]</td><td>Booked</td></tr><tr><td>Class detail</td><td>tap Join waitlist [class full]</td><td>On waitlist</td></tr><tr><td>On waitlist</td><td>spot opens [next in line]</td><td>Booked</td></tr><tr><td>Booked</td><td>tap Cancel [before class start]</td><td>Cancelled</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Class detail, tap Book [seats available], goes to Booked"
+            },
+            {
+              "id": "b",
+              "t": "Class detail, tap Book [class full], goes to Booked"
+            },
+            {
+              "id": "c",
+              "t": "Class detail, tap Join waitlist [class full], goes to On waitlist"
+            },
+            {
+              "id": "d",
+              "t": "On waitlist, spot opens [next in line], goes to Booked"
+            },
+            {
+              "id": "e",
+              "t": "Booked, tap Cancel [before class start], goes to Cancelled"
+            }
+          ],
+          "answer": "b",
+          "explain": "A full class cannot give a Confirmed booking, so Book must not be offered when the class is full; the guard should be seats available and the full case leads to Join waitlist and Waitlisted. See Week 12 Lecture B, From screens to a screen flow.",
+          "feedback": {
+            "a": "This is the correct route to a Confirmed booking.",
+            "c": "This is the correct route to Waitlisted.",
+            "d": "A Waitlisted booking becomes Confirmed when a spot opens for the next in line.",
+            "e": "Cancel is allowed on a Confirmed booking before class start."
+          }
+        },
+        {
+          "id": "w12-q08-v2",
+          "prompt": "A reviewer checks a later draft of the screen flow against the canonical Booking state machine, in which a Completed booking cannot be cancelled. Which transition should the reviewer flag?",
+          "context": "<p><b>Screen to Booking state</b>: Booked is Confirmed, On waitlist is Waitlisted, Class finished is Completed, Cancelled is Cancelled.</p><table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>From screen</th><th>Event [guard]</th><th>To screen</th></tr></thead><tbody><tr><td>Class detail</td><td>tap Book [seats available]</td><td>Booked</td></tr><tr><td>Booked</td><td>tap Cancel [before class start]</td><td>Cancelled</td></tr><tr><td>Class finished</td><td>tap Cancel</td><td>Cancelled</td></tr><tr><td>On waitlist</td><td>tap Leave waitlist</td><td>Cancelled</td></tr><tr><td>Class detail</td><td>tap Join waitlist [class full]</td><td>On waitlist</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Class detail, tap Book [seats available], goes to Booked"
+            },
+            {
+              "id": "b",
+              "t": "Booked, tap Cancel [before class start], goes to Cancelled"
+            },
+            {
+              "id": "c",
+              "t": "Class finished, tap Cancel, goes to Cancelled"
+            },
+            {
+              "id": "d",
+              "t": "On waitlist, tap Leave waitlist, goes to Cancelled"
+            },
+            {
+              "id": "e",
+              "t": "Class detail, tap Join waitlist [class full], goes to On waitlist"
+            }
+          ],
+          "answer": "c",
+          "explain": "The Class finished screen shows a Completed booking, and the state machine offers no move from Completed to Cancelled, so the Cancel option is an error in the flow or in the model. See Week 12 Lecture B, From screens to a screen flow.",
+          "feedback": {
+            "a": "This is the correct route to a Confirmed booking.",
+            "b": "Cancelling a Confirmed booking before class starts is allowed.",
+            "d": "A member may leave the waitlist, which ends in Cancelled.",
+            "e": "This is the correct route to Waitlisted."
+          }
+        },
+        {
+          "id": "w12-q08-v3",
+          "prompt": "A reviewer checks a third draft of the screen flow against the canonical Booking state machine. Which transition should the reviewer flag?",
+          "context": "<p><b>Screen to Booking state</b>: Booked is Confirmed, On waitlist is Waitlisted, Cancelled is Cancelled.</p><table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>From screen</th><th>Event [guard]</th><th>To screen</th></tr></thead><tbody><tr><td>Class detail</td><td>tap Join waitlist [class full]</td><td>On waitlist</td></tr><tr><td>On waitlist</td><td>tap Leave waitlist</td><td>Booked</td></tr><tr><td>On waitlist</td><td>spot opens [next in line]</td><td>Booked</td></tr><tr><td>Booked</td><td>tap Cancel [before class start]</td><td>Cancelled</td></tr><tr><td>Class detail</td><td>tap Book [seats available]</td><td>Booked</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Class detail, tap Join waitlist [class full], goes to On waitlist"
+            },
+            {
+              "id": "b",
+              "t": "On waitlist, tap Leave waitlist, goes to Booked"
+            },
+            {
+              "id": "c",
+              "t": "On waitlist, spot opens [next in line], goes to Booked"
+            },
+            {
+              "id": "d",
+              "t": "Booked, tap Cancel [before class start], goes to Cancelled"
+            },
+            {
+              "id": "e",
+              "t": "Class detail, tap Book [seats available], goes to Booked"
+            }
+          ],
+          "answer": "b",
+          "explain": "Leaving the waitlist ends the booking in Cancelled, not Confirmed, so sending the member to Booked says she now has a seat. See Week 12 Lecture B, From screens to a screen flow.",
+          "feedback": {
+            "a": "This is the correct route to Waitlisted.",
+            "c": "A Waitlisted booking becomes Confirmed when a spot opens.",
+            "d": "Cancel is allowed on a Confirmed booking before class start.",
+            "e": "This is the correct route to a Confirmed booking."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q09",
+      "type": "multi",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#common-mistakes",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q09-v1",
+          "prompt": "An analyst reviews a team's mid-fidelity front-desk wireframes. Which TWO habits weaken the set?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Roster rows read Item 1, Item 2 and Text goes here instead of sample names and statuses"
+            },
+            {
+              "id": "b",
+              "t": "Each screen has a design goal written as a question before it was drawn"
+            },
+            {
+              "id": "c",
+              "t": "Only the roster with a Confirmed member is drawn; the no-booking and frozen-membership cases are skipped"
+            },
+            {
+              "id": "d",
+              "t": "Status words copy the Booking states exactly"
+            },
+            {
+              "id": "e",
+              "t": "A note beside the Check in button says what happens when it is tapped"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Placeholder text hides problems real content causes, and drawing only the happy path leaves alternate flows undesigned. The other three are good practice. See Week 12 Lecture B, Common mistakes.",
+          "feedback": {
+            "b": "A written goal is the first best practice.",
+            "d": "Reusing canonical state names keeps the interface in agreement with the model.",
+            "e": "Annotations record behavior the drawing cannot show."
+          }
+        },
+        {
+          "id": "w12-q09-v2",
+          "prompt": "An analyst reviews a team's first drafts of the member app screens. Which TWO habits weaken the set?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The first draft is a polished, coloured screen used to decide whether to list classes by day or by studio"
+            },
+            {
+              "id": "b",
+              "t": "Three quick layouts were sketched and compared before one was chosen"
+            },
+            {
+              "id": "c",
+              "t": "The same confirmed booking is labelled Reserved on one screen and Booked on another, though the model calls it Confirmed"
+            },
+            {
+              "id": "d",
+              "t": "The member screens are drawn in a phone-sized frame"
+            },
+            {
+              "id": "e",
+              "t": "The bottom navigation is the same on every screen"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "A polished first draft invites arguments about colour and makes the team defend it, and invented status words disagree with the analysis model. See Week 12 Lecture B, Common mistakes.",
+          "feedback": {
+            "b": "Drawing several cheap versions is one purpose of wireframes.",
+            "d": "The member app is used on phones, so a phone frame is right.",
+            "e": "Repeated navigation is the consistency the lecture recommends."
+          }
+        },
+        {
+          "id": "w12-q09-v3",
+          "prompt": "An analyst reviews a team's Book a class wireframes. Which TWO habits weaken the set?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The full-class card keeps Book clickable and relies on an error message after the tap"
+            },
+            {
+              "id": "b",
+              "t": "The full-class card shows Join waitlist in place of Book"
+            },
+            {
+              "id": "c",
+              "t": "Every button has a note about where it leads, with no note on what the system does next"
+            },
+            {
+              "id": "d",
+              "t": "The set includes default, success, full-class and not-allowed-on-this-plan states"
+            },
+            {
+              "id": "e",
+              "t": "Cancel is a quiet link, and each card has one primary action"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Leaving a doomed action live creates a mistake the design could prevent, and notes that say only where a button leads omit the behavior reviewers need. See Week 12 Lecture B, Common mistakes.",
+          "feedback": {
+            "b": "Replacing the button prevents the mistake.",
+            "d": "Showing every state is what a finished set does.",
+            "e": "One primary action per card keeps the screen simple."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q10",
+      "type": "short",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#the-same-screen-has-many-states",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q10-v1",
+          "prompt": "A teammate's Book a class wireframe shows only the default browsing state, where every card has a live Book button. In two or three sentences, say which state is missing and how the card should change, and why.",
+          "grading": {
+            "groups": [
+              [
+                "alternate flow",
+                "use case",
+                "extension",
+                "2a",
+                "2b",
+                "state"
+              ],
+              [
+                "full",
+                "no seats",
+                "0 seats",
+                "waitlist"
+              ],
+              [
+                "prevent",
+                "avoid",
+                "instead of",
+                "replace",
+                "rather than",
+                "doomed",
+                "will fail",
+                "cannot succeed",
+                "not enabled",
+                "disabled",
+                "blocked",
+                "error"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The full-class state is missing, and it comes from the Join Waitlist extension in the use case. On a full class the card should show Join waitlist instead of Book, so the member cannot tap an action that will fail.",
+          "explain": "Alternate flows in the use case become screen states, and a full class should replace Book with Join waitlist to prevent the mistake. See Week 12 Lecture B, The same screen has many states."
+        },
+        {
+          "id": "w12-q10-v2",
+          "prompt": "A teammate's front-desk console wireframe shows only the roster with a Confirmed member and a live Check in button. In two or three sentences, say what state is missing for a member with no booking today and how the row action should change.",
+          "grading": {
+            "groups": [
+              [
+                "alternate flow",
+                "use case",
+                "extension",
+                "2a",
+                "2b",
+                "state"
+              ],
+              [
+                "no booking",
+                "walk-in",
+                "walk in",
+                "not booked",
+                "has no booking"
+              ],
+              [
+                "prevent",
+                "avoid",
+                "instead of",
+                "replace",
+                "rather than",
+                "doomed",
+                "will fail",
+                "cannot succeed",
+                "not enabled",
+                "disabled",
+                "blocked",
+                "error"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The no-booking-today state from alternate flow 2a is missing. The row should offer a walk-in booking instead of a Check in button that is certain to fail.",
+          "explain": "Each alternate flow needs its own screen state, and the control should change so a doomed check-in is not offered. See Week 12 Lecture B, The same screen has many states."
+        },
+        {
+          "id": "w12-q10-v3",
+          "prompt": "A teammate's Book a class wireframe shows no drawing for a Basic member looking at a class limited to Premium plans. In two or three sentences, say what the card should show instead of a live Book button and why.",
+          "grading": {
+            "groups": [
+              [
+                "alternate flow",
+                "use case",
+                "extension",
+                "2a",
+                "2b",
+                "state"
+              ],
+              [
+                "premium",
+                "plan",
+                "tier",
+                "reason",
+                "not included",
+                "not allowed",
+                "explain"
+              ],
+              [
+                "prevent",
+                "avoid",
+                "instead of",
+                "replace",
+                "rather than",
+                "doomed",
+                "will fail",
+                "cannot succeed",
+                "not enabled",
+                "disabled",
+                "blocked",
+                "error"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The not-allowed-on-this-plan state is missing. The card should replace Book with a plain reason such as Premium plans only, so the member never taps something that will fail and no booking is created.",
+          "explain": "A not-allowed state replaces the action with a reason, which prevents the failed tap. See Week 12 Lecture B, The same screen has many states."
+        }
+      ]
+    }
+  ]
+}

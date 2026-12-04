@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 Lecture A: System construction: programming, documentation and testing</title>
+<meta name="description" content="Lecture A of week 14 of IST 420: System construction: programming, documentation and testing.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-14.html">Lectures</a> / <span>Week 14 Lecture A</span></p><h1 class="lec-title">Week 14 · Lecture A: System construction: programming, documentation and testing</h1><div class="lec-meta"><span class="badge">~61 min video + 30 min activity</span><span class="badge deck">Built from the class deck</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 61:00 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-14/week-14-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">9:20</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-2.mp4"><span class="t">Part 2</span><span class="d">10:18</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-3.mp4"><span class="t">Part 3</span><span class="d">11:15</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-4.mp4"><span class="t">Part 4</span><span class="d">11:38</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-5.mp4"><span class="t">Part 5</span><span class="d">8:50</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-14/week-14-a-part-6.mp4"><span class="t">Part 6</span><span class="d">9:39</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Construction is the stage where the models from analysis and design become a working system, together with the documentation and the new operating procedures that go with it. Programming and testing are tightly coupled, because a program is not finished until its tests pass. A systems analyst usually does not write most of the code, but the analyst assigns the work, coordinates it and keeps it faithful to the models. This lecture covers the analyst's role in programming, how a team chooses a language and copes with cultural differences, and the two families of documentation (system and user). It then walks through the four stages of testing (unit, integration, system and acceptance), the test pyramid that organizes them, and the way security belongs in every stage. A short test plan template ties it together. Throughout, the Pulse Booking and Membership System (PBMS) supplies the examples, so you will see the same Booking and ClassSession classes you modeled earlier turn into test cases.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A model that nobody builds is a drawing, and a system that nobody tests is a guess. Analysts are the people who can answer "what was this supposed to do?", so they are pulled into construction whether or not they write code: they decide who builds what, they judge whether a defect is a coding slip or a misread requirement, and they write or review the test cases that prove the system matches the models. The case packet budgets $25,000 for testing and quality assurance and $20,000 for training and change management, which tells you the sponsor expects both to cost real money. If you can trace a test back to a use case and choose the right kind of test for a risk, you spend that money where it finds problems. The same skills carry into any job where you hand work to developers, review a vendor's delivery or sign off on a release.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Describe what construction covers and the responsibilities of the analyst during programming, including how a language is chosen and how cultural differences affect a team. <span class="co-tag">CO-10</span></li>
+<li>Distinguish system documentation from user documentation, and choose a reference document, a procedure or a tutorial for a given reader and moment. <span class="co-tag">CO-10</span></li>
+<li>Classify a testing situation by stage (unit, integration, system or acceptance) and by type, naming the model each test plan comes from. <span class="co-tag">CO-10</span></li>
+<li>Write a unit test plan for a class using black-box and white-box techniques, and explain why object-oriented systems make testing harder. <span class="co-tag">CO-10</span></li>
+<li>Identify the administrative, technical and physical controls a system needs and the tests that show each one works, and explain how cultural context shapes distributed development work. <span class="co-tag">CO-11</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Construction</dt><dd>the stage that builds every part of the system, meaning the software, the documentation and the new operating procedures.</dd></div><div class="termcard"><dt>Configuration management</dt><dd>the practice of tracking exactly which version of every artifact is in which environment, and controlling who may change it and how.</dd></div><div class="termcard"><dt>System documentation</dt><dd>material that helps programmers and analysts understand, build and maintain the software, largely produced as a by-product of analysis and design.</dd></div><div class="termcard"><dt>User documentation</dt><dd>material that helps people operate the system, in the three forms of reference, procedure and tutorial.</dd></div><div class="termcard"><dt>Navigation control</dt><dd>any device that leads a reader to a documentation topic, such as a contents list, an index, a search box or an in-context help link.</dd></div><div class="termcard"><dt>Unit test</dt><dd>a test of one small piece of the system, usually a class or a method, in isolation.</dd></div><div class="termcard"><dt>Black-box test</dt><dd>a test written from the specification only, treating the unit as a closed box with inputs and outputs.</dd></div><div class="termcard"><dt>White-box test</dt><dd>a test written by reading the code or the method specification, so that its inner branches are exercised on purpose.</dd></div><div class="termcard"><dt>Integration test</dt><dd>a test that checks whether separately tested parts work correctly together, including screens, use cases, class interactions and links to other systems.</dd></div><div class="termcard"><dt>System test</dt><dd>a test of the whole assembled system against the original business and nonfunctional requirements.</dd></div><div class="termcard"><dt>Acceptance test</dt><dd>a test by users that decides whether they accept the system; alpha testing uses internal users and test data, beta testing uses real users and real data.</dd></div><div class="termcard"><dt>Test pyramid</dt><dd>a rule of thumb that a project should have many fast unit tests, fewer integration tests, fewer system tests and the fewest acceptance tests.</dd></div></dl></section>
+<section class="lsec" id="construction-and-the-analysts-role"><h2>Construction and the analyst's role</h2><h3 id="what-construction-covers">What construction covers</h3>
+<p><strong>Construction</strong> is the work of building every part of the system. That sentence is easy to read past, so notice what it includes: the software, the documentation and the new operating procedures. A system whose code runs but whose front-desk staff have no written procedure for a failed check-in has not been constructed, it has only been programmed.</p>
+<p>Programming and testing are the two main activities, and they are tightly coupled. A program is not usually considered finished when its author stops typing. It is finished when its tests pass. For that reason a plan that schedules "programming" in one month and "testing" in the next hides the real shape of the work, which is a loop: write a little, test it, fix it, test again.</p>
+<p>Running beside that loop is a second one, <strong>configuration management</strong> and its partner, change management. Together they record what state the growing system is in. Which version of the Booking service is on the test server right now? Which tests were run against it? Who approved the change that altered the cancellation rule, and which documents changed with it? Without that record, a team cannot say what it tested, and a test result for a build nobody can identify is worth very little.</p>
+<p>Programming is time-consuming and costly, but for the analyst it is usually the most predictable part of the project. The hard uncertainty lived in analysis and design: what to build and for whom. Once the models are sound, translating them into code is a well-understood craft. This is also the reason weak models are expensive. A vague requirement is cheap to fix on a whiteboard and costly to fix in code that has already been written, reviewed and tested.</p>
+<h3 id="what-the-analyst-does-while-others-program">What the analyst does while others program</h3>
+<p>The usual division of labor is that programmers write programs and the analyst does not. That statement describes a typical emphasis, not a law. On a small agile team an analyst may write code, and on a large project a few developers may do analysis. What does not change is that someone is responsible for the following four jobs, and the analyst is the natural owner of them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What it means</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assign programmers</td>
+<td>Match the work packages to people with the right skills</td>
+<td>The booking logic goes to the developer who built the state machine tests; the tablet console goes to the front-end developer</td>
+</tr>
+<tr>
+<td>Coordinate activities</td>
+<td>Keep parallel work compatible</td>
+<td>The member app and the booking service agree on one written interface, including the exact spelling of the status values Confirmed, Waitlisted and CheckedIn</td>
+</tr>
+<tr>
+<td>Manage the schedule</td>
+<td>Sequence the work against the fixed deadline</td>
+<td>Construction and testing sit in months 5 to 7 of an 8-month plan that cannot move because of the ClassSpot sunset</td>
+</tr>
+<tr>
+<td>Keep the models alive</td>
+<td>Answer questions about intent and update the models when the design changes</td>
+<td>A developer asks whether a booking cancelled exactly at class start is allowed; the analyst checks the guard [before class start] and rules on it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fourth job is the one that is easiest to forget. A model is useful during construction only while it is true. When a developer discovers that the class diagram cannot support a screen, either the code or the diagram must change, and the decision belongs in the change record so the next person does not find them disagreeing.</p>
+<h3 id="the-chain-from-model-to-test">The chain from model to test</h3>
+<p>Construction is where each earlier artifact gets consumed. The use cases from analysis become integration and acceptance scripts. The class diagram and the contracts from design become unit tests. The sequence diagrams become interaction tests. The nonfunctional requirements that you tied to architecture in Lecture 13B become performance, security and recovery tests. Nothing is thrown away, and any test with no ancestor in the models is a sign that either the model or the test is incomplete. The first diagram below shows the chain that you will use for the rest of the lecture.</p>
+<figure class="diagram" id="fig-w14a-test-sources"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" role="img" aria-label="Two columns joined by arrows. The left column lists thirteen sources of test plans, such as CRC cards, class diagram and contracts, method specifications, interface design, use cases, class and sequence diagrams, use-case and deployment diagrams, system design, infrastructure design, system proposal, help and procedures, and earlier system tests. The right column lists the thirteen test types they feed, colour-grouped by stage: black-box and white-box unit tests, user interface, use case, interaction and system interface integration tests, requirements, usability, security, performance and documentation system tests, and alpha and beta acceptance tests. Beta testing has no formal source plan."><title>Where each test plan comes from</title><desc>Thirteen rows, each with a source on the left, an arrow, and a test type on the right with its stage. CRC cards, class diagram and contracts feed black-box unit tests. Method specifications feed white-box unit tests. Interface design feeds user interface tests. Use cases feed use case tests. Class and sequence diagrams feed interaction tests. Use-case and deployment diagrams feed system interface tests. System design with unit and integration tests feeds requirements tests. Interface design and use cases feed usability tests. Infrastructure design feeds security tests. The system proposal feeds performance tests. Help, procedures and tutorials feed documentation tests. System tests repeated by users feed alpha tests. Beta tests have no formal source plan.</desc><defs><marker id="w14a-test-sources-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><text class="dg-text" x="20" y="28" text-anchor="start" style="font-weight:700;">Test plan comes from</text><text class="dg-text" x="412" y="28" text-anchor="start" style="font-weight:700;">Test type</text><text class="dg-text" x="740" y="28" text-anchor="end" style="font-weight:700;">Stage</text><rect class="dg-box" x="20" y="42" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="59" text-anchor="start" style="font-size:13px;">CRC cards, class diagram, contracts</text><rect class="dg-box" x="410" y="42" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="59" text-anchor="start" style="font-size:13px;font-weight:600;">Black-box test</text><text class="dg-muted" x="728" y="59" text-anchor="end" style="font-size:12px;">Unit</text><path class="dg-line" d="M350.0 54.5 L410.0 54.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="73" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="90" text-anchor="start" style="font-size:13px;">Method specifications and the code</text><rect class="dg-box" x="410" y="73" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="90" text-anchor="start" style="font-size:13px;font-weight:600;">White-box test</text><text class="dg-muted" x="728" y="90" text-anchor="end" style="font-size:12px;">Unit</text><path class="dg-line" d="M350.0 85.5 L410.0 85.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="104" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="121" text-anchor="start" style="font-size:13px;">Interface design</text><rect class="dg-accent" x="410" y="104" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="121" text-anchor="start" style="font-size:13px;font-weight:600;">User interface test</text><text class="dg-muted" x="728" y="121" text-anchor="end" style="font-size:12px;">Integration</text><path class="dg-line" d="M350.0 116.5 L410.0 116.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="135" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="152" text-anchor="start" style="font-size:13px;">Use cases and their flows</text><rect class="dg-accent" x="410" y="135" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="152" text-anchor="start" style="font-size:13px;font-weight:600;">Use case test</text><text class="dg-muted" x="728" y="152" text-anchor="end" style="font-size:12px;">Integration</text><path class="dg-line" d="M350.0 147.5 L410.0 147.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="166" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="183" text-anchor="start" style="font-size:13px;">Class and sequence diagrams</text><rect class="dg-accent" x="410" y="166" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="183" text-anchor="start" style="font-size:13px;font-weight:600;">Interaction test</text><text class="dg-muted" x="728" y="183" text-anchor="end" style="font-size:12px;">Integration</text><path class="dg-line" d="M350.0 178.5 L410.0 178.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="197" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="214" text-anchor="start" style="font-size:13px;">Use-case and deployment diagrams</text><rect class="dg-accent" x="410" y="197" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="214" text-anchor="start" style="font-size:13px;font-weight:600;">System interface test</text><text class="dg-muted" x="728" y="214" text-anchor="end" style="font-size:12px;">Integration</text><path class="dg-line" d="M350.0 209.5 L410.0 209.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="228" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="245" text-anchor="start" style="font-size:13px;">System design, unit and integration tests</text><rect class="dg-warn" x="410" y="228" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="245" text-anchor="start" style="font-size:13px;font-weight:600;">Requirements test</text><text class="dg-muted" x="728" y="245" text-anchor="end" style="font-size:12px;">System</text><path class="dg-line" d="M350.0 240.5 L410.0 240.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="259" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="276" text-anchor="start" style="font-size:13px;">Interface design and use cases</text><rect class="dg-warn" x="410" y="259" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="276" text-anchor="start" style="font-size:13px;font-weight:600;">Usability test</text><text class="dg-muted" x="728" y="276" text-anchor="end" style="font-size:12px;">System</text><path class="dg-line" d="M350.0 271.5 L410.0 271.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="290" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="307" text-anchor="start" style="font-size:13px;">Infrastructure design</text><rect class="dg-warn" x="410" y="290" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="307" text-anchor="start" style="font-size:13px;font-weight:600;">Security test</text><text class="dg-muted" x="728" y="307" text-anchor="end" style="font-size:12px;">System</text><path class="dg-line" d="M350.0 302.5 L410.0 302.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="321" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="338" text-anchor="start" style="font-size:13px;">System proposal, performance targets</text><rect class="dg-warn" x="410" y="321" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="338" text-anchor="start" style="font-size:13px;font-weight:600;">Performance test</text><text class="dg-muted" x="728" y="338" text-anchor="end" style="font-size:12px;">System</text><path class="dg-line" d="M350.0 333.5 L410.0 333.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="352" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="369" text-anchor="start" style="font-size:13px;">Help system, procedures, tutorials</text><rect class="dg-warn" x="410" y="352" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="369" text-anchor="start" style="font-size:13px;font-weight:600;">Documentation test</text><text class="dg-muted" x="728" y="369" text-anchor="end" style="font-size:12px;">System</text><path class="dg-line" d="M350.0 364.5 L410.0 364.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="383" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="400" text-anchor="start" style="font-size:13px;">System tests, repeated by users</text><rect class="dg-good" x="410" y="383" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="400" text-anchor="start" style="font-size:13px;font-weight:600;">Alpha test</text><text class="dg-muted" x="728" y="400" text-anchor="end" style="font-size:12px;">Acceptance</text><path class="dg-line" d="M350.0 395.5 L410.0 395.5" marker-end="url(#w14a-test-sources-m-open)"/><rect class="dg-box" x="20" y="414" width="330" height="25" rx="5"/><text class="dg-text" x="30" y="431" text-anchor="start" style="font-size:13px;">No formal plan: watch real use</text><rect class="dg-good" x="410" y="414" width="330" height="25" rx="5"/><text class="dg-text" x="422" y="431" text-anchor="start" style="font-size:13px;font-weight:600;">Beta test</text><text class="dg-muted" x="728" y="431" text-anchor="end" style="font-size:12px;">Acceptance</text><path class="dg-line" d="M350.0 426.5 L410.0 426.5" marker-end="url(#w14a-test-sources-m-open)"/></svg><figcaption>Where each test plan comes from. Every test type has an ancestor in an analysis or design artifact, which is why good models make testing cheaper.</figcaption></figure></section>
+<section class="lsec" id="choosing-a-language-and-working-across-cultures"><h2>Choosing a language and working across cultures</h2><h3 id="choosing-a-language-is-a-decision-with-criteria">Choosing a language is a decision with criteria</h3>
+<p>Analysts are often asked to take part in choosing the programming language, because the choice shapes cost, staffing and risk long after the analyst moves on. Language choice is not a contest between favourites. It is a decision with criteria, and a good one can be defended to a sponsor in a few minutes. Eight criteria cover most cases.</p>
+<ol>
+<li><strong>Fit to the platform and domain.</strong> A page that runs in a browser must run JavaScript, directly or compiled from a language such as TypeScript. A native phone app suggests Swift or Kotlin. Data analysis suggests Python, R or SQL. The architecture decisions from Lecture 13A therefore constrain the language before anyone states a preference.</li>
+<li><strong>Skills of the team and the hiring pool.</strong> The best language on paper is a poor choice if nobody on the project can maintain it. Pulse's staff roster lists no developers, so the language is partly decided by which development partner wins the work.</li>
+<li><strong>Ecosystem.</strong> Libraries, frameworks, testing tools and a software development kit (SDK) for the payment gateway save months. A language with no maintained gateway library means writing and testing that integration yourself.</li>
+<li><strong>Performance needs.</strong> Raw speed matters when load is extreme. Pulse expects about 180 check-ins per studio on a weekday, which a mainstream language handles easily, so performance is not the deciding factor here.</li>
+<li><strong>Integration with what already exists.</strong> The relational database from Week 11 is queried in Structured Query Language (SQL), and the payment gateway is called through its web interface. The language must work comfortably with both.</li>
+<li><strong>Maintainability and longevity.</strong> Will the language still be supported, patched and taught in five years? Pulse is planning a fifth studio and a sixth, so the system will be maintained for a long time.</li>
+<li><strong>Security properties.</strong> Some languages prevent whole families of memory errors by design. Others leave that responsibility to the programmer.</li>
+<li><strong>Cost.</strong> Licenses, tools and training are costs, and so is the time of a team that must learn a new language during an 8-month project.</li>
+</ol>
+<p>A short list by domain helps you start, and it is only a start. Web front ends usually run JavaScript or TypeScript, with server code in Java, Python, C#, Ruby or similar. Mobile apps use Swift for Apple devices and Kotlin for Android. Data science leans on Python, R and SQL. Cloud services are written in many languages, with Java, Python, JavaScript and Go common. Security tooling and low-level work often use C, C++, Rust or assembly language. These are typical candidates, not rules, and any of the criteria above can overturn them.</p>
+<p>For PBMS the reasoning runs like this. The member and front-desk screens run in a browser, so they are written in TypeScript or JavaScript. The booking service is a server, and the shortlist is whatever the chosen partner already does well, such as Java, C# or Python, with the payment gateway SDK and the testing tools deciding between them. The data layer speaks SQL. Nobody decides on fashion. The analyst's contribution is to ask for the decision in writing, with criteria, so that a later team can see why it was made.</p>
+<h3 id="cultural-issues-in-a-distributed-project">Cultural issues in a distributed project</h3>
+<p>Software is now built by teams spread across cities, vendors and continents, and different cultures hold different assumptions about authority, disagreement, deadlines and documentation. Geert Hofstede's cultural dimensions are a widely used lens for thinking about this. They describe six contrasts on which national cultures tend to differ on average:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>The contrast</th>
+<th>What it can look like on a project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power distance</td>
+<td>How readily people accept unequal power</td>
+<td>A junior programmer may not challenge a senior designer's decision, even when she sees a defect</td>
+</tr>
+<tr>
+<td>Individualism and collectivism</td>
+<td>Personal goals versus group loyalty</td>
+<td>Credit and blame may be assigned to people or to the team, which changes how defect reports are received</td>
+</tr>
+<tr>
+<td>Achievement and care (masculinity and femininity in Hofstede's terms)</td>
+<td>Competition and results versus cooperation and quality of life</td>
+<td>Attitudes to overtime before a deadline vary</td>
+</tr>
+<tr>
+<td>Uncertainty avoidance</td>
+<td>Comfort with ambiguity</td>
+<td>A team may want a written specification for everything, while another is happy to start with a sketch and adapt</td>
+</tr>
+<tr>
+<td>Long-term and short-term orientation</td>
+<td>Patience for future payoff versus focus on present results</td>
+<td>Willingness to invest in tests and documentation that pay off after release</td>
+</tr>
+<tr>
+<td>Indulgence and restraint</td>
+<td>How freely people enjoy life and impulses</td>
+<td>Norms about humour, informality and how openly feelings are expressed in meetings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat the table as a set of questions to ask, not as a way to predict individuals. National averages describe patterns across large groups, not the person in the next chair, and the original survey data came from employees of a single multinational company. The practical use is to notice when a misunderstanding might be cultural before you blame the person.</p>
+<p>Suppose Pulse's development partner works eight time zones away. The analyst asks at the end of a call, "Any questions about the cancellation rule?" and hears silence. In a setting with high power distance, silence may mean that the team does not wish to contradict the client, not that it agrees. The remedy is to change the question: "Please write down in your own words what happens when a member cancels a Confirmed booking at 6:00 a.m. for a 6:00 a.m. class." A written answer exposes a misunderstanding on the first day. Other remedies follow the same pattern: use written specifications with examples, share the test cases early so that the definition of "done" is concrete, rotate meeting times so that one side does not always stay up late, and keep names and status values in a single glossary.</p>
+<p>Culture also matters inside the client organization. The case packet notes that instructors are loyal to the brand but skeptical of corporate software, and that front-desk staff turn over often. Those are cultural facts about the people who will test, document and use the system, so they belong in the construction plan as much as the language choice does.</p></section>
+<section class="lsec" id="documentation-system-and-user"><h2>Documentation: system and user</h2><h3 id="documentation-is-built-not-appended">Documentation is built, not appended</h3>
+<p>Documentation is developed throughout the project, not in the final week. For many users the documentation is the system in a practical sense: the help page, the quick-reference card and the training video are all they ever see of the design. The Agile Manifesto values working software over comprehensive documentation, and the manifesto's authors are explicit that the items on the right still have value. The right reading is to document what someone will actually need and to keep it true, not to skip it.</p>
+<p>There are two fundamentally different kinds.</p>
+<h3 id="system-documentation">System documentation</h3>
+<p><strong>System documentation</strong> helps programmers and analysts understand the application and build or maintain it after installation. Most of it is a by-product of analysis and design: it accumulates as the project unfolds, and the cost of producing it is mostly the discipline of keeping it current. For PBMS it includes the use cases and their descriptions, the class diagram and the Booking state machine, the data schema, the deployment diagram and the architecture decision log from Lecture 13B, the interface contracts between the app and the booking service, the build and deployment instructions, and a runbook that tells an operator what to do when the standby database must be promoted.</p>
+<p>Why does this matter to a business with part-time staff and a fifth studio planned? Because the people who maintain the system will differ from the people who built it. The Northside studio will be added by someone who may never have met the original team. System documentation that is stored with the code under configuration management, and updated in the same change as the code, is what allows that person to work safely. A diagram that was correct in month four and wrong in month eight is worse than no diagram, because it is trusted.</p>
+<h3 id="user-documentation-and-its-three-forms">User documentation and its three forms</h3>
+<p><strong>User documentation</strong> helps people operate the system. Most projects also provide training, but written or recorded material is still needed because people forget, new staff arrive, and nobody wants to phone for help at 6:00 a.m. There is a steady move toward online help and video, and in that setting two properties matter more than the format: the material must be searchable, and it must be formatted so that it can be skimmed.</p>
+<p>There are three types, and each serves a different moment.</p>
+<figure class="diagram" id="fig-w14a-documentation-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-label="A tree diagram. A top box labelled Documentation splits into System documentation, for programmers and analysts, and User documentation, for people who operate the system. User documentation splits into three boxes: Reference, Procedures and Tutorials. Each box lists the question the reader is asking, what it is organized by, and a Pulse Fitness example. A band across the bottom reads that every topic needs a way in, with navigation controls: contents, index, search, links and in-context help."><title>Kinds of documentation</title><desc>A tree. The top box Documentation splits into System documentation, for programmers and analysts, and User documentation, for the people who operate the system. System documentation lists use cases, class diagram and state machines, data schema, deployment diagram and decision log, interface contracts, and build steps and runbook. User documentation splits into three boxes. Reference lets a reader look up one function, is ordered by feature and has short entries; example, change a member's tier. Procedures help finish one business task, are ordered by task in numbered steps; example, close out the day at the desk. Tutorials teach a component, are ordered for learning and are the longest; example, your first shift on the console. A band across the bottom says every topic needs navigation controls: contents page, index, search box, links between topics and a help button on the screen.</desc><rect class="dg-box" x="300" y="12" width="160" height="34" rx="6"/><text class="dg-text" x="380" y="34" text-anchor="middle" style="font-weight:700;">Documentation</text><rect class="dg-box" x="20" y="80" width="250" height="238" rx="8"/><text class="dg-text" x="145" y="104" text-anchor="middle" style="font-weight:700;">System documentation</text><text class="dg-muted" x="145" y="123" text-anchor="middle" style="font-size:12px;">For programmers and analysts</text><text class="dg-text" x="36" y="152" text-anchor="start" style="font-size:13px;">• Use cases and descriptions</text><text class="dg-text" x="36" y="176" text-anchor="start" style="font-size:13px;">• Class diagram, state machines</text><text class="dg-text" x="36" y="200" text-anchor="start" style="font-size:13px;">• Data schema</text><text class="dg-text" x="36" y="224" text-anchor="start" style="font-size:13px;">• Deployment diagram, decisions</text><text class="dg-text" x="36" y="248" text-anchor="start" style="font-size:13px;">• Interface contracts</text><text class="dg-text" x="36" y="272" text-anchor="start" style="font-size:13px;">• Build steps and runbook</text><text class="dg-muted" x="145" y="304" text-anchor="middle" style="font-size:11px;">Mostly a by-product of analysis and design</text><rect class="dg-accent" x="290" y="80" width="450" height="56" rx="8"/><text class="dg-text" x="515" y="104" text-anchor="middle" style="font-weight:700;">User documentation</text><text class="dg-muted" x="515" y="123" text-anchor="middle" style="font-size:12px;">For the people who operate the system</text><line class="dg-line" x1="380" y1="46" x2="380" y2="62"/><line class="dg-line" x1="145" y1="62" x2="515" y2="62"/><line class="dg-line" x1="145" y1="62" x2="145" y2="80"/><line class="dg-line" x1="515" y1="62" x2="515" y2="80"/><line class="dg-line" x1="515" y1="136" x2="515" y2="160"/><line class="dg-line" x1="363" y1="160" x2="667" y2="160"/><line class="dg-line" x1="363" y1="160" x2="363" y2="176"/><rect class="dg-box" x="290" y="176" width="146" height="142" rx="8"/><text class="dg-text" x="363" y="198" text-anchor="middle" style="font-weight:700;">Reference</text><text class="dg-text" x="363" y="222" text-anchor="middle" style="font-size:12px;">Look up one function</text><text class="dg-text" x="363" y="239" text-anchor="middle" style="font-size:12px;">Ordered by feature</text><text class="dg-text" x="363" y="256" text-anchor="middle" style="font-size:12px;">Short entries</text><text class="dg-muted" x="363" y="281" text-anchor="middle" style="font-size:12px;">Example: change a</text><text class="dg-muted" x="363" y="298" text-anchor="middle" style="font-size:12px;">member's tier</text><line class="dg-line" x1="515" y1="160" x2="515" y2="176"/><rect class="dg-box" x="442" y="176" width="146" height="142" rx="8"/><text class="dg-text" x="515" y="198" text-anchor="middle" style="font-weight:700;">Procedures</text><text class="dg-text" x="515" y="222" text-anchor="middle" style="font-size:12px;">Complete one task</text><text class="dg-text" x="515" y="239" text-anchor="middle" style="font-size:12px;">Ordered by task</text><text class="dg-text" x="515" y="256" text-anchor="middle" style="font-size:12px;">Numbered steps</text><text class="dg-muted" x="515" y="281" text-anchor="middle" style="font-size:12px;">Example: close out</text><text class="dg-muted" x="515" y="298" text-anchor="middle" style="font-size:12px;">the day at the desk</text><line class="dg-line" x1="667" y1="160" x2="667" y2="176"/><rect class="dg-box" x="594" y="176" width="146" height="142" rx="8"/><text class="dg-text" x="667" y="198" text-anchor="middle" style="font-weight:700;">Tutorials</text><text class="dg-text" x="667" y="222" text-anchor="middle" style="font-size:12px;">Learn a component</text><text class="dg-text" x="667" y="239" text-anchor="middle" style="font-size:12px;">Ordered for learning</text><text class="dg-text" x="667" y="256" text-anchor="middle" style="font-size:12px;">Longest, read in turn</text><text class="dg-muted" x="667" y="281" text-anchor="middle" style="font-size:12px;">Example: your first</text><text class="dg-muted" x="667" y="298" text-anchor="middle" style="font-size:12px;">shift on the console</text><rect class="dg-good" x="20" y="340" width="720" height="54" rx="8"/><text class="dg-text" x="380" y="362" text-anchor="middle" style="font-weight:700;">Every topic needs a way in: navigation controls</text><text class="dg-muted" x="380" y="382" text-anchor="middle" style="font-size:12px;">Contents page, index, search box, links between topics, and a help button on the screen</text></svg><figcaption>Two kinds of documentation, and three kinds of user documentation. The reader's question tells you which one to write.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>The reader's question</th>
+<th>Organized by</th>
+<th>Typical length</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reference</strong></td>
+<td>"How do I do this one thing?" Usually asked after the reader tried and failed</td>
+<td>Feature, menu item or alphabetical entry</td>
+<td>Short entry per function</td>
+<td>"Change a member's tier" or "Add a walk-in booking" in the help page</td>
+</tr>
+<tr>
+<td><strong>Procedure</strong></td>
+<td>"How do I get this business task done?"</td>
+<td>Task, with numbered steps that span several functions</td>
+<td>A page per task</td>
+<td>"Close out the day at the front desk" or "Handle a member whose membership is frozen"</td>
+</tr>
+<tr>
+<td><strong>Tutorial</strong></td>
+<td>"I am new. Teach me how this part works."</td>
+<td>Learning order, from simple to advanced</td>
+<td>The longest, read in sequence</td>
+<td>"Your first shift on the check-in console"</td>
+</tr>
+</tbody>
+</table></div>
+<p>A reference entry answers one narrow question and gets out of the way. A procedure follows a task through several functions, so it matches the way work is actually described in a use case. A tutorial teaches a major component by letting the reader practice it. The three are not interchangeable: a long tutorial is a poor reference, and a bare reference entry is a poor first-day introduction. The front-desk team, with its high turnover, needs all three, and the most valuable single piece is often a one-page procedure card at the desk, which costs little and is read many times.</p>
+<h3 id="designing-the-documentation-structure">Designing the documentation structure</h3>
+<p>A documentation set has two parts: the <strong>topics</strong>, which are the material the reader wants, and the <strong>navigation controls</strong>, which are the ways the reader finds and reaches a topic. Good content with poor navigation is useless, because readers who cannot find the answer within a few seconds will stop looking and phone someone.</p>
+<p>The structure is built from the same models as the system. Start from a realistic scenario for each kind of reader: a new front-desk associate, a studio manager reviewing the week, a coordinator with a broken treadmill. Then assemble three kinds of topic material.</p>
+<ol>
+<li><strong>The commands and menus of the interface.</strong> These come from the interface design, and they feed the reference entries.</li>
+<li><strong>How to perform each set of tasks.</strong> These come from the use cases, and they feed the procedures and the tutorials.</li>
+<li><strong>Definitions of the important terms.</strong> These come from the glossary and feed a word list. Use the same words as the interface and the models. If the screen says Waitlisted, the help must not say "on hold".</li>
+</ol>
+<p>Then design the navigation controls: a task-oriented contents page for procedures, an index for the reference entries, a search box, links between related topics, and context-sensitive help from the screen itself, such as a small question-mark link next to the Join waitlist button. Finally, test the documentation. Documentation testing is part of system testing, and it means someone follows every procedure exactly as written and confirms that each step and example works. A procedure that mentions a button which was renamed during construction is a defect.</p></section>
+<section class="lsec" id="testing-purpose-levels-and-the-test-pyramid"><h2>Testing: purpose, levels and the test pyramid</h2><h3 id="what-testing-is-for">What testing is for</h3>
+<p>Testing does not demonstrate that a system is free of errors. A finite number of tests cannot prove that something with a near-infinite number of possible inputs is flawless, and a team that says "all tests passed, so it has no bugs" is claiming more than the evidence supports. Testing exists to expose gaps between how the system behaves and how it should behave. That framing shapes how good testers think: they hunt for the case that breaks the system, not the case that flatters it. A passing test run means that the tests you chose did not find a difference. It tells you nothing about the cases you did not choose.</p>
+<p>What the system "should do" comes from somewhere specific: the functional requirements and use cases, the nonfunctional requirements, the models and the contracts. A test is therefore a comparison between an expected result, written down before the test runs, and the observed result. A <strong>test case</strong> is one such comparison, with the setup it needs and the exact steps to perform. A test that has no predetermined expected result is not a test, it is an observation.</p>
+<h3 id="why-object-oriented-systems-are-harder-to-test">Why object-oriented systems are harder to test</h3>
+<p>Testing is harder in object-oriented development than in older approaches, because the features that make the design flexible also hide the defects.</p>
+<ul>
+<li><strong>Inheritance.</strong> Instructor and PersonalTrainer inherit from StaffMember. A method that works for StaffMember may not behave correctly once the subclass overrides a neighbour or adds a field, so inherited behavior must be tested again in the context of each subclass.</li>
+<li><strong>Encapsulation.</strong> An object keeps its data private, so the tester cannot simply look at an attribute to check a result. The test has to ask through the object's public operations, and a defect can hide in the private part.</li>
+<li><strong>Polymorphism.</strong> The same message can run different code depending on the receiving object's actual class. One test per message name is not enough, because the code that runs is chosen at run time.</li>
+<li><strong>State.</strong> The same message to the same object gives different results in different states. Sending cancel to a Booking works when it is Confirmed before class start and must be rejected when it is Completed. A test must therefore set up the state first.</li>
+</ul>
+<h3 id="four-stages-and-the-test-pyramid">Four stages and the test pyramid</h3>
+<p>Testing runs in four stages, each with a different scope and a different source of expected results.</p>
+<ol>
+<li><strong>Unit testing</strong> checks one class or method alone.</li>
+<li><strong>Integration testing</strong> checks that the pieces work together.</li>
+<li><strong>System testing</strong> checks the whole assembled system against the original requirements.</li>
+<li><strong>Acceptance testing</strong> lets the users decide whether they accept the system.</li>
+</ol>
+<p>A common way to picture the shape of a healthy test suite is the <strong>test pyramid</strong>. The wide base is many unit tests, which are fast, cheap and precise about where a failure lives. Above them are fewer integration tests, then fewer system tests, and a small number of acceptance tests at the top, which are slow, expensive and broad. The pyramid is a heuristic from practice and not a rule in the textbook, and it describes the number of tests, not their importance. An acceptance test is the one that decides whether the sponsor pays. The pyramid warns against one particular failure: a project that tests everything at the top, by clicking through the whole system, ends up with slow tests that tell you something is wrong and almost never where.</p>
+<figure class="diagram" id="fig-w14a-test-pyramid"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" role="img" aria-label="A four-level pyramid. From the base up: Unit, Integration, System and Acceptance. Each level has a text panel to the right. Unit asks whether each class does what its specification says and draws its plan from CRC cards, contracts and method specifications. Integration asks whether the parts work together, with plans from interface design, use cases, class and sequence diagrams and the external-system links. System asks whether the whole system meets its requirements, using the system design and earlier test results. Acceptance asks whether users accept the system, split into alpha with internal users and test data and beta with real users and real data. Two arrows along the side show that tests are more numerous, faster and cheaper toward the base, and broader and costlier toward the top."><title>The test pyramid with four stages</title><desc>A pyramid of four bands. From the base to the top: Unit, Integration, System and Acceptance. Beside each band is the question it answers and the models its test plan comes from. Unit asks whether each class meets its specification, with plans from CRC cards, class diagram, contracts and method specifications. Integration asks whether parts work together, with plans from interface design, use cases, class and sequence diagrams and links to other systems. System asks whether the whole system meets its requirements. Acceptance asks whether users accept it, split into alpha with internal users and test data and beta with real users and real data. A legend below says tests are more numerous, faster and cheaper toward the base, and fewer, slower and costlier toward the top.</desc><path class="dg-good" d="M157.0 24L273.0 24L304.8 106L125.2 106Z"/><text class="dg-text" x="215" y="63.0" text-anchor="middle" style="font-size:14px;font-weight:700;">Acceptance</text><text class="dg-muted" x="215" y="80.0" text-anchor="middle" style="font-size:12px;">alpha, beta</text><line class="dg-dash" x1="292.91764705882355" y1="65.0" x2="420" y2="65.0"/><text class="dg-text" x="430" y="45.0" text-anchor="start" style="font-size:13px;font-weight:700;">Do the users accept the system?</text><text class="dg-muted" x="430" y="61.0" text-anchor="start" style="font-size:12px;">Plan from: the system tests, repeated by users</text><text class="dg-muted" x="430" y="77.0" text-anchor="start" style="font-size:12px;">Alpha: internal users on test data</text><text class="dg-muted" x="430" y="93.0" text-anchor="start" style="font-size:12px;">Beta: real users on real data</text><path class="dg-warn" d="M123.6 110L306.4 110L338.2 192L91.8 192Z"/><text class="dg-text" x="215" y="149.0" text-anchor="middle" style="font-size:14px;font-weight:700;">System</text><text class="dg-muted" x="215" y="166.0" text-anchor="middle" style="font-size:12px;">5 types</text><line class="dg-dash" x1="326.3058823529412" y1="151.0" x2="420" y2="151.0"/><text class="dg-text" x="430" y="139.0" text-anchor="start" style="font-size:13px;font-weight:700;">Does the whole system meet its requirements?</text><text class="dg-muted" x="430" y="155.0" text-anchor="start" style="font-size:12px;">Plan from: system design, unit and integration</text><text class="dg-muted" x="430" y="171.0" text-anchor="start" style="font-size:12px;">tests, the system proposal, infrastructure design</text><path class="dg-accent" d="M90.2 196L339.8 196L371.6 278L58.4 278Z"/><text class="dg-text" x="215" y="235.0" text-anchor="middle" style="font-size:14px;font-weight:700;">Integration</text><text class="dg-muted" x="215" y="252.0" text-anchor="middle" style="font-size:12px;">4 types</text><line class="dg-dash" x1="359.6941176470588" y1="237.0" x2="420" y2="237.0"/><text class="dg-text" x="430" y="225.0" text-anchor="start" style="font-size:13px;font-weight:700;">Do the parts work together?</text><text class="dg-muted" x="430" y="241.0" text-anchor="start" style="font-size:12px;">Plan from: interface design, use cases, class and</text><text class="dg-muted" x="430" y="257.0" text-anchor="start" style="font-size:12px;">sequence diagrams, links to other systems</text><path class="dg-box" d="M56.8 282L373.2 282L405.0 364L25.0 364Z"/><text class="dg-text" x="215" y="321.0" text-anchor="middle" style="font-size:14px;font-weight:700;">Unit</text><text class="dg-muted" x="215" y="338.0" text-anchor="middle" style="font-size:12px;">black box, white box</text><line class="dg-dash" x1="393.08235294117645" y1="323.0" x2="420" y2="323.0"/><text class="dg-text" x="430" y="311.0" text-anchor="start" style="font-size:13px;font-weight:700;">Does each class do what its specification says?</text><text class="dg-muted" x="430" y="327.0" text-anchor="start" style="font-size:12px;">Plan from: CRC cards, class diagram, contracts,</text><text class="dg-muted" x="430" y="343.0" text-anchor="start" style="font-size:12px;">method specifications</text><text class="dg-muted" x="215" y="392" text-anchor="middle" style="font-size:12px;">More tests, faster, cheaper toward the base</text><text class="dg-muted" x="215" y="410" text-anchor="middle" style="font-size:12px;">Fewer tests, slower, costlier toward the top</text></svg><figcaption>The test pyramid. Numbers and speed fall as scope rises; each level draws its test plan from different models.</figcaption></figure>
+<p>Each level catches defects the others cannot catch efficiently. A unit test cannot see that two classes disagree about whether a status is spelled CheckedIn or Checked-In, because each class is consistent with itself. A system test cannot cheaply say which of a thousand methods contains a faulty comparison. You need all four, and the useful question is never "which level is best?" but "which level can see this kind of defect most cheaply?"</p>
+<h3 id="stubs-and-drivers">Stubs and drivers</h3>
+<p>To test one unit alone you must surround it. A <strong>driver</strong> is a small piece of code that calls the unit under test with chosen inputs, and a <strong>stub</strong> is a stand-in for something the unit calls. To test ClassSession.checkCapacity(), a driver creates a session with capacity 20 and calls the operation, and a stub supplies a fake list of bookings so that no database is needed. The same technique supports integration: begin with stubs for every class, replace them with real classes one at a time, and rerun the tests after each replacement.</p>
+<h3 id="unit-testing-black-box-and-white-box">Unit testing: black box and white box</h3>
+<p>A unit test examines one class and its methods. There are two ways to design it, and they answer different questions.</p>
+<p><strong>Black-box testing</strong> treats the unit as a box with inputs and outputs. The tester knows only the specification: what the class promises, what it requires and what it returns. The test plan is derived from the Class-Responsibility-Collaborator (CRC) cards, the class diagram and the contracts (preconditions and postconditions). It is the normal approach to unit testing, and it asks, "does this class meet the requirements stated in its specification?" Two techniques make black-box testing systematic. <strong>Equivalence partitioning</strong> groups inputs that should behave alike and tests one from each group. <strong>Boundary-value analysis</strong> tests at the edges between groups, because defects cluster there.</p>
+<p>For ClassSession.checkCapacity() with a capacity of 20, the partitions are "fewer than 20 booked" (seat available) and "20 booked" (class full), with an invalid state of "more than 20". The boundaries are 19 and 20, so a good black-box set tests 0, 19, 20 and 21. A test at 10 would pass for almost any implementation and teaches little.</p>
+<p><strong>White-box testing</strong> looks inside. The tester reads the code or the method specification and designs cases so that the program's internal structure is exercised. It is used when complexity is high, and its advantage is that the tester may find assumptions that a person who sees only the specification would miss. The usual goal is some form of coverage: every statement run at least once, every decision taken in both directions, or every combination of conditions.</p>
+<p>Take a cancellation method, written in plain pseudocode.</p>
+<pre><code>cancel(booking, now):
+    if booking.status == Confirmed:
+        if now &gt;= booking.session.startTime:
+            reject(&quot;class has started&quot;)
+        else:
+            booking.status = Cancelled
+            booking.session.releaseSeat()
+    else if booking.status == Waitlisted:
+        booking.status = Cancelled
+    else:
+        reject(&quot;cannot cancel from &quot; + booking.status)
+</code></pre>
+<p>A black-box tester working from the Booking state machine writes the legal transitions: Confirmed to Cancelled before class start, and Waitlisted to Cancelled. A white-box tester reads the code and notices three things. The Confirmed branch has an inner decision, so both of its outcomes need a test. The comparison uses the symbol for "greater than or equal", so a cancellation at exactly the class start time is rejected, and the specification's guard says "before class start", which is consistent but worth confirming with the analyst. And the last branch catches five other statuses (Requested, CheckedIn, Completed, NoShow and Cancelled) with one line of code, so at least one of them must be tried, and ideally all of them, because a later edit might change the behavior for one of them alone. Together the two approaches give a more complete picture than either does.</p></section>
+<section class="lsec" id="integration-system-and-acceptance-testing"><h2>Integration, system and acceptance testing</h2><h3 id="integration-testing-do-the-parts-work-together">Integration testing: do the parts work together?</h3>
+<p>Once classes pass their unit tests, <strong>integration testing</strong> checks that they work together. This is where interface mismatches appear: two classes that are each correct disagree about a status name, a time zone or the order of arguments. The textbook by Dennis, Wixom and Tegarden (DWT) describes four kinds, each chosen by what kind of connection is risky.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What the tester does</th>
+<th>Test plan source</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User interface test</strong></td>
+<td>Moves through every menu item, screen and control, top-down or bottom-up</td>
+<td>Interface design</td>
+<td>Normal integration testing</td>
+</tr>
+<tr>
+<td><strong>Use case test</strong></td>
+<td>Walks through each use case, main flow and alternate flows</td>
+<td>Use cases</td>
+<td>The interface is important; usually combined with the interface test, since an interface test alone does not cover every path</td>
+</tr>
+<tr>
+<td><strong>Interaction test</strong></td>
+<td>Starts with stubs, adds each class in turn, compares results with known-good test data and reruns, then repeats with packages</td>
+<td>Class and sequence diagrams</td>
+<td>The system does a lot of data processing</td>
+</tr>
+<tr>
+<td><strong>System interface test</strong></td>
+<td>Checks the exchange of data with other systems</td>
+<td>Use-case diagram and deployment diagram</td>
+<td>The system exchanges data with others</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last type is the easy one to underinvest in. Data exchanged with another system is often automated and unmonitored, so nobody notices when it breaks. PBMS depends on the payment gateway and on a notification provider, and each exchange needs its own cases: approved, declined, timeout and a repeated message. The gateway's test mode lets the team do this without touching real cards. In keeping with requirement N4 from Lecture 13B, no card numbers should be stored in PBMS, and a system interface test is one place to verify that.</p>
+<h3 id="system-testing-does-the-whole-thing-meet-the-requirements">System testing: does the whole thing meet the requirements?</h3>
+<p><strong>System testing</strong> checks the finished system against the business requirements, and it comes in five types.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it examines</th>
+<th>Test plan source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requirements test</strong></td>
+<td>Whether each business requirement is met, and whether changes made after integration testing created new errors (regression)</td>
+<td>System design, unit tests and integration tests</td>
+</tr>
+<tr>
+<td><strong>Usability test</strong></td>
+<td>How easy and comfortable the system is for people to work with</td>
+<td>Interface design and use cases</td>
+</tr>
+<tr>
+<td><strong>Security test</strong></td>
+<td>Disaster recovery and unauthorized access</td>
+<td>Infrastructure design</td>
+</tr>
+<tr>
+<td><strong>Performance test</strong></td>
+<td>Behavior under high load</td>
+<td>System proposal and performance requirements</td>
+</tr>
+<tr>
+<td><strong>Documentation test</strong></td>
+<td>Whether help, procedures and tutorials are accurate</td>
+<td>The documentation itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>Requirements testing contains a habit worth copying: testers pretend to be uninformed users and do improper things, such as entering a letter where a number belongs, to confirm that the system rejects invalid actions. <strong>Regression testing</strong> is the discipline of rerunning earlier tests after any change, because a fix in one place can break something that used to work.</p>
+<p>Usability, security and performance tests are chosen when they matter. A usability test is often done by an analyst who understands how users think and good interface design, sometimes with a formal procedure. Pulse's requirement N7, that a new associate checks in unaided after a 15-minute walkthrough, is a usability test waiting to be written. Performance testing generates high volumes of transactions with special-purpose tools. Pulse should test beyond its typical load, because 180 weekday check-ins per studio are not spread evenly: the 6:00 a.m. rush concentrates them into a few minutes. Security testing is a specialized skill, usually carried out by an infrastructure analyst, and in extreme cases by a professional firm. Documentation testing means checking every item and example in every document.</p>
+<h3 id="acceptance-testing-do-the-users-accept-it">Acceptance testing: do the users accept it?</h3>
+<p><strong>Acceptance testing</strong> is the users' decision. The sponsor and the people who will use the system confirm that it solves the problem it was chartered to solve, usually by repeating earlier tests, now run by the users themselves.</p>
+<ul>
+<li><strong>Alpha testing</strong> is performed by internal users on test data. At Pulse these might be two front-desk associates and a studio manager working through scripted days at the Riverside studio.</li>
+<li><strong>Beta testing</strong> is performed by real users on real data, who watch the system closely for errors and useful improvements. At Pulse it might be a single studio running the new system for a defined period, which conveniently overlaps with the pilot conversion strategy that Week 15 covers. Beta testing usually has no formal test plan, because its value is in discovering what the plan did not foresee.</li>
+</ul>
+<p>Agree on acceptance criteria before testing begins. "The sponsor is happy" cannot be audited, but "the front-desk team completes the Friday full-class script with no workaround" can.</p>
+<h3 id="finding-the-right-test">Finding the right test</h3>
+<p>Thirteen test types is a lot to carry. The skill that matters is to recognize which type a situation calls for by asking three things: how much of the system is involved, who is running the test, and what the plan is derived from. The widget below turns that into practice.</p>
+<figure class="widget" id="widget-test-type-finder" data-widget="test-type-finder"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Name the stage and type of test for a Pulse Fitness scenario, then switch to the second tab to see how one feature is covered at every level of the pyramid.</figcaption></figure>
+<p>Try several scenarios, and use the second tab on at least two features. Notice that the same feature appears at all four levels and that each level catches something the others miss.</p></section>
+<section class="lsec" id="security-in-testing-and-the-test-plan-template"><h2>Security in testing and the test plan template</h2><h3 id="secure-by-design">Secure by design</h3>
+<p>Security is incorporated into the design and development, not added at the end. A system that is built and then examined for holes costs more to fix and leaves some holes in place, because later changes can undo earlier protections. Requirement N5 from Lecture 13B, that a lost tablet exposes at most that day's roster and that the roster is encrypted, is a design decision with a test attached to it. The same logic applies to every nonfunctional requirement: if you could not test it, it was a wish.</p>
+<p>Security controls come in three families, and a complete plan uses all three.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Control family</th>
+<th>What it is</th>
+<th>Pulse Fitness example</th>
+<th>A test that shows it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Administrative</strong></td>
+<td>Policies, procedures and training</td>
+<td>Access is removed on the day an associate leaves; staff are trained to lock tablets</td>
+<td>Review the leaver list against active accounts; run a phishing drill</td>
+</tr>
+<tr>
+<td><strong>Technical</strong></td>
+<td>Software and hardware mechanisms</td>
+<td>Role-based access, encryption of the cached roster, lockout after failed sign-ins, remote wipe</td>
+<td>Try every role against every use case; inspect the stored cache; attempt repeated wrong passwords</td>
+</tr>
+<tr>
+<td><strong>Physical</strong></td>
+<td>Controls on places and devices</td>
+<td>Tablets kept in locked docks after hours; server room access</td>
+<td>Walk the studio after closing and check the docks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-security-testing-checks">What security testing checks</h3>
+<p>Security testing does three kinds of work. The first is <strong>authorization and access control</strong>. For each role (Member, Front-Desk Associate, Instructor, Studio Manager and Equipment Coordinator) list what the role may do and what it may not, and test both. The forbidden half is where defects hide. A member must not be able to open another member's bookings by changing a number in a web address, and a front-desk associate must not be able to generate the cross-studio utilization report. These "must not" tests are called negative tests, and they are the security equivalent of the tester who types a letter into a number field.</p>
+<p>The second kind covers <strong>authentication and protection of data</strong>. Verify that repeated wrong sign-ins lock the account, that data in transit travels over an encrypted channel, that the cached roster on the tablet is encrypted at rest, and that nothing sensitive is written to logs. Search the database, the cache and the logs for card-number patterns to confirm N4.</p>
+<p>The third is <strong>disaster recovery</strong>. Promote the standby database, restore from a backup, and send the remote wipe to a test tablet. A backup that has never been restored is an unproven claim.</p>
+<p>Two cautions apply. First, use synthetic test data in alpha testing, not copies of real member records, because the test environment is usually less protected than production. Second, for an important system, hire expertise: a professional firm can attempt to break in, which a team that built the system is badly placed to do.</p>
+<h3 id="the-test-plan-template">The test plan template</h3>
+<p>A test plan records what will be tested, how, by whom and with what. The detailed workshop on writing and managing one belongs to Lecture 14B. Here you need only the shape, because the template ties the types you just learned to the models you drew earlier. A plan has a short front part and a table of test cases.</p>
+<pre><code>TEST PLAN: &lt;system and release&gt;
+Scope and items under test:  &lt;what is in, what is out&gt;
+Stages and types:            &lt;unit / integration / system / acceptance, and which types&gt;
+Environment and test data:   &lt;servers, devices, synthetic data, tools&gt;
+Roles and schedule:          &lt;who tests, who fixes, when&gt;
+Entry and exit criteria:     &lt;when testing may start, when it may stop&gt;
+Risks:                       &lt;what could stop testing&gt;
+
+TEST CASE
+ID:             TC-&lt;n&gt;
+Title:          &lt;short name&gt;
+Traces to:      &lt;requirement, use case flow, contract or model element&gt;
+Stage / type:   &lt;for example Unit, black-box&gt;
+Preconditions:  &lt;state of the system and data before the test&gt;
+Steps:          &lt;exact actions and inputs&gt;
+Expected:       &lt;the predetermined result, specific enough to pass or fail&gt;
+Actual:         &lt;filled in during the run&gt;
+Result:         &lt;Pass / Fail&gt; by &lt;tester&gt;, &lt;date&gt;
+</code></pre>
+<p>Two fields carry most of the value. <strong>Traces to</strong> links each case to something in the models, which keeps coverage honest: a requirement with no test has not been checked, and a test with no requirement may not matter. <strong>Expected</strong> is written before the test is run, and in terms exact enough that two testers would agree on pass or fail. "Works correctly" is not an expected result. "The Booking status is Confirmed and the session's seats left is one lower" is.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p><strong>Task.</strong> Plan construction-level testing, documentation and security for the waitlist feature of PBMS: a member joins a waitlist for a full class, and when a confirmed member cancels, the next person is promoted. Pulse Fitness has about 40 classes a week per studio with a typical capacity of 20. Counts of tests below are illustrative assumptions for the exercise.</p>
+<p><strong>Step 1: Trace the feature.</strong> In the case packet and Assignment 2 it appears as FR-02 (waitlist when full) and FR-03 (automatic promotion). In the use-case model, Join Waitlist extends Book a Class at the extension point "class is full". In the Booking state machine the relevant transitions are Requested to Waitlisted on capacityChecked [class full], Waitlisted to Confirmed on spotOpened [next in line], and Waitlisted to Cancelled on memberCancels.</p>
+<p><strong>Step 2: Unit tests, black box.</strong> From the state machine and the Booking contract:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Setup</th>
+<th>Action</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-U1</td>
+<td>Booking Requested, session with 1 seat left</td>
+<td>capacityChecked</td>
+<td>Status Confirmed</td>
+</tr>
+<tr>
+<td>TC-U2</td>
+<td>Booking Requested, session with 0 seats left</td>
+<td>capacityChecked</td>
+<td>Status Waitlisted</td>
+</tr>
+<tr>
+<td>TC-U3</td>
+<td>Booking Waitlisted, next in line</td>
+<td>spotOpened</td>
+<td>Status Confirmed</td>
+</tr>
+<tr>
+<td>TC-U4</td>
+<td>Booking Waitlisted, not next in line</td>
+<td>spotOpened</td>
+<td>Status stays Waitlisted</td>
+</tr>
+<tr>
+<td>TC-U5</td>
+<td>Booking Completed</td>
+<td>memberCancels</td>
+<td>Rejected, status stays Completed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The boundary pair TC-U1 and TC-U2 tests 19 booked and 20 booked in a 20-seat class.</p>
+<p><strong>Step 3: Unit tests, white box.</strong> The cancel method shown earlier has four paths: Confirmed before the start, Confirmed at or after the start, Waitlisted, and any other status. The tester adds cases for the start-time boundary and for one of the "other" statuses, and asks the analyst whether a cancellation exactly at the start time should be allowed. The analyst answers from the guard [before class start]: no.</p>
+<p><strong>Step 4: Integration tests.</strong> An interaction test uses the sequence for a cancellation: Booking cancel, ClassSession releaseSeat, the waitlist picks the next Booking, Booking confirm, then the notification message. Starting from stubs, the team adds the real classes one at a time. A use case test walks the main flow and alternate flows of Join Waitlist. A system interface test sends the promotion message to the notification provider's test mode for sent, failed and timed-out cases, and confirms the booking stays Confirmed even if the message fails.</p>
+<p><strong>Step 5: System tests.</strong> A requirements test checks FR-02 and FR-03 end to end across studios. A performance test fires 60 simultaneous booking requests at a 20-seat 6:00 a.m. class: exactly 20 must be Confirmed, 40 must be Waitlisted, and none may appear twice. A security test confirms that a member cannot promote herself or read another member's waitlist position. A documentation test follows the help page entry for "Join a waitlist".</p>
+<p><strong>Step 6: Acceptance.</strong> For alpha, two associates and a manager run a scripted "full Friday cycling class" on test data at Riverside. For beta, Riverside runs the feature with real members for a defined period under close monitoring.</p>
+<p><strong>Step 7: Documentation and the pyramid.</strong> The system documentation gains the sequence diagram and the runbook note on the notification retry. The user documentation gains a reference entry, a procedure ("A member says she was promoted but never heard") and a line in the first-shift tutorial. An illustrative balance for this feature is 40 unit tests, 12 integration tests, 6 system tests and 3 acceptance scripts: a pyramid. If the plan had 3 unit tests and 40 screen-clicking system tests, it would be upside down.</p>
+<p>The reasoning to carry away is the sequence: trace the feature to the models, derive the cheapest tests that can see each kind of defect, then add the documents and the controls that go with the code.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li><strong>Treating a passing test run as proof of correctness.</strong> Testing shows that the chosen cases did not find a difference. Choose cases to break the system, include invalid inputs and illegal state changes, and never claim more than the evidence supports.</li>
+<li><strong>Testing only the happy path.</strong> A suite that checks that legal Booking transitions succeed but never tries to cancel a Completed booking misses the cases that corrupt data. Write the negative tests, including the forbidden actions in security testing.</li>
+<li><strong>Skipping a level because another seems to cover it.</strong> Unit tests alone cannot see that two classes spell a status differently, and system tests alone cannot say where a defect lives. Each level catches what the others cannot do cheaply, so keep the pyramid's shape.</li>
+<li><strong>Writing documentation last, or writing the wrong type.</strong> Documentation produced in the final week is rushed and wrong, and system documentation not kept current misleads the next maintainer. Match the type to the reader's question: reference for a lookup, a procedure for a task, a tutorial for a newcomer.</li>
+<li><strong>Treating security as a finishing coat.</strong> Controls added after construction are costlier and incomplete. Design them in, assign a test to each, and test the forbidden actions, not just the permitted ones.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="1"><p class="cq">Pulse's development partner is eight time zones away. After an hour-long call about the cancellation rule, nobody asks a question. What is the best next step for the analyst?</p><div class="copts"><button type="button" class="copt" data-i="0">Treat the silence as agreement and start construction</button><button type="button" class="copt" data-i="1">Ask the team to write down in their own words what happens when a member cancels at class start</button><button type="button" class="copt" data-i="2">Replace the partner with a local team</button></div><p class="cwhy"><b class="cverdict"></b> Silence is ambiguous and may reflect cultural norms about contradicting a client. A written restatement turns an invisible misunderstanding into something you can read and correct on the first day.</p></div>
+<div class="check" data-correct="3"><p class="cq">A new front-desk associate has tried twice to change a member's tier and failed. She opens the help page and searches for &quot;change tier&quot;. Which kind of user documentation is she looking for?</p><div class="copts"><button type="button" class="copt" data-i="0">A tutorial for the check-in console</button><button type="button" class="copt" data-i="1">System documentation such as the class diagram</button><button type="button" class="copt" data-i="2">A procedure for closing out the day</button><button type="button" class="copt" data-i="3">A reference entry for the function</button></div><p class="cwhy"><b class="cverdict"></b> She wants the details of one function after trying and failing, which is what a reference entry is written for. A tutorial teaches a whole component, a procedure covers a larger business task, and system documentation is for programmers and analysts.</p></div>
+<div class="check" data-correct="2"><p class="cq">A tester reads the code of a cancel method and writes cases so that every if branch runs at least once. Which approach is this?</p><div class="copts"><button type="button" class="copt" data-i="0">Black-box testing, because the tester checks outputs</button><button type="button" class="copt" data-i="1">Acceptance testing, because the tester is a user</button><button type="button" class="copt" data-i="2">White-box testing, because the design follows the internal structure</button><button type="button" class="copt" data-i="3">Integration testing, because several statuses are tried</button></div><p class="cwhy"><b class="cverdict"></b> The cases are derived from the code's structure, which is the defining feature of white-box testing. Black-box tests come from the specification alone, and this is a unit-level technique, not an integration or acceptance one.</p></div>
+<div class="check" data-correct="2"><p class="cq">For ClassSession.checkCapacity() with a capacity of 20, which set of black-box test inputs, counted as bookings already made, is best?</p><div class="copts"><button type="button" class="copt" data-i="0">5, 10 and 15</button><button type="button" class="copt" data-i="1">20, 20 and 20</button><button type="button" class="copt" data-i="2">0, 19, 20 and 21</button><button type="button" class="copt" data-i="3">1, 2 and 3</button></div><p class="cwhy"><b class="cverdict"></b> Boundary-value analysis puts tests at the edges of each partition, here 19 (seat available) and 20 (full), plus the extremes 0 and the invalid 21. Mid-range values would pass for almost any implementation.</p></div>
+<div class="check" data-correct="0"><p class="cq">Which item is a technical security control for PBMS?</p><div class="copts"><button type="button" class="copt" data-i="0">Encryption of the cached roster on the front-desk tablet</button><button type="button" class="copt" data-i="1">A policy that removes access on the day an associate leaves</button><button type="button" class="copt" data-i="2">Tablets stored in a locked dock after closing</button></div><p class="cwhy"><b class="cverdict"></b> Encryption is a software mechanism, so it is a technical control. The leaver policy is administrative, and the locked dock is physical. Each family needs its own test.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Duration:</strong> 30 minutes. <strong>Team size:</strong> 3 to 4 students.</p>
+<p><strong>Scenario.</strong> Pulse Fitness wants an equipment module in PBMS. An equipment coordinator logs an issue from a tablet on the gym floor (the Log an Equipment Issue use case), the equipment's status becomes NeedsMaintenance, and a MaintenanceRecord is appended. The requirement says a coordinator can log an issue in under 2 minutes, and corporate must see equipment status across all four studios. Each studio has about 35 major equipment items. Use the test-type-finder widget to check your choices.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 6 minutes) Choose a programming language or stack for the coordinator's tablet screen and the server, using at least four of the eight criteria from the lecture. Write the decision in three sentences, including one cultural or staffing consideration.</li>
+<li>(6 to 17 minutes) Write a test plan with one test case at each of the four stages, using the template fields (ID, traces to, steps, expected). Include at least one black-box and one white-box unit case, at least two system test types (name them), and a beta test. Add one test of an illegal Equipment status change.</li>
+<li>(17 to 22 minutes) List the user documentation a coordinator needs: one reference entry, one procedure and one tutorial title, each with the reader's question. Name two pieces of system documentation, and one navigation control.</li>
+<li>(22 to 27 minutes) Name one administrative, one technical and one physical security control for the module, and the test that shows each one works. Include one negative test.</li>
+<li>(27 to 30 minutes) Swap with another team. Each team picks one test case from the other and decides whether its expected result is specific enough, and writes one improvement.</li>
+</ol>
+<p><strong>Deliverable:</strong> One page or file per team with the language decision, the test plan table, the documentation list, the security table and the single improvement from the swap, submitted at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Test types are correct for their stage, expected results are specific, black-box and white-box cases are genuinely different, and the three control families are used correctly</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Uses the equipment use case, the 2-minute requirement and the four-studio visibility need; language reasoning reflects Pulse's staffing and platform; the plan fits the 8-month schedule</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Complete test case fields, readable tables, one-sentence reasons, and a swap improvement that could be applied directly</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>Construction builds the software, the documentation and the new operating procedures, with programming and testing tightly coupled and managed under configuration control. The analyst rarely writes the bulk of the code but assigns work, coordinates parallel streams, manages the schedule and keeps the models true. A language is chosen against criteria such as platform fit, team skills, ecosystem, performance, integration, longevity, security and cost, and cultural differences shape how distributed teams communicate. System documentation supports programmers and analysts, while user documentation comes as reference entries, procedures and tutorials, supported by navigation controls and tested like any other deliverable. Testing exists to uncover differences between what the system does and what it should do. It runs in four stages, unit (black and white box), integration (interface, use case, interaction and system interface), system (requirements, usability, security, performance and documentation) and acceptance (alpha and beta), organized as a pyramid with many cheap tests at the base. Security is designed in, covered by administrative, technical and physical controls, and checked with negative tests. A test plan records scope, environment and cases that trace back to the models.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 14B, Test planning and defect tracking workshop, turns the template from this lecture into a plan you write and a defect log you manage. You will practice turning cases into a plan, writing a defect report that someone else can reproduce, and following a defect through its life from discovery to closure. Bring the test cases you wrote in the in-class activity, because they become the raw material for the workshop. The week overview lists the due dates for any lab or assignment attached to this week.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden (DWT), <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em>, Chapter 12: construction, programming management, documentation, and the four stages of testing with their plan sources.</li>
+<li>Hofstede's cultural dimensions: the six contrasts used in the table on cultural issues, introduced in Geert Hofstede's research on national cultures in organizations. Use them as prompts for questions, not as verdicts about people.</li>
+<li>DevOps.com, "Choosing the right programming language": an article that lists typical language candidates by application domain, a reasonable starting point for the shortlist in this lecture.</li>
+<li>The Agile Manifesto (agilemanifesto.org): the statement that values working software over comprehensive documentation while granting that documentation has value.</li>
+<li>Pulse Fitness Case Packet v1.0, the Assignment 2 and Assignment 3 solution guides, and the Lecture 13B decision log: the source of the requirements, use cases and nonfunctional targets used in the tests above.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-14-a-script.html">Script and scenes</a><a href="week-14-a-transcript.html">Transcript</a><a href="week-14-a-outline.html">Slides outline</a><a href="scripts/week-14-a-scenes.json">scenes.json</a><a href="scripts/week-14-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-14-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/test-type-finder.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 Lecture A: Requirements follow-through: definition document, traceability and as-is vs to-be</title>
+<meta name="description" content="Lecture A of week 5 of IST 420: Requirements follow-through: definition document, traceability and as-is vs to-be.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+<script>window.ISTW_PLAN = {"weeks": [{"n": 1, "title": "Foundations of technological and information systems", "lectures": [{"id": "1a", "title": "Welcome, how the course works, and the Pulse Fitness case"}, {"id": "1b", "title": "Fundamentals: technology, systems and information systems"}]}, {"n": 2, "title": "Technology, society and organizational adoption", "lectures": [{"id": "2a", "title": "Technology and society, diffusion, TOE and the hype cycle"}, {"id": "2b", "title": "Social informatics lead-in: technology and society as a two-way process"}]}, {"n": 3, "title": "Planning the project and meeting the SDLC", "lectures": [{"id": "3a", "title": "SDLC context: planning, project initiation, feasibility and the business case"}, {"id": "3b", "title": "Introduction to systems analysis and design: the SDLC and analyst roles"}]}, {"n": 4, "title": "Methodologies and requirements determination", "lectures": [{"id": "4a", "title": "Systems development methodologies"}, {"id": "4b", "title": "Requirements determination"}]}, {"n": 5, "title": "Requirements follow-through and business modelling with UML", "lectures": [{"id": "5a", "title": "Requirements follow-through: definition document, traceability and as-is vs to-be"}, {"id": "5b", "title": "Business modelling and UML: object-oriented ideas and use-case diagrams"}]}, {"n": 6, "title": "Structural modelling: classes and class diagrams", "lectures": [{"id": "6a", "title": "Structural modelling: objects, classes and class diagrams"}, {"id": "6b", "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"}]}, {"n": 7, "title": "Behavioral modelling: activities, interactions and state", "lectures": [{"id": "7a", "title": "Behavioral modelling: activity diagrams and sequence diagrams"}, {"id": "7b", "title": "State machine diagrams"}]}, {"n": 8, "title": "Moving into design: verification, layers, coupling, cohesion and strategy", "lectures": [{"id": "8a", "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies"}, {"id": "8b", "title": "Design strategy in depth and design-model review workshop"}]}, {"n": 9, "title": "Midterm review and midterm exam", "lectures": [{"id": "9a", "title": "Midterm review: Weeks 1 to 8"}, {"id": "9b", "title": "Midterm exam session"}]}, {"n": 10, "title": "Class and method design", "lectures": [{"id": "10a", "title": "Class and method design: specifications, patterns, contracts"}, {"id": "10b", "title": "Applying patterns and writing method specifications (workshop)"}]}, {"n": 11, "title": "Data management and data access layers", "lectures": [{"id": "11a", "title": "Data management layer: persistence, files, relational and NoSQL databases"}, {"id": "11b", "title": "Data access layer: separation of concerns, mapping, ORM and CRUD"}]}, {"n": 12, "title": "Human-computer interaction layer design", "lectures": [{"id": "12a", "title": "Human-computer interaction layer: interface principles, navigation, input and output"}, {"id": "12b", "title": "Wireframes"}]}, {"n": 13, "title": "Physical architecture layer design", "lectures": [{"id": "13a", "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"}, {"id": "13b", "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions"}]}, {"n": 14, "title": "System construction and testing", "lectures": [{"id": "14a", "title": "System construction: programming, documentation and testing"}, {"id": "14b", "title": "Test planning and defect tracking workshop"}]}, {"n": 15, "title": "Installation, change and social informatics", "lectures": [{"id": "15a", "title": "Installation and operation: conversion, change management and post-implementation"}, {"id": "15b", "title": "Social informatics and course synthesis"}]}], "quiz_weeks": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14], "labs": [{"id": "lab-00", "title": "Environment Setup", "assigned": 1, "due": 1}, {"id": "lab-01", "title": "Use-Case Model Validator", "assigned": 5, "due": 6}, {"id": "lab-02", "title": "Class Diagram Checker", "assigned": 6, "due": 7}, {"id": "lab-03", "title": "State Machine Engine", "assigned": 7, "due": 8}, {"id": "lab-04", "title": "Coupling & Cohesion Analyzer", "assigned": 8, "due": 10}, {"id": "lab-05", "title": "CRUD/DAL Prototype (SQLite)", "assigned": 11, "due": 12}, {"id": "lab-06", "title": "UI Wireframe & Form Validator", "assigned": 12, "due": 13}], "assignments": [{"id": "assignment-01", "title": "Feasibility Analysis & Project Charter", "assigned": 3, "due": 4}, {"id": "assignment-02", "title": "Requirements Determination Plan & Findings", "assigned": 4, "due": 5}, {"id": "assignment-03", "title": "Use-Case Model", "assigned": 5, "due": 6}, {"id": "assignment-04", "title": "Class Diagram (Structural Model)", "assigned": 6, "due": 8}, {"id": "assignment-05", "title": "Architecture & Data Design", "assigned": 11, "due": 14}, {"id": "assignment-06", "title": "UI Design & Installation/Conversion Plan", "assigned": 13, "due": "finals"}], "midterm_week": 9, "final_label": "Finals week", "final_late_weeks": [9, 15]};</script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">IST 420</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a><a href="../grades.html">Grades</a><a href="../troubleshooting.html">Troubleshooting / Inbox</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell lecture"><p class="crumbs"><a href="../index.html">Course Home</a> / <a href="week-05.html">Lectures</a> / <span>Week 5 Lecture A</span></p><h1 class="lec-title">Week 5 · Lecture A: Requirements follow-through: definition document, traceability and as-is vs to-be</h1><div class="lec-meta"><span class="badge">~50 min video + 30 min activity</span><span class="badge gap">Gap-filled draft: needs instructor review</span></div><div class="videopanel multipart" id="video"><div class="vp-head"><b>Lecture video</b><span class="vp-sub">6 parts &middot; 50:30 total</span></div><video controls preload="metadata" playsinline><source src="../media/week-05/week-05-a-part-1.mp4" type="video/mp4">Your browser cannot play this video.</video><p class="vp-now" aria-live="polite">Now playing: Part 1 of 6. The next part starts automatically.</p><ol class="vp-parts" aria-label="Video parts"><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-1.mp4" aria-current=true><span class="t">Part 1</span><span class="d">8:27</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-2.mp4"><span class="t">Part 2</span><span class="d">7:50</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-3.mp4"><span class="t">Part 3</span><span class="d">8:55</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-4.mp4"><span class="t">Part 4</span><span class="d">7:22</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-5.mp4"><span class="t">Part 5</span><span class="d">8:02</span></button></li><li><button type="button" class="vp-part" data-src="../media/week-05/week-05-a-part-6.mp4"><span class="t">Part 6</span><span class="d">9:54</span></button></li></ol></div><section class="lsec" id="overview"><h2>Overview</h2><p>Gathering requirements is only half of requirements work. The other half is turning a pile of interview notes, survey answers and observed workarounds into a controlled document that a sponsor can approve and a team can build from. That document is the requirements definition, and it only stays trustworthy if every statement can be followed forward to the models and tests that satisfy it and backward to the business need that justified it. This lecture teaches that follow-through. You will see what belongs in a requirements definition document, how a traceability matrix exposes gaps and orphans, how the system request and the system proposal bracket the analysis phase, and how comparing the as-is system with the to-be system leads to an analysis strategy. Pulse Fitness and its Booking and Membership System (PBMS) project supply the examples. The lecture also hands you the bridge from Assignment 2, due now, to Assignment 3, the use-case model, assigned this week.</p></section>
+<section class="lsec" id="why-it-matters"><h2>Why it matters</h2><p>A systems analyst who gathers excellent requirements and then loses track of them has done most of the work for nothing. Real projects change: a sponsor trims scope, an instructor lobbies for a rule, a vendor cannot do something. Each change forces someone to ask what else it touches, and without a record of links the honest answer is "we do not know." Traceability is the analyst's tool for answering that question in minutes instead of meetings. The same discipline protects against the opposite failure, building features nobody asked for, because a use case that answers to no requirement is visible on the page. The documents in this lecture also mark decisions. The system proposal is where a sponsor chooses to continue, shrink or stop the project, so an analyst who can write a clear one is the person who gets the project through that door.</p></section>
+<section class="lsec" id="learning-objectives"><h2>Learning objectives</h2><ul class="objectives">
+<li>Assemble a requirements definition document from raw findings, giving every requirement an identifier, type, priority, source and status, and explain how change control protects the baseline. <span class="co-tag">CO-3</span></li>
+<li>Build a traceability matrix that links business needs to requirements to use cases, and diagnose gaps, orphans and compound requirements in it. <span class="co-tag">CO-4</span></li>
+<li>Distinguish the system request, the requirements definition and the system proposal by purpose, audience and the decision each supports. <span class="co-tag">CO-2</span></li>
+<li>Contrast the as-is and to-be systems and choose an analysis strategy (automation, improvement or reengineering) with reasons drawn from the project context. <span class="co-tag">CO-3</span></li>
+<li>Carry Assignment 2 requirement IDs into candidate use cases for Assignment 3 and trace three of them back to their requirements. <span class="co-tag">CO-4</span></li>
+</ul></section>
+<section class="lsec" id="key-terms"><h2>Key terms</h2><dl class="termgrid"><div class="termcard"><dt>Requirements definition</dt><dd>The document that lists a project's requirements, usually as business, functional and non-functional statements with identifiers, priorities and sources.</dd></div><div class="termcard"><dt>Baseline</dt><dd>The agreed version of the requirements, approved by the sponsor, after which changes pass through a formal change request.</dd></div><div class="termcard"><dt>Traceability matrix</dt><dd>A table that links items at two levels, such as requirements (rows) and use cases (columns), so coverage and impact can be read at a glance.</dd></div><div class="termcard"><dt>Forward and backward traceability</dt><dd>Following an item toward what satisfies it (need to requirement to use case to design to test) or toward what justifies it (the reverse).</dd></div><div class="termcard"><dt>Gap and orphan</dt><dd>A gap is a requirement with no downstream item that realizes it; an orphan is a downstream item, such as a use case, with no requirement behind it.</dd></div><div class="termcard"><dt>System request</dt><dd>The short planning document that proposes a project by naming the sponsor, business need, business requirements, value and special issues.</dd></div><div class="termcard"><dt>System proposal</dt><dd>The analysis-phase deliverable that bundles the requirements, models and a revised feasibility view so decision makers can continue, reshape or stop the project.</dd></div><div class="termcard"><dt>As-is and to-be systems</dt><dd>The current way of working, with its tools and workarounds, and the future way of working the new system should create.</dd></div><div class="termcard"><dt>Gap analysis</dt><dd>A comparison of the as-is and to-be systems that lists what must change, each gap tied to a requirement.</dd></div><div class="termcard"><dt>Analysis strategy</dt><dd>The plan for how the team will study the as-is system and shape the to-be system, ranging from small change to radical redesign.</dd></div><div class="termcard"><dt>Business process automation, improvement and reengineering (BPA, BPI, BPR)</dt><dd>Three analysis strategies, from computerizing the current process, to making it more efficient or effective, to redesigning it from scratch.</dd></div></dl></section>
+<section class="lsec" id="the-requirements-definition-document"><h2>The requirements definition document</h2><p>Lecture 4B ended with raw material: quotes, observations and a handful of requirement rows. The requirements definition is where that material becomes a controlled artifact. It is the written statement of what the system must do and how well, organized so that different readers can find what they need. The sponsor reads the business requirements and the priorities. The designers read the functional and non-functional statements. The testers read for anything they could check. One document serves all three readers, which is why structure matters more than prose style.</p>
+<h3 id="what-goes-in-it">What goes in it</h3>
+<p>There is no single mandatory template, but a definition that works for a project like PBMS usually contains these parts.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it holds</th>
+<th>Pulse Fitness example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose and scope</td>
+<td>One paragraph on why the system exists and the boundary of this release</td>
+<td>PBMS replaces ClassSpot, FitBill and the paper binder; payment processing stays with the existing gateway</td>
+</tr>
+<tr>
+<td>Stakeholders and glossary</td>
+<td>Who gave input, and the exact meaning of terms</td>
+<td>"Booking", "Confirmed", "Waitlisted" defined once and used the same way everywhere</td>
+</tr>
+<tr>
+<td>Business requirements</td>
+<td>Why, in business terms</td>
+<td>BR-1: check-in must not create a queue at peak</td>
+</tr>
+<tr>
+<td>Functional requirements</td>
+<td>What the system does or holds</td>
+<td>FR-04: the front desk sees a real-time, authoritative booking list</td>
+</tr>
+<tr>
+<td>Non-functional requirements</td>
+<td>How well, with a measure</td>
+<td>NFR-01: check-in takes 5 seconds or less for 95 percent of members at peak (illustrative target)</td>
+</tr>
+<tr>
+<td>Constraints and assumptions</td>
+<td>Fixed limits and things taken as true</td>
+<td>The ClassSpot sunset in 8 months; a $310,000 one-time ceiling; the gateway offers a usable interface</td>
+</tr>
+<tr>
+<td>Out of scope and future enhancements</td>
+<td>What was heard and deliberately deferred</td>
+<td>A loyalty points program, logged as FE-01 with who asked</td>
+</tr>
+<tr>
+<td>Open issues</td>
+<td>Questions still waiting for an answer</td>
+<td>Whether guests may book a first class without an account</td>
+</tr>
+</tbody>
+</table></div>
+<p>The outline format is deliberate. Short numbered statements can be reviewed, prioritized and counted. A narrative essay cannot.</p>
+<h3 id="attributes-that-make-a-requirement-manageable">Attributes that make a requirement manageable</h3>
+<p>A statement alone is not enough. Each row carries attributes, and the attributes are what let you sort, filter and defend the document later.</p>
+<ul>
+<li><strong>Identifier.</strong> A stable code such as FR-04. Never reuse a retired number and never renumber to tidy up, because other documents will point at the old one.</li>
+<li><strong>Type.</strong> Business, functional or non-functional.</li>
+<li><strong>Priority.</strong> A signal of how badly the business needs it. A three-step scale of High, Moderate and Low works, and many teams use the Must, Should, Could, Won't scale instead; the labels matter less than the habit of ranking. Priority is the sponsor's judgment, not the analyst's, and the fixed ClassSpot deadline gives a useful test: anything without which booking cannot go live at all four studios on time is High.</li>
+<li><strong>Source.</strong> The quote, document, observation or meeting that produced it. This is what Assignment 2 calls "traces to."</li>
+<li><strong>Status.</strong> Proposed, agreed, deferred or rejected, so that the document records decisions and not only hopes.</li>
+</ul>
+<p>Later you will add columns for the use cases and tests that realize each row. That is the subject of the next two sections.</p>
+<h3 id="baseline-and-change-control">Baseline and change control</h3>
+<p>At some point the sponsor reads the definition and signs it off. That agreed version is the <strong>baseline</strong>. After it, nobody simply edits a requirement; they raise a <strong>change request</strong> saying what changes, who asked, why, and what the change touches. A small review group accepts, defers or rejects it, and the document records the outcome with a new version number.</p>
+<p>This is not bureaucracy for its own sake. A project with a fixed date and a fixed budget cannot absorb every good idea, and the baseline is how the team stays honest about trade-offs. It also protects the analyst from an unspoken drift in which the system slowly stops matching the document. Suppose an instructor asks that her regulars get first claim on any spot that opens from the waitlist. That is a legitimate wish, and it collides with FR-03, which promotes the next member in line. The change request process forces the question of cost: which use cases, designs and tests depend on FR-03? Answering that question is exactly what traceability is for.</p></section>
+<section class="lsec" id="traceability-following-a-requirement-through-the-work"><h2>Traceability: following a requirement through the work</h2><p><strong>Traceability</strong> is the ability to follow an item from where it came from to where it ends up. For requirements, the chain runs from a business need, to a requirement that expresses it, to a use case that delivers it to a user, to a design element that implements it, to a test that proves it. The figure shows one Pulse Fitness thread with identifiers at every stage.</p>
+<figure class="diagram" id="fig-w05a-trace-chain"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Five boxes in a row labeled business need BR-1, requirement FR-12, use case UC-06, design Booking checkIn operation and test TC-12, with solid arrows pointing forward and dashed arrows pointing backward"><title>Traceability chain from business need to test</title><desc>Five boxes in a row show one Pulse Fitness thread. Business need BR-1, members start classes on time. Requirement FR-12, find a booking by the first letters of a name and check the member in. Use case UC-06, Check In at Front Desk. Design element, the checkIn operation on the Booking class. Test, search by first letters and check in at peak. Solid arrows run forward from need to test (forward traceability). Dashed arrows run backward from test to need (backward traceability). A bracket marks the first three links as buildable this week and the last two as added in design and testing.</desc><defs><marker id="w05a-trace-chain-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker><marker id="w05a-trace-chain-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><rect class="dg-box" x="8" y="74" width="124" height="112" rx="6"/><text class="dg-text" x="70.0" y="98" text-anchor="middle" style="font-size:13px;font-weight:700;">Business need</text><text class="dg-mono" x="70.0" y="122" text-anchor="middle" style="font-size:13px;">BR-1</text><text class="dg-muted" x="70.0" y="146" text-anchor="middle" style="font-size:12px;">Members start</text><text class="dg-muted" x="70.0" y="162" text-anchor="middle" style="font-size:12px;">classes on time</text><rect class="dg-box" x="163" y="74" width="124" height="112" rx="6"/><text class="dg-text" x="225.0" y="98" text-anchor="middle" style="font-size:13px;font-weight:700;">Requirement</text><text class="dg-mono" x="225.0" y="122" text-anchor="middle" style="font-size:13px;">FR-12</text><text class="dg-muted" x="225.0" y="146" text-anchor="middle" style="font-size:12px;">Find a booking by</text><text class="dg-muted" x="225.0" y="162" text-anchor="middle" style="font-size:12px;">first letters, check in</text><rect class="dg-box" x="318" y="74" width="124" height="112" rx="6"/><text class="dg-text" x="380.0" y="98" text-anchor="middle" style="font-size:13px;font-weight:700;">Use case</text><text class="dg-mono" x="380.0" y="122" text-anchor="middle" style="font-size:13px;">UC-06</text><text class="dg-muted" x="380.0" y="146" text-anchor="middle" style="font-size:12px;">Check In at</text><text class="dg-muted" x="380.0" y="162" text-anchor="middle" style="font-size:12px;">Front Desk</text><rect class="dg-box" x="473" y="74" width="124" height="112" rx="6"/><text class="dg-text" x="535.0" y="98" text-anchor="middle" style="font-size:13px;font-weight:700;">Design</text><text class="dg-mono" x="535.0" y="122" text-anchor="middle" style="font-size:13px;">Booking</text><text class="dg-muted" x="535.0" y="146" text-anchor="middle" style="font-size:12px;">checkIn()</text><text class="dg-muted" x="535.0" y="162" text-anchor="middle" style="font-size:12px;">operation</text><rect class="dg-box" x="628" y="74" width="124" height="112" rx="6"/><text class="dg-text" x="690.0" y="98" text-anchor="middle" style="font-size:13px;font-weight:700;">Test</text><text class="dg-mono" x="690.0" y="122" text-anchor="middle" style="font-size:13px;">TC-12</text><text class="dg-muted" x="690.0" y="146" text-anchor="middle" style="font-size:12px;">Search, check in,</text><text class="dg-muted" x="690.0" y="162" text-anchor="middle" style="font-size:12px;">at peak load</text><path class="dg-line" d="M132.0 114.0 L163.0 114.0" marker-end="url(#w05a-trace-chain-m-filled)"/><path class="dg-line" d="M287.0 114.0 L318.0 114.0" marker-end="url(#w05a-trace-chain-m-filled)"/><path class="dg-line" d="M442.0 114.0 L473.0 114.0" marker-end="url(#w05a-trace-chain-m-filled)"/><path class="dg-line" d="M597.0 114.0 L628.0 114.0" marker-end="url(#w05a-trace-chain-m-filled)"/><path class="dg-dash" d="M628.0 170.0 L597.0 170.0" marker-end="url(#w05a-trace-chain-m-open)"/><path class="dg-dash" d="M473.0 170.0 L442.0 170.0" marker-end="url(#w05a-trace-chain-m-open)"/><path class="dg-dash" d="M318.0 170.0 L287.0 170.0" marker-end="url(#w05a-trace-chain-m-open)"/><path class="dg-dash" d="M163.0 170.0 L132.0 170.0" marker-end="url(#w05a-trace-chain-m-open)"/><text class="dg-muted" x="380.0" y="226" text-anchor="middle" style="font-size:12px;">Forward: does every need reach a test?   Backward: does every test answer to a need?</text><line class="dg-line" x1="8" y1="58" x2="442" y2="58"/><line class="dg-line" x1="8" y1="58" x2="8" y2="66"/><line class="dg-line" x1="442" y1="58" x2="442" y2="66"/><text class="dg-text" x="225.0" y="46" text-anchor="middle" style="font-size:13px;font-weight:600;">Links you can build this week</text><line class="dg-line" x1="473" y1="58" x2="752" y2="58"/><line class="dg-line" x1="473" y1="58" x2="473" y2="66"/><line class="dg-line" x1="752" y1="58" x2="752" y2="66"/><text class="dg-muted" x="612.5" y="46" text-anchor="middle" style="font-size:13px;">Added in design and testing</text><text class="dg-text" x="380.0" y="24" text-anchor="middle" style="font-size:14px;font-weight:700;">One Pulse Fitness thread, traced in both directions</text><path class="dg-note" d="M120 238H628L640 250V282H120Z"/><path class="dg-line" d="M628 238V250H640"/><text class="dg-muted" x="380.0" y="265.0" text-anchor="middle">Each box keeps a stable identifier, so a link never depends on wording.</text></svg><figcaption>One thread traced in both directions. The first three links can be built this week; the design and test links are added in later phases.</figcaption></figure>
+<h3 id="forward-and-backward">Forward and backward</h3>
+<p>Traceability runs both ways, and each direction answers a different question.</p>
+<ul>
+<li><strong>Forward traceability</strong> starts at a need and asks whether it reaches the end. Does BR-1 have requirements? Does each requirement have a use case? Does each use case have a test? A break in the chain is a <strong>gap</strong>: a promise nobody will keep.</li>
+<li><strong>Backward traceability</strong> starts at a built or planned item and asks why it exists. Which requirement does UC-06 answer to? A use case or feature with no requirement behind it is an <strong>orphan</strong>. An orphan is either gold plating (extra scope nobody approved) or a symptom that a real requirement is missing from the document.</li>
+</ul>
+<h3 id="what-the-links-buy-you">What the links buy you</h3>
+<p>Four practical uses justify the effort.</p>
+<ol>
+<li><strong>Coverage.</strong> Before design starts, you can show the sponsor that every approved requirement is addressed by something in the model.</li>
+<li><strong>Justification.</strong> Every use case, class and screen has a reason. When a stakeholder says "why are we building this?", the answer is a row, not an opinion.</li>
+<li><strong>Impact analysis.</strong> When a requirement changes, the links tell you which use cases, designs and tests to revisit. The instructor's request about regulars would show up as FR-03 reaching the waitlist and cancellation use cases and, later, the Booking class and its tests.</li>
+<li><strong>Test planning and acceptance.</strong> Testers get a list of what must be demonstrated, and the sponsor can see which requirements have passed.</li>
+</ol>
+<p>The chain is many-to-many. One requirement can need several use cases, and one use case can serve several requirements. That is normal. What is not normal is a requirement with zero links or a use case with zero links.</p></section>
+<section class="lsec" id="the-traceability-matrix"><h2>The traceability matrix</h2><p>The simplest working tool is a <strong>traceability matrix</strong>: requirements down the side, use cases across the top, and a mark in a cell when the use case realizes the requirement. Notice the verb. A link means "this use case delivers that requirement," not "they both mention bookings." A matrix that links everything to everything is noise.</p>
+<h3 id="reading-the-patterns">Reading the patterns</h3>
+<p>The value of a matrix is that defects have a shape you can see before you read a word.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pattern in the matrix</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A row with no marks</td>
+<td>Gap: a requirement no use case delivers</td>
+<td>Write or find the use case, or question whether the requirement is real</td>
+</tr>
+<tr>
+<td>A column with no marks</td>
+<td>Orphan: a use case with no requirement</td>
+<td>Decide: gold plating (drop it or log it as a future enhancement) or a missing requirement (add it)</td>
+</tr>
+<tr>
+<td>A row with many marks</td>
+<td>A compound requirement, or a very broad one</td>
+<td>Split it into singular statements so each can be traced and tested alone</td>
+</tr>
+<tr>
+<td>A column with many marks</td>
+<td>An oversized use case, a subsystem in disguise</td>
+<td>Split it into goals an actor would recognize as separate</td>
+</tr>
+<tr>
+<td>A non-functional row with few or no use-case marks</td>
+<td>Normal: a quality such as scalability cuts across the system</td>
+<td>Trace it later to design decisions and tests instead</td>
+</tr>
+</tbody>
+</table></div>
+<p>Non-functional requirements deserve a note. NFR-01, the check-in time, ties neatly to one use case. NFR-02, adding a fifth studio without redesigning the data model, belongs to no single use case, so forcing a link would be false precision. Trace it to the architecture and data design when those exist.</p>
+<p>Try it. The matrix below starts from a deliberately rough first draft of the PBMS requirements against fourteen candidate use cases. Find the red gaps and amber orphans, link and unlink cells to repair them, use the trace menu to see what a change would touch, and compare against the reference when you are done.</p>
+<figure class="widget" id="widget-traceability-matrix" data-widget="traceability-matrix"><div class="widget-tag">Interactive</div><div class="widget-mount"></div><noscript><p class="widget-help">This interactive element needs JavaScript. The caption describes what it shows.</p></noscript><figcaption>Link Pulse Fitness requirements to use cases, repair gaps and orphans in a rough first draft, trace the impact of one item, and compare your matrix with a reference.</figcaption></figure>
+<h3 id="keeping-a-matrix-alive">Keeping a matrix alive</h3>
+<p>A matrix built once at the end of a phase is a document nobody trusts. A few habits keep it useful.</p>
+<ul>
+<li><strong>Build it as you go.</strong> Add the row when you write the requirement and the column when you name the use case. Doing it later means reconstructing reasons from memory.</li>
+<li><strong>Keep identifiers stable.</strong> The matrix is only as good as its keys.</li>
+<li><strong>Link to realize, not to mention.</strong> If you cannot say in a sentence how the use case delivers the requirement, remove the mark.</li>
+<li><strong>Treat a clean matrix as coverage, not quality.</strong> Full marks show that each requirement has a home. Whether the use case satisfies it completely is checked by reading the use case and, later, by testing.</li>
+<li><strong>Extend the columns later.</strong> The same matrix gains class, design and test columns as the project advances. A spreadsheet is enough for a project of PBMS size; dedicated requirements tools do the same job with automation.</li>
+</ul></section>
+<section class="lsec" id="system-request-and-system-proposal-the-two-bookends"><h2>System request and system proposal: the two bookends</h2><p>Two other documents frame the requirements definition, and students often blur them with it. They differ in purpose, altitude and audience.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>System request</th>
+<th>Requirements definition</th>
+<th>System proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase</td>
+<td>Planning, at initiation</td>
+<td>Analysis, across requirements gathering</td>
+<td>Analysis, at the end</td>
+</tr>
+<tr>
+<td>Written for</td>
+<td>An approval committee screening ideas</td>
+<td>Analysts, designers, testers and the sponsor</td>
+<td>Sponsor and senior decision makers</td>
+</tr>
+<tr>
+<td>Altitude</td>
+<td>High: a page or two</td>
+<td>Detailed: dozens of numbered statements</td>
+<td>A package with an executive summary on top</td>
+</tr>
+<tr>
+<td>Contains</td>
+<td>Sponsor, business need, business requirements, business value, special issues</td>
+<td>Business, functional and non-functional requirements with attributes</td>
+<td>Summary, revised request, work plan, revised feasibility, the requirements definition, analysis models</td>
+</tr>
+<tr>
+<td>Decision it supports</td>
+<td>Should we study this project further?</td>
+<td>What exactly must be built?</td>
+<td>Do we continue, reshape or stop?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="from-request-to-requirements">From request to requirements</h3>
+<p>The system request you studied in Lecture 3A named five business requirements for PBMS: membership management, class booking with real waitlists, front-desk check-in, equipment tracking and cross-studio reporting. Those five lines are the roots of the requirements tree. Requirements determination is the process of growing detailed branches from them, so every functional requirement should trace back, through a business requirement, to the need in the request. A requirement that does not grow from any of the five either belongs to a sixth need nobody has written down or is out of scope.</p>
+<h3 id="the-proposal-as-a-decision-package">The proposal as a decision package</h3>
+<p>The <strong>system proposal</strong> is not a new set of facts. It repackages what the team has learned so that busy people can decide. A typical proposal holds an executive summary, the updated system request, a work plan for the remaining phases, a revised feasibility analysis, the requirements definition and the analysis models that describe the current and proposed ways of working. The revised feasibility matters because the project is better understood now than at initiation: costs, risks and the timeline can be restated with real detail. The sponsor typically reads the summary first and the detail only where a question arises, so the summary must state the recommendation and the key risk in plain words.</p>
+<p>The decision has more outcomes than yes and no. The sponsor can approve and move to design, approve with reduced scope, send the team back to resolve open issues, or stop or defer the project. The flow below places these documents in the analysis phase.</p>
+<figure class="diagram" id="fig-w05a-analysis-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="UML activity diagram of the analysis phase: analysis strategy, gather requirements, write requirements definition, build analysis models, assemble system proposal, then a decision with branches revise scope back to the definition, approve to design, and stop"><title>Analysis phase flow from system request to proposal decision</title><desc>UML activity diagram. The system request from planning is an input. After the initial node the team chooses an analysis strategy covering as-is and to-be, gathers and analyzes requirements, writes the requirements definition, builds analysis models, and assembles the system proposal. A decision then branches: revise scope returns to the requirements definition, approve moves to design, and stop ends the project.</desc><defs><marker id="w05a-analysis-flow-m-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head-fill" d="M1 1L11 6L1 11Z"/></marker><marker id="w05a-analysis-flow-m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="dg-head" d="M1 1L11 6L1 11"/></marker></defs><circle class="dg-filled" cx="22" cy="82" r="8"/><rect class="dg-box" x="44" y="58" width="124" height="48" rx="20.0"/><text class="dg-text" x="106.0" y="79.5" text-anchor="middle" style="font-size:13px;">Analysis strategy:</text><text class="dg-text" x="106.0" y="94.5" text-anchor="middle" style="font-size:13px;">as-is and to-be</text><rect class="dg-box" x="200" y="58" width="140" height="48" rx="20.0"/><text class="dg-text" x="270.0" y="79.5" text-anchor="middle" style="font-size:13px;">Gather and analyze</text><text class="dg-text" x="270.0" y="94.5" text-anchor="middle" style="font-size:13px;">requirements</text><rect class="dg-box" x="372" y="58" width="150" height="48" rx="20.0"/><text class="dg-text" x="447.0" y="79.5" text-anchor="middle" style="font-size:13px;">Write requirements</text><text class="dg-text" x="447.0" y="94.5" text-anchor="middle" style="font-size:13px;">definition</text><rect class="dg-box" x="556" y="58" width="130" height="48" rx="20.0"/><text class="dg-text" x="621.0" y="79.5" text-anchor="middle" style="font-size:13px;">Build analysis</text><text class="dg-text" x="621.0" y="94.5" text-anchor="middle" style="font-size:13px;">models</text><rect class="dg-box" x="556" y="190" width="130" height="48" rx="20.0"/><text class="dg-text" x="621.0" y="211.5" text-anchor="middle" style="font-size:13px;">Assemble system</text><text class="dg-text" x="621.0" y="226.5" text-anchor="middle" style="font-size:13px;">proposal</text><path class="dg-box" d="M458 191.0L493.0 214L458 237.0L423.0 214Z"/><rect class="dg-box" x="196" y="192" width="150" height="48" rx="20.0"/><text class="dg-text" x="271.0" y="213.5" text-anchor="middle" style="font-size:13px;">Move to design</text><text class="dg-text" x="271.0" y="228.5" text-anchor="middle" style="font-size:13px;">(strategy decision)</text><circle class="dg-box" cx="120" cy="216" r="11"/><circle class="dg-filled" cx="120" cy="216" r="6.5"/><circle class="dg-box" cx="458" cy="306" r="11"/><circle class="dg-filled" cx="458" cy="306" r="6.5"/><path class="dg-note" d="M44 150H156L168 162V194H44Z"/><path class="dg-line" d="M156 150V162H168"/><text class="dg-muted" x="106.0" y="177.0" text-anchor="middle">System request</text><path class="dg-line" d="M30.0 82.0 L44.0 82.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M168.0 82.0 L200.0 82.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M340.0 82.0 L372.0 82.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M522.0 82.0 L556.0 82.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M621.0 106.0 L621.0 190.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M556.0 214.0 L493.0 214.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M423.6 214.4 L346.0 215.2" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M196.0 216.0 L131.0 216.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M456.2 192.2 L449.0 106.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-line" d="M458.0 237.0 L458.0 295.0" marker-end="url(#w05a-analysis-flow-m-filled)"/><path class="dg-dash" d="M106.0 150.0 L106.0 106.0" marker-end="url(#w05a-analysis-flow-m-open)"/><text class="dg-muted" x="468" y="156" text-anchor="start" style="font-size:12px;">[revise scope]</text><text class="dg-muted" x="386" y="204" text-anchor="middle" style="font-size:12px;">[approve]</text><text class="dg-muted" x="468" y="270" text-anchor="start" style="font-size:12px;">[stop or defer]</text></svg><figcaption>The analysis phase as a flow of work and documents. The system request is an input, and the proposal ends in a decision, not just a hand-off.</figcaption></figure>
+<p>For PBMS, the timeline in the case packet places the decision around month 4, just before the design-strategy decision about building, buying or outsourcing. The proposal can point toward an option, but the formal build-or-buy choice is Week 8 territory, so a good proposal says what the requirements imply for that choice rather than pretending it is settled.</p></section>
+<section class="lsec" id="as-is-versus-to-be-and-the-analysis-strategy"><h2>As-is versus to-be, and the analysis strategy</h2><p>The <strong>as-is system</strong> is how the work gets done today, including the tools, forms and workarounds nobody wrote down. The <strong>to-be system</strong> is how the work should get done once the new system exists. The analysis phase sits between them. It asks what is wrong with the first, what the second should look like, and how far apart they should be.</p>
+<h3 id="what-to-capture-about-the-as-is-system">What to capture about the as-is system</h3>
+<p>You do not need a museum exhibit of the current system. You need enough to do five things:</p>
+<ul>
+<li>understand the real process, including the workarounds, so you do not design them away by accident;</li>
+<li>find the pain points and their causes;</li>
+<li>establish a baseline of volumes and times so improvement can be measured;</li>
+<li>identify the data that must migrate, which feeds the conversion plan in the implementation phase;</li>
+<li>give stakeholders a shared picture they can correct.</li>
+</ul>
+<p>For Pulse Fitness the as-is system is three tools that do not talk to each other: ClassSpot for booking, FitBill for membership billing and a paper binder for equipment. Lecture 4B showed that document analysis and observation are the main sources for this picture.</p>
+<h3 id="gap-analysis">Gap analysis</h3>
+<p>A <strong>gap analysis</strong> puts as-is and to-be side by side and lists what must change. Each gap becomes a requirement or confirms one already in the definition. This is where the as-is work earns its keep.</p>
+<figure class="diagram" id="fig-w05a-as-is-to-be"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Two panels. As-is shows members, front desk and coordinators using ClassSpot, FitBill and a paper binder with no link between them. To-be shows members, front desk, instructors and coordinators using one PBMS that connects to the payment gateway. A strip below lists three gaps with the requirement IDs that close them"><title>As-is and to-be booking environment at Pulse Fitness</title><desc>Two panels. As-is: members book in ClassSpot, front-desk associates retype member details into FitBill, and equipment condition lives in a paper binder; the three tools do not talk to each other. To-be: members, front-desk associates, instructors and equipment coordinators use one PBMS covering membership, booking, check-in, equipment and reporting, which integrates with the existing payment gateway. A gap strip below links each as-is problem to requirement identifiers.</desc><rect class="dg-box" x="8" y="8" width="352" height="268" rx="6"/><rect class="dg-box" x="400" y="8" width="352" height="268" rx="6"/><text class="dg-text" x="184" y="30" text-anchor="middle" style="font-size:14px;font-weight:700;">As-is (today)</text><text class="dg-text" x="576" y="30" text-anchor="middle" style="font-size:14px;font-weight:700;">To-be (PBMS)</text><rect class="dg-box" x="24" y="52" width="100" height="40" rx="6"/><text class="dg-text" x="74.0" y="77.0" text-anchor="middle">Member</text><rect class="dg-box" x="24" y="128" width="100" height="40" rx="6"/><text class="dg-text" x="74.0" y="153.0" text-anchor="middle">Front desk</text><rect class="dg-box" x="24" y="204" width="100" height="40" rx="6"/><text class="dg-text" x="74.0" y="229.0" text-anchor="middle">Coordinator</text><rect class="dg-box" x="214" y="52" width="130" height="44" rx="6"/><text class="dg-text" x="279.0" y="71.0" text-anchor="middle" style="font-weight:600;">ClassSpot</text><text class="dg-muted" x="279.0" y="89.0" text-anchor="middle">booking, no waitlist</text><rect class="dg-box" x="214" y="128" width="130" height="44" rx="6"/><text class="dg-text" x="279.0" y="147.0" text-anchor="middle" style="font-weight:600;">FitBill</text><text class="dg-muted" x="279.0" y="165.0" text-anchor="middle">membership billing</text><rect class="dg-box" x="214" y="204" width="130" height="44" rx="6"/><text class="dg-text" x="279.0" y="223.0" text-anchor="middle" style="font-weight:600;">Paper binder</text><text class="dg-muted" x="279.0" y="241.0" text-anchor="middle">equipment status</text><path class="dg-line" d="M124.0 72.5 L214.0 73.4"/><path class="dg-line" d="M124.0 130.0 L218.1 96.0"/><path class="dg-line" d="M124.0 148.5 L214.0 149.4"/><path class="dg-line" d="M124.0 224.5 L214.0 225.4"/><text class="dg-muted" x="168" y="266" text-anchor="middle" style="font-size:12px;">no link between the three tools</text><rect class="dg-accent" x="520" y="52" width="220" height="124" rx="6"/><text class="dg-text" x="630" y="82" text-anchor="middle" style="font-size:14px;font-weight:700;">PBMS</text><text class="dg-muted" x="630" y="112" text-anchor="middle" style="font-size:12px;">membership, booking, check-in,</text><text class="dg-muted" x="630" y="128" text-anchor="middle" style="font-size:12px;">equipment, reporting</text><text class="dg-muted" x="630" y="154" text-anchor="middle" style="font-size:12px;">one record per member</text><rect class="dg-box" x="416" y="52" width="84" height="34" rx="6"/><text class="dg-text" x="458.0" y="74.0" text-anchor="middle">Member</text><rect class="dg-box" x="416" y="100" width="84" height="34" rx="6"/><text class="dg-text" x="458.0" y="122.0" text-anchor="middle">Front desk</text><rect class="dg-box" x="416" y="148" width="84" height="34" rx="6"/><text class="dg-text" x="458.0" y="170.0" text-anchor="middle">Instructor</text><rect class="dg-box" x="416" y="196" width="84" height="34" rx="6"/><text class="dg-text" x="458.0" y="218.0" text-anchor="middle">Coordinator</text><rect class="dg-box" x="560" y="212" width="140" height="40" rx="6"/><text class="dg-text" x="630.0" y="229.0" text-anchor="middle" style="font-weight:600;">Payment gateway</text><text class="dg-muted" x="630.0" y="247.0" text-anchor="middle">integrated</text><path class="dg-line" d="M500.0 80.0 L520.0 85.2"/><path class="dg-line" d="M500.0 116.3 L520.0 115.9"/><path class="dg-line" d="M500.0 152.5 L520.0 146.6"/><path class="dg-line" d="M500.0 213.0 L508.0 213.0 L553.6 176.0"/><path class="dg-line" d="M630.0 176.0 L630.0 212.0"/><rect class="dg-box" x="8" y="292" width="744" height="100" rx="6"/><text class="dg-text" x="380" y="314" text-anchor="middle" style="font-size:13px;font-weight:700;">Gaps to close, each traced to requirements</text><text class="dg-text" x="24" y="340" text-anchor="start" style="font-size:12px;">No real waitlist, silent overfill</text><text class="dg-mono" x="736" y="340" text-anchor="end" style="font-size:12px;">FR-02, FR-03, FR-07</text><text class="dg-text" x="24" y="362" text-anchor="start" style="font-size:12px;">Member details retyped in two tools</text><text class="dg-mono" x="736" y="362" text-anchor="end" style="font-size:12px;">FR-09, FR-13</text><text class="dg-text" x="24" y="384" text-anchor="start" style="font-size:12px;">Equipment status on paper, invisible to corporate</text><text class="dg-mono" x="736" y="384" text-anchor="end" style="font-size:12px;">FR-06, FR-08</text></svg><figcaption>As-is and to-be for Pulse Fitness, with each gap tied to requirement identifiers so the comparison feeds the definition.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>As-is observation</th>
+<th>Why it hurts</th>
+<th>To-be intent</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClassSpot has no real waitlist, and classes silently overfill</td>
+<td>About 150 complaints a month and roughly 12 percent no-shows</td>
+<td>Enforced capacity, a waitlist and automatic promotion</td>
+<td>FR-02, FR-03, FR-07</td>
+</tr>
+<tr>
+<td>Associates retype member details into two tools</td>
+<td>Wasted time and mismatched records</td>
+<td>One member record, with phone number stored in its own field</td>
+<td>FR-09, FR-13</td>
+</tr>
+<tr>
+<td>Equipment condition sits in a paper binder</td>
+<td>Corporate cannot see broken or under-warranty items</td>
+<td>One shared equipment status view and fast issue logging</td>
+<td>FR-06, FR-08</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two figures in the first row come from the case packet. Notice that every gap names its requirements. A gap with no requirement is an observation you have not yet acted on, and a requirement with no gap behind it may be a wish.</p>
+<h3 id="three-analysis-strategies">Three analysis strategies</h3>
+<p>How much should the to-be system differ from the as-is system? Textbooks describe three strategies, from cautious to bold.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Emphasis on the as-is system</th>
+<th>Risk</th>
+<th>Benefit</th>
+<th>Pulse Fitness flavor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business process automation (BPA)</td>
+<td>Computerize the process largely as it is</td>
+<td>Heavy: know it in detail</td>
+<td>Low</td>
+<td>Small, mostly speed</td>
+<td>Move today's booking steps onto a new tool unchanged</td>
+</tr>
+<tr>
+<td>Business process improvement (BPI)</td>
+<td>Keep the process's purpose but make it more efficient or effective</td>
+<td>Moderate: study it to find waste</td>
+<td>Medium</td>
+<td>Moderate</td>
+<td>Add a real waitlist and one shared member record; keep how classes are scheduled</td>
+</tr>
+<tr>
+<td>Business process reengineering (BPR)</td>
+<td>Redesign the process from a clean sheet</td>
+<td>Light: avoid being anchored by it</td>
+<td>High</td>
+<td>Potentially large</td>
+<td>Rethink the whole booking model, perhaps open-access or dynamic pricing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each strategy comes with its own techniques. These names follow the textbook, and you should confirm the exact grouping in your edition (verify against DWT).</p>
+<ul>
+<li><strong>For automation:</strong> <em>problem analysis</em> asks stakeholders what is wrong and what they would like, and <em>root cause analysis</em> ranks problems and digs below the symptom. A root cause chain for Pulse: members double-book (symptom), because capacity is not enforced across studios, because ClassSpot was built for single-location use, so the root cause is a tool-design mismatch rather than careless members.</li>
+<li><strong>For improvement:</strong> <em>duration analysis</em> measures how long each step takes and finds the waits, <em>activity-based costing</em> attaches cost to each activity, and <em>informal benchmarking</em> looks at how other organizations do the same thing. As an illustrative assumption, suppose retyping a new member's details takes about 2 minutes; an associate who signs up ten members in a shift spends 20 minutes on duplicate work.</li>
+<li><strong>For reengineering:</strong> <em>outcome analysis</em> asks what outcome the customer really wants, <em>technology analysis</em> asks what new technology makes possible, and <em>activity elimination</em> asks which steps could vanish. A member wants a seat in the class they want, and certainty about it; that outcome questions every booking step, not only the waitlist.</li>
+</ul>
+<h3 id="choosing-for-pulse-fitness">Choosing for Pulse Fitness</h3>
+<p>Choose from the context, and say why. PBMS has a hard deadline eight months out, a fixed one-time budget and a rule that active bookings must not be disrupted at go-live. Those constraints argue against bold reengineering: a clean-sheet redesign multiplies risk when the date does not move. They also argue against pure automation, because copying ClassSpot's weaknesses into a new tool would waste the forced replacement. The best fit is improvement, with a deliberate boundary: change how waitlists, member records and equipment status work, and leave class programming alone. Two traps await any strategy. One is spending months documenting the as-is system in detail the to-be will discard. The other is the reverse, "paving the cow path," by faithfully reproducing today's workarounds as requirements.</p></section>
+<section class="lsec" id="from-assignment-2-to-assignment-3"><h2>From Assignment 2 to Assignment 3</h2><p>Assignment 2 is due now. Its Part C table, with identifiers, statements and a "traces to" column, is the first working version of the requirements definition, and the "traces to" column is backward traceability to quotes. Assignment 3 asks you to add the forward link: model the use cases, then name which requirement IDs three of them satisfy.</p>
+<p>A sensible workflow:</p>
+<ol>
+<li>Keep your Assignment 2 identifiers unchanged. Part C of Assignment 3 asks for traces to real IDs, so a renumbered table breaks the links.</li>
+<li>Read your functional requirements and group them by the goal of an actor, such as a member booking, a front-desk associate checking in, a coordinator reporting a fault. Each goal is a candidate use case. Lecture 5B supplies the vocabulary of actors and the diagram notation.</li>
+<li>Draw a matrix of your requirements against your candidate use cases.</li>
+<li>Fix gaps, orphans and compound rows before you write the descriptions. A row you cannot link tells you a use case is missing; a column you cannot link tells you a use case is invented.</li>
+<li>Use the matrix to fill in Part C. You need only three traces, but if your whole matrix is clean the three are easy and credible.</li>
+</ol>
+<p>Use-case identifiers in this lecture, such as UC-01 for booking a class and UC-06 for checking in at the front desk, are illustrative, and your own numbering may differ so long as it is consistent.</p></section>
+<section class="lsec" id="pulse-fitness-worked-example"><h2>Pulse Fitness worked example</h2><p>Here is one pass through the follow-through for Pulse Fitness. The analyst has the Assignment 2 table, a first set of fourteen candidate use cases and the draft matrix from the widget above, and now reads it the way a reviewer would.</p>
+<p><strong>Step 1: read for gaps.</strong> Three requirements have no marks. FR-05 (a live instructor roster at least 24 hours before class), FR-10 (the cross-studio utilization report) and FR-11 (booking a personal training session without a schedule clash) are not delivered by anything.</p>
+<p><strong>Step 2: read for orphans.</strong> Four use cases have no requirement: View Class Roster, Generate Utilization Report, Schedule a Personal Training Session and Redeem Loyalty Points. Reading the names beside the gaps shows the first three belong together: UC-13 delivers FR-05, UC-08 delivers FR-10 and UC-05 delivers FR-11. These were link repairs, not new scope.</p>
+<p><strong>Step 3: judge the last orphan.</strong> Redeem Loyalty Points answers to no requirement, and the case packet lists a loyalty program as out of scope. It is gold plating. The analyst drops it from the model and logs the idea as future enhancement FE-01, with the member who asked.</p>
+<p><strong>Step 4: look for compounds and cross-cutting rows.</strong> FR-09 maps to four use cases (purchase, renew, freeze and cancel a membership). It bundles four behaviors and should be split into singular requirements. NFR-02, the fifth-studio requirement, has no use case, and that is correct because it shapes the architecture.</p>
+<p><strong>Step 5: make the chain explicit.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Business need</th>
+<th>Requirement</th>
+<th>Use case</th>
+<th>Later link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-1 Check-in must not create a queue</td>
+<td>FR-12 find a booking by first letters and check in; NFR-01 under 5 seconds</td>
+<td>UC-06 Check In at Front Desk</td>
+<td>Booking checkIn() operation; a timed check-in test</td>
+</tr>
+<tr>
+<td>BR-2 Booking is reliable, with a real waitlist</td>
+<td>FR-02 waitlist; FR-03 automatic promotion</td>
+<td>UC-02 Join Waitlist; UC-04 Cancel a Booking</td>
+<td>Waitlisted-to-Confirmed transition; a spot-opened test</td>
+</tr>
+<tr>
+<td>BR-4 Equipment condition is visible across studios</td>
+<td>FR-06 shared status view; FR-08 log in under 2 minutes</td>
+<td>UC-09 Log an Equipment Issue; UC-10 Update Equipment Status</td>
+<td>MaintenanceRecord class; a logging-time test</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 6: use the chain.</strong> When the instructor asks that regulars get first claim on freed spots, the analyst looks up FR-03 and finds UC-02 and UC-04, the waitlist transition and its tests. The request is no longer a vague favor; it has a visible price, and the sponsor can decide with it in view.</p></section>
+<section class="lsec" id="common-mistakes"><h2>Common mistakes</h2><ul>
+<li>Building the traceability matrix at the end of a phase from memory, so it records what people think happened instead of what was decided. Add rows and columns as you write.</li>
+<li>Linking a requirement to every use case that mentions the same data. A link means the use case realizes the requirement, so mentioning is not enough, and a matrix full of marks hides real gaps.</li>
+<li>Renumbering or reusing identifiers when tidying a document. Every other artifact points at the old number, so stable keys matter more than neat ones.</li>
+<li>Treating an orphan use case as harmless. It is either unapproved scope that will cost money or a signal that a requirement is missing, and either way someone must decide.</li>
+<li>Blurring the three documents: stuffing screens and tables into the system request, or presenting the whole definition to the sponsor in place of a proposal with a clear summary and decision.</li>
+</ul></section>
+<section class="lsec" id="check-yourself"><h2>Check yourself</h2><div class="check" data-correct="2"><p class="cq">A traceability matrix has a use case column with no marks in it. What does that most likely signal?</p><div class="copts"><button type="button" class="copt" data-i="0">The use case is so central that it needs no requirement</button><button type="button" class="copt" data-i="1">The requirements list is simply too long</button><button type="button" class="copt" data-i="2">An orphan: either unapproved extra scope or evidence that a requirement is missing</button><button type="button" class="copt" data-i="3">A cross-cutting use case, like a non-functional requirement</button></div><p class="cwhy"><b class="cverdict"></b> A use case with no requirement behind it has no stated justification. Decide whether it is gold plating to drop or log, or whether the requirement list is missing something.</p></div>
+<div class="check" data-correct="0"><p class="cq">Which document exists to help the sponsor decide, at the end of analysis, whether to continue, reshape or stop the project?</p><div class="copts"><button type="button" class="copt" data-i="0">System proposal</button><button type="button" class="copt" data-i="1">Requirements definition</button><button type="button" class="copt" data-i="2">System request</button><button type="button" class="copt" data-i="3">Fully dressed use-case description</button></div><p class="cwhy"><b class="cverdict"></b> The proposal packages the requirements, models and a revised feasibility view into a decision package. The system request is an earlier screening document, and the definition is one input to the proposal.</p></div>
+<div class="check" data-correct="3"><p class="cq">Pulse wants a real waitlist and one shared member record but will keep how classes are scheduled, and the go-live date cannot move. Which analysis strategy fits best?</p><div class="copts"><button type="button" class="copt" data-i="0">Business process reengineering, redesigning booking from a clean sheet</button><button type="button" class="copt" data-i="1">Business process automation, copying ClassSpot's steps onto a new tool</button><button type="button" class="copt" data-i="2">Skip the as-is analysis because the system is being replaced anyway</button><button type="button" class="copt" data-i="3">Business process improvement, changing the weak parts and keeping the rest</button></div><p class="cwhy"><b class="cverdict"></b> Moderate change with a hard deadline points to improvement. Reengineering adds risk the date cannot absorb, and pure automation would carry ClassSpot's weaknesses forward.</p></div>
+<div class="check" data-correct="1"><p class="cq">After the baseline is signed, an instructor asks that regulars get first claim on freed waitlist spots. What should the analyst do first?</p><div class="copts"><button type="button" class="copt" data-i="0">Approve it, since it is a small rule</button><button type="button" class="copt" data-i="1">Look up the links for FR-03 to see which use cases, designs and tests it would touch</button><button type="button" class="copt" data-i="2">Delete FR-03 and rewrite it from scratch</button><button type="button" class="copt" data-i="3">Ask the front desk to try it informally</button></div><p class="cwhy"><b class="cverdict"></b> A change request is judged by its impact. The traceability links show what depends on FR-03, so the sponsor can decide with the cost in view.</p></div></section>
+<section class="lsec activity" id="in-class-activity"><h2>In-class activity</h2><p><strong>Team size:</strong> 3 or 4 students. <strong>Duration:</strong> 30 minutes. Bring your Assignment 2 requirements table.</p>
+<p><strong>Scenario.</strong> PBMS is moving from requirements gathering toward the system proposal. Your team must test whether its requirements are ready to be modeled as use cases.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>(0 to 5 minutes) Pool your tables. Choose 8 functional requirements and 2 non-functional requirements, keeping each author's identifiers. Add the business requirement each one traces to.</li>
+<li>(5 to 12 minutes) Name 8 candidate use cases, each a complete goal of one actor at Pulse Fitness. Give each an identifier.</li>
+<li>(12 to 20 minutes) Build a traceability matrix on paper or in a spreadsheet, requirements down the side and use cases across the top. Mark a cell only when the use case realizes the requirement.</li>
+<li>(20 to 25 minutes) List every gap, orphan and compound row. Resolve each with one action: add a requirement, add or rename a use case, split a row, or drop an item to the future enhancements list.</li>
+<li>(25 to 30 minutes) Pick one gap from the Pulse as-is system (for example, no waitlist) and write one as-is to to-be row with its requirement IDs. Add one sentence naming the analysis strategy (automation, improvement or reengineering) your team recommends, with a reason.</li>
+</ol>
+<p><strong>Deliverable:</strong> One matrix, a short list of findings with the action taken on each, and the as-is to to-be row with the strategy sentence, handed in at the end of class.</p>
+<p><strong>Rubric</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>What full credit looks like</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Links mean "realizes"; every gap, orphan and compound row is found and resolved with a sound action; the strategy fits the constraints</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pulse Fitness fit</td>
+<td>Requirements, actors and constraints come from the case packet; out-of-scope ideas go to the future list</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clarity</td>
+<td>Identifiers are stable and legible; findings and the as-is to to-be row are easy to follow</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="lsec" id="summary"><h2>Summary</h2><p>The requirements definition turns gathered findings into a controlled document, with identifiers, types, priorities, sources and status, and a baseline protected by change requests. Traceability links business needs to requirements to use cases, and later to design and tests, in both directions. A traceability matrix makes the defects visible: an empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement. The system request opens the analysis story at a high altitude, the definition holds the detail, and the system proposal packages everything for a sponsor's decision to continue, reshape or stop. Comparing the as-is and to-be systems yields a gap analysis, and the size of the change is set by the analysis strategy: automation, improvement or reengineering. For Pulse Fitness, improvement fits a fixed deadline and a no-disruption rule. Keep your identifiers stable as you move from Assignment 2 to Assignment 3.</p></section>
+<section class="lsec" id="whats-next"><h2>What's next</h2><p>Lecture 5B, Business modelling and UML: object-oriented ideas and use-case diagrams, turns the candidate use cases from today into diagrams. It explains why we model, introduces the UML diagram families and the core object-oriented ideas, and then teaches the actors and relationships of a use-case diagram, including the difference between include and extend. Assignment 3, the use-case model, is assigned this week and uses both lectures, so bring your requirement identifiers with you.</p></section>
+<section class="lsec" id="sources-further-reading"><h2>Sources &amp; further reading</h2><ul>
+<li>Dennis, Wixom and Tegarden, <em>Systems Analysis and Design: An Object-Oriented Approach with UML</em> (DWT): the requirements determination chapter, for the requirements definition, the system proposal and the analysis strategies with their techniques (confirm technique groupings against your edition).</li>
+<li>ISO/IEC/IEEE 29148, <em>Systems and software engineering: Life cycle processes: Requirements engineering</em>: describes traceability and requirement attributes as part of well-formed requirements work.</li>
+<li>Pulse Fitness Case Packet v1.0, Assignment 2 (Requirements Determination Plan and Findings) and Assignment 3 (Use-Case Model): the facts, identifiers and tasks used in this lecture.</li>
+<li>Status note: this page is gap-filled, so the priority scale, the use-case identifiers and the illustrative timings are teaching choices that await instructor review.</li>
+</ul></section><div class="lec-tools"><b>Lecture materials:</b><a href="week-05-a-script.html">Script and scenes</a><a href="week-05-a-transcript.html">Transcript</a><a href="week-05-a-outline.html">Slides outline</a><a href="scripts/week-05-a-scenes.json">scenes.json</a><a href="scripts/week-05-a-narration.txt">narration.txt</a></div><nav class="flow-nav" aria-label="Next"><a class="flow-next" href="../lectures/week-05-b.html" rel="next">Next: Lecture B<span class="arrow" aria-hidden="true">→</span></a></nav></main>
+<footer class="sitefoot">IST 420 &middot; Systems Analysis and Design &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/widgets-core.js"></script>
+<script src="../assets/widgets/traceability-matrix.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

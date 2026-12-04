@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "kind": "lab",
+ "item": "lab-01",
+ "title": "Use-Case Model Validator",
+ "week": 5,
+ "due": 6,
+ "source": "course/labs/lab-01/rubric.md",
+ "solution_file": "course/labs/lab-01/solution",
+ "context_files": [
+  "course/labs/lab-01/README.md"
+ ],
+ "objective": [],
+ "autograder": {
+  "points": 70,
+  "command": "pytest course/labs/lab-01/tests",
+  "tests": 17,
+  "rule": "Score = 70 x (tests passing / total tests); partial credit is per test.",
+  "groups": [
+   {
+    "group": "build_index basic",
+    "tests": 1,
+    "focus": "actors/use-cases sets built correctly"
+   },
+   {
+    "group": "build_index errors",
+    "tests": 8,
+    "focus": "duplicate names, cross-kind name collision, unknown refs, unknown relationship type, unknown relationship use-case ref, self-relationship"
+   },
+   {
+    "group": "reporting helpers",
+    "tests": 3,
+    "focus": "relationship counts, actor/use-case matrix, orphan detection"
+   },
+   {
+    "group": "cycle detection",
+    "tests": 2,
+    "focus": "clean model has no cycle; an added back-edge is detected"
+   },
+   {
+    "group": "validate orchestrator",
+    "tests": 3,
+    "focus": "soft-fails on structural error; an orphan-containing model reports `ok: False`; a fully-associated model reports `ok: True`"
+   }
+  ]
+ },
+ "grader_notes": "- Treating an actor name and a use-case name of the same string as automatically fine (no cross-kind collision check) → autograder test fails (already counted); note it in feedback.\n- Cycle detection that only checks immediate self-loops, not a multi-step cycle → autograder test fails.\n- Recomputing the relationship graph separately inside both `has_relationship_cycle` and elsewhere instead of one shared builder → −5 code quality.\n\nInstructor: `GRADE_SOLUTION=1 pytest labs/lab-01/tests -v` runs the reference solution (17/17).",
+ "points": 100,
+ "written": [
+  {
+   "id": "code-quality",
+   "title": "Code quality",
+   "prompt": "Review the student's code (the starter file they edited) against the criteria. Judge only what is visible in the code.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "code-quality-1",
+     "name": "No duplicated logic (one relationship-graph builder, reused by cycle detection)",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "No duplicated logic (one relationship-graph builder, reused by cycle detection)"
+    },
+    {
+     "id": "code-quality-2",
+     "name": "Readable names, short functions, docstrings kept or improved",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Readable names, short functions, docstrings kept or improved"
+    },
+    {
+     "id": "code-quality-3",
+     "name": "Errors raised as `UseCaseError` with a message naming the offending element",
+     "points": 5,
+     "penalty": false,
+     "full_credit": "Errors raised as `UseCaseError` with a message naming the offending element"
+    }
+   ]
+  },
+  {
+   "id": "write-up",
+   "title": "Write-up",
+   "prompt": "`WRITEUP.md` (≈ ½ page): how you detected the relationship cycle; one relationship-type mistake from your own Assignment 3 draft this validator would have caught (or would catch if you deliberately introduced one); AI-use note if applicable.",
+   "points": 15,
+   "criteria": [
+    {
+     "id": "write-up-1",
+     "name": "Explains the cycle-detection approach correctly (e.g., DFS with a gray/black coloring, or equivalent)",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Explains the cycle-detection approach correctly (e.g., DFS with a gray/black coloring, or equivalent)"
+    },
+    {
+     "id": "write-up-2",
+     "name": "Names a real relationship-type mistake from your own Assignment 3 draft this validator would catch, and why",
+     "points": 6,
+     "penalty": false,
+     "full_credit": "Names a real relationship-type mistake from your own Assignment 3 draft this validator would catch, and why"
+    },
+    {
+     "id": "write-up-3",
+     "name": "AI-use note present if AI was used; clarity",
+     "points": 3,
+     "penalty": false,
+     "full_credit": "AI-use note present if AI was used; clarity"
+    }
+   ]
+  }
+ ],
+ "id": "week-05-lab-01"
+}

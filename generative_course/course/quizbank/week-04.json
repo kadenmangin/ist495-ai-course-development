@@ -1,0 +1,992 @@
+{
+  "id": "week-04-quiz",
+  "kind": "quiz",
+  "week": 4,
+  "title": "Week 4 Quiz: Methodologies and requirements determination",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w04-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#why-methodologies-exist-and-three-ways-to-decompose-a-problem",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q01-v1",
+          "prompt": "An analyst opens a Pulse Fitness modeling session by listing Member, Booking and ClassSession, then draws lines showing that one member can hold many bookings and one class session can hold many bookings. Which way of breaking the problem into parts is she using?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process-centered, because she is organizing the work around the order of steps"
+            },
+            {
+              "id": "b",
+              "t": "Data-centered, because the model is built around what is stored and how records relate"
+            },
+            {
+              "id": "c",
+              "t": "Object-oriented, because every entity she lists is already a class with operations"
+            },
+            {
+              "id": "d",
+              "t": "Plan-driven, because she is modeling before anything is built"
+            }
+          ],
+          "answer": "b",
+          "explain": "Entities and one-to-many relationships form a data model, so the decomposition is data-centered. Plan-driven versus adaptive is a separate question about pacing. See Week 4 Lecture A, Why methodologies exist and three ways to decompose a problem.",
+          "feedback": {
+            "a": "A process-centered view would start from steps such as check capacity, record booking and send confirmation.",
+            "c": "Object orientation bundles data with behavior; this model shows only stored records and their links.",
+            "d": "Plan-driven versus adaptive describes how work is ordered and paced, not what the problem is split into."
+          }
+        },
+        {
+          "id": "w04-q01-v2",
+          "prompt": "A team begins its design of the Pulse Fitness booking flow by drawing a data flow diagram: check whether the class has a free spot, record the booking, then send a confirmation, with each step feeding the next. Which decomposition tradition does this start from?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process-centered"
+            },
+            {
+              "id": "b",
+              "t": "Data-centered, because every arrow in a data flow diagram carries data"
+            },
+            {
+              "id": "c",
+              "t": "Object-oriented, because each step could later become a method on a class"
+            },
+            {
+              "id": "d",
+              "t": "Adaptive, because the team is working in small steps"
+            }
+          ],
+          "answer": "a",
+          "explain": "Breaking the problem into steps and the flow between them is the process-centered view. Mentioning data on a diagram does not make a method data-centered, and adaptive describes pacing rather than decomposition. See Week 4 Lecture A, Why methodologies exist and three ways to decompose a problem.",
+          "feedback": {
+            "b": "Data-centered methods start from the data model (entities and relationships), not from the sequence of steps.",
+            "c": "Object-oriented methods start from objects that hold both data and behavior, not from a chain of steps.",
+            "d": "Adaptive versus plan-driven is the pacing question; it is independent of how the problem is decomposed."
+          }
+        },
+        {
+          "id": "w04-q01-v3",
+          "prompt": "Another team designs a single Booking element that keeps its own status (Confirmed, Waitlisted, Cancelled) and offers confirm, cancel and check-in operations. Which decomposition tradition is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Object-oriented"
+            },
+            {
+              "id": "b",
+              "t": "Process-centered, because confirm, cancel and check-in are steps"
+            },
+            {
+              "id": "c",
+              "t": "Data-centered, because the element stores a status field"
+            },
+            {
+              "id": "d",
+              "t": "Parallel, because the operations could be built by different people"
+            }
+          ],
+          "answer": "a",
+          "explain": "Bundling data (the status) with the behavior that acts on it (confirm, cancel, check-in) is the defining move of object orientation. See Week 4 Lecture A, Why methodologies exist and three ways to decompose a problem.",
+          "feedback": {
+            "b": "The operations are attached to the Booking object rather than arranged as a chain of separate processes.",
+            "c": "A data-centered model would store the status but leave the behavior elsewhere; here both live together.",
+            "d": "Parallel development is a way of organizing the work in time, not a way of splitting the problem into models."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#rapid-application-development",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q02-v1",
+          "prompt": "Pulse Fitness analysts sketch three versions of the waitlist screen and put them in front of instructors during analysis and design to settle how the waitlist should behave. The sketches are deleted before the real system is built. Which approach is this, and what is its characteristic risk?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototyping, where the main temptation is to keep the disposable code"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping, where a quick first version quietly becomes the production system"
+            },
+            {
+              "id": "c",
+              "t": "Phased development, where users must work with an incomplete system while later versions are built"
+            },
+            {
+              "id": "d",
+              "t": "Parallel development, where subprojects turn out not to be independent"
+            }
+          ],
+          "answer": "a",
+          "explain": "Disposable prototypes built inside analysis and design to answer requirement questions are throwaway prototypes; the risk is that the team ships code that was never meant to survive. See Week 4 Lecture A, Rapid application development.",
+          "feedback": {
+            "b": "In evolutionary prototyping the first prototype is the product's first version and is kept, which is not what happens here.",
+            "c": "Phased development delivers real versions of the system one after another; it does not discard mock-ups.",
+            "d": "Parallel development splits a build into simultaneous subprojects and has nothing to do with discarded screens."
+          }
+        },
+        {
+          "id": "w04-q02-v2",
+          "prompt": "Developers build a first version of the equipment tracker with the four facilities coordinators, keep refining it from their weekly feedback, and it eventually becomes the tool every studio runs on. Which approach is this, and what is its characteristic risk?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototyping, where the main risk is that the extra prototyping adds time"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping, where fast cycles can crowd out careful analysis and a rough prototype can become the product"
+            },
+            {
+              "id": "c",
+              "t": "Phased development, where the system is divided into planned versions after a full analysis"
+            },
+            {
+              "id": "d",
+              "t": "Parallel development, where separate sub-teams build independent pieces"
+            }
+          ],
+          "answer": "b",
+          "explain": "A prototype that grows through user feedback into the final system is evolutionary prototyping; its risk is that speed squeezes out analysis and design. See Week 4 Lecture A, Rapid application development.",
+          "feedback": {
+            "a": "Throwaway prototypes are discarded after answering a question; this one becomes the product.",
+            "c": "Phased development starts from an analysis of the whole system and then releases planned versions; this team never did that.",
+            "d": "Nothing here is split into independent subprojects built at the same time."
+          }
+        },
+        {
+          "id": "w04-q02-v3",
+          "prompt": "Pulse Fitness analyzes the whole system first, then releases version 1 with booking and waitlist at Riverside, and later versions add equipment tracking and cross-studio reporting. Which approach is this, and what must be planned carefully?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Phased development, because the way the system is divided into versions must be planned carefully"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping, because the analysis and design must be skipped to ship quickly"
+            },
+            {
+              "id": "c",
+              "t": "Throwaway prototyping, because each release is deleted when the next one is built"
+            },
+            {
+              "id": "d",
+              "t": "Waterfall, because every phase must be approved before the next release begins"
+            }
+          ],
+          "answer": "a",
+          "explain": "Analyzing the whole system and then delivering it in prioritized versions is phased development; its risk is users living with an incomplete system, so the split needs care. See Week 4 Lecture A, Rapid application development.",
+          "feedback": {
+            "b": "Evolutionary prototyping runs analysis, design and build together in a cycle; here the whole system is analyzed first.",
+            "c": "Earlier versions are real releases that stay in use, not disposable models.",
+            "d": "Waterfall delivers once at the end; releasing useful versions early is the point of phased development."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q03",
+      "type": "multi",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#scrum",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q03-v1",
+          "prompt": "A Pulse Fitness team is about to start its first sprint under Scrum. Which statements about how Scrum works are accurate? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The Scrum Master coaches the team and removes obstacles without assigning the developers' tasks"
+            },
+            {
+              "id": "b",
+              "t": "Developers decide for themselves how to turn backlog items into a working increment"
+            },
+            {
+              "id": "c",
+              "t": "Pair programming and test-driven development are required in every sprint"
+            },
+            {
+              "id": "d",
+              "t": "Scrum defines no roles at all, because the team is leaderless"
+            },
+            {
+              "id": "e",
+              "t": "Sprints are the general Agile term, so every agile team, including XP teams, must run them"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Scrum is a lightweight framework with defined roles; the Scrum Master serves the process and the developers self-manage. Engineering practices come from XP, and sprints belong to Scrum specifically. See Week 4 Lecture A, Scrum.",
+          "feedback": {
+            "c": "Scrum does not prescribe engineering practices; pair programming and test-driven development come from Extreme Programming.",
+            "d": "Self-managing is not the same as leaderless: Scrum names a Product Owner, a Scrum Master and developers.",
+            "e": "Sprints are Scrum vocabulary; Agile is a family of values and other approaches, such as XP and Kanban, use their own terms."
+          }
+        },
+        {
+          "id": "w04-q03-v2",
+          "prompt": "A student summarizes Scrum for the Pulse Fitness booking team. Which of the following statements are accurate? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A sprint has a fixed length of one month or less and ends with a usable increment"
+            },
+            {
+              "id": "b",
+              "t": "The Scrum Master is the project manager who assigns each developer's tasks"
+            },
+            {
+              "id": "c",
+              "t": "The Product Owner is one person accountable for the value of the product and for owning and ordering the product backlog"
+            },
+            {
+              "id": "d",
+              "t": "Scrum and Agile are the same thing, so any agile team is doing Scrum"
+            },
+            {
+              "id": "e",
+              "t": "Scrum finishes analysis and design for the whole product before the first sprint begins"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "A sprint is a fixed-length cycle producing an increment, and the Product Owner owns and orders the backlog. The Scrum Master is a servant leader, and Scrum is one agile framework among several. See Week 4 Lecture A, Scrum.",
+          "feedback": {
+            "b": "The Scrum Master coaches and removes obstacles; developers decide how to do the work.",
+            "d": "Agile is a family of values; Scrum, XP and Kanban are different frameworks that put them into practice.",
+            "e": "Scrum works in short cycles with a backlog that is reordered as the team learns; it does not complete all design first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q04",
+      "type": "numeric",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#fig-w04a-waterfall-vs-agile",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q04-v1",
+          "prompt": "Under a waterfall plan, a requirement nobody wrote down for Pulse Fitness would surface during testing in week 32 of the 8-month project. Under agile delivery with two-week sprints, a Sprint Review closes each sprint, and instructors spot the same gap at the second Sprint Review. In how many weeks fewer than waterfall does the team learn about the gap?",
+          "answer": 28,
+          "tolerance": 0,
+          "unit": "weeks",
+          "explain": "Two-week sprints put the second Sprint Review at the end of week 4, and 32 minus 4 is 28 weeks earlier than testing under waterfall. The point is when information arrives, not that change is cheaper. See Week 4 Lecture A, Choosing a methodology (the waterfall versus agile timeline)."
+        },
+        {
+          "id": "w04-q04-v2",
+          "prompt": "The same requirement would surface during waterfall testing in week 32. A Pulse Fitness team instead runs three-week sprints, each ending with a Sprint Review, and instructors spot the gap at the second Sprint Review. How many weeks earlier than waterfall does the team learn about it?",
+          "answer": 26,
+          "tolerance": 0,
+          "unit": "weeks",
+          "explain": "Three-week sprints put the second Sprint Review at the end of week 6, and 32 minus 6 is 26 weeks earlier. See Week 4 Lecture A, Choosing a methodology (the waterfall versus agile timeline)."
+        },
+        {
+          "id": "w04-q04-v3",
+          "prompt": "Waterfall testing would reveal a missing requirement in week 32. A Pulse Fitness team using four-week sprints (one month, the longest a sprint may be) holds a Sprint Review at the end of each sprint, and the gap is spotted at the third Sprint Review. How many weeks earlier than waterfall is the discovery?",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "weeks",
+          "explain": "Four-week sprints put the third Sprint Review at the end of week 12, and 32 minus 12 is 20 weeks earlier. Shorter sprints would shrink the gap further. See Week 4 Lecture A, Choosing a methodology (the waterfall versus agile timeline)."
+        }
+      ]
+    },
+    {
+      "id": "w04-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#choosing-a-methodology",
+      "objective": "CO-1",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w04-q05-v1",
+          "prompt": "A teammate proposes plain waterfall for the Pulse Fitness member booking experience, arguing that the 8-month date cannot move, so everything must be planned up front. Nobody yet knows which booking flow would cut the roughly 150 monthly complaints, and instructors are at the studios every day. What is the strongest objection?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Waterfall postpones working software until testing, so a missed requirement would surface with no time left before the fixed date"
+            },
+            {
+              "id": "b",
+              "t": "Waterfall is an obsolete method, so no current project should be organized around it"
+            },
+            {
+              "id": "c",
+              "t": "Waterfall cannot be used on any project that has a fixed budget or a fixed delivery date"
+            },
+            {
+              "id": "d",
+              "t": "Agile teams skip detailed planning, which makes them safer against a date that cannot move"
+            }
+          ],
+          "answer": "a",
+          "explain": "Fuzzy requirements, ready users and a firm date point to short feedback loops, because a fixed date makes late discovery more expensive. Waterfall is not obsolete, and agile does not mean no planning. See Week 4 Lecture A, Choosing a methodology.",
+          "feedback": {
+            "b": "Declaring a method obsolete without referring to the project is a common mistake; waterfall suits stable, regulated or contract-driven work.",
+            "c": "Waterfall's minimized change often makes budgets and fixed-price contracts easier to defend; the objection must come from the unclear requirements.",
+            "d": "Agile teams plan constantly, over shorter horizons; the strength of agile here is early feedback, not the absence of a plan."
+          }
+        },
+        {
+          "id": "w04-q05-v2",
+          "prompt": "A teammate proposes Extreme Programming with an on-site customer for the Pulse Fitness billing and payment integration, saying agile is the modern choice. The billing rules are stable, the gateway contract is fixed, finance staff are free only occasionally, and the sponsor wants signed documents. What is the strongest objection?",
+          "options": [
+            {
+              "id": "a",
+              "t": "XP's on-site customer needs availability that finance lacks, and stable rules reward up-front specification"
+            },
+            {
+              "id": "b",
+              "t": "XP cannot be used on any system that handles money, because payments need formal controls"
+            },
+            {
+              "id": "c",
+              "t": "Agile methods are only suitable for teams of more than ten people, and this team is smaller"
+            },
+            {
+              "id": "d",
+              "t": "Any agile method forbids written documentation, so the signed documents could never be produced"
+            }
+          ],
+          "answer": "a",
+          "explain": "Stable requirements, a fixed external contract, scarce user time and a documentation duty favor a plan-driven approach, ideally with an early technical check of the gateway. See Week 4 Lecture A, Choosing a methodology.",
+          "feedback": {
+            "b": "XP has no rule about the kind of data a system handles; the objection has to come from the project's factors.",
+            "c": "XP actually suits small teams; team size is not the problem here.",
+            "d": "The manifesto prefers working software over comprehensive documentation but still values documentation, and teams can produce required documents alongside increments."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#three-levels-not-two",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q06-v1",
+          "prompt": "An instructor tells the analyst: \"Half my regulars lose their spot when someone cancels and nobody tells them, so they quit coming.\" Which statement is the business requirement (the why) that comes from this quote?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Pulse keeps its regular members attending by refilling cancelled spots quickly"
+            },
+            {
+              "id": "b",
+              "t": "When a Confirmed booking is cancelled, the system promotes the first Waitlisted member and notifies them"
+            },
+            {
+              "id": "c",
+              "t": "Waitlist notices reach members within 60 seconds of a cancellation for 99 percent of cancellations"
+            },
+            {
+              "id": "d",
+              "t": "A banner on the app home screen announces newly opened spots"
+            }
+          ],
+          "answer": "a",
+          "explain": "A business requirement states why the organization needs something, in business terms and independent of any system feature. The other statements are a function, a measured quality and a design choice. See Week 4 Lecture B, Three levels, not two.",
+          "feedback": {
+            "b": "This describes something the system does, so it is a functional requirement.",
+            "c": "A measured response-time target is a non-functional requirement.",
+            "d": "A banner is a screen decision, which is design rather than a requirement."
+          }
+        },
+        {
+          "id": "w04-q06-v2",
+          "prompt": "A studio manager says: \"I can't tell which treadmills are down until a member complains.\" Which statement is the non-functional requirement that can be derived from this quote?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Studio managers learn about broken equipment before members do"
+            },
+            {
+              "id": "b",
+              "t": "An equipment coordinator can mark an item out of service and add a note about the fault"
+            },
+            {
+              "id": "c",
+              "t": "An out-of-service status saved at one studio is visible to all four studio managers within 1 minute for 95 percent of updates"
+            },
+            {
+              "id": "d",
+              "t": "Equipment status is stored in a table called EquipmentStatus with a colored indicator column"
+            }
+          ],
+          "answer": "c",
+          "explain": "A non-functional requirement says how well the system must perform, and it carries a number and a condition so it can be tested. See Week 4 Lecture B, Three levels, not two.",
+          "feedback": {
+            "a": "This is the why behind the quote, so it is a business requirement.",
+            "b": "This describes an action the system supports, so it is a functional requirement.",
+            "d": "A table and an indicator column are design decisions, not requirements."
+          }
+        },
+        {
+          "id": "w04-q06-v3",
+          "prompt": "A front-desk associate says: \"I type the same member into ClassSpot and FitBill all day.\" Which statement is the functional requirement that can be derived from this quote?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Front-desk staff spend their shifts serving members instead of re-entering the same information"
+            },
+            {
+              "id": "b",
+              "t": "Contact details entered once for a member are available to both booking and billing"
+            },
+            {
+              "id": "c",
+              "t": "Contact changes appear in booking and billing within 1 minute of being saved"
+            },
+            {
+              "id": "d",
+              "t": "Add a second tab to the member screen with a button that copies the details"
+            }
+          ],
+          "answer": "b",
+          "explain": "A functional requirement names what the system does or holds, here sharing member data between booking and billing. See Week 4 Lecture B, Three levels, not two.",
+          "feedback": {
+            "a": "This states why the organization cares, so it is a business requirement.",
+            "c": "A response-time figure describes quality, so it is non-functional.",
+            "d": "A copy button is a screen design decision rather than a statement of need."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q07",
+      "type": "short",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#requirement-quality",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q07-v1",
+          "prompt": "A draft Pulse Fitness requirement reads: \"The check-in screen should be fast and easy to read.\" In two or three sentences, explain what is wrong with it and how you would rewrite it.",
+          "grading": {
+            "groups": [
+              [
+                "vague",
+                "ambigu",
+                "subjective",
+                "untestable",
+                "not testable",
+                "can't be tested",
+                "cannot be tested",
+                "unverifiable",
+                "not verifiable",
+                "no measure",
+                "not measurable",
+                "feeling"
+              ],
+              [
+                "two requirement",
+                "split",
+                "separate",
+                "singular",
+                "more than one",
+                "one requirement",
+                "two statements",
+                "two things",
+                "each requirement",
+                "both"
+              ],
+              [
+                "number",
+                "measur",
+                "percent",
+                "seconds",
+                "target",
+                "threshold",
+                "metric",
+                "quantif",
+                "specific"
+              ],
+              [
+                "peak",
+                "condition",
+                "when",
+                "under",
+                "during",
+                "at least",
+                "within"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The statement packs two requirements into one sentence (speed and legibility) and uses vague words, so neither can be tested. Split it, then give each a measure and a condition, for example: check-in takes 5 seconds or less for 95 percent of members at peak, and roster text is legible at arm's length on the front-desk tablet. See Week 4 Lecture B, Requirement quality.",
+          "explain": "Good requirements are singular and verifiable; vague quality words need a number and a condition. See Week 4 Lecture B, Requirement quality."
+        },
+        {
+          "id": "w04-q07-v2",
+          "prompt": "A draft requirement for the Pulse Fitness booking app says: \"The app should handle waitlists and respond quickly.\" In two or three sentences, explain what is wrong with it and how you would improve it.",
+          "grading": {
+            "groups": [
+              [
+                "vague",
+                "ambigu",
+                "subjective",
+                "untestable",
+                "not testable",
+                "can't be tested",
+                "cannot be tested",
+                "unverifiable",
+                "not verifiable",
+                "no measure",
+                "not measurable",
+                "too broad",
+                "feeling"
+              ],
+              [
+                "two requirement",
+                "split",
+                "separate",
+                "singular",
+                "more than one",
+                "one requirement",
+                "two statements",
+                "two things",
+                "each requirement",
+                "both"
+              ],
+              [
+                "number",
+                "measur",
+                "percent",
+                "seconds",
+                "target",
+                "threshold",
+                "metric",
+                "quantif",
+                "specific",
+                "promote",
+                "notif",
+                "when a"
+              ],
+              [
+                "peak",
+                "condition",
+                "when",
+                "under",
+                "during",
+                "at least",
+                "within"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "It combines a function (handle waitlists) and a quality (respond quickly) in one sentence, and both are vague. Split them: when a Confirmed booking is cancelled and the class has Waitlisted bookings, the system moves the first Waitlisted booking to Confirmed and notifies the member; class search results appear within 2 seconds for 95 percent of searches during peak hours. See Week 4 Lecture B, Requirement quality.",
+          "explain": "Singular, verifiable statements with a measure and a condition are testable. See Week 4 Lecture B, Requirement quality."
+        },
+        {
+          "id": "w04-q07-v3",
+          "prompt": "A draft Pulse Fitness requirement says: \"Members should find the system secure and reliable.\" In two or three sentences, explain the problem and how you would rewrite it.",
+          "grading": {
+            "groups": [
+              [
+                "vague",
+                "ambigu",
+                "subjective",
+                "untestable",
+                "not testable",
+                "can't be tested",
+                "cannot be tested",
+                "unverifiable",
+                "not verifiable",
+                "no measure",
+                "not measurable",
+                "feeling",
+                "opinion"
+              ],
+              [
+                "two requirement",
+                "split",
+                "separate",
+                "singular",
+                "more than one",
+                "one requirement",
+                "two statements",
+                "two things",
+                "each requirement",
+                "both"
+              ],
+              [
+                "number",
+                "measur",
+                "percent",
+                "99",
+                "target",
+                "threshold",
+                "metric",
+                "quantif",
+                "specific",
+                "encrypt",
+                "hours"
+              ],
+              [
+                "peak",
+                "condition",
+                "when",
+                "under",
+                "during",
+                "at least",
+                "within",
+                "opening"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "It bundles two qualities (security and reliability) and names them with feelings rather than measures, so no test could show it is met. Write separate statements, each with a measure and a condition, for example: card numbers are encrypted in storage and in transit, and booking is available 99.9 percent of studio opening hours. See Week 4 Lecture B, Requirement quality.",
+          "explain": "Vague quality words such as secure and reliable need measures, and one statement should carry one requirement. See Week 4 Lecture B, Requirement quality."
+        }
+      ]
+    },
+    {
+      "id": "w04-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#comparing-techniques-and-building-a-plan",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q08-v1",
+          "prompt": "The analyst needs to learn how widespread the demand for waitlist reminders is among the roughly 9,000 Pulse Fitness members, who are outside the organization and cannot attend working sessions. Which technique fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Interviews with a few members at each studio"
+            },
+            {
+              "id": "b",
+              "t": "A JAD session with a panel of members"
+            },
+            {
+              "id": "c",
+              "t": "A questionnaire sent to members"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis of the ClassSpot export"
+            },
+            {
+              "id": "e",
+              "t": "Observation of a Saturday rush"
+            }
+          ],
+          "answer": "c",
+          "explain": "Questionnaires have the widest reach at the lowest cost per respondent and suit external users; nobody can seat 9,000 customers in a JAD room. See Week 4 Lecture B, Comparing techniques and building a plan.",
+          "feedback": {
+            "a": "Interviews give depth but each reaches one person, so they cannot show how widespread a need is.",
+            "b": "JAD works with 10 to 20 participants, which is too few to measure demand across 9,000 members.",
+            "d": "A booking export shows past behavior but not what members would want from reminders.",
+            "e": "Observation has limited breadth and shows current behavior, not preferences."
+          }
+        },
+        {
+          "id": "w04-q08-v2",
+          "prompt": "Before talking to anyone, the analyst wants to find out which extra fields and workarounds the front desk has added to ClassSpot records, and wants to start without using anyone's calendar. Which technique fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Interviews with every front-desk associate"
+            },
+            {
+              "id": "b",
+              "t": "A JAD session with associates and instructors"
+            },
+            {
+              "id": "c",
+              "t": "A questionnaire to all front-desk staff"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis of the ClassSpot export and the paper forms"
+            },
+            {
+              "id": "e",
+              "t": "Observation of one shift at Uptown"
+            }
+          ],
+          "answer": "d",
+          "explain": "Document analysis studies the artifacts of the as-is system, such as fields people added, at low cost and without taking anyone's time, which makes it a good first step. See Week 4 Lecture B, Document analysis.",
+          "feedback": {
+            "a": "Interviews cost real hours of each person's time.",
+            "b": "A JAD session is expensive in people-hours and is best saved for resolving conflicts.",
+            "c": "A questionnaire can only ask what the analyst already thought to put on it and needs staff time.",
+            "e": "Observation needs scheduling and covers only the window being watched."
+          }
+        },
+        {
+          "id": "w04-q08-v3",
+          "prompt": "An equipment coordinator at Harbor keeps a paper binder that the analyst suspects is often out of date. The analyst wants a detailed, reasoned account of why, with the freedom to follow up on surprises. Which technique fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "An interview with the coordinator, mixing open and probing questions"
+            },
+            {
+              "id": "b",
+              "t": "A JAD session with all four coordinators"
+            },
+            {
+              "id": "c",
+              "t": "A questionnaire to the coordinators"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis of the binder alone"
+            },
+            {
+              "id": "e",
+              "t": "Observation of the coordinator on a quiet afternoon"
+            }
+          ],
+          "answer": "a",
+          "explain": "Interviews are deep because the analyst can probe, which is what a request for reasons and surprises needs. See Week 4 Lecture B, Interviews.",
+          "feedback": {
+            "b": "JAD is valuable for resolving conflicts among groups; this is a request for one person's detailed account.",
+            "c": "A questionnaire is shallow and offers no chance to probe what an answer meant.",
+            "d": "The binder shows what was recorded, not why it is out of date.",
+            "e": "Observation shows behavior in the window watched but not the coordinator's reasons."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q09",
+      "type": "multi",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#comparing-techniques-and-building-a-plan",
+      "objective": "CO-3",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w04-q09-v1",
+          "prompt": "An analyst shadows one front-desk associate at Uptown for 20 minutes on a quiet Tuesday afternoon and reports: \"The associate followed the official check-in procedure perfectly, so the current process has no problems.\" Which cautions apply to this conclusion? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The associate may be working more carefully because someone is watching (the Hawthorne effect)"
+            },
+            {
+              "id": "b",
+              "t": "One short, quiet shift would miss peak and periodic activity such as the Saturday rush or month-end billing"
+            },
+            {
+              "id": "c",
+              "t": "One associate at one studio says little about how Eastgate or other roles work"
+            },
+            {
+              "id": "d",
+              "t": "Because the associate was perfect, the Hawthorne effect can be ruled out"
+            },
+            {
+              "id": "e",
+              "t": "Observation only describes the to-be system, so it cannot say anything about the current process"
+            },
+            {
+              "id": "f",
+              "t": "Interviews would have been equally blind, so no further technique is needed"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Observation catches the gap between what people say and do, but it is limited by the Hawthorne effect, periodic activity and narrow breadth. A perfect run under observation is exactly what that effect would produce. See Week 4 Lecture B, Observation.",
+          "feedback": {
+            "d": "People tend to follow procedure more carefully when watched, so flawless behavior is a reason to suspect the effect, not to rule it out.",
+            "e": "Observation describes the as-is system, which is what it is good for.",
+            "f": "Combining techniques is the point of a plan: interviews, documents and a peak-shift observation each check the others."
+          }
+        },
+        {
+          "id": "w04-q09-v2",
+          "prompt": "An analyst emails a 12-question survey to all roughly 9,000 Pulse Fitness members. About 400 reply, and 85 percent of those rate booking as poor. The analyst reports: \"85 percent of members are unhappy with booking.\" Which cautions apply? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Members who are annoyed are more likely to reply, so the pain is probably overstated (self-selection)"
+            },
+            {
+              "id": "b",
+              "t": "With no chance to probe, the analyst cannot learn what members meant by poor"
+            },
+            {
+              "id": "c",
+              "t": "Only about 4 percent responded, so the replies may not represent the other members"
+            },
+            {
+              "id": "d",
+              "t": "The result is reliable because 400 is a large number of answers"
+            },
+            {
+              "id": "e",
+              "t": "Rating-scale answers cannot be tallied, so no percentage can be calculated"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Questionnaires offer reach and low cost but suffer self-selection, no ability to probe, and shallow answers. A large raw count does not fix a biased sample. See Week 4 Lecture B, Questionnaires.",
+          "feedback": {
+            "d": "A larger count does not remove self-selection; who replies matters more than how many.",
+            "e": "Closed rating scales are easy to tally; that is why a questionnaire uses mostly closed questions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#control-scope-and-keep-a-future-enhancements-list",
+      "objective": "CO-3",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q10-v1",
+          "prompt": "During an interview, a personal trainer says it would be wonderful if the system tracked each client's nutrition. The Pulse Fitness charter lists nutrition and wellness tracking as out of scope. What should the analyst do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Record it with the requester's name and date on a future enhancements list and revisit it at the next planning point"
+            },
+            {
+              "id": "b",
+              "t": "Add it to the requirements table so the requester feels heard, and adjust the schedule later"
+            },
+            {
+              "id": "c",
+              "t": "Politely say it is out of scope and leave it unrecorded so the list stays clean"
+            },
+            {
+              "id": "d",
+              "t": "Ask the requester to say whether it is functional or non-functional before continuing the interview"
+            }
+          ],
+          "answer": "a",
+          "explain": "A valid need that falls outside the current scope goes on a visible, dated future enhancements list, so the project boundary holds and the requester can see the idea was heard. See Week 4 Lecture B, Control scope and keep a future enhancements list.",
+          "feedback": {
+            "b": "A fixed budget and date cannot absorb every wish; admitting out-of-scope items to the requirements list erodes the project boundary.",
+            "c": "Dropping the idea silently wastes a valid need and leaves the requester unheard.",
+            "d": "Collect now, classify later: interrupting people to label their ideas disrupts the conversation and misses the point of a parking lot."
+          }
+        },
+        {
+          "id": "w04-q10-v2",
+          "prompt": "An instructor suggests the project should also build a public page for each studio with instructor bios and a marketing blurb. The charter lists a public marketing website as out of scope. What is the best response?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Record the request with the instructor's name and date on a future enhancements list for the next planning point"
+            },
+            {
+              "id": "b",
+              "t": "Add it to the requirements table with a low priority so that no one is left out"
+            },
+            {
+              "id": "c",
+              "t": "Tell the instructor it is out of scope and do not write it down"
+            },
+            {
+              "id": "d",
+              "t": "Pause the conversation and have the instructor reword it as a testable statement with a number"
+            }
+          ],
+          "answer": "a",
+          "explain": "Out-of-scope but valid ideas are parked on the future enhancements list, not added to the requirements and not discarded. See Week 4 Lecture B, Control scope and keep a future enhancements list.",
+          "feedback": {
+            "b": "Even at low priority, listing it with the requirements puts it inside the project that has a fixed budget and date.",
+            "c": "Unrecorded ideas are lost and the instructor has no sign they were heard.",
+            "d": "Rewording into testable form comes later, and only for requirements that are in scope."
+          }
+        },
+        {
+          "id": "w04-q10-v3",
+          "prompt": "In a questionnaire comment box, a member writes: \"Give me a free class after every ten I attend.\" The charter lists a loyalty or rewards program as out of scope. How should the analyst treat this comment?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Log it on the future enhancements list with its source and date"
+            },
+            {
+              "id": "b",
+              "t": "Treat it as a requirement, because members are the users who matter most"
+            },
+            {
+              "id": "c",
+              "t": "Discard it, because a questionnaire comment is not a reliable source"
+            },
+            {
+              "id": "d",
+              "t": "Convert it to a non-functional requirement by adding a response-time target"
+            }
+          ],
+          "answer": "a",
+          "explain": "A valid but out-of-scope need is recorded with its source and revisited later; it is neither added to the scope nor thrown away. See Week 4 Lecture B, Control scope and keep a future enhancements list.",
+          "feedback": {
+            "b": "Members' views matter, but scope is set by the charter; adding the program would break the fixed budget and date.",
+            "c": "The comment is a real member need; its source simply goes on the list with it.",
+            "d": "A rewards program is a function, and attaching a number does not make it in scope."
+          }
+        }
+      ]
+    }
+  ]
+}
