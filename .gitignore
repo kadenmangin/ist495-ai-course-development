@@ -1,0 +1,34 @@
+# ---- Secrets: NEVER commit these. Real keys live only in a local .env file on the machine that runs the code ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
+# ---- Python / Node environments and caches ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+# ---- Operating-system junk ----
+.DS_Store
+Thumbs.db
+# ---- Large or generated things that are rebuilt, or not kept in the repo ----
+# Lecture videos (several GB). Put your own .mp4 files in generative_course/media/ if you want video playback.
+*.mp4
+*.mov
+generative_course/media/*/audio/
+agentic_course/videos/
+# Scratch copies the agent pipeline makes while it runs (rebuilt on demand)
+agentic_course/workspaces/
+agentic_course/runs/
+# Student work and AI-grader output: never publish
+generative_course/submissions/
+generative_course/grading/reports/
+generative_course/grading/submissions/
+generative_course/inbox/sent/
