@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 Lecture</title>
+<meta name="description" content="Lecture notes for Week 11 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 11</span></p><h1>Week 11 — Agile and Scrum II: Flow, Kanban, Scaling, and Hybrid</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 6 (Agile/Kanban sections) + posted readings on SAFe/LeSS and hybrid delivery
+<strong>Advances course objectives:</strong> 1 (choose an approach), 7 (Kanban)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Describe sprint execution practices that make an increment shippable (continuous integration, automated testing, pair/mob work, technical debt management).</li>
+<li>Explain Kanban: visualize the workflow, limit work in progress (WIP), manage flow, and read flow metrics (lead time, cycle time, throughput, cumulative flow diagram).</li>
+<li>Apply Little's Law qualitatively to explain why cutting WIP shortens cycle time.</li>
+<li>Summarize how SAFe and LeSS coordinate many teams, and name the main criticisms.</li>
+<li>Describe common hybrid patterns ("water-Scrum-fall," predictive envelope with Agile delivery) and Agile contracting options.</li>
+<li>Use a decision framework to assign predictive / Agile / Kanban to each workstream of an integration program and coordinate them.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Making the increment actually shippable</h3>
+<ul>
+<li>The hard part of Scrum isn't the events — it's producing a <strong>Done</strong> increment every Sprint. Enablers:</li>
+<li><strong>Continuous integration</strong> — merge and build many times a day; catch breakage immediately.</li>
+<li><strong>Automated testing</strong> — unit/integration/regression suites so "Done" doesn't mean "manually retested everything."</li>
+<li><strong>Trunk-based development / short-lived branches</strong> — avoid big-bang merges.</li>
+<li><strong>Pairing / mobbing</strong> — spread knowledge, review as you go.</li>
+<li><strong>Technical debt management</strong> — track it, allocate capacity to it each Sprint, make the cost visible to the PO. Unmanaged debt is why velocity decays.</li>
+<li>Without these, teams do "Scrum-but" — the ceremonies without the engineering, and the increment isn't real.</li>
+</ul>
+<h3>2. Kanban — the method</h3>
+<ul>
+<li>Origins in lean manufacturing (Toyota) and adapted to knowledge work by David Anderson. Not a project framework — a <strong>flow-management method</strong> you layer onto existing work.</li>
+<li><strong>Core practices:</strong>
+  1. <strong>Visualize the workflow</strong> — a board with the real columns work passes through (e.g., Backlog → Analysis → Build → Review → Test → Deploy → Done), including queues and "waiting" states.
+  2. <strong>Limit WIP</strong> — an explicit maximum number of items per column (or per person). This is the heart of it.
+  3. <strong>Manage flow</strong> — watch items move; attack blockers and bottlenecks where they form.
+  4. <strong>Make policies explicit</strong> — what "ready for test" means, pull rules, class-of-service rules.
+  5. <strong>Feedback loops</strong> — replenishment meeting, daily standup at the board, flow review.
+  6. <strong>Improve collaboratively</strong> — evolve using models and metrics.</li>
+<li><strong>No fixed iterations required</strong>, no story points required, no prescribed roles. Cadence is optional. Change is continuous, not batched into Sprint boundaries.</li>
+</ul>
+<h3>3. Why limiting WIP works</h3>
+<ul>
+<li><strong>Little's Law (qualitative):</strong> <code>Average cycle time ≈ Average WIP / Average throughput</code>. Hold throughput roughly constant and <em>cut WIP → cycle time drops proportionally.</em></li>
+<li>Mechanisms: less context-switching, blockers surface immediately (you can't just start something else), queues shrink, finishing is prioritized over starting.</li>
+<li>The counterintuitive lesson for students: <em>starting less work makes work finish faster.</em></li>
+</ul>
+<h3>4. Flow metrics</h3>
+<ul>
+<li><strong>Lead time</strong> — from request (entered the system) to delivered. What the customer feels.</li>
+<li><strong>Cycle time</strong> — from work started to work finished. What the team controls.</li>
+<li><strong>Throughput</strong> — items completed per unit time.</li>
+<li><strong>Work in progress</strong> — items currently started but not done.</li>
+<li><strong>Cumulative flow diagram (CFD)</strong> — stacked area of items in each state over time. Widening bands = a growing queue / bottleneck; parallel bands = healthy flow. The horizontal gap approximates lead time; the vertical gap approximates WIP.</li>
+<li><strong>Aging work-in-progress</strong> — how long each in-progress item has been sitting; catches stuck items a burndown hides.</li>
+<li>Forecasting with flow: use throughput history + a Monte Carlo "how many items in N days / when will these M items be done" (same idea as Week 9, applied to delivery).</li>
+</ul>
+<h3>5. Scrum vs. Kanban (and ScrumBan)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Scrum</th>
+<th>Kanban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadence</td>
+<td>Fixed Sprints</td>
+<td>Continuous flow (optional cadences)</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>PO, SM, Developers</td>
+<td>None prescribed</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>At Sprint boundary</td>
+<td>Anytime</td>
+</tr>
+<tr>
+<td>Key metric</td>
+<td>Velocity</td>
+<td>Cycle time / throughput</td>
+</tr>
+<tr>
+<td>Board reset</td>
+<td>Each Sprint</td>
+<td>Persistent</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Feature development with a product goal</td>
+<td>Ops, support, maintenance, unpredictable arrival — e.g., Summit's integration/defect queue</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>ScrumBan</strong> — Scrum structure + Kanban WIP limits and flow metrics; common in practice.</li>
+</ul>
+<h3>6. Scaling: coordinating many teams</h3>
+<ul>
+<li>The problem: one Scrum team ≤ 10 people; the Summit e-commerce + integration effort might need 4–6 teams. How do they share a backlog, a codebase, and a release?</li>
+<li><strong>LeSS (Large-Scale Scrum)</strong> — one Product Owner, one Product Backlog, one shared Sprint and one shared Definition of Done across all teams; scale by adding teams, not process. Minimal extra roles. Criticism: demands very high organizational maturity; hard to adopt.</li>
+<li><strong>SAFe (Scaled Agile Framework)</strong> — layered (Team / Program "Agile Release Train" / Large Solution / Portfolio); adds roles (RTE, Product Management, System Architect), a synchronized <strong>Program Increment (PI) Planning</strong> event every 8–12 weeks, and portfolio-level Lean budgeting. Criticism: heavy, prescriptive, "Agile in name" / re-creates bureaucracy; but it gives large enterprises a concrete operating model, which is why it's widely adopted.</li>
+<li><strong>Scrum@Scale, Nexus, Spotify "model"</strong> — name them; Nexus is the lightest (a Nexus Integration Team over 3–9 Scrum teams).</li>
+<li>Teaching stance: scaling frameworks are tools with real trade-offs; the exam asks you to <em>compare and situate</em>, not to evangelize.</li>
+</ul>
+<h3>7. Hybrid delivery — the enterprise reality</h3>
+<ul>
+<li><strong>Water-Scrum-fall</strong> — predictive up-front (funding, architecture, contracts, requirements envelope), Agile build in the middle, predictive release/deployment/governance at the end. Extremely common; often derided but frequently the pragmatic fit for regulated or integration-heavy work.</li>
+<li><strong>Predictive envelope, Agile delivery</strong> — fixed milestones and budget at the program level; iterative delivery within each phase.</li>
+<li><strong>Agile core, predictive edges</strong> — the e-commerce team runs Scrum; its outputs feed predictive rollout and vendor-managed procurement tracks.</li>
+<li><strong>Agile contracting</strong> (so procurement doesn't force waterfall):</li>
+<li>Fixed price per Sprint / time-and-materials with a not-to-exceed cap.</li>
+<li>Graduated / incentive fee tied to accepted value.</li>
+<li>"Money for nothing, change for free" (customer can terminate early for a fee; swap equal-sized scope at no charge).</li>
+<li>Capacity-based / "managed services" agreements.</li>
+</ul>
+<h3>8. Choosing an approach — a decision framework</h3>
+<p>Score each workstream on:</p>
+<ul>
+<li><strong>Requirements stability</strong> (stable → predictive; volatile → adaptive)</li>
+<li><strong>Increment value</strong> (usable in slices → adaptive/incremental; all-or-nothing → predictive)</li>
+<li><strong>Customer availability</strong> (engaged PO available → adaptive; sign-off-only → predictive)</li>
+<li><strong>Technical/solution uncertainty</strong> (high → iterative/adaptive; low → predictive)</li>
+<li><strong>Regulatory / contractual rigidity</strong> (high → predictive envelope)</li>
+<li><strong>Arrival pattern of work</strong> (unpredictable/continuous → Kanban)</li>
+</ul>
+<p>Apply to Summit:
+| Workstream | Verdict | Why |
+|---|---|---|
+| E-commerce platform | <strong>Scrum</strong> | volatile requirements, sliceable value, PO available, market uncertainty |
+| POS rollout to 120 stores | <strong>Predictive</strong> | all-or-nothing per store, stable regulated requirements, logistics-driven |
+| Data warehouse feeds | <strong>Incremental / ScrumBan</strong> | add one feed at a time; each independently valuable |
+| Integration defects &amp; ops requests | <strong>Kanban</strong> | unpredictable arrival, need short cycle time, no natural Sprint content |
+| Payment gateway procurement | <strong>Predictive</strong> | contract- and certification-bound external dependency |</p>
+<ul>
+<li><strong>Coordination layer:</strong> a lightweight program cadence (biweekly integration sync), one shared milestone calendar, one risk register, and a single change-control board across tracks. Hybrid fails when the tracks don't have a common heartbeat.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>WIP limits and Little's Law.</strong> An integration team's board: <code>Analysis → Build → Review → Test → Done</code>. Last 8 weeks: average WIP = 24 items, average throughput = 6 items/week.</p>
+<ul>
+<li><code>Cycle time ≈ WIP / throughput = 24 / 6 = 4 weeks.</code></li>
+<li>The team sets column WIP limits that cap total WIP at 12, throughput holds near 6 (same people, less thrash — realistically it even rises).</li>
+<li><code>New cycle time ≈ 12 / 6 = 2 weeks.</code> Lead time roughly halves with <strong>no new staff</strong> — just finishing before starting.</li>
+<li>Show the CFD: before, the "Build" and "Test" bands were widening (queues); after, the bands run parallel. Aging report: the two 6-week-old stuck items get swarmed instead of buried.</li>
+</ul>
+<p>Then connect to hybrid: this same team can't run Sprints well (tickets arrive unpredictably from the rollout), but Kanban gives it a service-level expectation ("85% of integration defects resolved within 10 days") the program can plan around.</p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Each group gets two Summit workstreams from a list (some obvious, some ambiguous — e.g., "build the store associate training LMS content," "migrate 40,000 SKUs," "24×7 go-live command center"). For each:</p>
+<ol>
+<li>Score it on the six decision factors (H/M/L).</li>
+<li>Recommend predictive / Scrum / Kanban / incremental, one sentence of justification.</li>
+<li>Name one coordination mechanism it needs with the rest of the program.</li>
+</ol>
+<p>Debrief the ambiguous ones — expect disagreement; grade the reasoning.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #10, due before Week 12.)</strong> "Water-Scrum-fall" is widely mocked but widely used. In ~200 words: for an integration-heavy, regulated project, what does the predictive front and back actually buy you, and what's the cost of pretending it's "pure Agile"? Reply to one classmate.</li>
+<li>In class: "SAFe is criticized as heavy and bureaucratic, yet large enterprises keep adopting it. What need is it meeting that lighter frameworks don't?"</li>
+<li>In class: "If cutting WIP is nearly free and roughly halves cycle time, why do teams resist doing it?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>continuous integration · automated testing · trunk-based development · pairing / mobbing · technical debt · "Scrum-but" · Kanban · visualize workflow · work-in-progress (WIP) limit · manage flow · explicit policies · classes of service · Little's Law · lead time · cycle time · throughput · cumulative flow diagram (CFD) · aging WIP · ScrumBan · LeSS · SAFe · Agile Release Train · Program Increment (PI) Planning · Nexus · Scrum@Scale · water-Scrum-fall · predictive envelope · Agile contracting (not-to-exceed, incentive fee, "money for nothing / change for free", capacity-based) · approach-selection factors</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Kanban is just a board with sticky notes."</em> The board without WIP limits and flow management is just visualization; the limits are what change behavior.</li>
+<li><em>"Little's Law needs precise math to be useful."</em> The qualitative version — less WIP, shorter cycle time — is the actionable insight.</li>
+<li><em>"Scaling frameworks make big Agile easy."</em> They trade prescription and overhead for coordination; each has real criticisms and adoption costs.</li>
+<li><em>"Hybrid means you failed to commit to Agile."</em> Hybrid is a deliberate, common, often-correct choice for integration and regulated work.</li>
+<li><em>"You pick one approach for the whole program."</em> Mature programs assign an approach per workstream and coordinate them on a shared heartbeat.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 12: stakeholders and communications — identifying and analyzing stakeholders (power–interest, salience), building an engagement plan and communications plan, status reporting, managing expectations and conflict, and leading virtual and cross-organizational teams. Lab 05 (Scrum Metrics &amp; Burndown) is due; Assignment 5 (Stakeholder &amp; Communications Plan) is assigned.</p><div class="prevnext"><a href="week-10.html"><span class="lbl">← Previous</span>Week 10</a><a class="next" href="week-12.html"><span class="lbl">Next →</span>Week 12</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

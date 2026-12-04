@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13 Lecture</title>
+<meta name="description" content="Lecture notes for Week 13 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 13</span></p><h1>Week 13 — Quality, Resources, and Procurement for IT Integration</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapters 8, 9, and 12
+<strong>Advances course objectives:</strong> 9 (plan quality, resources, procurement for integration), with support for 10</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Distinguish quality planning, quality assurance, and quality control, and apply core quality tools.</li>
+<li>Explain the cost of quality (prevention, appraisal, internal failure, external failure) and argue for prevention spend.</li>
+<li>Describe resource planning and team development, including the Tuckman stages and motivation theory at a working level.</li>
+<li>Run a make-or-buy analysis and select an appropriate contract type based on risk allocation.</li>
+<li>Describe the procurement process: SOW, solicitation, source selection, contract administration, and closure.</li>
+<li>Explain the specific practices that make data migration and cutover succeed in an integration project.</li>
+</ol>
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Quality: conformance to requirements <em>and</em> fitness for use</h3>
+<ul>
+<li><strong>Quality</strong> = the degree to which the project's deliverables meet requirements. <strong>Grade</strong> = a category of feature set (a basic vs. premium POS terminal). Low quality is always a problem; low grade may be acceptable if intended.</li>
+<li><strong>Prevention over inspection</strong> (Deming, Crosby): build it right rather than test defects out. <strong>Quality is planned in, not inspected in.</strong></li>
+<li><strong>Continuous improvement</strong> — PDCA (plan-do-check-act); Kaizen; Six Sigma's DMAIC as the heavyweight version.</li>
+<li><strong>Customer satisfaction</strong> — conformance + fitness for use; a POS that meets spec but frustrates cashiers is a quality failure.</li>
+</ul>
+<h3>2. Plan quality management</h3>
+<ul>
+<li>Outputs: a <strong>quality management plan</strong> (standards, metrics, roles, processes), <strong>quality metrics</strong> (defect density, POS transaction success rate, data-reconciliation match rate, page-load P95, uptime), and <strong>quality checklists</strong>.</li>
+<li><strong>Cost of quality (COQ):</strong></li>
+<li><strong>Prevention</strong> — training, good design, code standards, environment parity.</li>
+<li><strong>Appraisal</strong> — testing, reviews, audits, inspections.</li>
+<li><strong>Internal failure</strong> — defects found before the customer (rework, re-test).</li>
+<li><strong>External failure</strong> — defects found by the customer (production incidents, emergency fixes, reputation, PCI exposure). By far the most expensive; grows with how late it's caught.</li>
+<li>The argument to a CFO: every $1 of prevention typically saves several $ of failure cost. Under-testing to "save" schedule is borrowing at a very high rate.</li>
+</ul>
+<h3>3. Manage and control quality</h3>
+<ul>
+<li><strong>Manage quality (assurance)</strong> — are we using the right processes, and are they working? Audits, process analysis, design for X. An <em>executing</em> process.</li>
+<li><strong>Control quality</strong> — are the specific deliverables correct? Testing, inspection, measurement against metrics. A <em>monitoring &amp; controlling</em> process. Feeds <strong>validate scope</strong> (Week 4).</li>
+<li><strong>Seven basic quality tools</strong> — cause-and-effect (Ishikawa/fishbone), flowchart, check sheet, Pareto chart (80/20 — fix the vital few defect types first), histogram, control chart (in/out of control, rule of seven, assignable vs. common cause), scatter diagram.</li>
+<li><strong>Testing levels in an integration context</strong> — unit, integration, system, <strong>UAT</strong>, regression, performance/load, security/PCI, and <strong>data-migration validation</strong> (row counts, control totals, referential integrity, business-rule spot checks), plus <strong>cutover rehearsal</strong>.</li>
+</ul>
+<h3>4. Resource management — people and physical</h3>
+<ul>
+<li><strong>Plan resource management</strong> — roles and responsibilities (RACI), org chart, resource calendars, team charter, recognition plans. <strong>Resource histogram</strong> and leveling carry over from Week 6.</li>
+<li><strong>Estimate activity resources</strong> — quantity and type per activity; reconcile with availability.</li>
+<li><strong>Acquire resources</strong> — negotiate with functional managers (matrix reality); pre-assignment; virtual teams; sometimes procurement (contractors).</li>
+<li><strong>Develop team</strong> — training, team-building, co-location or virtual equivalents, recognition, ground rules. <strong>Tuckman:</strong> <em>forming → storming → norming → performing → adjourning.</em> Expect storming when three vendor teams plus internal staff first integrate; don't mistake it for failure.</li>
+<li><strong>Motivation, briefly and usably:</strong> Maslow (lower needs first — job security during a "system replacement" project is a real concern for store staff); Herzberg (hygiene factors prevent dissatisfaction, motivators drive engagement); McGregor X/Y (your assumptions shape your management); McClelland (achievement/affiliation/power needs differ by person); expectancy theory (effort→performance→reward→value must all hold). Overtime as a motivator fails fast.</li>
+<li><strong>Manage team</strong> — track performance, give feedback, resolve conflict (Week 12 modes), manage the issue log.</li>
+<li><strong>Leadership vs. management</strong> — management delivers the plan; leadership sets direction and aligns and motivates people. A PM needs both; the mix shifts by phase (more leadership at kickoff and crises, more management mid-execution).</li>
+</ul>
+<h3>5. Procurement — plan and make-or-buy</h3>
+<ul>
+<li><strong>Make-or-buy</strong> analysis: total cost of ownership (build vs. license/subscribe vs. outsource), core-competency fit, capacity, speed, risk transfer, long-term flexibility, and exit cost/lock-in. Summit buys the POS and e-commerce platforms (not core competencies), builds the warehouse integration (proprietary business logic), and contracts the store network rollout (capacity/speed).</li>
+<li><strong>Procurement management plan</strong>, <strong>procurement SOW</strong> (precise, complete, so bidders price the same thing), <strong>source selection criteria</strong> (weighted), <strong>bid documents</strong> — RFI (information), <strong>RFP</strong> (solution + price for a complex need), <strong>RFQ / IFB</strong> (price for a well-defined commodity).</li>
+</ul>
+<h3>6. Contract types and risk allocation (know cold)</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Buyer risk</th>
+<th>Seller risk</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firm Fixed Price (FFP)</strong></td>
+<td>Low</td>
+<td>High</td>
+<td>Scope is well defined and stable; commodity work</td>
+</tr>
+<tr>
+<td><strong>Fixed Price Incentive Fee (FPIF)</strong></td>
+<td>Low–med</td>
+<td>Med</td>
+<td>Fixed scope + want to incentivize cost/schedule/performance</td>
+</tr>
+<tr>
+<td><strong>Fixed Price w/ Economic Price Adjustment (FP-EPA)</strong></td>
+<td>Low–med</td>
+<td>Med</td>
+<td>Long multi-year deals; hedge inflation/FX</td>
+</tr>
+<tr>
+<td><strong>Cost Plus Fixed Fee (CPFF)</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>Scope uncertain; buyer wants flexibility; fee fixed regardless of cost</td>
+</tr>
+<tr>
+<td><strong>Cost Plus Incentive Fee (CPIF)</strong></td>
+<td>Med–high</td>
+<td>Low–med</td>
+<td>Uncertain scope + incentive to control cost (shared savings/overrun ratio)</td>
+</tr>
+<tr>
+<td><strong>Cost Plus Award Fee (CPAF)</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>Performance is subjective; buyer judges an award-fee pool</td>
+</tr>
+<tr>
+<td><strong>Time &amp; Materials (T&amp;M)</strong></td>
+<td>Med (grows if uncapped)</td>
+<td>Low</td>
+<td>Small or urgent work, staff augmentation; <strong>always negotiate a not-to-exceed cap</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Principle: <strong>the party best able to control an uncertainty should bear its risk.</strong> Forcing FFP onto genuinely uncertain scope just buys you padded bids, change orders, and adversarial behavior (a Week 9 secondary risk).</li>
+</ul>
+<h3>7. Conduct, control, and close procurements</h3>
+<ul>
+<li><strong>Conduct</strong> — bidder conferences, proposal evaluation against weighted criteria, negotiation, award.</li>
+<li><strong>Control</strong> — administer the contract: performance reviews, inspections, payment against milestones/acceptance, <strong>claims administration</strong> (disputed changes), keeping the paper trail. The PM must manage the vendor as actively as the internal team.</li>
+<li><strong>Close</strong> — verify all work accepted, settle open claims, formal written closure, capture lessons, archive. Contract closure can outlast the technical work.</li>
+</ul>
+<h3>8. Data migration and cutover — the part that sinks integration projects</h3>
+<ul>
+<li><strong>Data migration practices:</strong></li>
+<li><strong>Profile early</strong> — measure the real quality of source data before you commit dates (nulls, duplicates, orphan keys, encoding). (This is the Week 9 decision-tree example.)</li>
+<li><strong>Map and transform</strong> — documented field-by-field mapping and business rules; keep an exception log.</li>
+<li><strong>Iterate mock migrations</strong> — run the full migration into a test target repeatedly; each run should reduce exceptions and shrink the runtime.</li>
+<li><strong>Reconcile</strong> — row counts, financial control totals, referential integrity, sampled business-rule checks; get <strong>business sign-off</strong> on the reconciliation, not just IT's.</li>
+<li><strong>Plan the freeze</strong> — a change/entry freeze window on the legacy system; define what "catch-up" data entry looks like.</li>
+<li><strong>Cutover practices:</strong></li>
+<li><strong>Cutover runbook</strong> — every step, owner, start/finish time, dependency, go/no-go checkpoints; rehearsed at least once end to end.</li>
+<li><strong>Go/No-Go criteria</strong> — objective, agreed in advance, with named decision-makers.</li>
+<li><strong>Rollback plan</strong> — tested, with a point of no return clearly marked and a decision deadline before it.</li>
+<li><strong>Hypercare</strong> — elevated support for a defined period post-go-live (command center, faster SLAs, daily defect triage, exit criteria to return to normal ops).</li>
+<li><strong>Big-bang vs. phased vs. parallel-run</strong> cutover — trade-offs in risk, cost, and duration; Summit does a <strong>pilot (8 stores) then phased waves</strong>, with the warehouse feeds cut incrementally.</li>
+</ul>
+<h2>Worked example (do on the board)</h2>
+<p><strong>Make-or-buy + contract choice for Summit's store network rollout.</strong></p>
+<p>Scope: survey, upgrade, and certify network readiness at 120 stores in 10 months. Internal network team = 4 people (already fully committed to core infrastructure).</p>
+<p>Make-or-buy:</p>
+<ul>
+<li><strong>Make:</strong> would need ~10 additional field techs Summit doesn't have and won't need after; hiring/ramp ≈ 3 months → misses the window. Reject.</li>
+<li><strong>Buy:</strong> national field-services vendors can field 20+ techs immediately. Choose <strong>buy</strong> on <em>capacity + speed</em>; network <em>design standards</em> stay in-house (core competency, and needed for support).</li>
+</ul>
+<p>Contract choice:</p>
+<ul>
+<li>The <strong>per-site work is well-defined and repeatable</strong> after the first 8 pilot sites establish the standard → <strong>Firm Fixed Price per site</strong> for the 112 rollout sites.</li>
+<li>The <strong>8 pilot sites carry design uncertainty</strong> (you're still finalizing the standard) → run those as <strong>T&amp;M with a not-to-exceed cap</strong>, then lock FFP.</li>
+<li>Add an <strong>FPIF-style schedule incentive</strong> on the rollout: bonus for finishing waves early, liquidated damages for late sites that push store go-lives.</li>
+<li>Risk allocation check: the vendor controls crew productivity and logistics (they bear that under FFP); Summit controls the design standard and site access (Summit bears delays from those, handled via change requests). Aligned.</li>
+</ul>
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Two parts, groups pick one:</p>
+<ul>
+<li><strong>A (procurement):</strong> given three Summit work packages (e.g., "translate the e-commerce UI into Spanish," "operate the go-live command center for 6 weeks," "supply and configure 600 POS terminals"), choose make-or-buy, a bid document type (RFI/RFP/RFQ), and a contract type, with risk-allocation justification.</li>
+<li><strong>B (cutover):</strong> given a one-paragraph cutover scenario with a defect discovered at hour 6 of a 12-hour window, decide go / no-go / rollback against a provided criteria sheet, and state what should have been in the runbook to make the call easier.</li>
+</ul>
+<p>Report out; class checks that the contract type matches the actual scope certainty.</p>
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(No graded Canvas post this week.)</strong></li>
+<li>In class: "Under schedule pressure, testing is the first thing cut. Using cost-of-quality language, what's the real interest rate on that loan?"</li>
+<li>In class: "A vendor proposes FFP for scope everyone admits is fuzzy. Why might that be worse for the buyer than cost-plus?"</li>
+<li>In class: "Who should sign off that migrated financial data is correct — IT, or the business? What goes wrong with each?"</li>
+</ul>
+<h2>Key terms</h2>
+<p>quality vs. grade · prevention over inspection · PDCA / Kaizen / DMAIC · quality management plan · quality metrics · cost of quality (prevention, appraisal, internal failure, external failure) · manage quality (assurance) vs. control quality · seven basic quality tools · Pareto · control chart / rule of seven / common vs. assignable cause · testing levels (unit, integration, system, UAT, regression, performance, security) · data-migration validation · plan/estimate/acquire/develop/manage resources · RACI · Tuckman (forming–storming–norming–performing–adjourning) · Maslow / Herzberg / McGregor X-Y / McClelland / expectancy theory · leadership vs. management · make-or-buy / total cost of ownership / lock-in · procurement SOW · RFI / RFP / RFQ / IFB · source selection criteria · FFP / FPIF / FP-EPA / CPFF / CPIF / CPAF / T&amp;M · not-to-exceed cap · risk allocation principle · conduct/control/close procurements · claims administration · data migration (profile, map, mock runs, reconcile, freeze) · cutover runbook · go/no-go criteria · rollback plan · point of no return · hypercare · big-bang / phased / parallel-run cutover</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Quality means gold-plating / the most features."</em> Quality is conformance to requirements + fitness for use; grade is the feature tier, and a lower grade can be a valid choice.</li>
+<li><em>"QA and QC are the same."</em> QA/manage quality is about the <em>processes</em>; QC/control quality is about the <em>deliverables</em>.</li>
+<li><em>"Fixed price always protects the buyer."</em> On uncertain scope it produces padded bids, change orders, and adversarial behavior — cost-plus or T&amp;M-with-cap may cost less overall.</li>
+<li><em>"Data migration is an IT task done at the end."</em> It's a workstream that starts with profiling in early planning and needs business sign-off on reconciliation.</li>
+<li><em>"A rollback plan you wrote is a rollback plan you have."</em> Untested rollback is a hope; rehearse it and mark the point of no return.</li>
+<li><em>"Storming means the team is broken."</em> It's an expected Tuckman stage, especially when multiple organizations first integrate.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 14: monitoring and controlling the whole project, managing change during execution, project and phase closure, contract closeout, lessons learned and retrospectives, the portfolio/PMO context, and professional/ethical responsibility — then course synthesis and final-exam review. Assignment 6 (Project Closeout &amp; Lessons-Learned Report) is assigned this week and due in finals week (after the Week 14 closure material); Lab 06 is due in Week 14.</p><div class="prevnext"><a href="week-12.html"><span class="lbl">← Previous</span>Week 12</a><a class="next" href="week-14.html"><span class="lbl">Next →</span>Week 14</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

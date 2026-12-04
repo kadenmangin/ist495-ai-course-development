@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 04 — Monte Carlo Risk Simulation</title>
+<meta name="description" content="Lab 04 — Monte Carlo Risk Simulation for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 04 — Monte Carlo Risk Simulation</span></p><h1>Lab 04 — Monte Carlo Risk Simulation</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 11 · <strong>Tied to:</strong> Weeks 9 &amp; 11</p>
+<h2>Background</h2>
+<p>A deterministic budget is a single guess. A Monte Carlo simulation samples every uncertain line item thousands of times and gives you a <strong>distribution</strong> — a P50, a P80 you can commit to, and a <strong>tornado / sensitivity</strong> ranking that tells you which inputs to spend risk-reduction effort on. You will build that engine with only the standard library.</p>
+<h2>Data model</h2>
+<pre><code class="language-python">line_items = [
+  {&quot;name&quot;: &quot;hardware&quot;, &quot;optimistic&quot;: 1_100_000, &quot;most_likely&quot;: 1_300_000, &quot;pessimistic&quot;: 1_800_000},
+  {&quot;name&quot;: &quot;software&quot;, &quot;optimistic&quot;:   900_000, &quot;most_likely&quot;: 1_150_000, &quot;pessimistic&quot;: 1_600_000},
+]
+</code></pre>
+<h2>What to implement</h2>
+<p>Edit <code>starter/montecarlo.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample_triangular(rng, o, m, p)</code></td>
+<td>one triangular draw (<code>rng.triangular(o, p, m)</code>)</td>
+</tr>
+<tr>
+<td><code>sample_pert(rng, o, m, p, lamb=4)</code></td>
+<td>one beta-PERT draw (formula in the docstring)</td>
+</tr>
+<tr>
+<td><code>percentile(sorted_values, q)</code></td>
+<td>interpolated percentile, <code>q</code> in 0–100</td>
+</tr>
+<tr>
+<td><code>simulate(items, iterations, seed, dist)</code></td>
+<td>run trials; return mean/stdev/min/max/p10/p50/p80/p90; <strong>seeded and reproducible</strong></td>
+</tr>
+<tr>
+<td><code>contingency(result, base, at="p80")</code></td>
+<td><code>result[at] - base</code></td>
+</tr>
+<tr>
+<td><code>sensitivity(items, ...)</code></td>
+<td>Pearson correlation of each input with the total, sorted by |r| desc</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reproducibility matters:</strong> <code>simulate(items, seed=7)</code> called twice must return identical dicts. Build one <code>random.Random(seed)</code> and draw from it.</p>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-04/tests -v
+</code></pre>
+<p>(Uses up to 40,000 iterations; takes ~0.3 s.)</p>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/montecarlo.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½–1 page): run the simulation on the four uncertain cost lines from your Assignment 4 (make up O/M/P if you didn't dollarize them), report P50 and P80, state the contingency P80 implies over the sum of most-likely values, and name the top sensitivity driver. Triangular vs. PERT — which did you use and why? AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>montecarlo.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/montecarlo.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Monte Carlo cost-risk simulation.
+
+A line item is a dict:
+    {"name": "POS hardware", "optimistic": 1.1e6, "most_likely": 1.3e6, "pessimistic": 1.8e6}
+Requires optimistic &lt;= most_likely &lt;= pessimistic.
+Standard library only: random, statistics, math.
+
+Implement every function. Run:  pytest labs/lab-04/tests -v
+"""
+from __future__ import annotations
+
+import math
+import random
+import statistics
+
+
+class SimError(ValueError):
+    """Raised for a malformed line item or an unknown distribution."""
+
+
+def sample_triangular(rng: random.Random, o: float, m: float, p: float) -&gt; float:
+    """One draw from a triangular(low=o, high=p, mode=m). If o == p, return o.
+    Hint: random.Random.triangular(low, high, mode).
+    """
+    raise NotImplementedError
+
+
+def sample_pert(rng: random.Random, o: float, m: float, p: float, lamb: float = 4.0) -&gt; float:
+    """One draw from a beta-PERT distribution:
+        span  = p - o
+        alpha = 1 + lamb * (m - o) / span
+        beta  = 1 + lamb * (p - m) / span
+        draw  = o + rng.betavariate(alpha, beta) * span
+    If o == p, return o.
+    """
+    raise NotImplementedError
+
+
+def percentile(sorted_values: list[float], q: float) -&gt; float:
+    """q in [0, 100]. Linear interpolation between the two closest ranks.
+    q &lt;= 0 -&gt; first value; q &gt;= 100 -&gt; last value. Raise SimError on empty input.
+    """
+    raise NotImplementedError
+
+
+def simulate(line_items: list[dict], iterations: int = 10_000,
+             seed: int = 42, dist: str = "triangular") -&gt; dict:
+    """Run `iterations` trials. Each trial sums one sample per line item.
+    Use random.Random(seed) so results are reproducible.
+    Return {"iterations", "mean", "stdev", "min", "max", "p10", "p50", "p80", "p90"}
+    (stdev is the population standard deviation).
+    Raise SimError on a bad item or an unknown `dist` ("triangular" or "pert").
+    """
+    raise NotImplementedError
+
+
+def contingency(sim_result: dict, base_estimate: float, at: str = "p80") -&gt; float:
+    """sim_result[at] - base_estimate. Raise SimError if `at` is not a key."""
+    raise NotImplementedError
+
+
+def sensitivity(line_items: list[dict], iterations: int = 10_000,
+                seed: int = 42, dist: str = "triangular") -&gt; list[dict]:
+    """For each line item, the Pearson correlation between its sampled values and
+    the trial totals. Return [{"name", "correlation"}, ...] sorted by absolute
+    correlation, descending. A constant (zero-variance) item has correlation 0.0.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 11).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>percentile</td>
+<td style="text-align: right;">1</td>
+<td>interpolation at 0/25/50/75/100</td>
+</tr>
+<tr>
+<td>reproducibility</td>
+<td style="text-align: right;">2</td>
+<td>same seed → identical result; different seed → different</td>
+</tr>
+<tr>
+<td>distribution shape</td>
+<td style="text-align: right;">2</td>
+<td>percentiles monotonic; mean ≈ analytic triangular mean</td>
+</tr>
+<tr>
+<td>degenerate input</td>
+<td style="text-align: right;">1</td>
+<td>all O=M=P → zero spread</td>
+</tr>
+<tr>
+<td>PERT vs triangular</td>
+<td style="text-align: right;">1</td>
+<td>PERT mean pulled toward the mode</td>
+</tr>
+<tr>
+<td>contingency</td>
+<td style="text-align: right;">1</td>
+<td><code>result[at] - base</code></td>
+</tr>
+<tr>
+<td>sensitivity</td>
+<td style="text-align: right;">1</td>
+<td>widest-range input ranked first; constant input r ≈ 0</td>
+</tr>
+<tr>
+<td>errors</td>
+<td style="text-align: right;">2</td>
+<td>bad O/M/P and unknown <code>dist</code> raise <code>SimError</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One trial-running routine shared by <code>simulate</code> and <code>sensitivity</code> (not two copies)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>A sampler lookup (dict or similar), not a chain of <code>if dist == ...</code> repeated</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>random.Random(seed)</code> used correctly; no use of the global <code>random</code> state</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reports P50, P80, and the P80-implied contingency for a real (Assignment 4) cost set</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Identifies the top sensitivity driver and what it implies for risk response</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Triangular-vs-PERT choice justified; AI-use note</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li>Using the module-level <code>random.*</code> functions → results not reproducible per-call → reproducibility tests fail; also −5 code quality.</li>
+<li><code>percentile</code> using <code>int(idx)</code> with no interpolation → the interpolation test fails.</li>
+<li><code>sensitivity</code> returning correlations but not sorting, or crashing on a zero-variance column → tests fail.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-04/tests -v</code> → 11/11.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>montecarlo.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/montecarlo.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 04 — Monte Carlo cost-risk simulation (reference solution).
+
+A line item is a dict:
+    {"name": "POS hardware", "optimistic": 1.1e6, "most_likely": 1.3e6, "pessimistic": 1.8e6}
+Requires optimistic &lt;= most_likely &lt;= pessimistic.
+Standard library only (random, statistics, math).
+"""
+from __future__ import annotations
+
+import math
+import random
+import statistics
+
+
+class SimError(ValueError):
+    """Raised for a malformed line item or an unknown distribution."""
+
+
+def _o_m_p(item: dict) -&gt; tuple[float, float, float]:
+    o = float(item["optimistic"])
+    m = float(item["most_likely"])
+    p = float(item["pessimistic"])
+    if not (o &lt;= m &lt;= p):
+        raise SimError(f"need optimistic &lt;= most_likely &lt;= pessimistic, got {(o, m, p)}")
+    return o, m, p
+
+
+def sample_triangular(rng: random.Random, o: float, m: float, p: float) -&gt; float:
+    if o == p:
+        return o
+    return rng.triangular(o, p, m)  # Python signature: triangular(low, high, mode)
+
+
+def sample_pert(rng: random.Random, o: float, m: float, p: float, lamb: float = 4.0) -&gt; float:
+    """Beta-PERT: weights the most-likely value more heavily than a triangular."""
+    if o == p:
+        return o
+    span = p - o
+    alpha = 1.0 + lamb * (m - o) / span
+    beta = 1.0 + lamb * (p - m) / span
+    return o + rng.betavariate(alpha, beta) * span
+
+
+_SAMPLERS = {"triangular": sample_triangular, "pert": sample_pert}
+
+
+def percentile(sorted_values: list[float], q: float) -&gt; float:
+    """q in [0, 100]; linear interpolation between closest ranks."""
+    if not sorted_values:
+        raise SimError("no values")
+    if q &lt;= 0:
+        return sorted_values[0]
+    if q &gt;= 100:
+        return sorted_values[-1]
+    idx = (len(sorted_values) - 1) * q / 100.0
+    lo = math.floor(idx)
+    hi = math.ceil(idx)
+    if lo == hi:
+        return sorted_values[lo]
+    frac = idx - lo
+    return sorted_values[lo] * (1 - frac) + sorted_values[hi] * frac
+
+
+def _run(line_items, iterations, seed, dist):
+    if dist not in _SAMPLERS:
+        raise SimError(f"unknown distribution {dist!r}; use 'triangular' or 'pert'")
+    omp = [_o_m_p(it) for it in line_items]
+    sampler = _SAMPLERS[dist]
+    rng = random.Random(seed)
+    per_item = [[] for _ in line_items]
+    totals = []
+    for _ in range(iterations):
+        total = 0.0
+        for i, (o, m, p) in enumerate(omp):
+            v = sampler(rng, o, m, p)
+            per_item[i].append(v)
+            total += v
+        totals.append(total)
+    return totals, per_item
+
+
+def simulate(line_items: list[dict], iterations: int = 10_000,
+             seed: int = 42, dist: str = "triangular") -&gt; dict:
+    totals, _ = _run(line_items, iterations, seed, dist)
+    ordered = sorted(totals)
+    return {
+        "iterations": iterations,
+        "mean": statistics.fmean(ordered),
+        "stdev": statistics.pstdev(ordered),
+        "min": ordered[0],
+        "max": ordered[-1],
+        "p10": percentile(ordered, 10),
+        "p50": percentile(ordered, 50),
+        "p80": percentile(ordered, 80),
+        "p90": percentile(ordered, 90),
+    }
+
+
+def contingency(sim_result: dict, base_estimate: float, at: str = "p80") -&gt; float:
+    """How much reserve the chosen confidence level implies over a point estimate."""
+    if at not in sim_result:
+        raise SimError(f"{at!r} not in simulation result")
+    return sim_result[at] - base_estimate
+
+
+def _pearson(xs: list[float], ys: list[float]) -&gt; float:
+    n = len(xs)
+    mx = statistics.fmean(xs)
+    my = statistics.fmean(ys)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    if sxx == 0 or syy == 0:
+        return 0.0
+    return sxy / math.sqrt(sxx * syy)
+
+
+def sensitivity(line_items: list[dict], iterations: int = 10_000,
+                seed: int = 42, dist: str = "triangular") -&gt; list[dict]:
+    """Tornado ranking: correlation of each input's sampled value with the total,
+    sorted by absolute correlation, descending.
+    """
+    totals, per_item = _run(line_items, iterations, seed, dist)
+    rows = []
+    for i, item in enumerate(line_items):
+        rows.append({
+            "name": item.get("name", f"item{i}"),
+            "correlation": _pearson(per_item[i], totals),
+        })
+    rows.sort(key=lambda r: abs(r["correlation"]), reverse=True)
+    return rows
+</code></pre></div></div></details><div class="prevnext"><a href="lab-03.html"><span class="lbl">← Previous</span>Lab 03</a><a class="next" href="lab-05.html"><span class="lbl">Next →</span>Lab 05</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

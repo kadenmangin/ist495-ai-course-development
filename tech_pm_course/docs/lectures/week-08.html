@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 Lecture</title>
+<meta name="description" content="Lecture notes for Week 8 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 8</span></p><h1>Week 8 — Midterm; Risk Management I: Planning, Identification, Qualitative Analysis</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 11, §11.1–11.4
+<strong>Advances course objectives:</strong> 6 (identify, analyze, respond to risk)
+<strong>Structure:</strong> Meeting 1 = midterm exam (Weeks 1–7). Meeting 2 = risk lecture below.</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Define project risk and distinguish threats from opportunities; distinguish risk from an issue and from uncertainty.</li>
+<li>Explain risk appetite, tolerance, and threshold, and how stakeholder risk attitude shapes the plan.</li>
+<li>Produce a risk management plan (roles, categories/RBS, definitions of probability and impact, cadence).</li>
+<li>Apply at least four risk-identification techniques and write well-formed risk statements (cause → risk → effect).</li>
+<li>Perform qualitative risk analysis with a probability–impact matrix and produce a ranked risk register.</li>
+<li>Explain data quality assessment and why qualitative analysis precedes quantitative.</li>
+</ol>
+<hr />
+<h2>Part A — Midterm (Meeting 1)</h2>
+<ul>
+<li>Covers Weeks 1–7. Closed book, one double-sided page of notes, standalone calculator.</li>
+<li>Format: ~40% multiple choice / short answer (concepts from Wks 1–4, plus risk-free definitions), ~35% quantitative (CPM forward/backward pass, float, critical path; least-cost crashing reasoning; EVM computation and interpretation), ~25% short scenario/essay (charter quality, change control, life-cycle choice, EVM narrative).</li>
+<li>Bring: pencil, calculator. No phones/laptops/smartwatches.</li>
+<li>The exam file and its solutions are in <code>exams/</code>.</li>
+</ul>
+<hr />
+<h2>Part B — Risk Management I (Meeting 2)</h2>
+<h3>1. What risk is</h3>
+<ul>
+<li><strong>Project risk</strong> — an uncertain event or condition that, if it occurs, has a positive or negative effect on one or more objectives (scope, schedule, cost, quality).</li>
+<li><strong>Threat</strong> (negative) vs. <strong>opportunity</strong> (positive). Yes, you manage opportunities too — "the acquirer offers an expedited certification lane" is a risk you'd want to <em>exploit</em>.</li>
+<li><strong>Risk vs. issue:</strong> a risk hasn't happened yet (probability &lt; 100%); an issue is happening now. Risks graduate to issues when they occur (or to nothing when the window passes).</li>
+<li><strong>Individual risks</strong> (specific events) vs. <strong>overall project risk</strong> (the aggregate uncertainty of the whole endeavor).</li>
+<li><strong>Known risks</strong> (identified, can be planned) vs. <strong>unknown risks</strong> (can't be identified in advance — covered by management reserve and resilience, not a line item).</li>
+</ul>
+<h3>2. Risk attitude — the human layer</h3>
+<ul>
+<li><strong>Risk appetite</strong> — how much uncertainty an org will take on in pursuit of reward (high-level, strategic).</li>
+<li><strong>Risk tolerance</strong> — the measurable amount/variation around objectives it will accept.</li>
+<li><strong>Risk threshold</strong> — the level of exposure above which action is required, below which it's accepted. This is what you actually operationalize.</li>
+<li>Utility theory in one line: the same $100K loss "hurts" differently depending on who's bearing it and how close they are to a limit. A CFO near a covenant is risk-averse about cost; a VP chasing a market window is risk-seeking about schedule. Know your stakeholders' attitudes before you present risks.</li>
+</ul>
+<h3>3. Plan risk management — the rules of the game</h3>
+<p>Contents of a risk management plan:</p>
+<ul>
+<li><strong>Methodology</strong> — approaches, tools, data sources.</li>
+<li><strong>Roles and responsibilities</strong> — who owns the process, who owns each risk (every risk needs a single named owner).</li>
+<li><strong>Budget and timing</strong> — cost of risk activities; how often you re-assess (e.g., weekly register review, full re-analysis at each phase gate).</li>
+<li><strong>Risk categories</strong> — a <strong>risk breakdown structure (RBS)</strong>: e.g., Technical (integration, data quality, performance), External (vendor, regulatory, market), Organizational (funding, priorities, resources), Project Management (estimating, planning, communication).</li>
+<li><strong>Definitions of probability and impact</strong> — a calibrated scale so "high" means the same thing to everyone (see §5).</li>
+<li><strong>Probability–impact matrix</strong> definition and the thresholds for red/amber/green.</li>
+<li><strong>Stakeholder risk appetite</strong> captured explicitly.</li>
+</ul>
+<h3>4. Identify risks — techniques</h3>
+<ul>
+<li><strong>Brainstorming / workshops</strong> — broad, fast; structure it with the RBS so you don't just list technical risks.</li>
+<li><strong>Checklists</strong> — from past projects and industry lists (e.g., common data-migration risks). Fast, but bounded by the list.</li>
+<li><strong>Interviews / expert judgment</strong> — get the network engineer's private worries.</li>
+<li><strong>Assumptions and constraints analysis</strong> — every assumption in the charter/plan is a candidate risk if it's wrong ("assume store bandwidth is sufficient" → risk: "insufficient bandwidth at rural stores").</li>
+<li><strong>SWOT</strong> — strengths/weaknesses (internal) → opportunities/threats.</li>
+<li><strong>Root-cause analysis, cause-and-effect (Ishikawa) diagrams</strong> — work backward from a feared outcome.</li>
+<li><strong>Document analysis, prompt lists (PESTLE, TECOP), Delphi</strong> — additional structured prompts.</li>
+<li>Output: the <strong>risk register</strong> — start it now, grow it forever.</li>
+</ul>
+<h3>5. Writing a good risk statement</h3>
+<ul>
+<li>Weak: "Data migration might fail."</li>
+<li>Strong (cause → risk → effect): <em>"</em><em>Because</em><em> the legacy inventory database has no enforced SKU uniqueness (cause), </em><em>there is a risk that</em><em> duplicate SKUs corrupt the warehouse load (event), </em><em>which would</em><em> delay reconciliation reporting and require a re-load (effect on schedule and cost)."</em></li>
+<li>Each register entry: ID, category (RBS), risk statement, probability, impact(s) by objective, score, proximity (when), owner, current status, trigger conditions, planned response (added in Week 9), residual/secondary risk.</li>
+</ul>
+<h3>6. Qualitative risk analysis — the probability–impact matrix</h3>
+<ul>
+<li><strong>Purpose:</strong> rank risks quickly to decide which get quantitative analysis and near-term response. Cheap, fast, subjective-but-calibrated.</li>
+<li><strong>Calibrated scales (example):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Probability</th>
+<th>Cost impact</th>
+<th>Schedule impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very low (0.1)</td>
+<td>&lt;10%</td>
+<td>&lt;$25K</td>
+<td>&lt;1 week</td>
+</tr>
+<tr>
+<td>Low (0.3)</td>
+<td>10–30%</td>
+<td>$25–100K</td>
+<td>1–2 weeks</td>
+</tr>
+<tr>
+<td>Moderate (0.5)</td>
+<td>30–50%</td>
+<td>$100–300K</td>
+<td>2–4 weeks</td>
+</tr>
+<tr>
+<td>High (0.7)</td>
+<td>50–70%</td>
+<td>$300K–$1M</td>
+<td>1–2 months</td>
+</tr>
+<tr>
+<td>Very high (0.9)</td>
+<td>&gt;70%</td>
+<td>&gt;$1M</td>
+<td>&gt;2 months</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Score</strong> = probability × impact (using the numeric level values), computed per objective; take the max or a weighted blend across objectives.</li>
+<li><strong>P–I matrix:</strong> plot each risk; define zones — e.g., score ≥ 0.35 red (needs response + quantitative analysis), 0.10–0.35 amber (response planned, watch), &lt; 0.10 green (watchlist).</li>
+<li><strong>Data quality assessment</strong> — how reliable is the data behind each rating? Rank low-confidence-but-high-score risks for better data before acting.</li>
+<li><strong>Risk categorization</strong> — group by RBS branch or by affected WBS area to see concentrations ("most of our red risk is in data integration").</li>
+<li><strong>Risk urgency / proximity</strong> — a moderate risk that could trigger next week outranks a high risk a year out for <em>attention</em>.</li>
+<li>Output: a <strong>prioritized risk register</strong>, a <strong>watchlist</strong> of low risks, and a short <strong>risk report</strong> on overall project risk.</li>
+</ul>
+<h3>7. Why qualitative first</h3>
+<ul>
+<li>Quantitative analysis (EMV, Monte Carlo — Week 9) is expensive and needs decent numbers. Qualitative triage tells you <em>which</em> 8–12 risks are worth that effort. Running Monte Carlo on 200 unranked risks is waste.</li>
+</ul>
+<h3>8. Common failure modes</h3>
+<ul>
+<li>Register written once at kickoff, never revisited (it's a living document).</li>
+<li>All risks "medium" (uncalibrated scale, no courage).</li>
+<li>No named owner (so nobody watches the trigger).</li>
+<li>Only threats, no opportunities.</li>
+<li>Confusing risks with issues, or listing causes as risks.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p>Three Summit risks, rate and rank them with the scales above (cost + schedule; take the higher score):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk statement (cause → event → effect)</th>
+<th>P</th>
+<th>Cost impact</th>
+<th>Sched impact</th>
+<th>Score</th>
+<th>Zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Because rural-store bandwidth is unverified, cloud POS may exceed latency limits, forcing on-site network upgrades → +$400K, +3 wks</td>
+<td>0.7</td>
+<td>0.7 ($300K–1M)</td>
+<td>0.5 (2–4 wks)</td>
+<td>max(0.49, 0.35) = <strong>0.49</strong></td>
+<td>Red</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Because the legacy DB lacks SKU uniqueness, duplicate SKUs may corrupt the warehouse load → re-load, +$60K, +2 wks</td>
+<td>0.5</td>
+<td>0.3 ($25–100K)</td>
+<td>0.3 (1–2 wks)</td>
+<td>max(0.15, 0.15) = <strong>0.15</strong></td>
+<td>Amber</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Because the acquirer offers an expedited certification lane (opportunity), certification could finish 2 weeks early → schedule relief</td>
+<td>0.4</td>
+<td>—</td>
+<td>0.5 (2–4 wks, positive)</td>
+<td><strong>0.20</strong> (opportunity)</td>
+<td>Amber (exploit)</td>
+</tr>
+</tbody>
+</table>
+<p>Discussion points:</p>
+<ul>
+<li>R1 goes to quantitative analysis next week (big, likely, red).</li>
+<li>R2 gets a response plan and a data-quality action ("profile the legacy DB this sprint to firm up probability").</li>
+<li>R3 is an <em>opportunity</em> — same matrix, different response family (exploit/enhance). Students often forget to log these.</li>
+<li>Proximity check: if R1's trigger (bandwidth test results) lands in three weeks, it's also the most <em>urgent</em>.</li>
+</ul>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Groups take one RBS branch (Technical / External / Organizational / Project-Management) and, in 10 minutes, identify <strong>five</strong> Summit risks in that branch using assumptions analysis + a checklist (provided). Write each as cause → event → effect, rate P and impact with the class scales, and mark the zone. Each group reports its top-scored risk; class watches for mislabeled causes/issues.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(No graded Canvas post this week — midterm week.)</strong></li>
+<li>In class: "Your sponsor is schedule-seeking and cost-averse. You have one big schedule risk and one big cost risk of equal score. How does the sponsor's attitude change how you present them?"</li>
+<li>In class: "Is 'a key developer might quit' a risk, an issue, or an assumption? What would make it each of those?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>project risk · threat vs. opportunity · risk vs. issue vs. assumption · individual vs. overall project risk · known vs. unknown risk · risk appetite / tolerance / threshold · risk attitude · utility theory · risk management plan · risk breakdown structure (RBS) · risk register · risk identification (brainstorming, checklist, interview, assumptions analysis, SWOT, root-cause, prompt list, Delphi) · cause–risk–effect statement · qualitative risk analysis · probability–impact matrix · risk score · data quality assessment · risk categorization · risk urgency / proximity · watchlist · risk report</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Risk management is about avoiding bad things."</em> It's about managing uncertainty in both directions — opportunities count.</li>
+<li><em>"A risk and an issue are the same."</em> A risk is future and uncertain; an issue is present and real. Track them in different logs.</li>
+<li><em>"The register is a kickoff deliverable."</em> It's a living artifact reviewed every status cycle and re-analyzed at gates.</li>
+<li><em>"Score everything, then act on the top scores."</em> Weight <em>urgency/proximity</em> too — a soon-triggering medium can outrank a distant high for attention.</li>
+<li><em>"Qualitative analysis is just guessing."</em> With calibrated, pre-agreed scales it's fast structured triage — and it's what makes quantitative analysis affordable.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 9: quantitative risk analysis — expected monetary value, decision trees, three-point cost/schedule models, and Monte Carlo simulation — then response strategies for threats and opportunities, reserves, and risk monitoring. Lab 03 (Earned Value Management Tracker) is assigned this week; Lab 04 (Monte Carlo Risk Simulation) follows in Week 11.</p><div class="prevnext"><a href="week-07.html"><span class="lbl">← Previous</span>Week 7</a><a class="next" href="week-09.html"><span class="lbl">Next →</span>Week 9</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 Lecture</title>
+<meta name="description" content="Lecture notes for Week 4 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 4</span></p><h1>Week 4 — Scope Management: Requirements, Scope Statement, and the WBS</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 5
+<strong>Advances course objectives:</strong> 3 (define and control scope)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Distinguish product scope from project scope, and requirements from scope.</li>
+<li>Describe methods for eliciting and documenting requirements and evaluate requirement quality.</li>
+<li>Write a project scope statement, including explicit exclusions and acceptance criteria.</li>
+<li>Decompose scope into a work breakdown structure (WBS) that satisfies the 100% rule and the appropriate level of decomposition.</li>
+<li>Write WBS-dictionary entries for work packages.</li>
+<li>Define scope creep and gold plating and explain how "validate scope" and "control scope" prevent them.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Why scope is the root knowledge area</h3>
+<ul>
+<li>Schedule estimates <em>the work</em>. Budget prices <em>the work</em>. Risk analyzes <em>the work</em>. Quality verifies <em>the work</em>. If "the work" (scope) is wrong, every downstream plan is wrong.</li>
+<li>The single most cited cause of IT project failure is unclear or changing requirements. This is the week that addresses it.</li>
+</ul>
+<h3>2. Two scopes and one distinction</h3>
+<ul>
+<li><strong>Product scope</strong> — the features and functions of the thing you're building ("the POS supports split tender, returns without receipt, and offline mode").</li>
+<li><strong>Project scope</strong> — the work required to deliver that product ("procure hardware, configure software, integrate payment, migrate data, pilot, train, roll out to 120 stores, hand off to operations").</li>
+<li><strong>Requirement</strong> — a documented capability or condition the solution must meet. Requirements <em>feed</em> product scope; product scope <em>drives</em> project scope.</li>
+<li>Completion is judged differently: product scope against <strong>requirements</strong>; project scope against the <strong>project management plan</strong>.</li>
+</ul>
+<h3>3. Plan scope management (briefly)</h3>
+<ul>
+<li>Up front you decide <em>how</em> scope will be defined, validated, and controlled — the rules of the game — and record it in the scope management plan and requirements management plan. Small teams do this lightly; regulated programs do it heavily.</li>
+</ul>
+<h3>4. Collecting requirements — methods</h3>
+<ul>
+<li><strong>Interviews</strong> — depth, one stakeholder at a time; watch for the loudest-voice bias.</li>
+<li><strong>Workshops / JAD sessions</strong> — cross-functional, resolve conflicts live, fast.</li>
+<li><strong>Observation ("job shadowing")</strong> — catches what people <em>do</em> vs. what they <em>say</em>; essential for a POS (watch a real closing shift).</li>
+<li><strong>Prototypes / wireframes</strong> — feedback on something concrete; great for the e-commerce UI.</li>
+<li><strong>Surveys / questionnaires</strong> — breadth, many store managers at once.</li>
+<li><strong>Document analysis</strong> — existing procedures, the old system's config, regulatory texts (PCI-DSS, sales-tax rules).</li>
+<li><strong>Facilitated brainstorming, affinity grouping, nominal group technique</strong> — generate and prioritize.</li>
+<li>Prioritization: <strong>MoSCoW</strong> (Must / Should / Could / Won't-this-time), or numeric weighting. Every requirement needs a priority or the schedule can't be cut later.</li>
+</ul>
+<h3>5. What a good requirement looks like</h3>
+<ul>
+<li><strong>Clear</strong> — one interpretation.</li>
+<li><strong>Testable / verifiable</strong> — you can design a test that passes or fails. "Fast checkout" is not testable; "≤ 45s median transaction time on reference hardware" is.</li>
+<li><strong>Feasible</strong> — buildable within constraints.</li>
+<li><strong>Necessary</strong> — traces to a business objective; no orphan features.</li>
+<li><strong>Consistent</strong> — doesn't contradict another requirement.</li>
+<li><strong>Uniquely identified and traceable</strong> — an ID that follows it into design, build, and test (a <strong>requirements traceability matrix</strong>).</li>
+<li>Exercise the class: rewrite three bad requirements into testable ones.</li>
+</ul>
+<h3>6. The project scope statement</h3>
+<ul>
+<li>Elaborates the charter's high-level scope into detail the team can plan against. Typical contents:</li>
+<li><strong>Product scope description</strong> — what the solution does, in enough detail to design.</li>
+<li><strong>Deliverables</strong> — the tangible outputs (configured POS build, integration services, migrated data set, trained staff, run-book).</li>
+<li><strong>Acceptance criteria</strong> — how each deliverable will be judged done and acceptable.</li>
+<li><strong>Exclusions</strong> — <em>what is explicitly NOT in scope.</em> This paragraph prevents more disputes than any other. ("Self-checkout kiosks, loyalty-program redesign, and warehouse robotics are out of scope for this project.")</li>
+<li><strong>Constraints and assumptions</strong> — carried and refined from the charter.</li>
+<li>Teaching emphasis: <strong>exclusions and acceptance criteria are graded heavily in Assignment 2</strong> because students routinely skip them.</li>
+</ul>
+<h3>7. The work breakdown structure (WBS)</h3>
+<ul>
+<li>Definition: a <strong>deliverable-oriented hierarchical decomposition</strong> of the total scope of work. Each descending level is more detail. The lowest level is a <strong>work package</strong>.</li>
+<li><strong>It is not</strong> a task list, an org chart, or a schedule. It contains <strong>100% of the work and only that work</strong> — the <strong>100% rule</strong>, applied at every level (a parent = the sum of its children).</li>
+<li>Decompose by: <strong>deliverable/product</strong> (POS, E-commerce, Data Warehouse, Rollout, PM), or by <strong>phase</strong> (Initiate, Design, Build, Pilot, Roll out, Close), or a mix. Pick one logic per branch.</li>
+<li><strong>How far to decompose</strong> — the "8/80 rule" of thumb: a work package is between ~8 and ~80 labor hours, can be estimated and assigned to one owner, and can be tracked to done. Stop when further breakdown doesn't improve estimating or control.</li>
+<li>Number every element (1, 1.1, 1.1.1 …) — the <strong>code of accounts</strong> — so cost and schedule can roll up to it.</li>
+</ul>
+<h3>8. WBS dictionary</h3>
+<ul>
+<li>One entry per work package: ID, name, description of work, responsible owner, deliverable(s), acceptance criteria, resources, effort/cost estimate, predecessor work, assumptions.</li>
+<li>The WBS shows <em>what</em>; the dictionary removes ambiguity about <em>exactly what that box means</em>. Two people reading "1.3.2 Payment integration" should picture the same work after reading its dictionary entry.</li>
+</ul>
+<h3>9. Scope baseline</h3>
+<ul>
+<li><strong>Scope baseline = approved scope statement + WBS + WBS dictionary.</strong> This is what you measure against and what change control protects. "Is this in scope?" is answered by the baseline, not by memory or by whoever is loudest.</li>
+</ul>
+<h3>10. Scope creep and gold plating</h3>
+<ul>
+<li><strong>Scope creep</strong> — uncontrolled expansion: requirements added without a change request, without impact analysis, without moving the schedule/budget. Usually well-intentioned, always corrosive.</li>
+<li><strong>Gold plating</strong> — the team adds features nobody asked for ("it would be cool if the receipt had a QR code survey"). Consumes budget, adds risk and test surface, isn't credited as value.</li>
+<li>Both are controlled by: a clear baseline, a change process everyone knows, and the discipline to route additions through it.</li>
+</ul>
+<h3>11. Validate scope vs. control scope</h3>
+<ul>
+<li><strong>Validate scope</strong> — a <em>monitoring &amp; controlling</em> process where the customer/sponsor <strong>formally accepts</strong> completed deliverables (a signed acceptance, a demo sign-off). It's about <em>acceptance</em>, and it's done with the stakeholder.</li>
+<li><strong>Control scope</strong> — monitoring scope status and managing changes to the scope baseline (via integrated change control). It's about <em>preventing unauthorized change</em> and handling authorized change cleanly.</li>
+<li>Contrast with <strong>quality control</strong>, which checks <em>correctness</em> of deliverables (internal); validate scope checks <em>acceptability</em> (with the customer). QC usually precedes validate scope.</li>
+</ul>
+<h3>12. Lab 01 and Assignment 2 preview</h3>
+<ul>
+<li><strong>Lab 01 (WBS Builder &amp; Validator):</strong> you'll write Python that ingests a WBS as structured data and checks it — unique IDs, parent/child integrity, the 100% rule on effort roll-ups, decomposition depth, and orphan detection — then emits a WBS dictionary skeleton. Starter code and tests provided.</li>
+<li><strong>Assignment 2 (Scope Statement &amp; WBS for Summit):</strong> a full scope statement (with exclusions + acceptance criteria) and a WBS to at least three levels on the deliverable branches, plus dictionary entries for five work packages. Rubric in the assignment file.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>Build the top two WBS levels for Summit, deliverable-oriented, and check the 100% rule.</strong></p>
+<pre><code>1  Summit Store Systems Modernization
+├─ 1.1  Project Management
+│   ├─ 1.1.1 Planning &amp; baselines
+│   ├─ 1.1.2 Monitoring &amp; control
+│   └─ 1.1.3 Closeout
+├─ 1.2  POS System
+│   ├─ 1.2.1 Requirements &amp; design
+│   ├─ 1.2.2 Software configuration
+│   ├─ 1.2.3 Payment integration
+│   ├─ 1.2.4 Hardware procurement &amp; staging
+│   └─ 1.2.5 POS test &amp; UAT
+├─ 1.3  E-Commerce Platform
+│   ├─ 1.3.1 Platform setup &amp; environments
+│   ├─ 1.3.2 Catalog &amp; merchandising
+│   ├─ 1.3.3 Cart &amp; checkout
+│   ├─ 1.3.4 Payment &amp; tax services
+│   └─ 1.3.5 E-commerce test &amp; UAT
+├─ 1.4  Central Data Warehouse
+│   ├─ 1.4.1 Warehouse build
+│   ├─ 1.4.2 POS data feed
+│   ├─ 1.4.3 E-commerce data feed
+│   ├─ 1.4.4 Inventory/warehouse feed
+│   └─ 1.4.5 Reconciliation &amp; reporting
+├─ 1.5  Store Rollout
+│   ├─ 1.5.1 Pilot (8 stores)
+│   ├─ 1.5.2 Rollout waves (112 stores)
+│   ├─ 1.5.3 Network readiness
+│   └─ 1.5.4 Hypercare &amp; stabilization
+└─ 1.6  Training &amp; Change Management
+    ├─ 1.6.1 Curriculum development
+    ├─ 1.6.2 Train-the-trainer
+    └─ 1.6.3 Store associate training delivery
+</code></pre>
+<p>Checks to do live:</p>
+<ul>
+<li><strong>100% rule at level 1:</strong> does 1.1–1.6 together cover <em>all</em> the work in the charter, and <em>only</em> that work? (Is data migration inside 1.2/1.3/1.4, or missing? Add it explicitly if missing — this is how you catch scope gaps.)</li>
+<li><strong>Consistent decomposition logic:</strong> every level-2 branch is a deliverable, not a phase — good. Don't mix "1.7 Testing Phase" in as a sibling; testing lives inside each deliverable.</li>
+<li><strong>Exclusions cross-check:</strong> self-checkout, loyalty redesign — confirm they appear nowhere.</li>
+</ul>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Each group takes one level-2 branch above and decomposes <strong>1.x.y</strong> work packages down one more level, then writes a full WBS-dictionary entry for <strong>one</strong> work package (ID, work description, owner role, deliverable, acceptance criteria, rough effort). Swap entries with another group and critique: could you plan and verify that work package from the entry alone, or is it still ambiguous?</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #4, due before Week 5.)</strong> Think of a project (school, work, personal) where scope grew without anyone deciding to grow it. In ~200 words: at what specific moment should someone have written a change request, and what would have made that easier to do? Reply to one classmate.</li>
+<li>In class: "Is a WBS organized by deliverable or by phase 'more correct'? When would you choose each?"</li>
+<li>In class: "Acceptance criteria are negotiated with the customer <em>before</em> the work. What's the risk of writing them after?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>product scope vs. project scope · requirement · requirements elicitation (interview, workshop/JAD, observation, prototype, survey, document analysis) · MoSCoW · testable/verifiable requirement · requirements traceability matrix · project scope statement · deliverable · acceptance criteria · scope exclusions · work breakdown structure (WBS) · deliverable-oriented decomposition · work package · 100% rule · 8/80 rule · code of accounts · WBS dictionary · scope baseline · scope creep · gold plating · validate scope · control scope · quality control vs. validate scope</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"The WBS is a to-do list / task list."</em> No — it's a deliverable-oriented decomposition of scope; verbs-and-tasks come later in schedule planning.</li>
+<li><em>"Leaving exclusions out is fine if the scope statement is detailed."</em> No — undocumented exclusions are where disputes start; name them explicitly.</li>
+<li><em>"Validate scope and control quality are the same check."</em> No — QC verifies correctness internally; validate scope obtains the customer's formal acceptance.</li>
+<li><em>"Any requirement the sponsor wants is automatically necessary."</em> Necessity means it traces to a business objective; challenge orphans.</li>
+<li><em>"Decompose everything as far as possible."</em> Stop when more detail no longer improves estimating or control; over-decomposition creates tracking overhead.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 5 turns the WBS work packages into a schedule: defining activities, sequencing them into a network, estimating durations, and running the critical path method to find the project's shortest possible duration and its float. Assignment 2 (Scope &amp; WBS) is due at the start of Week 5.</p><div class="prevnext"><a href="week-03.html"><span class="lbl">← Previous</span>Week 3</a><a class="next" href="week-05.html"><span class="lbl">Next →</span>Week 5</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

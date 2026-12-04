@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 3</title>
+<meta name="description" content="Assignment 3 for ETI 3XX Technology Project Management, with rubric and solution key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Assignment 3</span></p><h1>Assignment 3 — Schedule Development, Compression, and EVM Status</h1><p class="chip accent" style="display:inline-block;margin-bottom:1rem"><a href="case-summit-outdoors.html" style="text-decoration:none;color:inherit">📁 Summit Outdoors case packet</a></p><p><strong>ETI 3XX: Technology Project Management</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Points</strong></td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>~4.17% of course grade</td>
+</tr>
+<tr>
+<td><strong>Assigned</strong></td>
+<td>Week 5 (do Parts A–B after the Week 5–6 schedule lectures; Part C after the Week 7 EVM lecture)</td>
+</tr>
+<tr>
+<td><strong>Due</strong></td>
+<td>End of Week 7, Meeting 2 (submit on Canvas)</td>
+</tr>
+<tr>
+<td><strong>Estimated effort</strong></td>
+<td>6–9 hours</td>
+</tr>
+<tr>
+<td><strong>Objectives assessed</strong></td>
+<td>CO‑4 (schedule), CO‑5 (EVM — light)</td>
+</tr>
+<tr>
+<td><strong>Reading</strong></td>
+<td>Schwalbe 9e Ch. 6, Ch. 7 §7.4; Weeks 5–7 lectures; Case Packet v1.0</td>
+</tr>
+<tr>
+<td><strong>Submission</strong></td>
+<td>One PDF: your network diagram (hand-drawn photo, tool screenshot, or table), the CPM tables, the crash analysis table and narrative, and the EVM section. Show your work — an answer with no work earns half credit at most.</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Open resources; calculator/spreadsheet expected. Generative AI permitted with an AI‑use note. Individual work.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Given: the POS workstream sub-network (WS‑1)</h2>
+<p>All dependencies are <strong>Finish-to-Start</strong>. Durations are in <strong>working days</strong>. Day 1 is the first working day; use <code>EF = ES + Duration − 1</code> and integer days.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Activity</th>
+<th style="text-align: right;">Duration</th>
+<th>Predecessors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>POS requirements &amp; solution design</td>
+<td style="text-align: right;">15</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>POS software configuration</td>
+<td style="text-align: right;">25</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Payment adapter build</td>
+<td style="text-align: right;">20</td>
+<td>A</td>
+</tr>
+<tr>
+<td>D</td>
+<td>POS ↔ StockTrak interface build</td>
+<td style="text-align: right;">18</td>
+<td>A</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Product / price / tax data migration</td>
+<td style="text-align: right;">22</td>
+<td>A</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Payment processor <strong>certification</strong> (external)</td>
+<td style="text-align: right;">10</td>
+<td>C</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Lane hardware procurement &amp; staging</td>
+<td style="text-align: right;">30</td>
+<td>A</td>
+</tr>
+<tr>
+<td>H</td>
+<td>System integration test (SIT)</td>
+<td style="text-align: right;">15</td>
+<td>B, D, F</td>
+</tr>
+<tr>
+<td>I</td>
+<td>User acceptance test (UAT)</td>
+<td style="text-align: right;">12</td>
+<td>E, H</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Pilot cutover prep &amp; rollback design</td>
+<td style="text-align: right;">8</td>
+<td>G, I</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Crash data</strong> (activities not listed cannot be crashed):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">Normal dur</th>
+<th style="text-align: right;">Crash dur</th>
+<th style="text-align: right;">Normal cost</th>
+<th style="text-align: right;">Crash cost</th>
+<th style="text-align: right;">Max crash (days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">$45,000</td>
+<td style="text-align: right;">$60,000</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">$80,000</td>
+<td style="text-align: right;">$100,000</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">$60,000</td>
+<td style="text-align: right;">$90,000</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>H</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">$50,000</td>
+<td style="text-align: right;">$74,000</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>I</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">$40,000</td>
+<td style="text-align: right;">$58,000</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>J</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">$20,000</td>
+<td style="text-align: right;">$30,000</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Note: <strong>F (certification) cannot be crashed</strong> — it is a fixed external lead time.</p>
+<hr />
+<h2>Part A — Critical Path Analysis (35 points)</h2>
+<p><strong>A1 (10).</strong> Draw the activity-on-node network.
+<strong>A2 (12).</strong> Compute ES, EF, LS, LF and <strong>total float</strong> for every activity. Present as a table.
+<strong>A3 (5).</strong> State the <strong>critical path</strong> and the <strong>project duration</strong> in working days.
+<strong>A4 (8).</strong> Identify the <strong>near-critical path</strong> (smallest non-zero float) and its float. Explain in two sentences why you would monitor it and what event would make it critical.</p>
+<hr />
+<h2>Part B — Schedule Compression (35 points)</h2>
+<p>Leadership needs the POS workstream done in <strong>72 working days</strong> instead of its current duration, to preserve buffer before the September 30 go-live.</p>
+<p><strong>B1 (18).</strong> Using <strong>least-cost crashing</strong>, produce a step-by-step table: for each day removed, which activity you crash, the cost of that day, the running total cost, and the critical path length after that step. Re-check the critical path after each step.
+<strong>B2 (7).</strong> State the <strong>minimum total crash cost</strong> to reach 72 days and the final crash amounts per activity.
+<strong>B3 (10).</strong> Write a one-paragraph recommendation to the sponsor: the cost, the added execution risk (e.g., how many paths are now critical, the fact that F is an un-crashable external dependency on the critical path), and one thing you would do to protect the compressed plan (e.g., hold a small schedule reserve, lock the certification slot early).</p>
+<hr />
+<h2>Part C — EVM Status Check (30 points)</h2>
+<p>At the <strong>end of working day 40</strong>, the POS workstream reports (BAC for this workstream = <strong>$1,150,000</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planned value (PV)</td>
+<td style="text-align: right;">$560,000</td>
+</tr>
+<tr>
+<td>Earned value (EV)</td>
+<td style="text-align: right;">$500,000</td>
+</tr>
+<tr>
+<td>Actual cost (AC)</td>
+<td style="text-align: right;">$580,000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C1 (10).</strong> Compute <strong>CV, SV, CPI, SPI</strong>. State in plain language what each says.
+<strong>C2 (10).</strong> Compute <strong>EAC assuming CPI continues</strong>, <strong>VAC</strong>, and <strong>TCPI to still hit BAC</strong>.
+<strong>C3 (10).</strong> Write a 4–6 sentence status narrative for the steering committee: where the workstream stands on cost and schedule, whether hitting the original budget is credible, and how the cost picture interacts with the schedule-compression decision from Part B. Recommend an action.</p>
+<hr />
+<h2>Deliverable checklist</h2>
+<ul>
+<li>[ ] Network diagram</li>
+<li>[ ] Full ES/EF/LS/LF/float table; critical path; project duration</li>
+<li>[ ] Near-critical path identified with the triggering condition</li>
+<li>[ ] Step-by-step least-cost crash table with critical path re-checked each step</li>
+<li>[ ] Minimum crash cost and per-activity crash amounts</li>
+<li>[ ] Sponsor recommendation paragraph (cost + risk + a protective action)</li>
+<li>[ ] EVM: CV, SV, CPI, SPI, EAC, VAC, TCPI, all with work shown</li>
+<li>[ ] Steering-committee narrative linking cost and schedule</li>
+<li>[ ] AI-use note if applicable</li>
+</ul>
+<hr />
+<h2>Grading rubric (100 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Beginning</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 Network</strong></td>
+<td>Correct AON with all dependencies and merge/burst points</td>
+<td>1–2 link errors</td>
+<td>Several errors</td>
+<td>Not a valid network</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>A2 CPM table</strong></td>
+<td>All ES/EF/LS/LF/float correct</td>
+<td>≤2 cells wrong (propagation consistent)</td>
+<td>Forward pass right, backward pass wrong</td>
+<td>Major errors</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><strong>A3 Critical path &amp; duration</strong></td>
+<td>Both correct (A‑C‑F‑H‑I‑J, 80 days)</td>
+<td>Path right, duration off by arithmetic</td>
+<td>One right</td>
+<td>Both wrong</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>A4 Near-critical path</strong></td>
+<td>Correct path &amp; float + valid triggering event</td>
+<td>Path right, weak explanation</td>
+<td>Identifies a floated path but wrong one</td>
+<td>Not attempted</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>B1 Crash steps</strong></td>
+<td>Correct cheapest-first sequence, cost per day, running total, CP re-checked each step</td>
+<td>Minor slip; method sound</td>
+<td>Crashes non-critical or fixed activity once; or no CP re-check</td>
+<td>Method absent</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><strong>B2 Min crash cost</strong></td>
+<td>Correct total ($43,000) and per-activity amounts</td>
+<td>Off by one crash step</td>
+<td>Wrong but consistent with B1</td>
+<td>Missing</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><strong>B3 Recommendation</strong></td>
+<td>Cost + specific added risk (paths critical, F uncrashable) + a concrete protective action</td>
+<td>Two of three</td>
+<td>One of three</td>
+<td>Generic</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>C1 Variances &amp; indices</strong></td>
+<td>All four correct with correct plain-language reading</td>
+<td>≤1 slip</td>
+<td>2 errors or weak interpretation</td>
+<td>Mostly wrong</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>C2 Forecasts</strong></td>
+<td>EAC, VAC, TCPI all correct</td>
+<td>1 slip</td>
+<td>2 errors</td>
+<td>Missing</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>C3 Narrative</strong></td>
+<td>Correctly says BAC not credible; links cost pressure to the crash decision; clear action</td>
+<td>Mostly there; linkage thin</td>
+<td>States numbers, no synthesis</td>
+<td>Not attempted</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Professionalism</strong></td>
+<td>Work shown, organized, labeled</td>
+<td>Minor issues</td>
+<td>Hard to follow</td>
+<td>—</td>
+<td style="text-align: right;">−10 max penalty</td>
+</tr>
+</tbody>
+</table>
+<p><em>Late policy per syllabus §5.2. AI-use note if AI used (§5.4).</em></p>
+<hr />
+<h2>Academic integrity &amp; AI use</h2>
+<p>Individual work. You may use a spreadsheet or an AI tool to check arithmetic, but the network logic, the crash sequence, and the narratives must be your own and you must show your work. AI-use note required if a tool was used.</p><details class="solution"><summary>Solution &amp; grading key</summary><div class="solution-body"><p><strong>ETI 3XX: Technology Project Management</strong> · 100 points · Instructor / TA key</p>
+<p>Numbers here are exact for the given network. Grade partial credit on <strong>method and propagation consistency</strong> — a student whose forward pass is right and whose backward pass is internally consistent but based on one wrong number should not lose points twice.</p>
+<hr />
+<h2>Part A — Critical Path Analysis</h2>
+<h3>A2 — CPM table (Day 1 start, <code>EF = ES + Dur − 1</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">Dur</th>
+<th style="text-align: right;">ES</th>
+<th style="text-align: right;">EF</th>
+<th style="text-align: right;">LS</th>
+<th style="text-align: right;">LF</th>
+<th style="text-align: right;">Total float</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>H</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>I</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>J</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Key merge points: H's ES = max(EF B=40, EF D=33, EF F=45) + 1 = 46. I's ES = max(EF E=37, EF H=60) + 1 = 61. J's ES = max(EF G=45, EF I=72) + 1 = 73.</p>
+<h3>A3 — Critical path and duration</h3>
+<p><strong>Critical path: A → C → F → H → I → J.</strong> Length = 15 + 20 + 10 + 15 + 12 + 8 = <strong>80 working days.</strong>
+(Note that B, the longest single activity at 25 days, is <strong>not</strong> on the critical path — a common student trap.)</p>
+<h3>A4 — Near-critical path</h3>
+<p><strong>A → B → H → I → J</strong>, length 75, <strong>total float = 5 days</strong> (this is B's float; the other activities on it are already critical). Monitor it because it has the smallest non-zero float and shares H‑I‑J with the critical path, so it has little room to absorb a slip. It becomes critical if <strong>B (POS software configuration) runs more than 5 working days long</strong>, or if any shared downstream activity slips while B is still in progress.</p>
+<hr />
+<h2>Part B — Schedule Compression to 72 days</h2>
+<h3>Crash cost per day and cap</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">$/day</th>
+<th style="text-align: right;">Max days</th>
+<th>On critical path?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">3</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">4,000</td>
+<td style="text-align: right;">5</td>
+<td><strong>No (float 5)</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">5</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>H</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">4</td>
+<td>Yes (also on B‑path)</td>
+</tr>
+<tr>
+<td>I</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">3</td>
+<td>Yes (also on B‑path)</td>
+</tr>
+<tr>
+<td>J</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">2</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td>Yes — <strong>cannot crash</strong></td>
+</tr>
+</tbody>
+</table>
+<p>B is the cheapest per day but is <strong>off the critical path</strong>, so crashing it does not shorten the project (it would only widen B's float). Ignore it.</p>
+<h3>B1 — Step-by-step least-cost crash (cheapest critical activity first, re-check CP each step)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Step</th>
+<th>Crash</th>
+<th style="text-align: right;">$ this day</th>
+<th style="text-align: right;">Running $</th>
+<th style="text-align: right;">CP length after</th>
+<th>Near-critical (B‑path) length / float</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>A</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">79</td>
+<td>74 / 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>A</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">78</td>
+<td>73 / 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>A (max reached)</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">77</td>
+<td>72 / 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>J</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">76</td>
+<td>71 / 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>J (max reached)</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">25,000</td>
+<td style="text-align: right;">75</td>
+<td>70 / 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>C</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">31,000</td>
+<td style="text-align: right;">74</td>
+<td>70 / 4</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>C</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">37,000</td>
+<td style="text-align: right;">73</td>
+<td>70 / 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>C</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;"><strong>43,000</strong></td>
+<td style="text-align: right;"><strong>72 — target met</strong></td>
+<td>70 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>A and J are on <strong>every</strong> path (they shrink the near-critical path too). C is only on the critical path, so from step 6 the B‑path stops shrinking and its float falls toward 2. Crashing H or I instead of C at steps 6–8 costs the same ($6,000/day) and is equally acceptable.</p>
+<h3>B2 — Minimum total crash cost</h3>
+<p><strong>$43,000.</strong> Crash amounts: <strong>A −3 days, J −2 days, C −3 days</strong> (or A −3, J −2, and any 3 days split among C/H/I). This is the minimum: after the five $5,000 days (A×3, J×2) every remaining critical-path day costs $6,000, and 3 more are needed → 15,000 + 10,000 + 18,000 = 43,000. B's $4,000/day cannot substitute because B is not on the critical path.</p>
+<h3>B3 — Recommendation (model)</h3>
+<p>"Compressing the POS workstream from 80 to 72 working days costs <strong>$43,000</strong> in crash spending (A, J, and C). After compression the plan is still driven by a single critical path (A‑C‑F‑H‑I‑J), which is good — the near-critical configuration path retains ~2 days of float — but <strong>F, the payment-processor certification, is a fixed 10-day external step that now makes up ~14% of the critical path and cannot be crashed</strong>. A single failed certification cycle would erase the buffer we just bought. To protect the compressed plan I recommend (a) requesting and locking the certification slot now and pre-submitting artifacts for an informal pre-check, and (b) holding a 3-day schedule reserve against the certification and configuration risks rather than compressing further."</p>
+<hr />
+<h2>Part C — EVM Status Check (day 40, BAC = $1,150,000)</h2>
+<h3>C1 — Variances and indices</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th style="text-align: right;">Value</th>
+<th>Plain language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CV</td>
+<td>EV − AC = 500,000 − 580,000</td>
+<td style="text-align: right;"><strong>−$80,000</strong></td>
+<td>Over cost — paid $80K more than the value earned</td>
+</tr>
+<tr>
+<td>SV</td>
+<td>EV − PV = 500,000 − 560,000</td>
+<td style="text-align: right;"><strong>−$60,000</strong></td>
+<td>Behind schedule — $60K of planned work not yet done</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>EV / AC = 500,000 / 580,000</td>
+<td style="text-align: right;"><strong>0.86</strong></td>
+<td>$0.86 of value per $1 spent</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>EV / PV = 500,000 / 560,000</td>
+<td style="text-align: right;"><strong>0.89</strong></td>
+<td>~89% of the planned progress achieved</td>
+</tr>
+</tbody>
+</table>
+<h3>C2 — Forecasts</h3>
+<ul>
+<li><strong>EAC (CPI continues)</strong> = BAC / CPI = 1,150,000 / 0.8621 = <strong>≈ $1,334,000</strong></li>
+<li><strong>VAC</strong> = BAC − EAC = 1,150,000 − 1,334,000 = <strong>≈ −$184,000</strong> (projected overrun)</li>
+<li><strong>TCPI to hit BAC</strong> = (BAC − EV) / (BAC − AC) = (1,150,000 − 500,000) / (1,150,000 − 580,000) = 650,000 / 570,000 = <strong>1.14</strong></li>
+</ul>
+<h3>C3 — Steering-committee narrative (model)</h3>
+<p>"At day 40 the POS workstream is <strong>behind schedule (SPI 0.89) and over cost (CPI 0.86)</strong>. If current cost performance holds, the workstream finishes near <strong>$1.33M against a $1.15M baseline — about a 16% overrun</strong>. Recovering to the original budget would require averaging a <strong>1.14</strong> cost-performance index on all remaining work while we are currently running 0.86, which is not credible without a change. This matters for the Part B decision: compressing the schedule adds <strong>$43K</strong> of crash cost on top of an already-negative trend, but the September 30 go-live is a hard constraint, so schedule risk dominates. <strong>Recommendation:</strong> proceed with the schedule compression, escalate now for roughly <strong>$200K of management reserve</strong>, bring a de-scope option (defer the P2 POS configuration items) to this committee, and formally <strong>re-baseline cost after the pilot gate</strong> once bandwidth-remediation exposure is known."</p>
+<hr />
+<h2>Per-criterion grading guidance</h2>
+<ul>
+<li><strong>A1 (10):</strong> −2 per wrong/missing dependency. A network drawn as a timeline/Gantt caps at 5.</li>
+<li><strong>A2 (12):</strong> −1 per wrong cell up to −6 if the error propagates consistently; −8+ if forward pass itself is wrong. Full credit requires float column.</li>
+<li><strong>A3 (5):</strong> 3 for the path, 2 for "80." Naming B as critical (because it's the longest activity) → 0 on the path portion.</li>
+<li><strong>A4 (8):</strong> 5 for correctly identifying A‑B‑H‑I‑J / float 5; 3 for a valid triggering condition ("B exceeds 5 days late"). Identifying D (float 12) or E (float 23) instead → 3 max.</li>
+<li><strong>B1 (18):</strong> Full credit needs cheapest-first order, per-day cost, running total, <strong>and</strong> a visible CP re-check each step. −6 if the student never re-checks the CP. −6 if they crash B (off the critical path) or F (uncrashable). −3 for arithmetic slips with correct method.</li>
+<li><strong>B2 (7):</strong> $43,000 and correct per-activity amounts. Answer consistent with a flawed B1 gets follow-through credit up to 4.</li>
+<li><strong>B3 (10):</strong> needs (i) the cost figure, (ii) a <em>specific</em> risk — one critical path is fine, but F being an uncrashable external step on the critical path is the key insight — and (iii) a concrete protective action. 3–4 points each.</li>
+<li><strong>C1 (10):</strong> 2 per metric + 2 for sound plain-language reading. Inverting CPI/SPI (AC/EV) → 0 on that metric.</li>
+<li><strong>C2 (10):</strong> ~3 each. Using <code>AC + (BAC − EV)</code> for EAC is the <em>wrong</em> formula here (question specifies "CPI continues") → half credit on EAC only.</li>
+<li><strong>C3 (10):</strong> must conclude BAC is <strong>not</strong> credible (cite 1.14 vs 0.86) and must connect the cost pressure to the crash decision. A narrative that only restates the numbers → 4 max.</li>
+<li><strong>Professionalism (−10 max):</strong> no work shown (answers only) already capped at half per the assignment header; further deduct for disorganization or missing AI-use note.</li>
+</ul>
+<h3>Score bands</h3>
+<ul>
+<li><strong>90–100:</strong> CPM fully correct; crash sequence cheapest-first with CP re-checks and $43,000; EVM all correct; C3 synthesizes cost + schedule.</li>
+<li><strong>75–89:</strong> one of {backward pass, crash order, EAC formula choice, C3 synthesis} is weak.</li>
+<li><strong>60–74:</strong> crashes an ineligible activity, or no CP re-check, or EVM has 3+ errors.</li>
+<li><strong>&lt; 60:</strong> critical path wrong and crash analysis not recoverable.</li>
+</ul></div></details><div class="prevnext"><a href="assignment-02.html"><span class="lbl">← Previous</span>Assignment 2</a><a class="next" href="assignment-04.html"><span class="lbl">Next →</span>Assignment 4</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

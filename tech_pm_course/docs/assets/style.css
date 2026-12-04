@@ -1,0 +1,180 @@
+/* ETI 3XX course site — shared design system.
+   Palette: cool paper ground with a drafting-blue accent; Fraunces for
+   display, Public Sans for body, IBM Plex Mono for data/code. */
+
+:root{
+  --ground:#eef1f6; --surface:#ffffff; --surface-2:#f6f9fc;
+  --ink:#1a2632; --ink-soft:#42505e; --muted:#697788;
+  --line:#d8dfe9; --line-strong:#c2ccd8;
+  --accent:#1f5fbf; --accent-ink:#ffffff; --focus:#1f5fbf;
+  --correct:#1f7a4d; --correct-bg:#e6f3ec;
+  --incorrect:#c0362f; --incorrect-bg:#fae9e8;
+  --partial:#8f6410; --partial-bg:#f6eeda;
+  --code-bg:#f5f2ea; --code-ink:#3a3226;
+  --shadow:0 1px 2px rgba(20,35,55,.06), 0 6px 20px rgba(20,35,55,.06);
+  --radius:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0f141a; --surface:#161d26; --surface-2:#1b232e;
+    --ink:#e8edf4; --ink-soft:#bac5d1; --muted:#8492a1;
+    --line:#293240; --line-strong:#374252;
+    --accent:#5b9bff; --accent-ink:#0b1017; --focus:#5b9bff;
+    --correct:#5fce97; --correct-bg:#12271d;
+    --incorrect:#f0867f; --incorrect-bg:#2b1613;
+    --partial:#e0b25f; --partial-bg:#282011;
+    --code-bg:#1d2530; --code-ink:#d8e0ea;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.32);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0f141a; --surface:#161d26; --surface-2:#1b232e;
+  --ink:#e8edf4; --ink-soft:#bac5d1; --muted:#8492a1;
+  --line:#293240; --line-strong:#374252;
+  --accent:#5b9bff; --accent-ink:#0b1017; --focus:#5b9bff;
+  --correct:#5fce97; --correct-bg:#12271d;
+  --incorrect:#f0867f; --incorrect-bg:#2b1613;
+  --partial:#e0b25f; --partial-bg:#282011;
+  --code-bg:#1d2530; --code-ink:#d8e0ea;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.32);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Public Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size:16px; line-height:1.65;
+}
+h1,h2,h3,h4{font-family:"Fraunces", Georgia, "Times New Roman", serif; font-weight:600; text-wrap:balance; margin:1.6em 0 .5em}
+h1:first-child,h2:first-child,h3:first-child{margin-top:0}
+h1{font-size:2rem; letter-spacing:-.01em} h2{font-size:1.45rem} h3{font-size:1.15rem} h4{font-size:1rem}
+p{margin:0 0 1em} a{color:var(--accent)} a:hover{text-decoration-thickness:2px}
+ul,ol{padding-left:1.3em} li{margin:.3em 0}
+strong{font-weight:600}
+code{font-family:"IBM Plex Mono", ui-monospace, "SF Mono", monospace; font-size:.9em}
+:not(pre) > code{background:var(--surface-2); padding:.1rem .35rem; border-radius:4px; color:var(--ink-soft)}
+hr{border:none; border-top:1px solid var(--line); margin:2rem 0}
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+
+.eyebrow{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600}
+
+/* ---------------- top nav ---------------- */
+header.nav{
+  position:sticky; top:0; z-index:30;
+  background:var(--surface); background:color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter:saturate(1.4) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:70rem; margin:0 auto; padding:.65rem 1.25rem;
+  display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap;
+}
+.nav-brand{font-family:"Fraunces",serif; font-weight:600; font-size:1.02rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+.nav-links{display:flex; gap:1rem; flex-wrap:wrap; font-size:.86rem; margin-left:.5rem}
+.nav-links a{color:var(--ink-soft); text-decoration:none; padding:.2rem 0; border-bottom:2px solid transparent}
+.nav-links a:hover, .nav-links a.current{color:var(--accent); border-color:var(--accent)}
+.nav-right{margin-left:auto; display:flex; align-items:center; gap:.6rem}
+.themebtn{
+  border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink-soft);
+  width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:.95rem; line-height:1;
+}
+.themebtn:hover{border-color:var(--accent); color:var(--accent)}
+
+/* ---------------- shell / crumbs ---------------- */
+main.shell{max-width:70rem; margin:0 auto; padding:1.75rem 1.25rem 5rem}
+main.shell.narrow{max-width:47rem}
+.crumbs{font-size:.82rem; color:var(--muted); margin-bottom:.9rem}
+.crumbs a{color:var(--muted)} .crumbs a:hover{color:var(--accent)}
+
+.pagehead{margin-bottom:1.5rem}
+.pagehead h1{margin-bottom:.35rem}
+.pagehead .dek{color:var(--ink-soft); font-size:1.02rem; max-width:52rem}
+.meta-row{display:flex; flex-wrap:wrap; gap:.4rem .5rem; margin-top:.85rem}
+.chip{font-size:.76rem; padding:.2rem .55rem; border-radius:99px; border:1px solid var(--line-strong); color:var(--ink-soft); background:var(--surface)}
+.chip.accent{border-color:var(--accent); color:var(--accent)}
+
+/* ---------------- cards / grids ---------------- */
+.grid{display:grid; gap:1rem}
+.grid.cols-2{grid-template-columns:repeat(auto-fill, minmax(15rem,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fill, minmax(12.5rem,1fr))}
+.card{
+  display:flex; flex-direction:column; gap:.4rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:1rem 1.1rem; box-shadow:var(--shadow); text-decoration:none; color:inherit;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.card:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){ .card{transition:none} }
+.card .card-eyebrow{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.card h3{margin:0; font-size:1.05rem}
+.card .card-sub{font-size:.86rem; color:var(--ink-soft)}
+.card .card-tags{display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.3rem}
+
+.section{margin:2.2rem 0}
+.section > h2{display:flex; align-items:baseline; gap:.6rem}
+.section > h2 .count{font-family:"Public Sans",sans-serif; font-weight:400; font-size:.8rem; color:var(--muted)}
+
+/* ---------------- tables ---------------- */
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin:1.2rem 0}
+table{border-collapse:collapse; width:100%; font-size:.92rem; background:var(--surface)}
+table th, table td{padding:.6rem .85rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+table th{color:var(--muted); font-weight:600; background:var(--surface-2); font-size:.78rem; letter-spacing:.03em; text-transform:uppercase}
+table tr:last-child td{border-bottom:none}
+table.mono td, table.mono th{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+.rubric td:first-child{font-weight:600; width:14rem}
+
+/* ---------------- callouts ---------------- */
+.callout{border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:var(--radius); background:var(--surface-2); padding:1rem 1.15rem; margin:1.2rem 0}
+.callout .cap{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:.4rem}
+.callout.example{border-left-color:var(--partial)}
+.callout.example .cap{color:var(--partial)}
+
+/* ---------------- code blocks ---------------- */
+.codeblock{position:relative; margin:1.2rem 0; border-radius:var(--radius); border:1px solid var(--line); overflow:hidden; box-shadow:var(--shadow)}
+.codeblock .capbar{display:flex; align-items:center; justify-content:space-between; padding:.45rem .8rem; background:var(--surface-2); border-bottom:1px solid var(--line); font-size:.76rem; color:var(--muted); font-family:"IBM Plex Mono",monospace}
+.codeblock pre{margin:0; padding:1rem 1.15rem; overflow-x:auto; background:var(--code-bg); color:var(--code-ink); font-family:"IBM Plex Mono",monospace; font-size:.85rem; line-height:1.55}
+.codeblock .copybtn{font:inherit; font-size:.74rem; padding:.2rem .55rem; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-soft); cursor:pointer}
+.codeblock .copybtn:hover{border-color:var(--accent); color:var(--accent)}
+.codeblock .copybtn.copied{border-color:var(--correct); color:var(--correct)}
+
+/* ---------------- solution / details disclosure ---------------- */
+details.solution{margin:1.4rem 0; border:1px solid var(--partial); border-radius:var(--radius); background:var(--partial-bg); overflow:hidden}
+details.solution > summary{cursor:pointer; padding:.8rem 1.05rem; font-weight:600; font-size:.94rem; list-style:none; display:flex; align-items:center; gap:.5rem; color:var(--partial)}
+details.solution > summary::-webkit-details-marker{display:none}
+details.solution > summary::before{content:"▸"; font-size:.8rem}
+details.solution[open] > summary::before{content:"▾"}
+details.solution .solution-body{padding:0 1.1rem 1.1rem; background:var(--surface)}
+details.solution .solution-body > *:first-child{margin-top:1rem}
+
+details.plain{margin:1rem 0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); overflow:hidden}
+details.plain > summary{cursor:pointer; padding:.7rem 1rem; font-weight:600; font-size:.9rem; list-style:none; display:flex; align-items:center; gap:.5rem}
+details.plain > summary::-webkit-details-marker{display:none}
+details.plain > summary::before{content:"▸"; color:var(--accent); font-size:.8rem}
+details.plain[open] > summary::before{content:"▾"}
+details.plain .body{padding:0 1rem 1rem; font-size:.9rem; color:var(--ink-soft)}
+
+/* ---------------- checklist ---------------- */
+.checklist{list-style:none; padding:0; margin:1rem 0; display:flex; flex-direction:column; gap:.45rem}
+.checklist li{display:flex; align-items:flex-start; gap:.6rem; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.checklist input{margin-top:.28rem; accent-color:var(--accent); width:1.05rem; height:1.05rem; flex:none}
+.checklist label{cursor:pointer; flex:1}
+.checklist li:has(input:checked){border-color:var(--correct); background:var(--correct-bg)}
+.checklist li:has(input:checked) label{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--correct)}
+.checklist-progress{font-size:.82rem; color:var(--muted); margin-top:.5rem}
+
+/* ---------------- footer ---------------- */
+footer.sitefoot{border-top:1px solid var(--line); margin-top:3rem; padding:1.5rem 1.25rem; text-align:center; font-size:.82rem; color:var(--muted)}
+footer.sitefoot a{color:var(--muted)}
+
+/* ---------------- misc ---------------- */
+.prevnext{display:flex; justify-content:space-between; gap:1rem; margin:2.5rem 0 0; padding-top:1.2rem; border-top:1px solid var(--line)}
+.prevnext a{text-decoration:none; font-size:.9rem; color:var(--ink-soft); max-width:45%}
+.prevnext a:hover{color:var(--accent)}
+.prevnext .lbl{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.prevnext .next{text-align:right; margin-left:auto}
+
+@media (max-width: 640px){
+  main.shell{padding:1.25rem 1rem 4rem}
+  .nav-links{display:none}
+}

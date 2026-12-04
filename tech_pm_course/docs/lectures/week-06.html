@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 Lecture</title>
+<meta name="description" content="Lecture notes for Week 6 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 6</span></p><h1>Week 6 — Schedule Management II: Gantt Charts, Compression, and Resources</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 6, §6.6–6.8 and Appendix A
+<strong>Advances course objectives:</strong> 4 (build and analyze a schedule)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Represent a schedule as a Gantt chart and set a schedule baseline.</li>
+<li>Apply schedule compression — crashing and fast-tracking — and analyze their cost and risk trade-offs.</li>
+<li>Choose least-cost crashing by comparing per-day crash costs along the critical path.</li>
+<li>Distinguish resource loading from resource leveling and predict leveling's effect on the critical path.</li>
+<li>Explain the critical chain / buffer approach and how it differs from CPM.</li>
+<li>Describe schedule-control metrics and how a scheduling tool supports (and misleads) the PM.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. From network to calendar</h3>
+<ul>
+<li>CPM gave working-day numbers. The Gantt maps them onto real dates via <strong>calendars</strong> (weekends, holidays, store blackout dates like Black Friday), <strong>resource availability</strong>, and <strong>constraints</strong> ("no store cutovers in December").</li>
+<li>A <strong>Gantt chart</strong> = horizontal bars on a timeline, one per activity/summary, showing start, finish, dependencies, and often % complete and the baseline vs. actual.</li>
+<li>Good Gantts show: the critical path highlighted, milestones as diamonds, baseline bars beneath actual bars, and resource names.</li>
+</ul>
+<h3>2. The schedule baseline</h3>
+<ul>
+<li>The approved version of the schedule model — start/finish dates you measure performance against. Changes only through integrated change control.</li>
+<li>Keep the <strong>baseline</strong> visible next to <strong>actuals</strong> — "we're 8 days behind on the payment-integration branch" only means something against a baseline.</li>
+</ul>
+<h3>3. Schedule compression — the two moves</h3>
+<ul>
+<li><strong>Crashing</strong> — add resources to critical-path activities to shorten duration. Costs money (overtime, extra staff, more equipment). Only helps on the <strong>critical path</strong> and only on activities that are <strong>effort-driven</strong> (not fixed-duration like acquirer certification).</li>
+<li><strong>Fast-tracking</strong> — do activities in parallel that were planned in sequence, by breaking <strong>discretionary</strong> dependencies or accepting overlap via leads. Costs <strong>rework risk</strong> and coordination overhead, not necessarily cash.</li>
+<li>Neither adds scope; both trade something (cash or risk) for time.</li>
+</ul>
+<h3>4. Least-cost crashing — the method</h3>
+<ol>
+<li>Identify the critical path and its duration.</li>
+<li>For each critical activity, get its <strong>crash cost per day</strong> = <code>(crash cost − normal cost) / (normal duration − crash duration)</code>, and its <strong>max crash days</strong>.</li>
+<li>Crash the <strong>cheapest</strong> critical activity first, one day at a time.</li>
+<li><strong>Recheck the critical path after every day</strong> — crashing can make another path critical; then you must crash on <em>both</em> paths (or the cheapest combination that shortens all currently-critical paths).</li>
+<li>Stop when you hit the target date, run out of crashable activities, or the crash cost exceeds the value of a saved day (e.g., liquidated damages, lost revenue).</li>
+</ol>
+<h3>5. Fast-tracking — where the risk comes from</h3>
+<ul>
+<li>You start a successor before its predecessor is truly done, betting the not-yet-finished part won't force rework.</li>
+<li>Summit example: begin <strong>store network readiness</strong> before <strong>final POS build sign-off</strong>, on the bet that network specs won't change. If the build changes the bandwidth requirement, some site work is redone.</li>
+<li>Manage it with: explicit assumptions, a checkpoint where you confirm the bet still holds, and a rework contingency.</li>
+</ul>
+<h3>6. Resource loading vs. resource leveling</h3>
+<ul>
+<li><strong>Resource loading</strong> — how much of each resource the current schedule demands over time (a histogram). Reveals <strong>over-allocation</strong> (the one payment engineer scheduled at 250% for three weeks).</li>
+<li><strong>Resource leveling</strong> — adjust start/finish dates (usually consuming float, sometimes extending the project) so demand fits available supply. <strong>Leveling frequently lengthens the project and can change the critical path</strong> — the constraint becomes a resource, not the logic.</li>
+<li><strong>Resource smoothing</strong> — a gentler variant that only uses free/total float and does <strong>not</strong> extend the project; it may not fully resolve over-allocation.</li>
+<li>Teaching point: a CPM schedule that ignores resource limits is a fantasy. Always level (or smooth) before committing.</li>
+</ul>
+<h3>7. Critical chain project management (CCPM) — the short version</h3>
+<ul>
+<li>Developed from the Theory of Constraints. Differences from classic CPM:</li>
+<li>Build the schedule with <strong>aggressive (50%-likely) activity estimates</strong> — strip the padding individuals hide in each task.</li>
+<li>Aggregate the removed safety into <strong>buffers</strong>: a <strong>project buffer</strong> at the end of the chain, and <strong>feeding buffers</strong> where non-critical chains join the critical chain.</li>
+<li>The <strong>critical chain</strong> is the longest path considering <strong>both dependencies and resource contention</strong>.</li>
+<li>Manage by <strong>buffer consumption</strong> ("we've used 60% of the project buffer with 40% of the chain done — act") rather than by individual task dates.</li>
+<li>Why it can help: fights Student Syndrome (starting late), Parkinson's Law (work expands to fill time), and the failure to pass time saved forward.</li>
+<li>Why it's hard: requires cultural buy-in to give up task-level padding and date commitments.</li>
+</ul>
+<h3>8. Scheduling tools — help and hazard</h3>
+<ul>
+<li>Tools (MS Project, ProjectLibre, Smartsheet, Jira plans) compute the passes, level resources, roll up costs, and track baseline vs. actual automatically.</li>
+<li><strong>Hazards to name for students:</strong></li>
+<li>Garbage dependencies in → confident critical path out.</li>
+<li>Auto-leveling can silently push your finish date; always inspect what it moved.</li>
+<li>Over-constrained tasks ("Must start on") hide true float.</li>
+<li>A 900-line Gantt is not communication; executives need the milestone view.</li>
+<li>Appendix A demo: enter the Week 5 worked-example network, show the tool's critical path matches the hand calc, then over-allocate a resource and watch leveling extend the schedule.</li>
+</ul>
+<h3>9. Schedule control</h3>
+<ul>
+<li>Metrics: <strong>schedule variance</strong> and <strong>schedule performance index</strong> (formal versions in Week 7 with EVM), plus milestone slip, critical-path buffer/float trend, and % of activities starting/finishing on time.</li>
+<li>Responses to a slipping schedule, in rough order of preference: recover float on non-critical paths → re-sequence (fast-track discretionary links) → add resources (crash) → reduce scope (with sponsor) → move the date (last resort, change control).</li>
+</ul>
+<h3>10. Assignment 3 preview</h3>
+<ul>
+<li>You'll take a given Summit sub-network, build the schedule, identify the critical path, then compress it to a target date using a supplied table of crash costs and crashable days — choosing least-cost — and write a one-page recommendation covering the cost and the added risk. Rubric in the assignment file.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>Least-cost crashing.</strong> Critical path A → B → D → F, duration 26 days (from Week 5). Target: <strong>22 days</strong> (cut 4).</p>
+<p>Crash data:</p>
+<table>
+<thead>
+<tr>
+<th>Act</th>
+<th style="text-align: right;">Normal dur</th>
+<th style="text-align: right;">Crash dur</th>
+<th style="text-align: right;">Normal cost</th>
+<th style="text-align: right;">Crash cost</th>
+<th style="text-align: right;">Max crash days</th>
+<th style="text-align: right;">Cost per day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">13,000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3,000</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">40,000</td>
+<td style="text-align: right;">52,000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24,000</td>
+<td style="text-align: right;">34,000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5,000</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">22,000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7,000</td>
+</tr>
+</tbody>
+</table>
+<p>Non-critical path A → C → D → F = 5+8+6+5 = 24; A → E → F = 5+12+5 = 22.</p>
+<p>Step through:</p>
+<ul>
+<li><strong>Day 1 cut:</strong> cheapest critical activity is A ($3,000). Crash A to 4. New durations: CP = 4+10+6+5 = 25. Path A-E-F = 4+12+5 = 21. Path A-C-D-F = 4+8+6+5 = 23. Still one critical path. Cost so far $3,000.</li>
+<li><strong>Day 2 cut:</strong> A is exhausted. Next cheapest critical is B ($4,000). Crash B to 9. CP = 4+9+6+5 = 24. A-C-D-F = 23. A-E-F = 21. Cost $7,000.</li>
+<li><strong>Day 3 cut:</strong> B again ($4,000). B to 8. CP = 4+8+6+5 = 23. A-C-D-F = 4+8+6+5 = <strong>23 — now also critical.</strong> Cost $11,000.</li>
+<li><strong>Day 4 cut:</strong> now shortening the project needs <strong>both</strong> B-path and C-path to drop a day. D is on <strong>both</strong> paths → crash D once ($5,000) shortens both simultaneously. D to 5. CP via B = 4+8+5+5 = 22. Via C = 4+8+5+5 = 22. A-E-F = 21. Target met. Cost $16,000.</li>
+</ul>
+<p><strong>Result:</strong> 26 → 22 days for <strong>$16,000</strong> of crash cost, choosing D over crashing B and C separately ($4,000 + $5,000 = $9,000 would also work here and is actually cheaper — walk the class through checking that, then note that crashing D keeps fewer paths critical, lowering execution risk). This is the judgment part: cheapest isn't automatically best if it leaves three paths critical.</p>
+<p>Then: the one-page recommendation would say <em>"Compressing to 22 days costs ~$16K and leaves two critical paths; recommend also holding a 3-day management reserve because two critical paths roughly doubles the chance of a slip."</em></p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Groups get a 7-activity network with a crash-cost table and a target 3 days shorter than the critical path. Produce:</p>
+<ol>
+<li>The crash sequence (which activity each day, cost each day, running total).</li>
+<li>The critical path after each cut (show it changing).</li>
+<li>One sentence on the added risk you'd flag to the sponsor.</li>
+</ol>
+<p>Compare group answers — expect different valid sequences; grade the <em>reasoning and the path re-checks</em>, not a single "right" number.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #6, due before Week 7.)</strong> Fast-tracking trades rework risk for time. In ~200 words, describe a situation (any domain) where starting the next step before the previous one was "done" paid off — and one where it backfired. What distinguished them? Reply to one classmate.</li>
+<li>In class: "Resource leveling can push your finish date. Is a leveled schedule that's later 'worse' than an unleveled one that's a fantasy?"</li>
+<li>In class: "Critical chain says stop committing to task-level dates. What breaks in a client relationship if you do that?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>Gantt chart · schedule baseline · schedule compression · crashing · crash cost per day · fast-tracking · rework risk · resource loading · resource histogram · over-allocation · resource leveling · resource smoothing · critical chain project management (CCPM) · aggressive/50% estimate · project buffer · feeding buffer · buffer consumption · Student Syndrome · Parkinson's Law · schedule variance · schedule performance index · management reserve</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Crashing any activity shortens the project."</em> Only critical-path, effort-driven activities — and only until another path becomes critical.</li>
+<li><em>"Fast-tracking is free."</em> It trades cash for rework risk and coordination cost; sometimes that's a bad trade.</li>
+<li><em>"Resource leveling just rearranges bars harmlessly."</em> It commonly extends the finish date and can move the critical path.</li>
+<li><em>"The tool's critical path is authoritative."</em> It's only as good as the dependencies and constraints you entered; inspect leveling changes and hard constraints.</li>
+<li><em>"Cheapest crash sequence is always best."</em> Leaving many paths critical raises execution risk; weigh that against the dollars saved.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 7 puts money on the schedule: estimating and budgeting costs, building the cost baseline, and using Earned Value Management to measure cost <em>and</em> schedule performance from one integrated data set — then forecasting the final cost. Assignment 3 (Schedule &amp; Compression) is due; the <strong>midterm is next week</strong> (Weeks 1–7).</p><div class="prevnext"><a href="week-05.html"><span class="lbl">← Previous</span>Week 5</a><a class="next" href="week-07.html"><span class="lbl">Next →</span>Week 7</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

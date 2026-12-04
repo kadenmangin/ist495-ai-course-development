@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02 — Critical Path Method Engine</title>
+<meta name="description" content="Lab 02 — Critical Path Method Engine for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 02 — Critical Path Method Engine</span></p><h1>Lab 02 — Critical Path Method Engine</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 6 · <strong>Tied to:</strong> Weeks 5–6 (Schedule Management)</p>
+<h2>Background</h2>
+<p>You built the forward pass, backward pass, float, and critical path by hand in Week 5 and Assignment 3. This lab turns that procedure into code — the engine every scheduling tool runs. Two of the autograder's fixture networks are <strong>the Week 5 quiz network and the Assignment 3 network</strong>, so a passing lab also checks your hand calculations.</p>
+<h2>Data model</h2>
+<pre><code class="language-python">activities = [
+    {&quot;id&quot;: &quot;A&quot;, &quot;duration&quot;: 4, &quot;predecessors&quot;: []},
+    {&quot;id&quot;: &quot;B&quot;, &quot;duration&quot;: 6, &quot;predecessors&quot;: [&quot;A&quot;]},
+    {&quot;id&quot;: &quot;C&quot;, &quot;duration&quot;: 9, &quot;predecessors&quot;: [&quot;A&quot;]},
+    {&quot;id&quot;: &quot;D&quot;, &quot;duration&quot;: 5, &quot;predecessors&quot;: [&quot;B&quot;]},
+    {&quot;id&quot;: &quot;E&quot;, &quot;duration&quot;: 3, &quot;predecessors&quot;: [&quot;C&quot;, &quot;D&quot;]},
+]
+</code></pre>
+<p>All Finish-to-Start. <strong>Day 1 is the first working day</strong>, so <code>EF = ES + duration - 1</code>.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/cpm.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>successors(activities)</code></td>
+<td><code>{id: [successor ids]}</code>; raises <code>CPMError</code> on bad/duplicate/self refs</td>
+</tr>
+<tr>
+<td><code>forward_pass(activities)</code></td>
+<td><code>{id: {"es","ef"}}</code>; raises <code>CPMError</code> on unknown predecessor or cycle</td>
+</tr>
+<tr>
+<td><code>project_duration(activities)</code></td>
+<td>largest EF</td>
+</tr>
+<tr>
+<td><code>backward_pass(activities, forward=None)</code></td>
+<td><code>{id: {"ls","lf"}}</code></td>
+</tr>
+<tr>
+<td><code>schedule(activities)</code></td>
+<td>per-activity <code>es/ef/ls/lf/total_float/free_float</code> + a <code>"_meta"</code> block with <code>project_duration</code>, <code>critical_path</code> (one ordered chain), <code>critical_activities</code> (all zero-float ids)</td>
+</tr>
+<tr>
+<td><code>critical_path(activities)</code></td>
+<td>shortcut to <code>schedule(...)["_meta"]["critical_path"]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Definitions: <code>total_float = LS - ES</code>. <code>free_float = min(successor ES) - EF - 1</code>, or <code>project_duration - EF</code> for an activity with no successors.</p>
+<p>Hint: process activities in <strong>topological order</strong> for the forward pass and reverse topological order for the backward pass. Kahn's algorithm gives you both and detects cycles.</p>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-02/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/cpm.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): how you ordered the activities; how your <code>critical_path</code> walk behaves when there are two critical paths; whether your engine's numbers matched your Assignment 3 hand calculations (and if not, which was wrong). AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>cpm.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/cpm.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 02 — Critical Path Method engine.
+
+Activities are a list of dicts:
+    {"id": "A", "duration": 5, "predecessors": ["B", "C"]}
+All dependencies are Finish-to-Start. Day 1 is the first working day, so
+    EF = ES + duration - 1
+and a successor's ES is max(predecessor EF) + 1  (or 1 if it has no predecessors).
+
+Implement every function below. Run:  pytest labs/lab-02/tests -v
+"""
+from __future__ import annotations
+
+
+class CPMError(ValueError):
+    """Raised for an invalid activity network (bad ref, cycle, bad duration)."""
+
+
+def successors(activities: list[dict]) -&gt; dict:
+    """Return {id: [successor ids, sorted]}. Validate refs first (raise CPMError
+    on an unknown predecessor, a duplicate id, or a self-dependency).
+    """
+    raise NotImplementedError
+
+
+def forward_pass(activities: list[dict]) -&gt; dict:
+    """Return {id: {"es": int, "ef": int}} using EF = ES + duration - 1 and
+    ES = max(pred EF) + 1 (or 1 with no predecessors).
+    Raise CPMError on an unknown predecessor or a cycle.
+    """
+    raise NotImplementedError
+
+
+def project_duration(activities: list[dict]) -&gt; int:
+    """The largest EF across all activities."""
+    raise NotImplementedError
+
+
+def backward_pass(activities: list[dict], forward: dict | None = None) -&gt; dict:
+    """Return {id: {"ls": int, "lf": int}}.
+    Activities with no successors get LF = project finish (max EF).
+    LS = LF - duration + 1;  LF = min(successor LS) - 1.
+    """
+    raise NotImplementedError
+
+
+def schedule(activities: list[dict]) -&gt; dict:
+    """Return {id: {"es","ef","ls","lf","total_float","free_float"}} for every
+    activity, plus a "_meta" key:
+        {"project_duration": int,
+         "critical_path": [ids in order],   # one chain of zero-float, consecutive activities
+         "critical_activities": [all zero-float ids, sorted]}
+
+    total_float = LS - ES
+    free_float  = min(successor ES) - EF - 1   (for activities with successors)
+                = project_duration - EF        (for activities with no successors)
+    """
+    raise NotImplementedError
+
+
+def critical_path(activities: list[dict]) -&gt; list[str]:
+    """Convenience: schedule(activities)["_meta"]["critical_path"]."""
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 11).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>forward pass</td>
+<td style="text-align: right;">2</td>
+<td>ES/EF on the small net; <code>project_duration</code></td>
+</tr>
+<tr>
+<td>backward pass</td>
+<td style="text-align: right;">1</td>
+<td>LS/LF on the small net</td>
+</tr>
+<tr>
+<td>float</td>
+<td style="text-align: right;">2</td>
+<td>total float and free float (small net)</td>
+</tr>
+<tr>
+<td>critical path</td>
+<td style="text-align: right;">1</td>
+<td>ordered path + zero-float set (small net)</td>
+</tr>
+<tr>
+<td>Assignment 3 net</td>
+<td style="text-align: right;">2</td>
+<td>duration 80, path A‑C‑F‑H‑I‑J, floats B5/C0/D12/E23/F0/G27</td>
+</tr>
+<tr>
+<td>errors</td>
+<td style="text-align: right;">2</td>
+<td>unknown predecessor, cycle → <code>CPMError</code></td>
+</tr>
+<tr>
+<td>multiple critical paths</td>
+<td style="text-align: right;">1</td>
+<td>all-critical net: correct set, path is one valid chain</td>
+</tr>
+</tbody>
+</table>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One topological-ordering routine, reused by both passes (not copy-pasted)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><code>schedule</code> composes <code>forward_pass</code>/<code>backward_pass</code> rather than recomputing everything inline</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable, docstrings kept, <code>CPMError</code> messages name the offending activity</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct explanation of the ordering approach (topological / Kahn)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Sensible description of <code>critical_path</code> behavior with multiple critical paths</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>States whether the engine matched the Assignment 3 hand calc; AI-use note</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li>Forward pass using <code>ES = ES_pred + dur</code> (no <code>-1</code>, no <code>+1</code>), i.e. a different day convention that happens to pass duration but fails float → autograder catches it; note the convention error.</li>
+<li>Recursively recomputing ES for every activity (exponential) instead of one ordered pass → −6 code quality even if tests pass on small nets.</li>
+<li><code>free_float</code> computed as <code>total_float</code> for every activity → free-float test fails.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-02/tests -v</code> → 11/11.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>cpm.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/cpm.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 02 — Critical Path Method engine (reference solution).
+
+Activities are a list of dicts:
+    {"id": "A", "duration": 5, "predecessors": ["B", "C"]}
+All dependencies are Finish-to-Start. Day 1 is the first working day, so
+    EF = ES + duration - 1
+and a successor's ES is max(predecessor EF) + 1  (or 1 if it has no predecessors).
+"""
+from __future__ import annotations
+
+
+class CPMError(ValueError):
+    """Raised for an invalid activity network (bad ref, cycle, bad duration)."""
+
+
+def _index(activities: list[dict]) -&gt; dict:
+    idx: dict[str, dict] = {}
+    for act in activities:
+        aid = act["id"]
+        if aid in idx:
+            raise CPMError(f"duplicate activity id: {aid!r}")
+        dur = act["duration"]
+        if not isinstance(dur, (int, float)) or dur &lt; 0:
+            raise CPMError(f"activity {aid!r} has invalid duration {dur!r}")
+        idx[aid] = {"id": aid, "duration": dur, "predecessors": list(act.get("predecessors", []))}
+    for aid, act in idx.items():
+        for p in act["predecessors"]:
+            if p == aid:
+                raise CPMError(f"activity {aid!r} depends on itself")
+            if p not in idx:
+                raise CPMError(f"activity {aid!r} references unknown predecessor {p!r}")
+    return idx
+
+
+def _topo_order(idx: dict) -&gt; list[str]:
+    """Kahn's algorithm; raises CPMError on a cycle."""
+    indeg = {aid: 0 for aid in idx}
+    succ: dict[str, list[str]] = {aid: [] for aid in idx}
+    for aid, act in idx.items():
+        for p in act["predecessors"]:
+            indeg[aid] += 1
+            succ[p].append(aid)
+    queue = sorted(a for a, d in indeg.items() if d == 0)
+    order = []
+    while queue:
+        cur = queue.pop(0)
+        order.append(cur)
+        for s in succ[cur]:
+            indeg[s] -= 1
+            if indeg[s] == 0:
+                queue.append(s)
+        queue.sort()
+    if len(order) != len(idx):
+        raise CPMError("cycle detected in the activity network")
+    return order
+
+
+def successors(activities: list[dict]) -&gt; dict:
+    idx = _index(activities)
+    succ = {aid: [] for aid in idx}
+    for aid, act in idx.items():
+        for p in act["predecessors"]:
+            succ[p].append(aid)
+    for k in succ:
+        succ[k].sort()
+    return succ
+
+
+def forward_pass(activities: list[dict]) -&gt; dict:
+    idx = _index(activities)
+    order = _topo_order(idx)
+    out: dict[str, dict] = {}
+    for aid in order:
+        preds = idx[aid]["predecessors"]
+        es = 1 if not preds else max(out[p]["ef"] for p in preds) + 1
+        ef = es + idx[aid]["duration"] - 1
+        out[aid] = {"es": es, "ef": ef}
+    return out
+
+
+def project_duration(activities: list[dict]) -&gt; int:
+    fwd = forward_pass(activities)
+    return max(v["ef"] for v in fwd.values())
+
+
+def backward_pass(activities: list[dict], forward: dict | None = None) -&gt; dict:
+    idx = _index(activities)
+    order = _topo_order(idx)
+    fwd = forward or forward_pass(activities)
+    finish = max(v["ef"] for v in fwd.values())
+    succ = {aid: [] for aid in idx}
+    for aid, act in idx.items():
+        for p in act["predecessors"]:
+            succ[p].append(aid)
+    out: dict[str, dict] = {}
+    for aid in reversed(order):
+        if not succ[aid]:
+            lf = finish
+        else:
+            lf = min(out[s]["ls"] for s in succ[aid]) - 1
+        ls = lf - idx[aid]["duration"] + 1
+        out[aid] = {"ls": ls, "lf": lf}
+    return out
+
+
+def schedule(activities: list[dict]) -&gt; dict:
+    """Return {id: {es,ef,ls,lf,total_float,free_float}} plus a "_meta" key with
+    {"project_duration", "critical_path": [...], "critical_activities": [...]}.
+    """
+    idx = _index(activities)
+    fwd = forward_pass(activities)
+    bwd = backward_pass(activities, fwd)
+    succ = {aid: [] for aid in idx}
+    for aid, act in idx.items():
+        for p in act["predecessors"]:
+            succ[p].append(aid)
+    finish = max(v["ef"] for v in fwd.values())
+
+    out: dict[str, dict] = {}
+    for aid in idx:
+        es, ef = fwd[aid]["es"], fwd[aid]["ef"]
+        ls, lf = bwd[aid]["ls"], bwd[aid]["lf"]
+        total_float = ls - es
+        if succ[aid]:
+            free_float = min(fwd[s]["es"] for s in succ[aid]) - ef - 1
+        else:
+            free_float = finish - ef
+        out[aid] = {
+            "es": es, "ef": ef, "ls": ls, "lf": lf,
+            "total_float": total_float, "free_float": free_float,
+        }
+
+    critical = sorted(aid for aid in idx if out[aid]["total_float"] == 0)
+
+    # Walk one critical path: from a critical start to a critical successor that
+    # is truly consecutive (pred EF + 1 == succ ES).
+    starts = [a for a in critical if not idx[a]["predecessors"]]
+    path: list[str] = []
+    if starts:
+        cur = sorted(starts)[0]
+        path.append(cur)
+        while True:
+            nxts = sorted(
+                s for s in succ[cur]
+                if out[s]["total_float"] == 0 and fwd[cur]["ef"] + 1 == fwd[s]["es"]
+            )
+            if not nxts:
+                break
+            cur = nxts[0]
+            path.append(cur)
+
+    out["_meta"] = {
+        "project_duration": finish,
+        "critical_path": path,
+        "critical_activities": critical,
+    }
+    return out
+
+
+def critical_path(activities: list[dict]) -&gt; list[str]:
+    return schedule(activities)["_meta"]["critical_path"]
+</code></pre></div></div></details><div class="prevnext"><a href="lab-01.html"><span class="lbl">← Previous</span>Lab 01</a><a class="next" href="lab-03.html"><span class="lbl">Next →</span>Lab 03</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETI 3XX Course Hub</title>
+<meta name="description" content="Technology Project Management — course home: syllabus, 14-week schedule, quizzes, assignments, labs, and exams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero{
+    display:flex; flex-direction:column; gap:.9rem; padding:2.2rem 0 1.6rem;
+    border-bottom:1px solid var(--line); margin-bottom:2rem;
+  }
+  .hero h1{font-size:2.3rem; margin:0}
+  .hero .dek{max-width:44rem; color:var(--ink-soft); font-size:1.05rem}
+  .hero .ctas{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.4rem}
+  .cta{
+    text-decoration:none; font-weight:600; font-size:.92rem; padding:.55rem 1.1rem; border-radius:9px;
+    border:1px solid var(--accent); color:var(--accent-ink); background:var(--accent);
+  }
+  .cta.ghost{background:var(--surface); color:var(--ink); border-color:var(--line-strong)}
+  .weekgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(15.5rem,1fr)); gap:.75rem}
+  .weekcard{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    box-shadow:var(--shadow); padding:.85rem 1rem; display:flex; flex-direction:column; gap:.4rem;
+  }
+  .weekcard .wk{font-family:"Fraunces",serif; font-weight:600; font-size:.95rem; display:flex; align-items:baseline; gap:.4rem}
+  .weekcard .wk .n{color:var(--accent)}
+  .weekcard .topic{font-size:.84rem; color:var(--ink-soft); line-height:1.45; min-height:2.6em}
+  .weekcard .links{display:flex; gap:.5rem; margin-top:.15rem; flex-wrap:wrap}
+  .weekcard .links a{font-size:.78rem; text-decoration:none; color:var(--accent); border:1px solid var(--line); border-radius:99px; padding:.15rem .55rem}
+  .weekcard .links a:hover{border-color:var(--accent)}
+  .weekcard.exam{background:var(--surface-2); border-style:dashed}
+  .stat{display:flex; flex-direction:column; gap:.15rem}
+  .stat b{font-family:"Fraunces",serif; font-size:1.5rem}
+  .stat span{font-size:.8rem; color:var(--muted)}
+  .statrow{display:flex; gap:2rem; flex-wrap:wrap; margin:1.4rem 0 2rem}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">ETI 3XX</a>
+    <nav class="nav-links">
+      <a href="syllabus.html">Syllabus</a>
+      <a href="lectures/week-01.html">Lectures</a>
+      <a href="quizzes/week-01-quiz.html">Quizzes</a>
+      <a href="assignments/assignment-01.html">Assignments</a>
+      <a href="labs/lab-00.html">Labs</a>
+      <a href="exams/midterm.html">Exams</a>
+    </nav>
+    <div class="nav-right">
+      <button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="hero">
+    <p class="eyebrow">College of Information Sciences and Technology &middot; Penn State</p>
+    <h1>Technology Project Management</h1>
+    <p class="dek">A 14-week undergraduate course in enterprise technology project management — scope, schedule, budget, risk, Agile/Scrum, and stakeholder management — taught against one running case study, <em>Summit Outdoors</em>, a 120-store retailer replacing its POS and integrating e-commerce and a data warehouse.</p>
+    <div class="ctas">
+      <a class="cta" href="syllabus.html">Read the syllabus</a>
+      <a class="cta ghost" href="lectures/week-01.html">Start Week 1</a>
+      <a class="cta ghost" href="quizzes/week-05-quiz.html">Try an interactive quiz</a>
+    </div>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><b>14</b><span>lectures</span></div>
+    <div class="stat"><b>12</b><span>interactive quizzes</span></div>
+    <div class="stat"><b>6</b><span>assignments</span></div>
+    <div class="stat"><b>7</b><span>Python labs</span></div>
+    <div class="stat"><b>2</b><span>interactive exams</span></div>
+  </div>
+
+  <section class="section">
+    <h2>14-week schedule <span class="count">every week links to its lecture and, where one exists, its quiz</span></h2>
+    <div class="weekgrid">
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 1</span> Intro &amp; the value of IT PM</div>
+        <div class="topic">Project vs. operations, the triple constraint, project success, the PM role.</div>
+        <div class="links"><a href="lectures/week-01.html">Lecture</a><a href="quizzes/week-01-quiz.html">Quiz</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 2</span> The IT project context</div>
+        <div class="topic">Systems view, org structure, life cycles, the five process groups.</div>
+        <div class="links"><a href="lectures/week-02.html">Lecture</a><a href="quizzes/week-02-quiz.html">Quiz</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 3</span> Integration management</div>
+        <div class="topic">Business case, charter, PM plan, integrated change control.</div>
+        <div class="links"><a href="lectures/week-03.html">Lecture</a><a href="quizzes/week-03-quiz.html">Quiz</a><a href="assignments/assignment-01.html">Assign. 1</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 4</span> Scope management</div>
+        <div class="topic">Requirements, the scope statement, the WBS, the 100% rule.</div>
+        <div class="links"><a href="lectures/week-04.html">Lecture</a><a href="quizzes/week-04-quiz.html">Quiz</a><a href="labs/lab-01.html">Lab 01</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 5</span> Schedule management I</div>
+        <div class="topic">Networks, estimating, the forward/backward pass, the critical path.</div>
+        <div class="links"><a href="lectures/week-05.html">Lecture</a><a href="quizzes/week-05-quiz.html">Quiz</a><a href="assignments/assignment-02.html">Assign. 2</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 6</span> Schedule management II</div>
+        <div class="topic">Gantt charts, crashing vs. fast-tracking, resource leveling, CCPM.</div>
+        <div class="links"><a href="lectures/week-06.html">Lecture</a><a href="quizzes/week-06-quiz.html">Quiz</a><a href="labs/lab-02.html">Lab 02</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 7</span> Cost &amp; Earned Value</div>
+        <div class="topic">Cost baselining and EVM — CV, SV, CPI, SPI, EAC, TCPI.</div>
+        <div class="links"><a href="lectures/week-07.html">Lecture</a><a href="quizzes/week-07-quiz.html">Quiz</a><a href="assignments/assignment-03.html">Assign. 3</a></div>
+      </div>
+      <div class="weekcard exam">
+        <div class="wk"><span class="n">Wk 8</span> Midterm + Risk I</div>
+        <div class="topic">Midterm exam (Wks 1&ndash;7); risk identification and qualitative analysis begins.</div>
+        <div class="links"><a href="lectures/week-08.html">Lecture</a><a href="exams/midterm.html">Midterm</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 9</span> Risk management II</div>
+        <div class="topic">EMV, decision trees, Monte Carlo simulation, response strategies.</div>
+        <div class="links"><a href="lectures/week-09.html">Lecture</a><a href="quizzes/week-09-quiz.html">Quiz</a><a href="labs/lab-03.html">Lab 03</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 10</span> Agile &amp; Scrum I</div>
+        <div class="topic">Manifesto, Scrum roles/events/artifacts, INVEST, story points, velocity.</div>
+        <div class="links"><a href="lectures/week-10.html">Lecture</a><a href="quizzes/week-10-quiz.html">Quiz</a><a href="assignments/assignment-04.html">Assign. 4</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 11</span> Agile &amp; Scrum II</div>
+        <div class="topic">Kanban, WIP limits, flow metrics, scaling frameworks, hybrid delivery.</div>
+        <div class="links"><a href="lectures/week-11.html">Lecture</a><a href="quizzes/week-11-quiz.html">Quiz</a><a href="labs/lab-04.html">Lab 04</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 12</span> Stakeholders &amp; comms</div>
+        <div class="topic">Power&ndash;interest, salience, engagement planning, communications, conflict.</div>
+        <div class="links"><a href="lectures/week-12.html">Lecture</a><a href="quizzes/week-12-quiz.html">Quiz</a><a href="labs/lab-05.html">Lab 05</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 13</span> Quality, resources &amp; procurement</div>
+        <div class="topic">Cost of quality, Tuckman, contract types and risk allocation, cutover.</div>
+        <div class="links"><a href="lectures/week-13.html">Lecture</a><a href="quizzes/week-13-quiz.html">Quiz</a><a href="assignments/assignment-05.html">Assign. 5</a></div>
+      </div>
+      <div class="weekcard">
+        <div class="wk"><span class="n">Wk 14</span> Monitoring, closure &amp; ethics</div>
+        <div class="topic">Phase gates, closeout, lessons learned, benefits realization, the PMI Code.</div>
+        <div class="links"><a href="lectures/week-14.html">Lecture</a><a href="labs/lab-06.html">Lab 06</a><a href="assignments/assignment-06.html">Assign. 6</a></div>
+      </div>
+      <div class="weekcard exam">
+        <div class="wk"><span class="n">Finals</span> Final exam</div>
+        <div class="topic">Cumulative, weighted ~65% to Weeks 8&ndash;14, plus an integrative scenario.</div>
+        <div class="links"><a href="exams/final.html">Final</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Browse by type</h2>
+    <div class="grid cols-3">
+      <a class="card" href="syllabus.html">
+        <span class="card-eyebrow">Reference</span>
+        <h3>Syllabus</h3>
+        <span class="card-sub">Objectives, grading, policies, and the full schedule.</span>
+      </a>
+      <a class="card" href="lectures/week-01.html">
+        <span class="card-eyebrow">14 weeks</span>
+        <h3>Lectures</h3>
+        <span class="card-sub">Slide outlines, worked examples, in-class exercises.</span>
+      </a>
+      <a class="card" href="quizzes/week-01-quiz.html">
+        <span class="card-eyebrow">12 quizzes</span>
+        <h3>Interactive quizzes</h3>
+        <span class="card-sub">Auto-graded, timed, with per-answer feedback.</span>
+      </a>
+      <a class="card" href="assignments/assignment-01.html">
+        <span class="card-eyebrow">6 assignments</span>
+        <h3>Assignments</h3>
+        <span class="card-sub">The Summit Outdoors case, with rubrics and solution keys.</span>
+      </a>
+      <a class="card" href="labs/lab-00.html">
+        <span class="card-eyebrow">7 labs</span>
+        <h3>Python labs</h3>
+        <span class="card-sub">CPM engine, EVM tracker, Monte Carlo sim, and more — with tests and a reference solution.</span>
+      </a>
+      <a class="card" href="exams/midterm.html">
+        <span class="card-eyebrow">2 exams</span>
+        <h3>Midterm &amp; final</h3>
+        <span class="card-sub">Interactive practice versions of both exams.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

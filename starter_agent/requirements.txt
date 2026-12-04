@@ -1,0 +1,7 @@
+# Four-pillar starter agent. Python 3.10+.  pip install -r requirements.txt
+anthropic==1.8.0
+python-dotenv==1.2.4
+# Web interface (server.py + static/index.html)
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+# Optional alternative interface (app.py): pip install streamlit

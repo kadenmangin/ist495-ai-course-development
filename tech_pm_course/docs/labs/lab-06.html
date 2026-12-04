@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06 — Stakeholder Analysis &amp; Comms-Plan Generator</title>
+<meta name="description" content="Lab 06 — Stakeholder Analysis &amp; Comms-Plan Generator for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 06 — Stakeholder Analysis &amp; Comms-Plan Generator</span></p><h1>Lab 06 — Stakeholder Analysis &amp; Comms-Plan Generator</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 14 · <strong>Tied to:</strong> Week 12</p>
+<h2>Background</h2>
+<p>The lightest lab: pure data processing, no new algorithm. You turn a list of stakeholders into a power–interest classification, a salience class, an engagement gap, a communications-plan table, and a channel count — the machinery behind Assignment 5. The autograder checks <code>channel_count(14) == 91</code> and <code>channel_count(18) == 153</code>, the same figures you computed by hand in that assignment.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/stakeholders.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>power_interest_quadrant(power, interest)</code></td>
+<td><code>manage_closely</code> / <code>keep_satisfied</code> / <code>keep_informed</code> / <code>monitor</code></td>
+</tr>
+<tr>
+<td><code>salience(power, legitimacy, urgency)</code></td>
+<td>the 7 Mitchell-Agle-Wood classes + <code>non_stakeholder</code></td>
+</tr>
+<tr>
+<td><code>engagement_gap(current, desired)</code></td>
+<td>signed step count on <code>unaware → leading</code></td>
+</tr>
+<tr>
+<td><code>channel_count(n)</code></td>
+<td><code>n(n-1)//2</code></td>
+</tr>
+<tr>
+<td><code>comms_plan(stakeholders)</code></td>
+<td>one row per stakeholder: name, quadrant, method, frequency</td>
+</tr>
+<tr>
+<td><code>analyze(stakeholders)</code></td>
+<td>full report + <code>priority_actions</code> sorted by gap then quadrant</td>
+</tr>
+</tbody>
+</table>
+<p><code>power</code> / <code>interest</code> accept <code>"high"</code>/<code>"low"</code> or a 1–5 number (≥ 3 is high).</p>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-06/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/stakeholders.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): run <code>analyze</code> on your Assignment 5 stakeholder list (≥ 10 people). Does the tool's <code>priority_actions</code> order match the engagement moves you prioritized by hand? Where a plain power–interest read disagreed with the salience class (e.g., store associates), which did you trust and why? AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>stakeholders.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/stakeholders.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — Stakeholder analysis &amp; communications-plan generator.
+
+A stakeholder is a dict, e.g.:
+    {"name": "CFO", "power": "high", "interest": "low",
+     "legitimacy": True, "urgency": False,
+     "current_engagement": "neutral", "desired_engagement": "supportive"}
+
+power / interest accept "high"/"low" (case-insensitive) OR a number on a 1-5
+scale where &gt;= 3 is "high".  Standard library only.
+
+Implement every function. Run:  pytest labs/lab-06/tests -v
+"""
+from __future__ import annotations
+
+ENGAGEMENT = ["unaware", "resistant", "neutral", "supportive", "leading"]
+
+_METHOD_BY_QUADRANT = {
+    "manage_closely": {"method": "interactive", "frequency": "weekly"},
+    "keep_satisfied": {"method": "push", "frequency": "monthly"},
+    "keep_informed": {"method": "push_pull", "frequency": "per_milestone"},
+    "monitor": {"method": "pull", "frequency": "as_needed"},
+}
+
+
+class StakeholderError(ValueError):
+    """Raised for an unrecognized level or a negative count."""
+
+
+def power_interest_quadrant(power, interest) -&gt; str:
+    """Return one of: "manage_closely" (high/high), "keep_satisfied" (high/low),
+    "keep_informed" (low/high), "monitor" (low/low).
+    Accept "high"/"low" (case-insensitive) or a number (&gt;= 3 is high).
+    Raise StakeholderError on an unrecognized string.
+    """
+    raise NotImplementedError
+
+
+def salience(power: bool, legitimacy: bool, urgency: bool) -&gt; str:
+    """Mitchell-Agle-Wood salience classes:
+        3 attrs -&gt; "definitive"
+        power+legitimacy -&gt; "dominant"
+        power+urgency -&gt; "dangerous"
+        legitimacy+urgency -&gt; "dependent"
+        power only -&gt; "dormant"
+        legitimacy only -&gt; "discretionary"
+        urgency only -&gt; "demanding"
+        none -&gt; "non_stakeholder"
+    """
+    raise NotImplementedError
+
+
+def engagement_gap(current: str, desired: str) -&gt; int:
+    """index(desired) - index(current) on the unaware-&gt;leading scale.
+    Raise StakeholderError on an unknown level.
+    """
+    raise NotImplementedError
+
+
+def channel_count(n: int) -&gt; int:
+    """n(n-1)//2. Raise StakeholderError if n &lt; 0."""
+    raise NotImplementedError
+
+
+def comms_plan(stakeholders: list[dict]) -&gt; list[dict]:
+    """One row per stakeholder: {"name", "quadrant", "method", "frequency"} using
+    _METHOD_BY_QUADRANT.
+    """
+    raise NotImplementedError
+
+
+def analyze(stakeholders: list[dict]) -&gt; dict:
+    """Return:
+      {"rows": [{name, quadrant, salience, engagement_gap, method, frequency}, ...],
+       "channel_count": channel_count(len(stakeholders)),
+       "priority_actions": rows with engagement_gap &gt; 0, sorted by biggest gap
+                           first, then manage_closely/keep_satisfied ahead of
+                           keep_informed/monitor, then by name}
+    For salience, treat power as high/low via the same rule as the quadrant, and
+    read legitimacy / urgency from the stakeholder dict (default False).
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 10).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quadrant</td>
+<td style="text-align: right;">3</td>
+<td>string levels; numeric threshold (3 = high); bad level raises</td>
+</tr>
+<tr>
+<td>salience</td>
+<td style="text-align: right;">1</td>
+<td>all 8 outcomes</td>
+</tr>
+<tr>
+<td>engagement gap</td>
+<td style="text-align: right;">2</td>
+<td>signed value; bad level raises</td>
+</tr>
+<tr>
+<td>channel count</td>
+<td style="text-align: right;">2</td>
+<td>14→91, 18→153, 1→0, 0→0; negative raises</td>
+</tr>
+<tr>
+<td>comms plan</td>
+<td style="text-align: right;">1</td>
+<td>quadrant → method/frequency mapping</td>
+</tr>
+<tr>
+<td>analyze</td>
+<td style="text-align: right;">1</td>
+<td>integrated row; <code>priority_actions</code> ordering (gap, then quadrant)</td>
+</tr>
+</tbody>
+</table>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analyze</code> composes the other functions (quadrant, salience, gap, channel_count) rather than re-deriving them</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>One <code>_is_high</code> helper for the string/number level parsing, used everywhere</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable; the sort key for <code>priority_actions</code> is clear</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs <code>analyze</code> on the real Assignment 5 list and compares the tool's priority order to the hand-picked one</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Thoughtful take on a power–interest vs. salience disagreement (e.g., associates as "dependent")</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>AI-use note; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li><code>channel_count</code> using <code>n*(n-1)/2</code> (float division) so <code>channel_count(14)</code> returns <code>91.0</code> — the test uses <code>==</code>, so decide whether to accept; the reference returns an <code>int</code>. If a student returns <code>91.0</code>, award the point but note the type.</li>
+<li><code>salience</code> missing the <code>non_stakeholder</code> (all-False) case → test fails.</li>
+<li><code>engagement_gap</code> returning <code>abs(...)</code> instead of a signed value → the <code>leading → supportive</code> case fails.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-06/tests -v</code> → 10/10.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>stakeholders.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/stakeholders.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 06 — Stakeholder analysis &amp; communications-plan generator (reference solution).
+
+A stakeholder is a dict, e.g.:
+    {"name": "CFO", "power": "high", "interest": "low",
+     "legitimacy": True, "urgency": False,
+     "current_engagement": "neutral", "desired_engagement": "supportive"}
+
+power / interest accept "high"/"low" (case-insensitive) OR a number on a 1-5
+scale where &gt;= 3 is "high".  Standard library only.
+"""
+from __future__ import annotations
+
+ENGAGEMENT = ["unaware", "resistant", "neutral", "supportive", "leading"]
+
+_METHOD_BY_QUADRANT = {
+    "manage_closely": {"method": "interactive", "frequency": "weekly"},
+    "keep_satisfied": {"method": "push", "frequency": "monthly"},
+    "keep_informed": {"method": "push_pull", "frequency": "per_milestone"},
+    "monitor": {"method": "pull", "frequency": "as_needed"},
+}
+
+
+class StakeholderError(ValueError):
+    """Raised for an unrecognized level or a negative count."""
+
+
+def _is_high(value) -&gt; bool:
+    if isinstance(value, str):
+        s = value.strip().lower()
+        if s in ("high", "h"):
+            return True
+        if s in ("low", "l"):
+            return False
+        raise StakeholderError(f"unrecognized level {value!r}")
+    return float(value) &gt;= 3
+
+
+def power_interest_quadrant(power, interest) -&gt; str:
+    hi_p, hi_i = _is_high(power), _is_high(interest)
+    if hi_p and hi_i:
+        return "manage_closely"
+    if hi_p and not hi_i:
+        return "keep_satisfied"
+    if not hi_p and hi_i:
+        return "keep_informed"
+    return "monitor"
+
+
+def salience(power: bool, legitimacy: bool, urgency: bool) -&gt; str:
+    p, l, u = bool(power), bool(legitimacy), bool(urgency)
+    count = p + l + u
+    if count == 3:
+        return "definitive"
+    if count == 0:
+        return "non_stakeholder"
+    if count == 2:
+        if p and l:
+            return "dominant"
+        if p and u:
+            return "dangerous"
+        return "dependent"  # l and u
+    # exactly one attribute
+    if p:
+        return "dormant"
+    if l:
+        return "discretionary"
+    return "demanding"  # urgency only
+
+
+def engagement_gap(current: str, desired: str) -&gt; int:
+    """desired index minus current index on the unaware-&gt;leading scale.
+    Positive = needs to move up; negative = currently over-engaged.
+    """
+    for label in (current, desired):
+        if label not in ENGAGEMENT:
+            raise StakeholderError(f"unknown engagement level {label!r}")
+    return ENGAGEMENT.index(desired) - ENGAGEMENT.index(current)
+
+
+def channel_count(n: int) -&gt; int:
+    """Two-way communication channels among n people: n(n-1)/2."""
+    if n &lt; 0:
+        raise StakeholderError("n must be non-negative")
+    return n * (n - 1) // 2
+
+
+def comms_plan(stakeholders: list[dict]) -&gt; list[dict]:
+    """One row per stakeholder: name, quadrant, method, frequency."""
+    rows = []
+    for s in stakeholders:
+        q = power_interest_quadrant(s["power"], s["interest"])
+        rows.append({"name": s["name"], "quadrant": q, **_METHOD_BY_QUADRANT[q]})
+    return rows
+
+
+def analyze(stakeholders: list[dict]) -&gt; dict:
+    """Full report:
+        {"rows": [ {name, quadrant, salience, engagement_gap, method, frequency}, ... ],
+         "channel_count": int,
+         "priority_actions": [rows with engagement_gap &gt; 0, biggest gap first,
+                              then manage_closely/keep_satisfied ahead of the rest]}
+    """
+    quadrant_rank = {"manage_closely": 0, "keep_satisfied": 1, "keep_informed": 2, "monitor": 3}
+    rows = []
+    for s in stakeholders:
+        q = power_interest_quadrant(s["power"], s["interest"])
+        row = {
+            "name": s["name"],
+            "quadrant": q,
+            "salience": salience(
+                _is_high(s["power"]),
+                bool(s.get("legitimacy", False)),
+                bool(s.get("urgency", False)),
+            ),
+            "engagement_gap": engagement_gap(s["current_engagement"], s["desired_engagement"]),
+            "method": _METHOD_BY_QUADRANT[q]["method"],
+            "frequency": _METHOD_BY_QUADRANT[q]["frequency"],
+        }
+        rows.append(row)
+
+    priority = [r for r in rows if r["engagement_gap"] &gt; 0]
+    priority.sort(key=lambda r: (-r["engagement_gap"], quadrant_rank[r["quadrant"]], r["name"]))
+    return {
+        "rows": rows,
+        "channel_count": channel_count(len(stakeholders)),
+        "priority_actions": priority,
+    }
+</code></pre></div></div></details><div class="prevnext"><a href="lab-05.html"><span class="lbl">← Previous</span>Lab 05</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

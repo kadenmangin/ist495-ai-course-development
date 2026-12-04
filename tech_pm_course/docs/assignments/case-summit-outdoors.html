@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Outdoors Case</title>
+<meta name="description" content="The shared running case packet used by every ETI 3XX assignment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Case Packet</span></p><h1>Case Packet — Summit Outdoors "Store Systems Modernization"</h1><p><strong>ETI 3XX: Technology Project Management</strong> · Shared case for all assignments and exams
+<strong>Version 1.0 — posted Week 1.</strong> Later assignments add detail; nothing here is contradicted later. When an assignment gives a number that conflicts with your assumptions, the assignment wins.</p>
+<blockquote>
+<p>This is a fictional company built for coursework. Any resemblance to a real retailer is coincidental.</p>
+</blockquote>
+<hr />
+<h2>1. The company</h2>
+<p><strong>Summit Outdoors, Inc.</strong> is a specialty retailer of outdoor gear and apparel (camping, climbing, trail running, paddling). Founded 1994, headquartered in Boulder, Colorado.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores</td>
+<td>120, in 22 U.S. states; formats range from 3,500 to 22,000 sq ft</td>
+</tr>
+<tr>
+<td>Employees</td>
+<td>~4,100 (≈3,400 in stores, ≈700 corporate/DC)</td>
+</tr>
+<tr>
+<td>Annual revenue</td>
+<td>≈ $452M (last fiscal year)</td>
+</tr>
+<tr>
+<td>E-commerce share of revenue</td>
+<td>6.1% (category peers average ≈ 19%)</td>
+</tr>
+<tr>
+<td>Distribution centers</td>
+<td>2 (Reno NV, Harrisburg PA)</td>
+</tr>
+<tr>
+<td>Fiscal year</td>
+<td>Feb 1 – Jan 31</td>
+</tr>
+<tr>
+<td>IT organization</td>
+<td>≈ 55 staff; balanced-matrix structure; a small (3-person) PMO</td>
+</tr>
+</tbody>
+</table>
+<p>Culture notes (from an internal assessment): moderate risk tolerance, strong store-operations identity ("the field knows best"), rewards individual tenure, tolerant of open disagreement, historically weak at cross-department coordination.</p>
+<hr />
+<h2>2. Why now — the problem</h2>
+<ol>
+<li><strong>POS end of support.</strong> The current point-of-sale software (vendor: "RegPro", on-premise, version 7) reaches <strong>end of support on September 30 next year</strong>. After that date: no security patches, and the payment processor will not certify version 7 for the next PCI-DSS cycle. Running unsupported POS through the holiday season would put card-data compliance at risk.</li>
+<li><strong>Inventory accuracy.</strong> POS and the separate legacy inventory system ("StockTrak") reconcile by an overnight batch. Mismatches average <strong>3.8%</strong> of SKUs daily; store staff spend an estimated <strong>11,000 labor-hours/year</strong> on manual corrections.</li>
+<li><strong>E-commerce underperformance.</strong> The current e-commerce site is a dated hosted template with no real tie to store inventory (no "buy online, pick up in store," no store-stock visibility). Merchandising believes online share could reach <strong>12–15%</strong> within a year of a modern platform.</li>
+<li><strong>No single view of sales.</strong> Finance assembles company sales from three extracts (POS, e-commerce, wholesale) by hand each period; the close takes 9 business days.</li>
+</ol>
+<hr />
+<h2>3. The program</h2>
+<p><strong>Name:</strong> Store Systems Modernization (a <em>program</em> containing several projects/workstreams).
+<strong>Sponsor:</strong> Dana Whitfield, VP Retail Operations.
+<strong>Program manager (the role you occupy in the assignments):</strong> reports to the sponsor; authority to direct the internal project team and to request functional-manager resources per the program charter.</p>
+<p><strong>Steering committee:</strong> CIO (Marcus Lee), CFO (Priya Raman), VP Merchandising (Tom Alvarez), VP Stores (Gwen Okafor), plus the sponsor.</p>
+<h3>Workstreams</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Workstream</th>
+<th>One-line description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS‑1</td>
+<td><strong>POS replacement</strong></td>
+<td>New cloud POS (vendor "Northstar Commerce") in all 120 stores; hardware refresh (registers, scanners, payment terminals, receipt printers)</td>
+</tr>
+<tr>
+<td>WS‑2</td>
+<td><strong>E-commerce platform</strong></td>
+<td>New cloud commerce platform; catalog, cart, checkout, payments, tax, order management; store-inventory visibility and buy-online-pickup-in-store (BOPIS)</td>
+</tr>
+<tr>
+<td>WS‑3</td>
+<td><strong>Central data warehouse</strong></td>
+<td>Cloud data warehouse; nightly feeds from POS, e-commerce, and the DC/inventory system; reconciliation and finance reporting</td>
+</tr>
+<tr>
+<td>WS‑4</td>
+<td><strong>Store rollout</strong></td>
+<td>Site network readiness, hardware staging/logistics, pilot (8 stores) then phased waves, hypercare</td>
+</tr>
+<tr>
+<td>WS‑5</td>
+<td><strong>Training &amp; change management</strong></td>
+<td>Curriculum, train-the-trainer, associate training, comms to the field</td>
+</tr>
+<tr>
+<td>WS‑6</td>
+<td><strong>Program management</strong></td>
+<td>Planning, controls, risk, stakeholder/communications, governance, closeout</td>
+</tr>
+</tbody>
+</table>
+<h3>Hard constraints</h3>
+<ul>
+<li><strong>All 120 stores live on the new POS before September 30 next year</strong> (vendor end-of-support). This date does not move.</li>
+<li><strong>Program budget ceiling: $6.2M</strong> (one-time). Recurring cloud subscription costs are a separate operating line and out of program scope.</li>
+<li><strong>No store closures</strong> for installation; cutover happens overnight or during low-traffic hours.</li>
+<li><strong>No production cutovers between November 15 and January 5</strong> (holiday freeze).</li>
+<li>Payment changes must pass the processor's certification (a fixed external lead time of about <strong>10 business days</strong> per certification cycle).</li>
+</ul>
+<h3>Key assumptions (as of Version 1.0)</h3>
+<ul>
+<li>Store broadband is "generally adequate," but bandwidth has <strong>not been individually verified</strong> at rural stores.</li>
+<li>Northstar (POS) and the chosen e-commerce vendor provide standard APIs; no custom vendor development is assumed.</li>
+<li>The internal data team (4 people) is available at ~50% allocation to the program.</li>
+<li>StockTrak (legacy inventory) will remain the system of record for inventory during this program; a StockTrak replacement is explicitly <strong>out of scope</strong>.</li>
+</ul>
+<h3>Explicitly out of scope</h3>
+<p>Self-checkout kiosks, a loyalty-program redesign, warehouse automation/robotics, replacing StockTrak, international stores, and any change to wholesale systems.</p>
+<hr />
+<h2>4. Timeline shape (indicative, not a schedule)</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Rough window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program planning &amp; vendor finalization</td>
+<td>Months 1–2</td>
+</tr>
+<tr>
+<td>Design (POS, e-comm, warehouse)</td>
+<td>Months 2–4</td>
+</tr>
+<tr>
+<td>Build &amp; integration</td>
+<td>Months 3–8</td>
+</tr>
+<tr>
+<td>Pilot (8 stores)</td>
+<td>Month 8</td>
+</tr>
+<tr>
+<td>Rollout waves (112 stores)</td>
+<td>Months 9–13</td>
+</tr>
+<tr>
+<td>Warehouse feeds incremental go-live</td>
+<td>Months 6–12</td>
+</tr>
+<tr>
+<td>Closeout</td>
+<td>Months 13–14</td>
+</tr>
+</tbody>
+</table>
+<p>Program clock: assume the program starts <strong>February 1</strong> (fiscal-year start). Month 13 ≈ mid-February the following year; the September 30 POS deadline falls around <strong>Month 8–9</strong>, which is why the pilot and first rollout waves are the tightest part of the plan.</p>
+<hr />
+<h2>5. Indicative cost picture (for planning; refine in your assignments)</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Rough one-time cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS software implementation (config, integration, PM)</td>
+<td>$1.15M</td>
+</tr>
+<tr>
+<td>POS hardware (120 stores × ~5 lanes avg + spares)</td>
+<td>$1.30M</td>
+</tr>
+<tr>
+<td>E-commerce platform implementation</td>
+<td>$1.10M</td>
+</tr>
+<tr>
+<td>Data warehouse build + integration</td>
+<td>$0.75M</td>
+</tr>
+<tr>
+<td>Store network readiness + rollout logistics (vendor)</td>
+<td>$0.95M</td>
+</tr>
+<tr>
+<td>Training &amp; change management</td>
+<td>$0.35M</td>
+</tr>
+<tr>
+<td>Program management &amp; contingency</td>
+<td>$0.60M</td>
+</tr>
+<tr>
+<td><strong>Indicative total</strong></td>
+<td><strong>≈ $6.15M</strong> (against the $6.2M ceiling)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Stakeholder roster (starter — you will expand this in Assignment 5)</h2>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role / interest</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana Whitfield</td>
+<td>Sponsor, VP Retail Operations</td>
+<td>Wants the deadline hit and the field kept happy; schedule-focused</td>
+</tr>
+<tr>
+<td>Priya Raman</td>
+<td>CFO</td>
+<td>Cost-focused; watching the $6.2M ceiling and the finance-close benefit</td>
+</tr>
+<tr>
+<td>Marcus Lee</td>
+<td>CIO</td>
+<td>Owns IT resources and architecture standards; concerned about cloud security/PCI</td>
+</tr>
+<tr>
+<td>Tom Alvarez</td>
+<td>VP Merchandising</td>
+<td>Wants e-commerce growth; skeptical the program will prioritize it over POS</td>
+</tr>
+<tr>
+<td>Gwen Okafor</td>
+<td>VP Stores</td>
+<td>Represents store managers; worried about disruption during rollout</td>
+</tr>
+<tr>
+<td>Store managers (120)</td>
+<td>Operate stores through cutover</td>
+<td>Fragmented; influence via VP Stores</td>
+</tr>
+<tr>
+<td>Store associates (~3,400)</td>
+<td>Use POS daily; will be trained</td>
+<td>High interest, low formal power; some anxiety about job impact</td>
+</tr>
+<tr>
+<td>Northstar Commerce</td>
+<td>POS vendor</td>
+<td>Contracted; delivery and support obligations</td>
+</tr>
+<tr>
+<td>E-commerce platform vendor</td>
+<td>Selected in planning</td>
+<td>Implementation partner</td>
+</tr>
+<tr>
+<td>"FieldServe" (rollout vendor)</td>
+<td>Network readiness + install crews</td>
+<td>Capacity partner for the 120-store rollout</td>
+</tr>
+<tr>
+<td>Payment processor</td>
+<td>Certifies payment changes</td>
+<td>External dependency; fixed cert lead time</td>
+</tr>
+<tr>
+<td>Internal Audit / PCI compliance</td>
+<td>Can block go-live on compliance grounds</td>
+<td>Often engaged late</td>
+</tr>
+<tr>
+<td>Data team (4)</td>
+<td>Build warehouse + feeds</td>
+<td>50% allocated; a capacity constraint</td>
+</tr>
+<tr>
+<td>Finance operations team</td>
+<td>Consumes warehouse reporting; does the close</td>
+<td>Beneficiary of WS‑3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. A few concrete numbers you may reuse</h2>
+<ul>
+<li>Stores by connectivity tier (planning estimate): <strong>86</strong> urban/suburban (good broadband), <strong>24</strong> small-metro (adequate), <strong>10</strong> rural (<strong>unverified</strong>, higher risk).</li>
+<li>SKU count in StockTrak: <strong>≈ 41,000</strong> active SKUs.</li>
+<li>Average register lanes per store: <strong>5</strong> (range 2–12).</li>
+<li>Pilot store set: 8 stores chosen to span all three connectivity tiers and both DC regions.</li>
+<li>Rollout waves after pilot: <strong>~14 stores per week</strong> target for 8 weeks, then a cleanup wave.</li>
+<li>Historical analogous data: a peer retailer's POS rollout averaged <strong>1.4 store-days of on-site effort per store</strong> and had a <strong>6%</strong> rate of stores needing a return visit.</li>
+</ul>
+<hr />
+<p><em>End of Case Packet v1.0.</em></p></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

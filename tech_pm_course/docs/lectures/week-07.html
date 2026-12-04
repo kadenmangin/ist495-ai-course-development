@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 Lecture</title>
+<meta name="description" content="Lecture notes for Week 7 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 7</span></p><h1>Week 7 — Cost Management and Earned Value Management</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 7
+<strong>Advances course objectives:</strong> 5 (estimate cost, set a baseline, use EVM)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Distinguish cost types (direct/indirect, fixed/variable, sunk) and cost estimate classes (rough order of magnitude vs. definitive).</li>
+<li>Build a time-phased cost baseline (S-curve) from the WBS and schedule, and distinguish contingency reserve from management reserve.</li>
+<li>Compute the three EVM inputs — planned value (PV), earned value (EV), actual cost (AC).</li>
+<li>Compute and interpret cost variance, schedule variance, CPI, and SPI.</li>
+<li>Forecast estimate at completion (EAC) under different assumptions, plus ETC, VAC, and TCPI.</li>
+<li>Read an EVM dashboard and recommend an action.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Why cost and schedule belong together</h3>
+<ul>
+<li>Managed separately, "we've spent 55% of the budget" tells you nothing about whether you're getting your money's worth. EVM combines scope, schedule, and cost into one performance picture.</li>
+<li>The trick EVM pulls off: express <strong>physical progress in dollars</strong> so it's comparable to spend.</li>
+</ul>
+<h3>2. Cost concepts (quick)</h3>
+<ul>
+<li><strong>Direct</strong> (this project's staff, hardware) vs. <strong>indirect / overhead</strong> (shared services, facilities allocated in).</li>
+<li><strong>Fixed</strong> (server purchase) vs. <strong>variable</strong> (per-store install labor).</li>
+<li><strong>Sunk cost</strong> — already spent, unrecoverable; must not drive future decisions (name the fallacy explicitly).</li>
+<li><strong>Life-cycle costing</strong> — count operations and support after go-live, not just build. Cheapest to build ≠ cheapest to own.</li>
+<li><strong>Estimate classes:</strong> Rough Order of Magnitude (ROM, ~−25% to +75%, early) → Budgetary → <strong>Definitive</strong> (~−5% to +10%, after detailed planning). Report the class with the number.</li>
+</ul>
+<h3>3. Estimating and budgeting</h3>
+<ul>
+<li>Estimate methods carry over from scheduling: analogous, parametric, bottom-up (most accurate, from the WBS), three-point for uncertain items.</li>
+<li><strong>Determine budget</strong> = aggregate work-package cost estimates → <strong>control accounts</strong> → project total; add <strong>contingency reserve</strong> for identified risks (inside the cost baseline); add <strong>management reserve</strong> for unknown-unknowns (outside the baseline, needs approval to use).</li>
+<li><strong>Cost baseline</strong> = time-phased budget (spend plan by period), <strong>excluding</strong> management reserve. Plotted cumulatively it's the <strong>S-curve</strong> (slow start, steep middle, tapering end).</li>
+<li><strong>BAC (budget at completion)</strong> = the total cost baseline.</li>
+</ul>
+<h3>4. The three EVM inputs (learn these cold)</h3>
+<p>At any status date:</p>
+<ul>
+<li><strong>PV — planned value</strong> = the budgeted cost of the work <strong>scheduled</strong> to be done by now. (a.k.a. BCWS.) Comes off the cost baseline.</li>
+<li><strong>EV — earned value</strong> = the budgeted cost of the work <strong>actually completed</strong> by now. (a.k.a. BCWP.) = <code>Σ (budget of completed work)</code>; for partially done work use an agreed rule (0/100, 50/50, or % complete).</li>
+<li><strong>AC — actual cost</strong> = what you <strong>actually spent</strong> to do that completed work. (a.k.a. ACWP.) From the accounting system.</li>
+<li>Mnemonic: <strong>PV = plan, EV = did, AC = paid.</strong></li>
+</ul>
+<h3>5. Variances and indices</h3>
+<ul>
+<li><strong>Cost Variance</strong> <code>CV = EV − AC</code>. Negative = over cost. ("Did we get $X of value for our spend?")</li>
+<li><strong>Schedule Variance</strong> <code>SV = EV − PV</code>. Negative = behind schedule (in dollars). Note SV is $0 at project end by construction — it's a mid-flight metric.</li>
+<li><strong>Cost Performance Index</strong> <code>CPI = EV / AC</code>. <code>&lt; 1</code> = over cost; <code>1.0</code> = on; <code>&gt; 1</code> = under. "For every $1 spent we earned $CPI of value."</li>
+<li><strong>Schedule Performance Index</strong> <code>SPI = EV / PV</code>. <code>&lt; 1</code> = behind; <code>&gt; 1</code> = ahead.</li>
+<li>Reading combos:</li>
+<li>CPI &lt; 1 and SPI &lt; 1 → over budget <strong>and</strong> behind (the dangerous quadrant).</li>
+<li>CPI &gt; 1 and SPI &lt; 1 → under budget but behind (maybe understaffed).</li>
+<li>CPI &lt; 1 and SPI &gt; 1 → ahead but burning cash (maybe over-resourced / paying overtime).</li>
+</ul>
+<h3>6. Forecasting</h3>
+<ul>
+<li><strong>EAC — estimate at completion</strong> — projected total cost. Choose the formula by what you believe about the future:</li>
+<li><strong>Current variance is atypical</strong> (one-off): <code>EAC = AC + (BAC − EV)</code>. Remaining work at planned rate.</li>
+<li><strong>Current CPI will continue</strong> (systemic): <code>EAC = BAC / CPI</code>.</li>
+<li><strong>Both CPI and SPI will continue</strong> (behind <em>and</em> over, schedule pressure will keep costing): <code>EAC = AC + (BAC − EV) / (CPI × SPI)</code>.</li>
+<li><strong>ETC — estimate to complete</strong> = <code>EAC − AC</code> (expected cost of remaining work).</li>
+<li><strong>VAC — variance at completion</strong> = <code>BAC − EAC</code> (projected total over/under; negative = projected overrun).</li>
+<li><strong>TCPI — to-complete performance index</strong> — the CPI you must average on remaining work to still hit a target:</li>
+<li>to hit BAC: <code>TCPI = (BAC − EV) / (BAC − AC)</code></li>
+<li>to hit EAC: <code>TCPI = (BAC − EV) / (EAC − AC)</code></li>
+<li>If TCPI is well above 1.0 (say &gt; 1.1) while your CPI is below 1.0, hitting the target is not credible — say so.</li>
+</ul>
+<h3>7. Rules of performance (percent-complete integrity)</h3>
+<ul>
+<li>The weak point of EVM is <strong>how EV is claimed</strong>. Padded % complete = fake EV = useless metrics.</li>
+<li>Discipline: define completion rules per work package in the WBS dictionary (0/100 for short tasks, milestone-weighted for longer, avoid subjective % where possible).</li>
+</ul>
+<h3>8. Reading an EVM dashboard (put one on screen)</h3>
+<ul>
+<li>Show a project at status date with BAC, PV, EV, AC, and the derived CV, SV, CPI, SPI, EAC, VAC, TCPI.</li>
+<li>Walk the narrative: "We planned $2.0M of work; completed $1.7M of value; paid $2.0M for it. SPI 0.85 (behind), CPI 0.85 (over). If this continues, EAC = BAC/CPI = $7.1M vs. BAC $6.0M — a projected $1.1M overrun. TCPI-to-BAC is 1.19 while we're running 0.85 — not credible. Options: de-scope phase-2 items, add management reserve, or reset the baseline with the sponsor."</li>
+</ul>
+<h3>9. EVM's limits</h3>
+<ul>
+<li>Lagging indicator — tells you where you are, not why. Pair it with risk and schedule analysis.</li>
+<li>Needs a real baseline and honest progress data; weak on highly adaptive/Agile work (use release burnup / cost-per-iteration instead, or EVM at the epic level).</li>
+<li>SV in dollars can mislead near the end (a late non-critical task can show negative SV while the critical path is fine) — cross-check with the critical path.</li>
+</ul>
+<h3>10. Assignment 3 and midterm note</h3>
+<ul>
+<li>Assignment 3 includes a small EVM status calculation and interpretation on top of the schedule/compression work.</li>
+<li><strong>Midterm next week</strong> covers Weeks 1–7: expect CPM (forward/backward pass, float, critical path), least-cost crashing reasoning, EVM computation and interpretation, plus concept/scenario questions from Weeks 1–4.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p>Summit POS workstream, status at end of month 4. <strong>BAC = $1,200,000.</strong></p>
+<p>Given:</p>
+<ul>
+<li><strong>PV</strong> (planned value to date) = <strong>$520,000</strong></li>
+<li><strong>EV</strong> (earned value to date) = <strong>$450,000</strong></li>
+<li><strong>AC</strong> (actual cost to date) = <strong>$500,000</strong></li>
+</ul>
+<p>Compute:</p>
+<ul>
+<li><code>CV = EV − AC = 450,000 − 500,000 = −$50,000</code> → over cost.</li>
+<li><code>SV = EV − PV = 450,000 − 520,000 = −$70,000</code> → behind schedule.</li>
+<li><code>CPI = EV / AC = 450,000 / 500,000 = 0.90</code> → getting $0.90 of value per $1.</li>
+<li><code>SPI = EV / PV = 450,000 / 520,000 = 0.865</code> → ~86.5% of planned progress.</li>
+<li><strong>EAC (assume CPI continues)</strong> = <code>BAC / CPI = 1,200,000 / 0.90 = $1,333,333</code>.</li>
+<li><strong>EAC (assume CPI × SPI continues)</strong> = <code>AC + (BAC − EV) / (CPI × SPI) = 500,000 + (1,200,000 − 450,000) / (0.90 × 0.865) = 500,000 + 750,000 / 0.7785 = 500,000 + 963,391 = $1,463,391</code>.</li>
+<li><strong>ETC (CPI case)</strong> = <code>EAC − AC = 1,333,333 − 500,000 = $833,333</code>.</li>
+<li><strong>VAC (CPI case)</strong> = <code>BAC − EAC = 1,200,000 − 1,333,333 = −$133,333</code> → projected overrun.</li>
+<li><strong>TCPI to hit BAC</strong> = <code>(BAC − EV) / (BAC − AC) = (1,200,000 − 450,000) / (1,200,000 − 500,000) = 750,000 / 700,000 = 1.07</code>.</li>
+<li>We're running CPI 0.90 and would need to average 1.07 — a stretch but not absurd; worth a recovery plan.</li>
+<li><strong>TCPI to hit EAC (CPI case)</strong> = <code>(1,200,000 − 450,000) / (1,333,333 − 500,000) = 750,000 / 833,333 = 0.90</code> — consistent, as expected.</li>
+</ul>
+<p>Narrative to model for students: <em>"Month 4: behind and over, both indices ~0.87–0.90. Realistic finish is $1.33M–$1.46M against a $1.20M baseline — an 11–22% overrun. Recovery to $1.20M needs sustained CPI 1.07, which we haven't shown. Recommend: (a) present a de-scope option for the two 'Should-have' POS features, (b) request $150K management reserve, (c) re-baseline if the sponsor accepts the added cost."</em></p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Each group gets a status snapshot (BAC, PV, EV, AC) for a different Summit workstream. Produce CV, SV, CPI, SPI, EAC (both formulas), VAC, and TCPI-to-BAC, then a two-sentence recommendation. One group deliberately gets a "CPI &gt; 1, SPI &lt; 1" case; another gets "CPI &lt; 1, SPI &gt; 1" — compare how the recommendations differ.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #7, due before Week 9 — note Week 8 has no post.)</strong> EVM depends on honest "% complete" reporting. In ~200 words: what pressures push people to overstate progress, and what's one practice that would reduce that pressure without micromanaging? Reply to one classmate.</li>
+<li>In class: "If SV is always $0 at the end, why track it at all?"</li>
+<li>In class: "When is it right to formally re-baseline vs. keep reporting a growing negative variance against the original plan?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>direct / indirect cost · fixed / variable cost · sunk cost fallacy · life-cycle costing · ROM vs. definitive estimate · control account · contingency reserve vs. management reserve · cost baseline · S-curve · budget at completion (BAC) · planned value (PV / BCWS) · earned value (EV / BCWP) · actual cost (AC / ACWP) · cost variance (CV) · schedule variance (SV) · cost performance index (CPI) · schedule performance index (SPI) · estimate at completion (EAC) · estimate to complete (ETC) · variance at completion (VAC) · to-complete performance index (TCPI) · rules of performance / percent-complete integrity</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Spending 50% of the budget means we're 50% done."</em> Spend (AC) is not progress (EV). That's the whole reason EVM exists.</li>
+<li><em>"Negative schedule variance means the critical path is late."</em> Not necessarily — SV aggregates all work in dollars; confirm against the critical path.</li>
+<li><em>"There's one EAC formula."</em> Pick the formula that matches your belief about whether current performance is a blip or systemic.</li>
+<li><em>"CPI above 1 is always good."</em> Could mean under-resourced and about to fall behind (check SPI).</li>
+<li><em>"EVM works everywhere."</em> It needs a stable baseline and honest progress; adaptive work needs burnup/cost-per-iteration instead.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 8 is the <strong>midterm</strong> (Weeks 1–7), then we open <strong>risk management</strong>: risk concepts and attitude, planning, identification techniques, the risk register, and qualitative analysis with the probability–impact matrix. Week 9 continues with quantitative risk analysis (EMV, decision trees, Monte Carlo) and response strategies. Assignment 4 (Risk Register &amp; Analysis) is assigned in Week 8 (Parts A–B after the Week 8 risk lecture, Part C after Week 9) and due at the start of Week 10.</p><div class="prevnext"><a href="week-06.html"><span class="lbl">← Previous</span>Week 6</a><a class="next" href="week-08.html"><span class="lbl">Next →</span>Week 8</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

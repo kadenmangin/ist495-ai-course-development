@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 6</title>
+<meta name="description" content="Assignment 6 for ETI 3XX Technology Project Management, with rubric and solution key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html" class="current">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Assignments</span> / <span>Assignment 6</span></p><h1>Assignment 6 — Project Closeout and Lessons-Learned Report</h1><p class="chip accent" style="display:inline-block;margin-bottom:1rem"><a href="case-summit-outdoors.html" style="text-decoration:none;color:inherit">📁 Summit Outdoors case packet</a></p><p><strong>ETI 3XX: Technology Project Management</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Points</strong></td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>~4.17% of course grade</td>
+</tr>
+<tr>
+<td><strong>Assigned</strong></td>
+<td>Week 13</td>
+</tr>
+<tr>
+<td><strong>Due</strong></td>
+<td>Finals week, the day before the final exam (submit on Canvas)</td>
+</tr>
+<tr>
+<td><strong>Estimated effort</strong></td>
+<td>5–7 hours</td>
+</tr>
+<tr>
+<td><strong>Objectives assessed</strong></td>
+<td>CO‑10 (monitoring, closure, governance, ethics); synthesizes CO‑1–CO‑9</td>
+</tr>
+<tr>
+<td><strong>Reading</strong></td>
+<td>Schwalbe 9e Ch. 3 (closing), Ch. 4 (closing), the posted PMI <em>Code of Ethics and Professional Conduct</em>; Week 14 lecture; Case Packet v1.0</td>
+</tr>
+<tr>
+<td><strong>Submission</strong></td>
+<td>One PDF, 5–8 pages (excluding an optional appendix). This is a written report, not a worksheet — write in full sentences with headings.</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Open resources. Generative AI permitted with an AI‑use note. Individual work.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Scenario — end-of-program snapshot</h2>
+<p>The Store Systems Modernization program has finished its rollout. You are writing the closeout report. Use these results (a Case Packet addendum):</p>
+<p><strong>Outcome vs. targets</strong></p>
+<ul>
+<li><strong>Scope:</strong> All 120 stores live on the new POS by <strong>September 22</strong> (8 days before the deadline). E-commerce platform launched with <strong>3 of 4</strong> planned increments; the 4th (advanced promotions) deferred to a phase 2. Data warehouse: POS and e-commerce feeds live; the <strong>DC/inventory feed is live but unstable</strong> (fails ~1 night in 6).</li>
+<li><strong>Schedule:</strong> POS met the hard date. E-commerce launched <strong>6 weeks late</strong>. Warehouse feeds <strong>10 weeks late</strong> overall.</li>
+<li><strong>Cost:</strong> Final one-time spend <strong>$6.71M</strong> against a <strong>$6.2M</strong> baseline (<strong>+8.2%</strong>); the steering committee approved a ceiling increase to $6.8M in Month 9 after the bandwidth issue materialized.</li>
+<li><strong>Quality:</strong> POS median transaction time <strong>41 s</strong> (target ≤ 45). POS uptime <strong>99.93%</strong> (target ≥ 99.9%). Two Severity-1 incidents during hypercare, both resolved within SLA. Daily POS↔StockTrak SKU mismatch down to <strong>1.3%</strong> (target &lt; 1.0% — not yet met). Finance monthly close <strong>6 business days</strong> (target ≤ 5 — not yet met; blocked by the unstable DC feed).</li>
+<li><strong>Risk that occurred:</strong> the rural-bandwidth risk (T1) materialized at <strong>14 stores</strong>, costing <strong>~$430K</strong> in on-site upgrades and pushing 9 stores into later waves. The SKU-corruption risk (T2) was mitigated by the profiling sprint and did <strong>not</strong> occur. The data-team-capacity risk (O1) materialized — the DC feed instability traces directly to the data team being pulled onto POS firefighting during rollout.</li>
+<li><strong>Benefits status:</strong> e-commerce share of revenue is <strong>8.4%</strong> two months post-launch (target ≥ 12% within 12 months — on track but unproven). Labor savings from inventory accuracy <strong>partially realized</strong> (~$180K annualized so far). Finance-close benefit <strong>not yet realized</strong> (DC feed).</li>
+<li><strong>Vendor performance:</strong> Northstar (POS) — strong, met dates. FieldServe (rollout) — adequate; crew shortfalls in weeks 4–5 of rollout caused a one-week wave slip. E-commerce vendor — slow on decisions, contributed to the 6-week slip. One <strong>open claim</strong>: FieldServe disputes ~$60K of charges for return visits to bandwidth-failed stores.</li>
+</ul>
+<hr />
+<h2>Part A — Phase/Program Gate &amp; Acceptance (18 points)</h2>
+<p><strong>A1 (10).</strong> The program is at its <strong>closeout gate</strong>. Recommend <strong>go-to-close / close-with-open-items / hold</strong>. Justify against: business case still valid?, deliverables accepted?, residual risk acceptable?, benefits owner assigned? List the <strong>open items</strong> that must be tracked after closure and who owns each (the unstable DC feed, the deferred e-commerce increment, the SKU-mismatch target, the FieldServe claim, the finance-close target).
+<strong>A2 (8).</strong> Write <strong>formal acceptance criteria</strong> for program closure: what specifically must be true (and who signs) for Summit to declare the program closed despite the open items. Distinguish "the program is closed" from "every benefit is realized."</p>
+<hr />
+<h2>Part B — Closeout Checklist (18 points)</h2>
+<p>Produce a <strong>closure checklist</strong> covering all of: deliverable acceptance &amp; sign-off, transition to operations (run-book, support model, monitoring, hypercare exit criteria), <strong>contract closeout</strong> (including the open FieldServe claim), resource release, financial closure (final actuals, reserve release, close cost accounts), records archive, final report, and team recognition. For each line, note <strong>status</strong> (done / open) given the scenario and the <strong>owner</strong>. Minimum 12 lines.</p>
+<hr />
+<h2>Part C — Lessons-Learned Register (28 points)</h2>
+<p>Produce a lessons-learned register with <strong>at least 8 entries</strong>. Each entry: <strong>situation → what happened → impact → root cause → specific, actionable recommendation</strong> (something a future program could actually adopt — "communicate better" earns no credit; "add a store-level bandwidth pre-check as a gate before any wave is scheduled" does). Cover at least: the bandwidth risk, the data-team capacity conflict, the schedule compression / uncrashable certification, the e-commerce vendor decision latency, the SKU-profiling sprint (a <strong>success</strong> to institutionalize), and the DC-feed instability. Mark each lesson <strong>Reinforce (worked)</strong> or <strong>Change (didn't)</strong>.</p>
+<hr />
+<h2>Part D — Benefits Realization Plan (18 points)</h2>
+<p>The project team is disbanding but the benefits are not all realized. Build a <strong>benefits realization table</strong>: each benefit from the business case, its <strong>metric and target</strong>, <strong>current value</strong>, <strong>who owns realizing it</strong> after the program closes (a named role in operations/finance/merchandising — not the PM), the <strong>measurement date(s)</strong>, and the <strong>action still required</strong>. Include a short paragraph on why benefits ownership must transfer out of the project.</p>
+<hr />
+<h2>Part E — Ethics Reflection (18 points)</h2>
+<p>During Month 8, before the pilot gate, the sponsor asked you to report the program status to the board as "green" to protect the ceiling-increase request, even though cost and the e-commerce schedule were trending red. Analyze this using the PMI Code framework:</p>
+<ul>
+<li>affected stakeholders;</li>
+<li>which <strong>Code value(s)</strong> apply (responsibility, respect, fairness, honesty) and any regulatory/governance duty;</li>
+<li>at least <strong>two options</strong> with their consequences;</li>
+<li>your <strong>recommended action</strong>, and specifically <strong>how you would document and escalate</strong> it.
+~300–400 words.</li>
+</ul>
+<hr />
+<h2>Deliverable checklist</h2>
+<ul>
+<li>[ ] Gate recommendation with justification + tracked open items and owners</li>
+<li>[ ] Formal closure acceptance criteria (with signers) distinguishing closure from full benefits realization</li>
+<li>[ ] Closeout checklist ≥12 lines with status + owner, including contract claim</li>
+<li>[ ] Lessons register ≥8 entries, each with root cause + actionable rec, tagged Reinforce/Change</li>
+<li>[ ] Benefits realization table with non-PM owners + measurement dates + remaining action</li>
+<li>[ ] Ethics reflection using the PMI Code framework, ~300–400 words</li>
+<li>[ ] AI-use note if applicable</li>
+</ul>
+<hr />
+<h2>Grading rubric (100 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary</th>
+<th>Proficient</th>
+<th>Developing</th>
+<th>Beginning</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 Gate decision</strong></td>
+<td>Defensible recommendation tested against all four gate questions; every open item has an owner</td>
+<td>Recommendation + most questions addressed</td>
+<td>Recommendation with thin justification</td>
+<td>No clear call</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>A2 Closure criteria</strong></td>
+<td>Specific, signable criteria; clean closure-vs-benefits distinction</td>
+<td>Criteria present; distinction thin</td>
+<td>Vague criteria</td>
+<td>Missing</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>B Closeout checklist</strong></td>
+<td>≥12 lines covering all required areas incl. contract claim; status + owner each</td>
+<td>10–11 lines or 1 area missing</td>
+<td>&lt; 10 or several areas missing</td>
+<td>Fragmentary</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><strong>C Lessons register</strong></td>
+<td>≥8 entries, all with true root cause + adoptable recommendation; Reinforce/Change tagged; covers the required topics</td>
+<td>6–7 solid, or 1–2 recs generic</td>
+<td>&lt; 6, or recommendations are platitudes</td>
+<td>List of complaints</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td><strong>D Benefits plan</strong></td>
+<td>Every business-case benefit, metric/target/current, <strong>non-PM</strong> owner, measurement date, remaining action; ownership-transfer rationale</td>
+<td>1 benefit or field thin</td>
+<td>Owners still the PM / no dates</td>
+<td>Missing</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><strong>E Ethics</strong></td>
+<td>Stakeholders + correct Code value(s) + regulatory/governance duty + ≥2 options with consequences + a documented/escalated action</td>
+<td>Most elements; one thin</td>
+<td>Names the issue, weak analysis</td>
+<td>Not attempted</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><strong>Professionalism</strong></td>
+<td>Report format, headings, full sentences, within length</td>
+<td>Minor issues</td>
+<td>Worksheet-style / disorganized</td>
+<td>Hard to follow</td>
+<td style="text-align: right;">−10 max penalty</td>
+</tr>
+</tbody>
+</table>
+<p><em>Late policy per syllabus §5.2. AI-use note if AI used (§5.4).</em></p>
+<hr />
+<h2>Academic integrity &amp; AI use</h2>
+<p>Individual work. This assignment is largely reflective; AI may help with structure and prose, but the judgments — especially the lessons' root causes and the ethics recommendation — must be your own and explainable. AI-use note required if used.</p><details class="solution"><summary>Solution &amp; grading key</summary><div class="solution-body"><p><strong>ETI 3XX: Technology Project Management</strong> · 100 points · Instructor / TA key</p>
+<p>This is a synthesis assignment. Grade <strong>judgment and specificity</strong>: a defensible gate call, closeout items that are actually complete/incomplete per the scenario, lessons with <em>true root causes and adoptable recommendations</em>, benefits owned by someone other than the PM, and an ethics analysis that lands on truthful reporting with a concrete escalation path.</p>
+<hr />
+<h2>Part 1 — A-grade exemplar (condensed)</h2>
+<h3>A1 — Gate decision (model)</h3>
+<p><strong>Recommendation: close-with-open-items.</strong></p>
+<ul>
+<li><em>Business case still valid?</em> Yes — the POS/PCI risk is retired, e-commerce is live and tracking toward target (8.4% at 2 months), the DCF still clears even at $6.71M.</li>
+<li><em>Deliverables accepted?</em> Mostly — POS and e-commerce increments 1–3 accepted; the DC feed and increment 4 are not, and are moved to a warranty/phase-2 backlog with acceptance criteria attached.</li>
+<li><em>Residual risk acceptable?</em> Yes, if the DC-feed instability has an owner and a fix plan; the SKU-mismatch gap (1.3% vs 1.0%) is an operational tuning item, not a program blocker.</li>
+<li><em>Benefits owner assigned?</em> This is the gate condition — closure cannot complete until Finance owns the close-time benefit and Merchandising owns the e-commerce-share benefit in writing.</li>
+</ul>
+<p><strong>Open items tracked after closure:</strong>
+| Open item | Owner |
+|---|---|
+| DC/inventory → DW feed instability (fix to &lt; 1 failure/month) | IT Operations / Data Platform manager |
+| Deferred e-commerce increment 4 (advanced promotions) | Merchandising, as a phase-2 backlog item |
+| POS↔StockTrak mismatch 1.3% → &lt; 1.0% | Store Systems operations lead |
+| FieldServe ~$60K claim | Procurement + Legal |
+| Finance close 6 → ≤ 5 days | Controller (contingent on the DC feed fix) |</p>
+<h3>A2 — Formal closure acceptance criteria (model)</h3>
+<p>Program is declared <strong>closed</strong> when: (1) POS and e-commerce increments 1–3 have signed acceptance from the business owners; (2) a signed transition-to-operations record exists (run-book delivered, support model live, hypercare exited against its criteria); (3) every open item above has a named owner, a target date, and a funding source, recorded in the operations backlog; (4) all contracts are closed or have a documented claim path (FieldServe claim assigned to Procurement); (5) financial closure is complete (final actuals booked, unused reserve released, cost accounts closed); (6) the final report and lessons register are archived; (7) sign-off by the sponsor, CIO, and CFO. <strong>Closure ≠ full benefits realization:</strong> the program delivered the <em>capabilities</em>; the e-commerce-share and finance-close <em>benefits</em> are measured months later and are owned by operations, not the (now disbanded) program.</p>
+<h3>B — Closeout checklist (sample; full ≥12)</h3>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Status</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS build &amp; payment integration — business acceptance signed</td>
+<td>Done</td>
+<td>Store Ops lead</td>
+</tr>
+<tr>
+<td>E-commerce increments 1–3 — acceptance signed</td>
+<td>Done</td>
+<td>Merchandising</td>
+</tr>
+<tr>
+<td>E-commerce increment 4 — moved to phase-2 backlog with criteria</td>
+<td>Open</td>
+<td>Merchandising</td>
+</tr>
+<tr>
+<td>DC/inventory feed — conditional acceptance + fix plan</td>
+<td>Open</td>
+<td>Data Platform mgr</td>
+</tr>
+<tr>
+<td>Run-book &amp; knowledge transfer to operations</td>
+<td>Done</td>
+<td>PM → IT Ops</td>
+</tr>
+<tr>
+<td>Support model live; hypercare exited against criteria</td>
+<td>Done</td>
+<td>Service Desk mgr</td>
+</tr>
+<tr>
+<td>Monitoring/alerting in place for POS, e-comm, feeds</td>
+<td>Partial (feed alerts noisy)</td>
+<td>IT Ops</td>
+</tr>
+<tr>
+<td>Northstar contract — final acceptance &amp; closure</td>
+<td>Done</td>
+<td>Vendor mgr</td>
+</tr>
+<tr>
+<td>FieldServe contract — <strong>open claim ~$60K</strong></td>
+<td>Open</td>
+<td>Procurement + Legal</td>
+</tr>
+<tr>
+<td>E-commerce vendor contract — closure + performance evaluation on file</td>
+<td>Done</td>
+<td>Vendor mgr</td>
+</tr>
+<tr>
+<td>Resource release — team back to functional managers / phase-2</td>
+<td>In progress</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Financial closure — final actuals ($6.71M), reserve release, accounts closed</td>
+<td>Open</td>
+<td>Program finance analyst</td>
+</tr>
+<tr>
+<td>Records archive — plan, baselines, registers, decisions, contracts</td>
+<td>Open</td>
+<td>PMO</td>
+</tr>
+<tr>
+<td>Final report issued to steering committee</td>
+<td>Open</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Team recognition / retrospective held</td>
+<td>Open</td>
+<td>PM</td>
+</tr>
+</tbody>
+</table>
+<h3>C — Lessons-learned register (sample entries; full ≥8)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Situation → what happened → impact</th>
+<th>Root cause</th>
+<th>Actionable recommendation</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rural bandwidth assumed "adequate"; 14 stores failed on cutover → ~$430K upgrades, 9 stores rescheduled</td>
+<td>An unvalidated planning assumption was carried into scheduling without a verification step</td>
+<td>Make a per-store network/latency test a <strong>mandatory gate</strong> that must pass before a store enters any rollout wave; budget a bandwidth-remediation line from day one</td>
+<td>Change</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data team (50% allocated) pulled onto POS firefighting during rollout → DC feed shipped unstable, 10 weeks late, finance-close benefit unrealized</td>
+<td>No protected-capacity mechanism; shared resource with an implicit "POS wins" priority under pressure</td>
+<td>For any shared critical resource, get a <strong>written capacity commitment with backfill</strong> and a change-control rule before its capacity can be reallocated</td>
+<td>Change</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Schedule compressed to protect the date; certification (F) left as an uncrashable 10-day step on the critical path</td>
+<td>Compression analysis optimized cost per day without weighting <em>un-compressible external</em> steps</td>
+<td>In compression, flag external fixed-lead steps as constraints; <strong>book and pre-check</strong> them first; hold reserve specifically against them</td>
+<td>Change</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E-commerce vendor slow on decisions → contributed 6 weeks of the launch slip</td>
+<td>No decision-turnaround SLA in the contract; no single empowered product owner early</td>
+<td>Put a <strong>decision-response SLA</strong> in implementation contracts; name an empowered product owner before kickoff</td>
+<td>Change</td>
+</tr>
+<tr>
+<td>5</td>
+<td>$50K legacy-data profiling &amp; cleanup sprint run early → SKU-corruption risk did <strong>not</strong> occur; migration reconciled cleanly</td>
+<td>Early data profiling + iterated mock migrations + business sign-off</td>
+<td><strong>Institutionalize</strong> a data-profiling spike in the first 60 days of any integration/migration program; make business sign-off on reconciliation a standard gate</td>
+<td>Reinforce</td>
+</tr>
+<tr>
+<td>6</td>
+<td>POS workstream hit its hard date 8 days early with quality targets met</td>
+<td>Hard external deadline forced early scope discipline, a real pilot gate, and protected focus</td>
+<td>Keep the <strong>pilot-gate go/no-go with objective criteria</strong>; resist the pressure to skip the pilot to "save time"</td>
+<td>Reinforce</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Ceiling raised to $6.8M in Month 9 <em>after</em> the bandwidth risk hit</td>
+<td>Original $6.2M ceiling was set before risk was quantitatively priced</td>
+<td>Price identified risk (EMV/simulation) <strong>before</strong> the ceiling is fixed; present the funded-vs-unfunded risk gap to the steering committee at chartering</td>
+<td>Change</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Monitoring/alerting for the feeds is "noisy," so operations can't tell a real failure from a false alarm</td>
+<td>Alerting thresholds were built for go-live, never tuned; transition treated monitoring as "delivered" not "operable"</td>
+<td>Transition criteria must include a <strong>2-week operational shakedown</strong> of monitoring with the ops team before sign-off</td>
+<td>Change</td>
+</tr>
+</tbody>
+</table>
+<h3>D — Benefits realization plan (model)</h3>
+<table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Metric / target</th>
+<th>Current</th>
+<th>Owner (post-close)</th>
+<th>Measurement date(s)</th>
+<th>Remaining action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-commerce growth</td>
+<td>Online share ≥ 12% within 12 mo of launch</td>
+<td>8.4% at 2 mo</td>
+<td><strong>VP Merchandising</strong> (via e-comm director)</td>
+<td>Months 6 and 12 post-launch</td>
+<td>Ship increment 4; conversion optimization; marketing plan</td>
+</tr>
+<tr>
+<td>Inventory-accuracy labor savings</td>
+<td>≥ $250K/yr; mismatch &lt; 1.0%</td>
+<td>~$180K annualized; mismatch 1.3%</td>
+<td><strong>Store Systems operations lead</strong></td>
+<td>Quarterly</td>
+<td>Tune POS↔StockTrak sync rules; retrain 20 low-adherence stores</td>
+</tr>
+<tr>
+<td>Faster finance close</td>
+<td>≤ 5 business days</td>
+<td>6 days</td>
+<td><strong>Controller</strong></td>
+<td>Next 3 close cycles</td>
+<td>Stabilize DC feed; automate the last manual reconciliation step</td>
+</tr>
+<tr>
+<td>PCI/security risk retired</td>
+<td>Supported POS, current cert</td>
+<td>Achieved</td>
+<td><strong>CISO / IT Ops</strong></td>
+<td>Annual re-cert</td>
+<td>Maintain patch cadence; annual certification</td>
+</tr>
+</tbody>
+</table>
+<p>Paragraph (model): "The program built the capability; the value shows up in operations over the following year through adoption, tuning, and business process change the project team is not staffed to do. If ownership is not transferred to named operational leaders with measurement dates, the benefits become nobody's job and the business case quietly goes unrealized — the single most common way a 'successful' project fails to pay back."</p>
+<h3>E — Ethics reflection (model, ~350 words)</h3>
+<p>"<strong>Affected stakeholders:</strong> the board (making a funding decision on the information I provide), the sponsor (whose ceiling-increase request is at stake), the steering committee, the program team, and ultimately Summit's shareholders and the store operations that depend on an adequately funded program.</p>
+<p><strong>Applicable Code values:</strong> primarily <strong>honesty</strong> — the Code requires truthful communication and not creating false impressions, and reporting 'green' while cost and the e-commerce schedule trend red is a false impression by selective presentation. <strong>Responsibility</strong> also applies: I own the accuracy of my status reports. There is additionally a <strong>governance duty</strong> — the board relies on management representations; a knowingly misleading status to a governing body can expose the company and me to real liability, separate from the professional code.</p>
+<p><strong>Options.</strong> (1) <em>Report green as asked.</em> Consequence: the ceiling request may succeed on false pretenses; when the bandwidth cost lands anyway, the board learns the report was wrong, the sponsor and I lose credibility, and future honest 'reds' are not believed. (2) <em>Report the true status — amber/red on cost and the e-commerce schedule — with the mitigation plan and the specific ask.</em> Consequence: a harder conversation now; the ceiling request is framed as 'we found a real risk, here is the plan and the number,' which is a stronger and defensible basis for approval. (3) <em>Refuse to present at all.</em> Consequence: avoids the lie but also abandons the sponsor and the team; not leadership.</p>
+<p><strong>Recommended action:</strong> Option 2. I would tell the sponsor directly that I will present the accurate status and that an honest 'we hit a known risk, here's the funded plan' is a better case to the board than a green light that unravels in a month. I would put the true RAG status, the EVM forecast, the bandwidth risk and its cost range, and the explicit funding ask in the written board pack; email the sponsor a summary of that recommendation before the meeting so the disagreement and my position are documented; and, if instructed in writing to misrepresent the status, escalate to the CIO and, if needed, the audit committee, and decline to sign a status I know to be false."</p>
+<hr />
+<h2>Part 2 — Per-criterion grading guidance</h2>
+<ul>
+<li><strong>A1 (10):</strong> must land on a defensible call (close-with-open-items is the natural one; "hold" is defensible only with a strong argument that a specific open item is a true blocker) and test it against all four gate questions; every listed open item needs an owner. −2 per gate question not addressed; −1 per ownerless open item.</li>
+<li><strong>A2 (8):</strong> criteria must be specific and signable; must explicitly separate "closed" from "benefits realized." A restatement of "the project is done" → 3.</li>
+<li><strong>B (18):</strong> ≥12 lines; must include deliverable acceptance, transition to ops, <strong>contract closeout incl. the FieldServe claim</strong>, resource release, financial closure, archive, final report, recognition. Status must match the scenario (e.g., financial closure is <em>open</em> — final actuals not yet booked). −1.5 per missing required area; −0.5 per line missing status or owner.</li>
+<li><strong>C (28):</strong> ~3.5 per entry. Full entry needs a <em>true</em> root cause (not a restated symptom) and a recommendation a future program could put in a template or gate. Platitudes ("communicate more," "plan better") → 1 max for that entry. Must include at least one <strong>Reinforce</strong> (the profiling sprint and/or the pilot gate). Must cover the required topics; −2 per required topic missing.</li>
+<li><strong>D (18):</strong> every business-case benefit present with metric/target/current/owner/date/action. <strong>Owner must not be the PM or the program</strong> — that is the point of the section; any benefit still owned by the project caps D at 10. The transfer-rationale paragraph is worth ~4.</li>
+<li><strong>E (18):</strong> needs stakeholders + the correct Code value (<strong>honesty</strong> central; responsibility secondary) + recognition of the governance/legal dimension + ≥2 options with real consequences + a recommendation that includes <em>documenting and escalating</em> (email trail, escalate to CIO/audit committee, decline to sign). Landing on "report green" → 3 max. Landing on "report the truth" without any documentation/escalation mechanism → 12 max.</li>
+<li><strong>Professionalism (−10 max):</strong> worksheet fragments instead of a written report, no headings, over/under length, missing AI-use note.</li>
+</ul>
+<h3>Score bands</h3>
+<ul>
+<li><strong>90–100:</strong> defensible gate call tested against all criteria; complete closeout checklist matching the scenario status; ≥8 lessons with real root causes and adoptable recommendations incl. a Reinforce; benefits owned by named non-PM roles with dates; ethics analysis lands on truthful reporting with a concrete escalation path.</li>
+<li><strong>75–89:</strong> solid but lessons are partly generic, or a benefit is still PM-owned, or the ethics escalation mechanism is thin.</li>
+<li><strong>60–74:</strong> gate call weakly justified; checklist missing areas; lessons read as complaints; benefits table lacks owners/dates.</li>
+<li><strong>&lt; 60:</strong> no clear gate decision; lessons are platitudes; ethics section endorses the misrepresentation or dodges it.</li>
+</ul></div></details><div class="prevnext"><a href="assignment-05.html"><span class="lbl">← Previous</span>Assignment 5</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

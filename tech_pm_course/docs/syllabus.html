@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus</title>
+<meta name="description" content="ETI 3XX course syllabus: description, objectives, grading, policies, and the 14-week schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="index.html">ETI 3XX</a><nav class="nav-links"><a href="syllabus.html">Syllabus</a><a href="lectures/week-01.html">Lectures</a><a href="quizzes/week-01-quiz.html">Quizzes</a><a href="assignments/assignment-01.html">Assignments</a><a href="labs/lab-00.html">Labs</a><a href="exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="index.html">Course Home</a> / <span>Syllabus</span></p><h1>ETI 3XX: Technology Project Management</h1><p><strong>College of Information Sciences and Technology, The Pennsylvania State University</strong>
+Instructor: Dr. Kaamran Raahemifar
+Term: [Fall 2026] · Credits: 3 · Format: [In person, 2 × 75 min/week] · Prerequisites: [junior standing in ETI or a related business-technology major]</p>
+<blockquote>
+<p>Placeholders in brackets (course number, term, meeting times, room, office hours, LMS links) are set by the instructor before publishing. Everything else is complete.</p>
+</blockquote>
+<hr />
+<h2>1. Course Description</h2>
+<p>Technology projects fail at a stubbornly high rate — over budget, past deadline, or delivering something the business cannot use. This course teaches the discipline that reduces those failures: <strong>project management applied to enterprise technology and IT integration work.</strong></p>
+<p>Students learn the full project life cycle — chartering, scope definition, scheduling, budgeting, risk management, quality, procurement, and closure — and practice each on a running case study: <em>Summit Outdoors</em>, a 120-store outdoor retailer replacing its legacy point-of-sale and inventory systems and integrating them with a new e-commerce platform and a central data warehouse over 14 months.</p>
+<p>The course covers both <strong>predictive (plan-driven)</strong> management and <strong>Agile/Scrum</strong>, and the <strong>hybrid</strong> approaches most enterprises actually use. It is not a certification prep course, though it aligns with the PMI framework and the <em>PMBOK Guide</em>. It is also not a programming course, but several labs use short Python scripts to build the analytical tools a technology project manager relies on (a critical-path calculator, an earned-value tracker, a Monte Carlo risk simulation). No prior Python is assumed beyond one introductory programming course; every lab ships with starter code and a worked solution.</p>
+<p><strong>Anchor text:</strong> Kathy Schwalbe, <em>Information Technology Project Management</em>, 9th edition (Cengage). Earlier editions (7th–8th) are acceptable; chapter numbers match closely and any differences are noted in the weekly schedule. Supplemental readings (PMI, OpenStax, practitioner articles) are posted on the LMS and are free.</p>
+<hr />
+<h2>2. Learning Objectives</h2>
+<p>By the end of the course, a successful student can:</p>
+<ol>
+<li><strong>Explain</strong> the role and value of project management in enterprise technology and IT integration contexts, and distinguish predictive, Agile, and hybrid delivery approaches, including when each is appropriate.</li>
+<li><strong>Develop</strong> a project charter and a business case that connect a technology project to measurable organizational goals.</li>
+<li><strong>Define and control</strong> project scope using requirements analysis, a work breakdown structure (WBS), and formal change control.</li>
+<li><strong>Build and analyze</strong> a project schedule using activity sequencing, network diagrams, the critical path method (CPM), and schedule-compression techniques (crashing, fast-tracking).</li>
+<li><strong>Estimate</strong> costs, establish a cost baseline, and assess project performance and forecasts using Earned Value Management (EVM).</li>
+<li><strong>Identify, analyze</strong> (qualitatively and quantitatively), and <strong>plan responses to</strong> project risks, including expected monetary value and Monte Carlo simulation.</li>
+<li><strong>Apply</strong> Scrum and Kanban to plan and track iterative delivery — backlog management, estimation, velocity, and burndown/burnup metrics.</li>
+<li><strong>Analyze</strong> stakeholders and <strong>design</strong> communication and engagement strategies for diverse, distributed, and cross-organizational teams.</li>
+<li><strong>Plan</strong> for quality, human resources, and procurement in IT integration projects, including data migration, cutover, and vendor selection and contract types.</li>
+<li><strong>Evaluate</strong> project monitoring, control, and closure practices — performance reporting, governance/PMO structures, lessons learned — and apply professional and ethical standards.</li>
+</ol>
+<p>Each weekly lecture file lists the subset of these objectives it advances, plus week-level objectives.</p>
+<hr />
+<h2>3. Required Materials &amp; Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schwalbe, <em>IT Project Management</em>, 9e</td>
+<td>7e/8e acceptable. Library reserve copies available.</td>
+<td>~$60–130 (rental cheaper)</td>
+</tr>
+<tr>
+<td>Laptop with Python 3.10+</td>
+<td>Any OS. Setup guide posted Week 1; verified in Lab 00.</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Spreadsheet software</td>
+<td>Excel, Google Sheets, or LibreOffice Calc.</td>
+<td>Free option available</td>
+</tr>
+<tr>
+<td>A scheduling tool (optional)</td>
+<td>ProjectLibre (free) or MS Project (Azure for Students). Used for one lecture demo and optionally Assignment 3.</td>
+<td>Free option available</td>
+</tr>
+<tr>
+<td>LMS (Canvas)</td>
+<td>All submissions, quizzes, grades, discussion.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Students who cannot access a required tool should contact the instructor in Week 1; alternatives are available for every item.</p>
+<hr />
+<h2>4. Grading</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly quizzes</td>
+<td>10%</td>
+<td>12 quizzes, numbered by week: Weeks 1–7 and 9–13 (there is no Quiz 8 — Week 8 is the midterm). Lowest <strong>2</strong> scores dropped, so up to two missed quizzes cost nothing. Taken on Canvas, 15 min, open-notes, due before the first class meeting of the following week.</td>
+</tr>
+<tr>
+<td>Assignments (6)</td>
+<td>25%</td>
+<td>Analysis/writing deliverables on the <em>Summit Outdoors</em> case. Equal weight, ~4.17% each.</td>
+</tr>
+<tr>
+<td>Labs (7)</td>
+<td>25%</td>
+<td>Lab 00 (environment setup) is credit/no-credit and worth <strong>1%</strong>. Labs 01–06 are Python tools worth <strong>4% each</strong> (24% total).</td>
+</tr>
+<tr>
+<td>Midterm exam</td>
+<td>15%</td>
+<td>Week 8, in class. Covers Weeks 1–7. Mixed format (see §6).</td>
+</tr>
+<tr>
+<td>Final exam</td>
+<td>20%</td>
+<td>Finals week. Cumulative, weighted ~65% toward Weeks 8–14.</td>
+</tr>
+<tr>
+<td>Participation &amp; discussion</td>
+<td>5%</td>
+<td>Two parts: <strong>Canvas discussion (3%)</strong> — 11 short posts (~200 words + one reply), one in each of Weeks 1–7 and 9–12; prompts are in the weekly lecture files; graded complete / partial / missing, lowest 1 dropped; and <strong>in-class exercise engagement (2%)</strong> — participating in the hands-on segments. See §5.1 and §5.4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Letter grades</strong> (Penn State standard):</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>A−</th>
+<th>B+</th>
+<th>B</th>
+<th>B−</th>
+<th>C+</th>
+<th>C</th>
+<th>D</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>93–100</td>
+<td>90–92.9</td>
+<td>87–89.9</td>
+<td>83–86.9</td>
+<td>80–82.9</td>
+<td>77–79.9</td>
+<td>70–76.9</td>
+<td>60–69.9</td>
+<td>&lt;60</td>
+</tr>
+</tbody>
+</table>
+<p>Grades are not curved. They may be adjusted <strong>upward</strong> at the instructor's discretion if aggregate performance indicates an assessment was miscalibrated; they are never adjusted downward.</p>
+<p><strong>Rounding:</strong> final percentages are rounded to one decimal place, then to the nearest whole number only at the letter-grade boundary (e.g., 89.95 → A−; 89.94 → B+).</p>
+<hr />
+<h2>5. Policies</h2>
+<h3>5.1 Attendance &amp; Participation</h3>
+<p>Attendance is expected. The in-class-engagement portion of the participation grade (2%) is scored on the hands-on class segments you take part in; <strong>4 or more</strong> unexcused absences from days with a graded in-class exercise will reduce it, and the instructor may also reduce it for chronic lateness or disengagement. Excused absences (illness, university-sanctioned travel, religious observance, family emergency) do not count against you — notify the instructor by email, in advance when possible. An in-class exercise missed for an excused absence can be made up within one week for full credit.</p>
+<h3>5.2 Late Work</h3>
+<ul>
+<li><strong>Assignments and Labs 01–06:</strong> accepted up to <strong>72 hours</strong> late at a penalty of <strong>10% of the earned score per 24 hours</strong> (or part thereof). After 72 hours, a score of 0 is recorded, but you should still submit — a late submission of reasonable quality earns at least 50% if it is the only missing major deliverable at semester's end (instructor discretion, one-time).</li>
+<li><strong>Quizzes:</strong> no late submissions (the two-lowest-dropped rule covers missed quizzes). A documented emergency spanning a quiz window is handled individually.</li>
+<li><strong>Exams:</strong> makeups only for documented, university-recognized conflicts, arranged in advance.</li>
+<li><strong>Extensions:</strong> request at least 48 hours before the deadline for any reason; a first extension of up to 72 hours is granted routinely, no penalty.</li>
+</ul>
+<h3>5.3 Academic Integrity</h3>
+<p>All work is governed by the Penn State Academic Integrity policy and the College of IST honor code. Violations (plagiarism, unauthorized collaboration, fabrication, submitting another's work) are reported to the College and can result in a failing grade for the course.</p>
+<ul>
+<li><strong>Assignments &amp; exams:</strong> individual work unless explicitly labeled a group deliverable.</li>
+<li><strong>Labs:</strong> you may discuss approach with classmates, but the code and write-up you submit must be your own. Do not share solution files.</li>
+<li><strong>Cite</strong> any source you quote, paraphrase, or adapt code from (including course materials and online sources), using a consistent style.</li>
+</ul>
+<h3>5.4 Generative AI Policy</h3>
+<p>Generative AI tools (ChatGPT, Claude, Copilot, etc.) are <strong>permitted with attribution</strong> on labs and assignments, and <strong>prohibited</strong> on quizzes and exams.</p>
+<ul>
+<li>When you use an AI tool on a deliverable, add a short <strong>"AI Use" note</strong>: which tool, what you asked it for, and what you changed. One or two sentences is enough.</li>
+<li>You are responsible for everything you submit. AI-generated errors are your errors. AI-generated text that you cannot explain in your own words will be treated as an integrity issue.</li>
+<li>Using AI to complete a quiz or exam, or to write a reflection/discussion post you present as your own thinking, is a violation.</li>
+</ul>
+<p>This policy exists because project managers use these tools in practice; the skill being graded is judgment, not typing.</p>
+<h3>5.5 Disability Accommodations</h3>
+<p>Penn State welcomes students with disabilities. Contact Student Disability Resources (SDR) to establish accommodations, then share your accommodation letter with the instructor as early in the term as possible so arrangements can be made. Accommodations are not retroactive.</p>
+<h3>5.6 Communication</h3>
+<ul>
+<li><strong>Email</strong> is the primary channel; expect a reply within <strong>1 business day</strong> (Mon–Fri). Put "ETI3XX" in the subject line.</li>
+<li><strong>Announcements</strong> go through Canvas; check at least every 48 hours.</li>
+<li><strong>Questions about grading:</strong> wait 24 hours after a grade is posted, then email within one week with a specific description of the item you want re-reviewed. Re-grades may move a score in either direction.</li>
+</ul>
+<h3>5.7 Weekly Time Expectation</h3>
+<p>A 3-credit course expects roughly <strong>9 hours/week</strong> total: ~2.5 in class, ~6.5 outside (reading, quiz, lab or assignment work, discussion). Weeks with a major deliverable due run higher; reading-only weeks run lower.</p>
+<h3>5.8 Counseling &amp; Well-Being</h3>
+<p>If stress, anxiety, or a personal crisis is affecting your work, Penn State Counseling and Psychological Services (CAPS) is free and confidential. Tell the instructor as much or as little as you want; deadlines can be adjusted for genuine emergencies.</p>
+<hr />
+<h2>6. Assessment Formats</h2>
+<ul>
+<li><strong>Quizzes:</strong> ~10 items — multiple choice, multiple answer, numeric entry, and short answer — auto- and hand-graded on Canvas. Test recall and light application of that week's concepts; quantitative weeks (5–7, 9, 11) include calculation items.</li>
+<li><strong>Assignments:</strong> 2–5 page deliverables (documents, tables, diagrams) on the <em>Summit Outdoors</em> case, graded by rubric. Each rubric is attached to the assignment file.</li>
+<li><strong>Labs:</strong> a Python script or module plus a short write-up. Graded by an autograder (<code>pytest</code>, ~70% of lab points) and a rubric for code quality and the write-up (~30%). Every lab file states the split.</li>
+<li><strong>Midterm:</strong> 75 minutes. ~40% multiple choice/short answer, ~35% quantitative problems (CPM, EVM, estimating), ~25% short essay/scenario analysis. One double-sided page of handwritten or typed notes allowed. A standalone calculator is allowed; phones, laptops, and smartwatches are not.</li>
+<li><strong>Final:</strong> 110 minutes. Same style and rules as the midterm, cumulative, with an added integrative scenario question. Two double-sided pages of notes allowed.</li>
+</ul>
+<hr />
+<h2>7. Weekly Schedule</h2>
+<p>Readings are from Schwalbe 9e unless noted. "Due" items are due at the start of the first class of the week shown, except quizzes (due before the following week). The <em>Summit Outdoors</em> case packet is posted in Week 1 and used throughout.</p>
+<table>
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Reading</th>
+<th>Due this week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Course intro; what is a project; the value of IT project management.</strong> Project vs. operations; the triple constraint / competing demands; project success criteria and failure statistics; PMI, the <em>PMBOK Guide</em>, and the Agile landscape; the PM role.</td>
+<td>Ch. 1</td>
+<td>Lab 00 (setup) by end of week; Quiz 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>The IT project context.</strong> Systems view of IT projects; organizational structures (functional/matrix/projectized) and culture; project vs. product life cycles; the SDLC; predictive vs. adaptive life cycles; the five process groups.</td>
+<td>Ch. 2–3</td>
+<td>Quiz 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Project integration management.</strong> Business case; project charter; assumptions and constraints; the project management plan; kickoff; integrated change control; project governance and the PMO.</td>
+<td>Ch. 4</td>
+<td>Quiz 3 · <em>(Assignment 1 assigned Week 2; Assignment 2 assigned this week)</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Scope management.</strong> Requirements elicitation and documentation; the scope statement; building a WBS (decomposition, the 100% rule, the WBS dictionary); scope baseline; scope creep; validate vs. control scope.</td>
+<td>Ch. 5</td>
+<td><strong>Assignment 1: Business Case &amp; Project Charter</strong> due; <strong>Lab 01: WBS Builder &amp; Validator</strong> due; Quiz 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Schedule management I.</strong> Activity definition and sequencing; precedence diagramming; estimating durations (analogous, parametric, three-point/PERT); forward and backward pass; the critical path method; float/slack.</td>
+<td>Ch. 6 (§6.1–6.5)</td>
+<td><strong>Assignment 2: Scope Statement &amp; WBS</strong>; Quiz 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Schedule management II.</strong> Gantt charts and milestones; schedule baseline; schedule compression (crashing vs. fast-tracking) and their trade-offs; resource loading and leveling; critical chain; scheduling tools (ProjectLibre/MS Project demo).</td>
+<td>Ch. 6 (§6.6–6.8), App. A</td>
+<td><strong>Lab 02: Critical Path Method Engine</strong>; Quiz 6</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Cost management &amp; Earned Value Management.</strong> Cost types and estimating; the cost baseline and S-curve; contingency vs. management reserve; EVM (PV, EV, AC; CV, SV, CPI, SPI); forecasting (EAC, ETC, VAC, TCPI); interpreting an EVM dashboard.</td>
+<td>Ch. 7</td>
+<td><strong>Assignment 3: Schedule &amp; Compression Analysis</strong>; Quiz 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Midterm exam</strong> (Weeks 1–7). Second meeting: <strong>Risk management I</strong> — risk concepts and attitude; risk management planning; risk identification (checklists, SWOT, assumptions analysis); the risk register; qualitative analysis and the probability–impact matrix.</td>
+<td>Ch. 11 (§11.1–11.4)</td>
+<td><strong>Midterm</strong> (in class); <em>no quiz</em></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Risk management II.</strong> Quantitative analysis: expected monetary value and decision trees; three-point estimates; Monte Carlo simulation; risk response strategies (avoid/transfer/mitigate/accept; escalate; exploit/share/enhance); reserves; monitoring and control.</td>
+<td>Ch. 11 (§11.5–11.7)</td>
+<td><strong>Lab 03: Earned Value Management Tracker</strong>; Quiz 9</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Agile &amp; Scrum I.</strong> The Agile Manifesto and principles; empirical process control; the Scrum framework — roles, events, artifacts; user stories and acceptance criteria; the product backlog; estimation (story points, planning poker); definition of done.</td>
+<td>Ch. 6 Agile sections + posted Scrum Guide</td>
+<td><strong>Assignment 4: Risk Register &amp; Analysis</strong>; Quiz 10</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Agile &amp; Scrum II; scaling and hybrid.</strong> Sprint execution and flow; Kanban and WIP limits; velocity, burndown/burnup, and forecasting; scaling frameworks (SAFe/LeSS) at a survey level; hybrid / "water-Scrum-fall"; Agile contracting; choosing an approach for integration work.</td>
+<td>Posted readings</td>
+<td><strong>Lab 04: Monte Carlo Risk Simulation</strong>; Quiz 11</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Stakeholder &amp; communications management.</strong> Stakeholder identification and analysis (power–interest grid, salience); the engagement plan and engagement-assessment matrix; communications planning; status reporting and information radiators; managing expectations and conflict; virtual and cross-organizational teams.</td>
+<td>Ch. 10, Ch. 13</td>
+<td><strong>Lab 05: Scrum Metrics &amp; Burndown</strong>; Quiz 12</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Quality, resources &amp; procurement for IT integration.</strong> Quality planning and control; cost of quality; testing and defect management; resource management and team development (Tuckman); make-or-buy; contract types (FFP, T&amp;M, cost-reimbursable) and risk allocation; vendor selection and the SOW; the specifics of data migration and cutover.</td>
+<td>Ch. 8, Ch. 9, Ch. 12</td>
+<td><strong>Assignment 5: Stakeholder &amp; Communications Plan</strong>; Quiz 13</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Monitoring, control, closure &amp; professional responsibility.</strong> Integrated performance reporting; managing change during execution; project and phase closure; administrative and contract closeout; lessons learned and the retrospective; portfolio and program context; ethics and the PMI Code of Conduct. Course synthesis and final review.</td>
+<td>Ch. 3 (closing), Ch. 4 (closing), posted PMI Code</td>
+<td><strong>Lab 06: Stakeholder Analysis &amp; Comms-Plan Generator</strong> (lightest lab — data processing, no new algorithm); <em>no quiz</em></td>
+</tr>
+<tr>
+<td>Finals</td>
+<td><strong>Final exam</strong> — cumulative, integrative scenario.</td>
+<td>—</td>
+<td><strong>Final exam</strong>; <strong>Assignment 6: Project Closeout &amp; Lessons-Learned Report</strong> (reflective; assigned Week 13, due the day before the final)</td>
+</tr>
+</tbody>
+</table>
+<h3>Deliverable count summary</h3>
+<ul>
+<li><strong>12 quizzes</strong> (Weeks 1–7 and 9–13; lowest 2 dropped)</li>
+<li><strong>6 assignments</strong> (running <em>Summit Outdoors</em> case): Business Case &amp; Charter → Scope &amp; WBS → Schedule → Risk → Stakeholder/Comms → Closeout. Each is <strong>assigned when its topic is taught and due about two weeks later</strong> (A1 due Wk 4, A2 Wk 5, A3 end of Wk 7, A4 Wk 10, A5 Wk 13, A6 finals week). Assignment PDFs on Canvas carry the exact dates.</li>
+<li><strong>7 labs</strong>: Lab 00 setup (credit/no-credit) + Labs 01–06 Python tools (due Wk 4, 6, 9, 11, 12, 14)</li>
+<li><strong>Midterm</strong> (Week 8) and <strong>Final</strong> (finals week)</li>
+<li><strong>Weeks with two major deliverables due:</strong> Week 4 (Assignment 1 + Lab 01). All other weeks have at most one assignment or one lab due, plus the weekly quiz.</li>
+</ul>
+<h3>Mapping of assessments to objectives</h3>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Quizzes</th>
+<th>Assignments</th>
+<th>Labs</th>
+<th>Exams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Value / approaches</td>
+<td>Q1–2, 10–11</td>
+<td>—</td>
+<td>—</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>2 Charter / business case</td>
+<td>Q3</td>
+<td>A1</td>
+<td>—</td>
+<td>M</td>
+</tr>
+<tr>
+<td>3 Scope / WBS</td>
+<td>Q4</td>
+<td>A2</td>
+<td>L01</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>4 Schedule / CPM</td>
+<td>Q5–6</td>
+<td>A3</td>
+<td>L02</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>5 Cost / EVM</td>
+<td>Q7</td>
+<td>A3 (light), A6</td>
+<td>L03</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>6 Risk</td>
+<td>Q9</td>
+<td>A4</td>
+<td>L03 (reserves), L04</td>
+<td>M, F</td>
+</tr>
+<tr>
+<td>7 Agile / Scrum</td>
+<td>Q10–11</td>
+<td>A6 (retro)</td>
+<td>L05</td>
+<td>F</td>
+</tr>
+<tr>
+<td>8 Stakeholders / comms</td>
+<td>Q12</td>
+<td>A5</td>
+<td>L06</td>
+<td>F</td>
+</tr>
+<tr>
+<td>9 Quality / resources / procurement</td>
+<td>Q13</td>
+<td>A5 (light)</td>
+<td>—</td>
+<td>F</td>
+</tr>
+<tr>
+<td>10 Monitoring / closure / ethics</td>
+<td>Q13</td>
+<td>A6</td>
+<td>—</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Schedule Disclaimer</h2>
+<p>This schedule is a plan, not a contract. The instructor may adjust readings, deadlines, or topic emphasis to serve the class; any change will be announced on Canvas and, for graded items, given with at least one week's notice.</p>
+<p><strong>End-of-term load:</strong> Lab 06 (the lightest lab) is due in Week 14, and Assignment 6 (a reflective closeout report, assigned in Week 13) is due in finals week before the exam. Both are opened for submission early. Plan Weeks 13–14 accordingly.</p></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

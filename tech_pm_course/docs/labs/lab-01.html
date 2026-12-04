@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 01 — WBS Builder &amp; Validator</title>
+<meta name="description" content="Lab 01 — WBS Builder &amp; Validator for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 01 — WBS Builder &amp; Validator</span></p><h1>Lab 01 — WBS Builder &amp; Validator</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 4 · <strong>Tied to:</strong> Week 4 (Scope Management)</p>
+<h2>Background</h2>
+<p>A work breakdown structure is only useful if it is <em>well formed</em>: unique IDs, valid parent links, one root, no cycles, and the <strong>100% rule</strong> — a parent's work equals the sum of its children's. In this lab you build the checker a planner would run before baselining a WBS, and you emit a <strong>WBS-dictionary skeleton</strong> (one row per work package) for them to fill in.</p>
+<h2>Data model</h2>
+<p>A WBS is a Python list of dicts:</p>
+<pre><code class="language-python">[
+  {&quot;id&quot;: &quot;1&quot;,   &quot;parent&quot;: None, &quot;name&quot;: &quot;Program&quot;,     &quot;effort&quot;: 0},
+  {&quot;id&quot;: &quot;1.1&quot;, &quot;parent&quot;: &quot;1&quot;,  &quot;name&quot;: &quot;PM&quot;,          &quot;effort&quot;: 20},
+  {&quot;id&quot;: &quot;1.2&quot;, &quot;parent&quot;: &quot;1&quot;,  &quot;name&quot;: &quot;POS System&quot;,  &quot;effort&quot;: 50},
+  {&quot;id&quot;: &quot;1.2.1&quot;,&quot;parent&quot;: &quot;1.2&quot;,&quot;name&quot;: &quot;Config&quot;,     &quot;effort&quot;: 30},
+  {&quot;id&quot;: &quot;1.2.2&quot;,&quot;parent&quot;: &quot;1.2&quot;,&quot;name&quot;: &quot;Payment&quot;,    &quot;effort&quot;: 20},
+]
+</code></pre>
+<ul>
+<li>Exactly one node has <code>parent == None</code> (the root).</li>
+<li><code>effort</code> is optional (defaults to 0). Convention: <strong>leaves carry effort; a parent's effort is the roll-up of its children.</strong> A parent <em>may</em> also state its own effort — if it does, it must match the roll-up (that's the 100% rule check).</li>
+</ul>
+<h2>What to implement</h2>
+<p>Edit <code>starter/wbs.py</code>. Implement every function per its docstring:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index(nodes)</code></td>
+<td>Builds <code>{id: {..., "children": [...]}}</code>; raises <code>WBSError</code> on duplicate id, unknown parent, not-exactly-one-root, or cycle/disconnected subtree. Children lists natural-sorted.</td>
+</tr>
+<tr>
+<td><code>is_leaf</code>, <code>leaf_ids</code></td>
+<td>Leaf detection.</td>
+</tr>
+<tr>
+<td><code>rollup_effort(index, id)</code></td>
+<td>Sum of leaf efforts under a node.</td>
+</tr>
+<tr>
+<td><code>depth</code>, <code>max_depth</code></td>
+<td>Root is depth 1.</td>
+</tr>
+<tr>
+<td><code>hundred_percent_violations(index)</code></td>
+<td><code>[{"id","stated","rollup"}, ...]</code> for non-leaf nodes whose stated effort ≠ children roll-up.</td>
+</tr>
+<tr>
+<td><code>wbs_metrics(index)</code></td>
+<td><code>{"node_count","leaf_count","max_depth","total_effort"}</code>.</td>
+</tr>
+<tr>
+<td><code>dictionary_skeleton(index)</code></td>
+<td>One row per leaf: <code>id, name, effort, owner, deliverables, acceptance_criteria, predecessors</code> (last four blank).</td>
+</tr>
+<tr>
+<td><code>validate(nodes)</code></td>
+<td>Orchestrator; never raises; returns a report dict.</td>
+</tr>
+</tbody>
+</table>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-01/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/wbs.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): how you detected cycles; one WBS mistake from your Assignment 2 that this validator would have caught; AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>wbs.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/wbs.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — WBS Builder &amp; Validator.
+
+A WBS is a list of node dicts:
+    {"id": "1.2", "parent": "1", "name": "POS System", "effort": 0}
+Exactly one node has parent == None (the root). "effort" is optional and
+defaults to 0; by convention only leaf nodes (work packages) carry effort,
+and a parent's effort is the roll-up of its children.
+
+Implement every function below. Run:  pytest labs/lab-01/tests -v
+"""
+from __future__ import annotations
+
+
+class WBSError(ValueError):
+    """Raised when a WBS cannot be built (structural problem)."""
+
+
+def build_index(nodes: list[dict]) -&gt; dict:
+    """Return {id: {"id","parent","name","effort","children":[child ids, sorted]}}.
+
+    Raise WBSError on:
+      - duplicate id
+      - a parent that references an id not in the list
+      - not exactly one root (a root has parent None)
+      - a cycle or a subtree not connected to the root
+
+    Sort each node's "children" list (natural order: "1.2" before "1.10").
+    """
+    raise NotImplementedError
+
+
+def is_leaf(index: dict, node_id: str) -&gt; bool:
+    """True if node_id has no children."""
+    raise NotImplementedError
+
+
+def leaf_ids(index: dict) -&gt; list[str]:
+    """All leaf ids, natural-sorted."""
+    raise NotImplementedError
+
+
+def rollup_effort(index: dict, node_id: str) -&gt; float:
+    """Sum of leaf efforts under node_id. A leaf's roll-up is its own effort."""
+    raise NotImplementedError
+
+
+def depth(index: dict, node_id: str) -&gt; int:
+    """Depth of node_id; the root is depth 1."""
+    raise NotImplementedError
+
+
+def max_depth(index: dict) -&gt; int:
+    """Deepest node's depth."""
+    raise NotImplementedError
+
+
+def hundred_percent_violations(index: dict, tolerance: float = 1e-6) -&gt; list[dict]:
+    """Return a list of {"id", "stated", "rollup"} for every NON-leaf node whose
+    stated effort is nonzero and differs (beyond tolerance) from the roll-up of
+    its children. Non-leaf nodes with stated effort 0 are "roll-up only" and are
+    never violations. Sort the result by id (natural order).
+    """
+    raise NotImplementedError
+
+
+def wbs_metrics(index: dict) -&gt; dict:
+    """Return {"node_count", "leaf_count", "max_depth", "total_effort"} where
+    total_effort is the roll-up of the root.
+    """
+    raise NotImplementedError
+
+
+def dictionary_skeleton(index: dict) -&gt; list[dict]:
+    """One row per leaf (natural-sorted), each a dict with keys:
+    id, name, effort, owner, deliverables, acceptance_criteria, predecessors
+    (the last four are empty strings to be filled in by the planner).
+    """
+    raise NotImplementedError
+
+
+def validate(nodes: list[dict]) -&gt; dict:
+    """Never raise. Return:
+        {"ok": bool, "errors": [str], "hundred_percent_violations": [...],
+         "metrics": {...} or None}
+    If build_index raises WBSError, return ok=False, errors=[message],
+    violations=[], metrics=None. Otherwise ok is True iff there are no
+    hundred_percent_violations.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 14). The 14 tests, grouped:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_index</code> structure</td>
+<td style="text-align: right;">2</td>
+<td>children lists built and natural-sorted</td>
+</tr>
+<tr>
+<td><code>build_index</code> errors</td>
+<td style="text-align: right;">4</td>
+<td>duplicate id, unknown parent, no root, multiple roots</td>
+</tr>
+<tr>
+<td>structure helpers</td>
+<td style="text-align: right;">4</td>
+<td><code>leaf_ids</code>, <code>rollup_effort</code>, <code>max_depth</code>, <code>wbs_metrics</code></td>
+</tr>
+<tr>
+<td>100% rule</td>
+<td style="text-align: right;">2</td>
+<td>passes a valid WBS; flags a stated≠rollup parent</td>
+</tr>
+<tr>
+<td>dictionary skeleton</td>
+<td style="text-align: right;">1</td>
+<td>one row per leaf, correct fields</td>
+</tr>
+<tr>
+<td><code>validate</code> orchestrator</td>
+<td style="text-align: right;">1</td>
+<td>soft-fails on a structural error (no exception)</td>
+</tr>
+</tbody>
+</table>
+<p>Partial credit is automatic (per-test). A submission that only implements <code>build_index</code> + helpers and skips the 100%-rule check still earns most autograder points.</p>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No duplicated logic (e.g., one roll-up routine, reused)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Readable names, short functions, docstrings kept or improved</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Errors raised as <code>WBSError</code> with a message that says which node/id is wrong</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explains the cycle-detection approach correctly</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Names a real WBS mistake from Assignment 2 this tool would catch, and why</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note present if AI was used; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li>Recomputing the child index or the roll-up in three places instead of one helper → −5 code quality.</li>
+<li><code>hundred_percent_violations</code> flags leaves, or flags parents whose stated effort is 0 → autograder test fails (already counted); note it in feedback.</li>
+<li>Cycle handled by crashing with <code>RecursionError</code> instead of a clean <code>WBSError</code> → −3 code quality even if a test happens to pass.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-01/tests -v</code> runs the reference solution (14/14).</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>wbs.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/wbs.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 01 — WBS Builder &amp; Validator (reference solution).
+
+A WBS is a list of node dicts:
+    {"id": "1.2", "parent": "1", "name": "POS System", "effort": 0}
+Exactly one node has parent == None (the root). "effort" is optional and
+defaults to 0; by convention only leaf nodes (work packages) carry effort,
+and a parent's effort is the roll-up of its children.
+"""
+from __future__ import annotations
+
+
+class WBSError(ValueError):
+    """Raised when a WBS cannot be built (structural problem)."""
+
+
+def _sort_key(node_id: str):
+    parts = []
+    for seg in str(node_id).split("."):
+        parts.append((0, int(seg)) if seg.isdigit() else (1, seg))
+    return parts
+
+
+def build_index(nodes: list[dict]) -&gt; dict:
+    """Return {id: {**node, "children": [child_ids sorted]}}.
+
+    Raises WBSError on: duplicate id; a parent that references an unknown id;
+    not exactly one root (parent is None); a cycle / disconnected subtree.
+    """
+    index: dict[str, dict] = {}
+    for node in nodes:
+        nid = node["id"]
+        if nid in index:
+            raise WBSError(f"duplicate id: {nid!r}")
+        index[nid] = {
+            "id": nid,
+            "parent": node.get("parent"),
+            "name": node.get("name", ""),
+            "effort": float(node.get("effort", 0) or 0),
+            "children": [],
+        }
+
+    roots = [n for n in index.values() if n["parent"] is None]
+    if len(roots) == 0:
+        raise WBSError("no root node (exactly one node must have parent None)")
+    if len(roots) &gt; 1:
+        raise WBSError(f"multiple root nodes: {sorted(r['id'] for r in roots)}")
+
+    for nid, node in index.items():
+        parent = node["parent"]
+        if parent is None:
+            continue
+        if parent not in index:
+            raise WBSError(f"node {nid!r} references unknown parent {parent!r}")
+        index[parent]["children"].append(nid)
+
+    for node in index.values():
+        node["children"].sort(key=_sort_key)
+
+    # Reachability from the root catches cycles and disconnected subtrees.
+    root_id = roots[0]["id"]
+    seen: set[str] = set()
+    stack = [root_id]
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            raise WBSError(f"cycle detected at {cur!r}")
+        seen.add(cur)
+        stack.extend(index[cur]["children"])
+    if len(seen) != len(index):
+        missing = sorted(set(index) - seen)
+        raise WBSError(f"nodes not connected to the root (cycle or bad parent): {missing}")
+
+    return index
+
+
+def is_leaf(index: dict, node_id: str) -&gt; bool:
+    return not index[node_id]["children"]
+
+
+def leaf_ids(index: dict) -&gt; list[str]:
+    return sorted((nid for nid in index if is_leaf(index, nid)), key=_sort_key)
+
+
+def rollup_effort(index: dict, node_id: str) -&gt; float:
+    node = index[node_id]
+    if not node["children"]:
+        return node["effort"]
+    return sum(rollup_effort(index, c) for c in node["children"])
+
+
+def depth(index: dict, node_id: str) -&gt; int:
+    d = 1
+    parent = index[node_id]["parent"]
+    while parent is not None:
+        d += 1
+        parent = index[parent]["parent"]
+    return d
+
+
+def max_depth(index: dict) -&gt; int:
+    return max(depth(index, nid) for nid in index)
+
+
+def hundred_percent_violations(index: dict, tolerance: float = 1e-6) -&gt; list[dict]:
+    """Non-leaf nodes whose *stated* effort is nonzero and disagrees with the
+    roll-up of their children. Nodes with stated effort 0 are 'roll-up only' (ok).
+    """
+    out = []
+    for nid, node in index.items():
+        if is_leaf(index, nid):
+            continue
+        stated = node["effort"]
+        if stated == 0:
+            continue
+        rolled = rollup_effort(index, nid)
+        if abs(stated - rolled) &gt; tolerance:
+            out.append({"id": nid, "stated": stated, "rollup": rolled})
+    out.sort(key=lambda r: _sort_key(r["id"]))
+    return out
+
+
+def wbs_metrics(index: dict) -&gt; dict:
+    root_id = next(nid for nid, n in index.items() if n["parent"] is None)
+    return {
+        "node_count": len(index),
+        "leaf_count": len(leaf_ids(index)),
+        "max_depth": max_depth(index),
+        "total_effort": rollup_effort(index, root_id),
+    }
+
+
+def dictionary_skeleton(index: dict) -&gt; list[dict]:
+    rows = []
+    for nid in leaf_ids(index):
+        node = index[nid]
+        rows.append(
+            {
+                "id": nid,
+                "name": node["name"],
+                "effort": node["effort"],
+                "owner": "",
+                "deliverables": "",
+                "acceptance_criteria": "",
+                "predecessors": "",
+            }
+        )
+    return rows
+
+
+def validate(nodes: list[dict]) -&gt; dict:
+    """Full report. Never raises; structural problems come back as ok=False."""
+    try:
+        index = build_index(nodes)
+    except WBSError as exc:
+        return {"ok": False, "errors": [str(exc)], "hundred_percent_violations": [], "metrics": None}
+
+    violations = hundred_percent_violations(index)
+    return {
+        "ok": len(violations) == 0,
+        "errors": [],
+        "hundred_percent_violations": violations,
+        "metrics": wbs_metrics(index),
+    }
+</code></pre></div></div></details><div class="prevnext"><a href="lab-00.html"><span class="lbl">← Previous</span>Lab 00</a><a class="next" href="lab-02.html"><span class="lbl">Next →</span>Lab 02</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

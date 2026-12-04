@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03 — Earned Value Management Tracker</title>
+<meta name="description" content="Lab 03 — Earned Value Management Tracker for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 03 — Earned Value Management Tracker</span></p><h1>Lab 03 — Earned Value Management Tracker</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 9 · <strong>Tied to:</strong> Weeks 7 &amp; 9</p>
+<h2>Background</h2>
+<p>EVM turns "how much have we spent?" into "are we getting our money's worth, and where will we land?" You compute the variances and indices, then the family of forecasts (EAC under three assumptions, VAC, TCPI), and finally an assessment a steering committee can act on. The autograder's fixtures are the <strong>Week 7 quiz</strong> snapshot and the <strong>midterm Problem C</strong> snapshot.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/evm.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>variances(bac, pv, ev, ac)</code></td>
+<td><code>cv, sv, cpi, spi</code>; raises <code>EVMError</code> on non-positive BAC/PV/AC</td>
+</tr>
+<tr>
+<td><code>forecasts(bac, pv, ev, ac)</code></td>
+<td><code>eac_atypical, eac_cpi, eac_cpi_spi, etc_cpi, vac_cpi, tcpi_bac, tcpi_eac</code></td>
+</tr>
+<tr>
+<td><code>assess(bac, pv, ev, ac)</code></td>
+<td><code>cost_status</code>, <code>schedule_status</code>, <code>bac_credible</code> (CPI ≥ 0.95 <strong>and</strong> TCPI-to-BAC ≤ 1.10)</td>
+</tr>
+<tr>
+<td><code>from_tasks(tasks)</code></td>
+<td>roll up <code>[{"budget","pct_complete","actual_cost"}, ...]</code> into <code>bac, ev, ac</code></td>
+</tr>
+<tr>
+<td><code>status_report(...)</code></td>
+<td>a formatted multi-line string with the key numbers + the assessment</td>
+</tr>
+</tbody>
+</table>
+<h3>Formula reference</h3>
+<pre><code>CV  = EV - AC          SV  = EV - PV
+CPI = EV / AC          SPI = EV / PV
+EAC (CPI trend)   = BAC / CPI
+EAC (one-off var) = AC + (BAC - EV)
+EAC (CPI x SPI)   = AC + (BAC - EV) / (CPI * SPI)
+VAC = BAC - EAC
+TCPI to BAC = (BAC - EV) / (BAC - AC)
+</code></pre>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-03/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/evm.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): when you'd report each of the three EACs; what your <code>bac_credible</code> rule would say about a project at CPI 0.90 / TCPI 1.15, and whether you agree with that call; AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>evm.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/evm.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 03 — Earned Value Management tracker.
+
+Inputs are the four EVM primitives at a status date:
+    BAC  budget at completion
+    PV   planned value
+    EV   earned value
+    AC   actual cost
+
+Implement every function below. Run:  pytest labs/lab-03/tests -v
+"""
+from __future__ import annotations
+
+import math
+
+
+class EVMError(ValueError):
+    """Raised for inputs that make a metric undefined (e.g. AC = 0)."""
+
+
+def variances(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    """Return {"cv", "sv", "cpi", "spi"}.
+      cv = ev - ac,  sv = ev - pv,  cpi = ev / ac,  spi = ev / pv
+    Raise EVMError if bac &lt;= 0, pv &lt;= 0, ac &lt;= 0, or ev &lt; 0.
+    """
+    raise NotImplementedError
+
+
+def forecasts(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    """Return a dict with:
+      eac_atypical = ac + (bac - ev)                  # current variance is a one-off
+      eac_cpi      = bac / cpi                         # CPI trend continues
+      eac_cpi_spi  = ac + (bac - ev) / (cpi * spi)     # CPI and SPI both continue
+      etc_cpi      = eac_cpi - ac
+      vac_cpi      = bac - eac_cpi
+      tcpi_bac     = (bac - ev) / (bac - ac)           # use math.inf if bac == ac
+      tcpi_eac     = (bac - ev) / (eac_cpi - ac)       # use math.inf if eac_cpi == ac
+    Same input validation as variances().
+    """
+    raise NotImplementedError
+
+
+def assess(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    """Return {"cost_status", "schedule_status", "bac_credible"} where
+      cost_status     in {"under_budget", "on_budget", "over_budget"}   (from CPI)
+      schedule_status in {"ahead", "on_schedule", "behind"}             (from SPI)
+      bac_credible    = True iff CPI &gt;= 0.95 AND tcpi_bac &lt;= 1.10
+    Treat CPI/SPI within +/-0.005 of 1.0 as "on".
+    """
+    raise NotImplementedError
+
+
+def from_tasks(tasks: list[dict]) -&gt; dict:
+    """Roll up work-package rows into {"bac", "ev", "ac"}.
+    Each task: {"budget", "pct_complete" (0..1), "actual_cost"}.
+    bac = sum of budget;  ev = sum of budget * pct_complete;  ac = sum of actual_cost.
+    Raise EVMError if any pct_complete is outside [0, 1].
+    """
+    raise NotImplementedError
+
+
+def status_report(bac: float, pv: float, ev: float, ac: float,
+                  as_of: str = "", title: str = "Project") -&gt; str:
+    """Return a human-readable multi-line report string. It must contain the
+    title, the as_of text (if given), the CPI/SPI to two decimals, the
+    EAC (CPI trend) formatted as $#,###, and a line stating whether hitting
+    BAC is credible.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 11).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>variances</td>
+<td style="text-align: right;">1</td>
+<td>CV/SV/CPI/SPI on the Week 7 snapshot</td>
+</tr>
+<tr>
+<td>forecasts</td>
+<td style="text-align: right;">2</td>
+<td>EAC (CPI &amp; one-off), TCPI, VAC — Week 7 and midterm C</td>
+</tr>
+<tr>
+<td>assess</td>
+<td style="text-align: right;">3</td>
+<td>over/behind/not-credible; on-plan; ahead/under</td>
+</tr>
+<tr>
+<td>input guards</td>
+<td style="text-align: right;">2</td>
+<td>AC = 0 and PV = 0 raise <code>EVMError</code></td>
+</tr>
+<tr>
+<td>from_tasks</td>
+<td style="text-align: right;">2</td>
+<td>roll-up math; bad <code>pct_complete</code> raises</td>
+</tr>
+<tr>
+<td>status_report</td>
+<td style="text-align: right;">1</td>
+<td>returns a string containing the key formatted values</td>
+</tr>
+</tbody>
+</table>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>variances</code> computed once and reused by <code>forecasts</code>/<code>assess</code>/<code>status_report</code> (not re-derived four times)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>One input-validation helper, not copy-pasted guards</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>status_report</code> built from the other functions; readable formatting</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctly explains when each of the three EAC formulas is appropriate</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Reasoned opinion on the <code>bac_credible</code> rule at CPI 0.90 / TCPI 1.15</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>AI-use note; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li>Inverting an index (<code>AC/EV</code> for CPI) — autograder fails; also note it.</li>
+<li><code>tcpi_bac</code> crashing with <code>ZeroDivisionError</code> when <code>BAC == AC</code> instead of returning <code>inf</code> → −3 code quality.</li>
+<li>Recomputing <code>bac / (ev/ac)</code> inline in five places → −6 code quality.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-03/tests -v</code> → 11/11.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>evm.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/evm.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 03 — Earned Value Management tracker (reference solution).
+
+Inputs are the four EVM primitives at a status date:
+    BAC  budget at completion
+    PV   planned value (budgeted cost of work scheduled)
+    EV   earned value  (budgeted cost of work performed)
+    AC   actual cost   (actual cost of work performed)
+"""
+from __future__ import annotations
+
+import math
+
+
+class EVMError(ValueError):
+    """Raised for inputs that make a metric undefined (e.g. AC = 0)."""
+
+
+def _check(bac: float, pv: float, ev: float, ac: float) -&gt; None:
+    if bac &lt;= 0:
+        raise EVMError("BAC must be positive")
+    if pv &lt;= 0:
+        raise EVMError("PV must be positive to compute SPI")
+    if ac &lt;= 0:
+        raise EVMError("AC must be positive to compute CPI")
+    if ev &lt; 0:
+        raise EVMError("EV cannot be negative")
+
+
+def variances(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    _check(bac, pv, ev, ac)
+    return {
+        "cv": ev - ac,
+        "sv": ev - pv,
+        "cpi": ev / ac,
+        "spi": ev / pv,
+    }
+
+
+def forecasts(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    _check(bac, pv, ev, ac)
+    cpi = ev / ac
+    spi = ev / pv
+    eac_cpi = bac / cpi
+    eac_atypical = ac + (bac - ev)
+    eac_cpi_spi = ac + (bac - ev) / (cpi * spi)
+    tcpi_bac = (bac - ev) / (bac - ac) if bac != ac else math.inf
+    tcpi_eac = (bac - ev) / (eac_cpi - ac) if eac_cpi != ac else math.inf
+    return {
+        "eac_atypical": eac_atypical,      # current variance is a one-off
+        "eac_cpi": eac_cpi,                # CPI trend continues
+        "eac_cpi_spi": eac_cpi_spi,        # CPI and SPI both continue
+        "etc_cpi": eac_cpi - ac,
+        "vac_cpi": bac - eac_cpi,
+        "tcpi_bac": tcpi_bac,
+        "tcpi_eac": tcpi_eac,
+    }
+
+
+def assess(bac: float, pv: float, ev: float, ac: float) -&gt; dict:
+    v = variances(bac, pv, ev, ac)
+    f = forecasts(bac, pv, ev, ac)
+
+    def band(x, lo=0.995, hi=1.005):
+        return "on" if lo &lt;= x &lt;= hi else ("favorable" if x &gt; hi else "unfavorable")
+
+    cost_status = {"favorable": "under_budget", "unfavorable": "over_budget", "on": "on_budget"}[band(v["cpi"])]
+    sched_status = {"favorable": "ahead", "unfavorable": "behind", "on": "on_schedule"}[band(v["spi"])]
+    # Hitting BAC is "credible" only if we are roughly on cost now AND the
+    # required to-complete index is not a big stretch above 1.0.
+    bac_credible = v["cpi"] &gt;= 0.95 and f["tcpi_bac"] &lt;= 1.10
+    return {
+        "cost_status": cost_status,
+        "schedule_status": sched_status,
+        "bac_credible": bool(bac_credible),
+    }
+
+
+def from_tasks(tasks: list[dict]) -&gt; dict:
+    """Roll up work-package rows into BAC/EV/AC.
+
+    Each task: {"budget": float, "pct_complete": 0..1, "actual_cost": float}.
+    (PV needs a schedule, so it is supplied separately to the other functions.)
+    Returns {"bac", "ev", "ac"}.
+    """
+    bac = ev = ac = 0.0
+    for t in tasks:
+        b = float(t["budget"])
+        pct = float(t["pct_complete"])
+        if not 0.0 &lt;= pct &lt;= 1.0:
+            raise EVMError(f"pct_complete must be in [0, 1], got {pct}")
+        bac += b
+        ev += b * pct
+        ac += float(t["actual_cost"])
+    return {"bac": bac, "ev": ev, "ac": ac}
+
+
+def _money(x: float) -&gt; str:
+    if x == math.inf:
+        return "n/a"
+    return f"${x:,.0f}"
+
+
+def status_report(bac: float, pv: float, ev: float, ac: float,
+                  as_of: str = "", title: str = "Project") -&gt; str:
+    v = variances(bac, pv, ev, ac)
+    f = forecasts(bac, pv, ev, ac)
+    a = assess(bac, pv, ev, ac)
+    lines = [
+        f"EVM Status Report — {title}" + (f" (as of {as_of})" if as_of else ""),
+        "-" * 52,
+        f"BAC {_money(bac)}   PV {_money(pv)}   EV {_money(ev)}   AC {_money(ac)}",
+        f"CV  {_money(v['cv'])}      SV  {_money(v['sv'])}",
+        f"CPI {v['cpi']:.2f}            SPI {v['spi']:.2f}",
+        f"EAC (CPI trend)     {_money(f['eac_cpi'])}",
+        f"EAC (one-off var)   {_money(f['eac_atypical'])}",
+        f"EAC (CPI x SPI)     {_money(f['eac_cpi_spi'])}",
+        f"VAC (CPI trend)     {_money(f['vac_cpi'])}",
+        f"TCPI to BAC         {f['tcpi_bac']:.2f}",
+        "-" * 52,
+        f"Cost: {a['cost_status']}   Schedule: {a['schedule_status']}   "
+        f"Hitting BAC credible: {'yes' if a['bac_credible'] else 'no'}",
+    ]
+    return "\n".join(lines)
+</code></pre></div></div></details><div class="prevnext"><a href="lab-02.html"><span class="lbl">← Previous</span>Lab 02</a><a class="next" href="lab-04.html"><span class="lbl">Next →</span>Lab 04</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

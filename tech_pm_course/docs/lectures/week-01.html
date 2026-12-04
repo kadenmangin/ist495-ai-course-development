@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Lecture</title>
+<meta name="description" content="Lecture notes for Week 1 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 1</span></p><h1>Week 1 — Introduction: What Is a Project, and Why Manage It?</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 1
+<strong>Advances course objectives:</strong> 1 (value/approaches), 2 (charter/business case — preview)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Define <em>project</em> and distinguish project work from operational work with examples from an IT setting.</li>
+<li>Explain the "triple constraint" / competing demands and why optimizing one dimension pressures the others.</li>
+<li>State at least three ways project success is measured, and cite evidence on IT project success and failure rates.</li>
+<li>Describe what a project manager does and name the major bodies of knowledge (PMI/<em>PMBOK Guide</em>, the Agile movement).</li>
+<li>Locate the course's moving parts: the <em>Summit Outdoors</em> case, the deliverable calendar, and the tools they must install.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Title / welcome</h3>
+<ul>
+<li>Course name, instructor, meeting logic, where the syllabus lives.</li>
+<li>One sentence framing: <em>"This course is about making technology projects finish — on purpose, not by luck."</em></li>
+</ul>
+<h3>2. A story to open with (5 min, pick one and tell it concretely)</h3>
+<ul>
+<li><strong>Healthcare.gov, 2013.</strong> Launched to serve ~50,000 concurrent users; crashed at ~1,100. Estimated $800M+ spent by launch. Not a coding failure first — a <em>management</em> failure: unclear scope ownership, no single systems integrator, fixed launch date immovable against growing scope, testing compressed to days.</li>
+<li>Ask the room: <em>"Whose job was it to say 'we will not make October 1 at this scope'?"</em> That person's absence is the subject of this course.</li>
+</ul>
+<h3>3. What is a project? (formal definition)</h3>
+<ul>
+<li>PMI: <em>"a temporary endeavor undertaken to create a unique product, service, or result."</em></li>
+<li>Unpack the two load-bearing words:</li>
+<li><strong>Temporary</strong> — definite start and end. Ends when objectives are met, or when it's clear they won't be, or the need is gone. (Temporary ≠ short.)</li>
+<li><strong>Unique</strong> — the deliverable differs in some way from all others. A rollout to store #118 is similar to store #10 but not identical (different network, staff, hardware age).</li>
+<li>Projects also: are <em>progressively elaborated</em> (detail increases as you learn), <em>consume resources</em>, and <em>have stakeholders</em>.</li>
+</ul>
+<h3>4. Project vs. operations</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Project</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duration</td>
+<td>Temporary</td>
+<td>Ongoing</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Unique deliverable</td>
+<td>Repetitive output</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Achieve objective, then disband</td>
+<td>Sustain the business</td>
+</tr>
+<tr>
+<td>Example (Summit Outdoors)</td>
+<td><em>Replace the POS system</em></td>
+<td><em>Run the help desk; process nightly sales batches</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Key nuance: operations and projects <strong>interface</strong>. The POS replacement project hands off to the operations team that will run it. Bad handoff = project "succeeds" and the business still suffers.</li>
+<li>Discussion seed: name a task at a job you've held. Was it project or operational? What made it one or the other?</li>
+</ul>
+<h3>5. Program vs. portfolio vs. project (brief, will revisit Week 14)</h3>
+<ul>
+<li><strong>Project:</strong> the POS replacement.</li>
+<li><strong>Program:</strong> related projects managed together for benefits you can't get by managing them separately — e.g., "Store Systems Modernization" containing POS replacement + inventory system + network upgrade.</li>
+<li><strong>Portfolio:</strong> <em>all</em> the organization's projects and programs, prioritized against strategy and budget. Portfolio decisions answer "should we even do this project?"</li>
+</ul>
+<h3>6. The triple constraint (competing demands)</h3>
+<ul>
+<li>Classic triangle: <strong>Scope, Time, Cost</strong>, with <strong>Quality</strong> in the middle (or as a fourth constraint). Modern PMI lists six: scope, schedule, cost, quality, resources, risk.</li>
+<li>The physics: fix any two and the third is largely determined. Add scope without moving time or cost and quality absorbs it.</li>
+<li>Worked mini-example: <em>"Leadership wants 3 more store types supported (scope↑), same go-live date (time fixed), same budget (cost fixed). What gives?"</em> Answer: quality/risk — less testing, more defects, more post-go-live firefighting.</li>
+<li>The PM's real job here: <strong>make the trade-off visible and get an explicit decision</strong>, rather than silently absorbing it.</li>
+</ul>
+<h3>7. How do we know a project succeeded? (multiple, sometimes conflicting, measures)</h3>
+<ol>
+<li><strong>Met scope/time/cost targets</strong> (the "iron triangle" view).</li>
+<li><strong>Delivered business value</strong> — the benefits in the business case actually materialized (sales up, cost down, risk reduced).</li>
+<li><strong>Stakeholder satisfaction</strong> — sponsor, users, operations team.</li>
+<li><strong>Met quality / fitness-for-use</strong> standards.
+- These can disagree: Sydney Opera House was 10× over budget and years late (iron-triangle disaster) and is a celebrated success on value. A project can hit every number and deliver a system nobody uses.
+- Course stance: we manage the iron triangle <em>because</em> it usually protects value — but we never lose sight of value as the point.</li>
+</ol>
+<h3>8. The evidence on IT projects (use current figures from the posted reading pack; representative ranges)</h3>
+<ul>
+<li>Standish CHAOS-style data over the last decade: roughly <strong>1/3 of IT projects "successful"</strong> (on time, on budget, satisfactory), <strong>~half "challenged"</strong> (late/over/reduced scope), <strong>~1/6 "failed"/cancelled</strong>.</li>
+<li>Larger projects fail far more often than small ones — a core argument for decomposition and iterative delivery (Weeks 4, 10–11).</li>
+<li>Common cited causes: unclear/changing requirements, weak sponsorship, poor estimation, inadequate risk management, communication breakdowns. <strong>Every one of those is a topic in this course.</strong></li>
+<li>Caution for students: these studies are debated (definitions of "success," sampling). The point isn't the exact percentage; it's that the base rate is bad enough that method matters.</li>
+</ul>
+<h3>9. What does a project manager actually do?</h3>
+<ul>
+<li><strong>Integrator</strong> — nobody else owns the whole. The PM makes the pieces (scope, schedule, budget, vendors, people) fit.</li>
+<li>Daily reality: planning, tracking, removing blockers, escalating, communicating status up/down/sideways, managing risk, negotiating scope, protecting the team.</li>
+<li>Skills mix: ~half "technical PM" (scheduling, EVM, risk analysis), half leadership/communication, plus enough domain fluency to call BS.</li>
+<li>What a PM is <em>not</em>: not the technical lead, not the person who writes the code, not a note-taker. If the PM is the smartest engineer in the room, something is mis-staffed.</li>
+</ul>
+<h3>10. The knowledge landscape you're entering</h3>
+<ul>
+<li><strong>PMI</strong> (Project Management Institute) and the <strong><em>PMBOK Guide</em></strong> — the predictive/plan-driven canon. Organized (7th ed) around 12 <em>principles</em> and 8 <em>performance domains</em>; earlier editions around 10 <em>knowledge areas</em> and 5 <em>process groups</em>. Schwalbe 9e follows the knowledge-area structure, which maps cleanly to our weeks.</li>
+<li><strong>The Agile movement</strong> — 2001 Manifesto, 4 values / 12 principles; <strong>Scrum</strong> and <strong>Kanban</strong> as the dominant frameworks. Weeks 10–11.</li>
+<li><strong>Hybrid</strong> — what most enterprises actually run. Neither camp wins; you pick per project and often per phase.</li>
+<li><strong>PRINCE2, ITIL, SAFe</strong> — named so students recognize them; not covered in depth.</li>
+</ul>
+<h3>11. The Summit Outdoors case (introduce; full packet posted)</h3>
+<ul>
+<li>120-store outdoor-gear retailer, ~$450M annual revenue. Legacy POS is 14 years old, unsupported next year. Inventory system is a separate legacy app; the two reconcile nightly by batch and disagree often.</li>
+<li><strong>The project:</strong> replace POS across all stores, stand up a new cloud e-commerce platform, and feed both plus the warehouse into one central data warehouse — 14 months, hard deadline driven by POS vendor end-of-support.</li>
+<li>Sponsor: VP of Retail Operations. Steering committee: CIO, CFO, VP Merchandising, VP Stores.</li>
+<li>We will charter it (Wk 3), scope it (Wks 4–5), schedule it (Wks 5–6), budget it (Wk 7), risk-analyze it (Wks 8–9), and plan its stakeholders and closeout (Wks 12, 14). Every assignment is a piece of this.</li>
+</ul>
+<h3>12. Course mechanics (walk the syllabus live)</h3>
+<ul>
+<li>Deliverable calendar: 12 quizzes, 6 assignments, 7 labs, midterm, final.</li>
+<li>Generative-AI policy — read it aloud; it will come up.</li>
+<li><strong>Install this week:</strong> Python 3.10+, a spreadsheet tool, Canvas access. Lab 00 verifies your setup and is due end of week.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>Prompt:</strong> Summit's steering committee asks: <em>"Can we add support for the new self-checkout kiosks (not in the original scope) and still hit the 14-month date and the $6.2M budget?"</em></p>
+<p>Walk the triple-constraint reasoning out loud:</p>
+<ol>
+<li>Self-checkout adds scope: new hardware integration, new payment flow, new training, new test cases (~40).</li>
+<li>Date is fixed (vendor end-of-support). Budget is stated as fixed.</li>
+<li>Therefore the absorbing variables are <strong>quality</strong> (less regression testing → more go-live defects) and <strong>risk</strong> (a payment-path defect in production is high-severity).</li>
+<li>PM's move: quantify it — "self-checkout is ~6 weeks of team effort and ~$140K; to protect it we'd cut the pilot from 8 stores to 3, raising rollout risk. Options: (a) defer self-checkout to a phase 2, (b) extend 4 weeks and add $150K, (c) accept the added rollout risk with a documented contingency." Present, don't decide.</li>
+</ol>
+<p>The lesson: the PM converts a yes/no question into an explicit, priced trade-off.</p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>In pairs: you've each been handed a one-paragraph description of a real-ish effort (samples provided: "migrate the company email to a new provider," "keep the email system running," "build a mobile app for curbside pickup," "answer customer tickets"). For each:</p>
+<ol>
+<li>Project or operations? Defend it.</li>
+<li>If a project: what's the unique deliverable, and roughly when would it <em>end</em>?</li>
+<li>Name one stakeholder who would define "success" differently from the others.</li>
+</ol>
+<p>Share two or three out to the room.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #1, due before Week 2.)</strong> Find a publicly reported IT project failure from the last five years (news article, post-mortem, government audit). In ~200 words: what was the <em>management</em> failure underneath the technical symptoms? Which topic in our syllabus would most have helped? Reply to one classmate.</li>
+<li>In class: "A project that hits scope, schedule, and cost but delivers a system nobody adopts — did it succeed? Who is accountable?"</li>
+<li>In class: "Where is the line between healthy progressive elaboration and scope creep?" (We'll formalize this Week 4 — get their instincts now.)</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>project · operations · deliverable · progressive elaboration · triple constraint / competing constraints · scope · schedule · cost · quality · stakeholder · sponsor · program · portfolio · PMI · <em>PMBOK Guide</em> · Agile Manifesto · Scrum · Kanban · hybrid · project manager as integrator · business value · iron triangle</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Temporary means short."</em> No — a temporary endeavor can run for years; it just has a defined end.</li>
+<li><em>"The PM is the technical lead."</em> No — the PM integrates; the tech lead owns technical decisions.</li>
+<li><em>"On time and on budget = success."</em> Necessary-ish, not sufficient. Value and adoption are the point.</li>
+<li><em>"Agile means no planning / no documentation."</em> No — it means <em>just enough</em>, <em>just in time</em>, and <em>revisited often</em>. Covered Weeks 10–11.</li>
+<li><em>"The CHAOS numbers are gospel."</em> They're contested; use them for the base-rate argument, not precision.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 2 places the project inside its organization: how company structure, culture, and the software development life cycle shape what the PM can actually do — and the five process groups that organize every following week.</p><div class="prevnext"><span></span><a class="next" href="week-02.html"><span class="lbl">Next →</span>Week 2</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

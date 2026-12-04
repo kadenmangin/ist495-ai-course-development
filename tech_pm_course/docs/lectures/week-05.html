@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 Lecture</title>
+<meta name="description" content="Lecture notes for Week 5 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 5</span></p><h1>Week 5 — Schedule Management I: Activities, Networks, and the Critical Path</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 6, §6.1–6.5
+<strong>Advances course objectives:</strong> 4 (build and analyze a schedule)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Break work packages into schedule activities and put them in a sequence using precedence diagramming (PDM).</li>
+<li>Identify and apply the four dependency types (FS, SS, FF, SF) and distinguish mandatory, discretionary, and external dependencies; apply leads and lags.</li>
+<li>Estimate activity durations using analogous, parametric, and three-point (PERT) methods, and state the resource/duration relationship.</li>
+<li>Perform a forward pass and backward pass to compute ES, EF, LS, LF for every activity.</li>
+<li>Identify the critical path, compute total float and free float, and state what "critical" does and does not mean.</li>
+<li>Explain why the critical path can change during execution.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. From WBS to schedule</h3>
+<ul>
+<li>The WBS gave us <strong>work packages</strong> (nouns/deliverables). Scheduling needs <strong>activities</strong> (verbs, time-bounded): "1.2.3 Payment integration" → "design payment interface," "build payment adapter," "integration test with gateway sandbox," "certify with acquirer."</li>
+<li><strong>Define activities → sequence activities → estimate durations → develop schedule.</strong> This week is the first three plus the CPM math; Week 6 is developing and compressing the actual schedule.</li>
+<li>Output artifacts: activity list, activity attributes, milestone list.</li>
+</ul>
+<h3>2. Milestones</h3>
+<ul>
+<li>Zero-duration markers of significant events: "Charter approved," "Pilot go-live," "Last store live," "Sponsor acceptance."</li>
+<li>Useful for reporting to executives (who don't want the 400-line schedule) and for contract/payment triggers.</li>
+</ul>
+<h3>3. Sequencing: the precedence diagramming method (PDM / activity-on-node)</h3>
+<ul>
+<li>Nodes = activities; arrows = dependencies. (The older activity-on-arrow method is mostly historical; we use AON.)</li>
+<li><strong>Four dependency types:</strong></li>
+<li><strong>Finish-to-Start (FS)</strong> — B can't start until A finishes. The default and most common. ("Can't test the build until the build finishes.")</li>
+<li><strong>Start-to-Start (SS)</strong> — B can't start until A starts. ("Start data validation once data migration starts," often with a lag.)</li>
+<li><strong>Finish-to-Finish (FF)</strong> — B can't finish until A finishes. ("Documentation can't finish until development finishes.")</li>
+<li><strong>Start-to-Finish (SF)</strong> — rare; B can't finish until A starts. (Shift-handover style.)</li>
+<li><strong>Dependency origin:</strong></li>
+<li><strong>Mandatory ("hard logic")</strong> — physically/contractually required. Can't rack the register before the hardware arrives.</li>
+<li><strong>Discretionary ("soft logic")</strong> — a preferred practice or team choice; can be resequenced. This is the flexibility you exploit when fast-tracking (Week 6).</li>
+<li><strong>External</strong> — depends on something outside the project (acquirer certification slot, vendor delivery date).</li>
+<li><strong>Internal</strong> — within the team's control.</li>
+<li><strong>Leads and lags:</strong></li>
+<li><strong>Lag</strong> — a mandatory wait <em>after</em> a predecessor: "begin UAT 3 days after build completes (FS + 3d lag)" to allow environment refresh.</li>
+<li><strong>Lead</strong> — an overlap: "start integration test 5 days before build fully completes (FS − 5d lead)" because the last module isn't on the test path.</li>
+</ul>
+<h3>4. Estimating durations — methods</h3>
+<ul>
+<li><strong>Analogous (top-down)</strong> — use a similar past project/activity. Fast, cheap, least accurate. "Last chain's POS rollout averaged 1.5 days per store."</li>
+<li><strong>Parametric</strong> — a rate × quantity model. "0.6 hours per SKU to map × 40,000 SKUs." Accurate when you have a good unit rate and scalable work.</li>
+<li><strong>Three-point (PERT)</strong> — account for uncertainty with optimistic (O), most likely (M), pessimistic (P):</li>
+<li>Triangular mean: <code>(O + M + P) / 3</code></li>
+<li>Beta/PERT mean: <code>(O + 4M + P) / 6</code></li>
+<li>PERT standard deviation (per activity): <code>(P − O) / 6</code></li>
+<li><strong>Bottom-up</strong> — estimate each small activity and sum; most accurate, most effort. Usually done once the schedule network exists.</li>
+<li>Always record <strong>basis of estimate</strong> and whether it's effort (person-hours) or duration (calendar time) — they differ once you add resource counts, availability, and calendars.</li>
+</ul>
+<h3>5. Resources and duration</h3>
+<ul>
+<li><code>Duration ≈ Effort / (Number of resources × productivity × availability)</code> — with limits.</li>
+<li><strong>Non-linear reality:</strong> doubling people rarely halves duration (coordination overhead, ramp-up, tasks that can't be parallelized). Brooks's Law: <em>adding people to a late software task makes it later.</em></li>
+<li>Some activities are <strong>fixed duration</strong> regardless of staffing ("acquirer certification takes 10 business days"). Don't "crash" those by adding people.</li>
+</ul>
+<h3>6. The forward pass — earliest dates</h3>
+<ul>
+<li>Convention (this course): Day 1 is the first working day. <code>EF = ES + Duration − 1</code>. Successor <code>ES = max(EF of all predecessors) + 1</code> (for FS).</li>
+<li>Start at project start (ES of first activities = day 1), move left→right, take the <strong>maximum</strong> predecessor EF at each merge (you can't start until <em>all</em> predecessors are done).</li>
+<li>The largest EF among the final activities = the <strong>project duration / earliest finish</strong>.</li>
+</ul>
+<h3>7. The backward pass — latest dates</h3>
+<ul>
+<li>Start from the project's finish; set <code>LF</code> of ending activities = project EF. <code>LS = LF − Duration + 1</code>. Predecessor <code>LF = min(LS of all successors) − 1</code>.</li>
+<li>Move right→left, take the <strong>minimum</strong> successor LS at each burst (delaying past the earliest successor need would push the project).</li>
+</ul>
+<h3>8. Float / slack and the critical path</h3>
+<ul>
+<li><strong>Total float</strong> = <code>LS − ES</code> (equivalently <code>LF − EF</code>). How long an activity can slip <strong>without delaying the project finish</strong>.</li>
+<li><strong>Free float</strong> = how long an activity can slip <strong>without delaying any successor's ES</strong> = <code>min(successor ES) − EF − 1</code>.</li>
+<li><strong>Critical path</strong> = the longest path through the network = the chain of activities with <strong>zero (or minimum) total float</strong> = the shortest time the project can possibly take.</li>
+<li>What "critical" means: on the longest path; a day lost here is a day lost to the project. What it does <strong>not</strong> mean: "most important," "hardest," or "most risky." A trivial activity can be critical; a hard activity can have float.</li>
+<li>There can be <strong>more than one</strong> critical path. Near-critical paths (small float) deserve attention too — they become critical if they slip.</li>
+</ul>
+<h3>9. Why the critical path moves</h3>
+<ul>
+<li>Actuals differ from estimates: a non-critical path consumes its float and becomes critical.</li>
+<li>Approved scope changes add/remove activities.</li>
+<li>Resource constraints (Week 6) can create a <strong>resource-critical path</strong> ("critical chain") longer than the logic-only critical path.</li>
+<li>Practical rule: <strong>recompute the critical path every status cycle</strong>, not once at baseline.</li>
+</ul>
+<h3>10. Reading a schedule network critically</h3>
+<ul>
+<li>Long chains of FS with no parallelism → look for discretionary dependencies to break (fast-track candidates).</li>
+<li>One resource on many "parallel" paths → those paths aren't really parallel; you have a hidden resource conflict.</li>
+<li>Every path converging on one external dependency (acquirer cert) → that external date is a program-level risk; escalate early.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board — students will redo a variant in the quiz and Assignment 3)</h2>
+<p>Activities (durations in working days), all dependencies Finish-to-Start:</p>
+<table>
+<thead>
+<tr>
+<th>Act</th>
+<th>Description</th>
+<th style="text-align: right;">Dur</th>
+<th>Predecessors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Finalize POS requirements</td>
+<td style="text-align: right;">5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Configure POS software</td>
+<td style="text-align: right;">10</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Build payment adapter</td>
+<td style="text-align: right;">8</td>
+<td>A</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Integration test (POS + payment)</td>
+<td style="text-align: right;">6</td>
+<td>B, C</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Prepare pilot stores (network, hardware)</td>
+<td style="text-align: right;">12</td>
+<td>A</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Pilot go-live + hypercare</td>
+<td style="text-align: right;">5</td>
+<td>D, E</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forward pass</strong> (Day 1 start, <code>EF = ES + Dur − 1</code>):</p>
+<ul>
+<li>A: ES 1, EF 5</li>
+<li>B: ES 6, EF 15</li>
+<li>C: ES 6, EF 13</li>
+<li>D: ES = max(EF B, EF C) + 1 = max(15,13)+1 = 16, EF 21</li>
+<li>E: ES 6, EF 17</li>
+<li>F: ES = max(EF D, EF E) + 1 = max(21,17)+1 = 22, EF 26</li>
+<li><strong>Project duration = 26 working days.</strong></li>
+</ul>
+<p><strong>Backward pass</strong> (LF of F = 26, <code>LS = LF − Dur + 1</code>):</p>
+<ul>
+<li>F: LF 26, LS 22</li>
+<li>D: LF = LS(F) − 1 = 21, LS 16</li>
+<li>E: LF = LS(F) − 1 = 21, LS 10</li>
+<li>B: LF = LS(D) − 1 = 15, LS 6</li>
+<li>C: LF = LS(D) − 1 = 15, LS 8</li>
+<li>A: LF = min(LS B, LS C, LS E) − 1 = min(6,8,10) − 1 = 5, LS 1</li>
+</ul>
+<p><strong>Float:</strong> <code>TF = LS − ES</code></p>
+<ul>
+<li>A: 0 · B: 0 · C: 2 · D: 0 · E: 4 · F: 0</li>
+<li><strong>Critical path: A → B → D → F (length 26), zero float.</strong></li>
+<li>C has 2 days total float; E has 4 days total float.</li>
+</ul>
+<p>Discuss: if E (pilot store prep) is riskier than it looks and slips 5 days, it consumes its 4 days of float and adds 1 day to the project — E's path becomes critical. This is why near-critical paths get watched.</p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Hand out a 8–10 activity network (provided). In groups:</p>
+<ol>
+<li>Do the forward and backward pass; list ES/EF/LS/LF and total float for every activity.</li>
+<li>State the critical path and project duration.</li>
+<li>One activity has an FS + 3d <strong>lag</strong> — recompute its successor's ES and note the effect on the critical path.</li>
+<li>Identify one discretionary dependency you could break to shorten the schedule, and by how much.</li>
+</ol>
+<p>Two groups put their network on the board; class checks the float math.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #5, due before Week 6.)</strong> "Adding people to a late task makes it later." In ~200 words, describe a time you saw more people added to rescue a late effort — did it help? What made it help or not help? Reply to one classmate.</li>
+<li>In class: "Analogous vs. parametric vs. three-point — for Summit's per-store rollout duration, which would you trust and why?"</li>
+<li>In class: "If the critical path can change every week, what's the point of identifying it at baseline?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>activity · milestone · precedence diagramming method (PDM) / activity-on-node · finish-to-start / start-to-start / finish-to-finish / start-to-finish · mandatory / discretionary / external / internal dependency · lead · lag · analogous estimate · parametric estimate · three-point / PERT estimate · beta (PERT) mean <code>(O+4M+P)/6</code> · PERT standard deviation <code>(P−O)/6</code> · effort vs. duration · Brooks's Law · forward pass · backward pass · early start / early finish / late start / late finish · total float · free float · critical path · near-critical path</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Critical = important or hard."</em> Critical = on the longest path with zero float. Nothing about difficulty or value.</li>
+<li><em>"There's exactly one critical path."</em> There can be several; and near-critical paths matter almost as much.</li>
+<li><em>"Effort and duration are the same."</em> Effort is person-hours of work; duration is calendar time and depends on resources, availability, and calendars.</li>
+<li><em>"Doubling the team halves the duration."</em> Coordination overhead and non-parallelizable work break the linear assumption; some activities are fixed-duration.</li>
+<li><em>"You compute the critical path once."</em> Recompute every status cycle; actuals move it.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 6 turns the network into a calendar schedule (Gantt), baselines it, and then compresses it: crashing vs. fast-tracking and their costs, resource loading and leveling, and the critical-chain view. Lab 02 (Critical Path Method Engine) is assigned; Assignment 3 (Schedule &amp; Compression Analysis) is assigned this week and due at the end of Week 7.</p><div class="prevnext"><a href="week-04.html"><span class="lbl">← Previous</span>Week 4</a><a class="next" href="week-06.html"><span class="lbl">Next →</span>Week 6</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

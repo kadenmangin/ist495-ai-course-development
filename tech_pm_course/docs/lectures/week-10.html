@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 Lecture</title>
+<meta name="description" content="Lecture notes for Week 10 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 10</span></p><h1>Week 10 — Agile and Scrum I: Mindset, Framework, Estimation</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 6 Agile sections + the posted <em>Scrum Guide</em> (2020)
+<strong>Advances course objectives:</strong> 1 (approaches), 7 (apply Scrum/Kanban)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>State the four values and summarize the twelve principles of the Agile Manifesto, and explain "empirical process control" (transparency, inspection, adaptation).</li>
+<li>Describe the Scrum framework end to end: the three accountabilities, five events, three artifacts, and their commitments.</li>
+<li>Write user stories with acceptance criteria and apply INVEST; explain the product backlog and refinement.</li>
+<li>Estimate with story points and planning poker, and explain relative vs. absolute estimation.</li>
+<li>Define velocity and use it for lightweight forecasting; describe a burndown and a burnup chart.</li>
+<li>Explain where Scrum fits — and doesn't — in an enterprise IT integration program like Summit.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. Why adaptive approaches exist</h3>
+<ul>
+<li>Predictive planning assumes you can know the requirements and the path up front. For novel, fast-changing, feature-decomposable work (Summit's e-commerce site), that assumption is false and expensive.</li>
+<li>Adaptive approaches replace "plan the whole thing, then build it" with "build a small slice, get real feedback, re-decide what's next."</li>
+<li>The cost of change curve: predictive assumes it rises steeply over time; Agile practices (small batches, automated tests, continuous integration) try to flatten it.</li>
+</ul>
+<h3>2. The Agile Manifesto (2001)</h3>
+<ul>
+<li><strong>Four values</strong> — <em>we value the items on the right, but we value the items on the left more</em>:
+  1. <strong>Individuals and interactions</strong> over processes and tools
+  2. <strong>Working software</strong> over comprehensive documentation
+  3. <strong>Customer collaboration</strong> over contract negotiation
+  4. <strong>Responding to change</strong> over following a plan</li>
+<li><strong>Twelve principles</strong> — highlights to discuss: early and continuous delivery of value; welcome changing requirements even late; deliver frequently (weeks not months); business and developers work together daily; build projects around motivated individuals; face-to-face conversation; working software is the primary measure of progress; sustainable pace; technical excellence; simplicity (maximize work <em>not</em> done); self-organizing teams; regular reflection and tuning.</li>
+<li>Misread to correct now: none of this says "no planning" or "no documentation" — it says <em>just enough</em>, <em>frequently revised</em>.</li>
+</ul>
+<h3>3. Empirical process control — the engine under Scrum</h3>
+<ul>
+<li>Three pillars:</li>
+<li><strong>Transparency</strong> — the work and progress are visible to those doing and receiving it (shared Definition of Done, visible backlog and board).</li>
+<li><strong>Inspection</strong> — check artifacts and progress toward goals frequently (the five events are the inspection points).</li>
+<li><strong>Adaptation</strong> — adjust as soon as inspection shows drift.</li>
+<li>Five Scrum <strong>values</strong> that make it work socially: commitment, focus, openness, respect, courage.</li>
+</ul>
+<h3>4. Scrum — accountabilities (roles)</h3>
+<ul>
+<li><strong>Product Owner</strong> — accountable for maximizing the value of the product; owns and orders the Product Backlog; the single voice for "what and why"; available to the team. (At Summit: a merchandising leader for the e-commerce product.)</li>
+<li><strong>Scrum Master</strong> — accountable for the team's effectiveness and for Scrum being understood and enacted; a coach and impediment-remover, <em>not</em> a project manager or a boss. Serves the team, PO, and organization.</li>
+<li><strong>Developers</strong> — the people doing the work of creating a usable increment each Sprint (engineers, testers, designers — "Developers" is the Scrum term for all of them). Self-managing: they decide <em>how</em>, and how much to take into a Sprint.</li>
+<li>The <strong>Scrum Team</strong> is small (typically ≤ 10), cross-functional, no sub-teams, no hierarchy.</li>
+</ul>
+<h3>5. Scrum — events</h3>
+<ul>
+<li><strong>The Sprint</strong> — the container, a fixed length ≤ 1 month (commonly 2 weeks). A new Sprint starts immediately after the previous one. No changes that endanger the Sprint Goal; scope may be clarified/renegotiated with the PO.</li>
+<li><strong>Sprint Planning</strong> — start of the Sprint. Topics: <em>Why</em> (Sprint Goal), <em>What</em> (backlog items selected), <em>How</em> (enough of a plan to start). Output: <strong>Sprint Backlog</strong>.</li>
+<li><strong>Daily Scrum</strong> — 15 min, Developers, every working day. Inspect progress toward the Sprint Goal, replan the day. Not a status report to the manager.</li>
+<li><strong>Sprint Review</strong> — end of the Sprint. Inspect the Increment with stakeholders, get feedback, adapt the Product Backlog. A working demo, not slides.</li>
+<li><strong>Sprint Retrospective</strong> — after the Review, before the next Planning. The team inspects itself (people, relationships, process, tools) and commits to improvements.</li>
+</ul>
+<h3>6. Scrum — artifacts and their commitments</h3>
+<ul>
+<li><strong>Product Backlog</strong> — the ordered, emergent list of everything that might be needed. Commitment: the <strong>Product Goal</strong> (the future state the product is working toward).</li>
+<li><strong>Sprint Backlog</strong> — the Sprint Goal + items selected + the plan to deliver them. Commitment: the <strong>Sprint Goal</strong> (the single objective for the Sprint).</li>
+<li><strong>Increment</strong> — a concrete, usable step toward the Product Goal; must meet the <strong>Definition of Done</strong> to be part of the Increment. Commitment: the <strong>Definition of Done</strong> (the shared quality/completeness standard).</li>
+<li><strong>Product Backlog refinement</strong> — ongoing activity (not an event) to add detail, estimates, and order to upcoming items.</li>
+</ul>
+<h3>7. User stories and acceptance criteria</h3>
+<ul>
+<li>Format: <em>"As a </em><em>\<role></em><em>, I want </em><em>\<capability></em><em> so that </em><em>\<benefit></em><em>."</em> — keeps the focus on who and why, not implementation.</li>
+<li><strong>Acceptance criteria</strong> — the conditions that make the story "done and correct," written before the story is pulled into a Sprint. Often Given/When/Then.</li>
+<li><strong>INVEST</strong> — good stories are <strong>I</strong>ndependent, <strong>N</strong>egotiable, <strong>V</strong>aluable, <strong>E</strong>stimable, <strong>S</strong>mall, <strong>T</strong>estable.</li>
+<li><strong>Epics</strong> (big, to be split) → <strong>stories</strong> (fit in a Sprint) → <strong>tasks</strong> (hours of work, Developers' breakdown).</li>
+<li>Not everything is a user story — enablers, spikes (time-boxed research), and defects also live in the backlog.</li>
+</ul>
+<h3>8. Estimation — story points and planning poker</h3>
+<ul>
+<li><strong>Story points</strong> — a <em>relative</em> measure of size/effort/complexity/uncertainty, not hours. A 2 is roughly twice a 1; an 8 is "big and a bit uncertain."</li>
+<li>Why relative: humans compare well and estimate absolute time badly; points decouple "size" from "how fast this particular team goes."</li>
+<li><strong>Planning poker</strong> — team members privately pick a card (often a modified Fibonacci: 1, 2, 3, 5, 8, 13, 20, 40, 100), reveal simultaneously, discuss the outliers, re-vote. Converges understanding, not just a number.</li>
+<li><strong>Reference stories</strong> — anchor the scale ("this login story is our '3'").</li>
+<li>Large items (≥ 13/20) must be split before they enter a Sprint.</li>
+<li>Alternatives to mention: t-shirt sizing, #NoEstimates / story counting, affinity estimation.</li>
+</ul>
+<h3>9. Velocity and lightweight forecasting</h3>
+<ul>
+<li><strong>Velocity</strong> — points of <em>accepted</em> (Done) work per Sprint. Team-specific; not comparable across teams; not a productivity target to maximize (Goodhart's Law — it gets gamed).</li>
+<li>Use the <strong>average of the last 3–6 Sprints</strong> and a range (min–max) for forecasting.</li>
+<li>Forecast: <code>Sprints remaining ≈ points remaining in scope / velocity</code>. Overlay onto a <strong>release burnup</strong> (scope line + completed line) so added scope is visible.</li>
+<li>Velocity stabilizes after ~3 Sprints; early velocity is noisy — don't commit dates off Sprint 1.</li>
+</ul>
+<h3>10. Burndown vs. burnup</h3>
+<ul>
+<li><strong>Sprint burndown</strong> — remaining work (points or task-hours) vs. days left in the Sprint. Trending flat = not converging; cliff at the end = work claimed Done late (or a Definition-of-Done problem).</li>
+<li><strong>Release/product burnup</strong> — two lines: total scope and total completed, over Sprints. Advantage over burndown: <strong>scope changes are visible</strong> as the top line moving, instead of being hidden.</li>
+<li>We build both in Lab 05.</li>
+</ul>
+<h3>11. Where Scrum fits in the Summit program</h3>
+<ul>
+<li><strong>Good fit:</strong> e-commerce site (features decomposable, PO available, market changing, value from partial delivery).</li>
+<li><strong>Poor fit as-is:</strong> the 120-store hardware rollout (all-or-nothing per store, logistics-driven, regulated payment flows) — better run predictively, possibly with Kanban for the wave logistics (Week 11).</li>
+<li><strong>The program is hybrid:</strong> an Agile e-commerce team, a predictive rollout track, a Kanban integration/ops queue — coordinated at the program level. This is the realistic picture and it's Week 11's main theme.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>From epic to estimated stories, then a forecast.</strong></p>
+<p>Epic: <em>"Customer can buy online."</em> Split with the PO:</p>
+<table>
+<thead>
+<tr>
+<th>Story</th>
+<th>INVEST check</th>
+<th>Points (planning poker result)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As a shopper, I can search the catalog so that I can find products</td>
+<td>S? borderline — split search filters out</td>
+<td>5</td>
+</tr>
+<tr>
+<td>As a shopper, I can view a product detail page so that I can decide</td>
+<td>ok</td>
+<td>3</td>
+</tr>
+<tr>
+<td>As a shopper, I can add/remove items in a cart so that I can plan a purchase</td>
+<td>ok</td>
+<td>5</td>
+</tr>
+<tr>
+<td>As a shopper, I can check out with a saved card so that I can buy quickly</td>
+<td>too big (payment + tax + fraud) → split</td>
+<td>13 → split into 5 + 5 + 3</td>
+</tr>
+<tr>
+<td>As a shopper, I get an order confirmation email so that I have a record</td>
+<td>ok</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Post-split backlog for this epic ≈ 5 + 3 + 5 + (5+5+3) + 2 = <strong>28 points</strong>.</p>
+<p>Team velocity over last 4 Sprints: 18, 22, 20, 24 → average ≈ <strong>21</strong>, range 18–24. Sprints for this epic ≈ 28 / 21 ≈ <strong>1.3</strong>, so <strong>2 Sprints</strong> (round up), 1–2 with the optimistic velocity. If the PO adds a "guest checkout" story (5 pts) mid-way, the <strong>burnup top line rises</strong> and the forecast moves to ~1.6 → still 2 Sprints, now with less slack — and that trade-off is visible to stakeholders instead of hidden.</p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Give each group an epic for the Summit e-commerce product (e.g., "customer can return an online order," "merchandiser can manage a promotion"). In 10 minutes:</p>
+<ol>
+<li>Split into 3–6 stories in the As-a/I-want/so-that form; add one acceptance criterion each.</li>
+<li>Run one round of planning poker on the scale 1,2,3,5,8,13 (assign a reference "3").</li>
+<li>Flag any story ≥ 13 and say how you'd split it.</li>
+<li>Given a velocity of 20 ± 4, how many Sprints for your epic?</li>
+</ol>
+<p>Two groups present; class checks INVEST and that acceptance criteria are testable.</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #9, due before Week 11.)</strong> "Velocity is not a productivity target." In ~200 words: what happens when a manager sets a velocity goal or compares two teams' velocities? Give a concrete failure mode and a better metric to ask for. Reply to one classmate.</li>
+<li>In class: "The Scrum Master 'has no authority.' How do they actually get an organizational impediment removed?"</li>
+<li>In class: "A stakeholder wants a fixed scope, fixed date, and fixed price for the e-commerce site. What can Agile honestly offer them instead?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>Agile Manifesto (4 values, 12 principles) · empirical process control · transparency / inspection / adaptation · Scrum values · Product Owner · Scrum Master · Developers · Scrum Team · Sprint · Sprint Planning · Daily Scrum · Sprint Review · Sprint Retrospective · Product Backlog · Sprint Backlog · Increment · Product Goal · Sprint Goal · Definition of Done · backlog refinement · user story · acceptance criteria · INVEST · epic / story / task · spike · story point · relative estimation · planning poker · reference story · velocity · release burnup · sprint burndown · Goodhart's Law</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"Agile means no plan and no docs."</em> It means minimal, just-in-time, frequently-revised plans and docs — not none.</li>
+<li><em>"Scrum Master = project manager."</em> The Scrum Master is a coach and impediment-remover with no authority over the team's work or people.</li>
+<li><em>"Story points are hours."</em> They're a relative size measure; the hours-per-point rate is what velocity captures, per team.</li>
+<li><em>"Higher velocity = better team."</em> Velocity is a planning input, team-specific and gameable; it is not a performance score.</li>
+<li><em>"The Daily Scrum is a status meeting for the manager."</em> It's the Developers replanning their day toward the Sprint Goal.</li>
+<li><em>"Everything in the backlog is a user story."</em> Enablers, spikes, and defects belong there too.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Week 11: sprint execution and flow, Kanban and WIP limits, scaling frameworks (SAFe/LeSS at survey depth), hybrid / "water-Scrum-fall," Agile contracting, and a decision framework for choosing an approach per workstream in an integration program. Lab 04 (Monte Carlo Risk Simulation) is due; Lab 05 (Scrum Metrics &amp; Burndown) is assigned.</p><div class="prevnext"><a href="week-09.html"><span class="lbl">← Previous</span>Week 9</a><a class="next" href="week-11.html"><span class="lbl">Next →</span>Week 11</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

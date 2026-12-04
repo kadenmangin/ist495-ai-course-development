@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Four-Pillar Agents</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1a1a1e;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #4f46e5;
+    --accent-weak: #eef2ff;
+    --error: #b91c1c;
+    --error-bg: #fef2f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16171a; --panel: #1e2024; --ink: #e8e8ea; --muted: #9aa0a6;
+      --line: #2c2f36; --accent: #8b87ff; --accent-weak: #23233a;
+      --error: #f87171; --error-bg: #2a1a1a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  header h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0 0 28px; color: var(--muted); }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  textarea {
+    width: 100%; min-height: 92px; resize: vertical; padding: 12px;
+    font: inherit; color: inherit; background: transparent;
+    border: 1px solid var(--line); border-radius: 8px; outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0;
+    padding: 9px 18px; border-radius: 8px;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .hint { color: var(--muted); font-size: 13px; }
+
+  .examples { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    background: var(--accent-weak); color: var(--accent);
+    font-weight: 500; font-size: 13px; padding: 6px 10px;
+  }
+
+  #status { margin-top: 22px; display: none; }
+  #status.show { display: block; }
+  .step { display: flex; align-items: center; gap: 9px; color: var(--muted); padding: 3px 0; }
+  .step.active { color: var(--ink); font-weight: 600; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); flex: none; }
+  .step.active .dot { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  .step.done .dot { background: var(--accent); }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  #result { margin-top: 26px; display: none; }
+  #result.show { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip {
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-weak); color: var(--accent);
+  }
+  .answer { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
+  .answer :first-child { margin-top: 12px; }
+  .answer pre { overflow-x: auto; background: var(--bg); padding: 12px; border-radius: 8px; }
+  .answer code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .answer pre code { background: none; padding: 0; }
+
+  details { margin-top: 16px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  details .agent { margin-top: 12px; }
+  details .agent h4 { margin: 0 0 4px; text-transform: capitalize; }
+  details .agent .body {
+    border-left: 2px solid var(--line); padding-left: 12px; color: var(--muted);
+    white-space: pre-wrap;
+  }
+
+  #error {
+    margin-top: 22px; display: none; padding: 12px 14px; border-radius: 8px;
+    background: var(--error-bg); color: var(--error); border: 1px solid currentColor;
+  }
+  #error.show { display: block; }
+
+  #fileWarning {
+    display: none; margin-bottom: 20px; padding: 12px 14px; border-radius: 8px;
+    background: var(--error-bg); color: var(--error); border: 1px solid currentColor;
+    font-size: 14px;
+  }
+  #fileWarning.show { display: block; }
+  #fileWarning code {
+    background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧭 Four-Pillar Agents</h1>
+    <p>One request in. A coordinator routes it to the Creativity, Clarity, and/or Coaching agents, then merges their answers into one.</p>
+  </header>
+
+  <div id="fileWarning">
+    This page needs to be served by the app's own server — opening the file
+    directly (<code id="fwProto"></code>) can't reach it. Run
+    <code>python server.py</code> in the project folder, then open
+    <code>http://127.0.0.1:8000</code>.
+  </div>
+
+  <div class="card">
+    <textarea id="q" placeholder="e.g. Help me name my side project and tighten the one-line pitch."></textarea>
+    <div class="row">
+      <button id="run">Run</button>
+      <span class="hint">⌘/Ctrl + Enter</span>
+    </div>
+    <div class="examples" id="examples">
+      <button>Name my side project and tighten the one-line pitch</button>
+      <button>Explain what a vector database is, simply</button>
+      <button>I keep procrastinating on shipping v1. What should I do?</button>
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="error"></div>
+
+  <div id="result">
+    <div class="chips" id="chips"></div>
+    <div class="answer" id="answer"></div>
+    <details id="breakdown" hidden>
+      <summary>Individual agent outputs</summary>
+      <div id="agents"></div>
+    </details>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const q = $("q"), runBtn = $("run");
+
+const STEPS = ["Routing", "Running agents", "Synthesizing"];
+
+function renderStatus(current, finished) {
+  const box = $("status");
+  box.classList.add("show");
+  box.innerHTML = "";
+  STEPS.forEach((label) => {
+    const done = finished || STEPS.indexOf(label) < STEPS.indexOf(current);
+    const active = !finished && label === current;
+    const el = document.createElement("div");
+    el.className = "step" + (active ? " active" : done ? " done" : "");
+    el.innerHTML = `<span class="dot"></span><span>${label}</span>`;
+    box.appendChild(el);
+  });
+}
+
+function stepForMessage(msg) {
+  const m = msg.toLowerCase();
+  if (m.startsWith("routing")) return "Routing";
+  if (m.startsWith("synthesizing")) return "Synthesizing";
+  return "Running agents";
+}
+
+async function run() {
+  const request = q.value.trim();
+  if (!request) { q.focus(); return; }
+
+  runBtn.disabled = true;
+  $("result").classList.remove("show");
+  $("error").classList.remove("show");
+  renderStatus("Routing", false);
+
+  try {
+    // Resolve explicitly against location.href rather than relying on an
+    // implicit base URL — a page opened as a local file (file://) has no
+    // usable base for a relative "/api/run" and fetch() throws on it.
+    const url = new URL("/api/run", window.location.href);
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ request }),
+    });
+    if (!resp.ok || !resp.body) throw new Error("Server error " + resp.status);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (line) handleEvent(JSON.parse(line));
+      }
+    }
+  } catch (e) {
+    showError(e.message || String(e));
+  } finally {
+    runBtn.disabled = false;
+  }
+}
+
+function handleEvent(ev) {
+  if (ev.type === "progress") {
+    renderStatus(stepForMessage(ev.message), false);
+  } else if (ev.type === "error") {
+    $("status").classList.remove("show");
+    showError(ev.message);
+  } else if (ev.type === "result") {
+    renderStatus(null, true);
+    showResult(ev);
+  }
+}
+
+function showError(msg) {
+  const el = $("error");
+  el.textContent = msg;
+  el.classList.add("show");
+}
+
+function showResult(r) {
+  $("chips").innerHTML = r.routed
+    .map((n) => `<span class="chip">${n}</span>`)
+    .join("");
+  $("answer").innerHTML = marked.parse(r.answer);
+
+  const names = Object.keys(r.outputs);
+  const bd = $("breakdown");
+  if (names.length > 1) {
+    $("agents").innerHTML = names
+      .map(
+        (n) =>
+          `<div class="agent"><h4>${n}</h4><div class="body">${escapeHtml(
+            r.outputs[n]
+          )}</div></div>`
+      )
+      .join("");
+    bd.hidden = false;
+  } else {
+    bd.hidden = true;
+  }
+  $("result").classList.add("show");
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+}
+
+runBtn.addEventListener("click", run);
+q.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run();
+});
+$("examples").addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON") {
+    q.value = e.target.textContent;
+    q.focus();
+  }
+});
+
+// This page only works served by server.py (it calls a same-origin API).
+// Opened as a local file, location.protocol is "file:" and there's no
+// server to reach at all — say so up front instead of failing on Run.
+if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+  $("fwProto").textContent = window.location.href;
+  $("fileWarning").classList.add("show");
+  runBtn.disabled = true;
+}
+</script>
+</body>
+</html>

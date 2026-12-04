@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 05 — Scrum Metrics &amp; Burndown</title>
+<meta name="description" content="Lab 05 — Scrum Metrics &amp; Burndown for ETI 3XX Technology Project Management: instructions, starter code, rubric, and solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html" class="current">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Labs</span> / <span>Lab 05 — Scrum Metrics &amp; Burndown</span></p><h1>Lab 05 — Scrum Metrics &amp; Burndown</h1><p><strong>Points:</strong> 100 (autograder 70 · code quality 15 · write-up 15) · <strong>Due:</strong> Week 12 · <strong>Tied to:</strong> Weeks 10–11</p>
+<h2>Background</h2>
+<p>Velocity, burndown, and burnup are the numbers a Scrum team and its stakeholders actually watch. This lab builds them: average and rolling velocity, a sprint forecast, the ideal-vs-actual burndown line, the release burnup (two lines), and a scope-change detector. The autograder uses the <strong>Week 10 quiz</strong> and <strong>Final exam Problem B</strong> numbers.</p>
+<h2>What to implement</h2>
+<p>Edit <code>starter/scrum.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>average_velocity</code>, <code>velocity_range</code></td>
+<td>summary of accepted-points history</td>
+</tr>
+<tr>
+<td><code>rolling_velocity(history, window=3)</code></td>
+<td>trailing average, one value per sprint</td>
+</tr>
+<tr>
+<td><code>forecast_sprints(backlog, avg_velocity)</code></td>
+<td><code>ceil(backlog / velocity)</code></td>
+</tr>
+<tr>
+<td><code>ideal_burndown(committed, sprint_days)</code></td>
+<td>straight line to 0, length <code>sprint_days + 1</code></td>
+</tr>
+<tr>
+<td><code>actual_burndown(committed, daily_completed, daily_scope_added=None)</code></td>
+<td>remaining after each day</td>
+</tr>
+<tr>
+<td><code>sprint_burndown(...)</code></td>
+<td>ideal + actual + <code>final_remaining</code> + <code>goal_met</code></td>
+</tr>
+<tr>
+<td><code>burnup(sprints)</code></td>
+<td>cumulative completed line + scope line + remaining</td>
+</tr>
+<tr>
+<td><code>flag_scope_changes(scope_series)</code></td>
+<td>sprints where total scope grew</td>
+</tr>
+</tbody>
+</table>
+<h2>Run the tests</h2>
+<pre><code class="language-bash">cd course &amp;&amp; source .venv/bin/activate
+pytest labs/lab-05/tests -v
+</code></pre>
+<h2>Submit</h2>
+<ul>
+<li><code>starter/scrum.py</code></li>
+<li><code>WRITEUP.md</code> (≈ ½ page): given a burndown that stays flat until a cliff on the last day, what does that tell you about the team's Definition of Done? Why does a <strong>burnup</strong> reveal a mid-sprint scope addition that a <strong>burndown</strong> hides? AI-use note if applicable.</li>
+</ul>
+<h2>Rubric</h2>
+<p>See <code>rubric.md</code>.</p><h3>Starter: <code>scrum.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/scrum.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 05 — Scrum metrics and burndown/burnup.
+
+Points are story points. Standard library only.
+Implement every function. Run:  pytest labs/lab-05/tests -v
+"""
+from __future__ import annotations
+
+import math
+
+
+class ScrumError(ValueError):
+    """Raised on empty history, non-positive velocity, or mismatched series."""
+
+
+def average_velocity(completed_per_sprint: list[float]) -&gt; float:
+    """Mean of accepted points per sprint. Raise ScrumError on empty input."""
+    raise NotImplementedError
+
+
+def velocity_range(completed_per_sprint: list[float]) -&gt; tuple[float, float]:
+    """(min, max) of the history. Raise ScrumError on empty input."""
+    raise NotImplementedError
+
+
+def rolling_velocity(completed_per_sprint: list[float], window: int = 3) -&gt; list[float]:
+    """One value per input sprint: the average of the last `window` sprints up to
+    and including that sprint (fewer at the start). Raise ScrumError if window &lt; 1.
+    """
+    raise NotImplementedError
+
+
+def forecast_sprints(backlog_points: float, avg_velocity: float) -&gt; int:
+    """ceil(backlog_points / avg_velocity). 0 if backlog &lt;= 0.
+    Raise ScrumError if avg_velocity &lt;= 0.
+    """
+    raise NotImplementedError
+
+
+def ideal_burndown(committed_points: float, sprint_days: int) -&gt; list[float]:
+    """Straight line from committed_points (day 0) to 0 (day sprint_days);
+    length sprint_days + 1. Raise ScrumError if sprint_days &lt; 1.
+    """
+    raise NotImplementedError
+
+
+def actual_burndown(committed_points: float, daily_completed: list[float],
+                    daily_scope_added: list[float] | None = None) -&gt; list[float]:
+    """Remaining after each day, starting with committed_points at day 0:
+        remaining[d] = remaining[d-1] - completed[d-1] + scope_added[d-1]
+    If daily_scope_added is given it must be the same length as daily_completed.
+    """
+    raise NotImplementedError
+
+
+def sprint_burndown(committed_points: float, daily_completed: list[float],
+                    sprint_days: int, daily_scope_added: list[float] | None = None) -&gt; dict:
+    """Return {"ideal", "actual", "final_remaining", "goal_met"} where goal_met is
+    final_remaining &lt;= 0. Raise ScrumError if len(daily_completed) &gt; sprint_days.
+    """
+    raise NotImplementedError
+
+
+def burnup(sprints: list[dict]) -&gt; dict:
+    """`sprints`: list of {"completed_points": incremental, "scope_total": total}.
+    Return {"completed_cumulative": [...], "scope": [...], "remaining": [...]}
+    where remaining[i] = scope[i] - completed_cumulative[i].
+    """
+    raise NotImplementedError
+
+
+def flag_scope_changes(scope_series: list[float]) -&gt; list[dict]:
+    """[{"sprint_index": i, "delta": d}] for each sprint i whose total scope
+    increased relative to sprint i-1.
+    """
+    raise NotImplementedError
+</code></pre></div><h2>Rubric</h2><h2>Autograder — 70 points</h2>
+<p>Score = 70 × (tests passing / 13).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Tests</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>velocity</td>
+<td style="text-align: right;">3</td>
+<td>average (Week 10), range, Final Problem B average</td>
+</tr>
+<tr>
+<td>forecast</td>
+<td style="text-align: right;">3</td>
+<td>Week 10 (63/21→3), Final B (135→6, 155→6), rounds up, zero-velocity raises</td>
+</tr>
+<tr>
+<td>rolling velocity</td>
+<td style="text-align: right;">1</td>
+<td>window-3 trailing average</td>
+</tr>
+<tr>
+<td>ideal burndown</td>
+<td style="text-align: right;">1</td>
+<td>length, endpoints, midpoint</td>
+</tr>
+<tr>
+<td>actual burndown</td>
+<td style="text-align: right;">2</td>
+<td>plain; with mid-sprint scope added</td>
+</tr>
+<tr>
+<td>sprint_burndown</td>
+<td style="text-align: right;">1</td>
+<td><code>goal_met</code> flag</td>
+</tr>
+<tr>
+<td>burnup</td>
+<td style="text-align: right;">1</td>
+<td>cumulative / scope / remaining series</td>
+</tr>
+<tr>
+<td>scope changes</td>
+<td style="text-align: right;">1</td>
+<td>flags each increase with its delta</td>
+</tr>
+</tbody>
+</table>
+<h2>Code quality — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sprint_burndown</code> reuses <code>ideal_burndown</code> + <code>actual_burndown</code> (no re-implementation)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><code>burnup</code> and <code>flag_scope_changes</code> share a clean notion of the scope series</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Readable, no off-by-one hacks, docstrings kept</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<h2>Write-up — 15 points</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct reading of a flat-then-cliff burndown (DoD / late acceptance / big-bang integration)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Correct explanation of why burnup surfaces scope changes that burndown hides</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>AI-use note; clarity</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<h2>Common deductions</h2>
+<ul>
+<li><code>ideal_burndown</code> returning <code>sprint_days</code> values instead of <code>sprint_days + 1</code> → off-by-one, test fails.</li>
+<li><code>forecast_sprints</code> using <code>round()</code> or <code>int()</code> instead of <code>ceil</code> → rounding test fails.</li>
+<li><code>rolling_velocity</code> producing a shorter list than the input → test fails.</li>
+</ul>
+<p>Instructor: <code>GRADE_SOLUTION=1 pytest labs/lab-05/tests -v</code> → 13/13.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>scrum.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/scrum.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 05 — Scrum metrics and burndown/burnup (reference solution).
+
+Points are story points. Standard library only.
+"""
+from __future__ import annotations
+
+import math
+
+
+class ScrumError(ValueError):
+    """Raised on empty history, non-positive velocity, or mismatched series."""
+
+
+def average_velocity(completed_per_sprint: list[float]) -&gt; float:
+    if not completed_per_sprint:
+        raise ScrumError("need at least one sprint of history")
+    return sum(completed_per_sprint) / len(completed_per_sprint)
+
+
+def velocity_range(completed_per_sprint: list[float]) -&gt; tuple[float, float]:
+    if not completed_per_sprint:
+        raise ScrumError("need at least one sprint of history")
+    return (min(completed_per_sprint), max(completed_per_sprint))
+
+
+def rolling_velocity(completed_per_sprint: list[float], window: int = 3) -&gt; list[float]:
+    """Rolling average of the last `window` sprints, one value per input sprint.
+    Early entries average over however many sprints are available.
+    """
+    if window &lt; 1:
+        raise ScrumError("window must be &gt;= 1")
+    out = []
+    for i in range(len(completed_per_sprint)):
+        chunk = completed_per_sprint[max(0, i - window + 1): i + 1]
+        out.append(sum(chunk) / len(chunk))
+    return out
+
+
+def forecast_sprints(backlog_points: float, avg_velocity: float) -&gt; int:
+    if avg_velocity &lt;= 0:
+        raise ScrumError("avg_velocity must be positive")
+    if backlog_points &lt;= 0:
+        return 0
+    return math.ceil(backlog_points / avg_velocity)
+
+
+def ideal_burndown(committed_points: float, sprint_days: int) -&gt; list[float]:
+    """Straight line from `committed_points` at day 0 to 0 at day `sprint_days`
+    (length sprint_days + 1).
+    """
+    if sprint_days &lt; 1:
+        raise ScrumError("sprint_days must be &gt;= 1")
+    step = committed_points / sprint_days
+    return [committed_points - step * d for d in range(sprint_days + 1)]
+
+
+def actual_burndown(committed_points: float, daily_completed: list[float],
+                    daily_scope_added: list[float] | None = None) -&gt; list[float]:
+    """Remaining work after each day, starting with `committed_points` at day 0.
+    remaining[d] = remaining[d-1] - completed[d-1] + scope_added[d-1]
+    """
+    scope = daily_scope_added or [0.0] * len(daily_completed)
+    if len(scope) != len(daily_completed):
+        raise ScrumError("daily_scope_added must match daily_completed in length")
+    remaining = [float(committed_points)]
+    for done, added in zip(daily_completed, scope):
+        remaining.append(remaining[-1] - done + added)
+    return remaining
+
+
+def sprint_burndown(committed_points: float, daily_completed: list[float],
+                    sprint_days: int, daily_scope_added: list[float] | None = None) -&gt; dict:
+    if len(daily_completed) &gt; sprint_days:
+        raise ScrumError("more days of data than sprint_days")
+    ideal = ideal_burndown(committed_points, sprint_days)
+    actual = actual_burndown(committed_points, daily_completed, daily_scope_added)
+    final_remaining = actual[-1]
+    return {
+        "ideal": ideal,
+        "actual": actual,
+        "final_remaining": final_remaining,
+        "goal_met": final_remaining &lt;= 0,
+    }
+
+
+def burnup(sprints: list[dict]) -&gt; dict:
+    """`sprints`: list of {"completed_points": incremental this sprint, "scope_total": total scope}.
+    Returns {"completed_cumulative": [...], "scope": [...], "remaining": [...]}.
+    """
+    completed_cum = []
+    scope = []
+    remaining = []
+    running = 0.0
+    for s in sprints:
+        running += s["completed_points"]
+        completed_cum.append(running)
+        scope.append(s["scope_total"])
+        remaining.append(s["scope_total"] - running)
+    return {"completed_cumulative": completed_cum, "scope": scope, "remaining": remaining}
+
+
+def flag_scope_changes(scope_series: list[float]) -&gt; list[dict]:
+    """Sprints where total scope increased vs. the prior sprint."""
+    out = []
+    for i in range(1, len(scope_series)):
+        delta = scope_series[i] - scope_series[i - 1]
+        if delta &gt; 0:
+            out.append({"sprint_index": i, "delta": delta})
+    return out
+</code></pre></div></div></details><div class="prevnext"><a href="lab-04.html"><span class="lbl">← Previous</span>Lab 04</a><a class="next" href="lab-06.html"><span class="lbl">Next →</span>Lab 06</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

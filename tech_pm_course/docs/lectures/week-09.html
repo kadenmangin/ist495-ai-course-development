@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 Lecture</title>
+<meta name="description" content="Lecture notes for Week 9 of ETI 3XX Technology Project Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="nav-brand" href="../index.html">ETI 3XX</a><nav class="nav-links"><a href="../syllabus.html">Syllabus</a><a href="../lectures/week-01.html" class="current">Lectures</a><a href="../quizzes/week-01-quiz.html">Quizzes</a><a href="../assignments/assignment-01.html">Assignments</a><a href="../labs/lab-00.html">Labs</a><a href="../exams/midterm.html">Exams</a></nav><div class="nav-right"><button class="themebtn" id="themebtn" title="Toggle light / dark" aria-label="Toggle light or dark theme">◑</button></div></div></header>
+<main class="shell narrow"><p class="crumbs"><a href="../index.html">Course Home</a> / <span>Lectures</span> / <span>Week 9</span></p><h1>Week 9 — Risk Management II: Quantitative Analysis and Responses</h1><p><strong>Reading:</strong> Schwalbe 9e, Chapter 11, §11.5–11.7
+<strong>Advances course objectives:</strong> 6 (quantitative analysis and response planning)</p>
+<h2>Week-level learning objectives</h2>
+<p>By the end of this week a student can:</p>
+<ol>
+<li>Compute expected monetary value (EMV) for a risk and for a set of risks, and use it to size contingency reserve.</li>
+<li>Build and solve a decision tree, including the value of a mitigating investment.</li>
+<li>Explain how Monte Carlo simulation produces a cost/schedule distribution and read its outputs (P50, P80, S-curve, tornado/sensitivity).</li>
+<li>Select response strategies for threats (avoid, transfer, mitigate, escalate, accept) and opportunities (exploit, share, enhance, escalate, accept), and identify residual and secondary risks.</li>
+<li>Distinguish contingency reserve from management reserve and connect reserves to analysis outputs.</li>
+<li>Describe risk monitoring: reassessment, audits, reserve analysis, and tracking of triggers.</li>
+</ol>
+<hr />
+<h2>Slide outline with speaker notes</h2>
+<h3>1. When to go quantitative</h3>
+<ul>
+<li>Only for the risks that survived qualitative triage (the reds and a few ambers) and where a number changes a decision (how much reserve, whether to buy insurance, whether to pay for a mitigation).</li>
+<li>Small/simple projects may skip formal quantitative analysis entirely — say so; it's a legitimate tailoring choice.</li>
+</ul>
+<h3>2. Expected monetary value (EMV)</h3>
+<ul>
+<li><code>EMV of a risk = probability × monetary impact</code>. Convention: threats negative, opportunities positive.</li>
+<li><strong>Contingency reserve (first cut)</strong> = Σ EMV of identified risks (plus adjustments for correlation and for risks whose impact is non-linear). It funds the risks you <em>know about</em>.</li>
+<li>Worked: R1 (bandwidth) P 0.6 × −$400K = −$240K. R2 (SKU dupes) P 0.5 × −$60K = −$30K. R3 (expedited cert) P 0.4 × +$50K value = +$20K. Net EMV = −$250K → propose ~$250K contingency for these three, refined by the simulation.</li>
+<li>Caveats to teach: EMV assumes you run the project "many times"; for a one-shot low-probability/high-impact risk, EMV understates the tail — that's what Monte Carlo and management reserve are for.</li>
+</ul>
+<h3>3. Decision trees</h3>
+<ul>
+<li>Use when a choice now (invest in mitigation? build vs. buy? two vendors?) interacts with uncertain outcomes.</li>
+<li>Nodes: <strong>decision</strong> (square), <strong>chance</strong> (circle), <strong>end</strong> (triangle). Roll back right-to-left: at chance nodes take the EMV; at decision nodes take the best EMV branch.</li>
+<li>Worked example (below) — the classic "pay for mitigation or not."</li>
+</ul>
+<h3>4. Three-point models feed simulation</h3>
+<ul>
+<li>For each uncertain cost or duration, express O / M / P and a distribution shape:</li>
+<li><strong>Triangular</strong> — simple, only needs the three points.</li>
+<li><strong>PERT/Beta</strong> — weights the most-likely more heavily; smoother.</li>
+<li>These per-line-item distributions are the <strong>inputs</strong> to Monte Carlo.</li>
+</ul>
+<h3>5. Monte Carlo simulation — the concept</h3>
+<ul>
+<li>The computer samples every uncertain input from its distribution, sums the model (e.g., total cost, or the schedule via the network), and records the result. Repeat 10,000–100,000 times.</li>
+<li><strong>Outputs:</strong></li>
+<li>A <strong>distribution / histogram</strong> of total cost (or finish date).</li>
+<li><strong>Percentiles:</strong> P50 (median), <strong>P80 / P90</strong> (the "commit" number — "we're 80% confident of finishing at or under $6.6M / by March 14").</li>
+<li>A cumulative <strong>S-curve</strong> for reading any confidence level.</li>
+<li><strong>Contingency</strong> = P80 − deterministic estimate (or whatever confidence the org commits at).</li>
+<li><strong>Sensitivity / tornado chart</strong> — which inputs drive most of the output variance (where to spend risk-reduction effort).</li>
+<li><strong>Criticality index</strong> (schedule) — the % of iterations in which each activity was on the critical path; reveals paths that are "sometimes critical."</li>
+<li>Limits: garbage distributions in → confident-looking garbage out; correlation between inputs is often ignored and matters (if labor rate is high, overtime is probably also high); it models the risks you <em>entered</em>.</li>
+</ul>
+<h3>6. Response strategies — threats</h3>
+<ul>
+<li><strong>Avoid</strong> — eliminate the cause / change the plan so the risk can't occur (drop the risky feature; choose a proven vendor). Zero probability, possibly at a cost.</li>
+<li><strong>Transfer</strong> — shift ownership and impact to a third party (fixed-price contract, warranty, insurance, cloud SLA with penalties). You pay a premium; residual risk remains (the vendor can still fail).</li>
+<li><strong>Mitigate</strong> — reduce probability and/or impact (profile the legacy DB early; add a bandwidth pre-check; stage a rollback). The default for most reds.</li>
+<li><strong>Escalate</strong> — it's outside the project's authority; hand it to the program/portfolio with a clear owner. (After escalation it's not tracked in the project register.)</li>
+<li><strong>Accept</strong> — active (set contingency, define a trigger and fallback) or passive (document, do nothing now).</li>
+</ul>
+<h3>7. Response strategies — opportunities</h3>
+<ul>
+<li><strong>Exploit</strong> — make sure it happens (assign your best people to capture it; formally request the expedited cert lane).</li>
+<li><strong>Share</strong> — partner with someone better positioned to capture it (joint venture, incentive-shared contract).</li>
+<li><strong>Enhance</strong> — increase probability and/or positive impact (start cert paperwork now to qualify for the fast lane).</li>
+<li><strong>Escalate</strong> / <strong>Accept</strong> — as with threats.</li>
+</ul>
+<h3>8. Residual, secondary, and the register update</h3>
+<ul>
+<li><strong>Residual risk</strong> — what's left after the response (bandwidth pre-check still leaves some rural sites failing).</li>
+<li><strong>Secondary risk</strong> — a new risk <em>created by</em> the response (fixed-price contract → vendor cuts corners on quality).</li>
+<li>Update each register entry: chosen strategy, specific actions, owner, cost/effort, revised probability/impact, residual + secondary risks, new triggers, contingency plan, fallback plan.</li>
+</ul>
+<h3>9. Reserves, recapped and connected</h3>
+<ul>
+<li><strong>Contingency reserve</strong> — for identified ("known-unknown") risks; sized from EMV / simulation; <strong>inside</strong> the cost and schedule baselines; the PM can spend it against its risks.</li>
+<li><strong>Management reserve</strong> — for unidentified ("unknown-unknown") risk and overall project uncertainty; <strong>outside</strong> the baseline; needs sponsor/management approval to release; often a % informed by the simulation's spread and the project's novelty.</li>
+</ul>
+<h3>10. Implement responses and monitor risk</h3>
+<ul>
+<li><strong>Implement risk responses</strong> is an <em>executing</em> process — the agreed actions actually get done (people forget this; a register full of unexecuted plans is theater).</li>
+<li><strong>Monitor risks</strong> (controlling): reassess and re-score, identify new risks, run <strong>risk audits</strong> (is the process working?), do <strong>reserve analysis</strong> (is remaining reserve enough for remaining risk?), track <strong>trigger conditions</strong>, review the watchlist. Cadence set in the risk management plan; always at phase gates.</li>
+</ul>
+<h3>11. Lab 03 and Lab 04 preview</h3>
+<ul>
+<li><strong>Lab 03 (EVM Tracker):</strong> ingest project status data, compute the full EVM metric set and forecasts, and emit a status report; includes reserve tracking. Ties Weeks 7 and 9 together.</li>
+<li><strong>Lab 04 (Monte Carlo Risk Simulation):</strong> given per-line-item O/M/P distributions, simulate total project cost, output P50/P80/P90, the S-curve data, and a tornado (sensitivity) ranking. You will run it and interpret the contingency it implies.</li>
+</ul>
+<hr />
+<h2>Worked example (do on the board)</h2>
+<p><strong>Decision tree: pay for a data-quality mitigation, or not?</strong></p>
+<p>Context: the legacy inventory DB may corrupt the warehouse load (risk R2). If corruption occurs during cutover, the impact is a re-load and reconciliation rework costing <strong>$300,000</strong>. Estimated probability of corruption <strong>without</strong> mitigation: <strong>0.5</strong>.</p>
+<p>Option A — <strong>do nothing now.</strong></p>
+<ul>
+<li>Chance node: 0.5 × (−$300,000) + 0.5 × ($0) = <strong>−$150,000</strong> expected.</li>
+</ul>
+<p>Option B — <strong>run a $40,000 data-profiling-and-cleanup sprint now.</strong> It reduces the probability of corruption to <strong>0.1</strong> and, if corruption still occurs, reduces the impact to <strong>$120,000</strong> (smaller, better-understood fix).</p>
+<ul>
+<li>Cost of mitigation: −$40,000 (certain).</li>
+<li>Chance node after mitigation: 0.1 × (−$120,000) + 0.9 × ($0) = −$12,000.</li>
+<li>Total for Option B: −$40,000 + (−$12,000) = <strong>−$52,000</strong> expected.</li>
+</ul>
+<p>Roll back the decision node: choose the branch with the higher (less negative) EMV → <strong>Option B (−$52,000) beats Option A (−$150,000).</strong> The mitigation is worth roughly <strong>$98,000</strong> of expected value; do it.</p>
+<p>Then note residual risk (10% chance of a $120K hit remains → keep ~$12K contingency against R2) and a possible secondary risk (the cleanup sprint pulls the data engineer off the warehouse build for two weeks — add that to the schedule risk list).</p>
+<hr />
+<h2>In-class exercise (15 min, graded as in-class engagement)</h2>
+<p>Part 1 (EMV): groups get 6 Summit risks with P and impact; compute each EMV, sum for a contingency recommendation, and flag any risk where EMV feels like an understatement (low-P/high-impact tail).</p>
+<p>Part 2 (responses): for the top two, pick a threat strategy (avoid/transfer/mitigate/accept), name one concrete action, and state the residual and any secondary risk. One group is assigned the opportunity (R3) and must use exploit/enhance/share language.</p>
+<p>Report out; class checks that "mitigate" actions actually change P or impact (not just "monitor it").</p>
+<hr />
+<h2>Discussion prompts</h2>
+<ul>
+<li><strong>(Graded Canvas post #8, due before Week 10.)</strong> Transfer moves impact to a third party but creates secondary risk. In ~200 words, give an example (any domain) where "we outsourced the risk" quietly created a worse problem. What secondary risk was missed? Reply to one classmate.</li>
+<li>In class: "Monte Carlo gives a P80 number. How do you explain 'P80' to a sponsor who wants 'the' cost?"</li>
+<li>In class: "When is 'passive accept' a responsible choice and not just laziness?"</li>
+</ul>
+<hr />
+<h2>Key terms</h2>
+<p>expected monetary value (EMV) · contingency reserve sizing · decision tree (decision / chance / end nodes; roll-back) · triangular vs. PERT distribution · Monte Carlo simulation · iteration · output distribution / histogram · percentile (P50 / P80 / P90) · confidence S-curve · sensitivity / tornado chart · criticality index · threat responses (avoid, transfer, mitigate, escalate, accept) · opportunity responses (exploit, share, enhance, escalate, accept) · active vs. passive acceptance · residual risk · secondary risk · fallback plan · trigger condition · implement risk responses · monitor risks · risk audit · reserve analysis · contingency vs. management reserve</p>
+<h2>Common misconceptions to preempt</h2>
+<ul>
+<li><em>"EMV is what the risk will cost."</em> It's a probability-weighted average across many hypothetical runs; a single project either takes the hit or doesn't. Use it for reserve sizing and comparison, not as a prediction.</li>
+<li><em>"Mitigation means keeping an eye on it."</em> Mitigation must actually lower probability or impact; "monitor" alone is acceptance.</li>
+<li><em>"Transfer removes the risk."</em> It moves impact and ownership for a premium and leaves residual + secondary risk.</li>
+<li><em>"Monte Carlo is objective."</em> It's only as good as the input distributions and correlations you supply.</li>
+<li><em>"Contingency and management reserve are the same pot."</em> Contingency (known risks) is in the baseline and PM-controlled; management reserve (unknowns) is outside it and needs approval.</li>
+</ul>
+<h2>Looking ahead</h2>
+<p>Weeks 10–11 shift to adaptive delivery: the Agile mindset, the Scrum framework end to end, estimation and metrics (velocity, burndown/burnup), then Kanban, scaling, and hybrid approaches for integration work. Assignment 4 (Risk Register &amp; Analysis) is due at the start of Week 10.</p><div class="prevnext"><a href="week-08.html"><span class="lbl">← Previous</span>Week 8</a><a class="next" href="week-10.html"><span class="lbl">Next →</span>Week 10</a></div></main>
+<footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
