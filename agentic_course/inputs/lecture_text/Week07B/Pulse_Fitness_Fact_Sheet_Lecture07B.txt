@@ -1,0 +1,66 @@
+Pulse Fitness fact sheet, Lecture 07B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 7BIST 420 Systems Analysis and Design. State machine diagrams. Use this sheet to check names, numbers and rules; the lecture script wins on conflicts.
+Core ideas
+State A condition that lasts for an interval of time (test: how long was it in that condition?). Not an action. The status values of a class are its states; a
+value rules only read (the tier) stays an attribute. If legal events or guards change, make it a state.
+Who gets a machine Booking, Membership, PersonalTrainingSession, Equipment. Not MaintenanceRecord (append-only) or Studio (just exists).
+Notation State: rounded box, name = a condition (not a verb phrase). Initial pseudostate: filled dot, one unlabelled arrow. Endings: named states with a
+small bullseye and no outgoing arrows (Completed, Cancelled, NoShow). Roughly 12 percent of bookings are no shows today (case packet).
+Review checklist Every state reachable; every state has a way out or is a named ending; exactly one start; endings named when it matters; guards exclusive.
+Label, events, guards
+Label event [guard] / effect. All optional. No guard = always. No event = completion transition (fires when the do activity ends).
+Events Call or signal (checkIn, memberCancels), time (after 24 hours), change (class reaches capacity), completion. Name them as things that happened
+(paymentCleared). Illustrative numbers: 24 hours sign-up expiry, 15 minute lockout, 30 minute idle. Not Pulse policy.
+Guards Checked when the event occurs. Guards from one state on one event must be exclusive (an ambiguous machine is a defect). Exclusive, not
+complete: no true guard = event discarded. Before writing a guard, ask if the source state already says it.
+Effects Can send messages: cancelling a membership sends memberCancels to each future Booking. Each object has its own machine; [next in line] is
+evaluated once per Booking.
+Inside a state
+Activities entry / on arrival, do / while there, exit / on leaving, defer / event. Say a rule once.
+Order Arrow fires: exit source, run effect, enter target (entry, then do). Put work in entry or exit only if true for every way in or out; otherwise on the arrow.
+Internal vs loop Internal transition (inside the box): effect runs, no exit or entry. Self-transition loop: exit then entry run again.
+Deferred event Held in the event pool; not a transition. Released when the object reaches a state that does not defer it, then handled with its guard checked.
+Discarded if the object reaches a final state first. Fates: fires, discarded, or deferred. Spelling: this course writes defer / changeTier.
+Canonical Booking machine (Lab 3)
+Arrows Requested -capacityChecked [seats available]-> Confirmed. Requested -capacityChecked [class full]-> Waitlisted. Waitlisted -spotOpened [next in
+line]-> Confirmed. Waitlisted -memberCancels-> Cancelled. Confirmed -memberCancels [before class start]-> Cancelled. Confirmed -checkIn [on
+class day, before class end]-> CheckedIn. Confirmed -classEnds [never checked in]-> NoShow. CheckedIn -classEnds-> Completed. Requested
+is initial; Completed, Cancelled, NoShow are endings.
+Lab 3 engine Find transitions (state, event, guard context); fire returns the new state, zero matches = error, more than one = error (ambiguous); reachability
+ignores guards. Guard keys such as seats_available, class_full.
+Flow test A flow becomes a transition only if it leaves an existing object in a different state; the selecting condition becomes the guard. Book a Class main
+and class-full flows: yes. Membership not active (no Booking created), walk-in (new use case), frozen check-in blocked, cancel after class start: no.
+Discrepancy: Assignment 3 says check-in before the class starts; the machine allows it until class end. The machine governs Lab 3 and the exam.
+Login, order, Membership
+Login LoggedOut -submitCredentials-> Authenticating (do verify). Completion guards: [valid] to LoggedIn / reset failures; [invalid and failures < 2] to
+LoggedOut / failures + 1, show an error; [invalid and failures >= 2] to Locked. Locked: after 15 minutes or adminUnlock (resets the count).
+LoggedIn: logout or 30 minutes idle. The lecture does not name Locked's target state; the figure draws LoggedOut.
+Order (generic, not Pulse) Placed, Paid, Packing (defer customerCancels), Shipped, Delivered, Cancelled. Cancel in Shipped: [parcel not yet scanned] / recall it, refund;
+otherwise discarded.
+Membership states Pending (initial), Active, Frozen, PastDue, Cancelled. Tier (Basic, Premium, Elite) is an attribute.
+Membership arrows Pending -paymentCleared / issue card-> Active; Pending -signupExpired (24 h)-> Cancelled; Active -freezeRequested [no bookings ahead] / log->
+Frozen; Active internal: freezeRequested [bookings ahead] / refuse, renewalCharged / extend end date, changeTier [tier differs] / re-price; Active
+-renewalFailed-> PastDue; PastDue -paymentCleared / record-> Active; Frozen -unfreeze / resume billing-> Active; Active, Frozen, PastDue
+-cancelRequested (graceEnds from PastDue) / stop billing, cancel future bookings-> Cancelled.
+Membership activities Active: entry enable booking and check-in, exit disable. Frozen: entry pause billing, do show notice, exit clear notice, defer changeTier. PastDue:
+entry email member, do retry card daily, exit clear notice, defer changeTier. Resume billing is an effect of unfreeze, not an exit.
+Open questions PastDue member holding a Confirmed booking (should it lapse?). Grid cells to confirm: freezeRequested in PastDue, changeTier in Pending.
+Other grid cells are derived from the transition table.
+Pause answers, mistakes, check yourself
+Pause 1 Not acceptable: a member never checked in who cancels before class makes both guards true. Keep only [before class start].
+Pause 2 Path A: Frozen/empty/Premium, Frozen/changeTier(Elite)/Premium, Active/empty/Elite. Path B: same, then Cancelled, pool discarded, tier
+Premium.
+Mistakes State machine for a process; a state per attribute value; overlapping guards; every flow a transition; thinking deferral triggers something.
+Check yourself (answer
+key is my own reading)
+1: read it as a sentence (third option). 2: both guards can be true, ambiguous. 3: discarded, Cancelled is final. 4: nothing, no Booking is created. 5:
+effect runs, stays in Active, no exit or entry.
+In-class activity and next
+Equipment (30 min, teams
+of 3)
+Model the Equipment life cycle: states from the class model status plus at least two more, initial and ending, event [guard] / effect labels with one
+exclusive pair, one entry or exit rule, one deferred event, then test Log an Equipment Issue flows (at least one gives no transition), swap and
+review. Rubric: Accuracy 10, Pulse Fitness fit 8, Clarity 7.
+Sources, next Dennis, Wixom and Tegarden (DWT); OMG UML Specification; Case Packet v1.0 and Lab 3. Next: Lecture 8A, Moving to design: verifying
+models, layers, coupling, cohesion, design strategies. Discussion prompt: an object in your life with a life cycle.

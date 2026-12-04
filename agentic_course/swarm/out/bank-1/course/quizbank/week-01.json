@@ -1,0 +1,1053 @@
+{
+  "id": "week-01-quiz",
+  "kind": "quiz",
+  "week": 1,
+  "title": "Week 1 Quiz: Foundations of technological and information systems",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w01-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1a",
+      "ref": "week-01-a#four-kinds-of-statement",
+      "objective": "CO-11",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "The Pulse Fitness case packet says nothing yet about whether the new system will be custom-built, bought as a package or outsourced; that choice is deferred to a later week. What kind of statement is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Fact"
+            },
+            {
+              "id": "b",
+              "t": "Constraint"
+            },
+            {
+              "id": "c",
+              "t": "Assumption"
+            },
+            {
+              "id": "d",
+              "t": "Open decision"
+            }
+          ],
+          "answer": "d",
+          "explain": "A choice nobody has made yet is an open decision, and the packet leaves it open on purpose. See Week 1 Lecture A, Four kinds of statement.",
+          "feedback": {
+            "a": "A fact is stated as true. Nothing is stated here, because the choice has not been made.",
+            "b": "A constraint is a limit that cannot change. Here the choice is still open, so nothing is fixed.",
+            "c": "An assumption is something believed but unchecked. Here nobody believes anything yet, since the question is undecided."
+          },
+          "id": "w01-q01-v1"
+        },
+        {
+          "prompt": "The packet states that Pulse Fitness operates four studios: Riverside, Uptown, Harbor and Eastgate. What kind of statement is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Fact"
+            },
+            {
+              "id": "b",
+              "t": "Constraint"
+            },
+            {
+              "id": "c",
+              "t": "Assumption"
+            },
+            {
+              "id": "d",
+              "t": "Open decision"
+            }
+          ],
+          "answer": "a",
+          "explain": "The packet states it as true, so it is a fact. See Week 1 Lecture A, Four kinds of statement.",
+          "feedback": {
+            "b": "A constraint limits what the project may do. The studio count describes the company and limits nothing.",
+            "c": "An assumption is believed but unchecked. The packet states the studio count plainly.",
+            "d": "An open decision is a choice nobody has made. The number of studios is already settled."
+          },
+          "id": "w01-q01-v2"
+        },
+        {
+          "prompt": "The packet sets a one-time spending ceiling of $310,000 for the PBMS project. What kind of statement is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Fact"
+            },
+            {
+              "id": "b",
+              "t": "Constraint"
+            },
+            {
+              "id": "c",
+              "t": "Assumption"
+            },
+            {
+              "id": "d",
+              "t": "Open decision"
+            }
+          ],
+          "answer": "b",
+          "explain": "A hard limit the project must live within is a constraint. See Week 1 Lecture A, Four kinds of statement.",
+          "feedback": {
+            "a": "A fact describes how things are. A spending ceiling restricts what the project may do.",
+            "c": "An assumption would need checking and could turn out false. The ceiling is a fixed limit, not a belief.",
+            "d": "The ceiling is already set, so no choice about it is waiting to be made."
+          },
+          "id": "w01-q01-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1a",
+      "ref": "week-01-a#the-course-map-one-case-one-arc",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A Pulse Fitness team is drawing use-case diagrams and writing down exactly what the booking system must do for members and the front desk. Which SDLC phase is this work mainly part of?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "b",
+          "explain": "Working out what the system must do and modeling it precisely is the analysis phase. See Week 1 Lecture A, The course map.",
+          "feedback": {
+            "a": "Planning asks why the system should be built and whether it is feasible, not what it must do in detail.",
+            "c": "Design decides how the system will do its job, such as architecture, data and interface.",
+            "d": "Implementation builds, tests, installs and supports the system."
+          },
+          "id": "w01-q02-v1"
+        },
+        {
+          "prompt": "A Pulse Fitness team is choosing how the PBMS software will be arranged across servers and drawing the screens the front desk will use. Which SDLC phase is this work mainly part of?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "c",
+          "explain": "Deciding how the system will work, including architecture and interface, is the design phase. See Week 1 Lecture A, The course map.",
+          "feedback": {
+            "a": "Planning is about why to build and whether it is feasible.",
+            "b": "Analysis states what the system must do. Choosing architecture and screens is a decision about how.",
+            "d": "Implementation is building, testing and installing, which comes after these decisions."
+          },
+          "id": "w01-q02-v2"
+        },
+        {
+          "prompt": "A Pulse Fitness team is testing PBMS, moving existing reservations from ClassSpot into it and training associates before go-live. Which SDLC phase is this work mainly part of?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "d",
+          "explain": "Building, testing, installing and supporting the system, including conversion and training, is implementation. See Week 1 Lecture A, The course map.",
+          "feedback": {
+            "a": "Planning comes first and asks whether and why to build.",
+            "b": "Analysis models what the system must do, before anything is built.",
+            "c": "Design settles how the system will be structured. Here the system already exists and is being delivered."
+          },
+          "id": "w01-q02-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q03",
+      "type": "numeric",
+      "points": 1,
+      "week": 1,
+      "lecture": "1a",
+      "ref": "week-01-a#pulse-fitness-worked-example",
+      "objective": "CO-11",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "Pulse Fitness plans a fifth studio, Northside. Suppose, as an illustrative assumption for this exercise, that all five studios run 40 group classes a week at an average capacity of 20. How many class seats does the chain offer in a week?",
+          "answer": 4000,
+          "tolerance": 0,
+          "unit": "class seats",
+          "explain": "Multiply studios, classes per studio and capacity: 5 x 40 x 20 = 4,000. The inputs are rounded, so a real total would be an estimate. See Week 1 Lecture A, Pulse Fitness worked example.",
+          "id": "w01-q03-v1"
+        },
+        {
+          "prompt": "As an illustrative assumption for this exercise, suppose all five Pulse Fitness studios run 36 group classes a week at an average capacity of 18. How many class seats does the chain offer in a week?",
+          "answer": 3240,
+          "tolerance": 0,
+          "unit": "class seats",
+          "explain": "Multiply studios, classes per studio and capacity: 5 x 36 x 18 = 3,240. The inputs are rounded, so a real total would be an estimate. See Week 1 Lecture A, Pulse Fitness worked example.",
+          "id": "w01-q03-v2"
+        },
+        {
+          "prompt": "As an illustrative assumption for this exercise, suppose the four current Pulse Fitness studios each run 45 group classes a week at an average capacity of 16. How many class seats does the chain offer in a week?",
+          "answer": 2880,
+          "tolerance": 0,
+          "unit": "class seats",
+          "explain": "Multiply studios, classes per studio and capacity: 4 x 45 x 16 = 2,880. The inputs are rounded, so a real total would be an estimate. See Week 1 Lecture A, Pulse Fitness worked example.",
+          "id": "w01-q03-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 1,
+      "lecture": "1a",
+      "ref": "week-01-a#what-the-project-builds",
+      "objective": "CO-11",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "Select every item that the case packet places OUT of scope for PBMS.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Rebuilding payment and card processing"
+            },
+            {
+              "id": "b",
+              "t": "A public marketing website"
+            },
+            {
+              "id": "c",
+              "t": "A loyalty program"
+            },
+            {
+              "id": "d",
+              "t": "Equipment tracking with maintenance history"
+            },
+            {
+              "id": "e",
+              "t": "Real waitlists for classes"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Payment processing (PBMS integrates with the existing gateway instead), the marketing website and a loyalty program are excluded. Equipment tracking and waitlists are in scope. See Week 1 Lecture A, What the project builds.",
+          "feedback": {
+            "d": "Equipment tracking with condition status and maintenance history is one of the five in-scope parts.",
+            "e": "Real waitlists are part of class scheduling and booking, which is in scope."
+          },
+          "id": "w01-q04-v1"
+        },
+        {
+          "prompt": "Select every item that is IN scope for PBMS according to the case packet.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A front-desk check-in console"
+            },
+            {
+              "id": "b",
+              "t": "Cross-studio reporting"
+            },
+            {
+              "id": "c",
+              "t": "Nutrition or wellness tracking"
+            },
+            {
+              "id": "d",
+              "t": "Support for multiple owners"
+            },
+            {
+              "id": "e",
+              "t": "Membership freezes and tier changes"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "e"
+          ],
+          "explain": "Check-in, reporting and membership management (including freezes and tier changes) are in scope. Nutrition tracking and multiple owners are explicitly out. See Week 1 Lecture A, What the project builds.",
+          "feedback": {
+            "c": "Nutrition and wellness tracking is explicitly out of scope.",
+            "d": "Support for multiple owners is explicitly out of scope."
+          },
+          "id": "w01-q04-v2"
+        },
+        {
+          "prompt": "A new teammate asks which of these the case packet explicitly excludes from the PBMS project. Select every excluded item.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Support for multiple owners"
+            },
+            {
+              "id": "b",
+              "t": "Nutrition or wellness tracking"
+            },
+            {
+              "id": "c",
+              "t": "Tier changes among Basic, Premium and Elite"
+            },
+            {
+              "id": "d",
+              "t": "Cross-studio visibility of class bookings"
+            },
+            {
+              "id": "e",
+              "t": "A check-in console for the front desk"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Multiple owners and nutrition or wellness tracking are excluded. Tier changes, cross-studio booking visibility and check-in are in scope. See Week 1 Lecture A, What the project builds.",
+          "feedback": {
+            "c": "Tier changes are part of membership management, which is in scope.",
+            "d": "Cross-studio visibility is a headline goal of the booking part of PBMS.",
+            "e": "The front-desk check-in console is one of the five in-scope parts."
+          },
+          "id": "w01-q04-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1a",
+      "ref": "week-01-a#read-the-course-map-by-workload",
+      "objective": "CO-1",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "context": "<table><caption>Illustrative deliverables (not the real course plan)</caption><thead><tr><th>Deliverable</th><th>Assigned in week</th><th>Due in week</th></tr></thead><tbody><tr><td>P</td><td>2</td><td>4</td></tr><tr><td>Q</td><td>2</td><td>5</td></tr><tr><td>R</td><td>3</td><td>4</td></tr><tr><td>S</td><td>4</td><td>5</td></tr></tbody></table>",
+          "prompt": "A student reads the table and says Week 4 and Week 5 are equally busy, because two deliverables fall due in each. A deliverable counts as open from the week it is assigned through the week it is due. What is the best response?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Week 4 carries more: 4 deliverables are open that week, against 2 in Week 5"
+            },
+            {
+              "id": "b",
+              "t": "Week 5 carries more, because its deliverables are the last ones to come due"
+            },
+            {
+              "id": "c",
+              "t": "The two weeks are equally busy, because the same number of deliverables fall due in each"
+            },
+            {
+              "id": "d",
+              "t": "Neither week carries real work, because work only starts on the due date"
+            }
+          ],
+          "answer": "a",
+          "explain": "Counting open work shows 4 deliverables in Week 4 and 2 in Week 5, even though the due-date counts match. See Week 1 Lecture A, Read the course map by workload.",
+          "feedback": {
+            "b": "Being due later does not add work to a week. What counts is how many deliverables are open in it.",
+            "c": "Equal due-date counts hide the different amounts of work in flight. That is the point of the work-window view.",
+            "d": "Work for a lab or assignment begins when it is assigned, not on the day it is due."
+          },
+          "id": "w01-q05-v1"
+        },
+        {
+          "context": "<table><caption>Illustrative deliverables (not the real course plan)</caption><thead><tr><th>Deliverable</th><th>Assigned in week</th><th>Due in week</th></tr></thead><tbody><tr><td>P</td><td>3</td><td>5</td></tr><tr><td>Q</td><td>4</td><td>5</td></tr><tr><td>R</td><td>2</td><td>3</td></tr><tr><td>S</td><td>4</td><td>6</td></tr><tr><td>T</td><td>5</td><td>6</td></tr></tbody></table>",
+          "prompt": "A student reads the table and says Week 5 and Week 6 are equally busy, because two deliverables fall due in each. A deliverable counts as open from the week it is assigned through the week it is due. What is the best response?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Week 5 carries more: 4 deliverables are open that week, against 2 in Week 6"
+            },
+            {
+              "id": "b",
+              "t": "Week 6 carries more, because its deliverables are the last ones to come due"
+            },
+            {
+              "id": "c",
+              "t": "The two weeks are equally busy, because the same number of deliverables fall due in each"
+            },
+            {
+              "id": "d",
+              "t": "Neither week carries real work, because work only starts on the due date"
+            }
+          ],
+          "answer": "a",
+          "explain": "Counting open work shows 4 deliverables in Week 5 and 2 in Week 6, even though the due-date counts match. See Week 1 Lecture A, Read the course map by workload.",
+          "feedback": {
+            "b": "Being due later does not add work to a week. What counts is how many deliverables are open in it.",
+            "c": "Equal due-date counts hide the different amounts of work in flight. That is the point of the work-window view.",
+            "d": "Work for a lab or assignment begins when it is assigned, not on the day it is due."
+          },
+          "id": "w01-q05-v2"
+        },
+        {
+          "context": "<table><caption>Illustrative deliverables (not the real course plan)</caption><thead><tr><th>Deliverable</th><th>Assigned in week</th><th>Due in week</th></tr></thead><tbody><tr><td>P</td><td>1</td><td>3</td></tr><tr><td>Q</td><td>2</td><td>3</td></tr><tr><td>R</td><td>2</td><td>4</td></tr><tr><td>S</td><td>3</td><td>4</td></tr><tr><td>T</td><td>3</td><td>6</td></tr></tbody></table>",
+          "prompt": "A student reads the table and says Week 3 and Week 4 are equally busy, because two deliverables fall due in each. A deliverable counts as open from the week it is assigned through the week it is due. What is the best response?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Week 3 carries more: 5 deliverables are open that week, against 3 in Week 4"
+            },
+            {
+              "id": "b",
+              "t": "Week 4 carries more, because its deliverables are the last ones to come due"
+            },
+            {
+              "id": "c",
+              "t": "The two weeks are equally busy, because the same number of deliverables fall due in each"
+            },
+            {
+              "id": "d",
+              "t": "Neither week carries real work, because work only starts on the due date"
+            }
+          ],
+          "answer": "a",
+          "explain": "Counting open work shows 5 deliverables in Week 3 and 3 in Week 4, even though the due-date counts match. See Week 1 Lecture A, Read the course map by workload.",
+          "feedback": {
+            "b": "Being due later does not add work to a week. What counts is how many deliverables are open in it.",
+            "c": "Equal due-date counts hide the different amounts of work in flight. That is the point of the work-window view.",
+            "d": "Work for a lab or assignment begins when it is assigned, not on the day it is due."
+          },
+          "id": "w01-q05-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1b",
+      "ref": "week-01-b#technology-form-and-function",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A Pulse Fitness studio manager says, \"We need a mobile app for members.\" Which restatement names a function rather than a form?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Let a member claim a seat in a class and see their place in line"
+            },
+            {
+              "id": "b",
+              "t": "Build an app for iOS and Android"
+            },
+            {
+              "id": "c",
+              "t": "Buy a mobile development framework"
+            },
+            {
+              "id": "d",
+              "t": "Add a booking button to the website homepage"
+            }
+          ],
+          "answer": "a",
+          "explain": "A function says what must happen and the problem to be solved. The other options each name a particular form. See Week 1 Lecture B, Technology: form and function.",
+          "feedback": {
+            "b": "An app on two phone platforms is a form.",
+            "c": "A development framework is a tool for building one form.",
+            "d": "A button on a web page is another form."
+          },
+          "id": "w01-q06-v1"
+        },
+        {
+          "prompt": "A Pulse Fitness front-desk lead asks for a barcode scanner at each desk. Which restatement names a function rather than a form?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Identify a member quickly when they arrive"
+            },
+            {
+              "id": "b",
+              "t": "Buy handheld scanners for all four studios"
+            },
+            {
+              "id": "c",
+              "t": "Print a barcode on every membership card"
+            },
+            {
+              "id": "d",
+              "t": "Mount a scanner stand beside the check-in console"
+            }
+          ],
+          "answer": "a",
+          "explain": "The function is the job to be done, and several forms could do it, such as a scanner, a card tap or a name lookup. See Week 1 Lecture B, Technology: form and function.",
+          "feedback": {
+            "b": "Handheld scanners are a form.",
+            "c": "A printed barcode is a form of identifier.",
+            "d": "A stand for a scanner is part of one particular form."
+          },
+          "id": "w01-q06-v2"
+        },
+        {
+          "prompt": "Pulse Fitness equipment coordinators ask for a shared spreadsheet of equipment status. Which restatement names a function rather than a form?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Make the condition of every piece of equipment visible to corporate and to each studio"
+            },
+            {
+              "id": "b",
+              "t": "Create a spreadsheet with one tab per studio"
+            },
+            {
+              "id": "c",
+              "t": "Email the spreadsheet to managers every Monday"
+            },
+            {
+              "id": "d",
+              "t": "Move the paper binder to a shared drive as a scanned file"
+            }
+          ],
+          "answer": "a",
+          "explain": "Visibility of equipment condition is the problem to solve. A spreadsheet, an email and a scanned binder are three forms that might serve it. See Week 1 Lecture B, Technology: form and function.",
+          "feedback": {
+            "b": "A spreadsheet with tabs is a form.",
+            "c": "An emailed file is a form of delivery.",
+            "d": "A scanned binder is a form."
+          },
+          "id": "w01-q06-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1b",
+      "ref": "week-01-b#systems-boundaries-inputs-and-outputs",
+      "objective": "CO-3",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "In a block diagram of PBMS class booking, which item is an OUTPUT of the system?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member's booking request"
+            },
+            {
+              "id": "b",
+              "t": "A booking confirmation message sent to the member"
+            },
+            {
+              "id": "c",
+              "t": "The capacity check"
+            },
+            {
+              "id": "d",
+              "t": "The studio Wi-Fi network"
+            }
+          ],
+          "answer": "b",
+          "explain": "An output crosses the boundary from the system to its environment, and a confirmation goes to the member. See Week 1 Lecture B, Systems, boundaries, inputs and outputs.",
+          "feedback": {
+            "a": "A request arrives from the member, so it is an input.",
+            "c": "The capacity check is an element inside the boundary.",
+            "d": "The network is part of the environment."
+          },
+          "id": "w01-q07-v1"
+        },
+        {
+          "prompt": "In a block diagram of PBMS class booking, which item is an INPUT to the system?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A roster sent to the instructor"
+            },
+            {
+              "id": "b",
+              "t": "The waitlist"
+            },
+            {
+              "id": "c",
+              "t": "A member's cancellation request"
+            },
+            {
+              "id": "d",
+              "t": "The payment gateway provider's own servers"
+            }
+          ],
+          "answer": "c",
+          "explain": "An input crosses the boundary from the environment into the system, and a cancellation comes from the member. See Week 1 Lecture B, Systems, boundaries, inputs and outputs.",
+          "feedback": {
+            "a": "A roster leaves the system for the instructor, so it is an output.",
+            "b": "The waitlist is an element inside the boundary.",
+            "d": "Another company's servers sit in the environment."
+          },
+          "id": "w01-q07-v2"
+        },
+        {
+          "prompt": "In a block diagram of PBMS class booking, which item is an ELEMENT inside the boundary?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member's cancellation request"
+            },
+            {
+              "id": "b",
+              "t": "An emailed roster for an instructor"
+            },
+            {
+              "id": "c",
+              "t": "A member's smartphone"
+            },
+            {
+              "id": "d",
+              "t": "The waitlist"
+            }
+          ],
+          "answer": "d",
+          "explain": "Elements are the interacting parts inside the boundary, and the waitlist is one of them. See Week 1 Lecture B, Systems, boundaries, inputs and outputs.",
+          "feedback": {
+            "a": "A request enters from outside, so it is an input.",
+            "b": "A roster leaves the system, so it is an output.",
+            "c": "A member's own device belongs to the environment."
+          },
+          "id": "w01-q07-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q08",
+      "type": "multi",
+      "points": 1,
+      "week": 1,
+      "lecture": "1b",
+      "ref": "week-01-b#technological-systems-matter-energy-and-information",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A treadmill at a Pulse Fitness studio is described as a technological system. Select every flow that is INFORMATION rather than matter or energy.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The speed a member selects on the console"
+            },
+            {
+              "id": "b",
+              "t": "Electricity drawn by the motor"
+            },
+            {
+              "id": "c",
+              "t": "Lubricant added to the belt at a service visit"
+            },
+            {
+              "id": "d",
+              "t": "The heart-rate reading shown on the display"
+            },
+            {
+              "id": "e",
+              "t": "Heat given off by the motor"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explain": "A selected speed and a displayed reading are signals that carry meaning, so they are information. Electricity and heat are energy, and lubricant is matter. See Week 1 Lecture B, Technological systems: matter, energy and information.",
+          "feedback": {
+            "b": "Electricity is energy.",
+            "c": "Lubricant is a material, so it is matter.",
+            "e": "Heat is a form of energy, and a by-product to list in the diagram."
+          },
+          "id": "w01-q08-v1"
+        },
+        {
+          "prompt": "A treadmill at a Pulse Fitness studio is described as a technological system. Select every flow that is ENERGY.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Electricity drawn by the motor"
+            },
+            {
+              "id": "b",
+              "t": "Heat given off by the motor"
+            },
+            {
+              "id": "c",
+              "t": "Motion of the belt"
+            },
+            {
+              "id": "d",
+              "t": "The speed a member selects on the console"
+            },
+            {
+              "id": "e",
+              "t": "A replacement belt installed at a service visit"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Electricity, heat and belt motion are electrical, thermal and kinetic energy. A selected speed is information, and a replacement belt is matter. See Week 1 Lecture B, Technological systems: matter, energy and information.",
+          "feedback": {
+            "d": "A setting is a signal, so it is information.",
+            "e": "A physical part is matter."
+          },
+          "id": "w01-q08-v2"
+        },
+        {
+          "prompt": "A treadmill at a Pulse Fitness studio is described as a technological system. Select every flow that is MATTER.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A replacement belt installed at a service visit"
+            },
+            {
+              "id": "b",
+              "t": "Lubricant added to the belt"
+            },
+            {
+              "id": "c",
+              "t": "The speed a member selects on the console"
+            },
+            {
+              "id": "d",
+              "t": "Electricity drawn by the motor"
+            },
+            {
+              "id": "e",
+              "t": "A service record entered after the visit"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A replacement belt and lubricant are material, so they are matter. A speed setting and a service record are information, and electricity is energy. See Week 1 Lecture B, Technological systems: matter, energy and information.",
+          "feedback": {
+            "c": "A setting is a signal, so it is information.",
+            "d": "Electricity is energy.",
+            "e": "A record is data, so it is information."
+          },
+          "id": "w01-q08-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 1,
+      "lecture": "1b",
+      "ref": "week-01-b#what-technology-integration-means",
+      "objective": "CO-11",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "context": "<table><caption>Pulse Fitness tools today (from the case packet)</caption><thead><tr><th>Pair of tools</th><th>How information moves between them</th></tr></thead><tbody><tr><td>ClassSpot and FitBill</td><td>A front-desk associate retypes the member's details into both</td></tr><tr><td>ClassSpot and the equipment binder</td><td>No exchange</td></tr><tr><td>FitBill and the equipment binder</td><td>No exchange</td></tr></tbody></table>",
+          "prompt": "Based on the table, which conclusion is best supported?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The tools are a collection, not a system: the only interaction runs through a person, at the presentation layer"
+            },
+            {
+              "id": "b",
+              "t": "The tools are integrated at the data layer through one shared member record"
+            },
+            {
+              "id": "c",
+              "t": "Fixing the paper binder alone would turn the three tools into a system"
+            },
+            {
+              "id": "d",
+              "t": "The tools are integrated at the application layer through defined interfaces"
+            }
+          ],
+          "answer": "a",
+          "explain": "Interactions between parts are what make a system, and here the only one is a person retyping data between screens. See Week 1 Lecture B, What technology integration means.",
+          "feedback": {
+            "b": "No shared records appear anywhere in the table.",
+            "c": "The retyping between ClassSpot and FitBill is still a manual link, and the binder is one of several gaps.",
+            "d": "Nothing in the table is a defined interface between tools."
+          },
+          "id": "w01-q09-v1"
+        },
+        {
+          "context": "<table><caption>A proposed arrangement (illustrative assumption)</caption><thead><tr><th>Pair of tools</th><th>How information moves between them</th></tr></thead><tbody><tr><td>Booking and membership</td><td>Both read and write one shared member record</td></tr><tr><td>Booking and the payment gateway</td><td>Booking calls the gateway through a defined interface</td></tr><tr><td>Equipment tracking and booking</td><td>No exchange</td></tr></tbody></table>",
+          "prompt": "Based on the table, which conclusion is best supported?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Booking and membership are integrated at the data layer and booking reaches the gateway at the application layer, but equipment tracking is still isolated from both"
+            },
+            {
+              "id": "b",
+              "t": "All three pairs are integrated at the data layer"
+            },
+            {
+              "id": "c",
+              "t": "The only integration is at the presentation layer, through people"
+            },
+            {
+              "id": "d",
+              "t": "The payment gateway is inside the PBMS boundary because booking calls it"
+            }
+          ],
+          "answer": "a",
+          "explain": "A shared record is data-layer integration, an interface call is application-layer integration, and a pair with no exchange is not integrated at all. See Week 1 Lecture B, What technology integration means.",
+          "feedback": {
+            "b": "Only the first row describes shared records.",
+            "c": "No row describes a person carrying information between screens.",
+            "d": "Another company's system is in the environment even when PBMS calls it."
+          },
+          "id": "w01-q09-v2"
+        },
+        {
+          "context": "<table><caption>A hypothetical arrangement (illustrative assumption)</caption><thead><tr><th>Pair of tools</th><th>How information moves between them</th></tr></thead><tbody><tr><td>Check-in kiosk and booking</td><td>The kiosk calls the booking service through a defined interface</td></tr><tr><td>Booking and billing</td><td>An associate retypes each renewal into both</td></tr><tr><td>Billing and the payment gateway</td><td>Billing calls the gateway through a defined interface</td></tr></tbody></table>",
+          "prompt": "Based on the table, which conclusion is best supported?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Two links are at the application layer through interfaces, but booking and billing are still joined only at the presentation layer by a person"
+            },
+            {
+              "id": "b",
+              "t": "Every link in the table is at the data layer"
+            },
+            {
+              "id": "c",
+              "t": "The tools are a closed system because no one outside Pulse is involved"
+            },
+            {
+              "id": "d",
+              "t": "Every pair interacts through an interface, so the retyping is not a real link"
+            }
+          ],
+          "answer": "a",
+          "explain": "Two rows show interface calls (application layer), while the booking and billing row shows a person moving data between screens (presentation layer). See Week 1 Lecture B, What technology integration means.",
+          "feedback": {
+            "b": "No row describes tools sharing the same stored records.",
+            "c": "The gateway is another company's system in the environment, so the arrangement is open, not closed.",
+            "d": "A person retyping data is an interaction, and it is the slowest and most fragile kind."
+          },
+          "id": "w01-q09-v3"
+        }
+      ]
+    },
+    {
+      "id": "w01-q10",
+      "type": "short",
+      "points": 1,
+      "week": 1,
+      "lecture": "1b",
+      "ref": "week-01-b#three-views-of-an-information-system",
+      "objective": "CO-11",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "Pulse Fitness's new check-in console passes every technical test, yet front-desk associates keep using the old method during the Saturday rush. In two to four sentences, explain why analysts work from the socio-technical view, using this situation.",
+          "grading": {
+            "groups": [
+              [
+                "console",
+                "software",
+                "hardware",
+                "works",
+                "tests",
+                "functions",
+                "interface",
+                "screen",
+                "design",
+                "feature",
+                "server"
+              ],
+              [
+                "people",
+                "associate",
+                "instructor",
+                "member",
+                "staff",
+                "user",
+                "train",
+                "habit",
+                "social",
+                "behavio",
+                "manager",
+                "front desk",
+                "front-desk"
+              ],
+              [
+                "interact",
+                "together",
+                "both",
+                "combin",
+                "neither",
+                "alone",
+                "emerge",
+                "between",
+                "depends on",
+                "depend on"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The technological view says the console works, but that does not explain the queue. The social view shows the associates are part-time, trained briefly and trust their old habit. The socio-technical view looks at the two together: the speed of the queue depends on how well the console is designed and on how associates actually use it, so neither side alone explains the result.",
+          "explain": "The socio-technical view studies the technology and the people together, because outcomes come from how they interact. See Week 1 Lecture B, Three views of an information system.",
+          "id": "w01-q10-v1"
+        },
+        {
+          "prompt": "Instructors at Pulse Fitness refuse to use a new booking screen even though it meets every stated requirement. In two to four sentences, explain why analysts work from the socio-technical view, using this situation.",
+          "grading": {
+            "groups": [
+              [
+                "console",
+                "software",
+                "hardware",
+                "works",
+                "tests",
+                "functions",
+                "interface",
+                "screen",
+                "design",
+                "feature",
+                "server"
+              ],
+              [
+                "people",
+                "associate",
+                "instructor",
+                "member",
+                "staff",
+                "user",
+                "train",
+                "habit",
+                "social",
+                "behavio",
+                "manager",
+                "front desk",
+                "front-desk"
+              ],
+              [
+                "interact",
+                "together",
+                "both",
+                "combin",
+                "neither",
+                "alone",
+                "emerge",
+                "between",
+                "depends on",
+                "depend on"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "A technical review would say the screen works and stop. The social view adds that instructors built followings on the old app and distrust corporate software. The socio-technical view examines both sides and their interaction: a system only succeeds when the software and the people who use it fit together, so an analyst plans for adoption as well as function.",
+          "explain": "The socio-technical view studies the technology and the people together, because outcomes come from how they interact. See Week 1 Lecture B, Three views of an information system.",
+          "id": "w01-q10-v2"
+        },
+        {
+          "prompt": "A new member self-service kiosk at a Pulse Fitness studio works as designed, but members still queue at the desk and the front desk reports slower check-ins. In two to four sentences, explain why analysts work from the socio-technical view, using this situation.",
+          "grading": {
+            "groups": [
+              [
+                "console",
+                "software",
+                "hardware",
+                "works",
+                "tests",
+                "functions",
+                "interface",
+                "screen",
+                "design",
+                "feature",
+                "server"
+              ],
+              [
+                "people",
+                "associate",
+                "instructor",
+                "member",
+                "staff",
+                "user",
+                "train",
+                "habit",
+                "social",
+                "behavio",
+                "manager",
+                "front desk",
+                "front-desk"
+              ],
+              [
+                "interact",
+                "together",
+                "both",
+                "combin",
+                "neither",
+                "alone",
+                "emerge",
+                "between",
+                "depends on",
+                "depend on"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The kiosk may be sound technically, but the queue is an outcome of the technology and the members' habits and trust together. The social view covers what members and associates actually do. The socio-technical view studies both and how they interact, so the analyst looks at the design of the kiosk and at how people use it, not just at whether the software works.",
+          "explain": "The socio-technical view studies the technology and the people together, because outcomes come from how they interact. See Week 1 Lecture B, Three views of an information system.",
+          "id": "w01-q10-v3"
+        }
+      ]
+    }
+  ]
+}

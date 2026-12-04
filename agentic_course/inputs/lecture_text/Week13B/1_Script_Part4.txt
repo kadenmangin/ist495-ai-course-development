@@ -1,0 +1,56 @@
+WEEK 13, LECTURE B, PART 4 OF 6
+The Deployment Diagram Workshop: Seven Steps, Six Passes and Sizing the Nodes
+
+[ON-SCREEN FIGURES (upload as sources): 2_Notation_Recap.png at the notation; 3_Seven_Workshop_Steps.png at the seven steps; 4_Passes_1_to_4.png at passes one to four; 5_PBMS_Deployment_Diagram_Baseline.png at the finished diagram; 6_Path_Labels_and_Node_Specs.png at labels and specifications; 7_Pause_Northside_Question.png at the pause exercise; 8_Pause_Northside_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture B, Part 4 of 6. In Part 3 we used the trace matrix. Every decision serves some requirements and strains others. Read it by columns for gaps and by rows for hidden costs. A tension is handled by compensating, by relaxing the target, or by accepting and recording it, and the person who owns the consequence is the one who accepts it.
+
+## The Notation in One Minute
+
+The figure on screen shows the notation the workshop uses. Lecture 13A covered the notation in detail, so here is only what the workshop uses. A node is a three-dimensional box with a keyword, device for physical hardware, and execution environment for a software platform that hosts other software, such as a browser or a database management system. An artifact is a rectangle marked with the artifact keyword, placed inside the node that runs it. A communication path is a line between nodes, labeled with its protocol or medium. A multiplicity such as one to many shows how many instances exist. Keywords sit in angle quotes, like device. One honest note about the dashed region that marks what Pulse hosts. That is a drawing convention, not a formal UML element, so label it. And components such as BookingService belong on a component diagram. The deployment diagram shows the artifact that packages them.
+
+## The Seven Workshop Steps
+
+The figure on screen shows the seven workshop steps. Now the workshop. Seven steps, run in order, and a team can do them in thirty minutes. Step one, collect the constraints. List the nonfunctional targets that affect placement, N one to N seven in our case, and draw nothing yet. This stops the common habit of sketching boxes first and justifying them later. Step two, list what must be deployed. Name the software pieces from the design: the booking page, the check-in console, the manager dashboard, the application package, the report job, the database schema, and the roster-and-queue copy that D one needs. Step three, name the nodes. For each piece ask where it runs. Group pieces that run on the same machine and platform, give each machine a device node and each platform an execution environment. The test for step three is simple. If you cannot say what machine an item runs on, you do not yet have a design for it.
+
+## Steps Four to Seven
+
+Step four, place the artifacts. Put each artifact inside the execution environment that runs it. Step five, draw and label the paths. Connect nodes that talk. Label every line with its protocol or medium, and add multiplicities wherever more than one instance exists. Step six, mark the boundary. Show what Pulse deploys and operates, and draw the systems owned by others outside it. This is where the payment gateway goes outside the line, and where you remember that outside the line does not mean absent. It means dependent. Step seven, test and document. Walk failure scenarios against the drawing, then record the decisions and trade-offs in the log. We will do step seven in the next section. Notice how the order protects you. Constraints come first so the diagram serves them, and testing comes last so the diagram is checked rather than admired.
+
+## Passes One and Two
+
+The figure on screen shows passes one to four of the diagram: the clients, the studio network, the application tier and the data tier. Now let us build the PBMS diagram in six passes, and watch the figure grow. Pass one, the clients. Three kinds of device reach the PBMS. A member's phone runs a web browser with the booking page. The front-desk tablet runs a browser with the check-in console and the roster-and-queue artifact that D one requires. A manager's laptop runs a browser with the dashboard. Each client is a device holding an execution environment holding artifacts, and none holds business rules or database credentials. Pass two, the studio network. The tablet does not reach the Internet by itself. It goes through the studio Wi-Fi router, one per studio, four now and five with Northside. The multiplicity one to many near the tablet says a studio may have more than one tablet. This pass makes the case packet's warning visible. Connectivity at the studio is a link in the chain, and it is labeled so a reviewer can think about it.
+
+## Passes Three and Four
+
+Pass three, the cloud boundary and the application tier. Inside the dashed region sit a load balancer and an application server virtual machine, a VM, running two instances of the application runtime. The runtime hosts two artifacts, the application package and the report job. The labels one and two on the link say one balancer in front of two instances. That is D two on the page. Pass four, the data tier. The application server reaches the database server over structured query language, SQL, carried over transport layer security, TLS. The database server runs a relational database management system holding the schema, and a standby database with the same schema stays in step through a synchronization path. That is D three. Notice that nothing about the database is exposed to the tablet or the phone. Everything goes through the application server, which is where business rules and credentials belong.
+
+## Passes Five and Six
+
+The figure on screen shows the finished PBMS deployment diagram, the baseline before any fix. Pass five, the outside world. The payment gateway and the notification provider are amber nodes outside the boundary, reached by Hypertext Transfer Protocol Secure, HTTPS, API calls. Pulse deploys nothing there. Drawing them is not decoration. They are dependencies Pulse does not control, and D four, the gateway-hosted payment form, relies on the first one. If the gateway goes down, renewals wait, and your diagram should make that visible. Pass six, labels and multiplicities. Check that every line has a label, that every artifact sits inside a node, and that the legend explains your color use. Colors help the reader, but the keywords and shapes carry the meaning, so the diagram must still be correct in black and white. When you finish pass six, put the diagram next to the trace matrix and check that every green cell has something on the drawing to point at.
+
+## What a Path Label Asks
+
+The figure on screen shows what each path label asks a reviewer, and the illustrative specification for each node. Take a moment over those path labels, because they are doing more work than they look like. A label tells a reviewer what questions to ask. Wi-Fi says the first hop is local, shared with other devices, and the least reliable link in the whole chain, so ask what the tablet does when it drops. HTTPS says traffic crosses the public Internet and is encrypted in transit, so ask where the certificates live and who renews them. SQL over TLS says the application server speaks to the database inside the hosting environment and the connection is encrypted, so ask who holds the database credentials and whether anyone else can reach that path. Synchronization between the database and its standby says the standby might lag a little, so ask how much lag the sponsor can accept at the moment of failover. One short word on a line turns an unexplained link into a list of reasonable questions.
+
+## Specifying the Nodes
+
+A diagram names the nodes. A specification sizes them, so a vendor can price them. For each node write a minimum specification and a reason. These values are illustrative assumptions, to be confirmed by load testing and vendor quotes. A front-desk tablet: a current mainstream tablet, four gigabytes of memory, sixty-four gigabytes of storage, device encryption on and managed enrollment. Enrollment is what makes the remote wipe of D five possible. A studio router: business-grade, with a guest network kept separate from the staff network, so members' phones do not share a network with the check-in tablet. An application server virtual machine: two virtual processors and eight gigabytes of memory per instance, two instances. The second instance is there for D two, not for speed. A database server: four virtual processors, sixteen gigabytes, encrypted solid-state storage, plus a standby of the same size, because the standby must carry the full load after a failover.
+
+## Recap
+
+Recap. Run the seven workshop steps in order, constraints first and tests last. Build the PBMS diagram in six passes: clients, studio network, application tier, data tier, outside systems, labels. Mark the boundary, label every path, and size every node with an illustrative specification.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Northside opens. Using the finished PBMS deployment diagram, say exactly what you add, what you change, and what you leave alone. Then say which requirement you are really checking. Be specific about the nodes and the multiplicities. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer. You add one studio Wi-Fi router for Northside and the front-desk tablets that go with it. The multiplicity one to many already says a studio can have several tablets, so the notation does not change. You add a studio row to the data, because under D six a studio is data. You change the note beside the router from four now to five. And you leave every cloud node alone, the balancer, both application instances, the database and the standby. That is the whole point of N six, and the diagram proves it by what does not change. If your answer needed a new copy of the application, N six would fail. One more thing to say out loud. The change touches N three as well, because Northside now lives inside the blast radius of the one shared deployment. The new studio does not break availability. It raises the stakes of protecting it.
+
+## Bridge to Part 5
+
+That is Part 4. Run the seven steps in order, build the diagram in six passes, and size every node. In Part 5, we test the diagram with failure walkthroughs and learn the six common drawing errors.

@@ -1,0 +1,52 @@
+WEEK 11, LECTURE B, PART 4 OF 6
+Generalization, Deletes, Connections and Transactions
+
+[ON-SCREEN FIGURES (upload as sources): 2_Single_Table_Generalization.png at single-table; 3_Class_Table_and_Concrete_Table.png at class-table and concrete-table; 4_Cascade_or_Restrict.png at cascade and restrict; 5_Pause_Training_Table_Question.png at the pause exercise; 6_Pause_Training_Table_Answer.png at the answer; 7_Connections_Late_Early_and_Pool.png at connections; 8_Transactions_and_Who_Owns_the_Boundary.png at transactions.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 4 of 6. In Part 3 we named six sides of the impedance mismatch: identity, inheritance, associations, granularity, behavior and types. An ORM reduces the work but does not cancel the bill, and the N plus one problem is the classic example. We then derived tables by rule. A class becomes a table, the foreign key goes on the many side, and the Booking table is the junction table, with a closed list of seven statuses.
+
+## Single-Table Generalization
+
+The figure on screen shows the single-table mapping. Next, generalization. A table has no is-a, so Instructor and PersonalTrainer need a workaround, and there are three standard ones. The names here follow Martin Fowler's catalog, and your textbook or ORM may use others, so check your vocabulary. The first is single-table. One table for the whole hierarchy, a discriminator column such as role to say which kind each row is, and nullable columns for the subclass attributes. For Pulse staff that is staff members with a role column, plus certifications, which is null for trainers, and hourly rate, which is null for instructors. It is simple. One read gets any staff member, no joins, and a query across all staff is easy. The costs are nulls in unused columns, and the fact that the database cannot easily say, certifications are required for instructors only.
+
+## Class-Table and Concrete-Table
+
+The figure on screen shows the class-table and concrete-table mappings. The second strategy is class-table. A table for the superclass and one for each subclass, with each subclass table keyed by a foreign key to the superclass. No nulls, and clean constraints, but you need a join to assemble one object, and inserting an instructor writes two tables, so it should run in a transaction. The third is concrete-table. One table per concrete class, each repeating the inherited columns, and no table for the superclass. That suits an abstract superclass you rarely query across, but you repeat columns, listing all staff needs a union, and nothing else can point at just any staff member. Which should Pulse choose? Single-table is defensible, two subclasses and one extra attribute each. But the figure shows its cost. A class session's instructor id must refer to an instructor, and a plain foreign key to the staff table cannot say that. The DAL has to check, or you choose class-table. Assignment 5 wants you to state your choice, so make it deliberately.
+
+## Composition, Aggregation and Cascade
+
+The figure on screen shows what cascade and restrict do. Last mapping rule, and the one with the biggest consequences. Composition and aggregation tell you what to do when a row is deleted. In composition the part cannot outlive the whole, so the database can cascade. Delete the whole and its parts go too. In aggregation the parts exist independently, so deleting the whole should be refused, or should detach the parts. The canonical Pulse model has no composition. Studio to Equipment is aggregation, so removing a studio must not silently delete equipment records. Maintenance records are append-only history and must never vanish with their equipment. A retired machine gets a status, not a delete. To see cascade done right, imagine a hypothetical NotificationPreference owned by one member. It means nothing without its member, so cascade fits. Now Lab 5. Delete member refuses when bookings exist. Think about the audit and history file roles, and about what Pulse could no longer answer if those rows vanished.
+
+## Recap
+
+Recap. A class becomes a table and an attribute a column. The foreign key goes on the many side, and a many-to-many needs a junction table, which in Pulse is the Booking table. Generalization has three strategies, single-table, class-table and concrete-table. And cascade deletes belong only where the part cannot outlive the whole.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Pulse adds personal training. One member has many personal training sessions, and one personal trainer has many personal training sessions. Each session has a scheduled time and a status. Write the table for personal training sessions with its primary key and its foreign keys. Say which columns are not null, and whether you need a separate junction table between members and trainers. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. The table needs its own primary key, an id. It needs two foreign keys, because it is the many side of both associations. Member id points at members and trainer id points at the trainer. Both are not null, because the multiplicity at the one end of each association is exactly one. A session without a member or without a trainer is not a session. Scheduled time and status are ordinary columns, and the status gets the same check constraint or lookup treatment as bookings. Did you add a junction table? You do not need one. The session is itself the link between a member and a trainer, with attributes of its own, exactly like Booking between Member and ClassSession. A junction table would only be needed if there were a star at both ends with no class between. Where does trainer id point? Under single-table, at the staff table, and the DAL must check the role. Under class-table, at the personal trainers table, which is precise. That is a decision you state, not a detail you drift into.
+
+## Connections
+
+The figure on screen shows connections, and the pool. Now the first DAL job in depth, connections. Opening a connection is not free. It takes a network round trip, authentication, and memory on the database server, and a server accepts only a limited number at once. Think of the front desk at Pulse. The case packet says a studio sees about one hundred eighty check-ins on a weekday and about two hundred fifty on a weekend, and it is reasonable to assume they bunch up just before a class starts. The shape on screen is an illustrative assumption, not data. A data access layer that opens a fresh connection for every statement wastes time during the rush, and one that never closes them eventually uses up the server's supply, and then the front desk stops working. Two practices handle this, and the first has a memorable name. Open late, close early. Acquire the connection at the last moment before you need it, and release it the moment the work is done.
+
+## The Pool and the Leak
+
+The second practice is the connection pool. A pool keeps a set of connections already open. Code borrows one, uses it, and returns it, so open and close become cheap, and the total stays under a limit. The size of the pool is a tuning decision. A small pool shared well beats a large pool of idle sessions. Now the failure to fear. A leak. A code path, very often an error path, borrows a connection and never returns it. Do that enough times and the pool is empty, and every new request waits in a queue. A close cousin is holding a connection while the program waits for something slow, like a member deciding whether to confirm payment. That connection is doing nothing, and others needed it. The cure is to use the language's construct that guarantees release, the with block in Python, try and finally, or using in dot net, so the connection goes back even when something throws.
+
+## Transactions
+
+The figure on screen shows a transaction as one unit of work. Now transactions. Cancelling a booking and promoting the next waitlisted member are two writes. If the server stops between them, a seat is empty and a waiting member never hears about it. A transaction wraps both so that either both persist, which is a commit, or neither does, which is a rollback. That is atomicity, the first of the ACID properties from Lecture 11A, and the DAL is where your code asks for it. In Python's sqlite3 library, using the connection in a with block does it. If the block finishes, the changes commit. If anything raises, they roll back. One detail to remember. That with block commits or rolls back, but it does not close the connection. Closing is a separate job. Here the code is on screen as an illustration. What matters is the shape, two statements, one boundary around them, and no way to leave only half of it.
+
+## Who Owns the Boundary
+
+Who owns the transaction boundary? A single DAL method like update booking status is one statement, so it can commit by itself, and Lab 5 requires each write function to commit before it returns. But a use case that spans several DAL calls, like cancel and promote, needs one boundary around all of them, and that boundary belongs to the service that knows the use case, not to any one DAL method. Part of designing a DAL is deciding whether its methods commit themselves or join a transaction someone else owns. One more property matters here. Isolation. Two members who both read, one seat left, at the same moment must not both get it. The check and the insert have to sit inside one transaction, and how the database keeps the second request out depends on the product and its settings. So read your database's documentation for that guarantee. Do not assume it.
+
+## Bridge to Part 5
+
+That is Part 4. We have connections, pools and transaction boundaries. In Part 5, we cover errors, then a second pause exercise, then create, read, update and delete as SQL, and the injection attack that placeholders prevent.

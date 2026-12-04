@@ -1,0 +1,52 @@
+WEEK 3, LECTURE B, PART 4 OF 6
+Implementation and Gradual Refinement
+
+[ON-SCREEN FIGURES (upload as sources): 2_Gradual_Refinement.png at the refinement and tracing sections; 3_Loops.png at the loops section.]
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture B, Part 4 of 6. In Part 3 we covered analysis, which has three steps and asks what the business needs, and design, which has four steps and ends with the system specification, the blueprint for the builders. Now we finish with implementation, then step back for the big idea.
+
+## Construction and Installation
+
+Implementation has three steps. First, construction. The system is built and tested to confirm that it performs as designed. Second, installation. The organization moves from the old system to the new one. Installation includes a conversion plan, which says how data and users cross over, plus a change management plan and a training plan. People often summarize this step as turn off the old, turn on the new. For Pulse Fitness, that is precisely what the case forbids. Members must not lose reservations, so the conversion has to be phased by studio or run in parallel for a time. Riverside might go first, with the old and new booking lists checked against each other, then the rest. Training for about twenty front-desk associates and support for instructors who like ClassSpot are part of installation, not extras bolted on afterward.
+
+## The Support Plan
+
+The third implementation step is the support plan. The team defines who will keep the system running and improving after launch, including how problems are reported, how change requests are collected and how the team reviews the system once it is live. This is the step students forget, and organizations forget it too. A system without a support plan is a system whose first real problem becomes an emergency with no owner. For Pulse Fitness the support plan also has to account for growth. When the Northside studio opens, who adds it, and how? And notice the loop arrow. Support requests, such as a new idea from an instructor, become inputs to the next round of planning. That is why the model is called a life cycle. The system's life continues after the project team celebrates, and the work comes back around.
+
+## Recap
+
+Recap. Design has four steps, strategy, architecture and interface, data and files, and program design, and produces the system specification. Implementation has construction, installation and the support plan, and it is usually the largest share of cost.
+
+## Gradual Refinement
+
+There is one more big idea about the SDLC, and textbooks state it in a single sentence: the SDLC is a process of gradual refinement. Here is what that means. At the start of a project, the idea of the system is broad and fuzzy. Each phase takes the decisions of the previous phase and makes them more detailed and more precise. Think about an architect. A napkin sketch says there will be a house by the lake with room for a family. A floor plan says where the walls go. Construction drawings say what size every beam is. Then, finally, there is a building. Nobody pours concrete from the napkin. And nobody would draw construction drawings before knowing roughly what the family wants. Planning is the napkin, analysis is the floor plan, design is the drawings, and implementation is the building.
+
+## Watching the Waitlist Get Refined
+
+Let's watch one Pulse Fitness idea get refined. The idea is the waitlist. At the planning level, it is a vision: members double-book and popular classes overfill, which drives about one hundred fifty complaints a month, and the goal is under forty. At the analysis level it becomes a requirement: when a class is full, a member can join an ordered waitlist, and when a seat opens, the next member is offered it. A booking can now be in a waitlisted state. At the design level it becomes a blueprint: a booking record carries a status and a waitlist position, a program promotes the next member in line on every cancellation, and a screen offers a join-waitlist button when a class is full. At the implementation level it is real: the program is built and tested, desk staff are trained, and the support plan says who watches the no-show rate. Same idea, four levels of precision.
+
+## Tracing Any Feature Up the Chain
+
+Refinement has a practical consequence. Each phase's deliverable becomes the input to the next, so the chain of reasoning has to hold. A good habit is to be able to trace any piece of the system back up the chain. Take the join-waitlist button on a design sketch. Ask which requirement it serves. The requirement says a member can join an ordered waitlist when a class is full. Then ask which value number that requirement supports. It supports fewer double-bookings and fewer complaints. Now run the chain downward. The complaint target led to a requirement, the requirement led to a design element, and the design element is a feature that testing can prove. If you ever find a screen that traces back to no requirement, you may be building something nobody needs. And if you find a requirement that traces to no value, ask why it is on the list at all. That habit connects the phases to the analyst's real goal.
+
+## Tracing a Second Idea: Equipment Tracking
+
+Now let's trace two Pulse ideas through the four phases, using the figure on screen. The top row is the waitlist, and the bottom row is equipment tracking. Take equipment tracking. At planning, the vision is that corporate cannot see which equipment is broken, because each studio keeps a paper binder. At analysis, it becomes a requirement to record each item's condition and maintenance history. At design, it becomes tables and a tablet form coordinators can use on the gym floor. At implementation, it is migrated binder entries and trained coordinators. Read each row from left to right and watch the level of detail grow. Same idea, four levels of precision.
+
+## Refinement Is Not One-Way: The Loops
+
+Now the part that surprises beginners. Refinement is gradual, but it is not strictly one way. Real projects loop. Watch the three dashed arrows. Suppose the sponsor reads the system proposal and trims the scope to protect the deadline. The project plan changes, which means work has gone back to planning. Suppose that during design, the team learns that Elite members get priority on the waitlist, a rule no requirement mentioned. The right response is not to code the rule quietly. Work returns to analysis, the requirement is recorded, the models are updated, and design resumes. Suppose that two months after launch, instructors ask for class packs. That request arrives through the support plan, and it is treated like any new idea, with initiation, a feasibility look and a plan. Going back is a normal part of learning more. What would be a failure is going back silently, so nobody knows the plan changed.
+
+## Phases Are Not a Methodology
+
+One more thing before our next exercise, to prevent a common confusion. The four phases are not a single recipe for how to run a project. A methodology is a formalized approach to carrying out the SDLC, and different methodologies arrange the same kinds of work in different orders and sizes. Some run each phase once, in sequence. Others repeat all four, in short rounds, delivering a little at a time. Next week, in Lecture 4A, we compare the families and the choices, and you will learn how to pick one for a given context. What does not change is that the same four kinds of work still happen. Whatever approach Pulse Fitness picks, someone still has to decide why the system is worth building, find out what it must do, work out how it will operate, and put it in people's hands. The phases are the stable vocabulary. The methodology is how you spend your time inside it.
+
+## Recap
+
+Recap. Gradual refinement means each phase turns the previous phase's decisions into more detail. Work can legitimately return to an earlier phase when you learn something new. And methodologies differ in how they arrange the four phases, not in whether the work gets done.
+
+## Bridge to Part 5
+
+So refinement is gradual, and work can legitimately go back. In Part 5 you get to test that yourself with an exercise on three loops. Then we meet the five analyst roles, who notices a problem, understands its business meaning, and decides where the fix belongs.

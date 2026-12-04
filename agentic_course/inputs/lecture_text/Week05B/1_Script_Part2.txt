@@ -1,0 +1,48 @@
+WEEK 5, LECTURE B, PART 2 OF 6
+The Unified Modeling Language and the Five Business Models
+
+[ON-SCREEN FIGURES (upload as sources): 2_UML_Families.png at the two families; 3_Views_and_Phases.png at views and phases; 4_Outside_and_Inside.png at the external and internal views; 5_Five_Business_Models.png at the five questions; 6_Exercise_Four_Questions.png at the pause exercise.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture B, Part 2 of 6. In Part 1 we saw that analysts model to understand, to explain, to predict and to communicate. A model reduces reality to what matters for its purpose. Structure asks what the system is made of, and behavior asks what happens over time. And black box versus white box is a separate question, about how much of the inside a picture shows. Now we meet the notation that puts all of this on the page.
+
+## The Unified Modeling Language
+
+The Unified Modeling Language, or UML, is a standard visual notation for describing software systems with words and pictures. It is maintained by the Object Management Group, an international consortium that promotes open standards for object-oriented technology. The point of a standard is that a diagram drawn by an analyst in one company can be read by a developer in another, with no translator in between. Two things to keep straight. UML is a notation, not a method. It tells you how to draw an oval or an arrow, not what process to follow. And it is not a single diagram. Version two defines fourteen diagram types, which fall into two families that match what we just said. Structure diagrams show what a system is made of. Behavior diagrams show what happens over time. This course draws a handful of them, and I will tell you where each one lands in the schedule as we go, so that you always know how today fits into the rest.
+
+## The Two Families of Diagrams
+
+Here are the families, with the diagrams this course draws shaded. On the structure side you will meet the class diagram in Week 6, the package diagram when we discuss design, and the deployment diagram when we discuss physical architecture. On the behavior side the use case diagram arrives today. The activity diagram and the state machine diagram come in Week 7, and so does the sequence diagram, which belongs to a subgroup called interaction diagrams. There are other diagram types we will not draw, but they sit in the same tree, so you will recognize them when you see them. Notice the footnote at the bottom, which repeats what we just fixed. Black box and white box is a different question from the family a diagram belongs to. A use case diagram sits in the behavior family and treats the system as a black box on purpose. Keep that sentence in mind, because the next scene is about exactly that.
+
+## Views, and Analysis versus Design
+
+The figure on screen shows the three views, and how one diagram changes between analysis and design. UML also lets you look at one system through several views. A structure view, a behavior view, and a deployment view that shows where software actually runs. Each diagram is a window onto the system, and no single window shows everything. Compare that to a database design, which gives you one view only, the data. A system is more than its data, and the views are how UML says so. Which diagrams you draw also depends on the phase of the project. During analysis, diagrams stay at the business level and answer, what must the system do for the business? During design, the same diagrams gain technology detail and answer, how will we build it? So a class diagram in Week 6 is mostly about business things, like members and bookings. A class diagram later in the project will carry types, visibility and database concerns. Same notation, different altitude. Beginners sometimes think each diagram type belongs to exactly one phase. In practice, you refine the same models as you move from analysis toward design.
+
+## Outside In, and Inside Out
+
+The figure on screen shows both views of the same system. One model can be looked at from outside or from inside. The external view is how a customer, a business partner or another system sees the business. We take the role of the member, or of the payment gateway, and the system stays a black box. You describe it only by what goes in and what comes out. Here, a member sends a request to book a class, and the Pulse Booking and Membership System, or PBMS, sends a charge request to the gateway. You do not see how it decides anything. The internal view opens the box. Now you see the booking records, the capacity rules, the membership records, and the front desk console that associates use all day. Employees and tools appear as parts of the business, and the way work flows between them matters. An analyst moves back and forth. Starting outside keeps you honest about what the business actually needs. Moving inside lets you decide how to deliver it.
+
+## Five Questions, Five Diagrams
+
+The table on screen lists the five questions, with the diagram that answers each. Business analysts tend to ask five questions about an organization, and UML gives one diagram type for each. The first is business structure. What things does the business keep track of, and how are they related? That is the class diagram. At Pulse Fitness it holds members, class sessions and bookings, with a member holding zero or more bookings. The second is business functions. What does the system do for whom, seen from outside? That is the use case diagram, and it is today's focus. A member books a class. An associate checks a member in. The third is business processes. In what order does the work happen, and who does each step? That is the activity diagram, and it shows the path from choosing a class to being checked in, with swim lanes for who does what. Three questions, three diagrams. Notice the first is structure and the second and third are behavior.
+
+## Life Cycles, Information Flows, and Why the Five Must Agree
+
+The fourth question is the life cycle of one kind of object. Which states does it pass through, and what moves it from one to the next? That is the state machine diagram. A Pulse Fitness booking goes from requested to confirmed or waitlisted, then on to checked in and completed, or to cancelled, or to no show. The fifth question is information flows. Which messages pass between parties, and in what order? That is the sequence diagram, for example the messages among the member, the booking service and the payment gateway. Here is why this matters. These five models are not separate chapters. They describe one business from five angles, and they must agree. The operation named cancel on the Booking class, the cancel step in the booking activity, the transition to cancelled on the state machine, and the cancel message in a sequence diagram are the same behavior, drawn four ways. If your pictures disagree, a requirement is wrong somewhere.
+
+## Recap
+
+Quick recap. UML is a standard notation with a structure family and a behavior family. One model has an external, black box view and an internal, white box view. Five business models map to five diagrams. Class for structure, use case for functions, activity for processes, state machine for life cycles and sequence for information flows, and all five must agree.
+
+## Take a Moment: Name the Diagram
+
+Take a moment, and pause here if you like. A studio manager asks four questions about the system. For each, name the business model and the UML diagram that answers it. The four questions are on screen. One, which states can a booking be in, and what moves it between them? Two, who can do what with the system? Three, what does a booking hold, and what is it linked to? Four, in what order do the member and the associate act at check in? Give yourself about two minutes.
+
+## Working Through the Answers
+
+Here is how that comes apart. Question one asks about states and what moves a booking between them. That is an object life cycle, so the state machine diagram. Question two asks who can do what. That is business functions, so the use case diagram, which is today's subject. Question three asks what a booking holds and what it is linked to. That is structure, so a class diagram. Question four is the tricky one. Order of actions, by two different people, suggests an activity diagram with swim lanes, one lane for the member and one for the associate. Some of you may have said sequence diagram, and that is a reasonable thought, because both show order. The difference is what they emphasize. An activity diagram follows the work and who does each step. A sequence diagram follows messages between specific parties. If the manager had asked, which messages go to the payment gateway and in what order, that would be a sequence diagram. Read the question for its verb. States, who can do what, what it holds, and what comes next.
+
+## Bridge to Part 3
+
+That is Part 2. Look back at the five business models. Four describe how things behave, and the first, structure, describes the things themselves. The class diagram is the home of those things, and classes are made of objects. In Part 3, we pick up the vocabulary of objects and classes, and the four principles of object-oriented thinking. Then we turn to the diagram that fills the rest of this lecture, the use case diagram.

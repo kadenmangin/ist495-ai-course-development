@@ -1,0 +1,63 @@
+Pulse Fitness fact sheet, Lecture 08A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 8AIST 420 Systems Analysis and Design. Moving to design: verifying models, layers, coupling, cohesion and design strategies. Use this sheet to check
+names, numbers and rules; the lecture script wins on conflicts.
+Verification and reshaping
+Fidelity One requirement walked through every model (use case, class, activity, sequence, state machine): one name for one thing everywhere
+(spotOpened, not spot freed or seat released).
+Balancing (5 checks) 1 use case steps to activity or sequence. 2 sequence messages to class operations, lifelines to classes. 3 state machine events to operations or
+messages. 4 every class and operation used, every needed fact has a home. 5 identical vocabulary. Do it before design adds detail.
+Audit: Book a Class Gap 1: nothing answers is this membership active. Add isActive to Membership; the self message becomes a message to a Membership lifeline
+(also used by Schedule a Personal Training Session: the Week 5 include). Gap 2: no sender for the confirmation. Add design class
+NotificationGateway, not a domain Notification class.
+Factoring Lift repeated parts into one place. StaffMember: staffId, name, contactInfo, employmentType. Instructor adds certifications, teachClass.
+PersonalTrainer adds hourlyRate, bookSession. Cautions: the triangle claims is-a and substitutability (MaintenanceRecord is not a kind of
+Equipment); every extracted piece costs a name and a hop.
+Abstraction / refinement Abstraction builds up from specific kinds to a general idea. Refinement builds down from the general idea to kinds. Same diagram, different route.
+Collaboration, partition Collaboration: the classes working together for one use case (Book a Class: Member, BookingService, Membership, ClassSession, Booking).
+Partition: classes that belong together (the subsystem idea). Partitions: Scheduling and booking (ClassSession, Booking, Studio); Membership
+(Member, Membership); Staff and training (StaffMember, Instructor, PersonalTrainer, PersonalTrainingSession); Equipment (Equipment,
+MaintenanceRecord).
+Crossing lines Nine associations: five inside (Member-Membership, ClassSession-Booking, Studio-ClassSession, Equipment-MaintenanceRecord,
+PersonalTrainer-PersonalTrainingSession); four cross (Member-Booking, Instructor-ClassSession, Studio-Equipment,
+Member-PersonalTrainingSession). Few, well named crossings is the target. Pause answer: FrontDeskAssociate and EquipmentCoordinator
+(hypothetical) are refinement under StaffMember; test is-a and substitutability.
+Layers and coupling
+Five layers Foundation (Date, DateTime, Money, Queue). Problem domain (Member, Membership, Booking, ClassSession, Studio, Equipment and the rest of
+the eleven classes). Data management (BookingRepository, MemberRepository, EquipmentRepository). HCI (MemberApp, FrontDeskConsole,
+manager dashboard). Physical architecture (NotificationGateway, PaymentGatewayClient, LocalCache). Each has a different reason to change.
+Package diagram Package = folder shape. Dashed arrow A to B = A depends on B. Arrows from HCI, physical and data management point to the problem domain;
+domain points to foundation; every layer depends on foundation (arrows omitted for readability). Domain never points out. Some texts draw a
+top-to-bottom stack: both are used; review the direction. LocalCache: a design answer to unreliable studio Wi-Fi.
+Interaction coupling Worst to best: content (console edits Booking status directly), common (global currentSession), control (flag such as a text argument saying
+waitlist), stamp (whole Member passed for an email), data (member id and session id). Avoid long chains
+(member.getMembership().getTier().getPriceList()). Names vary by source: check the textbook.
+Inheritance coupling Trouble: deep hierarchies; overriding against the superclass's expectation; inheritance only to reuse code (use an association). Keep hierarchies
+shallow; subclasses add, not undo.
+Cohesion and connascence
+Cohesion levels Method: one job, one verb and one noun (processBooking does four). Ladder, best to worst: one function, same data, steps feed one another,
+same moment, same category, no reason. Class: mixed role, mixed domain (BookingManager with receipts), mixed instance (Equipment with belt
+length and cadence sensor). Hierarchy: Basic, Premium, Elite as classes is poor; use a tier attribute. Balance: merging into one class gives zero
+coupling and collapsed cohesion.
+Connascence Two components are connascent if a change to one requires a change to the other to preserve correctness (Meilir Page-Jones). Properties:
+strength, locality, degree. Static forms (weak to strong): name, type, meaning (status code 3 = Waitlisted), position, algorithm. Dynamic: execution
+order, timing, value, identity. Repairs weaken the form: named Waitlisted in a shared enumeration; one request object; one copy of the booking
+limit.
+Grid, encapsulation Weak forms fine at any distance. Middle: acceptable in one class, warning across classes, problem across packages or teams. Strong: contain
+even in one class, refactor beyond it. Keep connascence low across boundaries, high inside. Provisional wording of the three encapsulation levels
+(0 line, 1 routine, 2 class) and the order of middle and strong forms: verify against the textbook (Dennis, Wixom, Tegarden).
+Measures, strategies and the worked example
+Instability, LCOM CE = distinct modules it depends on (out). CA = distinct modules depending on it (in). I = CE / (CA + CE), 0 stable, 1 unstable; no links =
+undefined, handle it. Illustrative graph: BookingService CE 3, CA 2, I 0.6; MembershipService CE 1, CA 2, I 0.33; BookingRepository CE 0, CA 2, I
+0; screens and reporting I 1. LCOM = max(0, P - Q), P pairs sharing nothing, Q pairs sharing an attribute. BookingManager: P 4, Q 2, LCOM 2;
+after the split both halves 0.
+Pause answer ClassBrowser CE 1 CA 0 I 1. ReportingService CE 2 CA 0 I 1. BookingService CE 1 CA 2 I 0.33. BookingRepository CE 0 CA 2 I 0. Every arrow
+runs from higher to lower instability: healthy.
+Strategies Custom: control and fit, all the risk. Packaged: fit for speed and lower start cost; customization (settings safe, vendor code risky), workarounds,
+legacy integration. Outsourcing: vendor management; fixed price (predictable, extras for changes) vs variable cost (flexible, open ended). Factors:
+how unusual the need, skills inside, project management, time frame. Hybrids are common.
+Pulse facts Eight-month deadline, booking live at all four studios. One-time ceiling 310,000 dollars. Payment gateway stays. ClassSpot, FitBill, paper
+equipment logs: data to convert. Northside opens in about ten months: take a fifth studio without a redesign. Lecture 8B scores the options.
+Five mistakes Checking each model alone. Naming layers without checking arrow directions. Confusing coupling with cohesion, or merging to zero coupling.
+Reading instability as a grade (it counts modules, not strength). Choosing from enthusiasm; believing packaged means no design work. Next: Lab
+4 (coupling and cohesion analyzer) is assigned; Lecture 8B.

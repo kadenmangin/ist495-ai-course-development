@@ -1,0 +1,48 @@
+WEEK 7, LECTURE B, PART 3 OF 6
+Guards, Effects, Completion Transitions, and Entry, Do and Exit
+
+[ON-SCREEN FIGURES (upload as sources): 2_Guards_Must_Be_Exclusive.png at exclusive guards; 3_Exclusive_Not_Complete.png at the grid; 4_Effects_and_Messages.png at effects and messages; 5_Completion_Transition.png at completion transitions; 6_Pause_Two_Cancel_Arrows.png at the pause exercise; 7_Pause_Answer.png at the answer; 8_Entry_Do_Exit_and_Order.png at entry, do, exit and the order.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture B, Part 3 of 6. In Part 2 we learned the notation. A state is a rounded box holding a condition, the initial pseudostate is a dot with one arrow, and endings are final states that we name when the difference matters. A transition is an arrow with a source and a target, labelled event, guard, effect, and an event can be a call, a time, a change, or a completion. In this part, we start with the guard, which decides which arrow fires.
+
+## Guards Must Be Exclusive
+
+The figure on screen shows an exclusive pair of guards beside an ambiguous pair. Now the guard, and the rule that matters most in this lecture. A guard is checked at the moment the event occurs. When two arrows leave the same state on the same event, their guards must not both be true at the same time. Look at Requested. On capacityChecked, one arrow says seats available and the other says class full. A class cannot have seats available and be full, so exactly one arrow is enabled. Now suppose a careless team wrote the second guard as class is popular. A popular class that still has seats satisfies both guards. The model no longer says which arrow fires. The standard leaves that choice undefined, so each implementation picks its own, and two teams build two different systems from one diagram. That is an ambiguous machine. It is not a style preference. It is a modeling defect, and today's lab teaches your code to detect it.
+
+## Exclusive, Not Complete
+
+The figure on screen shows the review grid, and the four kinds of cell. Notice what the rule asks for and what it does not. It asks for exclusive guards. It does not ask for complete guards. If no guard is true, the event is simply discarded in that state. Sometimes that is exactly right. A member tries to cancel after the class began, no arrow handles it, so the state does not change, and the answer is no. Sometimes it is a gap, and your job is to tell the difference. Here is the review habit that does it. Draw a grid. States down the side, events across the top. In every cell, count the arrows that are enabled. A cell should hold exactly one, or deliberately none. A cell that holds two is ambiguous. A cell that holds none by accident is a hole in the requirements, and it is better to find it on the grid than in front of a member.
+
+## Effects and Messages to Other Objects
+
+The figure on screen shows a cancelled membership sending messages, and a waitlist where only one guard is true. Last piece of the label, the effect. An effect is behavior that runs while the arrow fires. It can set a value, log something, or send a message. Sending messages is how machines talk to each other. When a membership is cancelled, its effect can be, each future Booking receives memberCancels. That event lands in each Booking's own machine, which handles it according to its own state and its own guards. This matters for guards. Every object has its own copy of the machine. When a spot opens in a full class, every waitlisted Booking receives spotOpened. But the guard says next in line, and it is evaluated once per Booking. Only the first in the queue has a true guard, so only that one moves to Confirmed. The others stay Waitlisted. No ambiguity, because the guards are tested inside separate machines, one object at a time.
+
+## Completion Transitions
+
+The figure on screen shows a state with a do activity, and arrows that carry a guard and no event. One last kind of arrow. Suppose a state does some work, such as Authenticating, which verifies a password. When the work finishes, the object should move on without anyone sending an event. The arrow that does this has no event, only a guard. It is called a completion transition, and it fires when the state's own activity ends. The same exclusivity rule applies. If three completion arrows leave Authenticating, their guards must be exclusive, and ideally they must also cover every outcome, so the object is never stuck in a state whose work has ended. We will see exactly that in the login example. For now, just keep the idea. An arrow with a guard and no event means, when you are done here, go there, if the guard holds.
+
+## Recap
+
+Recap. A label reads event, guard, effect. Guards from one state on one event must be exclusive, or the machine is ambiguous. If no guard is true, the event is discarded. Effects can send messages to other objects, and each object has its own machine.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A teammate proposes two arrows from Confirmed to Cancelled, both on memberCancels. One has the guard before class start. The other has the guard never checked in. Is this machine acceptable? If not, describe a real member who triggers both.
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. The machine is not acceptable. Picture a member who has not checked in and presses cancel an hour before class. Never checked in is true. Before class start is true. Both arrows are enabled, and the model cannot say which one fires. The repair is easy once you see why the second guard is redundant. A booking that has never been checked in is, by definition, still in Confirmed. A booking that was checked in lives in CheckedIn, which is a different state with its own arrows. The state already carries that information, so repeating it in a guard added nothing except the overlap. That is a useful instinct. Before you write a guard, ask whether the source state already says it. A guard that only repeats the state is redundant. It is harmless on its own, but it is exactly how overlaps sneak in. In the canonical machine, Confirmed on memberCancels has exactly one arrow, with the guard before class start. Good.
+
+## Entry, Do and Exit
+
+The figure on screen shows the three internal activities of Frozen, and the fixed order in which they run. Now the lower compartment. Inside a state box you can list work that belongs to the state rather than to any one arrow. There are three kinds. Entry runs once, on arrival, however you arrived. Do runs while the object stays in the state, and stops when it leaves. Exit runs once, on leaving, whichever way you leave. Take Frozen. On entry, pause billing. While frozen, show a notice at check in. On exit, clear that notice. Why bother? Because they say a rule once. Imagine three arrows into Frozen. Without an entry action, each arrow would repeat, pause billing, and the day someone adds a fourth arrow they forget, and a frozen member gets charged. Put it on the state and every route in is covered, including routes added later. The same logic applies to exit. Whatever you set up on the way in, tear down on the way out, in one place.
+
+## The Order That Matters
+
+When an arrow fires, the order is fixed, and you must be able to replay it from the diagram. First, exit the source state. Second, run the arrow's effect. Third, enter the target state, which means its entry action, and then its do activity begins. Replay unfreeze, from Frozen to Active. Exit Frozen, clear the notice. Effect, resume billing. Enter Active, enable booking and check in. Now the design decision hiding here. Why is resume billing an effect of unfreeze, and not an exit action of Frozen? Because exit runs on every route out. A member can also leave Frozen by cancelling. If resume billing lived in exit, cancelling a frozen membership would restart billing for someone who just quit. Same trap with entry. Put work in entry or exit only when it is true for every way in or out. Put it on the arrow when it belongs to one route.
+
+## Bridge to Part 4
+
+That is Part 3. A state can carry work of its own: entry on arrival, do while there, exit on leaving, and for an arrow the order is exit, effect, entry. In Part 4, we use those pieces. We separate an internal transition from a loop, meet the deferred event and the pool where it waits, and apply everything to two small machines, a login with lockout and an online order.

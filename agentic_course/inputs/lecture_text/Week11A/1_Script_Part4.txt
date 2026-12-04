@@ -1,0 +1,44 @@
+WEEK 11, LECTURE A, PART 4 OF 6
+NoSQL: Five Data Models and Eventual Consistency
+
+[ON-SCREEN FIGURES (upload as sources): 2_NoSQL_Five_Data_Models.png at the five models; 3_Key_Value_Store.png at key-value; 4_Document_Store_Class_Session.png at document stores; 5_Graph_Database_Walk.png at graph databases; 6_Time_Series_Volume_Check.png at time-series; 7_In_Memory_Cache_Pattern.png at in-memory and caches; 8_Eventual_Consistency_Trade_Off.png at eventual consistency.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture A, Part 4 of 6. In Part 3 we saw that a transaction groups changes so that they succeed or fail together, under the four ACID promises: atomicity, consistency, isolation and durability. Normalization keeps each fact in exactly one place, in three forms. Lab 5 asks your data layer to refuse to delete a member who still has bookings. Then we compared two other families. An object-oriented database stores objects directly, an object-relational database adds richer types to tables, and the impedance mismatch is the friction between objects and tables.
+
+## What NoSQL Means
+
+The figure on screen shows the five NoSQL data models. The next family is NoSQL, and the name causes most of the confusion. Read it as not only SQL. These stores appeared to cope with very large amounts of data spread across many machines, and with data whose shape does not fit neatly into tables. Typical traits are flexible or missing schemas, growing by adding machines, and in many designs a relaxed model of consistency. Notice the words typical and many. Some NoSQL products offer query languages very like SQL. Some offer transactions across several records. And there is no rule that says they are faster. The label hides a lot of variety, so the useful way to learn the family is by data model. Five of them matter today: key-value, document, graph, time-series and in-memory. For each, ask the same two questions. What is the shape of the data it is built for, and what does it give up to get there?
+
+## Key-Value Stores
+
+The figure on screen shows a key-value store. A key-value store is the simplest model. It holds pairs, a unique key and a value, and the database often treats the value as opaque. You ask for the value by its key, and that is all you can do. That limit is the source of its strength. With only one way in, the store can be extremely fast and can be spread across many servers. Redis and Amazon DynamoDB are examples. At Pulse, a lookup from member id to a cached profile, or a login session, has exactly that shape. What it cannot do is answer a question across the values. Every member who joined in March has no key to ask for, so that question becomes your own program scanning everything. A key-value store is a fine tool when you always know the key, and a poor one when you only know what you are looking for.
+
+## Document Stores
+
+The figure on screen shows one class session as a document. A document database stores self-contained documents, usually JSON-like, in collections. Different documents in the same collection can carry different fields, which is why the schema is called flexible. MongoDB and Couchbase are examples. MongoDB is a document store. It is not an object-oriented database, whatever you may have heard. Picture one class session as a single document. Its topic, its capacity, its studio, and a list of bookings nested inside it. The roster for that class comes back in one read, with no join. That is the strength. The cost is duplication. The studio name and the member names are copied into documents, and renaming a studio now means updating every document that carries it, with a risk that one is missed. Documents suit content read and written as a unit, and whose fields vary. The description page for each class type is a good fit, because yoga has a props list, cycling has bike setup notes, and high intensity interval training has circuits.
+
+## Graph Databases
+
+The figure on screen shows a walk through a graph. A graph database stores nodes, which are things, edges, which are relationships, and properties on both. Questions are answered by following edges, and the query language is built for that. Neo4j and Amazon Neptune are examples, and Neo4j's language is called Cypher. Pulse does not need one today. The case packet puts social and rewards features out of scope. But as a thought experiment, suppose marketing wanted to suggest classes using who attends with whom. The question is a walk. From this member, to the classes she attends, to the other members in them, to what those members attend. In SQL that is a self-join, and each extra hop is another join, which gets heavy fast. In a graph the links are stored directly, so following them stays cheap. When the relationships are the data, a graph earns its place. When they are not, it does not.
+
+## Time-Series Databases
+
+The figure on screen compares the check-in load with a sensor load. A time-series database is built for timestamped data that arrives continuously and is asked about by time range. Averages over the last six hours, the maximum today, the trend this month. It compresses, partitions by time, and expires old data cheaply. InfluxDB is an example, and TimescaleDB adds time-series features to PostgreSQL. Now test whether Pulse needs one. Check-ins run about one hundred eighty a weekday per studio, and two hundred fifty on weekends, which is roughly fourteen hundred a week per studio and about fifty-six hundred across four. That is a trivial load for a relational table. Now imagine, hypothetically, sensors on the machines. If each of about thirty-five machines per studio reported every ten seconds, that is eight thousand six hundred forty readings per machine per day, around three hundred two thousand per studio, and about one point two million a day overall. Those are illustrative assumptions, and the contrast is the lesson. Both are called events, yet they differ by more than a thousand to one. Check-ins stay relational. Sensor streams would earn a time-series store.
+
+## In-Memory Stores and Caches
+
+The figure on screen shows the cache pattern. An in-memory database keeps its working data in RAM, which is far faster than disk. Redis and Apache Ignite are examples. The most common use is a cache, a fast copy of data that permanently lives somewhere else. At Pulse the class schedule on the home screen is a natural fit. Many members read it, and it changes a few times a day. The pattern is simple. The app asks the cache. On a miss, it reads the relational database, stores the answer in the cache with an expiry time, and returns it. Two cautions. A cached copy can be stale, so when a class is cancelled or moved, the entry must be removed or expire quickly. And a cache never decides whether a seat is free. That check happens in the database, inside a transaction. Memory is also volatile, so anything that must persist is stored elsewhere, or the product's persistence option is switched on.
+
+## Eventual Consistency
+
+The figure on screen shows the trade between strict and eventual consistency. Many NoSQL and distributed designs keep copies of data on several machines and accept that the copies may disagree for a short time. Eventual consistency is the promise that if updates stop, all the copies will converge. Until then a read can return an older value. A practical way to see the trade-off, often called the CAP trade-off, is this. When the network between copies is cut, a system must pick one. Refuse some requests so that everything stays consistent, or answer from what it has and reconcile later. Neither is wrong. A bank transfer and the last seat in a class call for the first. A count of how many people liked a post is fine with the second. Do not turn this into slogans. Not all NoSQL lacks transactions, not every relational setup is strictly consistent, and many products let you choose per operation. The honest version is narrower. Strict ACID across many records is the relational default, while eventual consistency buys availability and distance, at the price of a disagreement someone must write a rule for.
+
+## Recap
+
+Recap. NoSQL is a family defined by data model. Key-value stores fetch by key, document stores hold nested JSON-like documents, graphs follow relationships, time-series stores take timestamped streams, and in-memory stores buy speed. Each one gives something up, often strict consistency.
+
+## Bridge to Part 5
+
+That is Part 4. NoSQL is a family defined by data model, and each model gives something up. In Part 5, we start with a pause exercise on the home screen schedule. Then we place the data in the cloud, in distributed databases and at the edge, and we learn six questions for choosing a format.

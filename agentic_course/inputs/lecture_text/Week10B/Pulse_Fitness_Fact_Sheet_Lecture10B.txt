@@ -1,0 +1,52 @@
+Pulse Fitness fact sheet, Lecture 10B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 10BIST 420 Systems Analysis and Design. Workshop: applying patterns and writing method specifications. Use this sheet to check names, numbers and
+rules; the lecture script wins on conflicts. Report export formats, the monthly report job, and the OCL text are illustrative; check OCL with a tool and the
+specification form in your DWT edition.
+Choosing patterns by reasoning
+Force A pressure on the design: what varies or hurts, where, how often. A weak statement names a solution (we should use a factory). It can be argued
+with, checked against the code and withdrawn.
+Five questions 1 What varies, and who says so (requirement or stakeholder, not a guess). 2 In how many places does it hurt (call sites, branches, copies). 3 What
+is the plain alternative (if, function, dictionary, direct call), priced before the pattern. 4 What does the pattern cost (classes, indirection, debugging,
+learning; Pulse staff turn over). 5 Can the decision wait. Pattern earns its place if several places or real change, and cost is below the pain. A tie
+goes to plain.
+Decision record Six fields: force, options, choice, why, cost accepted, revisit when. Example: where does now come from? Read the system time once at the entry
+point and pass it down (cost: one more parameter). Rejected patterns deserve records.
+Assignment 5 Assigned in Week 11. Apply two patterns to scenarios of your own from the case packet; not the examples of either lecture. Write the force, the
+plain alternative, the structure with named classes, and one cost.
+The five problems and the pattern budget
+1 Reports Fill rate, no show rate, equipment downtime. Screen and monthly job (illustrative) both create reports; a fourth kind likely. ReportFactory holds a
+table from kind to maker, create fails loudly on an unknown kind, kinds() feeds the menu. Fourth kind: one class, one line. Wrong call if one caller
+and no growth. Log: no show denominator.
+2 Waitlist Elite first, then earliest request. Options: A inline (fails), B nextInLine sort key on ClassSession (chosen), C Strategy classes (when two rules
+coexist), D configuration (change without a release). In Java the sort key is a Comparator. Report export formats (illustrative): Strategy, variants
+coexist, still needs a chooser.
+3 Equipment Test: if the reaction is missing, is the business result wrong? MaintenanceRecord: explicit step. Coordinator message and dashboard: observers.
+Downtime: computed from records. Each observer call guarded; log failure. Hazards: no order, failure, slow (queue), never change the subject,
+detach. Publish after the save (shared publisher in production).
+4 ClassSpot Packet: tier ends on a fixed date, no active booking lost, phased or parallel. Export format is an assumption. BookingSource interface, one adapter
+class. Skip cancelled rows; unknown states go to a rejects list; keep original request time, not a position; idempotent via legacy id. Adapter fits one
+interface; facade simplifies many classes.
+5 Check in desk Use case 6: blocked and walk in are results, not exceptions; a breach raises an error in Booking. Facade owns the sequence, not the rules; one
+per use case family; count its dependencies (efferent coupling; four fine, fifteen a warning).
+Budget Factory adopted; waitlist sort key now, Strategy deferred; export Strategy if requested; Observer for coordinator and dashboard only; Adapter
+adopted; Facade per family; Singleton rejected (pass the time in); Builder only if a wizard. Singleton costs: invisible dependency, untestable
+boundaries, one per process. Anti-patterns: golden hammer, speculative generality, global singleton, god facade, observer spiral, ceremony
+factory, leaky adapter, pattern names as class names. Deletion test.
+Method specification and contracts
+Seven parts 1 General information 2 Triggering event 3 Message passing (sequence diagram) 4 Algorithm (activity diagram, decision table) 5 Contract 6 Error
+handling 7 Notes and open questions. Lift each from a model; check every line back. Log conflicts, never resolve silently.
+checkIn Public checkIn(at) on Booking, serves use case 6. Steps: not Confirmed: WRONG_STATE; not class day: NOT_CLASS_DAY; class ended:
+CLASS_ENDED; else CheckedIn and announce. Pre: inState, inWindow. Post: checkedIn, seatsKept (frame condition; Confirmed and CheckedIn
+both hold a seat). End instant counts as ended. Conflict: use case says not yet started; state machine says before class end. Follow the state
+machine; log a change request. ClassSession needs isOnDay, hasEnded, endTime.
+Invariants Seats taken at most capacity; waitlist only when full; one live booking per member per session (assumption). Raising capacity (20 to 23 with five
+waiting) breaks the second: a missing operation. Missing query: Member.activeMembership.
+Contract to code Person can break it: guard clause. Only a defect can break it: assertion (can be disabled). Every clause: a test. Error table rows: not found, cancel
+after start, already cancelled, last seat race, observer failure, seat count above capacity. Transaction, publish after save, idempotent retry.
+cancelBooking Pre cancellable: Waitlisted, or Confirmed and start after requestedAt. Post cancelled; promoted; seatCount (held seat and promoted: no change;
+held seat and nobody waiting: minus one; Waitlisted only: no change). Seven steps; publish after the save. Facade entry point; promotion explicit;
+receipts and counters observers; no payment adapter (assumption); no singleton clock; no builder. Check: one conflict (start guard), five missing
+queries.
+Next Lecture 11A: data management layer (persistence, files, relational and NoSQL; why Observer wiring changes and why check and change are one
+step). Assignment 5 in Week 11.

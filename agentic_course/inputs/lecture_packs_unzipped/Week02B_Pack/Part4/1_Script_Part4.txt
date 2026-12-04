@@ -1,0 +1,44 @@
+WEEK 2, LECTURE B, PART 4 OF 6
+A Pause Exercise, and Ethics in Everyday Analysis
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_No_Show_Fee_Question.png at the pause exercise; 3_Pause_No_Show_Fee_Answer.png at the answer; 4_Ethics_What_We_Owe_Other_People.png at ethics as reasoning about what we owe other people; 5_What_P_B_M_S_Will_Hold.png at what P B M S will hold; 6_The_Six_Question_Ethics_Checklist.png at the six question ethics checklist; 7_Check_In_Timing_a_Harder_Case.png at the check-in timing case; 8_Fair_Access_and_the_A_C_M_Code.png at fair access, and the A C M Code of Ethics.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 2, Lecture B, Part 4 of 6. In Part 3 we mapped winners and losers by net effect and power, practiced with the sorter, and covered unintended and paradoxical effects, the downtime loop, paired measures and the pre-mortem. In this part we try a pause exercise on a no-show fee, and then turn to ethics.
+
+## Pause and Try It
+
+The figure on screen is a pause exercise. The question is on screen. Take a proposed no-show fee. Name one unintended effect it might cause, and one measurement you would watch to catch it early. Take a moment, and pause here if you like. Write down your answer before you hear mine.
+
+## The Answer
+
+The figure on screen shows the answer. The answer is on screen. Here is one good answer to the pause question. A no-show fee may lead members to book fewer classes they are unsure about. The no-show rate drops, which looks like success, but seats go empty and total attendance falls. The early signals are bookings per member per week and membership cancellations, tracked beside the no-show rate. Another good answer is that members cancel just before the fee window opens, so the no-show rate improves while late cancellations rise. If you named either, you were thinking about how people respond to rules, which is the heart of this topic. Notice something else about that fee. It decides who bears the risk when plans change, the studio or the member. That is a fairness question, and fairness questions are ethical questions. So let's turn to ethics directly, since every feature that touches people has an ethical side.
+
+## Ethics in Systems Work
+
+The figure on screen shows ethics as reasoning about what we owe other people. Ethics is reasoning about what we owe other people. Avoiding harm. Treating people fairly. Respecting their rights. Being honest. In systems work it is not abstract. Every data field, report and automated rule has an ethical side, because it decides what we know about people, who can see it and what we do with it. Law matters here, and privacy and employment rules vary from place to place and change over time, so checking with qualified counsel is part of any real project. But law is a floor, not a ceiling. A practice can be perfectly legal and still be unfair or intrusive enough to damage trust. Trust is a business asset at a studio like Pulse, where members hand over their routines, their money and their bodies. So an analyst needs a way to turn a vague worry into a specific question that can be raised in a requirements meeting. We will build that in a moment.
+
+## What P B M S Will Hold
+
+The figure on screen shows what P B M S will hold. Start with an inventory of what P B M S will hold. It will know each member's identity and contact details. It will know when and where they train, which reveals routines, such as the evening they always spend at Harbor. It will know how often they skip classes they booked. It will log which associate checked a member in, and how long the check-in took. It will rank instructors by fill rate. And it will hold equipment records, which are low risk for people but high value for the company. One item is missing, and its absence is a good design choice. Pulse keeps its existing payment gateway, and P B M S integrates with it instead of replacing it. That means P B M S can avoid storing card numbers at all. The safest data is the data you never collect. Hold on to that principle, because the first question on the checklist builds on it.
+
+## The Six-Question Checklist
+
+The figure on screen shows the six question ethics checklist. Here is the checklist, six questions. One, need. Do we need this data or feature to meet a stated goal, or are we collecting it because we can? Two, access. Who can see it, and is that the smallest group that needs to? Three, purpose. Will it be used only for the reason we gave when we collected it? Four, retention and accuracy. How long do we keep it, and how can a person correct it? Five, fairness. Does a rule or automated decision treat groups of people differently, and can we justify that? Six, transparency. Could we explain the rule plainly to the person it affects, and would they accept the explanation? Let's apply the first three to attendance data. Need. Pulse needs attendance to manage waitlists and no-shows, but does it need a minute-by-minute record of when someone arrives? Access. A studio manager may need totals, but does every associate need to see how often a named member skips? Purpose. Was this collected for scheduling, and is it quietly becoming a basis for sales calls?
+
+## A Harder Case
+
+The figure on screen shows the check-in timing case. Now a harder case for the other three questions. A studio manager asks P B M S to record how many seconds each front-desk associate takes per check-in. Is that unethical? Not automatically. The data could support fair staffing decisions. If Saturday mornings need two associates instead of one, a manager should know. But the same data can become surveillance, and a number like that can be used to discipline a part-time student for having a long conversation with a nervous new member. So run the remaining questions. Retention. Do we need individual records for a year, or would weekly averages do? Fairness. Does the metric punish associates who help members with the most questions? Transparency. Will associates be told, in writing, exactly what the data is used for? An honest answer might be, we collect team-level averages, we keep them ninety days, and we do not use them for discipline. That is a design, not a refusal.
+
+## Fair Access
+
+The figure on screen shows fair access, and the A C M Code of Ethics. Ethics is not only about data. It is also about who can use the system at all. Earlier we saw smartphone-only booking favor members who live in apps. Now think about who is outside that. Members with older phones or limited data. Members with a disability that makes a small touch screen hard to use. Members who simply prefer to talk to a person. If the only way to reserve a class is a recent app, those members lose a service they pay for, and nobody decided that on purpose. The ethical question is fairness of access. The practical answers are modest. A mobile-responsive web page, so no download is required. Booking at the front desk, which the console already supports. Readable text and controls that work for everyone. The case packet already allows an app or a mobile-responsive web experience, so the option is on the table. The analyst's contribution is to ask early and write the alternative into the requirements.
+
+## Professional Codes
+
+Professional codes back this up. The Association for Computing Machinery, or A C M, publishes a Code of Ethics and Professional Conduct for people who build computing systems. Its principles include avoiding harm, being fair and not discriminating, respecting privacy, and being honest. For an analyst, the practical duty is concrete. When a requirement conflicts with those principles, raise the concern. Document it. Make sure the sponsor has heard it. That is not insubordination. It is the job. Sponsors usually want to know, because a privacy problem found in design costs little, and the same problem found after a complaint or a news story costs a great deal. Ethics is also not a separate phase of the project. It runs through elicitation, when you decide whom to ask. Through modeling, when you decide what gets recorded. Through design, when you set defaults. And through testing, when you check who the system fails.
+
+## Recap
+
+Recap. Law is a floor and not a ceiling. Inventory the data a feature will hold. Run the six questions: need, access, purpose, retention, fairness and transparency. And when a requirement conflicts with professional principles, raise it, document it, and make sure the sponsor has heard it.

@@ -1,0 +1,56 @@
+WEEK 6, LECTURE A, PART 4 OF 6
+Brainstorming, Patterns and the Anatomy of a Class
+
+[ON-SCREEN FIGURES (upload as sources): 2_Brainstorming_Rules.png at brainstorming; 3_Riverside_Board.png at the Riverside brainstorm; 4_Warranty_Attribute_or_Class.png at the warranty question; 5_Reservation_Shape.png at the reservation pattern; 6_Thing_and_History.png at the second pattern; 7_Cross_Check.png at closing the gaps; 8_Class_Anatomy.png at the notation for a class, its attributes and its operations.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture A, Part 4 of 6. In Part 3 we ran textual analysis on Book a Class. Nouns pointed to classes and attributes, verbs pointed to operations, and every candidate was triaged with the tests, with a one-sentence reason for each item we set aside. The waitlist taught us that a close call needs a decision, a reason, and the fact that would reverse it. And we saw the limit: one description only mentions what its own flow needed. So now we look for what the text leaves out.
+
+## Brainstorming
+
+The figure on screen shows the brainstorming rules. Brainstorming gathers candidate classes from people instead of from text. A small group, made of analysts and stakeholders, sits around a board and calls out anything the system might need to know about. The rules are the usual ones, and they work because they protect fragile ideas. Quantity comes first. Nobody criticizes during the round. Odd ideas are welcome, because an odd idea is often a real thing that no one has named yet. And you filter only after the list is complete. Then you filter the same way as in textual analysis, with the same tests. What you gain is access to knowledge that was never written down. A use-case description records what the author thought of. A brainstorm records what the people in the room know. That is why the list of people matters more than the cleverness of the facilitator.
+
+## A Brainstorm at Riverside
+
+The figure on screen shows the board before and after the equipment coordinator joins. Here is a brainstorm at the Riverside studio. First, only front-desk associates are in the room. The board fills with member, booking, class, waitlist and check-in. Now invite an equipment coordinator. The board suddenly gains treadmill, bike, binder, repair, warranty and broken, and the coordinator adds a few that surprise everyone. Now filter. Treadmills and bikes and racks are all kinds of equipment, with a condition, a purchase date and a studio, so Equipment is a class. A repair is something that happens to a particular piece of equipment, more than once, with a description, a date reported and a date resolved. That is a class too, MaintenanceRecord. The binder is the old paper system, not a thing the new system must model. Those two classes are two that no booking description would ever mention, and a meeting about booking would never have found them.
+
+## Warranty: Attribute or Class?
+
+The figure on screen shows the warranty question. What about warranty? It looks like an attribute of Equipment, a warranty end date, and in this project that is the safest first answer. The case packet says corporate wants to know what is under warranty, which is exactly one date per item. But suppose the coordinators say they also need the vendor, the contract number, the renewal terms and a list of covered parts. Now the warranty has facts of its own and it relates to other things, and it grows into a class. You will not know until you ask, and the brainstorm is where the question arises. One more practical point. The group should record the rejected ideas as well, with a brief reason. When a stakeholder later asks why lockers are not in the model, you can answer in one sentence instead of reopening the meeting.
+
+## Patterns: the Reservation Shape
+
+The figure on screen shows the reservation shape in three businesses. Now patterns. A pattern is a reusable solution to a commonly occurring problem. At the analysis level it is usually a small cluster of collaborating classes that shows up again and again across businesses. Here is one you already own. Call it the reservation shape. There is a person, a limited, time-bound resource, and a record that links them and carries a status. Hotels have guests, rooms and reservations. Airlines have passengers, flights and tickets. Pulse has members, class sessions and bookings. Seeing the same shape tells you something useful. The linking record is a class of its own, with its own status and life cycle, and that is where waitlisting and cancellation will live. A pattern is not a magic answer. It is a prompt that says, this problem has been solved before, so ask whether the solution fits.
+
+## A Thing and Its History
+
+The figure on screen shows a thing and its history. A second familiar shape is a thing and its history. An item that persists over time, and a log of events that happened to it. Equipment and MaintenanceRecord fit that shape. The record is appended each time a fault is reported or a repair is finished, and the equipment itself carries only its current condition. The pattern also nudges you toward good questions. Should a record ever be edited or deleted, or is history append only? In the Pulse model the answer is append only, because the corporate team wants to see downtime over time, and rewriting a record would erase it. Shapes like this one appear far outside gyms. A vehicle has service records. A patient has chart entries. Recognizing the shape does not tell you the final answer, but it tells you which questions to ask.
+
+## Patterns as Prompts, Not Templates
+
+Catalogs of published analysis patterns exist, and later in the course you will meet design patterns, which sit at the level of code structure. For now, treat a pattern as a prompt, not a template. Ask whether your domain fits the shape, then adjust to the case. A pattern that is copied without checking the facts is as risky as an unchecked noun. For example, the reservation shape works for Pulse bookings, but Pulse also has a waitlist and a check-in step that a hotel reservation does not. The pattern got you the right three classes. It did not tell you everything about the life of the middle one. That part came from the case, from the use cases, and from asking people.
+
+## Closing the Gaps with Cross-Checks
+
+The figure on screen shows the cross-check, in both directions. Now combine the three techniques, and then run cross-checks. First, read the glossary from the requirements definition, because every defined term there is a candidate. Second, reread every use case, not only the handful you wrote in full. Third, ask of each class which use case needs it, and ask of each use case which classes it touches. A class that no use case needs is probably gold plating, an extra that someone liked but nobody asked for. A use case that touches no class has no data to work on, and probably it has been scoped badly. This cross-check works in both directions, and it is the habit that turns a list of nouns into a model you can defend. Lecture 6B practices it on a class diagram that has deliberate flaws.
+
+## Recap
+
+Quick recap. Brainstorming draws on what people know and text omits, so the people in the room decide what you find. Patterns, like the reservation shape and a thing with its history, are prompts to test against your case. Then cross-check your classes against your use cases in both directions, so every class has a need and every use case has data.
+
+## Time to Draw: the Three Compartments
+
+The figure on screen shows the anatomy of a class, with its three compartments. Time to draw. A class is a rectangle divided into three compartments. The top one holds the class name, which is a singular noun with an initial capital. Booking, not Bookings. And certainly not BookClass, because that is an action, and actions are use cases or operations, not things. The middle compartment lists the attributes, one per line. The bottom lists the operations, one per line. Only the name compartment is mandatory. Overview diagrams often show names alone, so a large model fits on one page, and you will see that in the Pulse overview shortly. Look at the Booking class in the diagram. It has three private attributes, a booking identifier, a status and a created-at time, and four public operations, confirm, waitlist, cancel and check in. That is a complete, readable class, and it took four lines of text, which is the point. A good class diagram says only what matters.
+
+## The Syntax of an Attribute
+
+The middle of that figure shows the syntax for attributes. Attributes follow a syntax you can read like a sentence. Visibility, then the name, then a colon, then the type. After the type you may add a multiplicity in square brackets and a default value after an equals sign. Only the name is required, but in this course give the type, because Assignment 4 asks for typed attributes. So a Booking's status is written minus status colon String. A member who may have several phone numbers could show phone numbers colon String with zero to many in brackets, which says the attribute holds a list of strings. A derived attribute gets a slash before its name, as in available seats colon Integer, which tells the reader it is computed. Keep the names in lower camel case, with each new word capitalized after the first. It is the convention most of the programming languages you may use will expect, and it keeps your diagram consistent from top to bottom.
+
+## The Syntax of an Operation
+
+The right side of that figure shows the syntax for operations. Operations follow a parallel syntax. Visibility, then the name, then parentheses that carry the parameters, then a colon and the return type. Plus check capacity, empty parentheses, colon Boolean, says that any class may ask a session whether it has room and gets back true or false. Plus add booking, with a member as its parameter, colon Booking, says that you hand the session a member and it gives you back the booking it created. You do not have to show every parameter in analysis. A bare name with empty parentheses is acceptable, and often better, when the exact data is still being decided. Add detail when it clarifies a rule, and not before. Remember the earlier warning. List operations that carry business meaning, and skip the access routines and the screen actions. If an operation has no obvious owner among your classes, that is a signal worth investigating rather than hiding.
+
+## Bridge to Part 5
+
+That is Part 4. Brainstorming draws on what people know, patterns are prompts to test against the case, and a cross-check makes sure every class has a need and every use case has data. And now you can draw a class, with its name, typed attributes and operations. Two things are still missing. We have not said who may use each attribute and operation, and we have not drawn the lines between classes. In Part 5, we cover visibility, associations and multiplicity.

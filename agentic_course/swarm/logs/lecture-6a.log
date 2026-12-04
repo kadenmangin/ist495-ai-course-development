@@ -1,0 +1,13 @@
+
+=== Verifier (plain code, not the agent) ===
+PASS required files exist
+PASS nothing written outside the write list
+PASS no key-like text in written files
+PASS lecture_check 6a
+PASS script_tools 6a
+PASS originality 6a
+PASS widget_smoke class-finder
+
+Files written: course/lectures/week-06-a.md, course/lectures/scripts/week-06-a-script.md, course/lectures/diagrams/w06a-triage.svg, course/lectures/diagrams/w06a-class-vs-object.svg, course/lectures/diagrams/w06a-multiplicity.svg, course/lectures/diagrams/w06a-pts-fragment.svg, course/lectures/diagrams/src/w06a_diagrams.py, docs/assets/widgets/class-finder.js
+Real repo unchanged: True
+Seconds: 2  Tokens: 0

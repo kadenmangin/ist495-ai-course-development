@@ -1,0 +1,48 @@
+WEEK 11, LECTURE B, PART 2 OF 6
+Entities, DTOs, Plain SQL and ORMs
+
+[ON-SCREEN FIGURES (upload as sources): 2_One_Persistence_Class_per_Domain_Class.png at the mapping rule; 3_Entity_Identity_and_Behavior.png at entities; 4_DTO_Four_Reasons.png at data transfer objects; 5_Entity_vs_DTO_vs_Table_Row.png at the three shapes; 6_Three_Ways_to_Write_the_DAL.png at three ways; 7_What_an_ORM_Does.png at what an ORM does; 8_Plain_SQL_vs_ORM.png at the comparison.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 2 of 6. In Part 1 we saw that business rules and storage mechanics should have different reasons to change. The data access layer has five jobs: connect, run commands, map data, handle errors and support transactions. Policy rules live in the domain, and integrity rules live at the storage boundary. The domain owns the interface that the data access class implements, so the storage can be swapped and the rules can be tested without a database.
+
+## One Persistence Class per Domain Class
+
+The figure on screen pairs each domain class with its persistence class. Now the mapping step. The starting rule is simple. Every concrete problem domain class gets a matching persistence class, which your textbook calls a data access and manipulation class, a DAM class. Booking gets BookingDal. Member gets MemberDal. ClassSession gets SessionDal. The domain class knows its attributes and its behavior. It can confirm itself and cancel itself. The DAM class knows how to find one, save one and list some. Neither knows the other's inner workings, and that independence buys you reuse. The Booking class could be reused with a different storage format by writing a new DAM class. And the DAM class can be replaced without a single edit to the business rules. If a domain class ever starts to contain the word select or connection, that is the sign the mapping has leaked.
+
+## Entities
+
+The figure on screen shows an entity. Let's define the first of two words people mix up. An entity is an object with an identity that persists through change. Booking four one seven two is still booking four one seven two after its status moves from Requested to Confirmed to Completed. If two Booking objects carry the same id, they describe the same booking, whatever else differs. Entities are what the domain reasons about, and they carry behavior. The rule that a Requested booking becomes Confirmed or Waitlisted when the capacity check completes lives on the Booking entity. The collection of entity classes and their relationships is the entity model, and for Pulse that is simply the problem domain part of the class diagram you built in Assignment 4. Notice the identity. In memory, an object's identity is its place in the machine. In a table, a row's identity is its primary key. The mapping has to carry that key in both directions.
+
+## Data Transfer Objects
+
+The figure on screen shows a data transfer object, and the reasons for one. The second word is data transfer object, or DTO. A DTO is a plain bundle of data created to cross a boundary. It has fields and no business behavior. There are four reasons to use one. First, the consumer's view is not the entity's shape. The My Bookings screen needs a class title, a studio name, a start time and a status. Those live in three tables and three entities. A BookingSummaryDto flattens them into exactly what the screen wants, so the screen does not have to know how the data is spread out. Second, entities hold more than the outside should see. An instructor's roster should show first names and check-in status, not every member's email address. A DTO carries only what is allowed to leave the building.
+
+## DTOs as a Contract
+
+Third reason. A DTO is a stable contract. If the database team renames a column, the DAL and its mapper change, and the screen does not. Fourth, fewer and fatter requests are cheaper. One DTO assembled from one well-aimed query beats a screen that walks relationships and triggers a query at every step, which we will see go wrong in a few minutes. DTOs also travel inward. A BookingRequest holding a member id and a session id arrives from the screen. The domain validates it, loads or builds the entity it needs, applies the rules, and only then hands the entity to the DAL. The rule is firm. Never let raw request data write straight into a table. It must pass through the domain, because the domain is where the rules live, and a request that skips them has skipped the point of having layers.
+
+## Three Different Shapes
+
+The figure on screen keeps entity, DTO and table row apart. Let's hold the three things apart, because muddling them is the most common source of messy layers. An entity lives in the domain layer, has behavior, and is shaped by the business model. Booking, with its status rules, is an example. A DTO lives at boundaries, the screen, the interface to another system, a report. It has no behavior, and it is shaped by what the consumer needs. BookingSummaryDto is the example. A table row lives in the database, has no behavior, and is shaped by the schema and by normalization. One row of the bookings table is the example. Same fact, three shapes, each with a different job. A team that returns entities straight to the screen finds, sooner or later, that someone changed an entity for a business reason and broke a screen, or exposed a field nobody meant to show.
+
+## Recap
+
+Recap. Each domain class gets a persistence class that moves it between memory and storage. An entity has identity and behavior. A data transfer object carries data across a boundary and has no behavior. A table row is a third shape, and the data access layer translates between all three.
+
+## Three Ways to Write the Layer
+
+The figure on screen shows three ways to write the data access layer. Now the big practical choice. How do you actually write the data access layer? There are three broad ways. The first is plain SQL through a database driver. Your code holds the SQL text, sends it through the driver, and builds objects from the returned rows by hand. The second is a query builder or light mapper, a small library that helps assemble statements and map rows, but leaves the design to you. The third is a full object-relational mapper, an ORM. You declare once how classes map to tables, and the tool generates the SQL. Well-known examples are Hibernate for Java, SQLAlchemy and the Django framework's built-in ORM for Python, and Entity Framework for the dot net platform. As you move up the stack you write less code and see less of what actually reaches the database. Keep that trade in mind, because it is the whole debate.
+
+## What an ORM Does
+
+The figure on screen shows what an ORM does for you. What does an ORM actually do for you? Several things. You declare the mapping once, class to table, attribute to column, relationship to foreign key. The tool generates the statements. It tracks which loaded objects you changed, so when you commit, it writes only the changes, and not the whole object graph. It keeps one object per row within a session, so you do not end up with two objects that disagree about the same booking. It loads related objects on demand, which is called lazy loading, meaning a member's bookings are fetched only when your code first touches them. And many ORMs come with tooling for migrations, the scripted changes to a schema over time. All of that removes a great deal of repetitive code. It also moves the SQL out of your sight, and that is the part you have to keep an eye on.
+
+## Plain SQL Compared with an ORM
+
+The figure on screen compares plain SQL with an ORM. Compare them honestly. For routine create, read, update and delete code, plain SQL means a lot of repetitive typing and an ORM means very little. For visibility, plain SQL shows you every statement, while an ORM hides them unless you turn on logging of the generated SQL. The learning curve for plain SQL is SQL and the driver. For an ORM it is SQL plus the ORM's own vocabulary and rules, which is more, not less. Switching database products is often a configuration change with an ORM, within limits, and a rewrite of dialect-specific statements with plain SQL. For reports and bulk updates across many rows, plain SQL is natural and an ORM is awkward, and most ORMs let you drop down to raw SQL for exactly that. The risks differ too. An ORM can quietly generate far more queries than you expected, and we will see an example in a moment. On injection, ORMs are safe by default for ordinary calls, plain SQL is safe only if you use placeholders.
+
+## Bridge to Part 3
+
+That is Part 2. We have entities, DTOs, and the trade between control and repetition. In Part 3, we look closely at the impedance mismatch and the N plus one trap, then derive tables from the Pulse class diagram.

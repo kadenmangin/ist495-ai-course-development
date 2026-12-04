@@ -1,0 +1,48 @@
+WEEK 6, LECTURE A, PART 3 OF 6
+Finding Classes by Textual Analysis
+
+[ON-SCREEN FIGURES (upload as sources): 2_Textual_Analysis_Steps.png at the procedure; 3_Book_a_Class_Description.png at the description; 4_Six_Classes_Triage.png at the six classes; 5_Fill_the_Boxes.png at attributes and operations; 6_Set_Aside_and_Why.png at the set-aside items; 7_Waitlist_Judgment_Call.png at the waitlist; 8_Widget_and_Its_Limit.png at the widget and its limit.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture A, Part 3 of 6. In Part 2 we filled the boxes. An attribute is one typed fact, and never a pointer to another class. Four tests, facts of its own, relationships of its own, a life of its own, or a single value of something else, decide whether something is a class or an attribute. An operation is the promise in the model, a method is the code written later, and each operation belongs to the class that holds the knowledge it needs. At the end, you did a small piece of textual analysis on the check-in sentence. Now we do it properly.
+
+## The Procedure
+
+The figure on screen shows the five steps. Textual analysis is the most dependable way to begin, because it uses a document you already have, the use-case descriptions from Assignment 3. The idea is simple. Nouns and noun phrases point to things, so they are candidate classes or candidate attributes. Verbs point to actions, so they are candidate operations. Here is the procedure. One, read one description slowly, underlining every noun phrase and marking every verb. Two, list the noun phrases and merge synonyms. If the text says class in one place and session in another and means the same thing, that is one candidate. Three, triage each candidate with the four tests from earlier, plus three more. Is it just the actor and nothing else? Is it only an output the member sees? Is it merely a value a status can hold? Four, give each surviving attribute and operation to the class that owns it. Five, write down what you are unsure about, because those doubts are your questions for stakeholders.
+
+## The Book a Class Description
+
+The figure on screen shows the condensed description, with the noun phrases marked. Now to the real thing. Here is the Book a Class description, in the condensed form we will use all lecture. One, the member selects a class session from a studio's schedule. Two, the system verifies that the member's membership is active and that its tier allows the class. Three, the system checks the session's capacity against its current bookings. Four, the system creates a booking for the member and the session and confirms it, so its status becomes Confirmed. Five, the system sends a confirmation with the topic, start time and instructor to the member's email address. Then the alternate flow, three A. If the session is full, the system offers the waitlist. If the member accepts, the system waitlists the booking and its status becomes Waitlisted. Underline every noun phrase as you listen. Member. Class session. Studio. Schedule. System. Membership. Tier. Capacity. Booking. Status. Confirmation. Topic. Start time. Instructor. Email address. Waitlist. Roughly fifteen candidates from six short lines.
+
+## Triage: The Heavy Hitters
+
+The figure on screen shows the six classes, and the reason for each. Triage the heavy hitters first. Member. The person is the actor, and the system also keeps its own record of each member, with an email address and a join date. The actor is the person, and the class is the system's data about that person. Membership has a tier, a status and dates, and it changes over time, so it is a class. ClassSession is a dated occurrence with a topic, a start time and a capacity. Members book the occurrence, not the idea of Tuesday cycling. Studio has facts of its own and relationships of its own, since sessions happen there and equipment lives there. Booking ties one member to one session and has its own status and life cycle. And Instructor makes the list because Pulse stores facts about instructors and links each one to the sessions they teach. Six classes, from one use case. Notice that every one passed the tests, and none was chosen only because it was a noun.
+
+## Filling the Boxes
+
+The figure on screen shows where each attribute and operation lands. Now fill the boxes. Tier and status go into Membership, because each is a single fact about a membership. Topic, start time and capacity go into ClassSession. Status goes into Booking, and the member's email address into Member. Then the verbs. The description says the system checks, creates, confirms and waitlists. Ask who has the knowledge. The session checks its own capacity, because it knows its capacity and its bookings, so check capacity lands on ClassSession. Creating a booking is a service the session offers. It checks capacity first and then records the booking, so add booking is also ClassSession's. A booking confirms itself and waitlists itself, because each is a change to the booking's own status. So Booking gets confirm and waitlist. Two of the verbs we have not used, selects and sends, deserve their own moment, because they are the ones that tempt you.
+
+## What We Set Aside, and Why
+
+The table on screen lists what we set aside, and why. Setting things aside is half of the skill, so look at what we dropped and why. Selects is the member's step on the screen. It describes the dialogue, not a service offered by a domain class. Sends is machinery around the model, and no business class owns it, unless a requirement says the system must store every message it sends. Then a Notification class would earn its place. System is the whole thing being modeled, not one of the things inside it. Schedule is simply the ClassSession objects linked to a studio, and the association already says that, so a separate class would repeat it. Confirmed and Waitlisted are values the status attribute can hold, not things. And confirmation is an output the member sees. If Pulse had to keep every confirmation, it would become a class. Each of these has a reason that you can say out loud in one sentence. That is the standard.
+
+## A Judgment Call: the Waitlist
+
+The figure on screen shows both choices for the waitlist. One phrase is a genuine judgment call, the waitlist. In our model it is not a class. It is the set of bookings whose status is Waitlisted, ordered by when they were created. A waitlist has no facts of its own that a booking cannot hold. But a WaitlistEntry class is a defensible alternative. Suppose Pulse wanted to record when a member joined the waitlist, which spot number they hold, and when they were offered a seat and by what channel. Those are facts about the waitlist entry itself. If those requirements appeared, I would change my mind. This is exactly what a good analyst does with a close call. State the decision, state the reason, and state what new fact would reverse it. Then the stakeholder can see the question that matters. And if you wrote the opposite choice on your own diagram with a reason, a reviewer would give you full credit.
+
+## The Class Finder Widget
+
+The lecture page has an interactive class finder widget, and the left side of the figure on screen shows how it works. It shows the same Book a Class text, with dotted phrases. You pick a phrase, then decide what it is: class, attribute, operation or set aside. If you pick attribute or operation, you also choose the class it belongs to. A correct choice grows the diagram on the right, first with boxes, then with typed attributes and operations, and then with the associations that become possible once both of their classes exist. A wrong choice gets a hint, not the answer, because the point is to practice the tests. A Show the answer button is always there if you are stuck. Repeated phrases are linked, so deciding member once decides it everywhere. When you finish, the widget reports how many you got right the first time. On the page, try to beat your own score on a second run.
+
+## The Honest Limit
+
+The right side of that figure shows what the widget did not produce. Now the honest limit. Count what the widget did not produce. Equipment, MaintenanceRecord, StaffMember, PersonalTrainer and PersonalTrainingSession. None of them appears in Book a Class, because booking a class never touches them. Textual analysis is only as complete as the descriptions you feed it, and it inherits their wording. A vague description yields vague classes. Two analysts who word the same use case differently will find slightly different nouns. And a flow that omits something simply hides it. So you read every use case, not one, and you add a second technique to find what the text does not say. If your class model came only from the one description you analyzed first, treat it as a draft with obvious holes. That is not a failure. It is the normal condition of the model at this point in the work.
+
+## Recap
+
+Quick recap. Nouns suggest classes and attributes, and verbs suggest operations. Triage every candidate with the tests, and give a one-sentence reason for each item you set aside. A close call needs a decision, a reason, and the fact that would reverse it. And one description is never enough, because it only mentions what its own flow needed.
+
+## Bridge to Part 4
+
+That is Part 3. Nouns suggest classes and attributes, verbs suggest operations, every discard gets a reason, and a close call needs a decision, a reason, and the fact that would reverse it. But one description is never enough, because it only mentions what its own flow needed. In Part 4, we add two techniques that find what the text does not say, brainstorming and patterns. Then we learn the notation for drawing a class.

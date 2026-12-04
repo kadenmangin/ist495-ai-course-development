@@ -1,0 +1,60 @@
+WEEK 8, LECTURE B, PART 5 OF 6
+Design-Model Review Workshop: Pairs, Traceability, Names, Layers and Smells
+
+[ON-SCREEN FIGURES (upload as sources): 2_Model_Pairs_Map.png at which models must agree; 3_Requirements_Use_Cases_Flows.png at the first pair checks; 4_Sequence_and_State_Checks.png at sequence to class, class to state; 5_Traceability_Both_Ways.png at traceability; 6_Names_and_Layers.png at names and layers; 7_Packages_and_Cycle.png at packages and a cycle; 8_Smells_and_Review.png at smells and the review meeting.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture B, Part 5 of 6. In Part 4 we met the weighted decision matrix. A weighted sum is compensatory, so hard constraints are tested first, as screens, and only the survivors are scored. Under the illustrative figures only the hybrid survives. We reported how fragile that result is, and what no matrix can hold, and we left the final call to the sponsor. Now the mood changes. The strategy is decided, and whatever Pulse buys or builds starts from the models you have drawn. Today we check them against each other.
+
+## Models That Must Agree
+
+The figure on screen shows which models must agree. Now the second half of the lecture, and a change of mood. The strategy decision is made. Whatever Pulse buys or builds, it starts from the models you have drawn since Week 5. A use-case model, activity diagrams, sequence diagrams, a class model with eleven classes and the Booking state machine. Each was drawn by a different person at a different time, and each answers a different question. A design-model review asks whether, together, they describe one system. Lecture 8A introduced the ideas, fidelity and balancing, and today they become a checklist. Fidelity means two models tell the same story, so a fact in one is present and consistent in the other. Balancing is the work of confirming that. Look at the figure. Every arrow is a question a reviewer asks about a pair of models, and a band along the bottom lists the checks that apply to every model.
+
+## Requirements, Use Cases, Activities and Sequences
+
+The figure on screen shows the first pair checks. Start at the top. Requirements to use cases. Does every requirement appear in at least one use case flow, and does every use case serve a requirement? Take F R zero three, which says the system promotes the next waitlisted member automatically when a spot opens. If it lives only in the requirements list and no flow ever performs a promotion, it is uncovered. Next, use cases to activity diagrams. Each flow, main or alternate, should be a path through the activity diagram, and the actors of the use case become the swimlanes. The alternate flow where a member has no booking for today must be a branch on the diagram, not an omission. Then use cases to sequence diagrams. Each scenario needs an interaction, and the sequence diagram should show the same steps in the same order as the activity diagram. If the activity diagram checks the membership before checking the booking and the sequence diagram does it the other way round, one of them is wrong.
+
+## Sequence to Class
+
+The figure on screen shows the sequence-to-class check. Now sequence to class, the check that finds the most mistakes. Every participant in a sequence diagram must be a class. And every message sent to a participant must be an operation on that participant's class. Suppose the sequence diagram shows the front-desk screen sending checkIn to a Booking. Fine, if Booking has a checkIn operation. In the course's class model it does. Now suppose the same diagram shows Booking sending promoteNextWaitlisted to a ClassSession, and the ClassSession class lists only a capacity check and an operation to add a booking. The message has nowhere to go. That is a review finding, and the repair is a decision. Either ClassSession gains the operation, which makes sense because the session knows who is waiting, or the message is redirected. The finding costs nothing to fix on paper, and it would cost an argument between two developers once it is code.
+
+## Class to State
+
+The right half of the figure shows the state check. Next, the class model against the state machine. The state machine says a Booking passes through seven states, Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow. So the class model must carry a state attribute that can hold exactly those values. In the course's class model the Booking has a status attribute. Typed as a free string, it invites a Waitlisted in one place and a Waiting in another. Typed as an enumeration with the seven names, it cannot drift. Guards are the same kind of check. A guard such as on class day, before class end, needs the session's start and end times, so the data has to exist in the class model. And the arrow runs back too. State machine to use cases. Every flow in a use case that changes a booking's state needs a transition, and every transition needs a trigger that some use case flow supplies. The cancellation flow and the Confirmed to Cancelled transition must describe the same rule.
+
+## Traceability
+
+The figure on screen shows traceability in both directions. Finally, traceability, in both directions. Forward tracing starts at each requirement and finds the use case, the model elements and later the design elements and tests that satisfy it. A requirement with no trail is uncovered, and nobody will build it. Backward tracing starts at each model element and asks which requirement justifies it. An element with no requirement is either gold plating or a sign that a requirement was never written down. Both are worth a conversation. The rule also covers nonfunctional requirements. Pulse's check-in speed target must land somewhere in the design, for example as a performance goal for the data management and physical architecture layers, and not only as a sentence in a requirements document. The traceability matrix from the course keeps all of this in one grid, and a reviewer uses it as a map for where to look.
+
+## Recap
+
+Quick recap. A set of models can be right one by one and still contradict each other, so review pairs. Every message must be an operation, every state a value of a state attribute, and every state-changing flow a transition. Trace every requirement forward to model elements, and every element backward to a requirement.
+
+## Names
+
+The figure on screen shows one name for each concept. Now the cross-cutting checks, starting with the cheapest one, names. One concept gets one name in every model. If the class model says ClassSession, the use cases should not say class in one place, session in another and booking slot in a third. Four names for one thing look harmless on a page, but a developer will build four things, or spend a meeting finding out they are one. Likewise a state called Waitlisted in the state machine should not appear as a waiting list in a sequence diagram as though it were a separate object. The fix is a short glossary, started during analysis and checked in the review, with one agreed spelling for each business term. Classes are singular nouns, operations are verbs, and states are named for the condition the object is in. Naming review takes minutes and prevents the most expensive kind of misunderstanding, the one nobody notices.
+
+## Layers
+
+The right half of the same figure shows the layers. Next, layers. Lecture 8A named five of them. The foundation layer holds general-purpose classes such as dates and strings. The problem-domain layer holds the business classes you have been modelling. The data management layer handles storage. The human-computer interaction layer, usually called HCI, handles screens and input. And the physical architecture layer covers hardware and networks. The review question for every class is simple. Which layer is it in? Booking and Membership sit in the problem domain. They hold business meaning, such as a booking's status and a membership's tier, and they should not contain screen layout or database commands. If a Booking operation builds a message for the front-desk screen, or writes a record directly, the class is doing work for two layers. That is a layer leak, and the fix is to give the screen work to the HCI layer and the storage work to the data management layer.
+
+## Packages
+
+The figure on screen shows the package cycle and its repair. Then packages. A package is a named group of related classes, and a package diagram shows which groups depend on which. The Pulse classes fall into natural groups. Booking holds ClassSession, Booking and PersonalTrainingSession. Membership holds Member and Membership. Staff holds StaffMember and its two subclasses. Equipment holds Equipment and MaintenanceRecord. Package dependencies should form a tree and not a loop, and the figure shows what a loop looks like. Booking has to verify that a membership is active. Membership has to check upcoming bookings before it allows a freeze. Each package now needs the other. Neither can be understood, tested or changed alone, and a rule change in one can break the other. One repair is for Membership to announce a membershipFrozen event that Booking listens for. Then Membership no longer knows Booking exists, and dependencies run one way. A reviewer finds the cycle. The designer picks the repair.
+
+## Smells
+
+The figure on screen shows the four smells. Coupling is how strongly modules depend on each other. Cohesion is how well the contents of one module belong together. We want low coupling and high cohesion, and in a review they show up as smells you can spot by reading diagrams, long before any code exists. A god class is one class with many unrelated operations, such as a ClassSession that also formats email and calculates payroll. Split it by reason to change. A change that ripples is a rule that needs edits in many places, such as a cancellation window that touches Booking, ClassSession, Member and the front-desk screen. Put the rule in one place and let others ask for it. A message chain is a sequence diagram where one class reaches through several others to get a fact. Ask the nearest class one question instead. A thin class has one attribute and no behavior, like a Waitlist class holding a single counter. Fold it into its owner, or find its real responsibilities.
+
+## Running the Review
+
+The right half of the figure shows the review roles and severities. How do you actually run a review? As a short meeting with roles. The author presents the models and answers questions, but does not defend them. One or two reviewers read the models against the checklist beforehand and bring their findings. A facilitator keeps time. A scribe writes down every finding. The meeting finds problems, and does not fix them on the spot, because design by committee in a meeting room is slow and tends to produce a worse answer than a day of thought. Give each finding a severity. Blocking means design cannot start until it is resolved. Major means it will cause rework if left. Minor means it is cosmetic. Each one gets an owner and a due date, and the output is the log. A review that ends with a pleasant conversation and no log has not happened yet.
+
+## Recap
+
+Quick recap. Use one name for each concept in every model. Put every class in a layer and a package, and keep package dependencies running one way. Look for god classes, ripples, message chains, layer leaks and thin classes, and record each finding with a severity, an owner and a due date.
+
+## Bridge to Part 6
+
+That is Part 5. Review models in pairs, trace requirements both ways, use one name for each concept, give every class a layer and a package, and run the review with roles and a log. In Part 6, we put both halves of the lecture to work on one example, review the common mistakes, and sum up.

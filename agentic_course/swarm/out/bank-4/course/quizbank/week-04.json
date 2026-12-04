@@ -1,0 +1,1045 @@
+{
+  "id": "week-04-quiz",
+  "kind": "quiz",
+  "week": 4,
+  "title": "Week 4 Quiz: Methodologies and requirements determination",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w04-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#decomposition-process-data-or-object",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q01-v1",
+          "prompt": "A Pulse Fitness analyst opens the booking problem by asking what steps the business performs. She draws the flow check capacity, confirm or waitlist, notify the member, and treats stored information as something those steps read and write. Which decomposition style is she using?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process-centered"
+            },
+            {
+              "id": "b",
+              "t": "Data-centered"
+            },
+            {
+              "id": "c",
+              "t": "Object-oriented"
+            },
+            {
+              "id": "d",
+              "t": "Predictive"
+            }
+          ],
+          "answer": "a",
+          "explain": "Starting from the steps the business performs, with data as an input and output of those steps, is the process-centered style. See Week 4 Lecture A, Decomposition: process, data or object.",
+          "feedback": {
+            "b": "A data-centered analyst would start from the facts the business must remember and their relationships.",
+            "c": "An object-oriented analyst would bundle data and behavior together in classes.",
+            "d": "Predictive describes how work is arranged in time, not what is modeled first."
+          }
+        },
+        {
+          "id": "w04-q01-v2",
+          "prompt": "Before drawing any flow, an analyst for the equipment coordinators lists Equipment and MaintenanceRecord, the attributes of each and the relationship between them, and plans to let the processes fall out of how that data must change. Which decomposition style is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process-centered"
+            },
+            {
+              "id": "b",
+              "t": "Data-centered"
+            },
+            {
+              "id": "c",
+              "t": "Object-oriented"
+            },
+            {
+              "id": "d",
+              "t": "Predictive"
+            }
+          ],
+          "answer": "b",
+          "explain": "Building the model around stored facts and their relationships is the data-centered style. See Week 4 Lecture A, Decomposition: process, data or object.",
+          "feedback": {
+            "a": "A process-centered analyst would begin from the steps the business performs.",
+            "c": "An object-oriented model would attach operations to each class instead of leaving behavior for later.",
+            "d": "Predictive is about arranging work in time, not about what is modeled first."
+          }
+        },
+        {
+          "id": "w04-q01-v3",
+          "prompt": "A team models a Booking as a thing that knows its own status and the member and class session it belongs to, and that can confirm, waitlist, cancel and check itself in. Which decomposition style does this show?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process-centered"
+            },
+            {
+              "id": "b",
+              "t": "Data-centered"
+            },
+            {
+              "id": "c",
+              "t": "Object-oriented"
+            },
+            {
+              "id": "d",
+              "t": "Predictive"
+            }
+          ],
+          "answer": "c",
+          "explain": "An object that bundles data with the behavior that acts on it is the object-oriented style. See Week 4 Lecture A, Decomposition: process, data or object.",
+          "feedback": {
+            "a": "A process-centered model keeps the steps separate from the stored data.",
+            "b": "A data-centered model holds the facts and relationships but not the operations.",
+            "d": "Predictive is an arrangement in time, not a decomposition style."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#rapid-application-development-phased-prototyping-and-throwaway",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q02-v1",
+          "prompt": "The PBMS team builds a rough prototype of the core booking screens with only the most important features. Members and desk staff try it, and the team keeps refining the same prototype until it becomes the finished system. Which approach is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototyping"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping"
+            },
+            {
+              "id": "c",
+              "t": "Phased development"
+            },
+            {
+              "id": "d",
+              "t": "Parallel development"
+            }
+          ],
+          "answer": "b",
+          "explain": "A prototype that is refined again and again until it becomes the system is evolutionary prototyping. See Week 4 Lecture A, Evolutionary prototyping.",
+          "feedback": {
+            "a": "Throwaway prototypes are discarded once they have taught the team what it needed to learn.",
+            "c": "Phased development delivers complete versions one after another, not one prototype that grows.",
+            "d": "Parallel development builds separate subprojects at the same time."
+          }
+        },
+        {
+          "id": "w04-q02-v2",
+          "prompt": "The PBMS team analyzes the whole system at a general level and ranks the features. It then designs, builds and delivers booking and the waitlist first, and only afterward starts a second version with membership management. Which approach is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototyping"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping"
+            },
+            {
+              "id": "c",
+              "t": "Phased development"
+            },
+            {
+              "id": "d",
+              "t": "Parallel development"
+            }
+          ],
+          "answer": "c",
+          "explain": "Delivering the system as a series of versions, each carried through design, build and delivery before the next begins, is phased development. See Week 4 Lecture A, Phased development.",
+          "feedback": {
+            "a": "Throwaway prototyping builds disposable models, not versions that stay in use.",
+            "b": "Evolutionary prototyping refines one prototype continuously rather than delivering ranked versions.",
+            "d": "Parallel development builds the pieces at the same time, not one after another."
+          }
+        },
+        {
+          "id": "w04-q02-v3",
+          "prompt": "After one general design for the whole system, the PBMS team splits the work into equipment tracking, check-in and reporting subprojects. Separate groups build them at the same time and integrate them at the end. Which approach is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototyping"
+            },
+            {
+              "id": "b",
+              "t": "Evolutionary prototyping"
+            },
+            {
+              "id": "c",
+              "t": "Phased development"
+            },
+            {
+              "id": "d",
+              "t": "Parallel development"
+            }
+          ],
+          "answer": "d",
+          "explain": "One general design, distinct subprojects built at the same time and integration at the end describe parallel development. See Week 4 Lecture A, Parallel development.",
+          "feedback": {
+            "a": "Throwaway prototyping is about disposable models used to explore requirements.",
+            "b": "Evolutionary prototyping grows one prototype into the system.",
+            "c": "Phased development builds versions in sequence, not subprojects side by side."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q03",
+      "type": "multi",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#scrum",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q03-v1",
+          "prompt": "A new teammate is describing Scrum to the PBMS team. Select the two statements that are accurate.",
+          "options": [
+            {
+              "id": "a",
+              "t": "It defines the roles of product owner, Scrum Master and developers"
+            },
+            {
+              "id": "b",
+              "t": "It is a full methodology that prescribes every document the team must write"
+            },
+            {
+              "id": "c",
+              "t": "It has no leader and no structure, so it is the most chaotic agile approach"
+            },
+            {
+              "id": "d",
+              "t": "The team is self-managing: it decides how to do its own work"
+            },
+            {
+              "id": "e",
+              "t": "The Scrum Master assigns each developer's tasks every morning"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explain": "Scrum is a lightweight framework with defined roles and a self-managing team. It does not prescribe every document, it is not structureless, and the Scrum Master helps the team and removes obstacles rather than assigning tasks. See Week 4 Lecture A, Scrum.",
+          "feedback": {
+            "b": "Scrum is a lightweight framework that leaves most choices to the team.",
+            "c": "Scrum has defined roles and events; calling it chaotic is an opinion, and a wrong one about the framework.",
+            "e": "The Scrum Master helps the team use Scrum and removes obstacles; the team decides who does what."
+          }
+        },
+        {
+          "id": "w04-q03-v2",
+          "prompt": "The PBMS team is setting up its first sprint. Select the two statements that match how Scrum works.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A sprint is a fixed-length cycle of one month or less"
+            },
+            {
+              "id": "b",
+              "t": "The sprint stretches until every item in the backlog is finished"
+            },
+            {
+              "id": "c",
+              "t": "The product backlog is an ordered list of everything that might be needed"
+            },
+            {
+              "id": "d",
+              "t": "The increment is the document that describes the plan for the next sprint"
+            },
+            {
+              "id": "e",
+              "t": "The sprint retrospective is the event where finished work is shown to stakeholders"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "A sprint has a fixed length, and the product backlog is the ordered list of everything that might be needed. The increment is the usable result, and the sprint review (not the retrospective) shows the work to stakeholders. See Week 4 Lecture A, Scrum.",
+          "feedback": {
+            "b": "The length of a sprint is fixed; the scope of the work chosen for it is what flexes.",
+            "d": "The increment is the usable result of the sprint, not a plan.",
+            "e": "The sprint review shows the work to stakeholders; the retrospective is the team reflecting on how it works."
+          }
+        },
+        {
+          "id": "w04-q03-v3",
+          "prompt": "A studio manager asks who does what in a Scrum team building PBMS. Select the two accurate answers.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The product owner is accountable for the value of the product and for ordering the work"
+            },
+            {
+              "id": "b",
+              "t": "The Scrum Master helps the team use Scrum well and removes obstacles"
+            },
+            {
+              "id": "c",
+              "t": "Scrum has no defined roles, because self-managing teams do not need them"
+            },
+            {
+              "id": "d",
+              "t": "The developers wait for the Scrum Master to assign each task before starting"
+            },
+            {
+              "id": "e",
+              "t": "The product owner is chosen only after the first sprint ends"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "The product owner owns the value and the ordering of the work, and the Scrum Master supports the team and clears obstacles. Self-managing does not mean roleless. See Week 4 Lecture A, Scrum.",
+          "feedback": {
+            "c": "Scrum defines three roles; self-managing means the team decides how to do its work.",
+            "d": "Developers decide how to do the work; the Scrum Master does not hand out tasks.",
+            "e": "The roles exist from the start, because someone must order the backlog for the first sprint."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q04",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#choosing-a-method",
+      "objective": "CO-1",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w04-q04-v1",
+          "prompt": "Pulse Fitness is planning the equipment tracking workstream. Its requirements are clear and stable (inventory, condition and maintenance history), the technology is familiar, there is no early-delivery pressure, the coordinators who will use it are available and it barely touches class booking. Which choice follows best from these factors?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A short sequential plan (waterfall) run as a separate, parallel track"
+            },
+            {
+              "id": "b",
+              "t": "Open-ended evolutionary prototyping with no fixed scope"
+            },
+            {
+              "id": "c",
+              "t": "Throwaway prototypes of every screen before any analysis starts"
+            },
+            {
+              "id": "d",
+              "t": "Continuous deployment of untested changes straight to the studios"
+            }
+          ],
+          "answer": "a",
+          "explain": "Clear and stable requirements, low uncertainty and no early-delivery pressure favor a predictive sequence, and because the work barely touches booking it can run as its own track. See Week 4 Lecture A, Choosing a method and the Pulse Fitness worked example.",
+          "feedback": {
+            "b": "Open-ended prototyping suits fuzzy requirements; these are clear.",
+            "c": "Throwaway prototypes pay off when requirements or design are unclear, which is not the case here.",
+            "d": "Releasing untested changes is not a method choice, and it ignores the no-disruption constraint."
+          }
+        },
+        {
+          "id": "w04-q04-v2",
+          "prompt": "For the front-desk check-in console, nobody has watched what associates need during a Saturday peak, so the requirements are fuzzy. Associates can give an afternoon of feedback, and the console is tied to the booking schedule. Which approach should come first?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Throwaway prototypes of the console, tested with associates and then discarded"
+            },
+            {
+              "id": "b",
+              "t": "A long waterfall that freezes the console specification before showing anything"
+            },
+            {
+              "id": "c",
+              "t": "Parallel development of the console screens with no user contact until integration"
+            },
+            {
+              "id": "d",
+              "t": "A continuous deployment pipeline for a console design that is not yet known"
+            }
+          ],
+          "answer": "a",
+          "explain": "Fuzzy requirements and reachable users favor cheap models that users can react to, and discarding them keeps the real build careful. See Week 4 Lecture A, Choosing a method and Throwaway prototyping.",
+          "feedback": {
+            "b": "A frozen specification built on fuzzy requirements bakes the guesses in.",
+            "c": "Parallel development depends on stable interfaces, and this plan removes user feedback.",
+            "d": "DevOps practices matter after something exists; they do not settle what to build."
+          }
+        },
+        {
+          "id": "w04-q04-v3",
+          "prompt": "The PBMS billing design assumes an outside payment gateway has a usable interface, but nobody on the team has connected to it. The gateway is not user-facing, and membership billing depends on it. Which choice follows best from these factors?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Build a small throwaway technical prototype against the gateway early, then proceed with the normal build"
+            },
+            {
+              "id": "b",
+              "t": "Write the full billing specification and test the gateway only during transition"
+            },
+            {
+              "id": "c",
+              "t": "Skip testing and treat the assumption as fact, since the gateway is not user-facing"
+            },
+            {
+              "id": "d",
+              "t": "Ask members to review the gateway interface in a questionnaire"
+            }
+          ],
+          "answer": "a",
+          "explain": "Technology uncertainty on one point favors testing the idea early and cheaply, so the risky assumption is checked before the schedule depends on it. See Week 4 Lecture A, Choosing a method and the Pulse Fitness worked example.",
+          "feedback": {
+            "b": "Finding out late whether the gateway works is exactly the risk to avoid.",
+            "c": "An untested assumption is the risk, and being invisible to users does not remove it.",
+            "d": "Members cannot judge a technical interface, and it is not user-facing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q05",
+      "type": "short",
+      "points": 1,
+      "week": 4,
+      "lecture": "4a",
+      "ref": "week-04-a#waterfall",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q05-v1",
+          "prompt": "Pulse proposes running the PBMS booking core as one waterfall that ends at the ClassSpot cut-off, eight months away, even though the waitlist rules are only partly known. In two or three sentences, explain the main risk and name a better arrangement.",
+          "grading": {
+            "groups": [
+              [
+                "partly known",
+                "unclear",
+                "fuzzy",
+                "not settled",
+                "unstable",
+                "change",
+                "wrong rule",
+                "misunderstand",
+                "not sure",
+                "uncertain"
+              ],
+              [
+                "until the end",
+                "at the end",
+                "too late",
+                "nothing usable",
+                "no working software",
+                "no working system",
+                "late feedback",
+                "near the deadline",
+                "near the end",
+                "after the money",
+                "cannot move",
+                "can't move"
+              ],
+              [
+                "phased",
+                "version",
+                "iterat",
+                "agile",
+                "incremental",
+                "prototype",
+                "sprint",
+                "short cycle"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The risk is that the partly known waitlist rules go through approval as if they were settled, and nobody sees working software until the end, so a wrong rule is found when the cut-off cannot move. A better arrangement is phased delivery with short iterations inside each version (or agile iterations), so users correct the rules early.",
+          "explain": "A good answer names the risk (late discovery of wrong or unclear requirements), why it hurts (the date is fixed) and an alternative. See Week 4 Lecture A, Waterfall."
+        },
+        {
+          "id": "w04-q05-v2",
+          "prompt": "A sponsor wants every waitlist offer rule approved in writing before any PBMS software is built. In two or three sentences, explain one weakness of that waterfall approach for this project and suggest an alternative.",
+          "grading": {
+            "groups": [
+              [
+                "wait",
+                "no working",
+                "nothing usable",
+                "nothing to see",
+                "until the end",
+                "late",
+                "no feedback",
+                "not see",
+                "cannot see"
+              ],
+              [
+                "change",
+                "wrong",
+                "mistake",
+                "misunderstand",
+                "costly",
+                "reopen",
+                "approval",
+                "expensive",
+                "discourage"
+              ],
+              [
+                "phased",
+                "version",
+                "iterat",
+                "agile",
+                "incremental",
+                "prototype",
+                "sprint",
+                "short cycle"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Users and the sponsor wait a long time with nothing usable, and a rule that turns out to be wrong must be fixed by reopening approved documents, which is costly. A phased or iterative approach with prototypes or short cycles lets users react to working software and correct the rules sooner.",
+          "explain": "Waterfall's weaknesses are the long wait for working software and the cost of change after approval, and an iterative or phased plan addresses both. See Week 4 Lecture A, Waterfall."
+        },
+        {
+          "id": "w04-q05-v3",
+          "prompt": "Imagine PBMS is built as one waterfall, and instructors only learn near launch that Elite waitlist priority makes regular attendees lose their seats. In two or three sentences, explain why waterfall makes this problem expensive and what arrangement would have caught it sooner.",
+          "grading": {
+            "groups": [
+              [
+                "late",
+                "until the end",
+                "near the end",
+                "near launch",
+                "nobody would learn",
+                "not discover",
+                "too late",
+                "after the money",
+                "at the end",
+                "no working software"
+              ],
+              [
+                "change",
+                "reopen",
+                "approved",
+                "baseline",
+                "documents",
+                "rework",
+                "costly",
+                "expensive",
+                "fix"
+              ],
+              [
+                "phased",
+                "version",
+                "iterat",
+                "agile",
+                "incremental",
+                "prototype",
+                "demo",
+                "sprint",
+                "short cycle",
+                "feedback"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Waterfall shows no working software until the end, so the problem surfaces when the date cannot move, and fixing it means reopening approved analysis and design. Phased delivery or short iterations with demos would put the waitlist rule in front of instructors early, when it is cheap to change.",
+          "explain": "The cost of late discovery plus costly change is waterfall's core weakness, and early working software addresses it. See Week 4 Lecture A, Waterfall."
+        }
+      ]
+    },
+    {
+      "id": "w04-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#a-quick-test-for-sorting",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q06-v1",
+          "prompt": "Which of these Pulse Fitness statements is a non-functional requirement?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member can join the waitlist for a full class"
+            },
+            {
+              "id": "b",
+              "t": "An instructor can see who is booked into a class"
+            },
+            {
+              "id": "c",
+              "t": "The system shows a member her place in the waitlist"
+            },
+            {
+              "id": "d",
+              "t": "Reminders arrive within 1 minute of their scheduled send time (illustrative target)"
+            }
+          ],
+          "answer": "d",
+          "explain": "It sets a measured standard for how well a function (sending reminders) must perform. The others each name something the system does or holds, so they are functional. See Week 4 Lecture B, A quick test for sorting.",
+          "feedback": {
+            "a": "Joining a waitlist is something the system does, so it is functional.",
+            "b": "Showing who is booked is a behavior or stored information, so it is functional.",
+            "c": "Showing a place in the list is a behavior, so it is functional."
+          }
+        },
+        {
+          "id": "w04-q06-v2",
+          "prompt": "Which of these Pulse Fitness statements is a functional requirement?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system is available for at least 99.5 percent of each studio's opening hours in a month (illustrative target)"
+            },
+            {
+              "id": "b",
+              "t": "Member contact details are encrypted wherever they are stored"
+            },
+            {
+              "id": "c",
+              "t": "An equipment coordinator can log an equipment issue and see its maintenance history"
+            },
+            {
+              "id": "d",
+              "t": "A new associate completes a check-in unaided after one short training session (illustrative target)"
+            }
+          ],
+          "answer": "c",
+          "explain": "Logging an issue and viewing history are things the system does or holds. The other three set standards for availability, security and usability. See Week 4 Lecture B, A quick test for sorting.",
+          "feedback": {
+            "a": "Availability is a quality standard (reliability), so it is non-functional.",
+            "b": "Encryption is a security quality, so it is non-functional.",
+            "d": "Ease of learning is a usability quality, so it is non-functional."
+          }
+        },
+        {
+          "id": "w04-q06-v3",
+          "prompt": "A stakeholder at Pulse Fitness says the new check-in screen must be user-friendly. Which description of that statement is most accurate?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It is too vague to sort or test until someone asks what measure would show it is user-friendly"
+            },
+            {
+              "id": "b",
+              "t": "It is a functional requirement, because the screen is part of the system"
+            },
+            {
+              "id": "c",
+              "t": "It is a testable non-functional requirement as written"
+            },
+            {
+              "id": "d",
+              "t": "It is a design decision and should be left out of the requirements"
+            }
+          ],
+          "answer": "a",
+          "explain": "A quality word with no measure cannot be sorted or tested yet. The analyst asks a question that produces a number and confirms it with the sponsor. See Week 4 Lecture B, A quick test for sorting and Words that warn you.",
+          "feedback": {
+            "b": "The statement names no behavior or information the system holds.",
+            "c": "It names a quality but gives no measure, so a tester could not say pass or fail.",
+            "d": "It is not a design choice, it is a quality wish that still needs a measure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q07",
+      "type": "multi",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#requirement-quality",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q07-v1",
+          "prompt": "Select the two draft Pulse Fitness requirements that fail a quality check as written.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Members can book, cancel and rebook a class and receive a confirmation."
+            },
+            {
+              "id": "b",
+              "t": "A member can filter the schedule by class type."
+            },
+            {
+              "id": "c",
+              "t": "When a class is full, the system places the member on a waitlist."
+            },
+            {
+              "id": "d",
+              "t": "The system should handle full classes properly."
+            },
+            {
+              "id": "e",
+              "t": "Check-in takes 5 seconds or less for 95 percent of members at peak (illustrative target)."
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explain": "The first bundles several behaviors, so it is not singular and must be split. The fourth is ambiguous, since two readers could picture different handling. The others state one clear, checkable need. See Week 4 Lecture B, Requirement quality.",
+          "feedback": {
+            "b": "It states one need without dictating the design.",
+            "c": "It is singular, unambiguous and testable.",
+            "e": "It carries a measure a tester can check, with the number labeled illustrative."
+          }
+        },
+        {
+          "id": "w04-q07-v2",
+          "prompt": "A reviewer is checking another batch of draft Pulse Fitness requirements. Select the two that fail a quality check as written.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The booking screen must be easy to use."
+            },
+            {
+              "id": "b",
+              "t": "A member can always see whether a booking is Confirmed or Waitlisted."
+            },
+            {
+              "id": "c",
+              "t": "Show the waitlist place in a green badge in the top right corner."
+            },
+            {
+              "id": "d",
+              "t": "A first-time member completes a booking in under 2 minutes with no help (illustrative target)."
+            },
+            {
+              "id": "e",
+              "t": "A member can see her place in the waitlist."
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The first uses a quality word with no measure, so it is not testable. The third is a design choice in place of the need. The others state a need or give a measure a tester can use. See Week 4 Lecture B, Requirement quality.",
+          "feedback": {
+            "b": "It states one need a tester can check.",
+            "d": "It has a measure, labeled illustrative.",
+            "e": "It states the need without fixing how it looks."
+          }
+        },
+        {
+          "id": "w04-q07-v3",
+          "prompt": "In a third batch of drafts for the PBMS requirements table, select the two that fail a quality check as written.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system must work with no internet at all."
+            },
+            {
+              "id": "b",
+              "t": "A member can cancel a booking before the class starts."
+            },
+            {
+              "id": "c",
+              "t": "The app should play music during workouts."
+            },
+            {
+              "id": "d",
+              "t": "A studio manager can view booking counts for each class in her studio."
+            },
+            {
+              "id": "e",
+              "t": "The system is available for at least 99.5 percent of each studio's opening hours in a month (illustrative target)."
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The first is not feasible, since booking data must be shared across studios. The third is a wish with no trace to a real need and belongs on the future enhancements list if a stakeholder insists. The others are necessary, clear and checkable. See Week 4 Lecture B, Requirement quality.",
+          "feedback": {
+            "b": "It is a clear, necessary behavior.",
+            "d": "It is a clear, necessary behavior.",
+            "e": "It has a measure and traces to a real need, with the number labeled illustrative."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q08",
+      "type": "numeric",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#pulse-fitness-worked-example",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q08-v1",
+          "prompt": "An analyst tests a check-in target against the Saturday rush. As an illustrative assumption, 40 members arrive in the ten minutes before two classes start. If each check-in takes 5 seconds, about how many minutes of desk time does the whole arrival take?",
+          "answer": 3.33,
+          "tolerance": 0.1,
+          "unit": "minutes",
+          "explain": "40 members at 5 seconds each is 200 seconds, or about 3.3 minutes, well inside the ten-minute window. See Week 4 Lecture B, Pulse Fitness worked example."
+        },
+        {
+          "id": "w04-q08-v2",
+          "prompt": "Using the same method, suppose 36 members arrive in the ten minutes before two classes start (an illustrative assumption). If each check-in takes 15 seconds, how many minutes of desk time does the arrival take?",
+          "answer": 9,
+          "tolerance": 0.1,
+          "unit": "minutes",
+          "explain": "36 members at 15 seconds each is 540 seconds, which is 9 minutes. That nearly fills the ten-minute window, so a queue is likely. See Week 4 Lecture B, Pulse Fitness worked example."
+        },
+        {
+          "id": "w04-q08-v3",
+          "prompt": "Using the same method, suppose 48 members arrive in the ten minutes before two classes start (an illustrative assumption). If each check-in takes 10 seconds, how many minutes of desk time does the arrival take?",
+          "answer": 8,
+          "tolerance": 0.1,
+          "unit": "minutes",
+          "explain": "48 members at 10 seconds each is 480 seconds, which is 8 minutes. See Week 4 Lecture B, Pulse Fitness worked example."
+        }
+      ]
+    },
+    {
+      "id": "w04-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#comparing-the-techniques",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w04-q09-v1",
+          "prompt": "Before any interviews are scheduled, the PBMS analyst wants to learn what ClassSpot reports capture and where the front desk has added its own columns and notes, without using anyone's time. Which technique fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Interviews"
+            },
+            {
+              "id": "b",
+              "t": "Joint Application Development (JAD)"
+            },
+            {
+              "id": "c",
+              "t": "Questionnaires"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis"
+            },
+            {
+              "id": "e",
+              "t": "Observation"
+            }
+          ],
+          "answer": "d",
+          "explain": "Existing forms, reports and logs show the as-is system cheaply and without taking staff time, and they make later interviews smarter. See Week 4 Lecture B, Document analysis and Comparing the techniques.",
+          "feedback": {
+            "a": "Interviews take people's time and come after this preparation.",
+            "b": "A JAD session needs many busy people in one room.",
+            "c": "A questionnaire does not show what the current tools capture.",
+            "e": "Observation shows work being done, not what the records contain."
+          }
+        },
+        {
+          "id": "w04-q09-v2",
+          "prompt": "Pulse Fitness wants to learn how widespread waitlist frustration is among about 9,000 members at four studios. The members cannot be brought into a room, and the team accepts that it cannot ask follow-up questions. Which technique fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Interviews"
+            },
+            {
+              "id": "b",
+              "t": "Joint Application Development (JAD)"
+            },
+            {
+              "id": "c",
+              "t": "Questionnaires"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis"
+            },
+            {
+              "id": "e",
+              "t": "Observation"
+            }
+          ],
+          "answer": "c",
+          "explain": "A questionnaire reaches many people cheaply, though it cannot probe and suffers from self-selection. See Week 4 Lecture B, Questionnaires and Comparing the techniques.",
+          "feedback": {
+            "a": "Interviews reach few people.",
+            "b": "A JAD session cannot hold thousands of members.",
+            "d": "Documents show the as-is records, not how members feel.",
+            "e": "Observation reaches few people and shows current behavior, not opinions."
+          }
+        },
+        {
+          "id": "w04-q09-v3",
+          "prompt": "The analyst suspects that front-desk associates use workarounds, such as a sticky-note list, that nobody mentions in interviews. Which technique is the best way to see them?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Interviews"
+            },
+            {
+              "id": "b",
+              "t": "Joint Application Development (JAD)"
+            },
+            {
+              "id": "c",
+              "t": "Questionnaires"
+            },
+            {
+              "id": "d",
+              "t": "Document analysis"
+            },
+            {
+              "id": "e",
+              "t": "Observation"
+            }
+          ],
+          "answer": "e",
+          "explain": "Observation shows what people actually do rather than what they say they do, including habits they consider too obvious to mention. See Week 4 Lecture B, Observation.",
+          "feedback": {
+            "a": "Interviews depend on what people think to say, and the workaround may seem too ordinary to mention.",
+            "b": "A JAD session produces what people say and agree, not what they do at the desk.",
+            "c": "A questionnaire cannot probe and depends on what respondents report.",
+            "d": "Documents may show only the official record, not the sticky note."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 4,
+      "lecture": "4b",
+      "ref": "week-04-b#strengths-and-risks",
+      "objective": "CO-3",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w04-q10-v1",
+          "prompt": "A Pulse Fitness analyst interviews only the sponsor and three studio managers, then writes requirements for the front desk. Which risk is she running?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Hearing how work is supposed to happen, because only people with authority were asked"
+            },
+            {
+              "id": "b",
+              "t": "Self-selection: only the people most motivated to answer respond"
+            },
+            {
+              "id": "c",
+              "t": "The Hawthorne effect: people behave more carefully when they know they are watched"
+            },
+            {
+              "id": "d",
+              "t": "Reading old documents as if they showed how work happens today"
+            }
+          ],
+          "answer": "a",
+          "explain": "Interviewing only people with authority is loudest-voice bias: you hear the official workflow, not what associates fight with daily. See Week 4 Lecture B, Interviews (Strengths and risks).",
+          "feedback": {
+            "b": "That risk belongs to questionnaires, not to a small set of interviews.",
+            "c": "That risk belongs to observation.",
+            "d": "That risk belongs to document analysis."
+          }
+        },
+        {
+          "id": "w04-q10-v2",
+          "prompt": "A member questionnaire on waitlists goes to a sample of members. Only about one in ten replies, and most of the replies are angry. Which risk should the analyst keep in mind when reading the results?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Hearing how work is supposed to happen, because only people with authority were asked"
+            },
+            {
+              "id": "b",
+              "t": "Self-selection: only the people most motivated to answer respond"
+            },
+            {
+              "id": "c",
+              "t": "The Hawthorne effect: people behave more carefully when they know they are watched"
+            },
+            {
+              "id": "d",
+              "t": "Reading old documents as if they showed how work happens today"
+            }
+          ],
+          "answer": "b",
+          "explain": "People who answer are not a random slice, and the most annoyed tend to respond, so results are evidence from those who chose to reply, not a vote of all members. See Week 4 Lecture B, Questionnaires (The weakness to remember).",
+          "feedback": {
+            "a": "That risk belongs to interviews with only senior people.",
+            "c": "That risk belongs to observation.",
+            "d": "That risk belongs to document analysis."
+          }
+        },
+        {
+          "id": "w04-q10-v3",
+          "prompt": "An analyst watches the Uptown front desk on a Monday afternoon and sees associates following the written procedure exactly. On later Saturday visits they use a sticky-note backup list. Which risk does the first visit illustrate?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Hearing how work is supposed to happen, because only people with authority were asked"
+            },
+            {
+              "id": "b",
+              "t": "Self-selection: only the people most motivated to answer respond"
+            },
+            {
+              "id": "c",
+              "t": "The Hawthorne effect: people behave more carefully when they know they are watched"
+            },
+            {
+              "id": "d",
+              "t": "Reading old documents as if they showed how work happens today"
+            }
+          ],
+          "answer": "c",
+          "explain": "People often behave more carefully when they know they are watched. Observing longer and returning more than once lets normal habits show. See Week 4 Lecture B, Observation (Rules of good observation).",
+          "feedback": {
+            "a": "No one was interviewed, so authority bias is not the issue here.",
+            "b": "Nothing was sent out for people to reply to.",
+            "d": "The analyst watched work directly instead of reading documents."
+          }
+        }
+      ]
+    }
+  ]
+}

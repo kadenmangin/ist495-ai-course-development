@@ -1,0 +1,60 @@
+WEEK 11, LECTURE A, PART 5 OF 6
+Where Data Lives, and Six Questions for Choosing a Format
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Schedule_Question.png at the pause exercise; 3_Pause_Schedule_Answer.png at the answer; 4_Cloud_Distributed_Fog_Compared.png at cloud, distributed and fog; 5_Pulse_Cloud_and_Fog_Map.png at the storage map; 6_Offline_Conflict_Rule.png at the conflict; 7_Six_Questions_for_Choosing.png at the six questions; 8_Relational_Default_and_Chooser.png at the default and the chooser.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture A, Part 5 of 6. In Part 4 we toured the NoSQL family by data model. Key-value stores fetch by key. Document stores hold nested, JSON-like documents. Graph databases follow relationships. Time-series stores take timestamped streams, and in-memory stores buy speed, usually as a cache. Many of these keep copies on several machines, and accept eventual consistency, so the copies may briefly disagree. Now a pause exercise to use what we just covered.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Many members open the Pulse app each morning and read the same class schedule, and it changes only a few times a day. One, which storage format would you use to serve it? Two, what could go wrong with that choice? Three, where must the decision that a seat is free still be made? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. For one, a cache in memory in front of the relational database. The database stays the source of truth, and the cache holds a rebuildable copy that serves the heavy reading. I would add that at Pulse's scale, a well-indexed relational query might serve the screen without any cache, and starting there is a good answer too. Add a cache when you can measure the load. For two, the danger is staleness. If a class is cancelled and the cache still shows it, members tap a class that is gone. So each entry needs a short expiry, or must be removed when the schedule changes, and a restart empties the cache, so the database must be able to rebuild it. For three, the seat decision is made in the database inside a transaction, never from the cache. A cache answers the question what should I show, and the database answers the question may I book.
+
+## Cloud Databases
+
+The figure on screen compares cloud, distributed and fog data. Now the question of where the data lives. A cloud database is a database in any format run by an outside provider. In a managed service, the provider looks after hardware, backups, patching and failover, and you pay by usage. For Pulse the attractions are real. The staff list in the case packet has no database administrator, hosting is already a separate operating cost line, and a fifth studio adds load without adding a server room. The trade-offs are just as real. The cost keeps running and grows with use. You have less control over tuning and upgrades. There are rules about where data physically sits. And you depend on the network, which matters, because the case packet warns that studio Wi-Fi was never built to carry a business-critical system. A managed cloud database is a good home for the central records, and a poor one for anything the front desk must do when the link is down.
+
+## Distributed Databases
+
+A distributed database is a collection of logically related databases spread across a network and managed as one. Two techniques do the spreading. Replication keeps copies of the same data on several nodes, for availability and faster reads. Sharding splits the data by key, so each node holds a part, for scale. A distributed system can be homogeneous, with the same DBMS everywhere, or heterogeneous, with different products working together. Its nodes can be active-active, where several accept writes, or active-passive, where one takes writes and a standby takes over on failure. Each choice buys something and costs something. Active-active needs a rule for two conflicting writes. Sharding by studio would work, but about nine thousand members is far too small a load to justify it. For Pulse the sensible subset is replication for resilience, and sharding stays on the shelf until the numbers say otherwise.
+
+## Fog Computing
+
+The figure on screen shows one possible storage map for Pulse. Fog computing extends the cloud to the edge of the network. Computing and storage sit on nodes near where data is produced, between the devices and the cloud. A nearby node handles what it can, filters the rest, and forwards what the cloud needs. Its selling points are proximity, decentralization and scale, and sensor networks and the Internet of Things are its home ground. Here is the Pulse picture. A central cloud holds the relational database, the cache, the audit log and, if ever needed, a time-series store. Each studio has a small node with a local store and a check-in queue. When the link drops, the Harbor desk keeps checking members in against its local copy, because a check-in uses a booking that already exists. When the link returns, the queue is sent up. And when Northside opens, you add one more node. You do not redesign anything. That is exactly what the case packet asks for.
+
+## The Cost of the Design
+
+The figure on screen shows the offline conflict. That design is not free, and the cost has a name. Suppose at five minutes to ten a member cancels online, and at ten the desk, still offline, checks her in because its copy says she is booked. When the link returns, the cloud sees a cancellation and a check-in for the same booking. Which wins? No storage format can answer that. It is a business rule, so the analyst has to ask the studio managers and write the answer down. One option to propose for discussion is that a check-in at the door wins once the class has started. Walk-ins are harder still. The desk cannot see seats taken elsewhere, so the studio must decide what it may sell offline. And remember there is a lighter alternative for four studios. A check-in app that caches the day's bookings and queues the check-ins, without a full distributed database. Choose the lightest design that meets the requirement.
+
+## Recap
+
+Recap. A cloud database is run by a provider and billed by use. Distributed databases spread data by replication, which copies, and sharding, which splits. Fog nodes put storage near the studio so work continues offline, and the price is a conflict rule that the business has to define.
+
+## Six Questions
+
+The figure on screen shows the six questions. No format is best. Each is good at something and costs something else, so a decision needs questions, and these six work well. Ask them of each data item, not of the system as a whole. First, data shape. Are these related records with strict rules, self-contained nested records, links between things, or timestamped readings? Those lean toward relational, document, graph and time-series, in that order. Second, consistency. Must two actions never conflict, or is a brief disagreement acceptable? The first leans toward ACID transactions, and the second can allow eventual consistency. Third, query patterns. Ad hoc questions across tables, lookups by key, walks along relationships, time-range summaries, or read everything in order? Relational, key-value or in-memory, graph, time-series and sequential file. Fourth, scale. How much data, how fast it arrives, how many locations. Be honest about the numbers. A single relational server comfortably handles most business systems, and Pulse's volume is small.
+
+## Skills, Cost and Maturity
+
+Fifth, skills. Who can build it, run it, back it up and tune it? The best database on paper is the wrong one if nobody on staff can operate it, and the Pulse corporate team has an owner, two operations people and a bookkeeper. That pushes toward a product people already know, or one a vendor runs for you. Sixth, cost. Not only the licence, but hosting, operations, training and the cost of being wrong. Two more factors often decide it. What format is the data in today, and what do the systems it must connect to expect? Migrating from ClassSpot already costs money in the case packet. And maturity, meaning how long the technology has been proven and how easy it is to hire for. Newer is not automatically better, and claims that a technology is still maturing go out of date quickly, so check the current picture before you recommend.
+
+## Default to Relational
+
+The figure on screen shows the relational default and the rule of a named reason. Here is the working rule. For most business records, which are related, rule-bound and edited by several people at once, relational is the sound default. Every extra store adds something to back up, secure, monitor and learn, and adds a new consistency problem between stores. Using several stores, each for what it does best, has a name, polyglot persistence, and real systems end up there. The discipline is that every addition has a named reason. This cache, because the home screen is read constantly and changes rarely. This audit table, because disputes need the record. This local node, because the Harbor desk must work when the link drops. A reason such as it is fashionable is not a named reason. When you write your design in Assignment 5, show the reason next to each choice, and say what condition would make you change it.
+
+## The Persistence Chooser
+
+On the lecture page there is an interactive tool called the persistence chooser, and the figure on screen is a still picture of it. You can try it yourself after the video. It has four tabs. On the page, in the comparison table, tick the needs of a feature, for example multi-record transactions plus ad hoc joins, and watch the formats that are weak at either drop out. In scenario mode, you get nine Pulse Fitness decisions. Choose a format and the deciding factor, then read the feedback. Defensible alternatives earn credit with a caveat, because real choices have more than one reasonable answer. The SQL versus NoSQL tab shows one class session as tables and as a document, then asks four questions of both, and the shape that wins changes with the question. And the consistency tab lets you cut the Harbor link and book the last seat in strong mode and in eventual mode. Try each mode once. You will feel the trade, not just read it.
+
+## Recap
+
+Recap. Choose per data item with six questions: shape, consistency, queries, scale, skills and cost. Default to relational for related, rule-bound records. And add another store only for a named reason, because each one adds cost and a consistency problem.
+
+## Bridge to Part 6
+
+That is Part 5. We have six questions, a relational default, and a rule that every added store has a named reason. In Part 6, we apply all of it to a storage plan for Pulse, review the mistakes that cost the most, and close.

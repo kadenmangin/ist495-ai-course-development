@@ -1,0 +1,60 @@
+Pulse Fitness fact sheet, Lecture 05A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Fact Sheet for Lecture 5A (Requirements
+Follow-Through)
+Week 5, Lecture A (all six parts). Use these names, numbers and terms exactly. Facts come from the lecture transcript and overview; check against the
+Pulse case packet. Use-case IDs, priority scale and timings are illustrative. Same case as Lectures 3A to 4B.
+The case
+Company and people Pulse Fitness: multi-studio fitness company. Renee Okafor is owner and sponsor. Others: studio managers, instructors (a Harbor studio instructor
+makes the change request), front-desk staff, facilities coordinators.
+Project and constraints PBMS = Pulse Booking and Membership System. ClassSpot sunsets in 8 months. One-time budget ceiling $310,000. No disruption to active
+bookings. About 150 booking complaints a month; about 12 percent no-shows.
+Five roots (system
+request, Lecture 3A)
+Membership management, class booking with real waitlists, front-desk check-in, equipment tracking, cross-studio reporting.
+The requirements definition document
+Parts Purpose and scope; stakeholders and glossary; business requirements; functional requirements; non-functional requirements; constraints and
+assumptions; out of scope; open issues.
+Row attributes Identifier; type; priority (High/Moderate/Low, or Must/Should/Could/Won't); source; status (proposed, agreed, deferred, rejected).
+Baseline and change
+request
+Once agreed, the document is a baseline. A change request records what changes, who asked, why, and what it touches. Example: the Harbor
+instructor asks that regulars get first claim on freed spots, which touches FR-03.
+Traceability and the matrix
+The thread BR-1 to FR-12 to UC-06 (Check In at Front Desk) to Booking checkIn() to test TC-12. Forward: from need to test. Backward: from test or use case
+to the need.
+Four payoffs Coverage, impact analysis, scope control, testing and acceptance.
+Draft matrix 15 requirements (FR-01 to FR-13, NFR-01, NFR-02) against 14 use cases. Gaps: FR-05, FR-10, FR-11. Orphans: UC-05, UC-08, UC-13, UC-14.
+11 of 14 requirements covered. FR-09 marks four use cases (UC-03, 07, 11, 12). FR-12 wrongly linked to UC-01 and UC-06.
+Repairs UC-13 to FR-05; UC-08 to FR-10; UC-05 to FR-11. UC-14 Redeem Loyalty Points is gold plating (loyalty is out of scope), dropped and logged as
+FE-01. Remove the extra FR-12 mark. Split compound FR-09. NFR-02 has no use case: correct, cross-cutting, traced to architecture and data
+design.
+Three documents System request (planning, committee: study further?). Requirements definition (analysts, designers, testers, sponsor: what must be built?).
+System proposal (end of analysis, sponsor: continue, reshape or stop?).
+As-is, to-be and gap analysis
+As-is and to-be As-is: ClassSpot, FitBill, a paper equipment binder; associates retype member details into two tools. To-be: PBMS, connected to the existing
+payment gateway, not replacing it.
+Gap rows 1: no real waitlist, silent overfill, to FR-02, FR-03, FR-07. 2: retyping member details into two tools, to FR-09, FR-13. 3: paper equipment binder, to
+FR-06, FR-08. The 2-minute retyping figure is an illustrative assumption, not data.
+Strategies Business process automation (BPA): low emphasis on change, low risk and benefit. Improvement (BPI): moderate. Reengineering (BPR): radical,
+high risk and benefit. Techniques: problem and root cause analysis; duration analysis, activity-based costing, informal benchmarking; outcome
+analysis, technology analysis, activity elimination. Confirm grouping against DWT.
+Pulse choice and
+outcomes
+Sponsor outcomes: approve, approve with reduced scope, send back, stop or defer. For PBMS the decision falls about month 4, before the build,
+buy or outsource strategy.
+Assignment, worked example and activity
+Assignment 2 to 3 Assignment 2 is due at the start of the lecture. Assignment 3 (use-case model) is assigned this week.
+Six review steps One: find gaps. Two: find orphans. Three: judge each orphan. Four: read for compound and cross-cutting rows. Five: make chains explicit. Six:
+use the chain on a change request.
+Chains BR-1 to FR-12, NFR-01 to UC-06 to checkIn() and a timed check-in test. BR-2 to FR-02, FR-03 to UC-02 Join Waitlist, UC-04 Cancel a Booking
+to the Waitlisted-to-Confirmed transition and a spot-opened test. BR-4 to FR-06, FR-08 to UC-09, UC-10 to MaintenanceRecord class and a
+logging-time test.
+Harbor request Touches FR-03, then UC-02 and UC-04: two use cases need new rules, one transition changes, one test is rewritten. Open question: who is a
+regular, who maintains the list. Renee: accept, defer, or reject.
+Five mistakes Matrix built from memory at the end; linking on mere mentions; renumbering identifiers; treating orphans as harmless; blurring the three
+documents.
+In-class activity 3 or 4 students, 30 minutes: 8 functional and 2 non-functional requirements, 8 candidate use cases. Rubric: Accuracy 10, Pulse Fitness fit 8,
+Clarity 7.
+Links
+Course links Next: Lecture 5B (business modelling and UML). Text: Dennis, Wixom and Tegarden (DWT).

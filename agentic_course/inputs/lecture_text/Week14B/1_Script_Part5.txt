@@ -1,0 +1,52 @@
+WEEK 14, LECTURE B, PART 5 OF 6
+Keeping the Machine Honest, Test Cycles and the Release Decision
+
+[ON-SCREEN FIGURES (upload as sources): 2_Four_Rules_That_Keep_the_Machine_Honest.png at four rules; 3_Defect_Lifecycle_Widget.png at the widget; 4_Pause_Reopen_Policy_Question.png at the pause exercise; 5_Pause_Reopen_Policy_Answer.png at the answer; 6_Environment_and_Test_Cycles.png at environment and cycles; 7_Four_Numbers_That_Tell_the_Story.png at four numbers; 8_The_Release_Decision.png at the release decision.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 14, Lecture B, Part 5 of 6. In Part 4 we saw that severity measures the effect and priority measures the timing. We followed the defect lifecycle: triage accepts, rejects or links a duplicate, Fixed is not Closed, and a Critical defect is never deferred.
+
+## Four Rules for an Honest Machine
+
+The figure on screen shows four rules that keep the machine honest. Four rules keep the machine honest. Guards must not overlap, which we have seen. Roles belong to events. Triage owns accept, reject, duplicate and defer. The developer owns fixCommitted. A tester owns retestPasses and retestFails. A report is only trustworthy if the wrong person cannot fire an event. Illegal moves are rejected. A defect cannot jump from New to Fixed, because nobody has accepted it, and it cannot jump from Open to Closed, because nobody has retested it. Real trackers let administrators configure these rules, and the configured workflow should match this machine or a deliberately chosen variant. And Closed needs a policy. If the same defect shows up again in a later build, either reopen the old report, or keep Closed final and file a new report that links to the old one. Both are defensible. What is not defensible is having no policy, because then every returning defect becomes an argument, and the closed count that the sponsor reads means something different from week to week.
+
+## The Lifecycle Widget
+
+The defect lifecycle widget from the lecture page is on screen. Now try it yourself. Pick a defect, set the facts that the guards read, and fire events. Every event button shows whether its transition is enabled from the current state. Green means it will fire. Amber means guard false. A dashed red border means not handled. Press Next step on the guided run called a fix that bounces and watch defect fourteen go to Open, Fixed, back to Open on a failed retest, then Fixed again, and finally Closed. Switch to the Critical defect and try deferDecision, and the guard refuses. Uncheck the box that says a tester, not the developer, runs the retest, and see Closed refuse to happen. Then flip the policy switch to closed means closed, close a defect, and fire defectReturns. The discoveries list tracks which ideas you have found, and the log explains each rejection in a sentence.
+
+## Recap
+
+Recap. A defect report is a state machine. Triage accepts, rejects or links a duplicate. Fixed means a fix was claimed, and Closed means an independent retest passed. A failed retest bounces the report to Open. Critical defects are never deferred. Guards must not overlap, roles belong to events, and a returning defect needs a written policy.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Defect fourteen was Closed in build zero point nine point six. Two builds later, a tester sees the same capacity symptom again. Compare two policies. Policy A reopens the old report. Policy B keeps Closed final and files a new report linked to the old one. What does each policy do to your records, and which would you pick? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. Policy A keeps the whole history in one report, and you can see the bounce count. But reopening makes the closed count look unstable, and it can hide the fact that a regression happened, since the report just says reopened. Policy B keeps the closed count honest, and records the regression as its own event with its own build. That makes it easy to measure how often fixes fail to hold, which is a very useful number. The price is the effort of linking. Many teams choose B for regressions, and use A only when the original fix was reverted by mistake. Either is acceptable if it is written down. With the lifecycle in hand, we can put the whole thing in motion. A test cycle is where plans, cases and defect reports meet a real build, and it deserves its own conditions.
+
+## The Test Environment
+
+The figure on screen shows a controllable and safe test environment, and the cycles of testing. A test environment is a scaled-down copy of the production architecture, where defects can be provoked without hurting anyone. For the PBMS that means the tiers from Lecture 13B. A tablet browser, a studio network, an application server and a database. Two properties matter most. First, the environment must be controllable. The tester can set the clock, so the boundary cases around class start and class end do not need a real six o'clock. And the tester can cut the network on purpose, to exercise the offline queue. Second, the environment must be safe. The test data is synthetic. Invented members in every membership status. A class seeded with nineteen of twenty seats taken. The payment gateway in its test mode. Real member records are never copied in, and the PBMS never handles real card numbers, which matches the security target from the architecture lecture. And reset the data between runs, because one test's leftovers will fail the next test for no reason anyone can explain.
+
+## Test Cycles
+
+Testing happens in cycles, each against a numbered build. A cycle begins by checking the entry criteria and running the smoke test. Then the planned cases run, results go into the test log, and defects go into the tracker. Failures lead to fixes, fixes lead to a new build, and the next cycle repeats the work. Every new build also re-runs the regression suite, because fixing one defect can break something that worked. Here is an illustrative schedule inside months five to seven. Cycle one early in month six explores. Cycle two, about three weeks later, verifies the fixes and widens coverage. Cycle three, together with acceptance testing in month seven, confirms that the system is ready. A schedule with a single test cycle at the end of construction quietly assumes that nothing will fail. No experienced team believes that, and the sponsor should not be asked to. Acceptance testing in month seven deserves real front-desk associates and a studio manager. They are the ones who will notice a system that passes every case and still does not fit the Saturday morning rush.
+
+## Four Numbers
+
+The figure on screen shows the four numbers: progress, defects by severity, the trend, and removal efficiency. Four numbers tell most of the story. Execution progress says how many planned cases have been executed, passed, failed and blocked. Defects by severity and state says how many are open, fixed awaiting retest, deferred and closed, split by severity. That is how risky the build is right now. The open versus closed trend says whether the build is converging. If found defects keep outrunning closed ones, it is not. And defect removal efficiency says how good the whole effort was. It is the number of defects found before release, divided by the number found before release plus the number found after. If the team found forty-six before release and users found four more in the first month, the efficiency is forty-six over fifty, or ninety-two percent. Those numbers are illustrative. Notice that efficiency can only be computed after the fact, so it is a learning tool for the next project, not a gate for this one.
+
+## The Release Decision
+
+The figure on screen shows the release decision: go, go with named conditions, or no-go. Metrics are signals, not targets. A team rewarded for a high pass rate will write easy tests. A team rewarded for closing defects will close them too fast. Look at the numbers together, and ask what they hide. At the end of a cycle the test lead compares status with the exit criteria and writes a recommendation. Go. Go with named conditions. Or no-go. The decision belongs to the sponsor, and the analyst's job is to put the facts in front of her. Shipping with known, understood, deferred defects is normal. The dangerous release is the one where nobody knows what has not been found. The list of open and deferred defects, with severities and workarounds, is the residual risk the sponsor accepts, so it should be signed. And testing connects forward. A pilot at one studio, which lecture fifteen A covers as a conversion strategy, is a real-world check on top of your tests, and its defects enter the same lifecycle.
+
+## Recap
+
+Recap. The test environment is controllable and safe, with synthetic data. Testing runs in cycles with regression on every build. Four numbers describe progress, risk, convergence and efficiency, and none of them is a target. The test lead recommends, the sponsor decides, and the residual risk is signed.
+
+## Bridge to Part 6
+
+That is Part 5. A test environment is controllable and safe, testing runs in cycles with regression on every build, and the sponsor makes the release decision from the facts. In Part 6, we run one test cycle from risk to a recommendation, and close with the five common mistakes.

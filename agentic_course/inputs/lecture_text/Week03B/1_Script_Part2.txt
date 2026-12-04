@@ -1,0 +1,48 @@
+WEEK 3, LECTURE B, PART 2 OF 6
+Steps, Deliverables and the Planning Phase
+
+[ON-SCREEN FIGURES (upload as sources): 2_SDLC_Board.png at the steps, deliverables and whiteboard sections; 3_Exercise_Place_Activities.png at the exercise.]
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture B, Part 2 of 6. In Part 1 we saw that the SDLC is a process, that the analyst's goal is value to the organization and not a wonderful system, and that the four phases ask why and how, who and what, how it works, and how we build and deliver. Now we open those phases up: their steps, their deliverables, and how to tell them apart.
+
+## Steps, Techniques and Deliverables
+
+Each phase is made of steps. Each step uses techniques, such as interviewing people, drawing models or building a prototype, and each technique produces deliverables. A deliverable is a tangible output that other people can review, such as a plan, a model, a specification or working software. That hierarchy is more useful than it sounds. When you feel lost on a project, ask yourself which step you are in. If you cannot answer, you cannot say what you should be producing, and you cannot say who needs to look at it. Deliverables also give a sponsor something to hold. A sponsor cannot inspect progress as a feeling. A sponsor can read a plan, challenge a proposal and approve a specification. Each phase ends with a deliverable that is a natural moment to stop, show the work and ask whether everyone agrees.
+
+## The Four Main Deliverables
+
+Here are the four main deliverables. Planning produces the project plan, which says how the work will be organized. Analysis produces the system proposal, which summarizes what the business needs and lets the decision makers choose whether to continue. Design produces the system specification, which is the blueprint the builders work from. Implementation produces a working system, along with a support plan that says how the system will be kept alive after launch. Four phases, four named outputs. If someone tells you the project is in design, you can ask, may I see the system proposal that got you here? If someone says the system is ready to build, you can ask for the system specification. Those questions are how analysts keep projects honest, and they work in any organization, in any industry, with any technology.
+
+## A Vocabulary Warning: Need vs. Mechanism
+
+A word of warning about vocabulary, because the phases use words that sound alike. Students mix up the analysis deliverable and the design deliverable all the time. Here is a test. Read a sentence and ask whether it says what the business needs or how the system will provide it. A member can join the waitlist for a full class is a statement of need. It says nothing about databases or screens, and a studio manager can read it and agree. It belongs in analysis, in the requirements and the models that feed the system proposal. The booking record has a waitlist position field, and a program promotes the next member whenever a cancellation occurs, is a statement of mechanism. A studio manager would not check that sentence, an engineer would. It belongs in design, in the system specification. Same idea, different level, different reader. When you write a sentence in either phase, know which reader you are writing for.
+
+## The Whiteboard
+
+Let me start a whiteboard we will keep growing. It is for the Pulse Booking and Membership System, or PBMS, the project in our case. In the planning row I write project plan, with the month eight ClassSpot deadline as a fixed point and a one-time budget ceiling of three hundred ten thousand dollars. In the analysis row, system proposal, holding requirements and models for booking, waitlists, check-in and equipment tracking. In the design row, system specification, holding the architecture, screens, data layouts and program designs. In the implementation row, a working system and a support plan, installed one studio at a time with training. Keep this board in mind. Everything in the next several minutes fills in a row, and every example you meet in the course should be placeable on it.
+
+## Recap
+
+To recap. Planning asks why and how. Analysis asks who, what, where and when. Design asks how it works. Implementation builds, delivers and supports. Each produces a named deliverable you can ask to see.
+
+## Exercise: Place Each Activity
+
+Here is a short exercise. Four Pulse Fitness activities are on screen. For each one, name the phase and the step it belongs to. Use the whiteboard in your head. Take a moment to try it, and pause here if you like.
+
+## Checking Your Placements
+
+Let's check your placements. Activity one, interviewing the four studio managers, is analysis, in the requirements gathering step. You are finding out what the business needs, and that is analysis territory. Activity two, deciding whether to hire an outside firm, is design, in the design strategy step. It sounds like planning because it is about money and risk, but you cannot choose well until you know the requirements, so it comes after analysis. Activity three, planning how desk staff will learn the console, belongs to implementation, in the installation step, which carries training and change planning. Many people say design here, because training feels close to the screens. It is not. Interface design decides what the screens look like. Training prepares people to use what exists. Activity four, estimating whether benefits justify the cost, is planning, in project initiation, where feasibility lives. If you matched all four, you already understand the map. If you missed one, good. The next few minutes walk through every step.
+
+## Planning Step One: Project Initiation
+
+Planning has two steps. The first is project initiation. Someone identifies the business value a system could create. The team requests a feasibility analysis, which asks whether the idea is technically possible, financially worthwhile and organizationally realistic. Then decision makers approve the project or turn it down. Notice that nothing here says what the system will do in detail. Initiation asks should we, not what exactly. For Pulse Fitness the story is already in the case. The owner, Renee Okafor, is the sponsor. ClassSpot is ending its small-business tier in eight months. Members double-book, popular classes overfill, and the front desk fields an estimated one hundred fifty complaints a month. Three tools, ClassSpot, FitBill and a paper binder, do not talk to each other, and the planned Northside studio cannot launch on that patchwork. That is a business case. Lecture 3A takes initiation and feasibility much further, so here we only need to see where it sits on the map.
+
+## Planning Step Two: Project Management
+
+The second planning step is project management. Once the project is approved, the project manager creates the workplan, staffs the project and puts supporting tools and controls in place. The deliverable is the project plan. For Pulse Fitness, the shape of that plan is dictated by facts nobody can negotiate. Booking must be live at every studio by month eight. The one-time budget ceiling is three hundred ten thousand dollars. Members must not lose existing reservations on the way. The Northside studio opens in about ten months, so the design must grow to five locations without a redesign. A good project plan turns those constraints into milestones, owners and a list of risks. Treat the plan as a hypothesis, not a promise. It records the best current understanding of the work, and it will be revised as later phases teach the team more. That is not failure. It is exactly how this process is meant to work.
+
+## Bridge to Part 3
+
+That is the planning phase: initiation and project management, producing the project plan. In Part 3 we move to analysis, where the question is what the business needs and never how to build it, and then to design, where we finally decide how the system will work.

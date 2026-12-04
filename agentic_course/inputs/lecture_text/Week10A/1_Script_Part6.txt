@@ -1,0 +1,84 @@
+WEEK 10, LECTURE A, PART 6 OF 6
+Method Specifications, a Worked Example, and Closing
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Confirm_Question.png at the pause exercise; 3_Pause_Confirm_Answer.png at the answer; 4_Method_Spec_Four_Parts.png at the four parts; 5_Worked_Steps_One_to_Three.png at steps one to three; 6_Worked_Steps_Four_and_Five.png at steps four and five; 7_Worked_Step_Six_Spec.png at step six; 8_Mistakes_and_Next.png at mistakes and next.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 6 of 6. In Part 5 we separated a library, which your code calls, from a framework, which calls you, and a component, which plugs in through an API that acts as a contract. We applied six optimization checks, and we learned to hold back until a path is measured to be slow. And we wrote contracts in the Object Constraint Language, where the implies operator leaves gaps whenever its left side is false. Now we turn all of it into instructions for a programmer.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Look at the Booking state machine and find every arrow that leads into Confirmed. Then write the OCL for the confirm operation. One precondition, one postcondition. Take as long as you need.
+
+## The Answer, and the Method Specification
+
+The answer is on screen. The answer: context Booking, confirm. Pre: status equals Requested, or status equals Waitlisted. Post: status equals Confirmed. Those two clauses are the two arrows into Confirmed on the state machine, capacityChecked with seats available, and spotOpened. If your precondition had only Requested, you would have missed promotion from the waitlist. Now, a contract says what a method promises. The method specification says what a programmer must build. You write one for each method that is not obvious, and it has four parts. General information. Events. Message passing. And the algorithm. The nice thing is that every part can be taken from a model you already have. Nothing here is new analysis.
+
+## General Information and Events
+
+The figure on screen shows the four parts of a method specification. General information is the header: method name, class, visibility, parameters and return type, the use case or requirement it serves, and its contract. It comes from the class diagram, the use case and the contract you just wrote. Events record what triggers the method. A person's action, such as a tap or a form submission. A message from another object. Or the passage of time, such as the class ending. They come from the use case flow, the state machine events and the user interface design. For requestBooking, the event is the member tapping Book in the app. For the no show, the event is time: the class ends with no check in. An event also tells you where responsibility starts, because it says which layer, the screen, the service or a scheduler, will call the method.
+
+## Message Passing
+
+Message passing lists the messages the method receives and the messages it sends, with arguments and return values. Take it from the sequence diagram. Arrows into the method's lifeline are received. Arrows out of it are sent. In the Book a Class diagram from Lecture 7A, requestBooking is received from the member. It sends the membership check, create to make the Booking, check capacity to the session, then either confirm followed by add booking and a confirmation message, or waitlist, which returns a position, followed by a waitlist message. Count what is sent on one path and you have the direct fan out. And every arrow you list must also be an operation on the receiving class, which is the balancing check from Lecture 8A.
+
+## The Algorithm
+
+The algorithm specification describes the steps, decisions and loops. Write it as pseudocode, structured English or a decision table, and take it from the activity diagram. Actions become statements. Decision nodes become conditions. Loops become loops. For requestBooking: load the member and the session. If the membership is not active, report that and stop. Create the booking in the Requested state. If the session has space, confirm the booking, add it to the session and send the confirmation. Otherwise, waitlist it and send the waitlist message with its position. Return the booking. Notice the style. It describes behavior, not syntax. It says if the class has space, confirm. It does not say call booking dot confirm inside an if block. A programmer in any language can implement it.
+
+## Two Habits
+
+Two habits keep a method specification useful. First, keep it consistent with the other models. Every message in the specification should appear in the sequence diagram, every decision in the activity diagram, and every guard in the state machine. It takes minutes, and it is the balancing from Lecture 8A applied one more time at the finest level. Second, a caution about the form. The exact fields of the method specification form differ between editions of the textbook, so verify the layout against your own edition of Dennis, Wixom and Tegarden. Lecture 10B is a workshop where you write several of these, so today you only need the shape.
+
+## Recap
+
+Recap. A method specification has four parts: general information, events, message passing and the algorithm. Each comes from a model you already drew. Write the algorithm as behavior, not syntax, and check every message, decision and guard against the other diagrams.
+
+## Worked Example: Step One
+
+The figure on screen shows steps one to three. Let's put one pair of classes, Booking and ClassSession, through the whole lecture. Any numbers in this example that are not in the case packet are illustrations, not measurements. Step one, necessary and sufficient. Walk the Booking state machine against ClassSession. The guard before class end, and the event class ends, need an end time. ClassSession stores only a start time. So we add a duration in minutes. Waitlist position is already available from the creation time of each booking. Elite priority is reachable by going from the booking to the member to the membership. Nothing is removed in this pair. The audit has one addition and no deletions, and we can say why for each decision.
+
+## Step Two
+
+Step two, visibility and signatures. Booking status is private, so only Booking can change it. Confirm takes no parameters. Waitlist takes none and returns the queue position as an integer. Cancel takes the request time. Check in takes the time of the check in. In each case, time is passed in, not read from a clock. On ClassSession, capacity, start time and duration are private. The public operations are has space, which returns a boolean, add booking, which takes a booking, and seats taken, which returns an integer, counted from the bookings. Those three are used by the booking flow. Notice what we avoided: there is no set status and no public capacity setter. The class offers verbs from the use cases and keeps its data to itself.
+
+## Step Three
+
+Step three, contracts. The cancel contract is the one we wrote in OCL: waitlisted, or confirmed before the class starts, then Cancelled, and a seat given back if the booking was confirmed. For addBooking, the precondition is has space, and the postcondition is that seats taken grew by one. The class invariant says seats taken never exceed capacity. Now the specification adds a note that no diagram would have forced us to write. When two members tap Book for the last seat at the same moment, the capacity check and the add must happen as one indivisible step. Otherwise both checks pass, both bookings are added, and the invariant breaks. A contract found a concurrency requirement. Nobody had mentioned it in the use case, and the front desk would have discovered it on a busy Saturday.
+
+## Step Four
+
+The figure on screen shows steps four and five. Step four, patterns, including the ones we reject. The team applies Observer to Booking status changes, with a member notifier, a roster view and a fill rate counter as the observers. It puts a PaymentPort adapter around the payment gateway for renewal billing. It writes a BookingFacade over the booking steps. It uses a factory for Membership creation. Now the rejections, which are equally important. No builder for Booking, because creating one takes three required values and no options. No singleton for settings, because the settings object is created at startup and passed in. And Strategy is held back until a second notification channel is actually requested. Three patterns declined, each with a reason in one line. A design review should hear those reasons, because they show the patterns were chosen and not just collected.
+
+## Step Five
+
+Step five, optimization, with restraint. The team keeps seats taken derived, counted from the bookings each time, and does not cache it. A class has about twenty bookings, so counting is cheap. The team records a trigger instead. If the roster screens prove slow in testing, store the value, mark it as derived, and add the invariant that ties it to the count. No access path is added, no statement order is changed, and nothing is merged. The decision is documented with its condition, so that nobody needs to argue about it later, and nobody has to guess whether the redundancy is safe. Restraint here is not laziness. It is a recorded decision that can be reversed when evidence arrives.
+
+## Step Six
+
+The figure on screen shows the requestBooking specification. Step six, a method specification for requestBooking in BookingService. General information: public, takes a member identifier and a session identifier as strings, returns a Booking. It serves Book a Class, main flow and the waitlist alternate. The precondition is that the member and the session exist. The postcondition says that if the membership is active, one new booking exists for this member and session, with status Confirmed or Waitlisted. Otherwise no booking is created, and the caller is told the membership is inactive. Event: the member taps Book in the app. Messages received: requestBooking from the member app. Messages sent: is active to Membership, create a Booking, has space to ClassSession, then confirm, add booking and notify confirmed, or waitlist and notify waitlisted.
+
+## The Algorithm and the Check
+
+The algorithm. One, load the member and the session. Two, if the membership is not active, report it and stop. Three, create a Booking in the Requested state. Four, if the session has space, confirm the booking, add it to the session and send the confirmation. Five, otherwise waitlist it and send the waitlist message with its position. Six, return the booking. The notes add that direct fan out is six on the confirm path, that steps four and five must be indivisible, and that a status change publishes an event to the booking's observers. Now the consistency check. Each message in the table appears in the Lecture 7A sequence diagram, and each step appears in the activity diagram. That check takes minutes, and it is how a specification earns the trust of the programmer who reads it.
+
+## Common Mistakes: Visibility and Signatures
+
+The figure on screen shows the costly mistakes. Let's finish with the mistakes that cost the most. The first group is about visibility and signatures. Making every attribute private and then adding a public getter and setter for each is public visibility in disguise. A set status method undoes the protection you thought you had. Decide visibility on purpose, and prefer business operations such as confirm. Next, signature confusion. In Java and C plus plus, the return type and the parameter names are not what tells overloaded methods apart. The name and the ordered parameter types are. And overloading, same name with different parameter lists in one class, is not overriding, where a subclass redefines the same signature. Mixing those two up produces classes that compile and surprise you.
+
+## Common Mistakes: Constraints
+
+The second group is about constraints. People mix up the three kinds, for example writing status is Cancelled as a precondition of cancel, when it is something cancel promises. The fix is two questions. Who owes it, and when must it be true? A precondition is the caller's duty at the start. A postcondition is the supplier's promise at the end. An invariant is the class's rule at both ends. Another mistake is a method that quietly repairs its own violated precondition, so the caller never learns it broke the contract. If recovery is intended, widen the contract and say so. If it is not, refuse the call. And remember that an invariant that is only checked at the end of one method is not an invariant at all.
+
+## Common Mistakes: Patterns and Optimization
+
+The third group is about patterns and optimization. Applying a pattern by name instead of by problem. A Singleton for a stateless helper. A Strategy for one rule that never varies. A Facade where an Adapter is needed. Start from the problem sentence, and accept that no pattern is sometimes the right answer. Then optimizing early. Caches, shortcuts and merged classes add redundancy and coupling, so use them only on a path that is measured to be slow, and protect any redundant value with an invariant. Patterns and optimizations are tools with costs. A good design review asks what problem each one solves, and what it costs. If nobody can answer, take it out.
+
+## Summary
+
+The figure on screen shows the lecture in one minute. Here is the lecture in one minute. Class and method design adds the detail that makes a model buildable. The first pass checks that classes are necessary and sufficient. The second sets visibility. The third fixes signatures by name, parameter count, order and type. The fourth records constraints: preconditions owed by callers, postconditions owed by suppliers, invariants owed by the class, and a decision about what happens when one fails. Patterns reuse proven structures. Singleton, Builder and Factory for creation. Facade and Adapter for structure. Strategy and Observer for behavior. Each has a problem, a structure and a cost, and sometimes no pattern is right. Libraries, frameworks and components reuse code, and their APIs are contracts. Six optimization checks help, but only measured problems justify them. OCL makes contracts precise, and the method specification turns your diagrams into instructions.
+
+## Closing and Sign-Off
+
+Next time, Lecture 10B is a workshop. You will apply this lecture to Pulse Fitness: place patterns into the booking and membership design, and write method specifications from the models you have already built. Come with your class diagram from Assignment 4. Lab 4, the coupling and cohesion analyzer, is due this week, and the week overview shows the exact date. Assignment 5 is assigned in Week 11. Its part B asks you to apply two patterns to PBMS scenarios that are not the ones used in these lectures, so do not reuse the membership factory, the notification strategy, the booking observer, the payment adapter or the booking facade from here. Read the assignment page ahead of time, so that you notice good scenarios as we go. See you in Lecture 10B. Thank you for watching.

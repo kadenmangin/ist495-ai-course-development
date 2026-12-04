@@ -1,0 +1,74 @@
+Pulse Fitness fact sheet, Lecture 10A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 10AIST 420 Systems Analysis and Design. Class and method design: specifications, patterns, contracts. Use this sheet to check names, numbers and
+rules; the lecture script wins on conflicts. Late fee, counts of seats and similar numbers are illustrative unless the case packet gives them.
+Specification passes and constraints
+Levels System, packages, classes, attributes and methods. Lecture 8A worked at the package level; today the two lowest rungs. A library is a package
+someone else wrote.
+Pass 1 Necessary: does each element exist because a use case step, message or requirement needs it? Sufficient: does each step, message and event
+have a home? Five checks: attribute has a user; method has a caller; rule has its data (ClassSession stores only a start time, so add a duration or
+end time); fact in the right class (capacity in ClassSession); method receives only what it needs. End in a decision: add, remove, move, or keep
+with a reason.
+Pass 2 Plus public, minus private, number sign protected, tilde package. Java: protected also opens the same package. C++: protected is subclasses and
+friends. C#: internal. Python enforces nothing. Default: least visibility that works. Booking.status private; confirm, waitlist, cancel, checkIn public. A
+getter and setter for every private attribute is public in disguise; prefer business verbs over setStatus.
+Pass 3 Signature = name plus ordered, typed parameter list (not names, not return type, in Java and C++). Overloading = same name, different lists in
+one class; overriding = subclass redefines the same signature. Five positional parameters invite connascence of position. Pass time in
+(requestedAt) instead of reading a clock.
+Constraints Precondition: true at the call, the caller's duty. Postcondition: guaranteed at return if the precondition held, the supplier's promise. Invariant: true
+before every call and after every return, the class's rule. Failed pre: caller or bad input; post: supplier; invariant: class. Subclass: weaker
+precondition, equal or stronger postcondition; never demand more or promise less. Design by contract: Bertrand Meyer.
+cancel, addBooking cancel pre: Waitlisted, or Confirmed and class not started. Post: Cancelled; if it was Confirmed, one more free seat. ClassSession invariant:
+Confirmed plus CheckedIn bookings never exceed capacity. addBooking pre: session has space and booking not already in it; post: seats taken up
+by exactly one; caller at fault. Check for space and add must be one indivisible step.
+Violations Refuse the call (object unchanged); tell the person (screen checks at the boundary); recover by a documented rule (widen the contract: a full class
+gives Confirmed or Waitlisted). Never carry on silently. Full class: expected. Cancel after start: predictable user error. 21 confirmed seats of 20:
+defect, fail loudly and log.
+Design patterns (Gang of Four, 1994, 23 patterns; seven today)
+Singleton Exactly one object. Private constructor, private static instance, public static getInstance. Pulse: AppSettings. Cost: hidden global (common
+coupling), hard to fake in tests, thread races. Often create once and pass it in.
+Builder Many parts or options. Named steps then build(); fluent form returns the builder. Pulse: ClassSessionBuilder (studio, topic, start time required;
+default capacity 20; build refuses 0). Cost: extra class. Test: Builder assembles one object in steps.
+Factory Callers keep deciding which kind. Pulse: MembershipFactory.create(tier, member) attaches tier rules (an object cannot change class). Variants:
+Factory Method, Abstract Factory; simple factory is the common form. Cost: one more class; if-else chain can grow. Test: Factory makes one
+choice among kinds in one call.
+Facade, Adapter Facade: one front door onto many classes (BookingFacade: bookClass, cancelBooking, checkIn). Cost: god class. Adapter: wrong interface (billing
+charge(member, money) vs SDK createCharge(cents, token); PaymentPort and PaymentGatewayAdapter); only the adapter changes with a new
+provider; fakes for tests. Cost: another layer. Adapter = compatibility; Facade = convenience.
+Strategy, Observer Strategy: interchangeable versions behind an interface (NotificationStrategy: email, SMS, push); cost: more classes. Observer: subject keeps
+observers (attach, detach, onChange(BookingChanged)); MemberNotifier, RosterView, FillRateCounter; Booking depends on one interface, not
+three; cost: order not guaranteed, slow observer, forgotten detach, cascades. Strategy is called to do something; Observer is told something has
+been done.
+Choosing Start from the problem sentence: exactly one (Singleton); many optional parts (Builder); callers decide kind (Factory); repeated sequence
+(Facade); interface mismatch (Adapter); interchangeable ways (Strategy); many react (Observer). Sometimes no pattern: stateless helper, a rule
+with one version.
+Reuse, optimization, OCL
+Reuse Library: your code calls it (date-time library). Framework: it calls your code (inversion of control; web framework). Component: plug-in used through
+its API (gateway SDK, calendar widget). An API is a contract. Costs: dependency, learning, licenses, security updates, lock-in; put the vendor
+interface behind your own.
+Six checks Access paths (direct association; redundant link). Attributes (move next to main user). Fan-out (direct, plus indirect through called methods;
+delegate, facade, or event). Execution order (cheap tests first). Derived attributes (store /seatsTaken, needs an invariant). One-to-one (merge only
+a true one-to-one, not 0..1). requestBooking: direct fan-out six (isActive, create, checkCapacity, confirm, addBooking, notifyConfirmed); three
+observers add three indirect. Scale: about 180 check-ins per studio weekday, 250 weekend; extreme illustration 180 in one hour = one per 20
+seconds. Measure first.
+OCL Declarative, side-effect free, OMG standard. context, pre, post, inv; self, result, name@pre. Operators: = <> < <= > >=; and or not xor implies
+if-then-else-endif; + - * /; collection size isEmpty includes sum select forAll with an arrow. Not => but >=. cancel: pre status = Waitlisted or (status =
+Confirmed and session.startTime > requestedAt); post status = Cancelled; post status@pre = Confirmed implies seatsTaken() =
+seatsTaken@pre() - 1. ClassSession inv: bookings->select(Confirmed or CheckedIn)->size() <= capacity. Late fee (illustrative, no packet policy):
+pre balanceOwed >= 0; post balanceOwed <= 100.00 implies result = balanceOwed * 0.01; frame: balanceOwed = balanceOwed@pre. At 250 the
+clause says nothing. confirm: pre Requested or Waitlisted; post Confirmed.
+Method specification, worked example, next
+Four parts General information (class diagram, use case, contract); Events (use case flow, state machine, UI); Message passing (sequence diagram; every
+arrow an operation on the receiver); Algorithm (activity diagram; behavior, not syntax). Keep consistent with sequence, activity and state diagrams.
+Verify the form in your edition of Dennis, Wixom and Tegarden.
+Worked example 1 Add durationMinutes to ClassSession; nothing removed. 2 status private; confirm, waitlist (returns position), cancel(requestedAt), checkIn(at)
+public; capacity, start time, duration private; hasSpace, addBooking, seatsTaken public. 3 Contracts and the indivisible check-and-add. 4 Applied:
+Observer, PaymentPort adapter, BookingFacade, Membership factory. Rejected: builder for Booking, singleton for settings, strategy until a second
+channel. 5 Keep seatsTaken derived (about 20 bookings); trigger: store it if screens prove slow. 6 requestBooking(memberId, sessionId): Booking;
+algorithm: load; if inactive report and stop; create Requested; if space confirm, add, notify; else waitlist and notify with position; return. Direct
+fan-out six.
+Mistakes Getter and setter everywhere; return type as signature; overloading vs overriding; constraints mixed up or a silent repair; pattern by name;
+optimizing early.
+Next Lecture 10B: workshop (patterns in the booking and membership design; method specifications). Bring the Assignment 4 class diagram. Lab 4
+(coupling and cohesion analyzer) due this week. Assignment 5 assigned in Week 11; Part B applies two patterns to new PBMS scenarios: do not
+reuse the membership factory, notification strategy, booking observer, payment adapter or booking facade.

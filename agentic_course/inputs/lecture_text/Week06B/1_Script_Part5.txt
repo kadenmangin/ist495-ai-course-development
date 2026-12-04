@@ -1,0 +1,44 @@
+WEEK 6, LECTURE B, PART 5 OF 6
+Checking Your Work: Keys in the Class Diagram, and the Coverage Check
+
+[ON-SCREEN FIGURES (upload as sources): 2_Exercise_Booking_Attributes.png at the pause exercise; 3_Exercise_Answer.png at the answer; 4_Coverage_Check_Two_Directions.png at the two directions; 5_Forward_Walk_Check_In.png at the forward walk; 6_Elite_Waitlist_Walk.png at the Elite waitlist walk; 7_Coverage_Matrix.png at the backward check; 8_Cross_Model_Checks.png at the cross-model checks.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture B, Part 5 of 6. In Part 4 we met the rest of the defect checklist, which falls into three groups: numbers, symbols, and hidden or redundant things. We saw the class fixer, and we compared the two diagrams. A class diagram carries behavior and domain structure and has no keys. An entity-relationship diagram carries tables, keys and types and has no behavior. Classes map to tables, attributes to columns, and one-to-many associations to a foreign key on the many side. Let's test that.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A teammate's class diagram shows Booking with four attributes: booking identifier, session identifier, member identifier and status. It also has one association line to ClassSession and another to Member. What is redundant here, why does it matter, and where would those identifiers properly belong? Give yourself about a hundred seconds.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. Session identifier and member identifier are foreign keys. They are how a database implements the two association lines, and the association lines already say which session and which member a booking belongs to. So the attributes say the same thing twice. Why does it matter? Because two statements of one fact can disagree. Imagine a later edit changes the line to a different multiplicity but leaves the key attributes alone. Now the picture says one thing and the attributes say another, and a developer has to guess, which is exactly where we started this lecture. Remove them from the class diagram. They belong in the BOOKING table of the entity-relationship diagram, as foreign key columns, and they will be added when you design the data layer. The booking identifier is different. It is the business identifier for the booking itself, a fact about the Booking, so it can stay as an attribute.
+
+## The Coverage Check
+
+The figure on screen shows the two directions of the check. A class diagram can be perfectly consistent inside itself and still be wrong for the project. Every multiplicity can read correctly, every symbol can be justified, and the diagram can still fail to support what the system must do. That is why the last review step is a coverage check, comparing the diagram with the use case descriptions you wrote for Assignment 3. You check in two directions. Forward, you ask whether every step of every use case has somewhere to live in the diagram. Backward, you ask whether every class and attribute is needed by some use case. Both directions find problems, and they find different ones. A missing home means the model is incomplete. A class with no use case behind it means either the class is speculation, or a use case is missing. Either way, you have learned something about your analysis, and that is the point.
+
+## Forward: Does Every Step Have a Home?
+
+The figure on screen shows the forward walk. Let's do the forward walk on a real Pulse use case, Check In at Front Desk. Walk it one step at a time, and for each step name the class that holds the data, the class that performs the action, and the association that links them. The precondition says the member has a Confirmed booking for a class session happening today. So Booking needs a status that includes Confirmed, and it needs a path to its ClassSession, to find today's date. The diagram has both. Step two verifies the booking is Confirmed and the class has not yet started. That needs the start time on ClassSession, reached from Booking. Present. Step three marks the booking checked in, an operation on Booking, and the status attribute holds the result. Alternate flow two b says check-in is blocked if the membership is frozen or cancelled. That means check-in must reach a Membership's status starting from a Booking. The path is Booking to Member to Membership. It exists, so this step passes. The figure on screen shows the Elite waitlist walk. Now a harder case from the case packet. The Elite membership tier includes a priority waitlist. When a Confirmed booking is cancelled, the system must promote the next member in line, and Elite members move ahead. Does the diagram support that? Promoting someone needs two facts. First, an order among the Waitlisted bookings. Booking's created at timestamp can supply first come, first served within a tier. Second, the member's tier. Membership has a tier attribute, and it is reached from Booking through Member. Both are present. But the walk also raises a real question. A member can have zero or more Membership objects over time, because the model keeps history. So which one is the current one? The status attribute can answer, since only one should be active. That is a good outcome. The check did not find a defect. It found a rule that must be written down, and the analyst now knows exactly where to write it.
+
+## Recap on Forward Coverage
+
+Quick recap of the forward walk. For each step of a use case, name the class that holds the data, the class that performs the action, and the association that links them. When the check finds a rule that must be written down, such as which membership is the current one, that is a good outcome, because now you know where to write it.
+
+## Backward: Does Every Class Earn Its Place?
+
+The figure on screen shows the coverage matrix. Now go backward. For each class, name at least one use case that needs it. A class that no use case touches is an orphan. It is either speculation, or a sign that a use case is missing. A coverage matrix makes this concrete. Put the classes down the side and the use cases across the top, and in each cell write C if the use case creates objects of that class, R if it reads them and U if it updates them. Read down a column to see forward coverage. Read across a row to see backward coverage. An empty row is an orphan to investigate. A column with very few filled cells may be a use case too thin to matter, or a class you forgot. Look at the last column here, Schedule a Personal Training Session. Without a PersonalTrainingSession class, that column has nothing to create. It is the same discovery the CRC walkthrough made, found from the other side.
+
+## Across Models
+
+The figure on screen shows the two cross-model checks. One more check crosses models. In the Assignment 3 solution, the actor Personal Trainer generalizes from Instructor. In the Assignment 4 class model, Instructor and PersonalTrainer are siblings under StaffMember. Those two views disagree. A careful analyst notices that and asks the stakeholders which is true. If a trainer is not an instructor, then the sibling view is right and the actor hierarchy should change. That is exactly the kind of gap or inconsistency in your use case model that Assignment 4, Part C2, asks you to report, along with how you resolved it. A related question. The use cases name an Equipment Coordinator as an actor, yet no class in the model represents that person. Actors are not automatically classes, so this is not an error. It becomes one only if the system must record who did something, such as who logged a maintenance record. Raise the question, and write down the decision either way.
+
+## Recap
+
+Recap. A coverage check runs in two directions. Forward, every use case step needs a home in the diagram. Backward, every class needs a use case that justifies it. And across models, the use case model and the class model should agree, and a disagreement is something to report, not hide.
+
+## Bridge to Part 6
+
+That is Part 5. We now have every tool: cards, symbols, the defect checklist, the database line, and the coverage check. In Part 6, we use all of them on one worked example, the path Assignment 4 expects you to follow. Then we review the mistakes that cost the most marks, summarize the lecture, and look ahead to behavior.

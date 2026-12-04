@@ -1,0 +1,52 @@
+WEEK 1, LECTURE B, PART 4 OF 6
+Systems Thinking and Three Views of an Information System
+
+[ON-SCREEN FIGURES (upload as sources): 2_Characteristics_as_Prediction_Tools.png at the characteristics as tools for prediction; 3_Systems_Thinking_Six_Concepts.png at the six concepts of systems thinking; 4_Six_Questions_Applied_to_Pulse.png at the six questions applied to Pulse; 5_Component_Thinking_vs_Systems_Thinking.png at component thinking compared with systems thinking; 6_Information_System_Technological_and_Social_Views.png at the technological and social views of an information system; 7_The_Socio_Technical_View.png at the socio-technical view; 8_Elite_Waitlist_Through_Three_Views.png at the Elite waitlist through the three views.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 1, Lecture B, Part 4 of 6. In Part 3 we saw how information differs from matter and energy, tried the system builder, worked an equipment tracking diagram, and met emergence, hierarchy, feedback, nonlinearity, component autonomy and failure. In this part we turn those ideas into systems thinking and six questions, and then look at three views of an information system.
+
+## Recap
+
+The figure on screen shows the characteristics as tools for prediction. Recap. Behavior emerges from interaction. Systems nest in hierarchies. They change over time and use feedback, balancing or reinforcing. Outputs can respond nonlinearly, components have minds of their own, and systems fail from inside and from their environment. Use these as prompts to predict behavior.
+
+## Systems Thinking
+
+The figure on screen shows the six concepts of systems thinking. You have been doing systems thinking for the last twenty minutes, so let me name it. Systems thinking is a way of seeing and understanding the world, and the phenomena in it, as systems. Arnold and Wade, in a twenty fifteen paper, put forward a definition of systems thinking and built it around a small set of core concepts. As this course summarizes them, they are elements, interconnections, function or purpose, environment or context, inputs and outputs, and boundary. Read that list again and you will find every word came from this lecture. That is not a coincidence. These are the pieces you must be able to name before you can say you understand a system. If you are curious about the full framework, the paper is in the reading list, and I would encourage you to read it. For now, what matters is the stance. Look at the whole, and how the parts connect, before you reach into any single part.
+
+## Six Questions
+
+The figure on screen shows the six questions applied to Pulse. Turn those six concepts into six questions you can ask about any situation. One, what are the elements? At Pulse today, ClassSpot, FitBill, a paper binder, and the people who use them. Two, how are they connected, and what moves along each connection? Mostly, nothing automatic. A person moves member details between booking and billing. Three, what is the system for, and whose purpose is that? The owner wants members retained and a hard deadline met. Members want a seat. Four, what is the environment, and what is changing in it? ClassSpot is leaving small business, and a fifth studio is planned. Five, what are the inputs and outputs at the boundary? Requests, payments, schedules in, and confirmations and reports out. Six, where is the boundary, and who decided it? That last question is the one beginners skip. Writing down who decided, and why, often reveals an assumption nobody has said aloud.
+
+## Why the Habit Pays
+
+The figure on screen shows component thinking compared with systems thinking. Here is why this habit pays for itself. The front desk at Pulse fields an estimated one hundred fifty or more booking complaints every month. Component thinking asks, which screen is confusing? It sends a designer off to polish the booking screen. That might help a little. Systems thinking asks a different question. What interconnections are missing? ClassSpot has no real waitlist and no view across studios. It does not exchange data with FitBill, so one member gets typed into two tools. Double bookings and overfilled classes are not bugs in any one screen. They are emergent results of how the pieces are, and are not, connected. Polishing a screen cannot create a waitlist or a shared member record. So the two ways of looking lead to different projects and different budgets. Neither is lazy or foolish. Component thinking is useful once you know the whole. The mistake is starting there.
+
+## Where It Shows Up
+
+Where does this show up in the weeks ahead? Everywhere. At the start of a project, the boundary decides scope, and scope decides budget and risk. When you gather requirements, function and purpose tell you what the system must do, and inputs and outputs tell you what it must accept and produce. When you build models, in the weeks about use cases, classes and behavior, you are drawing elements and interconnections. When you plan installation, the environment tells you what will push back, including people who have to change how they work. Systems thinking is not a diagram, and it is not a method you apply once. It is a habit of asking where the whole is, how the parts connect, and what lies outside. If you remember one practice from today, make it the sixth question. Whenever you see a boundary, ask who drew it, and what they were trying to include or leave out.
+
+## Recap
+
+Recap. Systems thinking looks at the whole through six ideas, elements, interconnections, purpose, environment, inputs and outputs, and boundary. It finds causes in connections, not only in components, and it shapes scope, requirements, models and installation.
+
+## Information Systems and the Technological View
+
+The figure on screen shows the technological and social views of an information system. Now to the phrase in the course title that deserves a careful look, information system. First, an information system is not the same thing as information technology. Information technology is the hardware and software. An information system is the larger thing in which that technology does its work. Boell and Cecez-Kecmanovic, in a twenty fifteen conference paper, ask directly, what is an information system? The three views in this lecture follow that paper. The first is the technological view. It describes an information system in terms of computer hardware and software, manual procedures, models used to analyze, plan and control, and a database. The focus falls on technology that has been built into organizations. If you ask a developer to draw the system, this is the picture you will get. It is accurate as far as it goes, and it is the view most software courses live in.
+
+## The Social View
+
+The second is the social view. Here an information system is a social system that happens to have information technology embedded in it. The argument is that you cannot design a robust, effective information system with a significant amount of technology in an organization unless you treat it as a social system. Think about what that means at Pulse. About thirty-five instructors teach for the studios, mostly part time or on contract, and several built personal followings on ClassSpot. They worry that a new system will disrupt their regulars. None of that appears in a database schema, and all of it will decide whether the system succeeds. Front-desk associates are mostly part-time students with high turnover, so the habits, trust and training of that group are part of the system too. In the social view, the questions are about people, roles, norms and meaning.
+
+## The Socio-Technical View
+
+The figure on screen shows the socio-technical view. The third is the socio-technical view, and it is the one that ties the other two together. It says an information system emerges when the technical side and the social side interact, and that it should be theorized and studied with both perspectives at once. Notice the overlap. A waitlist rule lives in code, which is the technical circle. Instructors' habits and the front desk's workarounds live in the social circle. The thing you actually experience on a Tuesday morning lives in the middle, where the rule meets the habit. Notice how this connects to the idea of emergence from earlier. The behavior of the information system is not in either circle alone. It emerges from their interaction. That is why this course keeps coming back to the socio-technical view. In Week two we will see how technology and society shape each other, and in Week fifteen we will see how change management makes this view practical.
+
+## One Feature, Three Views
+
+The figure on screen shows the Elite waitlist through the three views. Let me run one feature through all three views. In the Pulse tiers, Elite members get priority on the waitlist. Technological view first. What data does a waitlist need? A position, a tier, a timestamp. In what order do we promote people, and what happens when two people qualify? Those are good questions, and they have crisp answers. Social view. Does a member in the Basic tier accept that someone paying more can be promoted ahead? Will instructors feel their regulars are treated fairly? These have no crisp answers, but they shape behavior. Now socio-technical. The moment the rule exists in code, it becomes a social fact. Members find out, compare notes, and bring their views to the front desk, which has to explain it. Whether it feels fair belongs to the combination, not to the code or to the people alone. An analyst who sees only the first view builds software that works and is not used. One who sees only the second writes policies the system cannot enforce.
+
+## Recap
+
+Recap. An information system is more than technology. The technological view looks at hardware, software, procedures and data. The social view looks at people and norms. The socio-technical view looks at what emerges when the two interact, and it needs both lenses together.

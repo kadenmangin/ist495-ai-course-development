@@ -1,0 +1,48 @@
+WEEK 7, LECTURE A, PART 4 OF 6
+Combined Fragments, Scope Rules, and What Every Message Claims
+
+[ON-SCREEN FIGURES (upload as sources): 2_Five_Operators.png at the five operators; 3_Alt_vs_Opt.png at alt and opt; 4_Book_a_Class_Sequence_Diagram.png at the finished sequence diagram; 5_Scope_Rules.png at the scope rules; 6_One_Arrow_One_Operation.png at messages and the class model; 7_Pause_Name_the_Fragment.png at the pause exercise; 8_Fragment_Answers.png at the answers.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture A, Part 4 of 6. In Part 3 we drew the finished activity diagram and traced its three endings. We learned when an activity diagram fits and when it does not, and we began the sequence diagram. Time runs down the page and only the order of the arrows counts. Lifelines are objects from the class diagram plus the actor. A solid filled arrow is a call, a dashed open arrow is a reply, and every message label is an operation on the receiver's class. Activation bars show which object is working. Now for branches.
+
+## Combined Fragments
+
+The figure on screen shows the five operators, each with a Pulse example. A sequence diagram that could only draw one straight line of messages would be too weak, because use cases have alternate flows. The language solves that with combined fragments. A combined fragment is a rectangle drawn over the lifelines it affects, with a small tag at the upper left naming its operator. A fragment with several alternatives is split into operands by dashed horizontal lines, and each operand has a guard in square brackets. At the survey level you need five operators. They are alt, opt, loop, par and ref. Notice how familiar they are. Alt is the decision node of the activity diagram, wearing a box. Par is the fork and join. Ref reaches across to another diagram, much as the rake did. The same ideas appear in both notations, which is part of why checking one against the other works.
+
+## Alt and Opt
+
+The figure on screen shows alt and opt side by side, with the question that separates them. Alt means alternatives. Exactly one operand runs, chosen by its guard, and else covers the rest. In Book a Class, the guard seats available sends the booking to confirm, and the guard class full sends it to the waitlist. The same rules as for decision guards apply. They should be exclusive and complete. Opt is the small cousin. It has a single operand that runs only if its guard is true, and otherwise the messages are skipped. Think of it as an alt with only one operand. At Pulse Fitness, send a receipt only if the member asked for one is an opt, with the guard receipt requested. When you are choosing between them, ask whether something happens in the other case. If the other case does something too, such as waitlisting, it is an alt. If the other case is simply nothing, it is an opt.
+
+## Loop, Par and Ref
+
+The five operators are on screen again, this time with loop, par and ref in use. Loop repeats its operand while its guard holds, and it can state a minimum and a maximum. Send a reminder for each Confirmed booking in tomorrow's classes, one after another, is a loop. Par runs its operands at the same time, with no ordering between them. In Book a Class, adding the booking to the roster and sending the confirmation can sit in a par, which is the sequence diagram's way of saying what the fork said in the activity diagram. Ref is a reference to another sequence diagram, drawn in its own place. The included use case, Verify Active Membership, can be drawn once and referred to from every diagram that needs it. Other operators exist, such as break, which exits the enclosing fragment, and some for forbidden or critical regions. In analysis you will rarely need them, so do not memorize them. Know the five, and look up the rest when you have a reason.
+
+## Walking the Finished Diagram
+
+The figure on screen shows the finished Book a Class sequence diagram. Now walk through the finished diagram from the top. The member sends request booking to the BookingService, a synchronous call, so the service's activation bar begins. The service checks the membership with a self message. Then the outer alt fragment begins, with the operand membership active on top and membership not active at the bottom. In the first operand, the service sends a create message, and the Booking lifeline starts there, lower than the others. That placement tells the reader that the booking did not exist until now. Then the service asks the ClassSession to check capacity and receives has space back. Everything so far is common to the main flow and to the waitlist alternate. The diagram divides only when the answer comes back, and that is where the next fragment begins. A second, nested alt now splits on that answer. If seats are available, the service sends confirm to the booking, add booking to the session, and notify confirmed to the member. If the class is full, it sends waitlist to the booking, receives a position, and sends notify waitlisted to the member. Then the bottom operand of the outer alt, the renewal path. It contains a single message, the prompt renewal to the member. It contains no create message at all. That absence is meaningful. It is the diagram's way of saying that no booking exists in that scenario, which is exactly the postcondition of alternate two a. A careful reader should be able to find every postcondition of the use case in the diagram, including the ones that say nothing happened. If a postcondition has no visible home in the diagram, something is missing.
+
+## How Much Should One Diagram Hold?
+
+The two scope rules are on screen. How much should one sequence diagram hold? Strictly, a sequence diagram shows an interaction, and the cleanest way to draw one is a single scenario, one path from start to end. A use case with three flows then has three short diagrams. Fragments let you fold the alternates into one, as our figure does. That is convenient for two or three alternates. It stops being convenient when fragments nest deeper than two levels, or the diagram no longer fits on a page. Then split the scenarios into separate diagrams, and use a ref for any part that several of them share. Two scope rules keep you honest. Draw one use case at a time, never the whole system, because a whole-system sequence diagram is unreadable and is not a real artifact. And in analysis, draw only the actors and the domain classes from your class diagram. Screens, controllers and database classes belong to design.
+
+## What the Messages Say About the Class Model
+
+The figure on screen shows one arrow, one operation, one class. Every message is a small claim about the class diagram. When the BookingService sends check capacity to the ClassSession, it claims that ClassSession has that operation. So walk down the arrows and check each claim against the model from Week 6. That check is the main way a sequence diagram improves a class model. It finds operations the model forgot to list, and classes it never created. And it finds the opposite problem too, an operation in the class model that no scenario ever calls, which makes you ask whether it is needed. In our diagram, check capacity, add booking, confirm and waitlist all land on classes that own them. But the self message on the BookingService is a question, and so are the notification messages. We will settle those in the worked example. For now, remember the habit. One arrow, one operation, one class.
+
+## Recap
+
+Quick recap. A combined fragment boxes the messages that are conditional or repeated. Alt chooses one operand, opt runs one or skips it, loop repeats, par runs at the same time, and ref points to another diagram. The absence of a message can mean something, like no booking being created. Keep one scenario per diagram, or at most two levels of nesting. And every message is a claim about the class model.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Three phrases from Pulse Fitness requirements. One, send the receipt only if the member asked for one. Two, if seats are available confirm the booking, otherwise waitlist it. Three, for every Confirmed booking in tomorrow's classes, send a reminder. Name the combined fragment for each one, and write its guard or guards. Give yourself ninety seconds.
+
+## The Answers
+
+The answers are on screen. Here is the check. Phrase one is an opt fragment, with the guard receipt requested. Nothing happens in the other case, so there is no second operand. Phrase two is an alt fragment with two operands, seats available and class full. Both cases do something, so both get an operand. Phrase three is a loop, with a guard such as each Confirmed booking in tomorrow's classes, because the same message repeats once per booking. If you chose alt for the first phrase, you were not wrong about the idea. An alt with an empty else does the same job. But opt says it more honestly, and it saves the reader a dashed line that means nothing. Now we have the full toolkit, two diagrams, and a use case that feeds both. The last piece is the one that decides whether any of it is worth drawing. Do the three artifacts agree?
+
+## Bridge to Part 5
+
+That is Part 4. You now have the full toolkit, two diagrams, and a use case that feeds both. In Part 5, we deal with the question that decides whether any of it is worth drawing: do the three artifacts agree? We will line them up side by side and learn six consistency checks.

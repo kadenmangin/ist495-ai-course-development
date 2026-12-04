@@ -1,0 +1,48 @@
+WEEK 12, LECTURE B, PART 2 OF 6
+Fidelity: Low, Mid and High, and Choosing the Lowest That Works
+
+[ON-SCREEN FIGURES (upload as sources): 2_Fidelity_Three_Versions.png at one screen, three versions; 3_Low_Fidelity.png at low fidelity; 4_Mid_Fidelity.png at mid fidelity; 5_High_Fidelity.png at high fidelity; 6_Cost_and_Defending.png at cost and people; 7_Lowest_Fidelity_Table.png at the lowest that answers; 8_Fidelity_Widget_and_Ladder.png at the widget and the ladder.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture B, Part 2 of 6. In Part 1 we saw that a wireframe is a blueprint for one screen, drawn plain on purpose. It serves three purposes: clarifying structure, generating design ideas, and improving a design in cheap steps. It inherits from your use cases, your navigation structure and your Booking states, and it is not the same thing as a mockup or a prototype.
+
+## What Fidelity Means
+
+The figure on screen shows the same Book a class screen at three fidelities. Fidelity means how close a wireframe is to the finished product. There are three common levels, low, mid and high, and the useful way to think about them is not as quality grades but as answers to questions. It is the same Pulse Fitness Book a class screen drawn three times. On the left, boxes with dashed outlines and generic words. In the middle, tidy grey boxes with real words, Cycling, six a.m., Join waitlist. On the right, colour, a filled header, a Confirmed pill and a filled Book button. Under each panel the figure lists what that version can tell you and what it costs to change. Notice the arrow along the bottom. As you move right, detail goes up, the cost of changing it goes up, and so does the risk that people start defending the details. Keep that arrow in mind, because it explains most of the advice in this lecture.
+
+## Low Fidelity: Boxes and Labels
+
+The figure on screen shows low fidelity. A low-fidelity wireframe is a sketch. It uses boxes, lines and generic labels like class name, time and seats, and action. It can be pencil on paper or a few rectangles on a whiteboard. It tells you which regions the screen has, in what order, and where a person goes next. In other words, it is about layout, navigation and information architecture, which is the way content and functions are grouped, ordered and labelled so people can find them. Its great strength is that it is almost free, and nobody thinks it is finished. When the front-desk lead looks at a dashed box labelled Roster, she feels free to say, put the walk-in button above it. Because no one spent an hour aligning that box, nobody minds moving it. Its weakness is that it hides content completely. A generic label cannot tell you whether Join waitlist will be misunderstood.
+
+## Mid Fidelity: Real Content, No Styling
+
+The figure on screen shows mid fidelity. A mid-fidelity wireframe is tidy and still unstyled. The boxes are aligned, the labels are real words, and the screen carries sample data. Cycling, six a.m., Riverside, Full, Join waitlist. This is the level where you iterate toward something close to final. Real content matters more than it sounds. Put a long class name like Advanced Interval Strength and Conditioning into a placeholder box and nothing happens, because a placeholder says class name and fits anywhere. Put it into a real mid-fidelity card and the name does not fit in its row. That is a layout problem you discovered in a minute instead of in testing. Mid fidelity answers whether the words say what will happen, whether your status words match the Booking states, and whether twelve roster rows still fit on the check-in screen. Its limit is visual. With no colour, type or spacing polish, it cannot tell you whether Waitlisted stands out from Confirmed in bright light.
+
+## High Fidelity: Looks Like the Product
+
+The figure on screen shows high fidelity. A high-fidelity wireframe looks like the real product. It has colour, type, icons, real images and often clickable links between screens. It answers visual-design questions: contrast, the size of tap targets, emphasis, and how the finished screen feels when somebody uses it. Picture a member standing outside the Riverside studio at six in the morning with the sun on her phone, trying to tell whether her cycling booking is Confirmed or Waitlisted. A grey sketch cannot answer that. A high-fidelity version can, because the answer depends on contrast and colour. High fidelity is also what you build when you want a usability session in which someone taps through a booking on a phone and you watch where they hesitate. So high fidelity is not a mistake. It is the right tool for a narrow set of questions, namely the ones where appearance and feel are the whole question.
+
+## Two Things That Go Wrong
+
+The figure on screen shows what happens to cost and to people as fidelity rises. Two things go wrong as fidelity rises, and both are about people. The first is plain cost. A low-fidelity change takes minutes. A mid-fidelity change takes up to an hour. A high-fidelity change takes hours, because you restyle, re-export and re-link. Those figures are illustrative, not measured, but the shape is real. The second problem is psychological. A screen that looks finished attracts comments about colour and icons instead of structure. People hesitate to criticise something that looks like somebody's finished work, and the people who built it are reluctant to throw it away. So if the structure is wrong, high fidelity makes the wrongness harder to say out loud. The chart is a warning label. The further right you go, the more the team defends instead of improving. That is why polish should be earned by questions that really need it.
+
+## Choose the Lowest Fidelity That Answers the Question
+
+The figure on screen shows five design questions, each with the lowest fidelity that can answer it. The rule that follows is simple. Choose the lowest fidelity that can still answer the question you are asking. Let us walk down the table. Should the member app have four top-level destinations or six? That is a navigation question, and labelled boxes answer it, so low. Will Join waitlist make a member think she already has a seat? That is about wording and status labels, which need real words, so mid. Does the roster survive twelve realistic names? Placeholder boxes never overflow, so mid again. Can a member see Waitlisted versus Confirmed in bright light? That is contrast and emphasis, so high. Where do members hesitate when they join a waitlist on a phone? You need something that responds to a tap, so high and clickable. Notice that the answer is never always the most detailed one. The expensive level is justified only when the question is a visual one.
+
+## The Fidelity Wireframes Widget
+
+The figure on screen shows the compare tab of the fidelity wireframes widget, and the ladder. On the lecture page there is an interactive fidelity wireframes widget, and the figure on screen is a still picture of it. Now try this yourself in the widget. On the Compare tab you can look at the same Book a class screen at each fidelity and in three states. Browsing, a full class that offers the waitlist, and a successful booking. Switch the fidelity and watch what appears and what disappears. In low, Cycling is just a labelled box. In mid, it gets its real name and its Join waitlist button. In high, it gets colour and a status pill. Then turn on the annotations, and the numbered markers tell you which part is the day picker, which is the class card, which is the primary action and which is the navigation. The second tab is the one that makes the rule stick. It gives you six design questions from the Pulse project, and you choose the lowest fidelity that can answer each. Try it before the next section.
+
+## Climbing the Ladder
+
+You rarely climb the whole ladder at once. A common pattern is to start low to settle the structure, move to mid to settle content, and build high fidelity only for the few questions that need it, usually after the structure and wording are agreed. Teams sometimes feel pressure to skip ahead because high fidelity looks impressive in a meeting. It does not save time. It moves the structure arguments into the most expensive version of the design, where they take longer and cost more. Skipping the lower levels is like laying carpet before the walls are in. The carpet looks great right up until someone decides the wall belongs two metres to the left. Climb the ladder one rung at a time, and stop climbing when the question you have can be answered at the rung you are on.
+
+## Recap
+
+Remember the ladder. Low fidelity answers structure questions, mid answers wording and realistic-content questions, and high answers appearance and feel. Cost to change and the urge to defend both rise as you climb. So choose the lowest fidelity that answers the question you actually have.
+
+## Bridge to Part 3
+
+That is Part 2. Choose the lowest fidelity that answers the question you actually have. In Part 3, we take a wireframe apart into its five parts, look at the states a screen must show, and connect screens into a flow.

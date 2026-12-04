@@ -1,0 +1,52 @@
+WEEK 10, LECTURE A, PART 1 OF 6
+Class and Method Design: Levels, Visibility and Signatures
+
+[ON-SCREEN FIGURES (upload as sources): 2_Two_Developers_One_Diagram.png at the opening; 3_Lecture_Goals.png at the goals; 4_Levels_of_Abstraction.png at the levels; 5_Necessary_and_Sufficient.png at pass one; 6_Visibility_Symbols.png at pass two; 7_Booking_Visibility_and_Getters.png at Booking visibility; 8_Signatures_and_Overloading.png at pass three.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 1 of 6. Today's topic is class and method design: specifications, patterns and contracts, using the Pulse Fitness case. The lecture comes in six parts. In Part 1, we set up the levels of abstraction and work through three specification passes: necessary and sufficient, visibility, and method signatures. In Part 2, we write constraints, meaning preconditions, postconditions and invariants, and decide what happens when one fails. In Part 3, we meet design patterns and the creational three: Singleton, Builder and Factory. In Part 4, we cover the structural and behavioral patterns, Facade, Adapter, Strategy and Observer, and how to choose among them. In Part 5, we look at reusing code, at six optimization checks, and at the Object Constraint Language. In Part 6, we write method specifications and work one example from start to finish. Let us begin.
+
+## A Gap in the Specification
+
+The figure on screen shows the two developers and the single operation they both read. Imagine two developers at Pulse Fitness, working from the same class diagram. The diagram says Booking has an operation called cancel. That is all it says. The member app developer assumes cancel works on any booking and simply marks it cancelled. The front desk developer assumes cancel refuses once the class has started. Ten minutes into a cycling class, a member taps cancel in the app. The app accepts it. The seat goes back to the waitlist, and a waiting member gets a message inviting them to a class that is already underway. Nobody wrote a bug, exactly. Each developer filled a gap in the specification with a reasonable guess. Today is about closing those gaps on paper, before the code exists. We will add specifications to classes and methods: visibility, signatures, and the rules every method promises to keep. We will borrow proven designs called patterns. And we will write contracts that say, precisely, who owes what. Let's start with how much detail a class really needs.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. First, review a class model for necessary and sufficient classes, attributes and methods, then finalize visibility and the signature of each method. Second, write preconditions, postconditions and invariants for an operation, in plain language and in basic Object Constraint Language, and choose how a violation is handled. Third, choose among Singleton, Builder, Factory, Facade, Adapter, Strategy and Observer from a problem description, and state the structure and one trade off of each. Fourth, tell a library from a framework and a component, and apply six optimization checks without optimizing too early. Fifth, write a method specification from a sequence diagram and an activity diagram. Lab 4, the coupling and cohesion analyzer, is due this week. Lecture 10B is a workshop where you apply all of this.
+
+## Levels of Abstraction
+
+The figure on screen shows the levels of abstraction. A system can be described at several levels, and each level answers a different question. The whole system divides into packages, and packages hold classes. A class describes the objects that exist at run time, and inside the class sit attributes, which hold data, and methods, which hold behavior. A library is simply a package that somebody else wrote. Lecture 8A worked at the package level. We asked which classes belong together and which layers may depend on which. Today we work on the two lowest rungs of that ladder. What exactly must each class, attribute and method look like, and what does each one promise? The Unified Modeling Language, or UML, already has notation for much of it, and you used some in the class diagrams of Week 6.
+
+## Pass One: Necessary and Sufficient
+
+The figure on screen shows the five checks for necessary and sufficient. The first specification pass is a review, and it asks two questions in opposite directions. Necessary: does every class, attribute and method exist because a use case step, a message or a requirement needs it? Sufficient: does every use case step, message and event have a home in the model? Do the first by picking a member and asking who uses it. A draft that adds a favorite instructor to Member is a fine example, if no use case ever reads it. Somebody will implement, test and store it for nothing. Do the second by walking a rule through the model and watching for the place where it runs out of data. With both questions, end in a decision: add, remove, move, or keep with a reason written down. A model should not be larger than the problem. It also must not be smaller. You used the same two directions in Lecture 6B and in Lecture 8A.
+
+## A Sufficiency Check on Pulse Fitness
+
+The right side of the figure shows the end-time check. Here is the sufficiency check on Pulse Fitness. The Booking state machine from Week 7 says a member may check in on class day, before the class ends. Both that rule and the no show rule need to know when the class ends. Now look at ClassSession from the Assignment 4 key. It stores a start time, a capacity and a topic. There is no end time. The rule has no data to stand on. So the design adds a duration, or an end time, to ClassSession. Notice what the check did not require. Waitlist order can come from the time a booking was created. Elite priority can be reached by walking from the booking to the member to the membership. Those facts already have homes. Two more questions belong here. Is each fact in the right class? And does each method receive only what it needs? A cancel that takes the member and the session as parameters is asking for what the booking already knows.
+
+## Pass Two: Visibility
+
+The figure on screen shows the four visibility symbols and how languages differ. The second pass is visibility. For every attribute and method, decide which other code may touch it. UML marks this with a symbol in front of the member. A plus means public, a minus means private, a number sign means protected, and a tilde means package. The meaning comes from the programming language. In Java, private means the class only, and protected means subclasses and also every class in the same package, and there is a package level by default. In C plus plus, protected means subclasses and declared friends. C sharp adds an internal level for the same assembly. Python enforces nothing, and relies on a leading underscore as a polite request. So when your design says protected, say what you mean. A good default is the least visibility that works. Attributes private. Operations public only when other classes are meant to rely on them.
+
+## Visibility Applied to Booking
+
+The figure on screen shows visibility applied to Booking. Apply that to Booking. The status attribute is private, so that nothing outside the class can skip the state machine. Confirm, waitlist, cancel and check in are public, because they are the legal ways to change status. A helper that recomputes seat counts inside ClassSession would be private. Staff contact information could be protected, so subclasses can use it. Now a trap. Some designers make every attribute private, then add a public getter and a public setter for each one, and feel tidy. That is public visibility in disguise. A setStatus method lets anybody put a booking into any state, which is exactly what private was supposed to prevent. Prefer operations that mean something in the business. Confirm says what happened. Set status says nothing. If you can describe an operation with a verb from a use case, it is probably the right one to expose.
+
+## Pass Three: Method Signatures
+
+The figure on screen shows method signatures and overloading. The third pass is the method signature. A signature is the name of the method plus its parameter list: how many parameters, in what order, and of what types. In Java and C plus plus, the compiler does not use parameter names or the return type to tell methods apart. UML still writes both, because a human reader needs them. Two methods in one class can share a name if their signatures differ. That is overloading. Cancel with a request time, and cancel with a request time and a reason, can live side by side. Overloading is not overriding. Overriding is a subclass redefining a method with the same signature. Overload when the versions do the same conceptual job. Python has no overloading by signature, so it uses a default value.
+
+## Signatures and Dependencies
+
+Signature design is also dependency design. Imagine a book method with five positional parameters, four of them strings. Swap two arguments and it still compiles. It simply books the wrong thing. That is connascence of position from Lecture 8A, and a design can weaken it. Use fewer parameters. Use distinct types, so a member identifier cannot be passed where a session identifier belongs. Or collect options in a builder, which we meet shortly. And notice that the cancel method we have been using takes the request time as a parameter, instead of reading the system clock. That small choice keeps a hidden input out of the method, and it makes the method easy to test, because a test can pass in any time it likes.
+
+## Recap
+
+Quick recap. Design works down a ladder from system to package to class to attribute and method, and today we work at the bottom. Pass one checks necessary and sufficient. Pass two sets visibility, using the least that works. Pass three fixes signatures: name, then parameter count, order and types. And parameters are a place where dependencies hide.
+
+## Bridge to Part 2
+
+That is Part 1. We now have the shape of each class and method. In Part 2, we write down the rules that every method promises to keep, and the parts of the system that owe them.

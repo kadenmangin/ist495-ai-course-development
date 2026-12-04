@@ -1,0 +1,48 @@
+WEEK 13, LECTURE B, PART 3 OF 6
+The Trace Matrix: What Each Decision Serves and Strains
+
+[ON-SCREEN FIGURES (upload as sources): 2_Trace_Matrix.png at the matrix; 3_Reading_the_Matrix.png at columns, then rows; 4_Four_Tensions.png at four tensions; 5_Three_Ways_to_Handle_a_Tension.png at three options; 6_Asking_the_Sponsor.png at three questions; 7_Mapper_Widget.png at the widget; 8_Dependencies_and_Priorities.png at dependencies and priorities.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture B, Part 3 of 6. In Part 2 we followed the chain from requirement to question to lever to decision, met seven levers, and saw one decision, the roster cache, serve two requirements while straining a third. We did the arithmetic of availability, and wrote decisions in a log with an owner. We also practiced on a pause exercise about moving from 99.5 to 99.9 percent.
+
+## The Trace Matrix
+
+The figure on screen shows the trace matrix. Now the picture that ties the first half of the lecture together. This is the trace matrix. The columns are the seven requirements, the rows are eight architecture decisions, and the cells tell you how they relate. A green cell means the decision serves the requirement, meaning it moves the system toward the target. An amber cell means the decision strains the requirement, meaning it makes some other target harder to hit. The word strain matters. No decision is free. Every choice that makes one thing better makes some other thing harder, and an architecture that shows only green cells is an architecture where the costs have not been found yet. A trace matrix with two kinds of mark forces you to look for costs, and it takes thirty seconds to read, which is far less than a page of prose describing the same facts.
+
+## Reading the Matrix
+
+The figure on screen shows how to read the matrix by columns, then by rows. Read it by columns first. Every requirement should have at least one green cell. A column with none is a requirement nobody designed for, and you should find it before the auditor does. Notice N one and N two rest only on D one, so that single cache is carrying two promises. If the sponsor ever drops N two, the cache is still justified by N one. That is useful to know before a budget meeting. Now read by rows. A row with only green cells deserves suspicion, because you may have missed its cost. The rows with amber cells are where the real design thinking happened. D one, the roster cache, has two green cells and one amber. D eight, the encryption and access control row, has two green cells and no amber, and that is believable because it is mostly a hygiene decision. Even then, ask what it costs in effort, not just in friction.
+
+## Tensions One and Two
+
+The figure on screen shows the four tensions in the matrix. Four tensions live in the PBMS matrix, and you should know them by heart. First, D one strains N five. The cache that makes check-in fast and outage-proof is also a copy of member data on a device that can be left in a taxi. Second, D five strains N seven. D five is the encrypted cache with auto-lock and remote wipe, and it protects a lost tablet very well. But auto-lock means an associate unlocks the screen many times a shift, and a new hire with fifteen minutes of training feels every one of those unlocks. This one is a good reminder that a security control is also a usability cost. The two tensions are neighbors: D five exists because of the first one, and creates the second one. Decisions come in chains, and so do their consequences.
+
+## Tensions Three and Four
+
+The other two tensions. D six strains N three. D six says a studio is a row of data, not a copy of the system, and that is exactly how Northside gets added without a redesign, which serves N six. But one shared deployment means one failure reaches all four studios at once. Engineers call that the blast radius, the size of the area a single failure affects. D seven strains N two. A browser console that looks like the booking page is easy to learn and needs nothing installed, which serves N seven and N six. But offline use leans on the browser's storage, and a browser is free to clear or limit it. So the same design choice that helps the new associate puts the outage promise at risk. None of these tensions is a reason to reject the decision. They are reasons to look straight at it.
+
+## Three Honest Options
+
+The figure on screen shows the three honest ways to handle a tension. When two requirements pull against each other you have exactly three honest options. One, add a compensating decision. D one strains N five, so D five encrypts the cache and allows a remote wipe. D six strains N three, so D two and D three remove the single points of failure inside the one deployment. This is the best option whenever it is affordable. Two, relax or re-aim a target. If remote wipe proves impractical, the sponsor may accept at most that day's roster, encrypted, with a four-hour lock as the new N five. That is a legitimate move only when the sponsor makes it knowingly. Three, accept and record. D five strains N seven and nothing removes it. So you shorten the unlock steps with a studio PIN, you teach it in the walkthrough, and you log the trade-off with an owner. An accepted tension that is written down is a managed risk. One that is not written down is a surprise.
+
+## Asking the Sponsor
+
+The figure on screen shows the three questions to put to the sponsor. How do you decide between those three options in practice? You ask the sponsor three questions, and you ask them in plain language. First, how likely is the bad thing? For a lost tablet, ask how often equipment goes missing at a front desk, and what the answer would be for a tablet that is always on a counter. Second, who is affected and how badly? A lost day's roster touches members who booked that day, and their names and class times are the exposure. Third, what would you accept? If Renee says she can live with an encrypted roster that unlocks for four hours but cannot live with an unencrypted one, you have just found the line between relaxing a target and breaking a promise. Write her answer in the log in her words. The goal is not to push the decision up the hierarchy. The goal is to put the choice in front of the person who owns the consequence.
+
+## The Mapper Widget
+
+Let me show you how to practice this in the page widget called the requirements-to-architecture mapper. The figure on screen is a still picture of it. Start with nothing ticked. All seven requirements read unmet. Tick D four, the gateway-hosted payment form, and N four turns green. Tick D one, the roster cache, and N one and N two turn green, but N five shows a strain and it reads unmet and strained. Add D five and the strain is handled. Now tick D seven and watch N two change to met with tension. The effort points on each decision are an illustrative assumption, not dollars, but they are useful. Drag the effort budget down and press best fit, and the widget searches every combination for the most requirements met within the budget. Try it, and notice which decisions survive a tight budget. Then press a requirement name to read the reasons behind each cell.
+
+## Dependencies and Priorities
+
+The figure on screen shows two more observations: dependencies between decisions, and priorities. Two more observations. First, decisions depend on each other. D five encrypts a cache that D one creates. Without D one, D five protects nothing here, and the mapper warns you. Always ask whether a decision is a free-standing choice or a compensation for another. Second, priorities decide which tension you resolve first. The case packet sets a one-time budget ceiling of three hundred ten thousand dollars, with hosting kept in a separate operating line, and a hard deadline of eight months. Effort is scarce. So you rank the requirements with the sponsor and spend on the ones that cannot be missed. Booking and check-in available on Saturday is probably one of them. A slightly longer unlock step may not be. Notice that ranking is a business judgment. Your role as analyst is to make the trade visible and to see that the person who owns the consequence is the person who accepts it.
+
+## Recap
+
+Recap. Every decision serves some requirements and strains others. Read the matrix by columns for gaps and by rows for hidden costs. Handle each tension by compensating, relaxing the target, or accepting and recording it. Decisions depend on each other, and priorities decide the order.
+
+## Bridge to Part 4
+
+That is Part 3. Every decision serves some requirements and strains others, and a tension is handled by compensating, relaxing the target, or accepting and recording it. In Part 4, we run the deployment diagram workshop.

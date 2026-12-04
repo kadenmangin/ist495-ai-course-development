@@ -1,0 +1,52 @@
+WEEK 8, LECTURE A, PART 2 OF 6
+Reshaping the Model: Factoring, Abstraction, Refinement and Partitions
+
+[ON-SCREEN FIGURES (upload as sources): 2_Factoring_Before_After.png at factoring; 3_Abstraction_and_Refinement.png at abstraction and refinement; 4_Two_Cautions.png at two cautions; 5_Collaboration_to_Partitions.png at from collaborations to partitions; 6_Four_Partitions_and_Crossings.png at the four partitions; 7_Pause_Two_New_Roles.png at the pause exercise; 8_Pause_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture A, Part 2 of 6. In Part 1 we saw that design evolves the analysis models, and that we verify them first. Fidelity checks that the models tell one story with one vocabulary. Balancing checks that structure and behavior match. Our audit of Book a Class found two gaps: Membership needed an isActive operation, and the confirmation needed a NotificationGateway design class. Now we reshape the models, starting with a move called factoring.
+
+## Factoring
+
+The figure on screen shows factoring, before and after. Now we reshape the models, and the first move has a name, factoring. Factoring means taking part of a model and giving it a unit of its own. The part you lift out can be a class or a method. The trigger is repetition. You are reviewing a set of classes and notice that they carry the same attributes and the same operations. That repetition is a message from the model: the shared part wants a name and a home. Or you notice that three operations contain the same four steps, and those steps want to be a method. You have already done this once at the requirements level. In Week 5, Verify Active Membership appeared inside both Book a Class and Schedule a Personal Training Session, so you pulled it out and connected it with an include. That was factoring. In design the same instinct produces a single isActive operation that both callers use. One definition, one place to fix, one thing to test.
+
+## Factoring in the Pulse Model
+
+Here is factoring in the Pulse Fitness class model. On the left, Instructor and PersonalTrainer each carry the same four facts: a staff identifier, a name, contact information and an employment type. Each then adds one fact of its own, certifications for instructors, an hourly rate for trainers, and one operation of its own. On the right, the four shared attributes have been factored into a StaffMember class, and the two original classes point to it with hollow triangle arrows and keep only what is theirs. Why is this better? Imagine the owner decides contact information needs a second phone number. On the left you must remember to change two classes, and if you fix one and forget the other, they drift apart, and a report that works for trainers fails for instructors. On the right there is one change in one place. That is the practical payoff of factoring: fewer places for the same fact to be wrong.
+
+## Abstraction and Refinement
+
+The figure on screen shows abstraction going up and refinement going down. Two ideas travel with factoring, and they are two directions of the same move. Abstraction goes up. You look at several specific things, notice they share a nature, and name the higher idea. The textbook example is an employee. Look at a secretary, an accountant, and a few other jobs, and you realize each is a kind of employee, so you abstract the general idea. Refinement goes down. You start with the general idea and ask what specific kinds exist. You hold the concept employee and refine it into secretary and accountant. Which direction you travel depends only on where you started. In the Pulse model, if you began with Instructor and PersonalTrainer and noticed the shared facts, you abstracted StaffMember. If you began with StaffMember and asked what kinds of staff the gym has, you refined it into the two. Same finished diagram, different route. Good analysts do both all the time, and it is one reason a class model improves with each pass.
+
+## Two Cautions
+
+The two cautions are on screen. Two cautions before you factor everything in sight. First, the triangle is a claim. It says every instructor really is a staff member, and could be used anywhere a staff member is expected. That is the is-a and substitutability test from Lecture 6B. Two classes sharing attribute names is not enough. A MaintenanceRecord and an Equipment item might both have a name and a date, but a record is not a kind of treadmill, and no triangle can honestly join them. Second, factoring has a price. Every piece you extract adds a name for people to learn and a hop for them to follow when they read the code. A design with dozens of tiny classes and layers of indirection can be as hard to maintain as one with giant tangled classes. So the guidance is modest. Factor when the repetition is real and the extracted piece has a clear name. If you cannot name it, you have probably not found it.
+
+## Collaborations and Partitions
+
+The figure on screen shows a collaboration, and where it leads. Now scale. A real system has dozens of classes, and no one holds them all in their head. Design divides them, and the dividing begins with a collaboration. A collaboration is the group of classes that work together to carry out one use case. You can read it straight off a sequence diagram: the lifelines are the participants. Book a Class has one: Member, BookingService, Membership, ClassSession and Booking. Cancel a Booking has another, which overlaps the first, because a Booking and a ClassSession take part in both. Now merge the collaborations of every use case, and the result is a tangle too big to understand or to hand to one team. That is when you split it into partitions. A partition is a group of classes that belong together. In object oriented design it plays the role a subsystem played in older methods, a part of a larger system that can be described, built and tested as a unit. The question partitioning answers is simple: which classes should stay together?
+
+## A Reasonable Partitioning
+
+The figure on screen shows the four partitions and the lines that cross between them. Back to the whiteboard. Here is one reasonable partitioning of the eleven Pulse Fitness classes. Scheduling and booking holds ClassSession, Booking and Studio, because they collaborate in Book a Class, Cancel a Booking and the waitlist. Membership holds Member and Membership, the classes that answer who may book and on what terms. Staff and training holds StaffMember, Instructor, PersonalTrainer and PersonalTrainingSession, which together cover who teaches and who coaches one to one. Equipment holds Equipment and MaintenanceRecord, the classes behind logging an issue and the equipment reports. Is this the only right answer? No. Studio could reasonably sit on its own, since both classes and equipment refer to it. And that tells you something. When one class is wanted by two partitions, either put it in the partition that uses it most or give it a partition of its own, and write down the choice. Partitioning is a design decision, and design decisions deserve a sentence of reasoning.
+
+## Counting the Crossing Lines
+
+How do you tell whether a boundary is good? Count the lines that cross it. The Pulse class model has nine associations. With the four partitions I just drew, five of them stay inside a partition: Member to Membership, ClassSession to Booking, Studio to ClassSession, Equipment to MaintenanceRecord, and PersonalTrainer to PersonalTrainingSession. Four cross a boundary: Member to Booking, Instructor to ClassSession, Studio to Equipment, and Member to PersonalTrainingSession. Those four crossing lines are not a flaw. Partitions have to talk, and each crossing line is an interface that deserves a name, a clear purpose and a short list of messages. They are where design effort goes next. The warning sign is different: a boundary crossed by many lines, or by many messages along a single line. That suggests the cut was in the wrong place, and two partitions are really one. Few, well named crossings is the target.
+
+## Recap
+
+Recap. Factoring lifts shared parts into one place. Abstraction builds up to a general idea, refinement splits down into kinds, and the triangle is only honest for a true is-a. A collaboration is the set of classes behind a use case, and partitions group them, with few well named lines crossing between groups.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Suppose Pulse Fitness wants to model two more kinds of staff, a FrontDeskAssociate and an EquipmentCoordinator, both with the same four staff facts, plus a shift pattern for one and an assigned studio for the other. These roles are hypothetical, just for this exercise. Where would you draw them, is that abstraction or refinement, and what one test would you run before drawing the triangle?
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. Both new roles hang beneath the existing StaffMember with hollow triangles, each keeping only its own attribute, a shift pattern or an assigned studio. Because the general idea already existed and you were adding specific kinds under it, that is refinement. And the test you run before each triangle is is-a and substitutability. Is every front desk associate a staff member, usable wherever a staff member is expected? If so, the triangle is justified. If you copied the four shared attributes into the new classes, you undid the factoring.
+
+## Bridge to Part 3
+
+That is Part 2. Analysis models describe the business, and they leave out where the data is stored, what the screens look like and what machines the software runs on. In Part 3, we add that environment with five layers, record them on a package diagram, and begin to judge a design with coupling.

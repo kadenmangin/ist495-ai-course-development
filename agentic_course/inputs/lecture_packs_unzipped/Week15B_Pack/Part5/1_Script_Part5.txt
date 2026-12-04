@@ -1,0 +1,48 @@
+WEEK 15, LECTURE B, PART 5 OF 6
+One Requirement Through the Lifecycle, the Final Review and a Worked Example
+
+[ON-SCREEN FIGURES (upload as sources): 2_One_Requirement_Twelve_Artifacts.png at one requirement through twelve artifacts; 3_Final_Review_Choose_the_Tool.png at the final review: hear the question, name the tool; 4_Distinctions_to_Keep_Straight.png at distinctions to keep straight; 5_More_Distinctions.png at more distinctions to keep straight; 6_Five_Habits_of_a_Good_Analyst.png at five habits of a good analyst; 7_Worked_Example_The_Premium_Priority_Request.png at the sponsor's request to extend the priority waitlist; 8_Promotion_Order_Current_Versus_Proposed.png at the promotion order under the current rule and the proposed rule.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture B, Part 5 of 6. In Part 4 we governed change, predicted the ripple of the Northside opening, and mapped the seven ideas and the whole course. In this part we follow one requirement through twelve artifacts, run the final review, and start a worked example.
+
+## One Requirement, Steps One to Six
+
+The figure on screen shows one requirement through twelve artifacts. The best way to see the course as one thing is to follow one requirement all the way through. Take F R zero three from assignment two. The system shall auto-promote the next waitlisted member when a spot opens. Step one, the problem. About one hundred fifty booking complaints a month, with a target of under forty. Step two, the requirement itself, with its source in the case packet and an entry in the traceability matrix. Step three, the use case. Join Waitlist extends Book a Class, at the extension point where the class is full. Step four, the class model. A class session holds bookings, and a booking has a status. Step five, the state machine. Waitlisted goes to Confirmed on spot opened, when the member is next in line. Step six, strategy. A scripted demonstration of the Elite priority waitlist, before any contract.
+
+## Steps Seven to Twelve
+
+Step seven, the method specification. Promote next has a precondition, a seat has opened, and a postcondition, exactly one waitlisted booking becomes confirmed. Step eight, data. Tier and join time are stored, and the order is computed when needed. Step nine, the screen. A class-full screen with a join-waitlist button and the member's position, audited against the six interface principles. Step ten, architecture. Promotion runs on the server, and notices go out through an outside provider, which the failure walkthrough has to cover. Step eleven, the test. Cancel a booking in a full class and check that the first member in line is confirmed. Step twelve, rollout and review. Phased by studio, with the no-show rate watched against the twelve percent baseline. Twelve artifacts, one requirement, and every one of them is something you have drawn or written this semester.
+
+## Three Observations
+
+Three observations make this table useful. First, the phrase next in line appears in at least six of these artifacts. If each author defines it separately, the definitions drift. That is exactly what the week eight review log found, when it showed that nothing in the models said how the waitlist order was set. A single definition, written once and traced, removes the drift. Here that definition is Elite priority first, then time of joining. Second, look at the idea column in the table on screen. It is never empty. No step is purely technical. Third, a change to the rule touches every shaded box, and the traceability matrix is what tells you which ones before you start rewriting. Traceability is not paperwork. It is the map you use when the rule changes.
+
+## The Final Review: Name the Tool
+
+The figure on screen shows the final review: hear the question, name the tool. Now the final review, organized the way the midterm review was, by decision and not by chapter. Learn to hear a question and name the tool. Is this worth doing. Feasibility lenses, the business case, payback and its key assumption. What do users need, and how well. The five gathering techniques, and functional versus nonfunctional requirements. What can each actor do. Use cases. What must the system know. A class diagram. What happens in what order, and how does an object's life run. Activity, sequence and state diagrams. Build, buy or outsource. A strategy matrix with hard-constraint screens first. Is the design tangled. Coupling, cohesion, connascence and instability. Where does it run, and what does failure cost. Nonfunctional targets and a deployment diagram. Does it work. Four levels of testing. The full table is in the lecture notes.
+
+## Distinctions to Keep Straight
+
+The figure on screen shows distinctions to keep straight. Some distinctions are worth saying aloud. Include is mandatory, reusable behavior of the base use case. Extend is optional or conditional behavior added at an extension point. Verify Active Membership is included in Book a Class. Join Waitlist extends it. Aggregation is a whole-part link where the part can outlive the whole, with a hollow diamond. Composition ties the part's life to one whole, with a filled diamond. A class diagram models what the business knows and does, and a database diagram models storage. A precondition must hold before a call, a postcondition is guaranteed after it, and an invariant is always true. A deferred event waits in a pool until a state can handle it. And instability is Ce divided by Ca plus Ce, while coupling should stay low and cohesion high.
+
+## More Distinctions
+
+The figure on screen shows more distinctions to keep straight. A few more. Architectures come as server-based, client-based and client-server. In client-based, clients do the presentation, application and data-access logic, and the file server only stores files. Client-server comes as two-tier, three-tier and n-tier, and three-tier or n-tier, often in the cloud, is the mainstream pattern today. MongoDB is a document store with J S O N-like documents. It is a NoSQL database, not an object-oriented database. Scrum is a lightweight framework with defined roles and self-managing teams, and it is one Agile framework, not a synonym for Agile. On the hype cycle, after the peak comes the Trough of Disillusionment. Conversion has a style, direct or parallel, a location, pilot, phased or simultaneous, and a scope, whole or modular, and the document is a conversion plan. And the Hawthorne effect is people changing their behavior because they are observed.
+
+## Five Habits
+
+The figure on screen shows five habits of a good analyst. Five habits sum up the course. Trace it. Know where each requirement came from and where it went. Check each artifact against its neighbors before you trust it. Put constraints before scores, so a hard limit cannot be bought off with points. Write the trade-off down with an owner, including the ones you accept. And plan to look after go-live, because the system will keep changing and so will its setting. To study, take the map and tell the story of one requirement from F R zero three to the review, without notes. Then tell it again for a second requirement, such as equipment issue logging in under two minutes. Wherever you stall is the week to reread.
+
+## Recap
+
+To recap. One requirement crosses twelve artifacts, and a term like next in line must mean the same thing in all of them. In review, hear the question and name the tool. And keep five habits: trace, check neighbors, constraints before scores, trade-offs with owners, and look after go-live.
+
+## A Worked Example
+
+The figure on screen shows the sponsor's request to extend the priority waitlist. Now one worked example that uses everything. At Pulse Fitness, a quarter after launch, the sponsor, Renee Okafor, asks to extend the priority waitlist from Elite members to Premium members, so Premium members also go ahead of Basic members. You are the analyst. Step one, make the rule concrete, with an illustration. A full class has six people waiting, in order of joining. Ana, Basic. Ben, Premium. Chen, Elite. Dee, Basic. Eli, Premium. Fay, Elite. These names and the queue are made up for the exercise. The tier names and the Elite priority come from the case packet. The current rule puts Elite first and then everyone else by time of joining. The proposed rule ranks Elite, then Premium, then Basic, with time of joining inside each tier.
+
+## Promotion Order
+
+The figure on screen shows the promotion order under the current rule and the proposed rule. Work out the promotion order. Under the current rule it is Chen, Fay, Ana, Ben, Dee, Eli. Under the proposed rule it is Chen, Fay, Ben, Eli, Ana, Dee. Suppose two or three seats typically open before a full class, as an illustrative figure. Under the current rule, Ana, who joined first of everyone, is promoted when three seats open. Under the proposed rule she is promoted only when five open. In this queue a Basic member would almost never get in. That is the winners and losers pattern from Lecture 2B, in six lines. Notice also that I did not need a stakeholder workshop to see it. A small worked queue, drawn before anything is built, makes the cost visible to the person who has to accept it.

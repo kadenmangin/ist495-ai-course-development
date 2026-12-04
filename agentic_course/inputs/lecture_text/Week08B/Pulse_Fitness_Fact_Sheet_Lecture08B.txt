@@ -1,0 +1,66 @@
+Pulse Fitness fact sheet, Lecture 08B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 8BIST 420 Systems Analysis and Design. Design strategy in depth, and a design-model review workshop. Use this sheet to check names, numbers and
+rules; the lecture script wins on conflicts. Every cost, month and score except the packet facts is illustrative.
+Strategy: options, trade-offs and cost
+Packet facts Eight-month deadline (ClassSpot small-business tier ends). One-time ceiling 310,000 dollars; hosting and subscriptions in a separate operating
+line. Core build-or-license line 140,000; other one-time lines 170,000 (kept fixed). Decision in month 4; construction and testing months 5 to 7;
+conversion months 7 to 8, studio by studio, no active booking disrupted. Northside in about 10 months: add a fifth studio without a redesign. Tools:
+FitBill, ClassSpot, paper equipment logs, plus the payment gateway (stays). No developers on staff. Owner: Renee Okafor.
+Options Custom: Pulse designs and builds, owns the code. Packaged (COTS): license and configure. Outsourced: a firm builds bespoke software under
+contract. Hybrid: mix by part (buy booking and membership, build equipment tracking and reporting). Configuration = product settings (cheap,
+supported); customization = new code (costly, may break on upgrade); workaround = separate tool beside it.
+Six trade-offs Control and fit; time to value (3 months of working time: months 4 to 7; bars: custom 5.5, packaged 2, outsourced 4.5); integration (the three-tool
+gap); risk (moved, not removed: construction, fit, vendor, delivery); skills (no developers); lock-in (vendor, firm or key people; contract needs data
+export, notice of changes, exit help).
+Cost (illustrative) Core / one-time total / running per year / five-year / booking-ready month. Custom 215 / 385 / 52 / 475 / 9.5. Packaged 75 / 245 / 48 / 315 / 6.0.
+Outsourced 190 / 360 / 50 / 440 / 8.5. Hybrid 120 / 290 / 58 / 410 / 6.4 (thousands of dollars). Five-year = core + 5 years of running. Package is
+cheaper partly because it does less. TCO counts running, change and exit costs. Hidden costs: build (maintenance, key people, commodity
+features, own testing); buy (per-studio fees, customization or workarounds, interface upkeep, price at renewal, exit); outsource (direction, change
+orders, handover, support after go-live).
+Pause 1 Hybrid total 120 + 170 = 290, headroom 20. A 20 percent core overrun adds 24, total 314: 4 over, does not fit. Headroom 20 on 120 is about 16
+percent. Feasible, not safe: say so, add a price cap or a smaller first release.
+Hybrid, RFP, evidence and the matrix
+Hybrid and seam Buy booking, membership, waitlist, check-in; build equipment tracking (about 35 major items per studio, condition status, maintenance history) and
+cross-studio reporting. Seam = interfaces and glue Pulse owns: studio and staff directory, booking export, equipment status. No directory or export
+means screen scraping: the hybrid collapses. Test interfaces before price; make them mandatory in the RFP.
+RFP and evidence RFI learns the market; RFQ prices a defined item. RFP eight parts: background, scope (from the packet), mandatory (pass or fail), desirable
+(numbered; supported, configurable, workaround, not supported), pricing format (a fifth studio), evaluation method, supplier information, timeline
+(ends inside month 4). Fit-gap analysis marks each requirement. Scripted demo: an Elite and a Premium member both waitlisted, a spot opens:
+who is promoted, and why. Contracts: fixed price (clear scope, padded bids) vs time and materials (no ceiling). Pay on acceptance tests from use
+cases; agree code and data ownership; require exit help.
+Matrix, screens Weights 7, 6, 6, 6, 4, 6, 4 = 39 (fit, time, five-year cost, integration, control, risk, skills); scores 1 to 5, higher better. Balanced: custom 2.74,
+packaged 3.46, outsourced 2.87, hybrid 3.33 (130 / 39). A weighted sum is compensatory: it must not average away a missed date. Screens first:
+deadline (about month 7), budget (310K), scope. Custom fails deadline and budget; packaged fails scope; outsourced fails deadline and budget;
+hybrid passes all.
+Sensitivity, limits Wish list: custom 3.92, hybrid 3.32, outsourced 3.30, packaged 2.86. Speed and cost first: packaged 3.92, hybrid 3.34, outsourced 2.50, custom
+1.84. One point on one criterion moves a total by weight / 39, about 0.10 to 0.18, more than the 0.13 package-hybrid gap. Hybrid tolerances: about
+25 percent slip (2.4 of 3 months), about 16 percent core overrun. Matrix cannot hold vendor viability, people, estimate quality, unlisted criteria. If
+every option fails a screen, go to the sponsor. Pause 2: recommend the hybrid; change only if the sponsor defers equipment tracking, or a
+package with equipment tracking passes every screen.
+Design-model review
+Pair checks Requirements to use cases (FR-03 promotion: in the list, in no flow = uncovered). Use cases to activity (flows are paths, actors are swimlanes) and
+to sequence (same steps, same order). Sequence to class: every participant a class, every message an operation (promoteNextWaitlisted not on
+ClassSession). Class to state: Booking status an enumeration of 7 states: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled,
+NoShow; guards need session start and end times. State to use cases: every state change has a transition and a trigger.
+Traceability, names Forward: requirement to use case, model elements, design elements, tests (no trail = uncovered). Backward: element to requirement (none = gold
+plating or an unwritten requirement). Nonfunctional too (check-in speed). One name per concept; glossary; classes singular nouns, operations
+verbs, states conditions.
+Layers, packages Five layers: foundation, problem domain, data management, HCI, physical architecture. Booking and Membership are problem domain; a layer
+leak = screen or storage work inside them. Packages: Booking (ClassSession, Booking, PersonalTrainingSession), Membership (Member,
+Membership), Staff (StaffMember and two subclasses), Equipment (Equipment, MaintenanceRecord). Dependencies form a tree. Cycle: Booking
+verifies membership, Membership checks bookings before a freeze; repair: membershipFrozen event, one-way dependency.
+Smells, meeting God class (split by reason to change); ripple (put the rule in one place); message chain (ask the nearest class); thin class (fold into its owner).
+Roles: author, reviewers, facilitator, scribe. Find, do not fix. Severity: blocking, major, minor. Each finding has an owner and due date; no log, no
+review.
+Worked example, mistakes, next
+Memo (month 4) Screens, then matrix (hybrid 3.33; package 3.46 screened out, said openly). Tolerances 25 and 16 percent. Recommend: buy the platform, build
+equipment tracking and reporting. Conditions: demo of the Elite waitlist; directory and booking export; data export and a fifth-studio price in the
+contract. If they fail: ask the sponsor about a booking-only first release.
+Log R1 to R6 R1 major: check-in window differs (class not started vs class day, before class end). R2 major: use case blocks frozen or cancelled membership,
+transition has no guard. R3 blocking: no waitlist ordering rule (Elite priority; FR-03). R4 minor: FR-10 report has no owner (design-layer service).
+R5 minor: status as free string (enumeration). R6 major: Booking and Membership cycle. 1 blocking, 3 major, 2 minor. R3 and R4 write the demo
+script.
+Mistakes Strategy: price alone; a constraint as a criterion; false precision; one strategy for everything, or a free hybrid; reviewing models alone. Review:
+fixing in the meeting; all findings equal; no log; memo as final (rerun the screens). Next: Lecture 9A midterm review (Weeks 1 to 8, midterm in
+Week 9). Lab 4 (coupling and cohesion analyzer) is assigned.

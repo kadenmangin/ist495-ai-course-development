@@ -1,0 +1,56 @@
+WEEK 12, LECTURE A, PART 5 OF 6
+Input Validation and Output Design
+
+[ON-SCREEN FIGURES (upload as sources): 2_Five_Validation_Checks.png at the five checks; 3_Validation_Table_Freeze_End_Date.png at a validation table; 4_Where_Checks_Run.png at browser and server; 5_Pause_Rejected_Values_Question.png at the pause exercise; 6_Pause_Rejected_Values_Answer.png at the answer; 7_Output_Design_Principles.png at output design; 8_Five_Forms_of_Output.png at forms of output.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture A, Part 5 of 6. In Part 4 we covered navigation design. Prevent mistakes, simplify recovery, and keep one grammar order, using language, menus and messages, where a good message says what happened and what to do next. We then began input design. It chooses online or batch, captures data at the source and minimizes keystrokes, and selection controls prevent bad values.
+
+## The Five Validation Checks
+
+The figure on screen shows the five validation checks in order. Even with good controls, some bad data will arrive, so the system checks what it accepts. Five checks, applied in this order, cover most cases. Completeness asks whether a required value is present. An email left blank fails it. Format asks whether the value is the right kind of thing in the right shape. Kai dot lee at example fails, because there is no at sign. Range asks whether the value falls inside the allowed limits. A membership start date last month fails, and so does a class capacity of four hundred. Consistency asks whether the value agrees with other fields in the same transaction. A freeze that ends before it starts fails. And database compatibility asks whether the value fits what is already stored. An email address that already has a Pulse account fails. Notice the pattern. The first three checks need only the field in front of you. The last two need something else, another field or stored data.
+
+## A Validation Table
+
+The figure on screen shows a validation table for the freeze end date. A validation design is a table, and every row has four parts: the rule, the check type, where it runs, and the message. Here is a row for the freeze end date. It is required, a completeness check, and the message is Choose the date the freeze should end. It must be a real date, a format check, and the message is Enter the date as year, month, day, for example, May first, twenty twenty-six. And it must come after the freeze starts, a consistency check, which needs another field, so it runs on the server, with a message that says the freeze starts on the date shown, so the end date must be later. Good messages share three traits. They say what is wrong, they say how to fix it, and they keep what the user typed, so only the broken part needs repair. A message that clears the whole form makes the correction cost more than the original entry, and people give up. Compare that with Invalid input, which has none of the three.
+
+## Where the Checks Run
+
+The figure on screen shows which checks run in the browser and which run on the server. Where do the checks run? The first three, which need only the field, can run in the browser, which gives the member instant feedback while typing. That is a courtesy, and a good one. But the browser is not a safe place to rely on. A request can reach the server without ever touching your form, from a script or a modified page, and then none of the browser checks have run. So the server must repeat every check, all five. Browser checks are for the user's convenience. The server checks are the ones the system trusts. Consistency and database checks cannot run in the browser anyway, since they need other fields or stored data, such as the list of registered emails. In the widget's Validation tab you can type a value into a Pulse field and see which of the five checks pass, fail or do not apply, with a strong message and a weak one side by side. The dates and limits there are made up for the exercise.
+
+## Recap
+
+Recap. Input design chooses online or batch, captures data at the source and minimizes keystrokes. Selection controls prevent bad values. Five checks guard the rest, completeness, format, range, consistency and database, and the server always repeats them.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Four values were rejected at Pulse. One, a class capacity of four hundred, when the limit is forty. Two, a freeze ending before it starts. Three, an email that already has an account. Four, the date March ninth typed where year, month, day is expected. Name the check that failed in each, and say whether the browser alone could catch it. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the walkthrough. A capacity of four hundred is a range failure. The value is a perfectly good number, just outside the limits, and the field alone is enough to catch it. A freeze that ends before it starts is a consistency failure. Each date is fine by itself. The problem is that they contradict each other, so the check needs both fields. An email that already has an account is a database compatibility failure, and only the server holds the account list, so the browser alone cannot catch it. And March ninth typed into a field that wants year, month, day is a format failure. Two quick lessons. First, a value can pass the earlier checks and still fail a later one, which is why the order matters and why you run all five. Second, if you reached for the check by looking at the number, ask the better question. What does the check need to know? The answer tells you where it can run.
+
+## Output Design: How It Will Be Used
+
+The figure on screen shows the three principles of output design, with a Pulse report for each. Last of the three mechanisms is output design. Output is whatever the system produces, on a screen, on paper, as a message or in another format. Three principles apply. The first is to understand how the report will be used. Ask who reads it, what decision it supports, how often, and whether they will read it carefully or glance at it. The same Pulse data feeds two quite different outputs. A studio manager checking the morning wants a short list of today's classes that tells them in half a minute what needs attention. Corporate wants a weekly comparison of fill rates and no-show rates across all four studios, to see where to act. Give the manager the corporate table and they will not read it. Give corporate the manager's list and they cannot compare anything. Before you design a report, find the person who will read it, and ask what they will do next.
+
+## Manage Information Load
+
+Second principle, manage information load. More is not better. Give the reader what the decision needs, in a sensible order, with the most important figure first and the detail available on request. Group related things, use clear headings, and show totals so nobody has to add numbers up in their head. The case packet says Pulse runs about one hundred sixty classes a week across the four studios. Corporate does not need to read all of them to find the handful that are in trouble. An exception report lists only the items outside a normal range, for example classes under some chosen fill threshold, or equipment out of service longer than a chosen number of days. The thresholds are choices for the business to make, and the report should show them. An exception report manages load by design, which is why it earns its place next to the detailed and summary reports in every analyst's toolbox.
+
+## Minimize Bias
+
+Third principle, minimize bias. Design choices can mislead without anyone telling a lie. Take a chart of the Pulse no-show rate. The case packet says it is about twelve percent now, with a target of six to eight percent once a real waitlist and reminders exist. If the vertical axis starts at eleven percent, a small improvement looks like a collapse and the audience feels more progress than there is. If the axis starts at zero and the target band is shaded, the same data tells an honest story: better, and not yet there. Reports can mislead by omission too. Showing only the best studio's numbers hides the rest, and a summary without the count behind it hides how small the sample is. Show the scale honestly, show the context needed to read a number, and let the reader judge. An analyst who designs outputs is shaping decisions, which is a responsibility, not a styling choice.
+
+## Five Forms of Output
+
+The figure on screen shows the five forms of output. Output comes in five common forms. A detailed report lists individual records, such as today's roster for one class with every booking and its status. A summary report gives totals and groupings without every record, like weekly fill rate and no-show rate by studio. An exception report shows only items outside a normal range. A turnaround document is an output that comes back later as an input. The nice Pulse example is the equipment inspection sheet. It is printed, the coordinator walks the floor and marks what is broken, and then the sheet is entered or scanned back in. It replaces the paper binder with something the system can read. And a graph shows trends or comparisons visually. Choose the graph for the question: a line for change over time, bars for comparison across studios, and always label the axes and units. Whichever form you pick, go back to the first principle. Who reads this, and what will they do next?
+
+## Recap
+
+Recap. Output design starts from how the report will be used, manages information load and minimizes bias. The common forms are detailed, summary, exception, turnaround and graph, chosen for the question the reader needs answered.
+
+## Bridge to Part 6
+
+That is Part 5. All three mechanisms are now covered. In Part 6, we go back to Mia at the Riverside desk and redesign her check-in console from use case six, then close with the mistakes that cost the most marks.

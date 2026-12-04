@@ -1,0 +1,56 @@
+Pulse Fitness fact sheet, Lecture 06B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 6BIST 420 Systems Analysis and Design. Class diagram practice: CRC cards, aggregation, generalization and common mistakes.
+The case
+Pulse Fitness Regional chain of fitness studios. The system is the Pulse Fitness Booking and Membership System (PBMS). Members hold a membership and
+book class sessions or one-to-one personal training sessions.
+CRC cards and the walkthrough
+CRC card Class, Responsibility, Collaborator. Proposed by Beck and Cunningham (1989) as a role-play technique. Three parts: class name, responsibilities
+(become attributes and operations), collaborators (become associations).
+Walkthrough Make cards, walk a use case step by step, discover a class when a step has no card that fits, then draw the diagram from the cards. Silence or a
+stuck step signals a missing class.
+Pulse example Seed cards Member, Membership, PersonalTrainer, ClassSession, Booking. The booking-a-trainer step fails on all of them, so
+PersonalTrainingSession is born (scheduled time; trainer and member; confirm or cancel itself).
+Aggregation, composition and generalization
+Diamond rule The diamond goes at the whole's end. Hollow if the part can live on or move; filled if it belongs to one whole and goes with it. Choose by a lifetime
+test and state the reason.
+Pulse example Studio to Equipment, hollow diamond at Studio. Assumption (stated in the lecture): Pulse can move or sell equipment. Equipment to
+MaintenanceRecord: plain association, with filled diamond as a defensible stronger reading.
+Generalization Triangle at the superclass. Needs a true is-a in both directions plus substitutability. Wrong for has-a or mere similarity. Pulse: Instructor and
+PersonalTrainer specialize StaffMember.
+The seven defects (run as a checklist before you submit)
+1 Duplicate lines Two contradictory lines between the same pair. Keep one, or two with different role names. Assignment 4 deducts a flat 5 points for a contradictory
+pair.
+2 Backwards numbers Each number goes beside the class it counts. Read each end aloud.
+3 Triangle for has-a Replace with association, aggregation or composition.
+4 Diamond at wrong end Move it to the whole.
+5 Attribute that is a class Promote it to a class and draw an association (for example instructor as a String).
+6 Missing link class A fact about a link (nextPtTime on Member) needs a class or association class: PersonalTrainingSession.
+7 Derived attribute A stored value computable from other data (bookedCount): delete it or mark it with a leading slash.
+Class diagram versus database diagram
+Differences Class diagram: operations and generalization, no keys, domain types (String, DateTime). Database diagram: primary and foreign keys, column
+types (VARCHAR, TIMESTAMP), join tables for many-to-many. Never put sessionId inside Booking in the class diagram: the line already says it.
+Mapping Class becomes table, attribute becomes column, one-to-many becomes a foreign key on the many side, association class becomes a table.
+Operations drop out; generalization needs a strategy.
+Coverage check, canonical model and worked example
+Coverage Forward: every use case step has a class, attribute or operation. Backward: every class is used by some step (coverage matrix, C/R/U per class
+and use case). Cross-model: actors against classes, and hierarchies against each other.
+Canonical model 11 classes, 9 associations, each 1 to 0..*: Member-Membership, Member-Booking, ClassSession-Booking, Studio-ClassSession,
+Instructor-ClassSession, Studio-Equipment (hollow diamond at Studio), Equipment-MaintenanceRecord, Member-PersonalTrainingSession,
+PersonalTrainer-PersonalTrainingSession. Instructor and PersonalTrainer specialize StaffMember.
+Worked example Schedule a Personal Training Session (illustrative flow written for the lecture): walk the cards, discover PersonalTrainingSession, draw the two 1 to
+0..* lines (no many-to-many), test symbols, run the checklist, run coverage.
+Common mistakes and the four passes
+Mistakes Numbers on wrong ends or a reversed second line; generalization without is-a; diamond at the part or unjustified; hidden classes and links; class
+diagram treated as a database diagram; no coverage check.
+Four passes 1 Numbers. 2 Symbols. 3 Hidden and redundant things. 4 Coverage.
+In-class activity: Cancel a Booking (30 min, teams of 3 to 4)
+Steps 0-7 four CRC cards and walk the flow; 7-14 table-based fragment (three attributes, two operations per class; associations with multiplicity); 14-21
+swap and audit with the seven defects; 21-27 coverage check; 27-30 report one gap. Deliverable: one page per team.
+Rubric Accuracy 10, Pulse Fitness fit 8, Clarity 7.
+Check yourself 1 Aggregation, hollow diamond at Studio. 2 Generalization claims is-a but a record is not equipment (has-a). 3 Remove it or mark it derived and
+compute it. 4 Class diagram shows operations and generalization; database diagram shows keys and column types.
+Links and next
+Sources Dennis, Wixom and Tegarden (DWT), structural modeling chapter. Beck and Cunningham (1989), A Laboratory for Teaching Object-Oriented
+Thinking, OOPSLA. OMG UML specification. Case Packet v1.0, Assignments 3 and 4.
+Next Lecture 7A: activity and sequence diagrams. Lab 2 is due in Week 7; Assignment 4 is due at the start of Week 8.

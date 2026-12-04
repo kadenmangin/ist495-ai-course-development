@@ -1,0 +1,44 @@
+WEEK 9, LECTURE A, PART 2 OF 6
+Problems 1 and 2: Choosing a Methodology, and Judging Feasibility
+
+[ON-SCREEN FIGURES (upload as sources): 2_Two_Scenarios.png at the two scenarios; 3_Factor_Ratings.png at the ratings; 4_Strong_Answer_Four_Parts.png at a strong answer; 5_Weak_Answers_and_Hybrid.png at weak answers and the hybrid; 6_QR_Assumptions.png at the add-on assumptions; 7_Payback_and_ROI.png at payback and ROI; 8_Lenses_and_Recommendation.png at the lenses and the recommendation.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 9, Lecture A, Part 2 of 6. In Part 1 we drew the map of the first half, with a question for each stage. Traceability is the thread, followed in both directions, and an empty row is a gap while an empty column is an orphan. We also planned how to prepare: cold recall, cold problems and cross-links, not rereading. Now we start the worked problems.
+
+## Problem One
+
+The figure on screen shows the two scenarios. Problem one. Two Pulse scenarios, and you must choose a methodology for each. Scenario A is a payroll export. Pulse needs a list of every class each instructor taught in a month, so the bookkeeper can pay per-class fees. The pay rules are written in signed contracts and will not change this year. The bookkeeper can review once a week, the auditors expect signed specifications, and two developers will build it. Scenario B is a redesigned find-a-class screen for members. Nobody can say which layout members will respond to. The team can show a prototype to members at the front desk every few days, and the date set by the vendor's sunset does not move. Pause on that for a moment and decide your instinct for each. Then we will build the answer the way a grader wants to see it, from factors, not from slogans.
+
+## Rating the Factors
+
+The figure on screen shows the factor ratings. Rate the five factors, plus the documentation duty, and let the ratings point. For A, clarity is high, because the rules sit in contracts. Risk is low, because it is a routine calculation. Schedule pressure is moderate. The team is two developers, so coordination is light. The users are available only once a week, and there is a documentation duty, because auditors want signed specifications. That all points to a plan-driven method. For B, clarity is low, because nobody knows what works. Risk is medium, because member behavior is unknown. The date is firm, so schedule pressure is high. And users are reachable every few days, with no signed documents required. That points to an adaptive method, with an early throwaway prototype of the screen to settle the biggest unknown before the first sprint. Notice that the table does the thinking. You are not guessing. You are reading your ratings.
+
+## A Strong Answer
+
+The figure on screen shows the four parts of a strong answer. A strong answer has four parts: claim, evidence, cost and mitigation. For A: use a plan-driven approach, because clarity is high, risk is low and the auditors need signed documents, so specifying up front is cheap and has value. The cost is that a change to the contract rules would go through formal change control and take longer. The mitigation is to keep the rate table in one place, so a change touches one place. For B: use an adaptive approach, starting with a throwaway prototype, because clarity is low, users are available and the date is fixed. The cost is that scope becomes less predictable. With time and money fixed, the team must flex scope. The mitigation is a prioritized backlog, so the must-haves ship first, and a named Product Owner who can decide quickly. The cost and mitigation parts are the ones students skip, and they are where the extra points live.
+
+## A Weak Answer
+
+The figure on screen shows what weak answers do, and the hybrid seam. Now notice what a weak answer does. It declares one method best. It says agile means no documents. It says waterfall cannot change. Those are slogans. Plan-driven methods favor stable, documented, contract-driven work. Adaptive methods favor fuzzy requirements and ready users. Each can be bent when the situation demands it, so say favors, not must. And remember that a whole program is often a reasoned hybrid. In Week 4, billing ran plan-driven while the member experience ran agile. A hybrid works only if the seams are agreed early. The seam here is the shared Member and Booking records, which every workstream touches. If the seam is vague, each method will produce a part that does not fit its neighbor. So when an exam item says choose a method for the whole program, a good answer can split it, and then name the seam.
+
+## Problem Two
+
+The figure on screen shows the assumptions for the check-in add-on. Problem two, a feasibility judgment. After the system is live, the steering group considers a Q R check-in add-on. A member shows a code on a phone, and the front-desk tablet scans it. Only two facts come from the case packet. Studio Wi-Fi was not built for a business-critical system, and front-desk staff turn over often. Everything else here is an illustrative assumption. One-time cost, forty-eight thousand dollars. Gross monthly benefit, thirty-five hundred dollars, from front-desk time saved at peak and fewer abandoned queues. Running cost, five hundred dollars a month. And the steering group's rule of thumb is payback within twenty-four months of go-live. Judge it on all three lenses, compute payback and R O I, test the main assumption, and recommend. Take the economic lens first, because the arithmetic is what students get wrong under pressure.
+
+## Payback and Return on Investment
+
+The figure on screen shows payback and return on investment. Net benefit is thirty-five hundred minus five hundred, which is three thousand dollars a month. Payback is forty-eight thousand divided by three thousand, which is sixteen months, inside the rule. Over thirty-six months, benefits are one hundred twenty-six thousand. Costs are forty-eight thousand plus eighteen thousand of running cost, which is sixty-six thousand. So R O I is sixty thousand divided by sixty-six thousand, about ninety-one percent. Remember the clock starts at go-live, not kickoff. Now stress the assumption. Suppose only sixty percent of the gross benefit arrives. Gross becomes twenty-one hundred, net becomes sixteen hundred, and payback is forty-eight thousand divided by sixteen hundred, which is thirty months. The rule is broken. So the honest answer to, is it economically feasible, is yes, if the time saving is real. Naming that one assumption is the step that matters.
+
+## The Other Lenses, and the Recommendation
+
+The figure on screen shows the three lenses and the recommendation. Now the other two lenses and the recommendation. Technically, scanning needs a camera on the tablet and a live check of the booking. Because the Wi-Fi is unreliable, the design needs a fallback, such as a local copy of today's roster. That is moderate risk, not a blocker. Organizationally, high turnover argues for something quick to learn, and a scan may help. But some members will not have a working phone, so manual lookup must stay. Acceptance risk is low to moderate. So the recommendation is conditional. Approve a pilot at one studio, keep manual lookup, and set the pass mark where the rule of thumb breaks. Payback in twenty-four months needs a net of two thousand dollars a month, so a gross benefit of twenty-five hundred, about seventy-one percent of the assumption. Roll out if the pilot clears it. Stop if it does not. A recommendation that names its own test is worth far more than one that says it looks good.
+
+## Recap
+
+Recap. Choose a method from rated factors, and give claim, evidence, cost and mitigation. Judge feasibility on three lenses, compute payback, and stress the one assumption that drives it. Then recommend something with a test attached, such as a pilot with a pass mark.
+
+## Bridge to Part 3
+
+That is Part 2. Choose a method from rated factors and state its cost. Judge feasibility on three lenses and name the assumption that drives payback. In Part 3, we turn to requirements: classifying statements, matching techniques, and reading a traceability matrix.

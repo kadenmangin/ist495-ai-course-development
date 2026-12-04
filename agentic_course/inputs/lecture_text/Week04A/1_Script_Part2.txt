@@ -1,0 +1,56 @@
+WEEK 4, LECTURE A, PART 2 OF 6
+Structured Design and Rapid Application Development
+
+[ON-SCREEN FIGURES (upload as sources): 2_Waterfall.png at the waterfall sections; 3_Parallel_Development.png at the parallel development section; 4_RAD_Variants.png at the rapid application development sections.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture A, Part 2 of 6. In Part 1 we saw that a methodology is an agreed way through the life cycle, and that it answers two separate questions: how we break the problem apart, by process, by data or by object, and how we pace the work, plan-driven or adaptive. Now we meet the first methods in detail, starting at the plan-driven end.
+
+## Waterfall
+
+The figure on screen shows the waterfall staircase, with its real advantages and disadvantages. Let us start with the oldest structured method, waterfall. The idea is beautifully simple. You finish planning, then you finish analysis, then you finish design, then you build. Each phase produces a deliverable, and that deliverable is reviewed and approved by the project sponsor before the next phase is allowed to start. Think of water going over a series of ledges. It falls from one level to the next, and it does not flow back uphill. In the early days of computing this was a huge improvement on improvising. Everybody could see the stages, the paperwork told you where you were, and nobody started programming before somebody had decided what to program. For Pulse Fitness, a waterfall plan would look very much like the timeline in the case packet. Planning and feasibility in the first two months, requirements next, then analysis, design, construction and testing, and finally installation at the studios. It looks orderly, and for the right project it genuinely is.
+
+## Deliverables Drive the Rhythm
+
+Notice what drives the rhythm: the deliverables. Each phase ends in a document, and in a real waterfall project those documents are long. A requirements specification can run to hundreds of pages. The sponsor is asked to read it, understand it and approve it, and the approval is the gate that lets the next phase begin. Two consequences follow. The first is that the approval carries weight. Once a requirement is signed, changing it means reopening documents that other documents depend on, so changes are slowed down on purpose. That is a feature if you are worried about scope creep, and a problem if the world is moving. The second is that going back is hard. If design reveals that analysis missed something, the team has to climb back up the waterfall, and everything built on the old assumption has to be reconsidered. That difficulty is not an accident. It is the price of the structure, and it is the first thing you should weigh when someone proposes waterfall.
+
+## A Fair Hearing for Waterfall
+
+Waterfall deserves a fair hearing, because it is the right answer more often than fashion admits. Its first advantage is that requirements are identified long before programming begins, so everyone knows what is being built. Its second is that changes to those requirements are kept to a minimum, which makes a budget or a fixed-price contract far easier to write and to defend. Add an audit trail, because the approved documents show who decided what, and clean handoffs between specialist teams, which matters in big organizations and outsourced work. Now the costs. Users see no working software until the very end, so a wrong assumption is discovered at the moment it is most expensive to fix. The long documents are tiring, and a sponsor can approve a page they have not fully understood. And there is a long gap between analysis and delivery, during which the business can change. Which side wins depends on the project, and that is the whole theme of today.
+
+## A Pulse Story: The Cost of Late Evidence
+
+Let us put a Pulse Fitness story on that cost. Imagine the team runs pure waterfall. Requirements are gathered in months two and three and signed off. Design finishes in month six. Instructors, who are attached to ClassSpot and worried about losing their regulars, are interviewed once and never see a screen. In month eight, during testing, an instructor sits down at the finished booking screen and says, I cannot hold a spot for my regulars. Nobody wrote that down, because nobody could picture the screen. The requirement is real, and it touches requirements, design and code, all of them signed. The date, though, has not moved. ClassSpot ends this month. Notice the lesson. The problem was not that the analysts were careless. The problem was when the evidence arrived. Waterfall postpones the only evidence that settles this kind of question: real people using the real thing.
+
+## Parallel Development
+
+The figure on screen shows the four Pulse tracks. Now the second structured method, parallel development. It targets one of waterfall's biggest problems, the long wait between analysis and delivery. The team does one general design for the whole system. Then it divides the project into subprojects, and separate sub-teams design and build their subprojects at the same time. At the end, the pieces are integrated. The advantages are easy to see. Calendar time shrinks, because several things happen at once, and the business has less time to change its mind while the project runs. At Pulse Fitness you could imagine four tracks after one general design. Booking, the front-desk check-in console, equipment tracking and reporting. Four sub-teams, four tracks, running side by side. It looks efficient. But all four tracks read the same member and booking records, and if the general design is vague about what a booking is, each team will quietly build its own idea of one.
+
+## Recap
+
+Recap. Waterfall runs phases in strict sequence with approved deliverables. It is strong when requirements are stable and weak on late feedback. Parallel development builds independent subprojects at the same time to shorten the calendar, but it only works when the pieces really are independent and the shared design is solid.
+
+## Rapid Application Development
+
+Rapid application development, or RAD, is a family of methodologies that grew up as a reaction to long, document-heavy projects. The shared aim is simple. Get working software in front of users sooner, and let their reactions steer what comes next. Most RAD approaches lean on three ingredients. First, computer-aided software engineering tools, called CASE tools, which help draw models and generate parts of the system. Second, joint application design, or JAD, which are structured sessions where users and analysts make decisions together in the same room. We will cover JAD properly in Lecture 4B. Third, prototypes, which are working or semi-working models that users can touch. RAD comes with a characteristic pitfall, and it is not technical. It is managing user expectations. A prototype that looks polished convinces everyone the system is nearly finished, so a user who has seen a good screen assumes the real thing is a week away. Remember that, because it will come back.
+
+## Variant One: Phased Development
+
+The table on screen compares all three variants. There are three RAD variants, and the differences matter. The first is phased development. The analysis phase looks at the whole system, then the team divides it into versions. Version one delivers the most important functions. Once it is in use, work begins on version two, which adds more, and so on until the system is complete. The advantage is speed to something useful. Users start learning on real software early, and the business gets some value before the project ends. The cost is that people are working with a system that is not finished while later versions are being built, and you must plan the split into versions carefully, because a bad split leaves users with a half-system that does not actually help. For Pulse Fitness, a natural phasing is booking and the waitlist first, because that is where most of the complaints come from, then the check-in console, then equipment tracking and reporting. And you could release studio by studio, Riverside first.
+
+## Variant Two: Evolutionary Prototyping
+
+The second variant is prototyping, which some books call evolutionary prototyping. Here analysis, design and implementation are not separate phases at all. They happen together, in a cycle, repeated again and again. The team builds a first prototype quickly, with only the most important features. Users try it, say what is wrong, and the team refines it. The prototype never gets thrown away. It grows, round after round, until it becomes the system. The big advantage is how fast users get something real to react to. The disadvantage is the pace itself. When every round is a rush, there is little room for careful analysis or careful design, and a quick-and-dirty first version can quietly harden into the production system. Everyone agrees to clean it up later, and later does not arrive. This variant suits a small, well-understood tool with eager users. At Pulse Fitness, equipment tracking is the candidate, grown with the four facilities coordinators.
+
+## Variant Three: Throwaway Prototyping
+
+The third variant looks similar and has a completely different purpose. In throwaway prototyping, the team still does a thorough analysis and design. But inside those phases, it builds small, disposable prototypes to settle specific questions about requirements or design. Does this waitlist screen make sense to instructors? Can the front desk understand this check-in flow in ten seconds? Once the question is answered, the prototype is discarded. You keep what you learned and throw away what you built. The balance is attractive. You get careful analysis, and you still get to test your ideas with real people before you commit. The cost is extra time, and a standing temptation to keep the throwaway code because it already works. Here is the distinction to hold on to. An evolutionary prototype is a first version of the product. A throwaway prototype is a way to ask a question. Teams that blur the two end up shipping code that was never meant to survive.
+
+## Recap
+
+Recap. RAD aims for working software sooner. Phased development delivers the system in versions. Prototyping grows a first version into the product. Throwaway prototyping builds disposable models to answer questions, then keeps the learning and discards the code.
+
+## Bridge to Part 3
+
+That is Part 2: two structured, plan-driven methods, and the three rapid application development variants. In Part 3 we begin with a short exercise on choosing a variant. Then we return to decomposition for object-oriented analysis and design, read the Agile Manifesto, and meet Extreme Programming.

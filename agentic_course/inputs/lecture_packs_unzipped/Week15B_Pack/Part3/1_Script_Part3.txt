@@ -1,0 +1,56 @@
+WEEK 15, LECTURE B, PART 3 OF 6
+Configurability Wrap-Up, Trajectories, and the Start of Co-Evolution
+
+[ON-SCREEN FIGURES (upload as sources): 2_Analyst_Moves_for_Configurability.png at the analyst's moves for configurability; 3_Pulse_Among_Component_Trajectories.png at Pulse among component trajectories; 4_The_Overlap_Window_and_the_Red_Wall.png at the overlap window and the red wall; 5_Path_Dependence_Inside_Your_Own_Project.png at path dependence inside Pulse's own decisions; 6_Analyst_Moves_for_Trajectories.png at the analyst's moves for trajectories; 7_Idea_Seven_The_System_in_Use.png at idea seven, the system in use, and its three claims; 8_Three_Loops_of_Co_Evolution.png at the three loops of co-evolution.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture B, Part 3 of 6. In Part 2 we sharpened values, paradox and ethics, tried a pause exercise on a red flag in the roster, and began configurability. In this part we finish idea five, take up trajectories, and begin idea seven, co-evolution.
+
+## What an Analyst Does
+
+The figure on screen shows the analyst's moves for configurability. What does an analyst do with this idea. Keep a configuration inventory, a list of every component, its version, its owner, and every setting someone can change. Give each setting a named owner and a change process, so that local tuning does not quietly become policy. Draw the configuration honestly, including nodes that other parties run, which is exactly what the deployment diagram workshop required. And distrust the sentence, they use the same package, so we will get their results. That inventory also pays off in the next idea, because you cannot ask where a component is heading if you do not know which components you have. Nobody enjoys keeping an inventory. Everybody who has ever lost a weekend to an unlisted setting is glad when one exists.
+
+## Recap of Idea Five
+
+Recap of idea five. A system is an assembly of components and practices, a sociotechnical network, unique to each organization. Options appear when you choose parts and again when you configure them. Every setting needs an owner. Pay for options only at the boundaries most likely to move.
+
+## Idea Six: Trajectories
+
+The figure on screen shows Pulse among component trajectories. Idea six says every component follows a trajectory. It is a series of versions with a past and an expected future. Vendors publish roadmaps, announce end-of-support dates and change their prices. Pulse is already living inside a trajectory that ended. ClassSpot is discontinuing its small-business tier in eight months, and that fact, not a strategy workshop, is the reason this project exists. Think about what that means. A component's trajectory can become your project. The analyst who treats the vendor roadmap as background reading discovers it is actually the schedule. And the trajectory is not only about the end. Versions add features, change interfaces and alter prices along the way, each on the vendor's calendar. Your plan is a small boat, and these are currents.
+
+## Reading the Timeline
+
+Read the figure by rows. The top row is Pulse's own decisions, kickoff, the build or buy choice, conversion and the Northside opening at about month ten. Under it is ClassSpot ending at month eight. Then three releases of an illustrative booking platform, arriving on the vendor's calendar, not Pulse's. And last, an illustrative payment gateway interface where version two is retired at month fourteen, after version three appears at month nine. Only two dates here come from the case packet, the ClassSpot end and the Northside opening. The rest are made up for the exercise. But look at what the picture shows. Northside opens in the middle of platform release five, so the test plan has to expect an upgrade in the same window.
+
+## The Overlap Window
+
+The figure on screen shows the overlap window and the red wall. Now look at the gateway bar. Between month nine and month fourteen both interface versions work. That overlap window is a gift. Migration can happen at a calm moment, with testing and a rollback plan, and an analyst who asked about support dates in advance can plan to use it. The red wall at the end is a deadline set by someone else. Without the question, the same wall arrives unannounced in the middle of a Saturday rush. The lesson is not that vendors are unreliable. The lesson is that their calendars are real inputs to your plan, and that the cheapest time to learn them is during design, when you are choosing a vendor, not during operation, when you are not.
+
+## Path Dependence
+
+The figure on screen shows path dependence inside Pulse's own decisions. Trajectories are not only outside the project. Each decision you make narrows later ones, and the narrowing grows as data accumulates. This is path dependence. Two Pulse examples. First, you model booking status as seven named states. That choice then shapes screen messages, reports, notifications and test cases, so you keep one list of states and derive the rest from it. Second, you store waitlist order as tier and time of joining, rather than a position number. If you stored a position number, every Elite member who joined would force a rewrite of everyone else's row. With tier and time, you compute the position when you need it. A choice that cost an afternoon on paper in week six costs a migration once nine thousand members' bookings are live.
+
+## More Examples
+
+Three more entries from the same table. The payment gateway behind an adapter, from week ten, limits any future gateway change to one place. The hybrid strategy from week eight means the custom equipment module stays with Pulse for as long as the system runs, so its upkeep belongs in the operating budget from day one. And cloud hosting with a standby database from week thirteen brings recurring cost, a backup routine and an answer to who restores it. Assignment six asks you to name one decision from your own work that later constrained you, and to say what you would do differently. Do not treat that as a confession. It is the practice of seeing your own path dependence, and good analysts get better at spotting it early.
+
+## What an Analyst Does About Trajectories
+
+The figure on screen shows the analyst's moves for trajectories. So what does an analyst do about trajectories. Ask each vendor for its roadmap, its support dates and its terms for exporting your data. The conditions in the week eight demonstration, data export and a price for a fifth studio, were trajectory questions in disguise. Wrap outside components so a new version touches one place. Record versions and end-of-support dates in the decision log and the configuration inventory. Budget for maintenance. The case packet's three hundred ten thousand dollars is a one-time ceiling, with hosting and subscriptions on a separate operating line, and trajectories live on the operating line. And do not treat a roadmap as destiny. Vendors change their minds, so hedge with exit rights and clean interfaces. The point is not to predict the future. It is to be ready for several of them.
+
+## Recap of Idea Six
+
+Recap of idea six. Components are series of versions, and a trajectory can become your project, as ClassSpot did. Early choices narrow later ones as data piles up. So ask for roadmaps, wrap outside components, record versions, and budget for maintenance.
+
+## Idea Seven: Co-Evolution
+
+The figure on screen shows idea seven, the system in use, and its three claims. Idea seven says the first six keep interacting for the whole life of a system. Design, development and use shape one another. What results is technology-in-use, which is what the system becomes in daily practice, workarounds included. Follow it at Pulse. A week after the Riverside go-live, the front desk keeps a paper note beside the console listing regulars who need a seat held. That is a workaround, and a workaround is a requirement nobody has written yet. Two months later, instructors ask for a way to pin seats for their regulars, the worry the case packet recorded on day one. Six months later, managers redefine what the weekly report counts as a no-show. None of this means the analysis was poor. It means use taught something the analysis could not.
+
+## Three Claims
+
+Social informatics makes three claims about how this happens. Design is an ongoing conversation among developers, and between developers and the people who will use the system. It does not end at sign-off. Project selection is shaped by politics and strategy. Who sponsors, which problem gets funded, and what the sponsor must show the owner all influence what is built. Even the budget ceiling carries someone's priorities. And implementation is a social process. It is people learning, resisting, adapting and teaching one another. If you treat implementation as installing software, you miss that the people are installing the system into their work at the same time, and they will shape it. Technology-in-use is the product of that shaping, and it is never quite the system you shipped.
+
+## Three Loops
+
+The figure on screen shows the three loops of co-evolution. It helps to see three loops. First, use to requirements. Workarounds and requests reveal needs, so treat them as discovery. Second, use to context. Once members get automatic promotion at Riverside, they expect it at Eastgate, so the setting itself changes and the next requirement arrives from it. Third, design to use. Rules teach people how to behave, as the waitlist hedging example showed. Join any waitlist for free, and members learn to join them all. Together the three loops mean you cannot freeze the context and design against it, because the design moves the context. That is why a system that was right at launch can be wrong a year later, with nobody having made a mistake.

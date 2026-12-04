@@ -1,0 +1,60 @@
+WEEK 15, LECTURE B, PART 4 OF 6
+Governing Change, a Pause Exercise, and the Whole Course on One Map
+
+[ON-SCREEN FIGURES (upload as sources): 2_Governing_Change_and_the_Review.png at how to govern change, and what the post-implementation review compares; 3_Pause_Northside_Question.png at the pause exercise; 4_Pause_Northside_Answer.png at the answer; 5_The_Seven_Idea_Pass_by_Phase.png at the seven ideas as a pass over each phase; 6_Seven_Questions_Before_Sign_Off.png at the seven questions before each sign-off; 7_The_Whole_Course_on_One_Map.png at the whole course on one map; 8_Three_Threads_and_Verification_Versus_Validation.png at three threads, and verification versus validation.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture B, Part 4 of 6. In Part 3 we finished configurability, followed components along their trajectories, and began co-evolution with technology-in-use and three loops. In this part we govern change, try a pause exercise on Northside, and put all seven ideas on a map of the whole course.
+
+## Governing Change
+
+The figure on screen shows how to govern change, and what the post-implementation review compares. Change after launch is certain, so the real question is whether it is governed. A useful triage question for any request is this. Does it serve a goal in the business case, or does it reveal a goal we missed, and who loses if we grant it. Calling every request scope creep ignores the second possibility. Four practices make change governable. A channel for requests with a named owner who decides. A cadence, a review at about ninety days and then at regular intervals. Living artifacts, meaning you keep the traceability matrix and the models current, so you can judge a change by its ripple. And tests as memory. An automated test records what was agreed, so a change that breaks agreed behavior is noticed before members notice it.
+
+## Methodologies and Co-Evolution
+
+You can connect this to the methodologies from week four. Adaptive methods build co-evolution into the process, through short cycles and constant user feedback. A predictive plan has to do the same job some other way, with an explicit change-control process and maintenance releases. Either way, once the system is live, the project becomes operation, and the work looks like the support, maintenance and assessment activities you saw in Lecture 15A. The methodology label matters less than the question underneath it. After go-live, who hears what use is teaching, and who decides what changes. A team that cannot answer has an unmanaged co-evolution, which is just another way of saying a growing pile of workarounds.
+
+## What the Review Compares
+
+What does the review actually compare. For Pulse, booking complaints against the target of under forty a month, down from about one hundred fifty. No-shows against six to eight percent, down from about twelve. And members retained, the assumption on which most of the Lecture 3A payback figure rested. Co-evolution adds one more duty. Suppose member behavior has changed so much that a metric no longer measures what it was meant to. Maybe cross-studio booking means a no-show at one studio now has a different meaning. Then say so, and revise the metric, instead of forcing the data to fit. Honest reviewing includes questioning the yardstick. A review that always confirms the business case is probably measuring the wrong thing.
+
+## Recap of Idea Seven
+
+Recap of idea seven. The system in use is not the system delivered. Three loops connect use, requirements, context and design. Govern change with triage, a channel, a cadence and tests as memory. And when behavior changes, revise the yardstick.
+
+## Pause and Try It
+
+The figure on screen is a pause exercise. The question is on screen. Northside opens as the fifth studio. Think of the course as fourteen artifacts, from the business case to the post-implementation review. Predict which artifacts must change, which only need a look, and which is the earliest one touched. Be ready to say why. Take a moment, and pause here if you like. Write down your answer before you hear mine.
+
+## The Answer
+
+The figure on screen shows the answer. The answer is on screen. Here is the answer to the pause. Only two artifacts must change for Northside, the conversion plan and operations, and a handful need a look. The requirements, use cases, class model, behaviors and method specifications do not change at all. Why. Because earlier design choices absorbed it. A studio is an object, not a new class. The growth requirement already said a fifth studio must arrive without a redesign. A short ripple is not luck. It is the payoff for decisions made in weeks six, eight and thirteen. Contrast that with instructors asking to pin seats. A new requirement, a new use case, a new guard in the state machine, a new data column, a new screen, new tests. Almost everything lights up. A change that begins in use is another lap of the whole lifecycle.
+
+## A Pass Over the Lifecycle
+
+The figure on screen shows the seven ideas as a pass over each phase. Now put the ideas to work as a pass over the lifecycle. They are not a phase of their own. In planning, ideas one, two and six bite hardest. Who surrounds the system, who gains or loses, and which components have fixed end dates. You record the answers in the stakeholder analysis and the business case assumptions. In analysis, ideas one, two and four. Have we heard the groups that lose, and why do we need each item of personal data. Record in requirements and use case descriptions. In design, ideas two, four, five and six. Which defaults encode values, and where are the component boundaries. Record in the strategy recommendation, method specifications, the deployment diagram and the decision log. In implementation and operation, ideas one, three, four, six and seven. Reasonable misuse in tests, training that fits each setting, reviews, and a change queue.
+
+## Seven Questions Before Sign-Off
+
+The figure on screen shows the seven questions before each sign-off. Before each sign-off, you can run a five-minute pass with seven questions, one per idea. Where will this be used, and by whom. Who benefits, who pays, and who decided. What will a reasonable person do in response. Do we need this data, and who sees it. What did we choose, what did we configure, and who owns it. Where is each component heading. And how will we hear what use teaches us. If you cannot answer one of them, that is the finding, and it is cheap to find it now. Notice what this is not. It is not a separate social report added at the end, or a meeting with a different team. It is the same analyst, at the same desk, asking seven extra questions of the artifacts you were already producing.
+
+## The Whole Course on One Map
+
+The figure on screen shows the whole course on one map. Now step back and look at the whole course. The system development life cycle, the S D L C, from week three has four phases. Planning, analysis, design and implementation. Foundations in weeks one and two sit underneath. Every week of the course produced an artifact that belongs somewhere on this map, and the artifacts are not independent. Each is built from earlier ones and checked against them. Planning produces a decision to proceed, checked by the three feasibility lenses, a payback calculation and an honest do-nothing option. Analysis produces requirements, use cases, a class model and behavioral models, checked by traceability and by balancing. Every use case traces to a requirement, every state machine event shows up as a message somewhere, and every class is used by some behavior.
+
+## Checks and Verification Versus Validation
+
+Design turns the models into a buildable plan, strategy, layers, method specifications, data, screens and architecture. It is checked by comparing it back to analysis, by coupling, cohesion and instability, and by tracing each nonfunctional requirement to an architecture decision. Implementation builds, tests and delivers. The four levels of testing each point back to something specified. Unit tests to method specifications, integration tests to the architecture, system tests to requirements and nonfunctional targets, and acceptance tests to the users' needs. Then conversion and change management move the people and the data. Notice two words. Verification asks whether we built it right. Validation asks whether we built the right thing. The checks so far include both. And the social informatics pass is mostly validation, because it asks whether the right thing is right for these people.
+
+## Three Threads
+
+The figure on screen shows three threads, and verification versus validation. Three threads run through every phase of that map. Thread one, traceability. If you can follow a requirement from its source to its test and its rollout, you can judge any change by its ripple, and you can find orphans and gaps before a reviewer does. Thread two, trade-offs written down. The strategy matrix with constraints screened before scores, the decision log with serve and strain marks, and the named owner of every accepted tension are all the same habit. Do not hide the price of a choice. Thread three, social context, the seven ideas applied as a pass at each phase. Pull any one thread and the others tug back. Traceability tells you where a change lands. The log tells you what it costs and who accepts it. And the social pass tells you who will notice. Keep all three together, and the map stays readable.
+
+## The Interactive Map
+
+The lecture page has an interactive map you can try. In the plain map, select a few artifacts and read what each one answers and what feeds it. Then choose Apply a change. Pick a change before you look at any answer, mark the artifacts you expect to be rewritten, and then press Reveal the ripple. The tool compares your marks with a model answer, and names the earliest artifact that must change. Try the Northside change and the instructor request back to back, and notice how many cells light up for each. Finally switch to the seven ideas view. Pick an idea and the artifacts where it bites hardest are shaded, with one move for the analyst at each. There is also a box that marks the late weeks the final emphasizes, which is a handy study guide.
+
+## Recap
+
+To recap. The seven ideas are a pass over the lifecycle, not a phase. Seven short questions before each sign-off. Four phases, each checked against the one before, and tests that point back to what was specified. Verification asks whether we built it right. Validation asks whether it was the right thing.

@@ -1,0 +1,48 @@
+WEEK 11, LECTURE A, PART 2 OF 6
+Files, Five File Types and Relational Tables
+
+[ON-SCREEN FIGURES (upload as sources): 2_Sequential_File_Reads_in_Order.png at sequential files; 3_Random_Access_Jump_by_Arithmetic.png at random-access files; 4_What_Files_Cannot_Do.png at what files cannot do; 5_Five_File_Types.png at the five file types; 6_Nightly_Batch_Update.png at the batch update; 7_Audit_and_History_Files.png at audit and history files; 8_Relational_Schema_and_Junction_Table.png at the relational schema.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture A, Part 2 of 6. In Part 1 we saw that an object in memory is gone when the program ends, so persistence copies its state into storage that survives. The data management layer is designed in three steps: select the format, map the classes to it, and design the data access classes. The business classes stay independent of the format, so storage can change in one place. We separated a file, a database and a database management system, and we saw that Pulse's data has different shapes. Members are related records, the schedule is a copy that can be rebuilt, the cancellation record is never edited, and the check-in queue must work without the network.
+
+## Sequential Files
+
+The figure on screen shows a sequential file being read in order. Let's begin with the oldest storage format there is, the file, and the two ways of reaching a record in one. A sequential-access file is read or written from the front to the back, like a cassette tape. Records can be any length, which is convenient, and the file can be unordered, in arrival order, or ordered by a key. When a job needs every record anyway, a sequential file is superb. A nightly report that prints every booking streams through the data once, with no wasted effort. But ask it to find one record and it becomes slow. The program has to read everything in front of the record it wants. In an unsorted file of ten thousand booking records, finding a random one means reading about five thousand of them on average. If the file is sorted by key, you can at least stop as soon as you pass the place the record should be, but you still read from the start.
+
+## Random-Access Files
+
+The figure on screen shows a random-access file, and the arithmetic that finds a record. A random-access file solves that by letting the program jump. The usual trick is that every record has the same length. Suppose, as an illustration, every booking record takes sixty-four bytes. Then booking number six does not need to be searched for. It starts at byte six minus one, times sixty-four, which is three hundred twenty. The program moves there, reads sixty-four bytes, and it is done. In Python that is a seek followed by a read. Updating works the same way, you overwrite that one record in place. Two cautions. Random access does not forbid reading in order, it just adds the option to jump. And fixed length has a cost. Short values waste space, and adding a field means rewriting the whole file. When you want to find a record by its key instead of its number, you keep a second file, an index, that maps keys to positions. That index is the first step on the road to a real database.
+
+## What Files Cannot Do
+
+The figure on screen shows what a bare file cannot do. Files are simple, fast for the jobs they suit and available in every language. They also leave almost everything else to you. There is no query language, so every question is a program you have to write. The same fact tends to be stored in several files. A member's address sits in the sign-up file and again in the billing file, and sooner or later the two disagree. There is no locking, so two programs writing at once can corrupt the file. Nothing checks that a booking refers to a member who exists. And apart from what the operating system gives you, there is no access control. Pulse is living a version of this right now. Equipment condition is a paper binder plus a spreadsheet that someone updates when they remember. Member details are typed into two systems by hand. None of that is a failure of the people. It is what happens when data lives in places that cannot enforce anything.
+
+## Master and Lookup Files
+
+The figure on screen shows the five file types. Now to five jobs that data plays in nearly every business system. The names come from file-based systems, but the roles survive when the data moves into a database, where each becomes a table or group of tables. First, the master file. It holds the core, long-lived records of the business. At Pulse that is the members file, one record per member, kept for as long as the person is a customer. Second, the lookup file. It holds fixed values used to validate and display, and it rarely changes. The list of class types, the four studios, and the seven valid statuses of the Booking state machine are all lookup data. When the app checks that a status is one of Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled or NoShow, it is consulting a lookup. These are small, read everywhere, and a mistake in them spreads everywhere.
+
+## Transaction Files
+
+The figure on screen shows the nightly update of a master file. Third, the transaction file. It holds changes waiting to be applied to a master, and it may be thrown away afterward or kept in case someone needs the changes again. Picture the day's sign-ups, plan changes and freezes. Here is the classic way to use it. At night the old master file and the sorted transaction file are read side by side, in order. Member one thousand one has no transaction, so is copied across. Member one thousand two has an upgrade to Premium, so the new master shows Premium. Member one thousand three has a freeze, so the new master shows Frozen. Because both files are read straight through, sequential access is exactly right here. Notice a naming trap. A transaction file is a list of changes to apply. A database transaction, which we meet shortly, is a group of operations that succeed or fail together. They share a word, not a meaning.
+
+## Audit and History Files
+
+The figure on screen shows the audit file and the history file. Fourth, the audit file. It records data that has changed over time: who changed what, when, and often the values before and after. Its value is that the record exists, cannot be quietly rewritten, and can be searched when someone asks. At Pulse the natural example is a log of every cancellation. Member, booking, time, and which screen the change came from. When a member says, I never cancelled that, the audit file is the answer. Fifth, the history file, also called an archive. It holds past records the daily system no longer needs but the business is not ready to throw away, such as completed bookings older than a chosen period. How long is that period? The case packet does not say. It is a business decision, so treat any number as an assumption until the studio managers and the bookkeeper agree. Moving old rows out also keeps the working tables small and fast.
+
+## Recap
+
+Recap. Sequential files are read in order and suit batch work. Random-access files jump straight to a record, usually because records have a fixed length. And data plays five roles in any system: master, lookup, transaction, audit and history, whatever technology holds it.
+
+## Relational Databases
+
+The figure on screen shows a slice of the Pulse schema in relational form. Now the workhorse. A relational database is a set of tables. Each table has rows, which are records, and columns, which are attributes. Each table has a primary key, a column whose value identifies each row uniquely. One table links to another by storing the other's primary key as a foreign key. Pulse's bookings table stores a member id, and that member id must match a row in the members table. The DBMS enforces that. This guarantee is called referential integrity, and it means you cannot create a booking for a member who does not exist, and you cannot delete a member who still has bookings without dealing with them first. The language for working with all this is Structured Query Language, SQL. It is declarative and set-oriented. You do not write a loop that visits each booking. You describe the set of rows you want, such as confirmed bookings grouped by studio, and the database decides how to find them.
+
+## The Junction Table
+
+Here is a slice of the Pulse system in relational form. Members, studios, class sessions, and bookings. One studio has zero or many class sessions. One member has zero or many bookings. One class session also has zero or many bookings. But look at the shape underneath. One member books many class sessions, and one class session holds many members. A single column cannot hold many, so the link gets a table of its own. That is a junction table, and here it is bookings. It does more than link, though. It carries facts of its own: the status, moving through the Booking state machine, and the time the booking was made. When you build your schema for Assignment 5, this is the question to ask about every pair of tables. Is the relationship one to many, in which case a foreign key on the many side is enough, or many to many, in which case you need a junction table, and what facts belong to the link itself?
+
+## Bridge to Part 3
+
+That is Part 2. We have files, their five jobs, and relational tables with keys and a junction table. In Part 3, we look at what makes a database more than a clever file: transactions and the four ACID promises. Then normalization, Lab 5, a short pause exercise, and the object-oriented and object-relational databases.

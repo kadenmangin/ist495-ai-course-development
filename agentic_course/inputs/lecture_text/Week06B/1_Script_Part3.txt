@@ -1,0 +1,52 @@
+WEEK 6, LECTURE B, PART 3 OF 6
+Generalization, and the First Two Defects: Reading the Numbers
+
+[ON-SCREEN FIGURES (upload as sources): 2_Generalization_Notation.png at the notation; 3_Is_A_Both_Directions.png at the is-a sentence; 4_Substitutability_and_Motive.png at the three checks; 5_Pulse_Staff_Hierarchy.png at the Pulse hierarchy; 6_Two_Cautions.png at the two cautions; 7_Seven_Defects_Checklist.png at the seven defects; 8_Multiplicity_and_Duplicate_Lines.png at multiplicity and duplicate lines.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture B, Part 3 of 6. In Part 2 we learned that aggregation and composition are whole-part claims. The diamond always goes at the end next to the whole. Hollow means the part can live on or move. Filled means the part belongs to one whole and goes with it. We choose with the lifetime test and we write the reason down, and most relationships remain plain associations. Now for the second special symbol.
+
+## Generalization
+
+The figure on screen shows the notation, with the triangle at StaffMember. Generalization is a different idea from the diamonds. Instead of one object being part of another, one class is a more specific kind of another. The common attributes and operations move up to a superclass, and each subclass inherits them and adds its own. The notation is a solid line with a hollow triangle at the superclass end. A good way to remember it is that the arrow points from the specific to the general. Instructor is a kind of StaffMember, so the triangle touches StaffMember. At Pulse Fitness that is exactly the canonical model. StaffMember holds a staff identifier, a name, contact information and an employment type. Instructor and PersonalTrainer both generalize it. Notice what generalization buys you. Anywhere the system needs a person who works for Pulse, it can ask for a StaffMember and not care which kind it gets. And notice what it costs. Every attribute you put in the superclass is a promise made on behalf of every subclass, forever.
+
+## The Is-A Test
+
+The figure on screen shows the sentence tested in both directions. Before you draw a triangle, say the sentence out loud. An Instructor is a StaffMember. That passes. Now try it on a pair people draw by mistake. A MaintenanceRecord is an Equipment. A repair note is not a machine. And the other way round. An Equipment is a MaintenanceRecord. A treadmill is not a repair note either. The test fails in both directions, so generalization is wrong whichever way you point the arrow. The real relationship is has a. An equipment item has maintenance records, and that is an association. Always say the sentence in both directions, because it is easy to talk yourself into the direction that sounds plausible. This single check, which takes a few seconds, catches the most common misuse in student diagrams, and Assignment 4 grades for it directly. A justification that says they have a similar attribute earns only partial credit, and a justification that says it is a genuine is-a relationship, with the reason, earns full credit.
+
+## Substitutability and Motive
+
+The three checks are on screen. The sentence is necessary but not sufficient, so apply a stronger test, called substitutability. Wherever the system expects a StaffMember, an Instructor or a PersonalTrainer must work without surprise. A StaffMember has a name, contact information and an employment type, and every instructor and every trainer really has those. If the superclass held an attribute that one subclass cannot meaningfully have, such as a certification number that trainers never hold, the hierarchy is wrong, or that attribute belongs lower down. Then apply a third check on your motive. Sharing an attribute name is not a reason. Equipment has a name. A Studio has a name. Nobody wants a superclass called NamedThing, because it would let the system treat a treadmill and a studio as interchangeable, and nothing in the business ever asks for that. Finally, each subclass should add something of its own. If a subclass adds nothing, it probably does not need to exist.
+
+## The Pulse Hierarchy
+
+The figure on screen shows the Pulse hierarchy. Look at what the Pulse hierarchy actually contains. The shared part holds the staff identifier, the name, contact information and the employment type. That matters, because the case packet describes instructors who are mostly part-time or contract and personal trainers who book one-to-one sessions, and both are paid staff the company must contact. Instructor adds certifications and an operation to teach a class. PersonalTrainer adds an hourly rate and an operation to book a session. Each subclass has attributes and operations the other lacks, and that is the reason to keep two classes, rather than one StaffMember with a field called kind. If the only difference were a label, a field would do. When the differences include their own data and their own behavior, and each has its own relationships, as the personal trainer does with training sessions, separate subclasses earn their place. Some modelers also mark StaffMember as abstract, if no real person is just a staff member. Italic text on the class name shows that.
+
+## Two Cautions
+
+The figure on screen shows the two cautions. Two cautions keep generalization honest. First, roles that change are a poor fit. Suppose, hypothetically, that the same person can teach classes this term and take personal training clients next term, or do both at once. A hierarchy that makes each person exactly one subclass for life is a trap, because in most languages an object cannot change its class. A model for that situation would give each person one StaffMember object and attach role objects to it. So before you commit, check with the stakeholders whether overlap is allowed. Second, do not generalize for convenience. A hierarchy deeper than two or three levels in a domain model usually means the analyst is organizing words rather than things. And one more point that we will use later. Generalization shows up in the use case model too, where actors can generalize actors. That is a different model with its own diagram, and it needs to agree with this one. We will check that agreement later in the lecture.
+
+## Recap on Generalization
+
+Recap. Generalization is for a genuine is-a relationship, tested in both directions and by substitutability. The triangle goes at the superclass, and each subclass should add something of its own. Similar attribute names are not a reason, and roles that change over time are a poor fit.
+
+## The Seven-Defect Checklist
+
+The seven defects are on screen, in three groups. Now let's put all of this to work on the thing that earns the marks. Seven defects account for most of what goes wrong in class diagrams, student and professional alike. One, contradictory duplicate associations. Two, backwards multiplicity. Three, generalization used for has a. Four, a diamond on the wrong end. Five, an attribute that is really a class. Six, a missing association class. And seven, a redundant derived attribute. Treat them as a checklist, and run it before you submit, the same way you run a spell check, except that nobody else will catch these for you. Some are about the numbers on the line, some are about the symbol on the line, and some are about things that should be on the diagram and are not, or are on it and should not be. We will take them in that order, and then you will get to practice on a flawed Pulse Fitness diagram with all seven planted in it.
+
+## Defect Two: Backwards Multiplicity
+
+The figure on screen shows the correct numbers, the swapped numbers, and the duplicate-line case. Start with multiplicity, because it causes the most damage. A multiplicity counts the objects at the end where you read it, for one object at the other end. So take the line between ClassSession and Booking. Zero or more beside Booking, one beside ClassSession. Read it as two sentences, one in each direction. One class session goes with zero or more bookings. One booking goes with exactly one class session. Both match the business. Now swap the numbers. One class session goes with exactly one booking, which says a class could hold a single reservation, and one booking goes with many class sessions, which says one reservation could cover several classes at once. Neither is what Pulse means by a booking. The habit that protects you is to read every line aloud from both ends and compare each sentence with a real rule from the case. Do the same for Member and Booking. One member has zero or more bookings. Each booking belongs to one member.
+
+## Defect One: Contradictory Duplicate Associations
+
+Defect one is the close cousin. An author draws the correct association, and later someone adds a second line between the same two classes with the numbers reversed. Now the diagram disagrees with itself, and a reader cannot tell which line to trust. In Assignment 4, a contradictory multiplicity pair costs a flat five points, whatever else is right, because it signals that the diagram does not agree with itself. The repair is to keep the one true association and delete the other. There is one legitimate reason for two lines between the same pair of classes. They mean different things and carry different role names. Suppose a class has a regular instructor, exactly one, and a substitute instructor, zero or one. Those are two associations between ClassSession and Instructor, each labeled with its role, each with its own multiplicity. If you cannot give the two lines different role names, you probably have one fact drawn twice.
+
+## Recap on the First Two Defects
+
+Quick recap of the first two defects. Read every line aloud from both ends, and compare each sentence with a real rule from the case. A second line between the same two classes, with the numbers reversed, makes the diagram disagree with itself, and in Assignment 4 that costs five points. The only exception is two lines that mean different things and carry different role names.
+
+## Bridge to Part 4
+
+That is Part 3. We have the triangle, the is-a test, and the first two defects, which are both about numbers. In Part 4, we meet the other five defects: wrong symbols, and things hiding on the diagram. You will get to practice on a flawed Pulse Fitness diagram, and then we will compare a class diagram with a database diagram, because the two are easy to confuse.

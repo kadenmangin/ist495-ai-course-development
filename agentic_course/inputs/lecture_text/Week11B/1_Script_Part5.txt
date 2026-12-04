@@ -1,0 +1,56 @@
+WEEK 11, LECTURE B, PART 5 OF 6
+Errors, CRUD, SQL Injection and Where CRUD Lives
+
+[ON-SCREEN FIGURES (upload as sources): 2_Errors_Four_Habits.png at errors; 3_Pause_Audit_Transaction_Question.png at the pause exercise; 4_Pause_Audit_Transaction_Answer.png at the answer; 5_CRUD_Maps_to_SQL.png at CRUD as SQL; 6_Four_CRUD_Details.png at four details; 7_SQL_Injection_Unsafe_vs_Safe.png at injection; 8_Where_CRUD_Lives.png at where CRUD lives.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 5 of 6. In Part 4 we mapped generalization three ways, and we saw that cascade belongs only where the part cannot outlive the whole. We opened connections late and closed them early, used a pool with a construct that always releases, and put the transaction boundary in the service that knows the use case.
+
+## Errors
+
+The figure on screen shows four habits for handling errors. Finally, errors. Databases fail in specific ways, a unique constraint is violated, a foreign key points nowhere, a connection drops, a lock times out. The DAL translates those into meaning the layers above can use. In Lab 5 an integrity error from the unique constraint on email becomes a value error with a clear message. Four habits keep this healthy. Roll back on any failure, so a half-finished unit of work never commits. Let the constraint decide. Checking, does this email exist, and then inserting leaves a gap where another request can insert the same email, so insert and catch the constraint error instead. Do not leak internals. The member sees, that email is already registered, not a table name. Log the detail for staff. And retry only what is safe to retry, like a read, never a blind repeat of a write that may have succeeded. One SQLite quirk. Foreign key enforcement is off by default and must be switched on for each connection.
+
+## Recap
+
+Recap. Open connections late and close them early, and use a pool with a construct that always releases. A transaction is a unit of work, and its boundary belongs to the service that knows the use case. And the DAL translates database errors, rolls back on failure, and lets constraints decide.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A service cancels a booking, promotes the next waitlisted member, and then writes an audit row recording who cancelled. The server crashes right after the second step. First, what does the database contain if each statement committed on its own? Second, what does it contain if all three ran in one transaction? Third, which layer should own that boundary? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the walkthrough. If each statement committed on its own, the first two are safe on disk when the crash comes. The booking is cancelled, the waitlisted member is confirmed, and the audit row never happened. Nothing is inconsistent in the sense that a constraint was violated, but Pulse has lost the one record that would settle a dispute about who cancelled and when. Silent gaps like that are worse than loud failures, because nobody knows to look for them. With one transaction around all three statements, the crash happens before the commit, so the database rolls the whole unit back. No cancellation, no promotion, no audit row. Everything is as it was, the service can retry, and the audit trail never disagrees with the bookings. The boundary belongs to the service, the layer that knows these three steps are one use case. A DAL method sees one statement and cannot know.
+
+## CRUD as SQL
+
+The figure on screen shows how create, read, update and delete map to SQL. Now the part you will code in Lab 5. Every persistent operation is one of four kinds, create, read, update and delete, which people shorten to CRUD. Each has a SQL statement. Create is insert, read is select, update is update, and delete is delete. In Lab 5, create member and create booking run an insert. Get member, list bookings for a member, and count bookings by status run a select. Update member email and update booking status run an update. And delete member runs a delete. In object-oriented programs, these operations are implemented as methods in the data access layer, or in a service layer sitting above it, which then deal with the database on behalf of the objects. A few details turn those four statements into working code, and they are the details that cost students marks.
+
+## Create and Read
+
+The figure on screen shows four details of CRUD code. Detail one. Create returns the new key. The database generates the id, so after the insert your function reads it back, in sqlite3 that is the cursor's last row id, and returns it. The caller needs it to refer to the new row. Detail two. Read has two kinds of empty, and you must decide which is which. Looking up one member by id and finding nothing means none, there is no such member. Listing the bookings of a member who has no bookings means an empty list, because the answer is a collection that happens to be empty. Mixing those up creates bugs that surface far from the cause. Lab 5's docstrings already tell you which to return for each function, so read them as part of the specification. Also look at how list bookings is ordered by id. A select without an order by gives rows in no promised order, and a test that expects an order will eventually fail.
+
+## Update and Delete
+
+Detail three. Update and delete need a where clause, and a row count. An update of bookings, setting status to Cancelled, with no where clause, cancels every booking at all four Pulse studios. Always aim the statement at one row, usually by its key. And after a targeted update, check how many rows changed. Zero means the target did not exist, and your function should say so, which is exactly what the lab's value errors for missing members and bookings are asking for. Detail four. Delete does not always mean delete. When a member cancels a booking, the business meaning is Cancelled, and the Booking state machine says so. The right SQL is an update of the status column, which keeps the history Pulse needs for no-show and billing questions. Real delete statements are for rows that should genuinely cease to exist, and for people and bookings that is rare.
+
+## SQL Injection
+
+The figure on screen shows an unsafe query and a safe one. Now the most important safety rule in this lecture. Never build SQL by pasting values into a string. Build it with placeholders. Here is the interactive widget from the lecture page, in unsafe mode. The figure on screen is a still picture of it. The data access layer takes whatever the member typed into the email box and joins it into the statement. A member types an apostrophe, the letters OR, and a condition that is always true. Watch the highlighted text. It was meant to be data, and the database parses it as SQL. The where clause becomes true for every row, and every member comes back, names and emails, which at Pulse means roughly nine thousand people. That is SQL injection. The database cannot tell which part of the string was the programmer's SQL and which part was somebody's text. A comment marker can cut off the rest of the statement, and an attacker can supply a condition that replaces your own where clause entirely.
+
+## Parameterized Queries
+
+A parameterized query fixes this by structure, not by cleverness. The database parses the statement first, with a placeholder where each value goes, and so fixes its shape. The values arrive afterwards as data and can never be reinterpreted as SQL. So that same attack text is just a strange email that matches nothing. Three more points. Placeholders stand for values, not for table or column names, so if a name must vary, such as a sort column, choose it from a fixed allow-list in your code. Second, the quote that breaks an attack also breaks honest input. A member named O'Neil crashes the unsafe version, so unsafe SQL is a correctness bug before it is a security hole. Third, an ORM binds parameters for ordinary calls, but its raw-SQL escape is as vulnerable as anything else if you paste strings into it. Add validation in the domain and a database account that cannot drop tables. In Lab 5, an f-string query costs you points even if every test passes.
+
+## Where CRUD Lives
+
+The figure on screen shows where CRUD lives. Where does CRUD live? CRUD methods live in the data access layer, each with one clear job. Create member runs one insert. Get member runs one select. The service layer sits above and holds the use cases, and use cases are not CRUD. Book a class is not a create. It reads the member and the session, counts the seats taken, applies the tier and capacity rules, inserts the booking in the right state, and maybe writes an audit row. The service orchestrates several CRUD calls inside one transaction and applies the policy. The screen talks to the service, never directly to the DAL, so no screen can skip a rule. In a small application the service can be thin. But this separation is what lets you test the rules without a database, and replace the database without touching the rules.
+
+## Recap
+
+Recap. Create, read, update and delete map to insert, select, update and delete. Return the key on create, always aim updates and deletes with a where clause and check the row count, and remember that cancel is an update. Use placeholders for every value to prevent injection. And let the service layer own use cases while the data access layer owns CRUD.
+
+## Bridge to Part 6
+
+That is Part 5. We have CRUD, placeholders, and where CRUD lives. In Part 6, we follow one booking request through every layer, derive the tables behind it, and check the design against the case packet.

@@ -1,0 +1,48 @@
+WEEK 5, LECTURE B, PART 3 OF 6
+Object-Oriented Thinking, and What a Use Case Is
+
+[ON-SCREEN FIGURES (upload as sources): 2_Class_and_Objects.png at objects and classes; 3_Encapsulation_and_Abstraction.png at the first two principles; 4_Inheritance_and_Polymorphism.png at the next two; 5_Three_Styles.png at procedural, object-oriented and functional; 6_Use_Case_or_Step.png at the definition of a use case; 7_Diagram_and_Descriptions.png at what the diagram shows and what it does not.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture B, Part 3 of 6. In Part 2 we met the Unified Modeling Language, a standard notation with fourteen diagram types in two families, structure and behavior. We saw that one system has an outside, black box view and an inside, white box view. We matched five business questions to five diagrams: class for structure, use case for functions, activity for processes, state machine for life cycles and sequence for information flows. And we saw that all five must agree. Now we learn the vocabulary behind most of those pictures.
+
+## Objects and Classes
+
+The figure on screen shows the class Booking and three objects made from it. Most UML models describe a system as a collection of cooperating objects, so we need the vocabulary. An object is one self-contained thing that holds data, which we call attributes, and holds the operations that work on that data. A class is the template. It says what attributes and operations every object of one kind has, while each object holds its own values. The class Booking says that every booking has an identifier, a status and a creation time, and that a booking can be confirmed, waitlisted, cancelled and checked in. Maria's booking for Tuesday's cycling class is Confirmed. Dev's booking for the same class is Waitlisted. Ana's, from last week, is Cancelled. Three objects, one class. This pairing is why object-oriented analysis maps so well onto business. The things a business keeps track of, members, classes, bookings, equipment, are naturally objects. The promised benefits are reuse, the ability to grow, and a structure that mirrors the real business.
+
+## Encapsulation and Abstraction
+
+The figure on screen shows the Booking class, with its private status and its four operations. Now the four principles. The first is encapsulation. An object's data and the operations that act on it live together, and outsiders may not change the data directly. In the Booking class, the status is private, shown by the minus sign. The only way to change it is through confirm, waitlist, cancel and check in, and those operations enforce the rules. Nobody can mark a booking as checked in without the system confirming that the class has not yet started. The rules live in one place. The second principle is abstraction. A caller sees what an object offers and not how it does it. The front desk screen asks a booking to check in and never learns about capacity checks and date comparisons. People often swap these two ideas, so here is a way to separate them. Encapsulation protects the data from the outside. Abstraction simplifies the view for the outside. And abstraction is what lets you change the inside without disturbing everyone who relies on the outside.
+
+## Inheritance and Polymorphism
+
+The figure on screen shows the StaffMember family, and one message with two answers. The third principle is inheritance. A subclass receives the attributes and operations of a superclass and adds its own. StaffMember holds a staff identifier, a name, contact information and an employment type. Instructor and PersonalTrainer inherit all four, and then each adds more. An instructor adds certifications. A personal trainer adds an hourly rate. The test is a real is-a relationship. An instructor genuinely is a staff member. Two classes that merely share an attribute called name are not a family, and forcing them into one is a classic design mistake. The fourth principle is polymorphism. Different classes answer the same message in their own way. Suppose we ask any staff member for upcoming commitments. This is an illustrative operation, not part of the canonical model. An instructor answers with the classes they teach. A personal trainer answers with their one to one sessions. The caller does not care which kind it is holding. It just asks, and each object answers correctly.
+
+## Three Ways to Organize Logic
+
+The table on screen compares the three styles. Object oriented is one way to organize logic. There are two others worth recognizing, because modern languages mix all three. Let's use one Pulse Fitness rule. Cancel a booking, and promote the first waitlisted member. In the procedural style, one routine does everything. It sets the booking's status to cancelled in a shared list, looks up the waiting list for that session, and if anyone is waiting, sets their booking to confirmed. It is short and direct, and for a small linear task that is a strength. The cost shows up as the program grows. Every caller that touches a status has to remember the rules, and the data is shared by everyone, so a mistake in one place breaks another. In the object oriented style, the booking cancels itself and tells its session that a spot opened. The session decides who is next. The rule sits beside the data it protects, so a new caller cannot forget it.
+
+## The Functional Style, and Which Style Fits
+
+The functional style does it differently again. Its building block is a function that takes input and returns output, and it changes nothing outside itself. Cancel and promote takes the list of bookings, and returns a new list, with one booking cancelled and the first waiting booking confirmed. Nothing is changed in place. That makes it easy to test, because the same input always gives the same output. The cost is that modelling things that change over time, like a booking moving through states, needs more care. Be wary of tables that call a style secure, or insecure, or unintuitive. Those judgments miss the point. Each style organizes the same work differently, with different strengths. Python and JavaScript support all three. Most modern Java uses functional features. So the sensible question is, which style fits this part of the problem? UML and this course lean on the object view, because business things with life cycles, like bookings and memberships, map naturally to classes.
+
+## Recap
+
+Quick recap. Objects hold data and operations, and classes are the templates. Encapsulation bundles and protects. Abstraction hides how and shows what. Inheritance reuses through a real is-a relationship. Polymorphism lets different classes answer the same message differently. Procedural, functional and object oriented are three ways to organize one piece of logic, and none is wrong.
+
+## From Things to Goals
+
+Everything in this part so far belongs to the structure side of the whiteboard: things, each with its data and its operations. Week 6 draws that side. The rest of this lecture belongs to the behavior side, seen from outside, and it starts with the use case.
+
+## What Is a Use Case?
+
+Now to the model that fills the rest of this lecture. A use case is a goal that an actor can reach by using the system. More formally, the system performs a defined set of actions, and the outcome is something an actor can observe and typically values, whether that actor is a person, another system or a stakeholder. Take the part about value seriously, because it is how you decide what counts as a use case. Book a Class qualifies. A member does it, it takes several steps, and it ends with a Confirmed booking the member cares about. Click the Book button does not. It is a step inside Book a Class, and nobody's goal is a click. A good test is to ask, would the actor describe this as something they wanted done, in one sitting, that leaves them better off? If the answer is yes, you have a use case. If the answer is no, you have a step.
+
+## The Use Case Diagram, and the Descriptions Behind It
+
+A use case diagram is a picture of how actors can interact with a system. It describes the functional behavior of the system as a user sees it. It shows three things, the actors, the use cases, and the relationships between them. It gives a good overview of what a business system does. And it is a black box view, as we said earlier, because it never opens the system. Here is the part students tend to miss. A use case diagram does not describe procedures. The oval for Book a Class tells you nothing about the order of the steps, the alternatives, or the rules. Those go in a separate written description, which we call a fully dressed use case description, and you will write five of them for Assignment 3. So hold two artifacts in mind. The diagram is the map of goals. The descriptions are the detail behind each goal. You need both, and they should never contradict each other.
+
+## Bridge to Part 4
+
+That is Part 3. A use case is a goal that ends in a result of value. The diagram is the map of goals, and the written descriptions are the detail behind each goal. You need both. In Part 4, we draw the map properly, beginning with the first thing on it: the actors.

@@ -1,0 +1,64 @@
+Pulse Fitness fact sheet, Lecture 07A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 7AIST 420 Systems Analysis and Design. Behavioral modelling: activity diagrams and sequence diagrams.
+The case and why behavior needs its own models
+Pulse Fitness Pulse Fitness Booking and Membership System (PBMS). Running use case: Book a Class, with a waitlist alternate flow.
+Five models Use-case model: what the system does, for whom. Class diagram: what it is made of. Activity diagram: the flow of work, branches and parallel
+steps. Sequence diagram: which objects exchange which messages, in order, in one scenario. State machine: how one object's status changes
+over its life (Lecture 7B).
+Which to use Activity diagram: what could happen, who is responsible. Sequence diagram: who calls whom.
+UC-01: Book a Class (illustrative numbering)
+Main flow Precondition: member signed in. 1 Member selects a session and requests a booking. 2 System verifies the membership is active. 3 System
+creates a booking (Requested) and checks capacity. 4 Seats available: system confirms (Confirmed). 5 System adds it to the roster and sends a
+confirmation, in either order. 6 Member sees the outcome.
+Alternates 2a Membership not active: renewal prompt, no booking, use case ends. 3a Class full: booking Waitlisted, waitlist notice with a position, use case
+ends.
+Postconditions Confirmed and on the roster, or Waitlisted, or no booking exists. 3a is what Join Waitlist adds at the extension point class is full. Step 2 is the
+included use case Verify Active Membership.
+Activity diagram
+Tokens A token starts at the initial node, and an action runs when a token arrives. Several tokens can move at once, which shows parallel work.
+Nodes Initial node: filled circle. Action: rounded rectangle, verb plus object, at use-case level. Activity final: ends everything. Flow final: ends only that
+token. Control flow: open arrowhead. Rake in an action: stands for a whole other activity.
+Control nodes Decision: one in, one guarded out; guards exclusive and complete, [else] allowed. Merge: many in, one out, never waits. Fork: one in, a token on
+every out. Join: waits for every in. Join after a decision hangs; merge after a fork runs later actions twice. Never rely on two arrows into an action.
+Other Swimlane: each action in exactly one lane; crossing a boundary is a hand-off; 3 or 4 lanes at most. Object node [state]; hourglass for a time event.
+Five steps 1 List actions. 2 Assign performers and draw lanes. 3 Order with flows; alternate flows become guarded branches. 4 Look for independent actions:
+fork and join. 5 Check the ends against the postconditions. Keep to about 15 to 20 actions.
+Sequence diagram
+Basics Participants across the top, time down, only vertical order counts. Lifeline label name : Class. Book a Class: Member, BookingService (not one of
+the eleven Pulse classes, so a flagged question), ClassSession, Booking.
+Messages Synchronous call: solid line, filled head. Reply: dashed, open head. Asynchronous: solid, open head. Self message: loop back. Create: dashed to
+the new lifeline's box. Destroy: large cross. The label is an operation of the receiver's class.
+Fragments alt: exactly one operand runs. opt: one operand, skipped if the guard is false. loop: repeats while the guard holds. par: operands run at the same
+time. ref: refers to another diagram. One scenario per diagram, at most two levels of nesting, one use case at a time, domain classes and actors
+only.
+Six consistency checks (the description is the master)
+1 Steps Every main-flow step has an action and a message.
+2 Alternate flows Every alternate is a guarded branch and an alt operand or its own diagram (finds the most defects).
+3 Names and actors Actors are lanes and lifelines; same verbs everywhere.
+4 Guards and ends Same guard wording, exclusive and complete; final nodes match postconditions.
+5 Operations Every message lands on a class that has the operation; uncalled operations get a question mark.
+6 Statuses Status-changing messages match Booking state machine transitions (Lecture 7B).
+Audit of the Book a Class draft, and the status check
+Issue 1 (check 2) Sequence diagram dropped 3a. Add the [class full] operand with waitlist() and notifyWaitlisted().
+Issue 2 (check 5) checkCapacity() sent to Booking. Send it to ClassSession, which holds the capacity.
+Issue 3 (check 1) A join where two alternative paths meet. Use a merge.
+Issue 4 (check 5) isMembershipActive() on BookingService has no home: Membership has status but no query operation. Log an open question: add isActive() to
+Membership or drop the coordinator.
+Status check create gives Requested. hasSpace then confirm() gives Confirmed (Requested to Confirmed on capacityChecked, [seats available]). Full then
+waitlist() gives Waitlisted ([class full]). 2a creates no Booking, so no transition.
+Common mistakes
+Mistakes Join or merge in the wrong place. Guards that overlap or leave a gap. Screens and code in an activity diagram. Messages to the wrong lifeline or
+invented operations. Diagrams that drift when requirements change; run all six checks after every change.
+In-class activity: Cancel a Booking (30 min, teams of 3 or 4)
+Use case 1 Member selects an upcoming booking. 2 System checks the session has not started. 3 Booking becomes Cancelled and the seat is freed. 4 If a
+waitlist exists, confirm the first waitlisted booking and email that member; at the same time send the canceller a receipt. 5 Member sees the
+outcome. 2a Session started: cannot cancel.
+Steps 0-5 list actions and lanes; 5-13 activity diagram with two lanes, two decisions, a fork and join; 13-23 sequence diagram with alt and opt; 23-28 audit
+with the six checks; 28-30 swap and find one disagreement. Deliverable: one sheet per team. Rubric: Accuracy 10, Pulse Fitness fit 8, Clarity 7.
+Check yourself 1 A merge diamond, because only one path is taken. 2 A dashed line with an open arrowhead. 3 The diagrams disagree, so add an alt operand. 4
+opt with the guard [receipt requested].
+Links and next
+Sources Dennis, Wixom and Tegarden (DWT), behavioral modeling chapters. OMG UML Specification. Fowler, UML Distilled. Case Packet v1.0,
+Assignments 3 and 4.
+Next Lecture 7B: state machine diagrams. Lab 3, the state machine engine, is assigned this week.

@@ -1,0 +1,48 @@
+WEEK 10, LECTURE B, PART 1 OF 6
+The Workshop Method: From Force to Decision
+
+[ON-SCREEN FIGURES (upload as sources): 2_Sponsors_Question.png at the opening; 3_Workshop_Goals.png at the goals; 4_Force_Not_Solution.png at forces; 5_Five_Questions_One_to_Three.png at questions one to three; 6_Questions_Four_Five_and_Weigh.png at questions four, five and weighing; 7_Pattern_Map.png at the pattern map; 8_Decision_Record.png at the decision record.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 1 of 6. Today's topic is applying patterns and writing method specifications. It is a workshop on the Pulse Fitness case. The lecture comes in six parts. In Part 1, we set up the method: start from a force, ask five questions, and record the decision. In Part 2, we work four problems: report creation, the waitlist promotion rule, equipment status changes with a short pause exercise, and the ClassSpot import. In Part 3, we finish with the check in desk, try the pattern widget, and cover Singleton, Builder, the anti-patterns and a pattern budget. In Part 4, we begin writing a method specification with seven parts. In Part 5, we write contracts in OCL style, turn them into code and tests, and build an error handling policy. In Part 6, we work a full specification of the cancel operation, review the mistakes that cost the most, and close.
+
+## The Sponsor's Question
+
+The figure on screen shows the developer's slide and the sponsor's question. Picture a design review for the cancel button in the Pulse Booking and Membership System, the system we call PBMS. A developer puts up one slide with six pattern names on it. Singleton, Factory, Observer, Strategy, Facade and Adapter. She is proud of it, and every name is spelled correctly. The sponsor, who has a fixed budget and a deadline that does not move, asks one question. For each of these, what problem does it solve here, and what is the plain code we would write instead? The room goes quiet. Nobody answered, because nobody had started from a problem. They had started from a vocabulary. Lecture 10A gave you that vocabulary. Today is a workshop, and the skill we practice is the sponsor's question. We will choose patterns for real Pulse Fitness problems with reasons, decline some on purpose, and then write the method specifications that a programmer and a tester can both trust.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this workshop you should be able to do five things. First, choose a pattern, or no pattern, for a Pulse Fitness design problem by stating the force, comparing the pattern with the plainest alternative, and recording the decision. Second, apply Factory, Strategy, Observer, Adapter and Facade to the booking and membership design, and write a short code sketch that says the same thing as the diagram. Third, recognize misused Singleton, speculative generality and other anti patterns, and say what to do instead. Fourth, write a complete method specification for a booking operation, with events, messages from the sequence diagram, an algorithm from the activity diagram, and an error handling policy. Fifth, write preconditions, postconditions and invariants in Object Constraint Language style, and turn them into guard clauses, assertions and test cases.
+
+## Start from the Force
+
+The figure on screen compares a weak statement with a force. Lecture 10A described seven patterns, each with a problem it solves. The workshop habit runs that sentence in the other direction. You begin with a pressure on the design, which we call a force, and only then ask whether a known structure answers it. We should use a factory is not a design statement. Two different parts of the system create reports, each kind needs different data sources, and a fourth kind is likely, that is one. Notice what it contains. It says there are several places, that they must agree with each other, and that the list is about to grow. That is the evidence a factory might help. A good force statement names what varies or what hurts, where it happens and how often. A weak one names a solution. The difference matters, because a force can be argued with, checked against the code, and withdrawn if the facts change.
+
+## Scenarios, and Assignment 5
+
+One note before we start. Lecture 10A already used a membership factory, a notification strategy, a booking observer, a payment adapter and a booking facade. Today deliberately works on different problems. We will look at report creation, the waitlist promotion rule, equipment status changes, the import of ClassSpot data, and the check in desk. There is a reason for that. Assignment 5 asks you to apply patterns to scenarios of your own, drawn from the case packet. When you get there, do not reuse an example from either lecture. Pick your own, and use the reasoning in this workshop as the template. If you copy my scenario you will copy my conclusion, and the point of the exercise is the thinking that gets you to a conclusion.
+
+## Five Questions: One to Three
+
+The figure on screen shows the first three of the five questions. Take every candidate through five questions, in a fixed order. First, what varies, and who says so? You want a requirement, a stakeholder statement or a repeated change. A guess does not count. For Pulse Fitness the case packet gives real forces, such as cross studio reports, a priority waitlist for the top tier, and a legacy system whose data must be converted. Second, in how many places does it hurt? Count call sites, branches and copies. Third, what is the plain alternative? The simplest code that works, such as an if statement, a function, a dictionary or a direct method call. Notice that the plain alternative comes before the cost of the pattern. If you price the pattern first, you will always find a way to justify it.
+
+## Questions Four and Five, and Weighing
+
+The figure on screen shows questions four and five, and how to weigh them. Fourth, what does the pattern cost? Extra classes, extra indirection, harder debugging, and learning time for new people. At Pulse that last cost is real, because front desk systems and part time developers turn over, so structure must be quick to learn. Fifth, can the decision wait? Ask whether adopting the pattern later would be cheap, and what evidence would trigger it. A second waitlist rule that nobody has requested is a hypothetical, so classes for it can wait for the second real rule. Now weigh. A pattern earns its place when question two shows several places, or question one shows real change, and when the cost in question four is smaller than the pain. If every answer is one place and no change expected, the plain alternative wins. Writing that down is a legitimate design result. A tie also goes to plain.
+
+## Where the Patterns Attach
+
+The figure on screen shows where the patterns attach in the Pulse class model. Here is the whole map before we visit each problem. The five patterns do not form a layer of their own. Each one attaches to a named relationship in the class model you already built. The factory sits where reports are requested. The waitlist promotion rule hangs off ClassSession, because ClassSession owns the waitlist. The observer hangs off Equipment, whose status matters to several parties. The adapter sits at the one boundary where Pulse deliberately does not own the other side, the ClassSpot export. And the facade sits where several front ends meet the same check in steps. The sixth panel is as important as the other five. It lists what was declined or deferred, because a good design review ends with a mix of adopted, deferred and rejected patterns, not a full set.
+
+## The Design Decision Record
+
+The figure on screen shows a design decision record. Write each decision down as a design decision record, which is only a few lines. Use the same six fields each time. The force. The options. The choice. Why. The cost you accept. And the condition under which you would revisit it. Here is one for a question that sounds boring and is not. Where does the current time come from? Cancel and check in both depend on it, and the boundary cases must be testable. The options are a global clock, passing the time into each method, or injecting a clock object deep inside. The choice is to read the system time once at the entry point and pass it down, because the contracts already take a requested at and an at. The cost is one more parameter. Notice this record documents a rejected pattern. Those are as valuable as adopted ones, because they stop the next person reopening the argument without new evidence.
+
+## Recap
+
+Recap. Start from a force, not a pattern name. Ask five questions in order, with the plain alternative before the cost. A tie goes to plain. Then record the decision, including the patterns you rejected.
+
+## Bridge to Part 2
+
+That is Part 1. We now have a method. In Part 2, we use it on real problems, starting with a report factory and the waitlist promotion rule.

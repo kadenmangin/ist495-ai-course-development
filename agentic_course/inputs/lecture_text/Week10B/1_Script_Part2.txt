@@ -1,0 +1,68 @@
+WEEK 10, LECTURE B, PART 2 OF 6
+Factory, Strategy, Observer and Adapter in Practice
+
+[ON-SCREEN FIGURES (upload as sources): 2_Report_Factory_Before_and_After.png at report creation; 3_Waitlist_Four_Options.png at the four options; 4_Sort_Key_and_Report_Export.png at the decision and report export; 5_Pause_Equipment_Question.png at the pause exercise; 6_Pause_Equipment_Answer_Observer.png at the answer and the observer; 7_Adapter_ClassSpot_Structure.png at the adapter; 8_Adapter_Mapping_Decisions.png at the mapping decisions.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 2 of 6. In Part 1 we set up the workshop method. We start from a force, not a pattern name, and a good force names what varies or what hurts, where it happens and how often. We ask five questions in order, with the plain alternative before the cost, and a tie goes to plain. We record each decision, including the patterns we reject. Now we apply the method to real problems.
+
+## Problem One: Report Creation
+
+The figure on screen shows the report creation problem, with and without a factory. Problem one is report creation. Corporate wants cross studio reports on class fill rates, no show rates and equipment downtime. That comes from the case packet. The screen is one place that creates reports. It is natural for a scheduled monthly job to produce the same reports, and that part is an illustrative assumption for the exercise. The three kinds need different collaborators. Fill rate reads sessions and bookings. No show reads bookings. Downtime reads maintenance records. A fourth kind, such as attendance by instructor, is likely within a year. Without a pattern, each caller knows every report class and how to wire it, with an if chain. Add the fourth report and three places change: the screen's chain, the job's chain and the menu text. Miss one, and the menu offers a report the job cannot produce.
+
+## The Factory Structure
+
+The structure puts one class in charge of the wiring, and callers simply ask for a result. In the sketch, ReportFactory holds a table from a kind name to a maker. A method called create looks the kind up and builds the report. If the kind is unknown, it fails loudly and never guesses. Read the UML from the code. The screen and the job each have a dependency arrow to the factory. The factory has a dependency arrow to each concrete report. Each report realizes one interface, Report, and the callers hold only that. Adding a fourth kind means one new class and one line in the table. The menu updates itself, because it reads the list of kinds from the factory. That is the whole benefit, and it comes from one place knowing the wiring.
+
+## Why a Factory, and When Not
+
+Why a factory and not just a dictionary of classes? The deciding fact is the wiring. If each report needed no collaborators, a plain dictionary of classes would do, and a factory class would be speculative generality. Here the factory is the one place that knows which data sources each report needs, so callers never see the stores. That is a real job. And when is it the wrong call? If only the reporting screen ever created reports and no fourth kind were expected, a three branch if statement in that one place is easier to read. The pattern pays for the second call site and for growth, not for the first. One more thing, from writing the report class. A no show rate needs a denominator. Bookings that were confirmed when class ended, or every booking including cancellations? The state machine defines the numerator, not the denominator. Log it for the sponsor.
+
+## Problem Two: The Waitlist Promotion Rule
+
+The figure on screen shows the four options for the waitlist rule. Problem two is the waitlist promotion rule. In the Booking state machine, a waitlisted booking becomes confirmed on the event spot opened, guarded by the condition next in line. Each waitlisted booking has its own copy of the machine, so when a seat opens, all of them are told, and only the one whose guard is true moves. But a single booking cannot know whether it is next in line. That depends on the other waitlisted bookings. Somebody else must answer the question. The case packet gives the rule. Elite members have priority on the waitlist, and within a priority level the earlier request wins. A seat can open for more than one reason. A confirmed member cancels, a membership is cancelled and its future bookings are cancelled, or a manager raises the class capacity. All of those need the same answer.
+
+## Four Options
+
+Work through four options, from the plainest to the heaviest. Option A puts an if chain inside cancel and another copy in the capacity change. That is the repeated rule problem again, so it fails here. Option B is one function on ClassSession, called nextInLine, that picks the minimum by a pair, priority first and request time second. It is one rule, owned by the class that owns the waitlist. Option C is Strategy classes, a promotion policy interface with an elite first policy and a first come policy. It is right when two or more rules must coexist and each needs its own tests. Option D reads rules from configuration, and is right when the sponsor wants to change the rule without a release. Pulse has one rule today, and it is already a sort key. Choose B, and record it.
+
+## The Sort Key, and Where Strategy Is Right
+
+The figure on screen shows the sort key decision and the report export example. Here is a useful detail. The sort key is itself a strategy. A caller can pass any function that orders bookings, so in a language with first class functions you get the benefit of the pattern without the classes. In Java the idiom is a Comparator, the textbook Strategy that the standard library has shipped for years. Move to option C the day a real stakeholder requests a second rule. Because nextInLine already has one home, that refactoring is small. Compare report export. Suppose corporate wants every report as an on screen table, a spreadsheet file or a printable document, chosen per request. That is an illustrative assumption. All three variants are live at once, and the choice is data in each request. A report exporter interface with one class per format removes an if chain from every report. Strategy pays most when several variants coexist and are chosen at run time. And it still needs a chooser, a small lookup. A pattern rarely removes a decision. It moves it to one place.
+
+## Recap
+
+Recap. A factory earns its place when several callers need the same wiring and the list of kinds grows. Strategy earns its place when variants coexist and are chosen at run time. With one rule, a sort key on the class that owns the waitlist is enough.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A coordinator flags a treadmill as needing maintenance. Four things should follow. Message the coordinator, refresh the corporate dashboard, append a maintenance record, and produce downtime figures. Decide which would be observers, which should be explicit steps inside the operation, and which are neither. Take as long as you need.
+
+## The Answer, and Problem Three
+
+The answer is on screen. Here is the answer to the pause, and it is problem three, equipment status changes. The class model has Equipment with a status, and an append only MaintenanceRecord. When a coordinator logs an issue, several reactions are wanted. Before you draw any observer, sort the reactions with one test. If this reaction fails or is missing, is the business result wrong? Appending the maintenance record passes that test, because downtime is derived from the time reported and the time resolved. Skip it and the system loses the fact that the equipment was broken. So it is an explicit step inside the operation. The coordinator message and the dashboard refresh are side effects. If one is late, nothing the business cares about is wrong. Those two are observers. The downtime report is not a reaction at all, because it is computed from the records whenever somebody runs it. Pushing derived data into a counter tends to drift out of step.
+
+## The Observer Structure
+
+The figure on screen shows the observer structure and its hazards. The structure is the classic one. The subject keeps a list, and every observer implements one interface with a single method, on status change. In the code sketch, marking equipment as needing maintenance first refuses if it is already flagged. Then it appends the maintenance record, because that is the business result, and then changes status. The status change builds an event holding the old status, the new status and the time, and loops over the observers. Look at the loop. Each call sits inside a try block, and a failure is logged and ignored. That is deliberate. One failing observer must not undo the status change, and it must not stop the others from being told. In the diagram, Equipment holds zero or more observers through the interface, and neither concrete observer is visible to it.
+
+## Hazards, and the Production Shape
+
+Observer has hazards, and each deserves a line in the specification. Observers run in no guaranteed order, so none may depend on another. A failing observer must be logged and must not undo the change. A slow observer, such as one that sends a message over a weak studio network, slows the subject when notification is synchronous, so it should hand the work to a queue and return. An observer must never change the subject it watches, or a change can trigger itself. And an observer that is attached and never detached keeps the subject alive in memory. Now the production shape. The textbook form attaches observers to each object. But in a real system the Equipment object is loaded from storage on each request and discarded, so there is nothing long lived to attach to. A shared publisher that observers subscribe to once at startup is common. The service publishes the event after the change is saved. After, because otherwise a coordinator gets a message about an issue that then fails to save. Lecture 11A returns to why.
+
+## Problem Four: The ClassSpot Export
+
+The figure on screen shows the ClassSpot adapter structure. Problem four is reading the ClassSpot export. The case packet says that ClassSpot ends its small business tier on a fixed date, that no active booking may be lost at go live, and that conversion is phased or run in parallel. So booking history and active reservations must move into PBMS. The packet does not describe ClassSpot's export format, so the field names in our sketch are an illustrative assumption. The importer wants drafts shaped like PBMS bookings, with a member, a session, a status from the Booking state machine and a creation time. ClassSpot's rows use their own names and their own state words, and the whole format is temporary. This is the adapter problem. An existing thing has the wrong interface for the code that needs it. The importer depends on a BookingSource interface it likes, and one class knows the legacy format.
+
+## The Decisions in the Mapping
+
+The figure on screen shows the decisions hiding in the mapping. The decisions hiding in the mapping are the interesting part. A cancelled row is history, not an active booking, so the adapter skips it. A row with a state the adapter does not know goes to a rejects list for a person to review. A wrong guess would put a member in the wrong state of the Booking machine. ClassSpot's waitlist has its own order, but PBMS orders by tier priority and then by request time. So the adapter keeps the original request time and does not copy a position, which lets Elite members land where the PBMS rule puts them. Finally, the import must be idempotent. During a parallel run the importer runs repeatedly, so each draft carries its legacy identifier, and the importer skips drafts it already created. A second run changes nothing. And is this an adapter or a facade? Both wrap something. An adapter makes one existing interface fit the shape the client expects. A facade gives many classes a simpler front.
+
+## Recap
+
+Recap. Make a reaction an observer only when its failure leaves the business result intact, keep the record explicit, and publish after the save. Use an adapter to isolate a foreign, temporary format, never guess a status, and make the import idempotent.
+
+## Bridge to Part 3
+
+That is Part 2. We have worked four of the five problems. In Part 3, we finish with the check in desk, try the pattern widget, and then cover Singleton, Builder, the anti-patterns and a pattern budget.

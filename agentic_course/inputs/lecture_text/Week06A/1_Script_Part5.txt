@@ -1,0 +1,60 @@
+WEEK 6, LECTURE A, PART 5 OF 6
+Visibility, Associations and Multiplicity
+
+[ON-SCREEN FIGURES (upload as sources): 2_Visibility_Markers.png at visibility; 3_Six_Classes_and_a_Note.png at the whiteboard with a note; 4_Exercise_Instructor_Sessions.png at the pause exercise; 5_Answer_and_Multiplicity_Values.png at the answer and the values; 6_Reading_Both_Ways.png at reading multiplicity; 7_Rules_and_Many_to_Many.png at business rules and the Booking class; 8_Special_Relationships.png at the three special relationships.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture A, Part 5 of 6. In Part 4 we added brainstorming, which draws on what people know that the text omits, and patterns, such as the reservation shape and a thing with its history. We cross-checked classes against use cases in both directions. Then we drew a class: three compartments, a singular capitalized name, attributes written visibility, name, colon, type, and operations with parentheses and a return type. Now we say who may use what, and we connect the classes.
+
+## Visibility
+
+The figure on screen shows the four visibility markers. Visibility is the notation for the encapsulation decision from earlier. There are four markers. Plus is public, so any class may use the member. Minus is private, so only the class that declares it may use it. Hash is protected, so the class and its subclasses may use it. And tilde is package, so classes in the same package may use it. Watch what a reader learns from one symbol. Seeing a minus on status tells you that the only way to change a Booking's status is through the Booking's own operations. Seeing a plus on confirm says other classes are allowed to ask for that. That is a design decision recorded in one character. The two ends are easy to say. Public can be called from anywhere. Private is reachable only inside the same class. Protected and package are the two that students blur, so keep the subclass and the same package straight in your head.
+
+## What People Actually Do
+
+The bottom of that figure shows the usual convention. What do people actually do? The usual convention is private attributes and public operations. That is the encapsulation rule made visible. The Booking's status is private, so the only way to change it is through confirm, waitlist, cancel or check in. Protected starts to matter once generalization appears. An Instructor is a kind of StaffMember, and it may need data that the StaffMember class keeps from everyone else. Package visibility is uncommon in domain models, so do not worry about it much now. And analysis diagrams often omit visibility completely, adding it when design begins. So how much should you show? For Assignment 4, the graded requirements are typed attributes and operations that make sense for the domain. Visibility is a nice thing to show if you can do it correctly, but a wrong plus or minus is worse than none. Add it where you are sure.
+
+## The Whiteboard Again, and Notes
+
+The figure on screen shows the six classes, with a note. Back to the whiteboard. The six classes from Book a Class are now drawn properly, with typed attributes and operations. Look at what else the notation gives us. A note is a small box with a folded corner, joined to a class by a dotted line. Use one to explain a decision the notation cannot express. For example, a note on Booking could say that the waitlist is the set of bookings whose status is Waitlisted, and that a WaitlistEntry class would be added if joining time or position became a requirement. Keep every class focused, with only the attributes and operations the business needs, and with a name that makes the reason for the class obvious. And treat the diagram as a living artifact. The first version is a draft. You improve it every time a use case, a stakeholder or a cross-check corrects it. A class diagram that never changes after the first sitting was probably never really checked.
+
+## Recap
+
+Quick recap. A class has three compartments, name, attributes and operations, with a singular capitalized name. Attributes are written visibility, name, colon, type. Operations add parentheses and a return type. Plus is public, minus is private, hash is protected and tilde is package. Private attributes and public operations is the usual pattern.
+
+## Take a Moment: Instructors and Sessions
+
+Take a moment, and pause here if you like. At Pulse Fitness, every class session is taught by exactly one instructor, and an instructor may teach many sessions, or none yet. The question is on screen. Write the multiplicity at both ends of the line between Instructor and ClassSession, and read it back in both directions. Then say how you would handle the fact that members and sessions are many to many. Give yourself about two minutes.
+
+## Associations
+
+Here is the answer to the pause. The left side of the figure on screen shows it. The number beside the Instructor end is one, and beside the ClassSession end it is zero to many. Read it both ways. One instructor teaches zero or more sessions, and each session has exactly one instructor. If your first instinct was to reverse the numbers, you are in good company, because that is the most common slip in this topic. We will fix the habit in a moment. First, what is the line itself? Classes alone are a list. Relationships turn the list into a model. The basic relationship is an association, a line that says objects of one class are linked to objects of the other. It exists when something in a use case needs to travel from one object to the other, such as from a booking to its member. You may name the association with a verb, like teaches, and name the roles at each end, such as instructor and session. Naming is optional, but worth doing when a bare line would be ambiguous.
+
+## Multiplicity
+
+The right side of that figure lists the multiplicity values. Multiplicity says how many objects at one end can be linked to a single object at the other end. You write it at the end of the line, next to the class it describes. The common values are few. One means exactly one. Each booking belongs to exactly one class session. Zero to one means optional, at most one, such as a studio having a single acting manager during a hiring gap. That one is illustrative. Zero to many, which you may also write as a plain star, means any number including none. A member may have no bookings yet, or many. One to many means at least one. A team-taught session would have one or more instructors. And you can state a range, such as two to four, if the business has a rule like that. A session might need at least two booked members to run. That, too, is an illustrative rule, not from the case packet.
+
+## Reading Multiplicity from the Far End
+
+The figure on screen shows the correct version, and the backwards one. Here is the rule for reading, and I want you to treat it like a habit. Start at one class and look at the number beside the other one, the far end. Look at the diagram. The number beside Booking says how many bookings go with one member. The number beside Member says how many members go with one booking. So with one at Member and zero to many at Booking, we read one member has zero or more bookings, and each booking belongs to exactly one member. Now swap the numbers. The diagram says each booking belongs to many members, and each member has exactly one booking. That is nonsense for a gym, but the line looks identical, so you would not notice from the shape. Only reading it aloud catches it. Assignment 4 takes points off any pair of multiplicities that contradicts itself, and Lab 2 checks multiplicity tokens by program. So read every association in both directions before you submit.
+
+## Multiplicity Records Business Rules
+
+The left side of the figure on screen shows what a number says about the business. Multiplicity does more than count. It records business rules. Put a one beside Studio on the line to ClassSession, and you have said a session cannot exist without a studio. Put a one beside Instructor, and you have said each session has exactly one instructor. That is a modeling decision, not a fact of nature. If Pulse allows co-teaching or last-minute substitutes, the number becomes one or more, or the model needs a second role, and you should ask a stakeholder. Or consider Member to Membership, which our model draws as one to zero or more. Why zero? A lapsed member has no active membership, and the past ones form a history. If the sponsor says only the current membership matters, the number changes. Every number on your diagram is a claim about the business. When you cannot back one up, write the doubt on a note and carry it to the next stakeholder meeting.
+
+## Many to Many, and the Booking Class
+
+Now to the last pause question. The right side of that figure shows the answer. Members and sessions are many to many. A member books many sessions, and a session holds many members. A bare many-to-many line has nowhere to put facts about one particular booking, such as when it was made or whether it is Confirmed or Waitlisted. The solution is to make the link itself a class. Booking sits between Member and ClassSession, and splits the many-to-many into two one-to-many associations. One member has zero or more bookings. One session has zero or more bookings. UML also offers an association class, a class attached to an association line, and many analysts simply promote the link to a full class when it has a life of its own. Pulse's Booking does, with its status, its creation time and its operations. This is the reservation pattern from earlier, and now you can see why recognizing a pattern saves time.
+
+## Three Special Relationships, Introduced
+
+The figure on screen shows the three special relationships. Three other relationships appear in the Pulse model. Today I only introduce them, because Lecture 6B teaches how to choose among them and how to defend the choice. Aggregation is a whole and part association, drawn with a hollow diamond at the whole end. Studio and Equipment is our example. Composition is a stronger whole and part relationship, drawn with a filled diamond, where the part cannot outlive the whole. And generalization is an is-a relationship, drawn as a line with a hollow triangle pointing at the more general class. Instructor and PersonalTrainer are each a kind of StaffMember. One warning for now. Do not use these to mean related to. A plain association is the default. Reach for a special relationship only when you can justify it with a reason you could say out loud to a stakeholder.
+
+## Recap
+
+Quick recap. An association is a line that exists because a use case needs to travel along it. Read multiplicity from the far end and in both directions, and treat each number as a claim about the business. Split many to many with a class for the link. Aggregation, composition and generalization are introduced here and developed in Lecture 6B.
+
+## Bridge to Part 6
+
+That is Part 5. An association is a line that exists because a use case needs to travel along it. We read multiplicity from the far end and in both directions, we treat each number as a claim about the business, and we split many to many with a class for the link. In Part 6, we put every technique to work. We grow the Pulse Fitness model round by round, from one use case to eleven classes, and then finish with the five mistakes to avoid.

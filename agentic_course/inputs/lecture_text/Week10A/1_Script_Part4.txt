@@ -1,0 +1,48 @@
+WEEK 10, LECTURE A, PART 4 OF 6
+Structural and Behavioral Patterns, and Choosing One
+
+[ON-SCREEN FIGURES (upload as sources): 2_Facade.png at Facade; 3_Adapter.png at Adapter; 4_Adapter_Payoffs_and_Test.png at payoffs and the test; 5_Strategy.png at Strategy; 6_Observer.png at Observer; 7_Observer_Why_and_Cost.png at Observer in use, and its costs; 8_Choosing_a_Pattern.png at choosing a pattern.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 4 of 6. In Part 3 we defined a pattern as a named solution to a recurring problem, with a structure and a cost. We saw Singleton, which gives one shared instance and a hidden global as its price. We saw Builder, which assembles an object with many options, and Factory, which moves the choice of what to create into one place. Now the structural and behavioral patterns.
+
+## Facade
+
+The figure on screen shows the Facade structure. Now the structural patterns, which are about how classes fit together. Facade first. The problem: a group of collaborating classes is hard to use correctly, and many callers repeat the same sequence of calls. Booking a class is exactly that. Check the membership, check capacity, create the booking, confirm or waitlist it, and send a message, in that order. If the member app and the front desk console each write that sequence themselves, sooner or later one of them forgets the capacity check. A facade is a class with a few simple operations that calls the classes behind it. BookingFacade offers bookClass, cancelBooking and checkIn. Callers depend on the facade only, and in UML the dependency arrows run from the facade to the classes it coordinates. The BookingService from Lecture 8A plays this role.
+
+## Adapter
+
+The figure on screen shows the Adapter structure. Adapter. The problem: code you want to reuse has the wrong interface for the code that needs to call it. The case packet says Pulse keeps its existing payment gateway, and the Pulse Booking and Membership System, or PBMS, must integrate with it rather than replace it. Billing code wants to say charge, giving a member and an amount of money. The vendor's software development kit, the SDK, wants createCharge, giving a whole number of cents and a card token. Those interfaces do not match, and they are not ours to change. The solution has three parts. The billing code depends on an interface we define, called PaymentPort. A PaymentGatewayAdapter implements that interface. And inside, the adapter holds the vendor's class, converts money to cents, finds the token, and translates the vendor's error codes into errors the domain understands.
+
+## Adapter Payoffs, and a Test
+
+The figure on screen shows the payoffs and costs, and the test against Facade. Two payoffs. If Pulse changes payment provider, only the adapter changes. And tests can use a fake PaymentPort that never touches a real card. This is the physical architecture layer from Lecture 8A doing its job: vendor types stay outside the problem domain. The costs are another layer and some mapping code. Differences that do not map cleanly, such as timeouts and partial failures, still need real decisions. Adapter and Facade look alike on a diagram, since both stand in front of other classes, so use this test. An adapter makes one interface fit the one you expect. A facade offers a simpler front to many classes. The first is about compatibility. The second is about convenience.
+
+## Strategy
+
+The figure on screen shows the Strategy structure. Now the behavioral patterns. Strategy: a behavior has several interchangeable versions, and the choice must be made at run time without conditional code in the caller. Members choose email, text message or push notification for reminders. Without a pattern, the reminder code is full of if and else on the preferred channel, and each new channel means editing it. With Strategy, an interface called NotificationStrategy declares one operation, send. Each channel is a class that implements it. A Notifier class holds a reference to the interface, picked from the member's preference, and just calls send. A chat channel next year is one new class and no change to the reminder code. The waitlist promotion order is another candidate. If studio managers want to try different orders each season, each order is a strategy.
+
+## Observer
+
+The figure on screen shows the Observer structure. Observer. The problem: when one object changes, several others must react, and the changing object should not know who they are. The structure has two roles. The subject keeps a list of observers and offers attach and detach. The observers implement a small interface with one operation, here called onChange. When the subject's state changes, it calls onChange on every observer in its list, handing each an event object that describes the change. In the diagram, Booking points to the BookingObserver interface with multiplicity zero to many, which says it holds any number of observers. And MemberNotifier, RosterView and FillRateCounter realize the interface. That is the dashed line with the hollow triangle, the same notation you used for realization in the payment adapter.
+
+## Why Pulse Would Want Observer
+
+The figure on screen shows the coupling comparison. Why would Pulse want this? When a Booking changes status, three things must happen. A message goes to the member. The front desk roster refreshes. And the fill rate figure that corporate reads is updated. Without the pattern, Booking calls all three directly. In Lecture 8A terms, its efferent coupling goes up by three, and every new listener, say an equipment dashboard, means editing Booking again. With the pattern, Booking depends on one interface. Count it. Three direct dependencies become one. And adding a fourth observer edits no existing class. The status moves from waitlisted to confirmed, Booking builds an event, and the same event travels to each observer in turn. Booking never learns what any of them does with it.
+
+## The Costs of Observer
+
+The costs are real. The order of updates is not guaranteed, so no observer may depend on running before another. If notification is synchronous, a slow observer slows the subject. A forgotten detach leaves a dead observer in the list, which leaks memory and sends messages nobody reads. And a chain, where one observer's reaction changes another object that has observers of its own, is hard to trace in a debugger. Do not confuse Observer with Strategy. A strategy is one chosen worker that does a job for its caller. Observers are many passive listeners who are told that something happened. The easiest check is the verb. A strategy is called to do something. An observer is told something has been done.
+
+## Choosing a Pattern
+
+Choosing a pattern starts from the problem sentence, not from the pattern name. Listen for the tell tale phrases. Exactly one, reachable from everywhere: Singleton. Many optional parts and a long constructor: Builder. Callers keep deciding which kind to create: Factory. Everyone repeats the same sequence of calls: Facade. The interface does not match: Adapter. Several interchangeable ways to do one job: Strategy. When this changes, many things must react: Observer. On the lecture page there is a pattern cards widget, and the figure on screen is a still picture of the table of tell-tale phrases. On the page, each card shows the problem, the UML structure, the Pulse example and the trade offs. A second mode, called which pattern fits, gives you ten problems, and two of them have no pattern as the best answer. A stateless helper does not need a singleton, and a rule with only one version does not need a strategy.
+
+## Recap
+
+Recap. Facade gives callers one front door. Adapter makes an interface you do not control fit the one you expect. Strategy swaps one algorithm for another behind an interface. Observer lets a subject announce a change without knowing its listeners. Start from the problem sentence, and remember that sometimes no pattern is needed.
+
+## Bridge to Part 5
+
+That is Part 4. Start from the problem sentence, and remember that sometimes no pattern is needed. In Part 5, we look at reusing working code, at six checks for improving a design without optimizing too early, and at the Object Constraint Language.

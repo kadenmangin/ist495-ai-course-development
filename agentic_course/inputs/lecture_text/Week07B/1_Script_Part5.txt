@@ -1,0 +1,52 @@
+WEEK 7, LECTURE B, PART 5 OF 6
+The Canonical Booking Machine, and Which Flows Become Transitions
+
+[ON-SCREEN FIGURES (upload as sources): 2_Booking_Machine.png at the Booking machine; 3_Exclusivity_Review.png at the exclusivity review; 4_Lab3_Engine.png at the engine; 5_Flow_to_Transition_Test.png at the six flows; 6_Consistency_Note.png at the discrepancy; 7_Pause_Path_A_and_B.png at the pause exercise; 8_Pause_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture B, Part 5 of 6. In Part 4 we met the internal transition, which runs its effect without leaving the state, and the deferred event, which waits in the pool until a state that can handle it is reached. We saw them in a login with lockout and in an online order, and we learned that an empty cell on the grid is a question for a stakeholder. Now we apply all of it to the machine everyone shares.
+
+## The Happy Path
+
+The figure on screen shows the canonical Booking machine, with the happy path in blue. Now the machine everyone shares. This is the canonical Pulse Fitness Booking machine, the one in Lab 3, and every other model in the project must agree with it. Walk the happy path first. A booking starts at Requested. The system checks capacity, and the event capacityChecked arrives with the guard seats available. The booking becomes Confirmed. Hours or days later, on class day, the member arrives and the associate sends checkIn. The guard says on class day, before class end, and the booking becomes CheckedIn. When the class ends, classEnds arrives, and CheckedIn moves to Completed with no guard at all. Four states, three arrows, and it reads like a sentence. The member asked, the class had room, the member showed up, the class happened. Every Pulse Fitness stakeholder could follow that without knowing UML, and that is the point of the diagram.
+
+## The Unhappy Paths
+
+Now the unhappy paths. If the class is full, capacityChecked with the guard class full sends Requested to Waitlisted. When someone cancels and a spot opens, spotOpened arrives with the guard next in line, and the first waiting booking becomes Confirmed. A waitlisted member can also change their mind. memberCancels from Waitlisted has no guard at all, because there is nothing to protect. They simply leave the line. A Confirmed booking can be cancelled too, but only before the class starts, so that arrow has the guard before class start. Four arrows added. Now do the exclusivity review on the pairs that share a source and an event. Requested on capacityChecked, seats available against class full, exclusive. Waitlisted has two different events. Confirmed has three different events, so nothing collides. Eight arrows in total, and no overlapping guards anywhere.
+
+## Reading It Closely
+
+The figure on screen shows the pairs that share a source and an event. One more detail to read closely. The event classEnds appears on two arrows. From Confirmed it goes to NoShow with the guard never checked in. From CheckedIn it goes to Completed with no guard. Is that a collision? No, because the two arrows leave different states. The exclusivity rule is about one source state and one event. At any moment a booking is in exactly one state, so only one of those arrows can even be considered. A fair question is whether the guard never checked in is needed at all, since a booking still in Confirmed has by definition never been checked in. It is redundant. The canonical machine keeps it as a readable note of intent, and the lab uses it as a guard key. A redundant guard is a smell, because it invites overlap later. But it is not a defect. Overlap is the defect.
+
+## Lab 3
+
+The figure on screen shows the three jobs of the lab's engine. Lab 3 turns this diagram into a small engine. You build a general machine, then configure it with exactly the Booking machine you just saw. The guard keys in the lab are the same ideas in code, like seats_available and class_full. One function finds the available transitions for a state, an event, and a context of true and false guard values. Another, fire, returns the new state. And here is the lecture's point turned into a test. If fire finds zero matching transitions, it raises an error, because the event is not legal here. If it finds more than one, it raises an error that says ambiguous, instead of quietly picking the first. A third function walks the arrows from the initial state, ignoring guards, to find states nobody can reach. The write up asks you to explain why the engine treats two matches as an error. If you understand the last two segments, you already have the answer. See the week overview for the due date.
+
+## From Use-Case Flows to Transitions
+
+The figure on screen shows the test, and the six flows run through it. Now a skill that connects this week to Week 5. A fully dressed use case lists a main flow and alternate flows. Students often assume that every alternate flow becomes a transition. It does not, and learning the test will save you from a cluttered diagram. The test is this. Does the flow end with an object that has a state machine sitting in a different state than before? If yes, you have a transition, and the condition that selects the flow becomes the guard. If the flow is a refusal, or it never creates the object in the first place, there is no movement of that object, so there is no transition. The refusal is still real behavior. It belongs in the use case description. It just does not belong on this object's diagram. Let's run six real flows through that test.
+
+## Six Flows
+
+Flow one, Book a Class, seats available. The use case creates a Booking, and its first move is Requested to Confirmed on capacityChecked, guard seats available. Transition. Flow two, the class is full and the member joins the waitlist. That is the other guard on the same event, Requested to Waitlisted. Transition. Flow three, the membership is not active and the booking is refused at step two. No Booking was created, so there is no object, and no machine. Only the Membership machine was read. No transition. Flow four, at check in there is no booking today, so the associate offers a walk in. That is a different use case that creates a new Booking from the start. No transition on the booking that does not exist. Flow five, the membership is frozen, so check in is blocked. The use case refuses before checkIn is ever sent, and the Booking stays Confirmed. No transition. Flow six, a member tries to cancel after the class began. The guard before class start is false, the event is discarded, and the state is unchanged. No transition.
+
+## An Honest Note About Consistency
+
+The figure on screen shows the two documents that disagree. A final honest note about consistency. The sample check in description from Assignment 3 says the system verifies the class has not yet started. The canonical Booking machine says check in is allowed on class day, before class end. Those are not the same rule. A member who arrives ten minutes late fits one and not the other. For Lab 3 and for the exam, the canonical machine governs. But in a real project you would not shrug. You would take the question to the sponsor, decide which rule the business wants, and then change both documents in the same sitting. This is the everyday value of having a state machine next to your use cases. It gives the two models a place to disagree out loud, instead of in the code, months later. Models that cannot contradict each other are rare. Models whose contradictions are cheap to find are what we are building.
+
+## Recap
+
+Recap. The Booking machine starts at Requested and has three endings. A flow becomes a transition only when it moves an existing object to a new state. Refusals, and flows that never create the Booking, produce no transition, and the guard on a transition comes from the condition that selects the flow.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A Premium member is Active with no bookings ahead. Frozen defers changeTier. Run two paths. Path A, freeze, request Elite, unfreeze. Path B, freeze, request Elite, cancel. After each event, write the state, the pool, and the tier.
+
+## The Answer
+
+The answer is on screen. Let's check your answer, because it is the heart of the design we are about to build. Path A. The member freezes, and the machine is Frozen with an empty pool, tier Premium. The member asks for Elite. Frozen defers changeTier, so the machine stays Frozen, the pool now holds changeTier Elite, and the tier is still Premium. Then unfreeze. The machine leaves Frozen and enters Active. Now the pool is scanned. Active does not defer changeTier, so it is released. Its guard is, tier differs, and Elite differs from Premium, so the internal transition fires and the plan is re-priced. Final tier, Elite. Path B is the same for two steps. Then cancelRequested sends the machine to Cancelled, a final state. Nothing can ever handle the waiting request, so it is discarded with the pool. The tier stays Premium. If you got both, you understand deferral.
+
+## Bridge to Part 6
+
+That is Part 5. You can replay deferral on paper, and you can see why the Membership machine will lean on it. In Part 6, we design the whole Membership machine in four moves, test it on the page widget, hunt for gaps with the grid, and close with the mistakes I see most.

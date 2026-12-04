@@ -1,0 +1,48 @@
+WEEK 11, LECTURE B, PART 1 OF 6
+Separation of Concerns and the Data Access Layer
+
+[ON-SCREEN FIGURES (upload as sources): 2_Month_Five_Switching_the_Database.png at the opening; 3_Five_Goals_of_Lecture_11B.png at the goals; 4_One_Reason_to_Change.png at separation of concerns; 5_One_Request_Through_the_Layers.png at the layers; 6_Five_Jobs_of_the_DAL.png at the five jobs; 7_Policy_Rules_vs_Integrity_Rules.png at where rules live; 8_Interface_the_Domain_Owns.png at the interface.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 1 of 6. Today's topic is the data access layer: separation of concerns, mapping, object-relational mappers and CRUD. The lecture comes in six parts. In Part 1, we meet separation of concerns and the five jobs of the data access layer. In Part 2, we separate entities, data transfer objects and table rows, and compare plain SQL with an ORM. In Part 3, we look at the impedance mismatch and the N plus one problem, then turn the class diagram into tables. In Part 4, we map generalization and deletes, then cover connections and transactions, with a pause exercise. In Part 5, we cover errors, create, read, update and delete as SQL, and SQL injection, with a second pause exercise. In Part 6, we follow one booking request end to end, check the design against the case packet, and close with the mistakes that cost the most.
+
+## Month Five at Pulse
+
+The figure on screen shows the Pulse project in month five, when the database has to move. Picture the Pulse Fitness project in month five. The booking system works. Then a decision comes down from the steering group: the database is moving. Maybe to a cloud service, maybe because the fifth studio, Northside, needs it. A developer opens the code to make the switch and finds a problem. The query that loads a member's bookings, written in Structured Query Language, or SQL, is pasted into four different places. The booking screen, the check-in console, a report, and the waitlist job. Worse, the rule that Basic members may book only off-peak classes sits in the middle of one of those queries, tangled up with the table names. Changing the database now means editing business rules. Changing a business rule means touching storage code. Everything gets retested, and every change is nervous. This lecture is about how to prevent that situation, with one idea, called separation of concerns, and one layer, the data access layer.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. One, explain separation of concerns and list the five jobs of a data access layer, the DAL, saying what belongs in the business rules and what belongs at the storage boundary. Two, tell an entity from a data transfer object, a DTO, from a row in a table, and design a persistence class for a business class. Three, turn a class diagram into tables, including foreign keys, junction tables, the three ways to store a generalization, and the rule for cascading deletes. Four, compare writing SQL by hand with using an object-relational mapper, an ORM, and name what it costs you. And five, translate the four operations create, read, update and delete into parameterized SQL, explain how injection works, and put connections and transactions in the right layer. Lab 5 and the schema part of Assignment 5 lean on all of this.
+
+## One Reason to Change
+
+The figure on screen separates a business concern from a storage concern. Start with a simple observation. Every piece of a program has reasons to change, and a well-built piece has one main reason. Take two facts about Pulse. A Basic member may book only off-peak classes while a Premium member may book any class. That is a business concern, and it changes when Pulse changes its pricing. Now the fact that bookings are stored in a table called bookings. That is a storage concern, and it changes when Pulse changes database or adds a studio. Separation of concerns means keeping those two apart, so that each can change without the other noticing. Here is an everyday picture. A lamp does not know whether the electricity behind the wall socket comes from the sun or from a power station. The socket is a stable interface, and everything behind it can be swapped. Your business classes should treat storage the same way.
+
+## The Layers
+
+The figure on screen shows one booking request through the layers. In the layered design from Week 8, the problem domain layer holds the classes that model Pulse, Member, Booking, ClassSession and the rest. Below it sits the data management layer, and the part of that layer that the rest of the program touches is the data access layer, or DAL. A request starts at a screen, passes through the domain, reaches the data access layer, and finally hits the database. The answer travels back the same way. At every boundary the data changes form. On the way in it is a request object, then a business object, then a SQL command. On the way back it is rows, then a business object again, then a summary built for the screen. The data access layer is the translator in the middle, and its whole value is that nobody else has to speak the database's language.
+
+## The Five Jobs
+
+The figure on screen shows the five jobs of the data access layer. The DAL has five jobs, and it helps to know all five by name. The first is connecting and managing connections. Before any data moves, the layer has to open a link to the storage system, keep it healthy, and close it. We will give that a whole section later. The second job is building and running commands. For a relational database that means generating SQL and executing it. When the domain says, give me the bookings for member twelve, the DAL turns that sentence into a select statement, with the right table, the right filter and the right order, and sends it. The domain never sees the statement. It sees a list of bookings. If the storage were a document store instead, the same sentence would become a different command, and again the domain would not know. The command language is a storage detail, and the DAL owns it.
+
+## Mapping, Errors and Transactions
+
+Job three is mapping. A row has columns, and a business object has attributes and behavior. On the way in, the DAL reads a bookings row and builds a Booking object from it. On the way out, it takes a Booking and writes its status into the status column. Job four is handling errors and exceptions. Databases fail in particular ways, a duplicate email, a missing key, a dropped connection, and the DAL translates those into something the rest of the program can act on, like the message, that email is already registered. Job five is supporting transactions. Cancelling a booking and promoting the next waitlisted member are two writes, and they must succeed or fail as one unit. The DAL is where the code asks the database for that guarantee. Notice what is not on the list. Nothing here decides whether a member is allowed to book. The DAL moves data faithfully. It does not judge it.
+
+## Which Rules Live Where
+
+The figure on screen shows the two kinds of rules. Here is where students argue, so let me give you a test. There are two kinds of rules. A business policy rule says what Pulse wants. A full class means the booking is waitlisted. Elite members go first on the waitlist. Those live in the domain, where they can be read, tested and changed without touching storage. A data integrity rule says what the stored data must always satisfy. A booking must point at a member who exists. An email must be unique. A status must be one of the seven Booking states. Those live at the storage boundary, in the schema and the DAL, because every caller, including next year's report script, must obey them. When you are unsure, ask whether the rule would still be true if Pulse changed its pricing tomorrow. If yes, it is integrity. Lab 5 sits on this line. It has no separate domain, so its DAL plays both roles, and that is fine for a small lab.
+
+## The Interface the Domain Owns
+
+The figure on screen shows the interface the domain owns. One more design move makes the separation real. The domain owns an interface, call it BookingStore, that lists what it needs: find a booking, add a booking, list the bookings for a member. The data access class, BookingDal, implements that interface. The picture matters here. Calls flow toward the database, but the source-code dependency points the other way, at the domain, which is exactly the arrow direction you drew on the Week 8 package diagram. The payoff is practical. Because the domain only knows the interface, you can write a second implementation, a FakeBookingStore that keeps bookings in a plain list. Now the booking rules can be tested in milliseconds, with no database running. And when the database changes, you rewrite BookingDal and nothing in the domain moves. That is separation of concerns paying you back.
+
+## Recap
+
+Quick recap. Keep business rules and storage mechanics apart so each has one reason to change. The data access layer has five jobs: connect, run commands, map data, handle errors, and support transactions. Policy rules live in the domain, integrity rules live at the storage boundary, and the domain owns the interface that the data access class implements.
+
+## Bridge to Part 2
+
+That is Part 1. Business rules and storage mechanics now have separate homes, and the data access layer has five named jobs. In Part 2, we look at the objects that cross those boundaries: entities, data transfer objects and table rows. Then we compare plain SQL with an object-relational mapper.

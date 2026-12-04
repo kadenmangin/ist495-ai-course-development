@@ -1,0 +1,60 @@
+WEEK 8, LECTURE A, PART 5 OF 6
+Counting Dependencies, and Choosing Custom, Packaged or Outsourced
+
+[ON-SCREEN FIGURES (upload as sources): 2_Instability_and_LCOM.png at the two measures; 3_Coupling_Ripple_Widget.png at the ripple widget; 4_Pause_Instability_Question.png at the pause exercise; 5_Pause_Answer.png at the answer; 6_Three_Sources.png at the three sources; 7_Packaged_and_Outsourcing_Details.png at the details; 8_Choosing_Factors.png at the four factors.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture A, Part 5 of 6. In Part 4 we studied cohesion at three levels: method, class, and generalization and specialization. We learned connascence, a way to compare dependencies by strength, locality and degree, with static forms you can see in code, and dynamic forms that appear at run time. The usual repair is to weaken the form. Now we count dependencies, and then step back to ask where a system comes from.
+
+## Instability
+
+The figure on screen shows both counting measures. Instability is on the left. Connascence describes how each dependency behaves. A simpler measure just counts them, and Lab 4 asks you to program it. For one module, efferent coupling, written C E, counts the distinct modules it depends on, the outgoing arrows. Afferent coupling, written C A, counts the distinct modules that depend on it, the incoming arrows. Instability, I, equals C E divided by the sum of C A and C E, and runs from zero to one. At zero, the module depends on nothing and others depend on it, so it is stable: hard to change, because many modules would feel the change. At one, it depends on others and nothing depends on it, so it is unstable: easy to change, because nobody else is hurt. On the figure, BookingService has three arrows out and two in, so I equals three fifths, point six. MembershipService has one out and two in, so point three three. A module with no links at all has a zero denominator, so its instability is undefined, and your code must handle that case.
+
+## The Coupling Ripple Widget
+
+The lecture page has an interactive coupling ripple widget, and the figure on screen is a still picture of it. On the page you pick a module and a kind of change, and the modules that must change too turn red. The figure shows three cases on eight Pulse Fitness modules. In the first panel, I make an internal change to BookingRepository, only its implementation. Nothing turns red, because every dependent uses its public interface. In the second panel, I change its interface, a renamed operation, and its two dependents turn red. In the third panel, the tight preset, several modules now reach into the repository's internals. The screen reads the status column and interprets the codes itself. With the same internal change as before, six of the other seven modules light up. The graph hardly looks different. There are only a few more arrows. What changed is the strength of the connascence. On the page you can also try the creep slider, one shortcut at a time, and the button that puts an interface in front of a module. These are illustrative graphs, not measured data.
+
+## A Cohesion Score
+
+Now look at the right half of the same figure. There is a matching measure for cohesion inside a class. One well known family is called lack of cohesion of methods, L C O M. The simple version we use in Lab 4 looks at every pair of methods and asks whether the two touch at least one attribute in common. Count the pairs that do, call that Q, and the pairs that share nothing, call that P. Then L C O M is P minus Q, floored at zero. Take our BookingManager. Confirm uses status and seats left. Waitlist uses status and waitlist position. Email receipt uses member email and receipt total. Print receipt uses receipt total and printer name. Of the six pairs, confirm and waitlist share status, and the two receipt methods share receipt total. The other four share nothing. So Q is two, P is four, and L C O M is two. The score points at the seam: split it, and each half scores zero. A score only flags a suspect. You still decide by asking what each class stands for.
+
+## Recap
+
+Recap. Connascence means a change to one component forces a change to another, judged by strength, locality and degree. Static forms are visible in code, dynamic forms appear at run time, and the fix is usually to weaken the form. Instability is C E over the sum of C A and C E. L C O M is pairs sharing nothing minus pairs that share. Lab 4 builds it in code.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Here are four Pulse Fitness modules. ClassBrowser depends on BookingService. ReportingService depends on BookingService and on BookingRepository. BookingService depends on BookingRepository. Compute C E, C A and instability for all four, then say whether any dependency points from a more stable module toward a less stable one.
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. ClassBrowser has one arrow out and none in, so instability one. ReportingService has two out and none in, also one. BookingService has one out and two in, so one third, point three three. BookingRepository has none out and two in, so zero. Every arrow runs from higher instability to lower, so the direction is healthy.
+
+## Custom Development
+
+The figure on screen shows the three sources of a system. Now to a different kind of dependency, one outside the code altogether. Before detailed design goes far, an organization decides where the system will come from. Build it, buy it, or hire someone to build it. The first is custom in house development: the organization writes the system from scratch with its own people. You get total control, a system that fits your processes exactly, and skills that grow inside the firm. You also take on all the risk, since it needs technical and business knowledge in house, long hours of effort and a capable project manager, and cost and schedule are hard to predict.
+
+## Packaged Software
+
+The figure on screen shows the details of packaged software. The second answer is packaged software, written by a vendor for many customers and bought, licensed or subscribed to. Packages range from small single purpose tools and reusable components up to enterprise resource planning systems, called E R P, that cover a whole organization. Two ideas come with them. The first is customization. Most packages let you configure parts so that certain features behave your way. Changing settings the vendor provides is safe. Changing the vendor's own code is risky, because every later upgrade has to be reapplied around your changes, so the more you customize, the more of the package you now own. The second idea is the workaround. When the package cannot do something you need, a common answer is a small program you write yourself that plugs into the package through its interfaces. A workaround leaves the vendor's code alone, but you must keep it working as the package changes. Packaged software trades fit for speed and a lower starting cost.
+
+## Legacy Integration
+
+The third idea with packages is legacy integration, and it is often the most underestimated part of buying software. A package rarely stands alone. It must exchange data with the systems you already have, which means converting old data and building interfaces. Pulse Fitness has three disconnected tools today: ClassSpot for booking, FitBill for membership billing, and paper for equipment, plus a payment gateway it must keep. Any packaged option has to be connected to all of that, and the existing bookings must survive the switch without a member losing a reservation. Notice how this looks through today's lens. Every interface you build is a dependency, and every shared meaning, like a status code or a member identifier, is connascence. So integration with a vendor's package is exactly the same design problem as inside your own code, with a longer distance and a counterpart you cannot edit.
+
+## Outsourcing
+
+The lower half of the figure shows the two shapes of money. The third answer is outsourcing. You engage an outside firm or individual to create the system, and sometimes to run it. It is an alternative to both of the other strategies, since the vendor might write custom software or configure a package for you. Because some decisions pass to the vendor, you need clear two way communication and active vendor management. Organizations outsource to cut costs, and some do it to reach skills they could not hire. When you compare offers, the money has two shapes. A fixed price contract sets the cost of a defined scope up front. You get predictability, but changes to scope are priced as extras, and the vendor builds risk into the price. A variable cost arrangement, such as time and materials or ongoing support charges, bends to changing needs, but the total is open ended. Most outsourced work has both. And the vendor's team sits at the greatest possible distance, so the agreement must be a weak form: a named, documented interface and a contract.
+
+## Choosing
+
+The figure on screen shows the four factors and where each one tilts. How do you choose? No strategy wins in general. These are the factors that tilt a decision. How unusual is the need? A unique need, a source of advantage, tilts toward building. A common need that many organizations share tilts toward buying, and a need that is not central to the business tilts toward outsourcing. What skills exist inside? Strong business and technical skills favor building, business knowledge alone favors packages, and little of either favors outsourcing. How capable is project management? Building needs a proven manager and method, packages need someone who can coordinate a vendor, and outsourcing needs a senior manager who can govern a large contract. And the time frame. A short schedule favors a package or an outsourcer, a flexible one allows building. Real decisions land in more than one column, and hybrids are common. Already the case packet tells us a lot, an immovable eight month deadline, a one time budget ceiling, a payment gateway to integrate with. Lecture 8B scores those facts properly.
+
+## Recap
+
+Recap. Custom development gives control and takes on the risk. Packaged software trades fit for speed, with customization, workarounds and legacy integration as the costs. Outsourcing needs vendor management, and its money comes as fixed price and variable cost. You choose by how unusual the need is, the skills available, project management and time.
+
+## Bridge to Part 6
+
+That is Part 5. You can count instability and score a class, and you know the three sources of a system and the factors that tilt the choice. In Part 6, we put the whole lecture to work on one slice of Pulse Fitness, in the order a real team would take it, then review five common mistakes and sum up.

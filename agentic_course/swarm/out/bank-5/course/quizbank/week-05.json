@@ -1,0 +1,1041 @@
+{
+  "id": "week-05-quiz",
+  "kind": "quiz",
+  "week": 5,
+  "title": "Week 5 Quiz: Requirements follow-through and business modelling with UML",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w05-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5a",
+      "ref": "week-05-a#the-system-proposal-where-analysis-ends",
+      "objective": "CO-2",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w05-q01-v1",
+          "prompt": "The Pulse Fitness analysis team has gathered requirements and built its models. It now packages the requirements, the models and a revised feasibility view for Renee Okafor and the other decision makers, who will choose to continue or stop the project. Which document is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system request"
+            },
+            {
+              "id": "b",
+              "t": "The system proposal"
+            },
+            {
+              "id": "c",
+              "t": "The change request"
+            }
+          ],
+          "answer": "b",
+          "explain": "The system proposal closes the analysis phase and supports a go or no-go decision, with a revised feasibility view added. See Week 5 Lecture A, The system proposal: where analysis ends.",
+          "feedback": {
+            "a": "The system request is the short document that starts the project, written before the detail is known.",
+            "c": "A change request records a proposed change to a baselined requirement; it is not a go or no-go package."
+          }
+        },
+        {
+          "id": "w05-q01-v2",
+          "prompt": "Before any detailed analysis, a sponsor brings a page or two to an approval committee. It names the sponsor, the business need, the high-level business requirements, the expected business value and any special issues. Which document is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system proposal"
+            },
+            {
+              "id": "b",
+              "t": "The traceability matrix"
+            },
+            {
+              "id": "c",
+              "t": "The system request"
+            }
+          ],
+          "answer": "c",
+          "explain": "These five elements make up the system request, which starts a project and states the need at a high level. See Week 5 Lecture A, The system request: where the project starts.",
+          "feedback": {
+            "a": "The proposal comes at the end of analysis and carries the requirements and models.",
+            "b": "A traceability matrix links requirements to use cases; it is a working table, not a project-start document."
+          }
+        },
+        {
+          "id": "w05-q01-v3",
+          "prompt": "During analysis, the Pulse Fitness team finds that a requested feature would push one-time costs past the $310,000 ceiling. Which document is the place to show the sponsor that something else must be deferred, and where the answer can be continue with a smaller scope or stop?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system request"
+            },
+            {
+              "id": "b",
+              "t": "The glossary in the requirements definition document"
+            },
+            {
+              "id": "c",
+              "t": "The system proposal"
+            }
+          ],
+          "answer": "c",
+          "explain": "The proposal carries the revised feasibility view and is a decision document that may say continue smaller or stop. See Week 5 Lecture A, The system proposal: where analysis ends.",
+          "feedback": {
+            "a": "The request was written before these costs were known and cannot revise them.",
+            "b": "A glossary fixes the meaning of terms; it does not support a continue or stop decision."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5a",
+      "ref": "week-05-a#reading-it-gaps-orphans-and-crowded-rows",
+      "objective": "CO-4",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w05-q02-v1",
+          "prompt": "This fragment of a Pulse Fitness traceability matrix uses illustrative marks. Which reading is correct?",
+          "context": "<table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;text-align:center\"><thead><tr><th>Requirement</th><th>Book a Class</th><th>Join Waitlist</th><th>Update Equipment Status</th><th>Renew Membership</th></tr></thead><tbody><tr><td>FR-01 Book an available class</td><td>X</td><td></td><td></td><td></td></tr><tr><td>FR-02 Waitlist when the class is full</td><td>X</td><td>X</td><td></td><td></td></tr><tr><td>FR-06 Equipment status and history</td><td></td><td></td><td>X</td><td></td></tr><tr><td>FR-10 Cross-studio utilization report</td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Gap: FR-10; orphan: Renew Membership"
+            },
+            {
+              "id": "b",
+              "t": "Gap: Renew Membership; orphan: FR-10"
+            },
+            {
+              "id": "c",
+              "t": "Gap: FR-02, because its row has two marks; orphan: Join Waitlist"
+            },
+            {
+              "id": "d",
+              "t": "There is no gap and no orphan, because empty rows and columns are cross-cutting"
+            }
+          ],
+          "answer": "a",
+          "explain": "FR-10 has no mark, so nothing realizes it (a gap). Renew Membership has no mark, so no requirement justifies it (an orphan). See Week 5 Lecture A, Reading it: gaps, orphans and crowded rows.",
+          "feedback": {
+            "b": "A gap is a requirement row with no marks, and an orphan is a use-case column with no marks; these are reversed.",
+            "c": "A row with several marks is a crowded row to review, not a gap, and a marked column is not an orphan.",
+            "d": "Only a requirement such as NFR-02 that constrains the whole architecture is cross-cutting; an ordinary functional requirement with no use case is a gap."
+          }
+        },
+        {
+          "id": "w05-q02-v2",
+          "prompt": "This fragment of a Pulse Fitness traceability matrix uses illustrative marks. Which reading is correct?",
+          "context": "<table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;text-align:center\"><thead><tr><th>Requirement</th><th>Book a Class</th><th>Check In at Front Desk</th><th>Purchase Membership</th><th>Freeze Membership</th></tr></thead><tbody><tr><td>FR-01 Book an available class</td><td>X</td><td></td><td></td><td></td></tr><tr><td>FR-04 Real-time booking list at the front desk</td><td></td><td>X</td><td></td><td></td></tr><tr><td>FR-05 Instructor roster 24 hours ahead</td><td></td><td></td><td></td><td></td></tr><tr><td>FR-09 Membership management</td><td></td><td></td><td>X</td><td></td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "There is no gap and no orphan, because empty rows and columns are cross-cutting"
+            },
+            {
+              "id": "b",
+              "t": "Gap: FR-05; orphan: Freeze Membership"
+            },
+            {
+              "id": "c",
+              "t": "Gap: Freeze Membership; orphan: FR-05"
+            },
+            {
+              "id": "d",
+              "t": "Gap: FR-09, because its row has two marks; orphan: Purchase Membership"
+            }
+          ],
+          "answer": "b",
+          "explain": "FR-05 has an empty row (a gap) and Freeze Membership has an empty column (an orphan). See Week 5 Lecture A, Reading it: gaps, orphans and crowded rows.",
+          "feedback": {
+            "c": "A gap is a requirement row with no marks, and an orphan is a use-case column with no marks; these are reversed.",
+            "d": "A row with several marks is a crowded row to review, not a gap, and a marked column is not an orphan.",
+            "a": "Only a requirement such as NFR-02 that constrains the whole architecture is cross-cutting; an ordinary functional requirement with no use case is a gap."
+          }
+        },
+        {
+          "id": "w05-q02-v3",
+          "prompt": "This fragment of a Pulse Fitness traceability matrix uses illustrative marks. Which reading is correct?",
+          "context": "<table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;text-align:center\"><thead><tr><th>Requirement</th><th>Join Waitlist</th><th>Cancel a Booking</th><th>Log an Equipment Issue</th><th>Check In at Front Desk</th><th>Cancel Membership</th></tr></thead><tbody><tr><td>FR-03 Promote the next waitlisted member</td><td>X</td><td>X</td><td></td><td></td><td></td></tr><tr><td>FR-04 Real-time booking list at the front desk</td><td></td><td></td><td></td><td>X</td><td></td></tr><tr><td>FR-06 Equipment status and history</td><td></td><td></td><td>X</td><td></td><td></td></tr><tr><td>FR-07 Member sees Confirmed or Waitlisted status</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Gap: FR-03, because its row has two marks; orphan: Cancel a Booking"
+            },
+            {
+              "id": "b",
+              "t": "There is no gap and no orphan, because empty rows and columns are cross-cutting"
+            },
+            {
+              "id": "c",
+              "t": "Gap: FR-07; orphan: Cancel Membership"
+            },
+            {
+              "id": "d",
+              "t": "Gap: Cancel Membership; orphan: FR-07"
+            }
+          ],
+          "answer": "c",
+          "explain": "FR-07 has an empty row (a gap) and Cancel Membership has an empty column (an orphan). FR-03 touches two use cases, which is normal many-to-many linking. See Week 5 Lecture A, Reading it: gaps, orphans and crowded rows.",
+          "feedback": {
+            "d": "A gap is a requirement row with no marks, and an orphan is a use-case column with no marks; these are reversed.",
+            "a": "A row with several marks is a crowded row to review, not a gap, and a marked column is not an orphan.",
+            "b": "Only a requirement such as NFR-02 that constrains the whole architecture is cross-cutting; an ordinary functional requirement with no use case is a gap."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5a",
+      "ref": "week-05-a#from-difference-to-requirement",
+      "objective": "CO-3",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w05-q03-v1",
+          "prompt": "Equipment coordinators type 'out of order' into a free-text notes column of the equipment spreadsheet, because it has no status column. Which to-be requirement best uses this as evidence of a need?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system shall provide a free-text notes column for every equipment item"
+            },
+            {
+              "id": "b",
+              "t": "The system shall import the spreadsheet notes column unchanged"
+            },
+            {
+              "id": "c",
+              "t": "The system shall record each equipment item's status as its own field, with a history of changes"
+            },
+            {
+              "id": "d",
+              "t": "The system shall color the spreadsheet rows red when an item is out of order"
+            }
+          ],
+          "answer": "c",
+          "explain": "The workaround reveals a need to know status. The requirement states that need, not the old workaround. See Week 5 Lecture A, From difference to requirement.",
+          "feedback": {
+            "a": "This copies the workaround as a design.",
+            "b": "Importing the notes unchanged keeps the same limit.",
+            "d": "This is a screen design for the old spreadsheet, not a statement of the need."
+          }
+        },
+        {
+          "id": "w05-q03-v2",
+          "prompt": "Suppose front-desk associates keep a paper list of members who want a seat in a full class, because ClassSpot has no real waitlist. Which to-be requirement is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system shall print a paper waitlist for each studio's front desk"
+            },
+            {
+              "id": "b",
+              "t": "When a class is full, the system shall place the member on a waitlist and promote the next waitlisted member when a spot opens"
+            },
+            {
+              "id": "c",
+              "t": "The system shall let associates attach a free-text note to each class"
+            },
+            {
+              "id": "d",
+              "t": "The system shall import the paper list into the booking record"
+            }
+          ],
+          "answer": "b",
+          "explain": "The paper list is evidence that a waitlist is needed. The requirement states what the system must do, with a trigger and an action. See Week 5 Lecture A, From difference to requirement.",
+          "feedback": {
+            "a": "This automates the workaround instead of stating the need.",
+            "c": "A note field keeps the manual workaround alive.",
+            "d": "Importing a paper list preserves the old process rather than replacing it."
+          }
+        },
+        {
+          "id": "w05-q03-v3",
+          "prompt": "Front-desk associates re-key the same member details into ClassSpot and into FitBill. Which to-be requirement avoids copying the as-is limit?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system shall provide two entry screens that mirror ClassSpot and FitBill"
+            },
+            {
+              "id": "b",
+              "t": "The system shall export member data to a spreadsheet each night for re-keying"
+            },
+            {
+              "id": "c",
+              "t": "The system shall require associates to enter member details faster"
+            },
+            {
+              "id": "d",
+              "t": "The system shall hold member details once so that booking and membership use the same record"
+            }
+          ],
+          "answer": "d",
+          "explain": "Double entry is evidence of a need for one shared record. The requirement states that need, not the old pair of tools. See Week 5 Lecture A, From difference to requirement.",
+          "feedback": {
+            "a": "This copies the as-is design.",
+            "b": "A nightly export still depends on manual re-keying.",
+            "c": "Speed does not remove the duplication."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 5,
+      "lecture": "5a",
+      "ref": "week-05-a#what-each-requirement-carries",
+      "objective": "CO-3",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w05-q04-v1",
+          "prompt": "FR-05 was dropped from the Pulse Fitness requirements, and a new requirement has since been added. Which two practices handle identifiers correctly? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Mark FR-05 as Dropped and keep the number retired"
+            },
+            {
+              "id": "b",
+              "t": "Give the number FR-05 to the new requirement so the list stays compact"
+            },
+            {
+              "id": "c",
+              "t": "Renumber FR-06 onward so there is no hole"
+            },
+            {
+              "id": "d",
+              "t": "Give the new requirement the next unused number, even if it logically sits mid-list"
+            },
+            {
+              "id": "e",
+              "t": "Drop the identifier column once priorities are set"
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explain": "Identifiers are permanent, so retired numbers are never reused and new requirements take the next unused number. See Week 5 Lecture A, What each requirement carries.",
+          "feedback": {
+            "b": "Reusing a number makes old traces point at the wrong requirement.",
+            "c": "Renumbering breaks every document that points to the old numbers.",
+            "e": "Identifiers are what traces and change requests rely on."
+          }
+        },
+        {
+          "id": "w05-q04-v2",
+          "prompt": "The sponsor drops FR-08. The highest identifier used so far is FR-11, and the team adds a new requirement that belongs next to FR-03. Which two practices are correct? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Reuse FR-08 for the new requirement"
+            },
+            {
+              "id": "b",
+              "t": "Delete the FR-08 row and shift later identifiers down"
+            },
+            {
+              "id": "c",
+              "t": "Call the new requirement FR-03a and keep FR-12 free"
+            },
+            {
+              "id": "d",
+              "t": "Keep FR-08 in the document with the status Dropped"
+            },
+            {
+              "id": "e",
+              "t": "Number the new requirement FR-12"
+            }
+          ],
+          "answer": [
+            "d",
+            "e"
+          ],
+          "explain": "A dropped requirement stays visible with a Dropped status, and the new one takes the next unused number. See Week 5 Lecture A, What each requirement carries.",
+          "feedback": {
+            "a": "Reuse would make old references to FR-08 point at the new requirement.",
+            "b": "Deleting and shifting breaks traces.",
+            "c": "Inserting a sub-number departs from the next-unused-number habit."
+          }
+        },
+        {
+          "id": "w05-q04-v3",
+          "prompt": "After FR-09 is dropped by sponsor decision, the team records a new requirement for renewal billing. Which two actions are correct? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Move FR-10 up to FR-09 so the numbers stay in order"
+            },
+            {
+              "id": "b",
+              "t": "Keep the FR-09 row and set its status to Dropped"
+            },
+            {
+              "id": "c",
+              "t": "Give the new requirement the next unused identifier"
+            },
+            {
+              "id": "d",
+              "t": "Reuse FR-09 for renewal billing"
+            },
+            {
+              "id": "e",
+              "t": "Remove FR-09 from the document and the revision history"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explain": "Retire the number but keep the row and its status, and give new requirements the next unused identifier. See Week 5 Lecture A, What each requirement carries.",
+          "feedback": {
+            "a": "Moving requirements to other numbers breaks existing references.",
+            "d": "A recycled number points old traces at the wrong thing.",
+            "e": "The revision history should show what changed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q05",
+      "type": "numeric",
+      "points": 1,
+      "week": 5,
+      "lecture": "5a",
+      "ref": "week-05-a#the-system-request-where-the-project-starts",
+      "objective": "CO-2",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w05-q05-v1",
+          "prompt": "The case packet puts the Pulse Fitness no-show rate at about 12 percent and targets 6 to 8 percent. Assume, as an illustration only, that a studio takes 250 class bookings in a typical week. How many fewer no-shows per week is that if the rate falls from 12 percent to 8 percent?",
+          "answer": 10,
+          "tolerance": 0,
+          "unit": "no-shows",
+          "explain": "At 12 percent, 250 bookings give 30 no-shows. At 8 percent they give 20, so the drop is 10. The booking volume is an assumption and the rates are targets, not forecasts. See Week 5 Lecture A, The system request: where the project starts."
+        },
+        {
+          "id": "w05-q05-v2",
+          "prompt": "The no-show rate is about 12 percent today and the target is 6 to 8 percent. Assume, as an illustration only, 400 bookings in a typical week for one studio. How many fewer no-shows per week does the team count if the rate falls to 6 percent?",
+          "answer": 24,
+          "tolerance": 0,
+          "unit": "no-shows",
+          "explain": "At 12 percent, 400 bookings give 48 no-shows. At 6 percent they give 24, so the drop is 24. The volume is an assumption. See Week 5 Lecture A, The system request: where the project starts."
+        },
+        {
+          "id": "w05-q05-v3",
+          "prompt": "Today's no-show rate is about 12 percent, and the target is 6 to 8 percent. Assume, as an illustration only, 150 bookings in a typical week for a small studio. How many fewer no-shows per week is that if the rate falls to 6 percent?",
+          "answer": 9,
+          "tolerance": 0,
+          "unit": "no-shows",
+          "explain": "At 12 percent, 150 bookings give 18 no-shows. At 6 percent they give 9, so the drop is 9. The volume is an assumption. See Week 5 Lecture A, The system request: where the project starts."
+        }
+      ]
+    },
+    {
+      "id": "w05-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5b",
+      "ref": "week-05-b#encapsulation",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w05-q06-v1",
+          "prompt": "In the Pulse Fitness class model, a Booking keeps its status private. The status changes only when other code calls confirm(), waitlist(), cancel() or checkIn(), so a Cancelled booking cannot be checked in. Which object-oriented idea protects the data this way?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Encapsulation"
+            },
+            {
+              "id": "b",
+              "t": "Inheritance"
+            },
+            {
+              "id": "c",
+              "t": "Polymorphism"
+            },
+            {
+              "id": "d",
+              "t": "Abstraction"
+            }
+          ],
+          "answer": "a",
+          "explain": "Data kept private and reachable only through operations is encapsulation, which lets the object enforce its rules every time. See Week 5 Lecture B, Encapsulation.",
+          "feedback": {
+            "b": "Inheritance is about a subclass receiving what a superclass has.",
+            "c": "Polymorphism is about different objects answering one message differently.",
+            "d": "Abstraction is the choice of what to show outside; the point here is protecting the data behind its operations."
+          }
+        },
+        {
+          "id": "w05-q06-v2",
+          "prompt": "A ClassSession keeps its seat count private. Only addBooking() and removeBooking() change it, so the count can never exceed the room's capacity. Which object-oriented idea protects the data this way?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Encapsulation"
+            },
+            {
+              "id": "b",
+              "t": "Inheritance"
+            },
+            {
+              "id": "c",
+              "t": "Polymorphism"
+            },
+            {
+              "id": "d",
+              "t": "Abstraction"
+            }
+          ],
+          "answer": "a",
+          "explain": "Bundling the data with the operations that touch it, and denying direct access, is encapsulation. See Week 5 Lecture B, Encapsulation.",
+          "feedback": {
+            "b": "Inheritance is about a subclass receiving what a superclass has.",
+            "c": "Polymorphism is about different objects answering one message differently.",
+            "d": "Abstraction is the choice of what to show outside; the point here is protecting the data behind its operations."
+          }
+        },
+        {
+          "id": "w05-q06-v3",
+          "prompt": "An Equipment object keeps its status private. Only markOutOfService() and returnToService() change it, so every status change passes through code that records it. Which object-oriented idea protects the data this way?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Encapsulation"
+            },
+            {
+              "id": "b",
+              "t": "Inheritance"
+            },
+            {
+              "id": "c",
+              "t": "Polymorphism"
+            },
+            {
+              "id": "d",
+              "t": "Abstraction"
+            }
+          ],
+          "answer": "a",
+          "explain": "Making the status reachable only through the object's operations is encapsulation. See Week 5 Lecture B, Encapsulation.",
+          "feedback": {
+            "b": "Inheritance is about a subclass receiving what a superclass has.",
+            "c": "Polymorphism is about different objects answering one message differently.",
+            "d": "Abstraction is the choice of what to show outside; the point here is protecting the data behind its operations."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5b",
+      "ref": "week-05-b#the-two-tests",
+      "objective": "CO-4",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w05-q07-v1",
+          "prompt": "A coordinator logs an equipment issue. Only when the coordinator confirms that the issue is severe is the equipment status changed; most issues need no status change. How should Update Equipment Status relate to Log an Equipment Issue?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Log an Equipment Issue includes Update Equipment Status, drawn from Log an Equipment Issue to Update Equipment Status"
+            },
+            {
+              "id": "b",
+              "t": "Update Equipment Status includes Log an Equipment Issue, drawn from Update Equipment Status to Log an Equipment Issue"
+            },
+            {
+              "id": "c",
+              "t": "Log an Equipment Issue extends Update Equipment Status, drawn from Log an Equipment Issue to Update Equipment Status"
+            },
+            {
+              "id": "d",
+              "t": "Update Equipment Status extends Log an Equipment Issue, drawn from Update Equipment Status to Log an Equipment Issue"
+            }
+          ],
+          "answer": "d",
+          "explain": "The status change is conditional, and the base use case is complete without it, so it is an extend, drawn from the extension to the base. See Week 5 Lecture B, The two tests.",
+          "feedback": {
+            "a": "An include is for behavior needed every time, and here most issues need no status change.",
+            "b": "The base would then depend on the update, which reverses the dependency.",
+            "c": "Extend arrows point from the extension to the base, and this one is reversed."
+          }
+        },
+        {
+          "id": "w05-q07-v2",
+          "prompt": "Both Purchase Membership and Renew Membership must always charge the plan fee through the payment gateway, in the same way. How should the shared step Process Payment relate to them?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Process Payment extends Purchase Membership and Renew Membership, drawn from Process Payment to each"
+            },
+            {
+              "id": "b",
+              "t": "Purchase Membership and Renew Membership each include Process Payment, drawn from each to Process Payment"
+            },
+            {
+              "id": "c",
+              "t": "Process Payment includes Purchase Membership and Renew Membership, drawn from Process Payment to each"
+            },
+            {
+              "id": "d",
+              "t": "No relationship is needed, because payment happens after the membership is set up"
+            }
+          ],
+          "answer": "b",
+          "explain": "A step that every base use case needs, and that is the same in each, is an include, drawn from the base to the included use case. See Week 5 Lecture B, The two tests.",
+          "feedback": {
+            "a": "An extend is for optional or conditional behavior, and the fee is charged every time.",
+            "c": "The base use cases depend on the payment, not the reverse.",
+            "d": "Include is about required shared behavior, not about order in time."
+          }
+        },
+        {
+          "id": "w05-q07-v3",
+          "prompt": "When a member tries to book a class that still has seats, the booking is confirmed. Only when the class is full does the member land on the waitlist. How should Join Waitlist relate to Book a Class?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Join Waitlist extends Book a Class at the extension point class is full, drawn from Join Waitlist to Book a Class"
+            },
+            {
+              "id": "b",
+              "t": "Book a Class includes Join Waitlist, drawn from Book a Class to Join Waitlist"
+            },
+            {
+              "id": "c",
+              "t": "Book a Class extends Join Waitlist, drawn from Book a Class to Join Waitlist"
+            },
+            {
+              "id": "d",
+              "t": "Join Waitlist includes Book a Class, drawn from Join Waitlist to Book a Class"
+            }
+          ],
+          "answer": "a",
+          "explain": "The waitlist applies only when a condition holds and Book a Class is complete without it, so it is an extend pointing from the extension to the base. See Week 5 Lecture B, The two tests.",
+          "feedback": {
+            "b": "An include would send every booking to the waitlist.",
+            "c": "The arrow and the dependency are reversed.",
+            "d": "The waitlist does not need Book a Class as a mandatory step in this way, and the arrow is wrong for an extend."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q08",
+      "type": "multi",
+      "points": 1,
+      "week": 5,
+      "lecture": "5b",
+      "ref": "week-05-b#actors-are-roles-and-they-come-in-two-kinds",
+      "objective": "CO-4",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w05-q08-v1",
+          "prompt": "Which two are valid actors in a Pulse Fitness membership use-case diagram? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The Member who renews a plan"
+            },
+            {
+              "id": "b",
+              "t": "The Membership table in the database"
+            },
+            {
+              "id": "c",
+              "t": "The Payment Gateway that PBMS calls to take the fee"
+            },
+            {
+              "id": "d",
+              "t": "The Renew Membership use case"
+            },
+            {
+              "id": "e",
+              "t": "The renewal confirmation screen"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "An actor is a role outside the boundary; a person or an outside system qualifies. The table and screen are inside the system and a use case is a goal, not an actor. See Week 5 Lecture B, Actors are roles, and they come in two kinds.",
+          "feedback": {
+            "b": "A table is part of the system.",
+            "d": "A use case is a goal inside the boundary.",
+            "e": "A screen is part of the system."
+          }
+        },
+        {
+          "id": "w05-q08-v2",
+          "prompt": "Which two are valid actors in a Pulse Fitness equipment and reporting diagram? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The Equipment table"
+            },
+            {
+              "id": "b",
+              "t": "The Equipment Coordinator who logs an issue"
+            },
+            {
+              "id": "c",
+              "t": "The equipment status screen"
+            },
+            {
+              "id": "d",
+              "t": "The Update Equipment Status use case"
+            },
+            {
+              "id": "e",
+              "t": "The Studio Manager who generates a utilization report"
+            }
+          ],
+          "answer": [
+            "b",
+            "e"
+          ],
+          "explain": "Roles played by people outside the system, such as the coordinator and the manager, are actors. Tables, screens and use cases are inside the boundary. See Week 5 Lecture B, Actors are roles, and they come in two kinds.",
+          "feedback": {
+            "a": "A table is inside the system.",
+            "c": "A screen is inside the system.",
+            "d": "A use case is a goal, not a role."
+          }
+        },
+        {
+          "id": "w05-q08-v3",
+          "prompt": "Which two are valid actors in a Pulse Fitness front-desk and floor diagram? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "The Front-Desk Associate who checks members in"
+            },
+            {
+              "id": "b",
+              "t": "The check-in screen on the front-desk tablet"
+            },
+            {
+              "id": "c",
+              "t": "The Booking state machine"
+            },
+            {
+              "id": "d",
+              "t": "The Check In at Front Desk use case"
+            },
+            {
+              "id": "e",
+              "t": "The Instructor who views a class roster"
+            }
+          ],
+          "answer": [
+            "a",
+            "e"
+          ],
+          "explain": "Actors are roles outside the boundary. The screen, the state machine and the use case belong to the system or its models. See Week 5 Lecture B, Actors are roles, and they come in two kinds.",
+          "feedback": {
+            "b": "The screen is part of the system.",
+            "c": "A state machine is a model of a Booking, not a role.",
+            "d": "A use case is a goal, not an actor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w05-q09",
+      "type": "short",
+      "points": 1,
+      "week": 5,
+      "lecture": "5b",
+      "ref": "week-05-b#the-two-tests",
+      "objective": "CO-4",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w05-q09-v1",
+          "prompt": "A student draws Check In at Front Desk as included by Book a Class, because check-in comes after booking. In two or three sentences, say what is wrong with this relationship and what the diagram should show.",
+          "grading": {
+            "groups": [
+              [
+                "order",
+                "sequence",
+                "later",
+                "after",
+                "next",
+                "time",
+                "when it happens",
+                "chronolog"
+              ],
+              [
+                "separate goal",
+                "own goal",
+                "own trigger",
+                "different goal",
+                "separate use case",
+                "independent",
+                "distinct goal",
+                "another sitting",
+                "separate sitting"
+              ],
+              [
+                "delete test",
+                "complete without",
+                "stands alone",
+                "stand alone",
+                "standalone",
+                "base still",
+                "without it",
+                "base is fine",
+                "not part of one flow"
+              ],
+              [
+                "mandatory",
+                "conditional",
+                "optional",
+                "every time",
+                "shared",
+                "reusable",
+                "only if",
+                "extension point"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Include is for mandatory, reusable behavior the base always needs, not for what happens next. Check In at Front Desk has its own trigger, its own actor (the Front-Desk Associate) and happens on class day, so it is a separate goal with no relationship to Book a Class. The delete test confirms it: Book a Class is complete without check-in. See Week 5 Lecture B, The two tests.",
+          "explain": "Include and extend describe mandatory shared or conditional behavior inside one flow, not order in time; a later step with its own goal is a separate use case. See Week 5 Lecture B, The two tests."
+        },
+        {
+          "id": "w05-q09-v2",
+          "prompt": "A student draws Renew Membership as an extension of Purchase Membership, because renewal happens later in a member's life. In two or three sentences, explain what is wrong and what the diagram should show.",
+          "grading": {
+            "groups": [
+              [
+                "order",
+                "sequence",
+                "later",
+                "after",
+                "next",
+                "time",
+                "when it happens",
+                "chronolog"
+              ],
+              [
+                "separate goal",
+                "own goal",
+                "own trigger",
+                "different goal",
+                "separate use case",
+                "independent",
+                "distinct goal",
+                "another sitting",
+                "separate sitting"
+              ],
+              [
+                "delete test",
+                "complete without",
+                "stands alone",
+                "stand alone",
+                "standalone",
+                "base still",
+                "without it",
+                "base is fine",
+                "not part of one flow"
+              ],
+              [
+                "mandatory",
+                "conditional",
+                "optional",
+                "every time",
+                "shared",
+                "reusable",
+                "only if",
+                "extension point"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Extend is for optional or conditional behavior added to a base at an extension point, not for what happens later. Renewing is a separate goal with its own trigger and sitting, so it is its own use case, with no extend relationship. By the delete test, Purchase Membership is complete without it. See Week 5 Lecture B, The two tests.",
+          "explain": "Include and extend describe mandatory shared or conditional behavior inside one flow, not order in time; a later step with its own goal is a separate use case. See Week 5 Lecture B, The two tests."
+        },
+        {
+          "id": "w05-q09-v3",
+          "prompt": "A student draws Generate Utilization Report as included by Log an Equipment Issue, because the report is produced afterwards. In two or three sentences, say what is wrong and what the diagram should show.",
+          "grading": {
+            "groups": [
+              [
+                "order",
+                "sequence",
+                "later",
+                "after",
+                "next",
+                "time",
+                "when it happens",
+                "chronolog"
+              ],
+              [
+                "separate goal",
+                "own goal",
+                "own trigger",
+                "different goal",
+                "separate use case",
+                "independent",
+                "distinct goal",
+                "another sitting",
+                "separate sitting"
+              ],
+              [
+                "delete test",
+                "complete without",
+                "stands alone",
+                "stand alone",
+                "standalone",
+                "base still",
+                "without it",
+                "base is fine",
+                "not part of one flow"
+              ],
+              [
+                "mandatory",
+                "conditional",
+                "optional",
+                "every time",
+                "shared",
+                "reusable",
+                "only if",
+                "extension point"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Include is for mandatory, reusable behavior needed every time, not for what comes later. Generate Utilization Report is a separate goal of the Studio Manager with its own trigger, and Log an Equipment Issue is complete without it (the delete test). Each use case connects to its own actor with no relationship between them. See Week 5 Lecture B, The two tests.",
+          "explain": "Include and extend describe mandatory shared or conditional behavior inside one flow, not order in time; a later step with its own goal is a separate use case. See Week 5 Lecture B, The two tests."
+        }
+      ]
+    },
+    {
+      "id": "w05-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 5,
+      "lecture": "5b",
+      "ref": "week-05-b#two-different-distinctions-that-are-often-mixed-together",
+      "objective": "CO-6",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w05-q10-v1",
+          "prompt": "A Pulse Fitness analyst draws a use-case diagram showing what each role can do with PBMS and nothing about how the system does it. How is this model classified?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Structural and black-box"
+            },
+            {
+              "id": "b",
+              "t": "Structural and white-box"
+            },
+            {
+              "id": "c",
+              "t": "Behavioral and black-box"
+            },
+            {
+              "id": "d",
+              "t": "Behavioral and white-box"
+            }
+          ],
+          "answer": "c",
+          "explain": "It shows doing over time, so it is behavioral, and it describes the system only from outside, so it is black-box. See Week 5 Lecture B, Two different distinctions that are often mixed together.",
+          "feedback": {
+            "a": "A use-case diagram shows what roles do, not what the system is made of.",
+            "b": "It is not structural, and it does not show the inside.",
+            "d": "It never shows how the work runs inside."
+          }
+        },
+        {
+          "id": "w05-q10-v2",
+          "prompt": "An analyst draws a class diagram of Member, Booking and ClassSession and how they are linked. How is this model classified?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Structural and black-box"
+            },
+            {
+              "id": "b",
+              "t": "Structural and white-box"
+            },
+            {
+              "id": "c",
+              "t": "Behavioral and black-box"
+            },
+            {
+              "id": "d",
+              "t": "Behavioral and white-box"
+            }
+          ],
+          "answer": "b",
+          "explain": "It shows what the system is made of, so it is structural, and it shows the inside, so it is white-box. See Week 5 Lecture B, Two different distinctions that are often mixed together.",
+          "feedback": {
+            "a": "A class diagram looks inside the system, so it is not black-box.",
+            "c": "A class diagram shows structure, not behavior over time.",
+            "d": "A class diagram shows structure, not behavior over time."
+          }
+        },
+        {
+          "id": "w05-q10-v3",
+          "prompt": "An analyst draws a sequence diagram of what happens, step by step and inside PBMS, after a member cancels a booking. How is this model classified?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Structural and black-box"
+            },
+            {
+              "id": "b",
+              "t": "Structural and white-box"
+            },
+            {
+              "id": "c",
+              "t": "Behavioral and black-box"
+            },
+            {
+              "id": "d",
+              "t": "Behavioral and white-box"
+            }
+          ],
+          "answer": "d",
+          "explain": "It shows what happens over time, so it is behavioral, and it shows the internal steps, so it is white-box. See Week 5 Lecture B, Two different distinctions that are often mixed together.",
+          "feedback": {
+            "a": "A sequence diagram shows behavior and the inside.",
+            "b": "It shows behavior over time, not structure.",
+            "c": "It shows internal steps, so it is not black-box."
+          }
+        }
+      ]
+    }
+  ]
+}

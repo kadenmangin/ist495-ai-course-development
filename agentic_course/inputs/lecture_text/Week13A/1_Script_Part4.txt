@@ -1,0 +1,56 @@
+WEEK 13, LECTURE A, PART 4 OF 6
+Affordances, Green IT, Specifications, Selection and Nonfunctional Requirements
+
+[ON-SCREEN FIGURES (upload as sources): 2_Affordances_and_Constraints.png at TACT; 3_Green_IT.png at green IT; 4_Specification_Four_Steps.png at specification; 5_Seven_Selection_Factors.png at selection; 6_Four_Funnels_of_Requirements.png at the four funnels; 7_Operational_and_Performance_Requirements.png at operational and performance; 8_Security_and_Cultural_Requirements.png at security and cultural.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture A, Part 4 of 6. In Part 3 we compared the architecture families and tried a pause exercise on a three-tier design. We covered cloud computing: it rents shared, elastic computing as a utility, with infrastructure, platform and software as a service, and public, private and hybrid deployment. The risks are the network link, vendor lock-in, and security that is shared, not handed over. We also began the Internet of Things, which adds small, specialized clients and raises three questions: how does the device connect, where is its data filtered, and who may see it.
+
+## Affordances and Constraints
+
+The figure on screen shows affordances and constraints for a door reader. A useful lens for any new technology is its affordances and constraints. An affordance is what the technology lets people do. A constraint is what it prevents or makes harder. The Technology Affordances and Constraints Theory, TACT, frames digital technologies this way. A door reader affords hands-free check-in. It constrains the member who forgot the card, and it constrains the associate who used to wave regulars through. Outcomes follow behavior, and behavior follows what the technology makes easy. So when you propose a device, ask what behavior it enables, what it limits, and who carries the limits. The people who carry the limits usually have the least say. That is why this question belongs in the design conversation, before the devices are bought, and not in an apology afterward.
+
+## Green IT
+
+The figure on screen shows green IT for Pulse. Green IT covers anything that reduces the environmental impact of IT, and anything IT does to reduce impact elsewhere. Topics include electronic waste, energy-efficient data centers, smart power grids and paperless operations. Architecture choices matter. Shared cloud infrastructure can run at higher utilization than four small server rooms that sit mostly idle. Devices with longer useful lives create less waste, so a specification should consider repair and update, not only price. And Pulse's paper equipment binder disappears when maintenance records move into PBMS. It is fair to claim a direction, not a number, unless you have measurements. Name what you would measure, and do not invent a percentage to make a slide look good.
+
+## Writing a Specification
+
+The figure on screen shows the four steps of a specification, and the illustrative Pulse specification. Once the architecture is chosen, the analyst turns it into a specification, in four steps. First, decide the software each machine will run. Second, list the hardware needed to run that software. Third, write down the least each machine must have. Fourth, judge vendor proposals against those minimums. The organization needs a metric at each step. Otherwise, the evaluation turns into whoever gave the best demo. A specification is written once per type of machine. A standard front-desk tablet, a standard manager laptop, a standard application server, a standard database server. It states the operating system, special software, memory, storage, processor and network connection. Describe the machine once, buy it many times, and check the vendor's offer line by line.
+
+## A Specification for Pulse
+
+Here is a specification for Pulse, with illustrative assumptions for an exercise. The front-desk tablet runs a current tablet operating system with four gigabytes of memory and sixty-four gigabytes of flash storage. The manager laptop has an Intel Core i five processor, sixteen gigabytes of memory and a five hundred twelve gigabyte solid state drive. The application server is a virtual machine with four virtual processors and sixteen gigabytes of memory. The database server has eight virtual processors, thirty-two gigabytes of memory and a five hundred gigabyte solid state drive with daily backup. Realistic values matter. Material you may see lists a processor called a Core i six, which does not exist, and memory sizes that no machine ships with. A bad number in a specification is a bad number in a purchase order. Check every value against what actually ships.
+
+## Selecting Among Options
+
+The figure on screen shows the seven selection factors. Specifications tell you what is acceptable. Selection chooses among the acceptable. Seven factors do the work. Functions and features, whether it does what the requirements say. Performance, how fast, for example how many database writes per second. Legacy systems, how well it works with what Pulse already has, like the payment gateway and the data in FitBill. Hardware and operating system strategy, whether it fits where the organization is heading. Cost of ownership, which is everything beyond the purchase price, licenses, maintenance, training and staff time. Political preferences, because people are creatures of habit and the choice that changes least is easiest to adopt. And vendor performance, because a vendor's prospects may differ from the product it sells today. Weigh cost of ownership most carefully, because it is invisible at purchase and large in year three.
+
+## Recap
+
+Recap. The Internet of Things adds small, specialized clients that raise questions of connection, data and privacy. Affordances and constraints show who gains and who loses. Green IT is judged by what you measure. Specify each machine type with realistic minimums in four steps, and select among options using seven factors, with cost of ownership weighed most carefully.
+
+## Nonfunctional Requirements: Four Funnels
+
+The figure on screen shows the four funnels of nonfunctional requirements, and a testable requirement. We said the architecture flows from nonfunctional requirements, and now we can say how. Each requirement is stated as a type, a definition and a measurable example, and each pushes on the design. Think of them as four funnels feeding one decision. Operational requirements describe the environment. Performance requirements say how fast and how available. Security requirements say who may do what. Cultural and political requirements capture the human setting. A good requirement can be tested. A bad one is a wish. The system should be fast gives a vendor nothing to be measured against. A check-in lookup returns within two seconds at the Saturday peak gives a tester a stopwatch. As we go through the groups, listen for what is measurable and what each one does to the architecture.
+
+## Operational Requirements
+
+The figure on screen shows operational and performance requirements. Operational requirements come in four types. Technical environment, the special hardware, software or network the business imposes. Members book from their own phones and browsers, so the clients are devices Pulse does not control, and that pushes rules off the client. System integration, how the system works with others. PBMS must call the payment gateway, and migration must read FitBill records. Portability, the need to run in other environments later. A fifth studio, Northside, must not require a redesign, so the design must be central and studio-aware, not per-site. And maintainability, the changes the system must absorb. Booking rules and class types change each term, which argues for one place to change them. Notice that every operational example led to an architecture consequence. That is the purpose of writing them down.
+
+## Performance Requirements
+
+Performance requirements have three types. Speed, the time within which the system must respond. A check-in lookup returns in under two seconds for ninety-five percent of requests, which is a target we assume for the exercise. Capacity, the number of users and volume of data, total and at peak. About nine thousand members, and roughly two hundred fifty check-ins at one studio on a weekend day. And availability and reliability, how often the system must be usable. Be careful with percentages. Availability of ninety-nine percent allows one percent of the year down. One percent of eight thousand seven hundred sixty hours is eighty-seven point six hours, nearly three and a half days. Ninety-nine point nine percent allows about eight point seven six hours, and each extra nine usually costs more. For Pulse the better question is which function needs it. The seat count must be right. Check-in must keep working when the link is down.
+
+## Security Requirements
+
+The figure on screen shows security and cultural and political requirements. Security requirements have four types too. System value, the estimated worth of the system and its data, which sets how much protection is justified. An outage on a Saturday morning costs lost bookings and complaints, and the managers should estimate it. Access control, who may see and change what. The front desk sees today's bookings at their studio, managers see reports, and only the system writes seat counts. Encryption and authentication, what is encrypted where and how users prove who they are. All traffic uses Hypertext Transfer Protocol Secure, HTTPS, staff sign in, and the app never stores card numbers because the payment gateway does. And malware control, how harmful files and messages are stopped. Each affects layout. Access control lives in the application tier, never in the client, because a client can be modified. The database sits behind that tier.
+
+## Cultural and Political Requirements
+
+The last group is the one analysts forget. Cultural and political requirements cover customization, what local users may change. Legal requirements, the laws and regulations that bind the system, such as privacy rules for personal and payment data. Multilingual needs, if members read other languages. And unstated norms, the habits an organization takes for granted, like date formats or how formal screens should sound. At Pulse, the politics is vivid. Instructors are loyal to the brand but skeptical of corporate software, and some built personal followings on the old booking app. Front-desk staff turn over often and need software that is fast to learn. A design that makes instructors feel watched or replaced is a risk to adoption. A browser dashboard for managers, with nothing to install, is a cultural decision as much as a technical one.
+
+## Bridge to Part 5
+
+That is Part 4. Four groups of nonfunctional requirements drive the physical architecture, and each must be stated so a tester could check it. In Part 5, we try a pause exercise on writing requirements, then learn the deployment diagram, the picture that records the result.

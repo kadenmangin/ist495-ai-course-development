@@ -1,0 +1,52 @@
+WEEK 12, LECTURE A, PART 4 OF 6
+Navigation Design and Input Design
+
+[ON-SCREEN FIGURES (upload as sources): 2_Prevent_Mistakes_Full_Class.png at preventing mistakes; 3_Simplify_Recovery_Cancel_Confirmation.png at recovery; 4_Grammar_Order.png at grammar order; 5_Navigation_Controls.png at navigation controls; 6_Five_Kinds_of_Message.png at messages; 7_Input_Online_Batch_Source_Keystrokes.png at input design; 8_Input_Controls.png at input controls.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture A, Part 4 of 6. In Part 3 we practiced naming the principle behind each defect, then looked at the process. Interface design is use-case driven and iterative: write use scenarios from the use cases, draw the navigation structure, fix the interface standards, build a prototype, then evaluate with users and go around again. And because interfaces also run on phones, the same principles apply under tighter constraints.
+
+## Navigation Design: Prevent Mistakes
+
+The figure on screen shows a full HIIT class, with a weak design beside a strong one. Now the three mechanisms, one by one, starting with navigation design. Navigation lets users enter commands, move through the system and perform the actions that put information in and bring it back. Three principles keep it sound. The first is to prevent mistakes. The best error message is the one you never need. Take a full HIIT class at Pulse. A weak design leaves the Book button live, lets the member tap it, and answers with a dialog titled Error four hundred nine and a single OK button. The member learns nothing and has to guess what to do. The strong design replaces Book with Join Waitlist, so the member cannot start an action that is bound to fail, and the action that does work is the one in front of them. Prevention is often just a matter of asking, for every control, whether it can fail right now, and if it will, changing the control and not the apology.
+
+## Simplify Recovery from Mistakes
+
+The figure on screen shows the cancel confirmation. Second principle, simplify recovery from mistakes. Some mistakes will happen anyway, so give people a way back. The cheapest form is undo. The next best is a confirmation that names the consequence before it becomes permanent. In the draft screen from the audit, a button labeled Release cancelled the booking at once, with no confirmation and no way back, and the seat went straight to the next person on the waitlist. In the revised version the member taps Cancel booking and sees one card: Cancel Tuesday six a.m. Cycling? Your seat passes to the waitlist. Two buttons, Keep and Cancel booking. Notice that the sentence names what will happen to the seat, which is the part the member cannot see for themselves. Then an acknowledgment confirms the result. The cost of the extra step is real, so use it for actions that matter and are hard to reverse, not for every tap. A confirmation on every click teaches users to dismiss confirmations without reading them.
+
+## A Consistent Grammar Order
+
+The figure on screen shows the two grammar orders, and the rule for the Pulse console. Third principle, a consistent grammar order. Every command has an object, the thing acted on, and an action, the thing done to it. Users can choose either order, object first or action first. The mistake is mixing them. If on one screen the associate picks a member and then taps Check in, and on another screen taps Freeze first and then searches for the member, the associate has to remember which screen works which way. Pick one grammar and keep it everywhere. In the Pulse console the rule is simple: select the member first, then the action. That fits how the associate thinks, since the person is standing right there, and it fits the roster layout, where actions live on the member's row. Grammar order is easy to overlook in design reviews, because each screen looks fine by itself. You only see the problem when you lay the screens side by side. This is another reason to keep the navigation structure and the standards sheet close at hand.
+
+## Navigation Controls
+
+The figure on screen shows the three families of navigation controls. Now the tools. Navigation controls come in three families. Language means the user types something, either a fixed command or natural language, and the search box is the everyday example. A Pulse associate types a name or a booking reference and finds the member. The weakness is that users must know what to type, so show an example in the box and forgive typos. Menus are visible lists of choices. They come as menu bars, drop-downs, pop-ups, tab bars, toolbars and image maps. The member app's four top-level destinations are a menu. The usual faults are too many items or items in places nobody would guess, so keep the list short and group it sensibly. Messages are text from the system to the user, and they deserve their own scene, because messages are the interface at its most revealing. Language and menus are what users choose from. Messages are what the system says back, and when the system speaks badly, users trust all of it a little less.
+
+## Messages
+
+The figure on screen shows the five kinds of message, with a weak message beside a strong one. There are five kinds of message. A confirmation message asks before an action, such as Cancel this booking. An acknowledgment says it happened, such as You're booked. An error message says something went wrong and how to put it right. A delay message tells users the system is working and, if possible, how long it will take. A help message explains. What separates good messages from bad is whom they serve. Invalid input serves nobody. Booking forty-eight thousand two hundred thirteen processed, status two, serves the database and not the reader. The member needs different words: You're booked, Cycling, Tuesday six a.m., Riverside, and you can cancel until class starts. Good messages say what is wrong or what happened, say what to do next, and use plain words. A useful test is to read the message aloud to a member at the desk. If you would feel silly saying it to a person, rewrite it.
+
+## Recap
+
+Recap. Navigation design prevents mistakes, simplifies recovery, and keeps one grammar order. Its controls are language, menus and messages, and a good message says what happened and what to do next.
+
+## Input Design: Three Principles
+
+The figure on screen shows online and batch input, capture at the source and minimal keystrokes. On to input design. Input is how data gets into the system, either structured, such as item numbers, dates and amounts, or unstructured, such as comments. Three principles guide it. First, online versus batch. Online input is processed as it is entered, so the user gets feedback right away. Batch input is gathered and processed later. The choice depends on how soon someone needs the result. A member booking a class needs to know right now whether the seat is theirs, so booking has to be online. A nightly billing run for renewals can be batch, because no one is waiting at a screen for it. This choice has design consequences. Online input needs a screen that responds and validates in the moment. Batch input needs a careful way to report problems afterward, because the person who entered a record may be long gone when the error shows up, and an error nobody sees is the worst kind.
+
+## Source and Keystrokes
+
+Second principle, capture data at the source. Collect data where it first appears, ideally from the person who knows it, and avoid copying it from paper to screen later. Each copying step is a chance for a typo, and it adds cost with no value. At Pulse, a member who fills in their own sign-up form on their phone is better than an associate retyping a paper form at the desk. A scan of a booking code at the door beats typing a booking reference. The case packet already complains that front-desk staff re-enter the same member information in two systems, and that is this problem. Third principle, minimize keystrokes. Every typed character costs time and invites an error. Prefer selecting to typing. Fill in what the system already knows, such as the home studio. Set sensible defaults, such as today's date. A form that asks for fewer things is a form that gets finished, and an unfinished sign-up is a member Pulse does not get.
+
+## Input Controls
+
+The figure on screen shows the three families of input controls. Input controls come in three families. Text boxes take free text or values with no fixed list: a name, an emergency contact, a note on an equipment issue. Number fields take numeric values, and where you can, they should refuse letters at the keyboard. The class capacity on the manager's schedule screen is a number field. Selection controls offer a choice from a known set: radio buttons, check boxes, drop-down lists, sliders and date pickers. The membership tier, the studio, the class type and the start date all belong here. Selection controls deserve the most attention, because they are the strongest form of validation there is. A value that cannot be typed cannot be mistyped. If the member picks Premium from a list, nobody can enter Premum. Radio buttons suit a few choices that should all be visible, a drop-down suits a longer list, and a date picker beats a text box every time, since it also settles the question of which format the date is in.
+
+## Recap of Input Design So Far
+
+Quick recap of input design so far. Choose online or batch, capture data at the source, and minimize keystrokes. Text boxes, number fields and selection controls are the three control families, and selection controls are the strongest form of validation, because a value that cannot be typed cannot be mistyped.
+
+## Bridge to Part 5
+
+That is Part 4. In Part 5, we cover the five checks that guard the data that still gets through, then a second pause exercise, and then the third mechanism, output design.

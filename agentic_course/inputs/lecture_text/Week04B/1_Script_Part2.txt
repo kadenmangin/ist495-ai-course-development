@@ -1,0 +1,48 @@
+WEEK 4, LECTURE B, PART 2 OF 6
+Requirement Quality, Good Habits and Scope
+
+[ON-SCREEN FIGURES (upload as sources): 2_Seven_Quality_Traits.png at the quality traits; 3_Four_Rewrites.png at the rewrites; 4_Requirements_Table.png at the two habits; 5_Collect_Then_Classify_and_Scope.png at the collect-later and scope sections; 6_Exercise_Roster.png at the exercise.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture B, Part 2 of 6. In Part 1 we saw that a requirement says what the system must do, or what quality it must have, written so that someone could check it. Functional requirements say what the system does or holds. Non-functional ones say how well, and under what conditions. Business requirements say why. One complaint can produce all three. Now we ask what makes a statement good enough to build and test against.
+
+## Seven Qualities of a Good Requirement
+
+The figure on screen lists the seven qualities. Gathering statements is only half the job. Each one has to be good enough to design and test against. Standards for requirements engineering, such as the ISO/IEC/IEEE 29148 standard, describe the same handful of qualities in slightly different words. Here is a practical version for this course. A good requirement is necessary, meaning someone with authority needs it. It is unambiguous, meaning two readers cannot reasonably understand it differently. It is singular, meaning one statement carries one requirement. It is verifiable, meaning you can describe a test, a measurement or a demonstration that would show it is met. It is feasible within the budget, schedule and technology you have. It is free of design. And it is traceable, meaning it has an identifier and a known source. Of these seven, verifiable does the most work. When you are unsure about a statement, imagine the test. If you cannot picture one, the statement is not finished.
+
+## Rewriting Four Weak Statements
+
+The table on screen shows the four rewrites, weak on the left and strong on the right. Let's rewrite four weak statements. The system should be fast. Fast is a feeling. Rewrite it with a measure and a condition: class search results appear within two seconds for ninety-five percent of searches during peak hours. Next, the system handles waitlists. The verb is far too broad to test. Rewrite it as behavior: when a Confirmed booking is cancelled and the class has Waitlisted bookings, the system moves the first Waitlisted booking to Confirmed and notifies the member. Notice that this matches the waitlist behavior you will model later as a transition in the booking life cycle. Third, the front desk can check members in quickly and the screen is easy to read. That is two requirements, one of them vague. Split it. Fourth, use a dropdown to choose the class. That is a design decision wearing a requirement costume. Say the need instead: a member can select a class session to book. Each rewrite makes the statement something a tester could actually check.
+
+## Two Habits: Numbers, and Identifier, Priority and Source
+
+The table on screen is the minimal version. Two habits make quality practical. First, write every non-functional requirement with a number and a condition, because how well can only be checked against a measure. Second, give each statement an identifier, a priority and a source. The identifier is how everything downstream will point back to it. The priority, high, moderate or low, tells the team what to protect when time runs short. The source tells you who to ask when the statement is unclear, and it is what makes traceability possible later. Here is the minimal table. FR-03 promotes the first Waitlisted member and notifies them. Its source is the case packet. NFR-01 gives the five second check-in target, sourced to the front-desk interview. Use the word shall for statements that are mandatory, and use it consistently, so a reader can tell a requirement from a comment. A table like this is also exactly what part C of Assignment 2 asks you to produce.
+
+## Collect Now, Classify Later
+
+The figure on screen shows the two passes. Now a best practice for the gathering stage itself. Know the difference between the two kinds, but do not make stakeholders wrestle with it. Suppose you interrupt a studio manager mid-sentence to ask, is that functional or non-functional? The flow of ideas stops, and the manager has no reason to care about your answer. Collect first and classify later. Write the statement in their words, record the source, and sort it afterward in your own notes. The same logic lets you split mixed statements after the meeting instead of arguing about them during it. Think of it as two passes. The first pass is generous and fast, and captures everything. The second pass is where the discipline lives, and that is where you apply the quality checklist, split the sentences and add numbers. The sorter you just used is a second-pass tool. It is for you, not for the people you interview.
+
+## Scope and the Future Enhancements List
+
+Requirements gathering does not end with the first round of meetings. It continues through analysis, because every answer raises new questions. That openness has a danger. Every conversation can add wishes, and a project with a fixed budget and a fixed date cannot absorb them all. The defense is the scope in your charter, shown in the lower half of the figure. For Pulse Fitness, the case packet already lists what is out of scope. Rebuilding payment processing, a public marketing website, a loyalty or rewards program, support for multiple owners, and nutrition tracking. So when a member says, I would love points for attending classes, the right response is neither no nor yes. Record it, note who asked, and place it on a future enhancements list. A valid need outside the current scope stays visible, and gets revisited at the next planning point. The member knows they were heard, and the project boundary holds.
+
+## Recap
+
+Recap. A good requirement is singular, verifiable and free of design, with an identifier, a priority and a source. Non-functional ones carry a number. While gathering, collect now and classify later. Hold the scope, and park valid but out-of-scope ideas on a future enhancements list.
+
+## Exercise: Split the Roster Sentence
+
+Here is an exercise. Take a moment, and pause here if you like. A studio manager says, the system must let instructors see their class roster, and it needs to be really secure. The question is on screen. Split that into separate requirements, label each as functional or non-functional, and rewrite the vague one so a tester could check it. Give yourself about ninety seconds.
+
+## Checking Your Answer
+
+Here is how that comes apart. There are two requirements in that sentence. The first is functional. An instructor can view the roster of each class they teach. You can demonstrate it, and it names a user and a task. The second is non-functional, and the word really secure is the problem. Secure for whom, and against what? When you probe, the manager might say that members would be upset if other instructors browsed their names and phone numbers. Now you have something testable. Only the assigned instructor, front-desk staff and the studio manager at that studio can open a class roster, and every access is logged. A tester can try to open a roster as an unassigned instructor and see the result. If your answer to the first part was a screen layout, or if you left the word secure alone, check which quality trait it fails. Probing a vague quality until a test appears is a skill you will use all the way through this lecture.
+
+## Interviews: Step One, Select the People
+
+Now to the five gathering techniques, starting with the most familiar. An interview is simple to describe. You ask a stakeholder questions and you listen. It is flexible, it produces depth, and it lets you chase surprises. It also costs real hours, because you schedule people, talk with them one at a time and write the notes up. A good interview follows five steps. Select the people and build a schedule. Design the questions. Prepare. Conduct the interview. Follow up. Step one is where bias creeps in. Cover the hierarchy, not just the top of it. At Pulse Fitness that means front-desk associates, instructors, personal trainers, equipment coordinators and studio managers, as well as the sponsor. Managers see the problem from a distance. Associates fight with it every shift. If your schedule contains only the people who were easy to book, your requirements will quietly describe their view and nobody else's.
+
+## Bridge to Part 3
+
+That is Part 2. We have a quality checklist, a table that makes every statement traceable, and a scope guard. We also began the first gathering technique, the interview, with its first step: cover the hierarchy. In Part 3 we finish the interview, then meet Joint Application Development and questionnaires.

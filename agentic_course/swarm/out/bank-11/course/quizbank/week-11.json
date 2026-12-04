@@ -1,0 +1,1004 @@
+{
+  "id": "week-11-quiz",
+  "kind": "quiz",
+  "week": 11,
+  "title": "Week 11 Quiz: Data management and data access layers",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w11-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 11,
+      "lecture": "11a",
+      "ref": "week-11-a#the-five-file-roles",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q01-v1",
+          "prompt": "Which of the five file roles does this data play at Pulse Fitness? The system keeps a record that member 12 moved from Premium to Elite, who made the change and when. Each entry is written once and never edited.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Master file"
+            },
+            {
+              "id": "b",
+              "t": "Lookup file"
+            },
+            {
+              "id": "c",
+              "t": "Transaction file"
+            },
+            {
+              "id": "d",
+              "t": "Audit file"
+            },
+            {
+              "id": "e",
+              "t": "History file"
+            }
+          ],
+          "answer": "d",
+          "explain": "A record of who changed what, when, and from which value to which, written once and never edited, is an audit file. See Week 11 Lecture A, The five file roles.",
+          "feedback": {
+            "a": "Master data is the current core record about members, not a log of how it changed.",
+            "b": "A lookup file holds small, mostly static reference values, not a trail of changes.",
+            "c": "A transaction file holds events waiting to be applied, not a permanent record of changes.",
+            "e": "A history file keeps old records that left active use; this entry records the change itself."
+          }
+        },
+        {
+          "id": "w11-q01-v2",
+          "prompt": "Which of the five file roles does this data play at Pulse Fitness? Completed bookings from classes older than an assumed retention period are moved out of the daily tables. They are rarely read and are kept for yearly reports.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Master file"
+            },
+            {
+              "id": "b",
+              "t": "Lookup file"
+            },
+            {
+              "id": "c",
+              "t": "Transaction file"
+            },
+            {
+              "id": "d",
+              "t": "Audit file"
+            },
+            {
+              "id": "e",
+              "t": "History file"
+            }
+          ],
+          "answer": "e",
+          "explain": "Past records no longer needed daily but worth keeping form a history (archive) file. See Week 11 Lecture A, The five file roles.",
+          "feedback": {
+            "a": "Master data is what the business works with every day; these rows have left active use.",
+            "b": "A lookup file holds small static reference values, not old business records.",
+            "c": "A transaction file holds events waiting to be applied, and these bookings are already finished.",
+            "d": "An audit file records changes to data; this data is the old record itself."
+          }
+        },
+        {
+          "id": "w11-q01-v3",
+          "prompt": "Which of the five file roles does this data play at Pulse Fitness? A front-desk tablet stores each check-in while the studio's internet link is down. The entries wait to be applied to the booking records when the link returns.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Master file"
+            },
+            {
+              "id": "b",
+              "t": "Lookup file"
+            },
+            {
+              "id": "c",
+              "t": "Transaction file"
+            },
+            {
+              "id": "d",
+              "t": "Audit file"
+            },
+            {
+              "id": "e",
+              "t": "History file"
+            }
+          ],
+          "answer": "c",
+          "explain": "Records of events waiting to be applied to master data play the transaction role. See Week 11 Lecture A, The five file roles.",
+          "feedback": {
+            "a": "Master data is the current core record; these entries have not been applied to it yet.",
+            "b": "A lookup file is static reference data, while these entries are new events.",
+            "d": "An audit file records changes after they happen; these entries are still waiting to be applied.",
+            "e": "A history file keeps old records, and these events are brand new."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 11,
+      "lecture": "11a",
+      "ref": "week-11-a#acid-what-makes-a-transaction-trustworthy",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q02-v1",
+          "prompt": "Two members tap Book on the last open seat of a 12-seat Pulse class in the same second. Both transactions read \"11 of 12 seats taken\", both succeed, and the class ends up with 13 confirmed bookings. Which ACID property is missing?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Atomicity"
+            },
+            {
+              "id": "b",
+              "t": "Consistency"
+            },
+            {
+              "id": "c",
+              "t": "Isolation"
+            },
+            {
+              "id": "d",
+              "t": "Durability"
+            }
+          ],
+          "answer": "c",
+          "explain": "Concurrent transactions that see each other's half-finished work break isolation, which is what lets a class overfill. See Week 11 Lecture A, ACID: what makes a transaction trustworthy.",
+          "feedback": {
+            "a": "Atomicity is about all-or-nothing within one transaction, not about two transactions seeing each other.",
+            "b": "Consistency means declared rules are not broken by a transaction; here the two transactions interfered with each other.",
+            "d": "Durability is about surviving a crash after commit, and no crash happened here."
+          }
+        },
+        {
+          "id": "w11-q02-v2",
+          "prompt": "Cancelling a booking and promoting the first waitlisted member run as one transaction. The server loses power after the cancellation is written and before the promotion is written. After the restart, the cancellation is saved and the promotion is not. Which ACID property failed?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Atomicity"
+            },
+            {
+              "id": "b",
+              "t": "Consistency"
+            },
+            {
+              "id": "c",
+              "t": "Isolation"
+            },
+            {
+              "id": "d",
+              "t": "Durability"
+            }
+          ],
+          "answer": "a",
+          "explain": "A unit of work that persists only in part broke the all-or-nothing rule of atomicity. See Week 11 Lecture A, ACID: what makes a transaction trustworthy.",
+          "feedback": {
+            "b": "Consistency concerns rules the database declares, and the symptom here is a half-finished unit of work.",
+            "c": "Isolation concerns concurrent transactions, and only one transaction was running.",
+            "d": "Durability concerns committed work being lost; this transaction should never have partly committed."
+          }
+        },
+        {
+          "id": "w11-q02-v3",
+          "prompt": "The app tells Priya her booking is Confirmed, and the database reports that the transaction committed. A power failure follows, and when the server restarts the booking is gone. Which ACID property failed?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Atomicity"
+            },
+            {
+              "id": "b",
+              "t": "Consistency"
+            },
+            {
+              "id": "c",
+              "t": "Isolation"
+            },
+            {
+              "id": "d",
+              "t": "Durability"
+            }
+          ],
+          "answer": "d",
+          "explain": "Committed work that disappears after a crash violates durability. See Week 11 Lecture A, ACID: what makes a transaction trustworthy.",
+          "feedback": {
+            "a": "Atomicity concerns partial transactions, while this transaction completed and committed.",
+            "b": "Consistency concerns declared rules being broken, and nothing in the symptom suggests a broken rule.",
+            "c": "Isolation concerns concurrent transactions, and none is described."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q03",
+      "type": "numeric",
+      "points": 1,
+      "week": 11,
+      "lecture": "11a",
+      "ref": "week-11-a#two-ways-to-reach-a-record",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q03-v1",
+          "prompt": "Pulse stores equipment condition codes in a random-access file of fixed-size records (an illustrative layout). Records are numbered from 1, and record 1 starts at byte offset 0. Each record is 80 bytes. At what byte offset does record 250 start?",
+          "answer": 19920,
+          "tolerance": 0,
+          "unit": "bytes",
+          "explain": "The program skips the 249 records before it: (250 - 1) x 80 = 19,920 bytes. Fixed record size is what lets it jump straight there. See Week 11 Lecture A, Two ways to reach a record."
+        },
+        {
+          "id": "w11-q03-v2",
+          "prompt": "Pulse stores equipment condition codes in a random-access file of fixed-size records (an illustrative layout). Records are numbered from 1, and record 1 starts at byte offset 0. Each record is 128 bytes. At what byte offset does record 41 start?",
+          "answer": 5120,
+          "tolerance": 0,
+          "unit": "bytes",
+          "explain": "The 40 earlier records occupy 40 x 128 = 5,120 bytes, so record 41 starts there. See Week 11 Lecture A, Two ways to reach a record."
+        },
+        {
+          "id": "w11-q03-v3",
+          "prompt": "Pulse stores equipment condition codes in a random-access file of fixed-size records (an illustrative layout). Records are numbered from 1, and record 1 starts at byte offset 0. Each record is 50 bytes. At what byte offset does record 2,001 start?",
+          "answer": 100000,
+          "tolerance": 0,
+          "unit": "bytes",
+          "explain": "The 2,000 earlier records occupy 2,000 x 50 = 100,000 bytes. The offset is (record number - 1) x record size. See Week 11 Lecture A, Two ways to reach a record."
+        }
+      ]
+    },
+    {
+      "id": "w11-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 11,
+      "lecture": "11a",
+      "ref": "week-11-a#sql-and-nosql-side-by-side",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w11-q04-v1",
+          "prompt": "Pulse's team is reading about NoSQL data stores. Which TWO statements are accurate?",
+          "options": [
+            {
+              "id": "a",
+              "t": "MongoDB is a document store that keeps JSON-like documents."
+            },
+            {
+              "id": "b",
+              "t": "NoSQL stores are faster than relational databases for every workload."
+            },
+            {
+              "id": "c",
+              "t": "Many NoSQL stores accept eventual consistency, so copies of data may briefly disagree."
+            },
+            {
+              "id": "d",
+              "t": "A NoSQL store can never offer any SQL-like query language."
+            },
+            {
+              "id": "e",
+              "t": "Every document in a document store collection must have exactly the same fields."
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "MongoDB is a JSON-like document store, and many NoSQL products trade strict consistency for scale, which gives eventual consistency. See Week 11 Lecture A, SQL and NoSQL side by side.",
+          "feedback": {
+            "b": "NoSQL stores suit particular workloads; they are not faster in general.",
+            "d": "Some NoSQL products do offer SQL-like query languages, so the name does not mean no SQL at all.",
+            "e": "Different documents in one collection can have different fields; that flexibility is a main selling point."
+          }
+        },
+        {
+          "id": "w11-q04-v2",
+          "prompt": "A student summarizes NoSQL for a Pulse design review. Which TWO statements are accurate?",
+          "options": [
+            {
+              "id": "a",
+              "t": "MongoDB is an object-oriented database."
+            },
+            {
+              "id": "b",
+              "t": "Many NoSQL stores scale by adding machines instead of buying one bigger machine."
+            },
+            {
+              "id": "c",
+              "t": "NoSQL stores guarantee ACID transactions across any number of documents."
+            },
+            {
+              "id": "d",
+              "t": "Many NoSQL stores limit transactions to a single record or document."
+            },
+            {
+              "id": "e",
+              "t": "A key-value store lets you query by what is inside the values."
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explain": "NoSQL stores usually scale out across machines and often restrict transactions to one record or document. See Week 11 Lecture A, SQL and NoSQL side by side.",
+          "feedback": {
+            "a": "MongoDB is a document store, not an object-oriented database.",
+            "c": "Many NoSQL products limit transactions, though some now support more; ACID across everything cannot be assumed.",
+            "e": "A key-value store offers little more than get, put and delete by key; it cannot look inside the values."
+          }
+        },
+        {
+          "id": "w11-q04-v3",
+          "prompt": "A teammate lists claims about data stores for the PBMS design notes. Which TWO claims are accurate?",
+          "options": [
+            {
+              "id": "a",
+              "t": "If a member's name is embedded in many documents, renaming the member means updating every copy."
+            },
+            {
+              "id": "b",
+              "t": "A document store enforces referential integrity between documents automatically."
+            },
+            {
+              "id": "c",
+              "t": "A graph database is built for time-stamped sensor data that is appended and read by time range."
+            },
+            {
+              "id": "d",
+              "t": "Some NoSQL products offer SQL-like query languages, so NoSQL is better read as \"not only SQL\"."
+            },
+            {
+              "id": "e",
+              "t": "A cache held only in memory needs no durable source to rebuild it from."
+            }
+          ],
+          "answer": [
+            "a",
+            "d"
+          ],
+          "explain": "Embedded copies must all be updated on a rename, and the name NoSQL means not only SQL. See Week 11 Lecture A, SQL and NoSQL side by side.",
+          "feedback": {
+            "b": "Referential integrity is a relational feature; document stores generally leave that check to your code.",
+            "c": "That describes a time-series database; a graph database is built for paths through relationships.",
+            "e": "Memory is volatile, so a cache must be rebuildable from a durable source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 11,
+      "lecture": "11a",
+      "ref": "week-11-a#how-to-choose-a-persistence-format",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w11-q05-v1",
+          "prompt": "For the PBMS, a teammate proposes keeping bookings in a document store configured for eventual consistency, because it \"scales better\". The case packet implies about 160 classes a week with an average capacity of 20, and members complain that popular classes silently overfill. Which response is best supported by the data profile?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Agree: eventual consistency is faster, and speed matters most for bookings."
+            },
+            {
+              "id": "b",
+              "t": "Agree: relational databases cannot handle even 3,000 bookings a week."
+            },
+            {
+              "id": "c",
+              "t": "Object: bookings need atomic, isolated updates for the last seat, and about 3,200 bookings a week fits easily in one relational database."
+            },
+            {
+              "id": "d",
+              "t": "Store bookings in a sequential file, which is the simplest format and avoids the question."
+            }
+          ],
+          "answer": "c",
+          "explain": "The decision depends on the data's profile: bookings need strong integrity and the volume is small. See Week 11 Lecture A, How to choose a persistence format.",
+          "feedback": {
+            "a": "Speed is not the deciding need; eventual consistency makes the last-seat problem worse.",
+            "b": "At most 160 x 20 = 3,200 bookings a week is tiny for any relational database.",
+            "d": "A sequential file has no safe sharing, no queries and no transactions, so overfilling would get worse."
+          }
+        },
+        {
+          "id": "w11-q05-v2",
+          "prompt": "A teammate proposes holding every Pulse booking only in an in-memory store, because reads are instant, with no other copy. Which response is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Agree: in-memory is the fastest format, so it should be the only store."
+            },
+            {
+              "id": "b",
+              "t": "Keep a durable store as the source of truth and use memory only for a cache, such as today's seat counts, that can be rebuilt."
+            },
+            {
+              "id": "c",
+              "t": "Move all bookings to a graph database, which is fast and keeps data safe."
+            },
+            {
+              "id": "d",
+              "t": "Use a sequential file instead, because files are always faster than memory."
+            }
+          ],
+          "answer": "b",
+          "explain": "Start from the data: bookings must live forever, so memory can only be a rebuildable cache. See Week 11 Lecture A, How to choose a persistence format.",
+          "feedback": {
+            "a": "Memory is volatile, so a restart would lose every booking unless a durable copy exists.",
+            "c": "A graph database is built for questions about relationships, and is not the answer to volatility.",
+            "d": "A sequential file is slow for finding one record and lacks transactions."
+          }
+        },
+        {
+          "id": "w11-q05-v3",
+          "prompt": "A teammate proposes sharding Pulse bookings across several servers, one per studio, \"so the system can scale\". The case packet implies about 3,200 bookings a week in total. Which response is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Agree: sharding is required for any system with more than one studio."
+            },
+            {
+              "id": "b",
+              "t": "Agree: sharding makes ACID transactions work across all studios."
+            },
+            {
+              "id": "c",
+              "t": "Switch to a key-value store so that joins are never needed."
+            },
+            {
+              "id": "d",
+              "t": "Object: about 3,200 bookings a week fits on one machine many times over, and sharding would make cross-studio queries harder; consider a replica for reports and failover."
+            }
+          ],
+          "answer": "d",
+          "explain": "Volume is not the deciding factor at this size, so the extra cost of sharding is not justified. See Week 11 Lecture A, How to choose a persistence format.",
+          "feedback": {
+            "a": "Sharding addresses data too large for one machine, which is not Pulse's situation.",
+            "b": "Sharding does not make cross-node transactions easier; it tends to make them harder.",
+            "c": "Dropping joins gives up unplanned questions, which Pulse needs for utilization reports."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 11,
+      "lecture": "11b",
+      "ref": "week-11-b#foreign-keys-go-on-the-many-side",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q06-v1",
+          "prompt": "In the Pulse class model, each Booking belongs to exactly one Member, and a Member can have zero or many Bookings. Which table design follows the mapping rules?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The members table has a column that holds the list of its booking ids."
+            },
+            {
+              "id": "b",
+              "t": "A junction table member_bookings is required, because the association is many-to-many."
+            },
+            {
+              "id": "c",
+              "t": "The bookings table has a member_id foreign key that allows NULL."
+            },
+            {
+              "id": "d",
+              "t": "The bookings table has a member_id foreign key that is NOT NULL and refers to members."
+            }
+          ],
+          "answer": "d",
+          "explain": "A foreign key goes on the many side, and a lower multiplicity bound of one makes it NOT NULL. See Week 11 Lecture B, Foreign keys go on the many side.",
+          "feedback": {
+            "a": "A column holds one value, so a list of ids would break the first rule of table design.",
+            "b": "The association is one-to-many, so no junction table is needed.",
+            "c": "Every booking has exactly one member, so the lower bound of one makes the column NOT NULL."
+          }
+        },
+        {
+          "id": "w11-q06-v2",
+          "prompt": "In the Pulse class model, each MaintenanceRecord is about exactly one Equipment item, and an item can have zero or many records. Which table design follows the mapping rules?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The maintenance_records table has an equipment_id foreign key that is NOT NULL and refers to equipment."
+            },
+            {
+              "id": "b",
+              "t": "The equipment table has a column holding a list of its maintenance record ids."
+            },
+            {
+              "id": "c",
+              "t": "The maintenance_records table has an equipment_id foreign key that allows NULL."
+            },
+            {
+              "id": "d",
+              "t": "A junction table links equipment and maintenance_records, and neither table gets a foreign key."
+            }
+          ],
+          "answer": "a",
+          "explain": "The many side (maintenance_records) holds the key, and exactly one on the other end means NOT NULL. See Week 11 Lecture B, Foreign keys go on the many side.",
+          "feedback": {
+            "b": "A list of ids in one column breaks first normal form; the many side holds the key.",
+            "c": "Each record is about exactly one item, so the column should be NOT NULL.",
+            "d": "A one-to-many association needs a foreign key on the many side, not a junction table."
+          }
+        },
+        {
+          "id": "w11-q06-v3",
+          "prompt": "Suppose Pulse adds a hypothetical optional rule: a Member may name at most one preferred Instructor, or none, and one Instructor can be preferred by many Members. Which table design follows the mapping rules?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The instructors table has a column holding the list of member ids who prefer them."
+            },
+            {
+              "id": "b",
+              "t": "The members table has a preferred_instructor_id foreign key that is NOT NULL."
+            },
+            {
+              "id": "c",
+              "t": "The members table has a preferred_instructor_id foreign key that allows NULL and refers to instructors."
+            },
+            {
+              "id": "d",
+              "t": "A junction table is required because both sides are optional."
+            }
+          ],
+          "answer": "c",
+          "explain": "The many side (members) holds the key, and a lower bound of zero means the column may be NULL. See Week 11 Lecture B, Foreign keys go on the many side.",
+          "feedback": {
+            "a": "A column holds one value, so a list on the one side is not allowed.",
+            "b": "A lower bound of zero means a member may have no preferred instructor, so NOT NULL would force a choice.",
+            "d": "At most one preferred instructor per member is one-to-many, so a foreign key on the many side suffices."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q07",
+      "type": "numeric",
+      "points": 1,
+      "week": 11,
+      "lecture": "11b",
+      "ref": "week-11-b#the-n1-query-problem",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q07-v1",
+          "prompt": "A roster screen shows 25 bookings. The ORM loads the bookings with one query, then lazily loads each booking's member with its own query as the name is printed. Nothing is cached. How many queries run in total?",
+          "answer": 26,
+          "tolerance": 0,
+          "unit": "queries",
+          "explain": "One query for the list plus one per booking is 1 + 25 = 26. See Week 11 Lecture B, The N+1 query problem."
+        },
+        {
+          "id": "w11-q07-v2",
+          "prompt": "A front-desk screen lists 12 bookings and uses one ORM query to load them. For each booking the screen then touches the member's name and the class topic, and every lazy load runs its own query. Nothing is cached. How many queries run in total?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "queries",
+          "explain": "That is 1 for the list plus 12 x 2 = 24 lazy loads, so 25 queries. Each extra lazy relation multiplies the cost. See Week 11 Lecture B, The N+1 query problem."
+        },
+        {
+          "id": "w11-q07-v3",
+          "prompt": "A manager screen lists 8 class sessions with one ORM query. The ORM lazily loads each session's instructor with one query per session, and nothing is cached. How many queries run in total?",
+          "answer": 9,
+          "tolerance": 0,
+          "unit": "queries",
+          "explain": "One query for the list plus one per session gives 1 + 8 = 9. A single join would return the same screen in one query. See Week 11 Lecture B, The N+1 query problem."
+        }
+      ]
+    },
+    {
+      "id": "w11-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 11,
+      "lecture": "11b",
+      "ref": "week-11-b#parameterized-queries-and-sql-injection",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w11-q08-v1",
+          "prompt": "A Pulse data access function finds a member by the email typed into a search box. Which version is safe against SQL injection?",
+          "options": [
+            {
+              "id": "a",
+              "t": "conn.execute(\"SELECT * FROM members WHERE email = '\" + typed + \"'\")"
+            },
+            {
+              "id": "b",
+              "t": "conn.execute(\"SELECT * FROM members WHERE email = ?\", (typed,))"
+            },
+            {
+              "id": "c",
+              "t": "conn.execute(f\"SELECT * FROM members WHERE email = '{typed}'\")"
+            },
+            {
+              "id": "d",
+              "t": "conn.execute(\"SELECT * FROM members WHERE email = '\" + typed.replace(\"'\", \"\") + \"'\")"
+            }
+          ],
+          "answer": "b",
+          "explain": "Only the placeholder version sends the statement and the value separately, so the value can never be read as SQL. See Week 11 Lecture B, Parameterized queries and SQL injection.",
+          "feedback": {
+            "a": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "c": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "d": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch."
+          }
+        },
+        {
+          "id": "w11-q08-v2",
+          "prompt": "A data access function counts the bookings in one session with a given status, where both values arrive from the program's callers and may include typed text. Which version is safe against SQL injection?",
+          "options": [
+            {
+              "id": "a",
+              "t": "conn.execute(\"SELECT COUNT(*) FROM bookings WHERE session_id = \" + str(sid) + \" AND status = '\" + status + \"'\")"
+            },
+            {
+              "id": "b",
+              "t": "conn.execute(f\"SELECT COUNT(*) FROM bookings WHERE session_id = {sid} AND status = '{status}'\")"
+            },
+            {
+              "id": "c",
+              "t": "conn.execute(\"SELECT COUNT(*) FROM bookings WHERE session_id = %s AND status = '%s'\" % (sid, status))"
+            },
+            {
+              "id": "d",
+              "t": "conn.execute(\"SELECT COUNT(*) FROM bookings WHERE session_id = ? AND status = ?\", (sid, status))"
+            }
+          ],
+          "answer": "d",
+          "explain": "Only the placeholder version sends the statement and the value separately, so the value can never be read as SQL. See Week 11 Lecture B, Parameterized queries and SQL injection.",
+          "feedback": {
+            "a": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "b": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "c": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch."
+          }
+        },
+        {
+          "id": "w11-q08-v3",
+          "prompt": "A front-desk search looks up a member by the name typed in a box. Which version is safe against SQL injection?",
+          "options": [
+            {
+              "id": "a",
+              "t": "conn.execute(\"SELECT member_id FROM members WHERE name = ?\", (typed_name,))"
+            },
+            {
+              "id": "b",
+              "t": "conn.execute(\"SELECT member_id FROM members WHERE name = '%s'\" % typed_name)"
+            },
+            {
+              "id": "c",
+              "t": "conn.execute(\"SELECT member_id FROM members WHERE name = '\" + typed_name.strip() + \"'\")"
+            },
+            {
+              "id": "d",
+              "t": "conn.execute(f\"SELECT member_id FROM members WHERE name = '{typed_name.lower()}'\")"
+            }
+          ],
+          "answer": "a",
+          "explain": "Only the placeholder version sends the statement and the value separately, so the value can never be read as SQL. See Week 11 Lecture B, Parameterized queries and SQL injection.",
+          "feedback": {
+            "b": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "c": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch.",
+            "d": "The typed value is still joined into the SQL text, so it can change what the statement means; cleaning the input is a fragile patch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q09",
+      "type": "multi",
+      "points": 1,
+      "week": 11,
+      "lecture": "11b",
+      "ref": "week-11-b#what-the-data-access-layer-is-responsible-for",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w11-q09-v1",
+          "prompt": "A team lists work for SqlBookingRepository in the Pulse data access layer. Which TWO tasks belong in it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Decide whether a member's tier allows booking a class."
+            },
+            {
+              "id": "b",
+              "t": "Turn each database row into a Booking object when it loads."
+            },
+            {
+              "id": "c",
+              "t": "Choose Waitlisted instead of Confirmed when a class is full."
+            },
+            {
+              "id": "d",
+              "t": "Translate a foreign key failure into a \"member not found\" error for the upper layers."
+            },
+            {
+              "id": "e",
+              "t": "Choose the wording of the message shown on the member app."
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explain": "The data access layer connects, runs statements, maps, translates errors and takes part in transactions, but it never decides business or interface policy. See Week 11 Lecture B, What the data access layer is responsible for.",
+          "feedback": {
+            "a": "Booking policy is a business rule, so it belongs in the problem domain.",
+            "c": "Which state comes next is decided by the Booking class and the service, not by storage code.",
+            "e": "Message wording is an interface concern."
+          }
+        },
+        {
+          "id": "w11-q09-v2",
+          "prompt": "A team lists work for the Pulse data access layer. Which TWO tasks belong in it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Run an INSERT with the values passed as parameters."
+            },
+            {
+              "id": "b",
+              "t": "Decide that a booking cannot be cancelled after class start."
+            },
+            {
+              "id": "c",
+              "t": "Open a connection, reuse it from a pool and close it when done."
+            },
+            {
+              "id": "d",
+              "t": "Decide how many days ahead members may book."
+            },
+            {
+              "id": "e",
+              "t": "Choose the screen the member sees after booking."
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The data access layer connects, runs statements, maps, translates errors and takes part in transactions, but it never decides business or interface policy. See Week 11 Lecture B, What the data access layer is responsible for.",
+          "feedback": {
+            "b": "That is a guard condition on the Booking state machine, a business rule.",
+            "d": "A booking window is a business policy, not a storage task.",
+            "e": "Screen flow is an interface concern."
+          }
+        },
+        {
+          "id": "w11-q09-v3",
+          "prompt": "A team reviews a draft design for the Pulse data access layer. Which TWO tasks belong in it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Turn the fields of a Booking object into column values for an INSERT."
+            },
+            {
+              "id": "b",
+              "t": "Decide which repository calls form one use case and commit them as a unit."
+            },
+            {
+              "id": "c",
+              "t": "Catch a duplicate key failure and raise \"email already in use\"."
+            },
+            {
+              "id": "d",
+              "t": "Decide that the first waitlisted member is promoted when a seat opens."
+            },
+            {
+              "id": "e",
+              "t": "Choose the button labels on the roster screen."
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The data access layer connects, runs statements, maps, translates errors and takes part in transactions, but it never decides business or interface policy. See Week 11 Lecture B, What the data access layer is responsible for.",
+          "feedback": {
+            "b": "The service, which knows the use case, owns the transaction boundary; the repository only takes part.",
+            "d": "A waitlist promotion policy is a business rule.",
+            "e": "Button labels are an interface concern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w11-q10",
+      "type": "short",
+      "points": 1,
+      "week": 11,
+      "lecture": "11b",
+      "ref": "week-11-b#crud-mapped-to-sql",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w11-q10-v1",
+          "prompt": "A developer implements Cancel Booking in the Pulse data access layer as DELETE FROM bookings WHERE booking_id = ?. In two or three sentences, say what the business loses and what the layer should do instead.",
+          "grading": {
+            "groups": [
+              [
+                "history",
+                "erase",
+                "no longer",
+                "cancellation rate",
+                "reports",
+                "reporting",
+                "lost",
+                "lose",
+                "gone",
+                "evidence",
+                "destroy"
+              ],
+              [
+                "update",
+                "keep the row",
+                "keeps the row",
+                "keep the booking",
+                "leave the row",
+                "leaves the row",
+                "row stays",
+                "set the status",
+                "sets the status",
+                "soft delete"
+              ],
+              [
+                "state machine",
+                "cancelled state",
+                "booking state",
+                "state change",
+                "change of state",
+                "lifecycle",
+                "life cycle",
+                "is a state in",
+                "is a state of",
+                "cancelled is a state"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "Deleting the row erases the booking's history, so reports such as the cancellation rate can no longer be produced. Cancelled is a state in the Booking state machine, so the layer should run an UPDATE that sets the status and leave the row in place.",
+          "explain": "Cancelled is a Booking state, so cancelling is an Update that keeps the row as history; a Delete destroys the data reports need. See Week 11 Lecture B, CRUD mapped to SQL."
+        },
+        {
+          "id": "w11-q10-v2",
+          "prompt": "A month after launch, Pulse operations asks for no-shows and cancellations by studio. The developer's Cancel function deletes the booking row. In two or three sentences, explain why the cancellation figures cannot be produced and what the Cancel function should do.",
+          "grading": {
+            "groups": [
+              [
+                "no row",
+                "nothing to count",
+                "cannot count",
+                "can't count",
+                "disappear",
+                "gone",
+                "erased",
+                "removed",
+                "no longer exist",
+                "leaves no"
+              ],
+              [
+                "update",
+                "keep the row",
+                "keeps the row",
+                "keeping the row",
+                "leave the row",
+                "leaves the row",
+                "row stays",
+                "keep the booking",
+                "keeps the booking",
+                "soft delete"
+              ],
+              [
+                "status to cancelled",
+                "status as cancelled",
+                "status of cancelled",
+                "status cancelled",
+                "marked as cancelled",
+                "mark as cancelled",
+                "marked cancelled",
+                "cancelled status",
+                "cancelled state",
+                "state change",
+                "change the status",
+                "changes the status",
+                "set the status",
+                "sets the status"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "A deleted booking leaves no row to count, so cancellations cannot be reported. Cancel should be an UPDATE that sets the status to Cancelled and keeps the row.",
+          "explain": "Cancelling is a state change, not a deletion, so the row must stay for reports. See Week 11 Lecture B, CRUD mapped to SQL."
+        },
+        {
+          "id": "w11-q10-v3",
+          "prompt": "A developer says Cancel Booking must be a DELETE so that the seat is freed. Assume a seat is counted only for Confirmed or CheckedIn bookings (an assumption to confirm with studio managers). In two or three sentences, explain why a delete is not needed and what to do instead.",
+          "grading": {
+            "groups": [
+              [
+                "not counted",
+                "no longer count",
+                "stops counting",
+                "doesn't count",
+                "does not count",
+                "only count",
+                "only confirmed",
+                "only bookings",
+                "seat count",
+                "count query",
+                "counts only",
+                "status filter",
+                "frees the seat",
+                "frees a seat",
+                "seat is free",
+                "seat becomes",
+                "seat is released"
+              ],
+              [
+                "update",
+                "status to cancelled",
+                "status as cancelled",
+                "status of cancelled",
+                "change the status",
+                "changing the status",
+                "changes the status",
+                "set the status",
+                "sets the status",
+                "mark as cancelled",
+                "marked as cancelled",
+                "cancelled status"
+              ],
+              [
+                "history",
+                "reports",
+                "reporting",
+                "cancellation rate",
+                "audit",
+                "evidence",
+                "keep the row",
+                "keeps the row",
+                "row stays",
+                "leave the row",
+                "leaves the row",
+                "keep the booking",
+                "keeps the booking"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The seat count only includes Confirmed and CheckedIn bookings, so changing the status to Cancelled with an UPDATE frees the seat too. The row stays as history for reports.",
+          "explain": "Seats are computed from statuses, so an UPDATE to Cancelled frees the seat and keeps history. See Week 11 Lecture B, CRUD mapped to SQL."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1015 @@
+{
+  "id": "week-08-quiz",
+  "kind": "quiz",
+  "week": 8,
+  "title": "Week 8 Quiz: Moving into design: verification, layers, coupling, cohesion and strategy",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w08-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#balancing-structure-against-behavior",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q01-v1",
+          "prompt": "A sequence diagram for Cancel a Booking sends the message releaseSeat to ClassSession, but the class model gives ClassSession no operation with that name. Which review finding is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A balancing gap in the sufficient direction: a message with no home in the class model"
+            },
+            {
+              "id": "b",
+              "t": "A balancing gap in the necessary direction: an element that nothing uses"
+            },
+            {
+              "id": "c",
+              "t": "A fidelity gap: the use case and the activity diagram list their steps in a different order"
+            },
+            {
+              "id": "d",
+              "t": "A factoring opportunity: two methods repeat the same steps"
+            }
+          ],
+          "answer": "a",
+          "explain": "The message is a need, and the structural model has no operation to receive it, so the models are not sufficient. See Week 8 Lecture A, Balancing: structure against behavior.",
+          "feedback": {
+            "b": "The necessary direction finds elements that no flow uses; here a flow needs something the model lacks.",
+            "c": "Fidelity compares the functional views of one scenario, not behavior against structure.",
+            "d": "Factoring reshapes a model; it does not check one model against another."
+          }
+        },
+        {
+          "id": "w08-q01-v2",
+          "prompt": "The Pulse Fitness class model gives Booking an operation applyLateFee(). No use case step, sequence message or state transition ever calls it. Which review finding is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A balancing gap in the necessary direction: an element that nothing uses"
+            },
+            {
+              "id": "b",
+              "t": "A balancing gap in the sufficient direction: a need with no home in the structural model"
+            },
+            {
+              "id": "c",
+              "t": "A fidelity gap: the activity diagram and the sequence diagram disagree"
+            },
+            {
+              "id": "d",
+              "t": "A partition problem: the class belongs in the Staff partition"
+            }
+          ],
+          "answer": "a",
+          "explain": "An operation that no flow needs is either gold plating or a sign of a missing requirement, which is the necessary direction. See Week 8 Lecture A, Balancing: structure against behavior.",
+          "feedback": {
+            "b": "That direction finds needs with no home. Here an element exists with no need.",
+            "c": "Both diagrams could agree perfectly and the operation would still be unused.",
+            "d": "Partitions group classes that collaborate; they do not test whether an operation is needed."
+          }
+        },
+        {
+          "id": "w08-q01-v3",
+          "prompt": "The Booking state machine has the guard [before class end], but the class model gives ClassSession a start time and a capacity and no end time. Which review finding is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A balancing gap in the necessary direction: an attribute nothing uses"
+            },
+            {
+              "id": "b",
+              "t": "A fidelity gap: two use cases tell different stories"
+            },
+            {
+              "id": "c",
+              "t": "A balancing gap in the sufficient direction: the data a guard tests has no home in the class model"
+            },
+            {
+              "id": "d",
+              "t": "A layering defect: a screen depends on the problem domain"
+            }
+          ],
+          "answer": "c",
+          "explain": "The guard needs a value that the class model does not carry, so the structural model is not sufficient. See Week 8 Lecture A, Balancing: structure against behavior.",
+          "feedback": {
+            "a": "An end time that is missing cannot be an attribute that nothing uses.",
+            "b": "Fidelity compares functional views of one scenario, not a guard against an attribute list.",
+            "d": "Screens depending on the problem domain is the correct direction and is unrelated to this gap."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#reading-a-package-diagram",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q02-v1",
+          "prompt": "On the Pulse Fitness package diagram, a dependency is drawn from the package that depends to the package it depends on. Which dependency is drawn the correct way for the layered design?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Data Management depends on Problem Domain, because BookingStore saves and loads Booking objects"
+            },
+            {
+              "id": "b",
+              "t": "Problem Domain depends on Data Management, because Booking must be saved"
+            },
+            {
+              "id": "c",
+              "t": "Foundation depends on Problem Domain, because DateTime is used by Booking"
+            },
+            {
+              "id": "d",
+              "t": "Problem Domain depends on Physical Architecture, because Booking sends notifications"
+            }
+          ],
+          "answer": "a",
+          "explain": "Storage, screens and gateways depend on the problem domain, and the problem domain depends only on the foundation. See Week 8 Lecture A, Reading a package diagram.",
+          "feedback": {
+            "b": "The business rules must not know about storage; the arrow runs the other way.",
+            "c": "Foundation classes know nothing about Pulse; the dependency runs from Problem Domain to Foundation.",
+            "d": "The notification gateway sits in the physical architecture layer and depends on the problem domain."
+          }
+        },
+        {
+          "id": "w08-q02-v2",
+          "prompt": "Pulse Fitness adds a native phone app for members. In the layered design, which description of where it fits is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The app is a new Human-Computer Interaction (HCI) package that depends on the Problem Domain package, and the booking rules are not changed"
+            },
+            {
+              "id": "b",
+              "t": "The app is added to the Problem Domain package, because it needs to call the booking rules"
+            },
+            {
+              "id": "c",
+              "t": "The Problem Domain package gains a dependency on the app, so that bookings can update its screens"
+            },
+            {
+              "id": "d",
+              "t": "The app depends on the Physical Architecture package, which in turn depends on the screens"
+            }
+          ],
+          "answer": "a",
+          "explain": "A new interface is a new HCI package pointing at the problem domain, so the business rules stay untouched. See Week 8 Lecture A, Reading a package diagram.",
+          "feedback": {
+            "b": "Screens do not belong in the problem domain; that mixes two layers.",
+            "c": "An arrow from the problem domain up to a screen turns the architecture upside down.",
+            "d": "The app is an interaction concern and does not hang off the gateway layer."
+          }
+        },
+        {
+          "id": "w08-q02-v3",
+          "prompt": "A reviewer is checking the dependency arrows of a Pulse Fitness package diagram. Which arrow is a defect?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Human-Computer Interaction (HCI), where BookingScreen lives, depends on Problem Domain"
+            },
+            {
+              "id": "b",
+              "t": "Data Management, where BookingStore lives, depends on Problem Domain"
+            },
+            {
+              "id": "c",
+              "t": "Problem Domain, where Booking lives, depends on Physical Architecture, where NotifyGateway lives"
+            },
+            {
+              "id": "d",
+              "t": "Problem Domain depends on Foundation, where DateTime lives"
+            }
+          ],
+          "answer": "c",
+          "explain": "The problem domain may depend only on the foundation. A problem-domain class that calls a gateway directly ties the business rules to the environment. See Week 8 Lecture A, Reading a package diagram.",
+          "feedback": {
+            "a": "Screens depending on the problem domain is the healthy direction.",
+            "b": "Storage depending on the problem domain is the healthy direction.",
+            "d": "Every layer may use the foundation, so this arrow is fine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q03",
+      "type": "numeric",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#counting-coupling-ce-ca-and-instability",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q03-v1",
+          "prompt": "In a Pulse Fitness design, ReportingService depends on three modules (BookingStore, EquipmentStore and MemberStore). One module, AdminConsole, depends on ReportingService. Using I = Ce / (Ca + Ce), what is the instability of ReportingService? Give a decimal.",
+          "answer": 0.75,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce is the number of modules it depends on (3) and Ca is the number that depend on it (1), so I = 3 / 4 = 0.75. See Week 8 Lecture A, Counting coupling: Ce, Ca and instability."
+        },
+        {
+          "id": "w08-q03-v2",
+          "prompt": "ClassSession depends on two other modules. Six modules depend on ClassSession. Using I = Ce / (Ca + Ce), what is the instability of ClassSession? Give a decimal.",
+          "answer": 0.25,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce is 2 and Ca is 6, so I = 2 / 8 = 0.25. A low value means a stable module that many others rely on. See Week 8 Lecture A, Counting coupling: Ce, Ca and instability."
+        },
+        {
+          "id": "w08-q03-v3",
+          "prompt": "A NotifyGateway adapter depends on five modules, and three modules depend on it. Using I = Ce / (Ca + Ce), what is its instability? Give a decimal, rounded to two places.",
+          "answer": 0.63,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "Ce is 5 and Ca is 3, so I = 5 / 8 = 0.625, about 0.63. See Week 8 Lecture A, Counting coupling: Ce, Ca and instability."
+        }
+      ]
+    },
+    {
+      "id": "w08-q04",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#forms-of-connascence",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q04-v1",
+          "prompt": "Several Pulse Fitness modules read a stored value of 2 in a booking's status field, and each must know that 2 means Confirmed. Nothing in the code says so. Which form of connascence does this describe most precisely?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Meaning"
+            },
+            {
+              "id": "b",
+              "t": "Type"
+            },
+            {
+              "id": "c",
+              "t": "Timing"
+            },
+            {
+              "id": "d",
+              "t": "Identity"
+            }
+          ],
+          "answer": "a",
+          "explain": "The modules must agree on what a bare value stands for. The usual repair is a named value such as Confirmed, which turns meaning into name. See Week 8 Lecture A, Forms of connascence.",
+          "feedback": {
+            "b": "Type connascence is agreement about the kind of value, such as DateTime, not about what a code stands for.",
+            "c": "Timing is about when things happen, not what a value means.",
+            "d": "Identity requires two modules to refer to the same object."
+          }
+        },
+        {
+          "id": "w08-q04-v2",
+          "prompt": "A draft operation is book(memberId, sessionId, studioId) and all three arguments are strings. A caller swaps two of them: the code still compiles and a wrong booking is made. Which form of connascence is involved?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Execution"
+            },
+            {
+              "id": "b",
+              "t": "Value"
+            },
+            {
+              "id": "c",
+              "t": "Position"
+            },
+            {
+              "id": "d",
+              "t": "Type"
+            }
+          ],
+          "answer": "c",
+          "explain": "Caller and operation must agree on the order of the arguments. Named parameters or a small object turn position into name. See Week 8 Lecture A, Forms of connascence.",
+          "feedback": {
+            "a": "Execution is about the order in which operations must run, not the order of arguments.",
+            "b": "Value connascence ties values that must change together.",
+            "d": "All three are strings, so the types agree; the failure comes from the order."
+          }
+        },
+        {
+          "id": "w08-q04-v3",
+          "prompt": "The member app and the server each carry their own copy of the formula that works out how many seats are left in a class, and the two copies must always give the same answer. Which form of connascence does this describe?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Name"
+            },
+            {
+              "id": "b",
+              "t": "Timing"
+            },
+            {
+              "id": "c",
+              "t": "Identity"
+            },
+            {
+              "id": "d",
+              "t": "Algorithm"
+            }
+          ],
+          "answer": "d",
+          "explain": "Two components must share the same algorithm. Moving the formula into one operation turns algorithm into name. See Week 8 Lecture A, Forms of connascence.",
+          "feedback": {
+            "a": "Name is agreement on what something is called.",
+            "b": "Timing is about when something happens.",
+            "c": "Identity is about referring to one shared object, not about duplicate formulas."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q05",
+      "type": "multi",
+      "points": 1,
+      "week": 8,
+      "lecture": "8a",
+      "ref": "week-08-a#selecting-a-strategy",
+      "objective": "CO-7",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q05-v1",
+          "prompt": "In the five-factor selection table, which TWO conditions tend to favour packaged software?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The business need is common to many organizations"
+            },
+            {
+              "id": "b",
+              "t": "The business need is unique to the organization"
+            },
+            {
+              "id": "c",
+              "t": "Neither business nor technical expertise exists in house"
+            },
+            {
+              "id": "d",
+              "t": "Building in-house skill is itself a goal of the project"
+            },
+            {
+              "id": "e",
+              "t": "The schedule is short"
+            }
+          ],
+          "answer": [
+            "a",
+            "e"
+          ],
+          "explain": "A common need and a short schedule favour a package. See Week 8 Lecture A, Selecting a strategy.",
+          "feedback": {
+            "b": "A unique need favours custom development.",
+            "c": "Having neither kind of expertise tends to favour outsourcing.",
+            "d": "Building skill in house favours custom development."
+          }
+        },
+        {
+          "id": "w08-q05-v2",
+          "prompt": "In the five-factor selection table, which TWO conditions tend to favour custom development?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The business need is common to many organizations"
+            },
+            {
+              "id": "b",
+              "t": "The business need is unique to the organization"
+            },
+            {
+              "id": "c",
+              "t": "Both business and technical expertise exist in house"
+            },
+            {
+              "id": "d",
+              "t": "The need is not central to the business"
+            },
+            {
+              "id": "e",
+              "t": "A senior manager can manage a vendor contract"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explain": "A unique need and strong in-house business and technical expertise favour building the system. See Week 8 Lecture A, Selecting a strategy.",
+          "feedback": {
+            "a": "A common need favours packaged software.",
+            "d": "A need that is not central favours outsourcing.",
+            "e": "That condition belongs to outsourcing."
+          }
+        },
+        {
+          "id": "w08-q05-v3",
+          "prompt": "In the five-factor selection table, which TWO conditions tend to favour outsourcing?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The business need is unique to the organization"
+            },
+            {
+              "id": "b",
+              "t": "The business need is not central to the business"
+            },
+            {
+              "id": "c",
+              "t": "Business expertise exists in house and the product supplies the technical side"
+            },
+            {
+              "id": "d",
+              "t": "Neither business nor technical expertise exists in house"
+            },
+            {
+              "id": "e",
+              "t": "Building in-house skill is itself a goal of the project"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explain": "A non-central need and a lack of both kinds of expertise favour handing the work to an outside firm. See Week 8 Lecture A, Selecting a strategy.",
+          "feedback": {
+            "a": "A unique need favours custom development.",
+            "c": "That condition describes packaged software.",
+            "e": "Building in-house skill favours custom development."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#why-screens-come-before-scores",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q06-v1",
+          "prompt": "Pulse Fitness is comparing three ways to deliver the booking core. The outsourced option has the highest weighted score, 4.2 out of 5, but needs six months after the decision, and the date allows four. What should the analyst do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Remove it with a pass or fail screen before scoring, because the date is a hard constraint"
+            },
+            {
+              "id": "b",
+              "t": "Keep it and rely on its score, because the weighted total already includes speed"
+            },
+            {
+              "id": "c",
+              "t": "Raise the weight on speed until another option scores higher"
+            },
+            {
+              "id": "d",
+              "t": "Recommend it and ask the sponsor to move the date"
+            }
+          ],
+          "answer": "a",
+          "explain": "A weighted sum is compensatory, so strong scores elsewhere can hide a missed date. A date that cannot move is a screen, not a weight. See Week 8 Lecture B, Why screens come before scores.",
+          "feedback": {
+            "b": "A high total can buy back a failure on another criterion, which is the problem with scoring a hard constraint.",
+            "c": "Adjusting weights after seeing the result defeats their purpose.",
+            "d": "Moving the date is a question for the sponsor, not a way to keep an option that fails."
+          }
+        },
+        {
+          "id": "w08-q06-v2",
+          "prompt": "A vendor's packaged product has the highest weighted score. In a demonstration scripted from the Booking state machine, with an Elite member and a Premium member waiting, it promotes the Premium member first. The Elite waitlist order is a hard constraint. What should the analyst do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Treat the failed demonstration as a failed screen and remove the product before scoring"
+            },
+            {
+              "id": "b",
+              "t": "Keep the product, because its total score is the highest"
+            },
+            {
+              "id": "c",
+              "t": "Lower the weight of the waitlist criterion so that the product still wins"
+            },
+            {
+              "id": "d",
+              "t": "Accept the vendor's brochure, which says the product supports priority waitlists"
+            }
+          ],
+          "answer": "a",
+          "explain": "A hard constraint is applied pass or fail on evidence from a scripted demonstration. A product that fails it is out whatever it scores. See Week 8 Lecture B, Why screens come before scores.",
+          "feedback": {
+            "b": "The compensatory total hides the failure.",
+            "c": "Changing weights to rescue a favorite makes the weights meaningless.",
+            "d": "A brochure is a claim, not evidence."
+          }
+        },
+        {
+          "id": "w08-q06-v3",
+          "prompt": "One packaged option scores highest overall for the booking core, but it has no interface to the payment gateway that Pulse Fitness must keep. What should the analyst do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Keep it in the table and give the gateway criterion a very high weight"
+            },
+            {
+              "id": "b",
+              "t": "Remove it with a pass or fail screen, because the gateway requirement is a hard constraint"
+            },
+            {
+              "id": "c",
+              "t": "Keep it, because the highest score shows the best overall fit"
+            },
+            {
+              "id": "d",
+              "t": "Score it a 1 on risk and compare again"
+            }
+          ],
+          "answer": "b",
+          "explain": "The gateway must stay, so an option that cannot connect to it fails a screen and is never scored. See Week 8 Lecture B, Why screens come before scores.",
+          "feedback": {
+            "a": "A heavy weight still lets other scores compensate for the failure.",
+            "c": "A total score cannot override an untradeable condition.",
+            "d": "A low risk score is still compensated by other scores."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#cost-belongs-on-two-axes",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q07-v1",
+          "prompt": "For an equipment-tracking module, a packaged tool costs 25 one-time and 10 per year, and a custom module costs 36 one-time and 4 per year (figures in thousands of dollars). Which statement is correct over three years?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The custom module is cheaper by 7 (48 against 55)"
+            },
+            {
+              "id": "b",
+              "t": "The packaged tool is cheaper by 11, because it costs less to start"
+            },
+            {
+              "id": "c",
+              "t": "The packaged tool is cheaper by 7 (48 against 55)"
+            },
+            {
+              "id": "d",
+              "t": "They cost the same, because recurring cost belongs to the operating line"
+            }
+          ],
+          "answer": "a",
+          "explain": "Three-year cost is the one-time cost plus three years of recurring cost: 25 + 30 = 55 for the tool and 36 + 12 = 48 for the module. See Week 8 Lecture B, Cost belongs on two axes.",
+          "feedback": {
+            "b": "That compares only the one-time cost.",
+            "c": "The totals are right but attached to the wrong options.",
+            "d": "The operating line sits outside the project ceiling, but the cost is still real."
+          }
+        },
+        {
+          "id": "w08-q07-v2",
+          "prompt": "For a reporting module, a packaged tool costs 20 one-time and 9 per year, and a custom module costs 34 one-time and 3 per year (figures in thousands of dollars). Which statement is correct over three years?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The packaged tool is cheaper by 14, because it costs less to start"
+            },
+            {
+              "id": "b",
+              "t": "The custom module is cheaper by 4 (43 against 47)"
+            },
+            {
+              "id": "c",
+              "t": "They cost the same, because subscriptions are not part of the project budget"
+            },
+            {
+              "id": "d",
+              "t": "The packaged tool is cheaper by 4 (43 against 47)"
+            }
+          ],
+          "answer": "b",
+          "explain": "Three-year cost is one-time plus three years of recurring cost: 20 + 27 = 47 for the tool and 34 + 9 = 43 for the module. See Week 8 Lecture B, Cost belongs on two axes.",
+          "feedback": {
+            "a": "That compares only the one-time cost.",
+            "c": "A subscription is outside the one-time ceiling, but it is still a cost to the company.",
+            "d": "The totals are right but attached to the wrong options."
+          }
+        },
+        {
+          "id": "w08-q07-v3",
+          "prompt": "A packaged scheduling add-on costs 15 one-time and 8 per year, and a small custom one costs 30 one-time and 2 per year (figures in thousands of dollars). Which statement is correct over three years?",
+          "options": [
+            {
+              "id": "a",
+              "t": "They cost the same, because recurring cost is not counted"
+            },
+            {
+              "id": "b",
+              "t": "The packaged add-on is cheaper by 3 (36 against 39)"
+            },
+            {
+              "id": "c",
+              "t": "The packaged add-on is cheaper by 15, because it costs less to start"
+            },
+            {
+              "id": "d",
+              "t": "The custom add-on is cheaper by 3 (36 against 39)"
+            }
+          ],
+          "answer": "d",
+          "explain": "Three-year cost is one-time plus three years of recurring cost: 15 + 24 = 39 for the package and 30 + 6 = 36 for the custom add-on. See Week 8 Lecture B, Cost belongs on two axes.",
+          "feedback": {
+            "a": "Recurring cost is exactly what the three-year view adds.",
+            "b": "The totals are right but attached to the wrong options.",
+            "c": "That compares only the one-time cost."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q08",
+      "type": "numeric",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#scoring-the-equipment-component",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w08-q08-v1",
+          "prompt": "A surviving option is scored from 1 to 5 on four criteria. Fit has weight 4 and score 4. Speed has weight 2 and score 5. Cost over three years has weight 3 and score 3. Delivery risk has weight 1 and score 2. What is its weighted score out of 5? Give a decimal.",
+          "answer": 3.7,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "The weighted sum is 16 + 10 + 9 + 2 = 37, and the weights total 10, so the score is 3.70. See Week 8 Lecture B, Scoring the equipment component."
+        },
+        {
+          "id": "w08-q08-v2",
+          "prompt": "A surviving option is scored from 1 to 5 on four criteria. Fit has weight 3 and score 5. Speed has weight 2 and score 3. Cost over three years has weight 3 and score 2. Delivery risk has weight 2 and score 4. What is its weighted score out of 5? Give a decimal.",
+          "answer": 3.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "The weighted sum is 15 + 6 + 6 + 8 = 35, and the weights total 10, so the score is 3.50. See Week 8 Lecture B, Scoring the equipment component."
+        },
+        {
+          "id": "w08-q08-v3",
+          "prompt": "A surviving option is scored from 1 to 5 on five criteria. Fit has weight 4 and score 3. Speed has weight 2 and score 5. Cost over three years has weight 3 and score 4. Delivery risk has weight 2 and score 3. Ease of keeping it running has weight 1 and score 4. What is its weighted score out of 5? Give a decimal rounded to two places.",
+          "answer": 3.67,
+          "tolerance": 0.01,
+          "unit": "",
+          "explain": "The weighted sum is 12 + 10 + 12 + 6 + 4 = 44, and the weights total 12, so the score is 44 / 12 = 3.67. See Week 8 Lecture B, Scoring the equipment component."
+        }
+      ]
+    },
+    {
+      "id": "w08-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#the-six-part-checklist",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w08-q09-v1",
+          "prompt": "In a design-model review, a reviewer finds that a custom Pulse Fitness module reads the vendor's studio table and picks out the studio name by its column position. Which part of the six-part checklist does this finding belong to?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Connascence"
+            },
+            {
+              "id": "b",
+              "t": "Fidelity"
+            },
+            {
+              "id": "c",
+              "t": "Balancing"
+            },
+            {
+              "id": "d",
+              "t": "Cohesion"
+            }
+          ],
+          "answer": "a",
+          "explain": "The module and the vendor's table must agree on a column position, a strong form of connascence across a vendor boundary. See Week 8 Lecture B, The six-part checklist.",
+          "feedback": {
+            "b": "Fidelity compares the use case, activity, sequence, state and class models with each other.",
+            "c": "Balancing asks whether messages and events have operations that receive them.",
+            "d": "Cohesion asks whether a class has one purpose."
+          }
+        },
+        {
+          "id": "w08-q09-v2",
+          "prompt": "The strategy decision record says the bought platform supplies member records. The class diagram under review shows Pulse building its own Member class with its own copy of the member data. Which part of the six-part checklist catches this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Balancing"
+            },
+            {
+              "id": "b",
+              "t": "Cohesion"
+            },
+            {
+              "id": "c",
+              "t": "Connascence"
+            },
+            {
+              "id": "d",
+              "t": "Strategy fit"
+            }
+          ],
+          "answer": "d",
+          "explain": "The model contradicts the decision record, and strategy fit is the check that compares them. See Week 8 Lecture B, The six-part checklist.",
+          "feedback": {
+            "a": "Balancing compares messages and events with operations.",
+            "b": "Cohesion asks whether each class has one purpose.",
+            "c": "Connascence asks whether strong forms of dependency cross long distances."
+          }
+        },
+        {
+          "id": "w08-q09-v3",
+          "prompt": "A reviewer finds that the Booking class opens a database connection and builds its own SQL statements. Which part of the six-part checklist catches this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Strategy fit"
+            },
+            {
+              "id": "b",
+              "t": "Layers"
+            },
+            {
+              "id": "c",
+              "t": "Fidelity"
+            },
+            {
+              "id": "d",
+              "t": "Connascence"
+            }
+          ],
+          "answer": "b",
+          "explain": "A problem-domain class that handles storage reaches into the data management layer, and dependencies are supposed to point toward the problem domain. See Week 8 Lecture B, The six-part checklist.",
+          "feedback": {
+            "a": "Strategy fit compares the models with the decision record.",
+            "c": "Fidelity compares the functional models of one scenario.",
+            "d": "The defect is a layer crossing, which the layers check names directly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w08-q10",
+      "type": "short",
+      "points": 1,
+      "week": 8,
+      "lecture": "8b",
+      "ref": "week-08-b#what-the-hybrid-commits-pulse-to",
+      "objective": "CO-7",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w08-q10-v1",
+          "prompt": "In the Pulse Fitness hybrid plan, the custom equipment and reporting modules must read booking, member and studio data that the bought platform holds. In two or three sentences, explain why the hybrid plan is not valid if the platform offers no interface or export for that data.",
+          "grading": {
+            "groups": [
+              [
+                "own copy",
+                "separate copy",
+                "second copy",
+                "duplicate",
+                "copy of",
+                "copies",
+                "retype",
+                "re-type",
+                "disconnected",
+                "not shared",
+                "out of sync",
+                "out-of-sync",
+                "stale",
+                "silo",
+                "keyed twice",
+                "twice"
+              ],
+              [
+                "shared record",
+                "same record",
+                "one record",
+                "single record",
+                "shared data",
+                "same data",
+                "share the",
+                "shared",
+                "integrated",
+                "consistent",
+                "one source",
+                "single source",
+                "up to date",
+                "up-to-date"
+              ],
+              [
+                "screen",
+                "not valid",
+                "invalid",
+                "fails",
+                "fail",
+                "does not exist",
+                "doesn't exist",
+                "no hybrid",
+                "not a hybrid",
+                "cannot work",
+                "can't work",
+                "won't work",
+                "not work",
+                "rejected",
+                "ruled out",
+                "removed"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "Without a way to read the platform's data, each custom module would have to keep its own copy of the studio and member lists, which makes it a fourth disconnected tool. The plan depends on one shared record across the seam, so the options for those modules fail the shared-record screen and the hybrid does not exist until the platform exposes its data.",
+          "explain": "A hybrid plan works only if the bought platform and the custom modules share one record, and that needs an interface or export at the seam. See Week 8 Lecture B, What the hybrid commits Pulse to."
+        },
+        {
+          "id": "w08-q10-v2",
+          "prompt": "A team proposes that the reporting module keep its own list of studios, typed in by hand, instead of reading the platform's studio data. In two or three sentences, explain what is wrong with this for the hybrid plan.",
+          "grading": {
+            "groups": [
+              [
+                "own copy",
+                "separate copy",
+                "second copy",
+                "duplicate",
+                "copy of",
+                "copies",
+                "retype",
+                "re-type",
+                "disconnected",
+                "not shared",
+                "out of sync",
+                "out-of-sync",
+                "stale",
+                "silo",
+                "keyed twice",
+                "twice"
+              ],
+              [
+                "shared record",
+                "same record",
+                "one record",
+                "single record",
+                "shared data",
+                "same data",
+                "share the",
+                "shared",
+                "integrated",
+                "consistent",
+                "one source",
+                "single source",
+                "up to date",
+                "up-to-date"
+              ],
+              [
+                "screen",
+                "not valid",
+                "invalid",
+                "fails",
+                "fail",
+                "does not exist",
+                "doesn't exist",
+                "no hybrid",
+                "not a hybrid",
+                "cannot work",
+                "can't work",
+                "won't work",
+                "not work",
+                "rejected",
+                "ruled out",
+                "removed"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "A hand-typed list is a second copy of the studio record, so it drifts out of step with the platform and staff must retype changes, which is the disconnected-tool problem Pulse has today. The hybrid only counts as integrated if the modules read one shared record, and a separate copy fails that screen.",
+          "explain": "A hybrid plan works only if the bought platform and the custom modules share one record, and that needs an interface or export at the seam. See Week 8 Lecture B, What the hybrid commits Pulse to."
+        },
+        {
+          "id": "w08-q10-v3",
+          "prompt": "A vendor says its data is available to customers 'on request through a support ticket' and offers no interface or export that the equipment module could call. In two or three sentences, explain why this does not satisfy the condition for the hybrid plan.",
+          "grading": {
+            "groups": [
+              [
+                "interface",
+                "export",
+                "read access",
+                "api",
+                "programmatic",
+                "automatic",
+                "direct access",
+                "feed",
+                "read the data",
+                "read booking"
+              ],
+              [
+                "shared record",
+                "same record",
+                "one record",
+                "single record",
+                "shared data",
+                "same data",
+                "share the",
+                "shared",
+                "integrated",
+                "consistent",
+                "one source",
+                "single source",
+                "up to date",
+                "up-to-date",
+                "own copy",
+                "separate copy",
+                "second copy",
+                "duplicate",
+                "copy of",
+                "copies",
+                "retype",
+                "re-type",
+                "disconnected",
+                "not shared",
+                "out of sync",
+                "out-of-sync",
+                "stale",
+                "silo",
+                "keyed twice",
+                "twice"
+              ],
+              [
+                "screen",
+                "not valid",
+                "invalid",
+                "fails",
+                "fail",
+                "does not exist",
+                "doesn't exist",
+                "no hybrid",
+                "not a hybrid",
+                "cannot work",
+                "can't work",
+                "won't work",
+                "not work",
+                "rejected",
+                "ruled out",
+                "removed",
+                "condition",
+                "not met",
+                "unmet",
+                "not satisfied",
+                "contract",
+                "terms"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The hybrid is conditional on Pulse's own modules reading the platform's booking, member and studio data through an interface or export. A manual request does not give the modules a shared, current record, so they would end up working from copies. The condition is not met, and the plan fails until the platform or its terms provide real access.",
+          "explain": "A hybrid plan works only if the bought platform and the custom modules share one record, and that needs an interface or export at the seam. See Week 8 Lecture B, What the hybrid commits Pulse to."
+        }
+      ]
+    }
+  ]
+}

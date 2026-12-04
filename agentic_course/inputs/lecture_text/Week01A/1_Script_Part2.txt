@@ -1,0 +1,54 @@
+WEEK 1, LECTURE A, PART 2 OF 6
+The Course Map and How a Week Works
+
+[ON-SCREEN FIGURES (upload as sources): 2_Course_Map_Overview.png at the course map overview; 3_Five_Movements_of_the_Course.png at the movements of the course; 4_What_You_Hand_In.png at what you hand in; 5_Pause_Busiest_Week_Question.png at the pause exercise; 6_Pause_Busiest_Week_Answer.png at the answer; 7_How_a_Week_Works_and_Quizzes.png at how a week works and how quizzes run; 8_Labs_and_Assignments.png at the labs and the six assignments.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 1, Lecture A, Part 2 of 6. In Part 1 we saw that a systems analyst turns rough problems into precise understanding. Analysis decides what the system must do, and design decides how. The course moves from framing, to discovering, to modeling, to designing and delivering, with one object-oriented vocabulary and one family of diagrams. In this part we read the course map and look at how a normal week works.
+
+## The Course Map
+
+The figure on screen shows the course map overview. Now the map itself. The semester has fifteen weeks, plus finals week. Every week has two lectures, called A and B, so there are thirty sessions in all. Week nine is special. Lecture A is a midterm review, and lecture B is the exam session itself, which means twenty-nine of the thirty sessions are narrated lectures like this one. I should be straight with you about something. Eleven of those thirty sessions were drafted without a class deck behind them. They are marked as gap-filled drafts until an instructor has reviewed them, and the badge at the top of each lecture page tells you which kind you are looking at. You deserve to know how finished the material in front of you is.
+
+## The Movements
+
+The figure on screen shows the movements of the course. Read the map from the top. The upper band groups the weeks into movements. Foundations is Weeks one and two. Week one is today and next lecture: what technology and systems are, and what an information system is. Week two widens the lens to society and organizations, asking why some technologies are adopted and others are not, and how technology and society shape each other. Then comes Plan and discover, Weeks three and four. Week three introduces the project life cycle, the work of deciding whether a project is worth doing, and the role of the analyst. Week four compares development methodologies, and then turns to requirements determination, which is the craft of finding out what people really need.
+
+Next is the Model movement, Weeks five through eight, and it is the heart of the course. Week five finishes the requirements story and starts the use-case diagrams that show who uses the system for what. Week six is class diagrams, the structure of the things your system keeps track of. Week seven is behavior: activity diagrams and sequence diagrams for processes and interactions, and state machine diagrams for how one thing changes over its life. Week eight starts the bridge toward design. You check your models against each other, meet ideas such as layers, coupling and cohesion, and compare the options for getting the system built. By the end of Week eight you will have modeled a real system from several angles.
+
+Week nine stands alone. It is the midterm, and it covers Weeks one through eight. After that comes the Design movement, Weeks ten to thirteen. Week ten is class and method design, including design patterns. Week eleven is how a system stores and retrieves its data. Week twelve is the human-computer interaction layer, which means screens, navigation and wireframes. Week thirteen is physical architecture: where the system actually runs, in server rooms, on devices and in the cloud. Build and deliver is Weeks fourteen and fifteen. Week fourteen covers construction and testing. Week fifteen covers installation, converting from the old system, and the human work of organizational change. Finals week closes the term with a cumulative exam.
+
+## What You Hand In
+
+The figure on screen shows what you hand in. Below the movements, the map shows what you hand in. Look at how the bars overlap. A bar starts in the week an item is assigned and ends in the week it is due, so at any moment several are usually in progress at once. The page has an interactive version of this map. A button labeled Find the busiest week makes the chart pick the column with the tallest stack of items in progress. Click any week and you see its two lectures, what is due, what is newly assigned, whether there is a quiz, and what part of the Pulse Fitness case you will be working on. You can switch labs or assignments off to see how each one changes the load. I want you to use that widget to plan, not just to look.
+
+To recap. Fifteen weeks and finals week, two lectures each, grouped into foundations, plan and discover, model, design, and build and deliver. The midterm sits in Week nine and the final in finals week. Deliverables overlap, so more than one is usually in progress at a time.
+
+## Pause and Try It
+
+The figure on screen is a pause exercise. The question is on screen. Look at the course map and find the week with the tallest stack of labs and assignments in progress. Then say which of those items are due that week and which have only just been assigned. Take a moment, and pause here if you like.
+
+## The Answer
+
+The figure on screen shows the answer. The answer is on screen. Week six has the tallest stack. Four items are in progress: Lab zero one, Lab zero two, Assignment three and Assignment four. But only two of them are due that week, Lab zero one and Assignment three. Lab zero two and Assignment four are brand new, assigned in Week six itself. Now think about a student who starts each item only when it is due. In Week six that student has a lab and an assignment landing at the start of class, two new items arriving, and a weekly quiz. Meanwhile the student who started Assignment three back in Week five, when it was assigned, walks into Week six with most of it finished. The workload on paper is identical. The experience is completely different. So here is the first rule of the course. Work starts when an item is assigned, not when it is due.
+
+## How a Week Works
+
+The figure on screen shows how a week works and how quizzes run. Now, what does a normal week look like? Each lecture arrives as a bundle. There is a lecture page, which holds the full notes and is what you are reading along with right now. There is a narrated video of about an hour, with a script and a transcript, so you can search it or read it instead of listening. The page includes interactive diagrams you can play with, three to five check yourself questions that give instant feedback and are never graded, and a thirty minute team activity on Pulse Fitness. The check yourself questions are your cheapest practice. If you can answer them without scrolling back up, you are probably ready for the quiz. If you cannot, the explanation under each answer tells you which section to reread, so you never have to guess where to look.
+
+## Quizzes
+
+Quizzes come next. There are thirteen, one in most weeks. There is none in Week nine, the midterm week, and none in Week fifteen. Each quiz has about ten questions drawn from both lectures of that week, in a mix of multiple choice, multiple answer, numeric and short answer formats. Questions come in two or three variants, and the order of questions and answers is shuffled on every attempt, so the person next to you has a different quiz. Everything is graded automatically in the browser. Short answers are checked against keyword rules, and when the rules cannot decide, the answer is flagged for an instructor to read instead of being guessed at. Quizzes cannot be taken late. That sounds harsh, but it is balanced by dropping your two lowest scores. Alongside the quizzes there is a weekly discussion prompt on Canvas, a short written post that counts toward participation.
+
+## Labs
+
+The figure on screen shows the labs and the six assignments. Now labs, and I know the word Python makes some people nervous. There are seven labs. Lab zero zero is setup, graded credit or no credit, and due in Week one. Its only job is to prove that your computer can run Python and the automatic tests, so any problem shows up now and not in Week five. The other six build small tools of the kind analysts and developers genuinely use. They include a use-case model validator, a class diagram checker, a state machine engine, a coupling and cohesion analyzer, a minimal data access layer over SQLite, and a form validator for a wireframe. You do not need to be a strong programmer. Every lab comes with starter code, an automatic grader you can run as many times as you like, and a reference solution released after the due date. About seventy percent of lab points come from the tests, and thirty percent from code quality and a short write up.
+
+## Assignments
+
+Assignments are where the Pulse Fitness case becomes your own work. There are six, and they follow the project in order. Assignment one is a feasibility analysis and project charter. Assignment two is a requirements determination plan and findings. Assignment three is a use-case model. Assignment four is a class diagram. Assignment five covers architecture and data design. Assignment six is a user interface design plus an installation and conversion plan. Each is a short document graded against a rubric you can read in advance. Because they build on each other, an early mistake does not stay small. A wrong assumption in Assignment one can leak into the use cases in Assignment three and the classes in Assignment four. That is realistic, because real projects work that way, and it is a good reason to read the case carefully, which is where we are heading in the second half of this hour.
+
+## Recap
+
+To recap. A lecture is a page, a video, interactive diagrams, ungraded practice and a team activity. Quizzes are about ten shuffled questions, graded automatically. Labs build small Python tools with an automatic grader. Assignments follow the Pulse project in order. And the rule that governs all of it is simple. Start when work is assigned.

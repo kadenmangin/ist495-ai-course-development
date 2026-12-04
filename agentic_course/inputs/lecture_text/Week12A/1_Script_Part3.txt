@@ -1,0 +1,48 @@
+WEEK 12, LECTURE A, PART 3 OF 6
+Auditing Practice and the Interface Design Process
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Audit_Question.png at the pause exercise; 3_Pause_Audit_Answer.png at the answer; 4_Interface_Design_Process.png at the four steps; 5_Use_Scenarios_from_UC06.png at use scenarios; 6_Navigation_Structure_Member_App.png at the navigation structure; 7_Standards_Prototype_Evaluation.png at standards and prototypes; 8_Beyond_the_Desktop.png at phones and beyond.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture A, Part 3 of 6. In Part 2 we covered the other five principles. Content awareness means users always know where they are and what is showing. Aesthetics means less is more, with white space, restrained color, and never color alone for meaning. User experience serves novices through ease of learning and experts through ease of use. Consistency lets users predict results, so use the model's vocabulary. Minimal effort means few clicks, with three as a rule of thumb. And we audit a screen by sorting each defect under the principle it breaks.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Four things are wrong on Pulse screens. One, the manager's report says Active where the app says Confirmed. Two, a member screen is titled only Schedule. Three, the menu moves to a footer on the Membership page. Four, a full class turns its row red and says nothing else. Name the principle each one breaks. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. Defect one is consistency. It is one booking object described with two words, and the fix is to pull the words straight from the Booking states, so the report says Confirmed too. Defect two is content awareness. The title does not say which studio or which week, so the member cannot tell what the list contains. Defect three is layout. Navigation belongs in the top area, in the same place, on every screen. And defect four is aesthetics, specifically the rule about not letting color carry meaning alone. Write the word Full. If you were torn on defect three between layout and consistency, that is fine. The two are neighbors. A fair way to settle it is to ask what the fix is. Moving the menu back to the top is a layout fix, so layout is primary. Naming the primary principle by the nature of the fix keeps audits honest and arguments short.
+
+## The Interface Design Process
+
+The figure on screen shows the four steps of the interface design process, and the loop back. Principles tell you what good looks like. A process tells you how to get there. Interface design is driven by use cases, and it proceeds in small increments and repeated rounds. It starts from the analysis models you already built, especially use cases, activity diagrams and sequence diagrams, because those say what users must be able to do. Each round produces something users can react to, and what they say feeds the next round. The common-sense approach has four steps. First, use scenarios. Second, the navigation structure. Third, interface standards. Fourth, an interface prototype. Notice the arrow looping back from the prototype to the earlier steps. That loop is the point. Nobody gets a navigation structure right in one try. The cheap way to find the mistakes is to show people a rough version early, and the expensive way is to find them after the code is written.
+
+## Step One: Use Scenarios
+
+The figure on screen shows three use scenarios taken from the Check In at Front Desk use case. Step one is use scenario development. A use scenario lists, in the user's own words, what a person does to get one piece of work done. It follows a single route through an essential use case. Take use case six from the Pulse model, Check In at Front Desk. Its main flow gives scenario A: the associate selects the member from today's roster, the system verifies that the booking is Confirmed and the class has not started, marks it CheckedIn and shows a confirmation. Alternate flow two A, a member with no booking today, gives scenario B: the system offers a walk-in booking. Alternate flow two B, a membership that is frozen or cancelled, gives scenario C: check-in is blocked until the membership issue is resolved. Notice what scenarios do for you. They keep the team designing screens for tasks and not for features, and they turn the alternate flows you wrote weeks ago into screens that must exist. A use case with a flow that no screen handles is a bug waiting to happen.
+
+## Step Two: The Navigation Structure
+
+The figure on screen shows the navigation structure of the Pulse member app, with click counts. Step two is the navigation structure. It lays out the building blocks of the interface and the links among them: which screens exist, what the user can do on each, and how people move between them. You draw it as a tree or a map before sketching a single screen. Home is the root. Four destinations hang from it, Classes, My bookings, Membership and Profile. Under Classes sits a day list, and under that a class detail screen where the member books or joins the waitlist. Each box carries its click count from Home, so the three-click rule can be checked at a glance. Two tests are worth applying. Does every use scenario have a route? And can a person predict where a screen lives before they look? If a scenario needs five clicks, or a screen sits somewhere no user would guess, it is much cheaper to fix on this diagram than on a finished build.
+
+## Step Three: Interface Standards
+
+The figure on screen shows a one-page standards sheet for Pulse, and the prototype and evaluation steps that follow it. Step three is interface standards. These fix the design choices that stay constant from one screen, form or report to the next: the terms, the names and placement of buttons, the three-area layout, the colors for success and warning, the pattern for messages, even the format of a date. A Pulse standards sheet might be a single page. The primary button is always on the right. Actions on a booking are called Book, Cancel booking and Join Waitlist everywhere, and status words come from the Booking states. Every error message says what is wrong and how to fix it. Writing this down once is how consistency stops being a hope and becomes a team practice. It also helps the front-desk staff you worry about, since they work across the member app, the console and the manager's view, and the same words mean the same thing in all three. A standards sheet is not glamorous, and it prevents more arguments than any other page in the project.
+
+## Step Four: The Prototype, and Evaluation
+
+Step four is the interface prototype, a rough stand-in for a screen, form or report, drawn or simulated before the real one exists. Wireframes are outlines of layout and content, and the next lecture is entirely about them. A storyboard is a sequence of screens that tells the story of one use scenario. Later you can build interactive prototypes with design or development tools. The purpose is to let users react while change is cheap. Moving a button on paper costs a minute. Moving it after the code is written costs a ticket. Then comes evaluation, which closes the loop. Reviewers can check the design against the principles, as you did with the audit. They can walk through a scenario screen by screen. Or they can watch real users try real tasks, which teaches the most. For Pulse, the best evaluator is a front-desk associate, since they are numerous, hurried and unforgiving, and one of them will find in two minutes what the team missed in two weeks.
+
+## Beyond the Desktop
+
+The figure on screen shows what changes on a phone. One more thing about the process. Interfaces do not live only on desktop monitors. They run on phones, in social media and games, as dashboards that show many dimensions of data, and in immersive environments. The six principles still apply, but the constraints change. On a phone the screen is small and touched with a thumb, so controls need generous space between them. There is no hover, so any information that appears only when a pointer rests on something is invisible. Attention is divided, so text must stay readable without zooming, and the three-click rule gets stricter, because every extra screen is slower. For Pulse that argues for designing the member app phone first and treating the desktop version as the adaptation, since members book from the couch and the bus. The front-desk console is a tablet, which sits in between. Design for the tightest constraint first and the roomier ones tend to work.
+
+## Recap
+
+Recap. Interface design is use-case driven and iterative. Write use scenarios from the use cases, draw the navigation structure, fix the interface standards, build a prototype, then evaluate with users and go around again.
+
+## Bridge to Part 4
+
+That is Part 3. We have a process: use scenarios, navigation structure, interface standards, a prototype, then evaluation, and round again. In Part 4, we design the first two of the three mechanisms, navigation and input, starting with how to prevent mistakes.

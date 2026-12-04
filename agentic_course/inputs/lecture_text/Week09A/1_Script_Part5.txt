@@ -1,0 +1,68 @@
+WEEK 9, LECTURE A, PART 5 OF 6
+Problems 6 to 8: Behavior, Design Metrics and a Decision Matrix
+
+[ON-SCREEN FIGURES (upload as sources): 2_Which_Diagram_and_Traps.png at which diagram; 3_Booking_State_Machine_Trace.png at the trace; 4_Discarded_Deferred_Guards.png at discarded, deferred, guards; 5_Pause_Guards_Question.png at the pause exercise; 6_Pause_Guards_Answer.png at the answers; 7_Instability_Seven_Modules.png at instability; 8_Matrix_and_Screen.png at the matrix and the screen.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 9, Lecture A, Part 5 of 6. In Part 4 we repaired a use-case diagram by checking actors, the boundary and the direction of each arrow, and a class diagram by reading multiplicity from both ends and justifying every diamond and triangle. We also decided between a subclass and an attribute. Now we turn to behavior, then to design.
+
+## Choosing the Diagram by the Question
+
+The figure on screen shows each question and the diagram it calls for. Now the skill that ties the diagram weeks together. Ignore the topic. Read the question. If it asks what can happen, in what order, which steps run in parallel, or where the hand-offs fall, that is an activity diagram. If it asks which object sends which message to which other object, in one scenario, that is a sequence diagram. If it asks which states one object can be in, and which events move it, that is a state machine. What is kept and how many is a class diagram. Which group of classes depends on which is a package diagram. What the system offers each role is a use-case diagram, and where software runs on hardware is a deployment diagram, which the course only previews. You can try this yourself in the which-diagram widget on the lecture page, and the figure on screen is a still picture of the question table. On the page, the widget shows a Pulse question, you choose, and it explains why the tempting wrong answer fails. Use it until you can say the reason aloud, because the reason is what the exam rewards.
+
+## Two Activity-Diagram Traps
+
+Two activity-diagram traps are classics. Put a join where two decision branches come together, and the join waits for a token on both branches. Only one will ever arrive, so the process hangs. Put a merge where two forked flows come together, and the first token passes through, and then the second, so every action after the merge runs twice. Memorize it this way. Decision and merge never wait. A fork starts everything. A join waits for everything. When a diagram misbehaves as you trace a token through it, check the diamonds and bars first. In a sequence diagram, remember that every message is a claim. If the booking service sends check capacity to a class session, you are claiming the ClassSession class has that operation. That is how a sequence diagram tests your class model, and it is why balancing the two diagrams is a design-phase check.
+
+## Problem Six: A Booking Trace
+
+The figure on screen shows the trace through the Booking machine. Problem six, and it comes with a story. A member books a class that is full. Later a spot opens, the member checks in on class day, and the class ends. Trace it through the canonical Booking machine, which has seven states, with Requested as the initial one. Step one. In Requested, the event capacityChecked arrives. The guard seats available is false and class full is true, so the booking moves to Waitlisted. Step two. In Waitlisted, spotOpened arrives. Every waitlisted booking gets the event, but only the one that is next in line has a true guard, so this booking moves to Confirmed. Step three. In Confirmed, checkIn arrives on class day, before class end. The guard is true, and the booking moves to CheckedIn. Step four. In CheckedIn, classEnds arrives, with no guard, and the booking moves to Completed, an ending state. Four events, four moves, each justified by a guard.
+
+## What Does Not Happen
+
+The figure on screen shows discarded events, deferred events and overlapping guards. Now the harder skill, which is saying what does not happen. An event that finds no enabled transition in the current state is discarded, and the state does not change. So memberCancels while CheckedIn is discarded, because the only memberCancels transitions leave Waitlisted and Confirmed. CheckIn while Waitlisted is discarded. And memberCancels on a Confirmed booking after the class has started has a guard that is false, so it is discarded too. If that booking was never checked in, classEnds then moves it to NoShow. Completed, Cancelled and NoShow have no way out, so every event is discarded there. Deferral is the other fate. In the Membership machine, Frozen defers changeTier. A tier-change request arriving while Frozen is not discarded. It waits in the event pool, and is handled once the membership reaches a state that can handle it, such as Active after unfreeze. If the membership is cancelled first, the request is discarded.
+
+## Overlapping Guards
+
+Finally, overlapping guards. When two transitions leave one state on the same event, their guards must be mutually exclusive. The canonical machine passes. From Requested, capacityChecked has seats available and class full, which cannot both be true. Now a hypothetical change. A team adds a late-cancellation rule, with a two-hour threshold that is illustrative, not Pulse policy. From Confirmed, memberCancels goes to Cancelled when it is two hours or more before start, and to a new state, LateCancelled, when it is two hours or less before start. At exactly two hours, both guards are true. The machine does not say which fires, and two teams build two behaviors. Make the boundary belong to one side. More than two hours, and two hours or less. The same defect hides in softer wording, like class is popular beside seats available. Test every guard pair at the boundary value. Guards must be exclusive, not complete, because an event with no true guard is simply discarded.
+
+## Recap
+
+Recap. Choose the diagram by the question being asked, not by the topic. Fork starts everything and join waits for everything. When you trace a state machine, say what moves and what is discarded. And test every pair of guards at the boundary value.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A team draws two transitions out of Active, both on the event freezeRequested. One has the guard, no bookings ahead. The other has the guard, fewer than three bookings ahead. Question one. Are these guards safe, and if not, which member of the pair breaks it, and how do you repair it? Question two. A Waitlisted booking receives the event checkIn. What happens to the booking? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. Draw the number of bookings ahead on a line from zero upward. No bookings ahead covers just zero. Fewer than three covers zero, one and two. They overlap at zero, so a member with no bookings ahead satisfies both guards, and the machine cannot say which transition fires. Repair it so every case belongs to exactly one side. No bookings ahead, and one or two bookings ahead, works. Even simpler, no bookings ahead against bookings ahead, which is exactly how the canonical Membership machine does it. Question two is the discarded-event rule. Waitlisted has transitions for spotOpened and memberCancels, but none for checkIn, and it does not defer checkIn, so the event is discarded. The booking stays Waitlisted. A member cannot check in to a class they do not yet have a seat in. The model agrees with the real world, which is the best sign a model is right.
+
+## Design Recap
+
+The figure on screen shows the design recap and the table for Problem 7. Week 8 turned the analysis models into a design. Design begins by verifying that the models agree, which is fidelity, and that behavior and structure match message by message, which is balancing. The architecture is then drawn in layers: foundation, problem domain, data management, human-computer interaction and physical architecture. On a package diagram, a dashed arrow from A to B means A depends on B. The rule to remember is that the screens, the storage and the gateways depend on the problem domain, never the reverse. A new screen or a new database then leaves the booking rules alone. An arrow pointing out of the problem domain toward a screen means the architecture is upside down. Coupling is how strongly modules depend on each other, and the goal is low. Cohesion is how closely the parts of one module belong together, and the goal is high. Merge everything into one class and coupling is zero, but cohesion is ruined. Neither is a goal alone.
+
+## Connascence and Instability
+
+Connascence compares dependencies. Two components are connascent if a change to one requires a change to the other to keep the system correct. Describe it by strength, how hard the dependency is to find and change, locality, how close the components are, and degree, how many are involved. Stronger forms across larger distances are worse, and the fix is usually to turn a strong form into a weaker one, like replacing status code three with a named value, Waitlisted. Now a simple number for how exposed a module is to change. Ce, the efferent count, is the number of modules it depends on, the outgoing arrows. Ca, the afferent count, is the number of modules that depend on it, the incoming arrows. Instability is Ce divided by Ca plus Ce, and it runs from zero to one. Zero means stable, and hard to change because many modules feel it. One means unstable, easy to change because nobody depends on it.
+
+## Problem Seven
+
+Problem seven. Seven Pulse modules, with arrows running from a module to the module it depends on. DashboardUI depends on ReportingService and ScheduleService, and nothing depends on it. So Ce is two, Ca is zero, and instability is one. FrontDeskApp is the same. ReportingService depends on ScheduleService and BookingStore, and DashboardUI depends on it. Ce two, Ca one, so two divided by three, about point six seven. ScheduleService depends on WaitlistService and BookingStore, and three modules depend on it. Ce two, Ca three, so two divided by five, point four zero. WaitlistService has Ce two, Ca two, point five zero. BookingStore and NotifyGateway depend on nothing, so both are zero. Now the judgment. Instability is not a grade. Screens at one point zero are natural. The warning is an arrow pointing toward a less stable module. Exactly one does, ScheduleService at point four toward WaitlistService at point five, and the gap is small. So it is a mild finding, worth a sentence and a narrow, stable interface.
+
+## Problem Eight: A Hard Constraint
+
+The figure on screen shows the decision matrix and the offline screen. Problem eight, and it is the one where a constraint overrides the score. Pulse is choosing how to get the front-desk check-in console. The case packet warns that studio Wi-Fi was not built for a business-critical system. So, as an exercise rule, the console must keep checking members in for at least thirty minutes with no network. The options are build in-house, buy a cloud-only product, or outsource. Weights and scores are illustrative. Fit, weight five. Time to value, three. Total cost, four, where a high score means cheap. Delivery risk, three, where a high score means safe. Build scores five, two, three, three, a weighted sum of fifty-two, which is three point four seven out of five. The cloud-only product scores four, five, five, four, a sum of sixty-seven, which is four point four seven. Outsource sums to forty-six, three point oh seven. On the matrix alone, the cloud-only product wins by a mile.
+
+## The Screen
+
+Now apply the hard constraint as a screen. A cloud-only product cannot check anyone in without a network, so it fails the offline rule and is removed before scoring. The survivors are Build at three point four seven and Outsource at three point oh seven, so the recommendation is Build, and the matrix does its honest job of ranking what remains. Why not just add offline operation as a fifth criterion? Try it, with weight three. Build scores five, Buy scores one, Outsource scores three. The total weight is now eighteen. Build rises to sixty-seven over eighteen, three point seven two. Buy rises to seventy over eighteen, three point eight nine. Buy still wins. A weighted sum is compensatory, so strong scores on time and cost buy back a failure that cannot be traded. Hard constraints are pass or fail. Test them first. Then say how far the scores can move before the ranking flips. And if every option fails a screen, go back to the sponsor and ask which constraint can change.
+
+## Recap
+
+Recap. Dependencies point toward the problem domain. Instability is Ce over Ca plus Ce, and it is a measure, not a grade. Read it for arrows that point toward less stable modules. And apply a hard constraint as a screen before you score, because a weighted sum lets strengths buy back a failure.
+
+## Bridge to Part 6
+
+That is Part 5. Choose the diagram by the question, keep guards exclusive, read instability as a measure and not a grade, and apply a hard constraint as a screen before you score. In Part 6, we push one change request through every stage, and then review the traps.

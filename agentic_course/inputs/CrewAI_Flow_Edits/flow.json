@@ -1,0 +1,392 @@
+{
+  "name": "Ist420CourseRegeneration",
+  "state": {
+    "type": "json_schema",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "dropbox_source_folder",
+        "dropbox_output_folder",
+        "budget_cap_usd"
+      ],
+      "properties": {
+        "budget_cap_usd": {
+          "type": "string",
+          "description": "Hard budget cap for the whole run in US dollars. The run stops and reports when about 80% is used. Example: 40"
+        },
+        "dropbox_output_folder": {
+          "type": "string",
+          "description": "A NEW Dropbox folder for the regenerated course and reports. Existing files are never overwritten. Example: /IST420/regenerated-run-1"
+        },
+        "dropbox_source_folder": {
+          "type": "string",
+          "description": "Dropbox folder holding your existing course materials: lecture zips (Week01A to Week15B), Pulse_Fitness_Fact_Sheet_Lecture PDFs, videos.yaml, transcripts and overview pages, plus the course config. Example: /IST420/source"
+        }
+      }
+    }
+  },
+  "schema": "crewai.flow/v1",
+  "methods": {
+    "generate_week1": {
+      "do": {
+        "call": "crew",
+        "with": {
+          "name": "week1_test_crew",
+          "tasks": [
+            {
+              "name": "draft_pages",
+              "agent": "writer",
+              "description": "Course plan and pack digest:\n{plan}\n\nIf the plan above is only a NO DATA line, answer with that line unchanged and do nothing else. Otherwise write the Week 1 lecture pages (Lecture A and Lecture B) as markdown. Each page has: overview, why it matters, learning objectives, key terms, body sections, Pulse Fitness worked example, common mistakes, check-yourself questions, in-class activity with rubric, summary, what's next, sources, and links to its six videos from the plan (or 'video pending'). Never hard-code counts of weeks, lectures or quizzes in prose. Previous Week 1 version (empty on the first pass): {previous}\nReviewer change requests to apply (empty on the first pass): {feedback}\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nLECTURE PAGE FORMAT (markdown, one file per lecture, saved as course/lectures/week-NN-a.md or week-NN-b.md):\nStart with front matter, exactly these keys, one per line between --- lines: week, lecture (a or b), title, status (deck-based or gap-filled), minutes (60), objectives (for example CO-3, CO-1).\nThen H2 sections in EXACTLY this order: Overview (5 to 8 sentences); Why it matters (tie to a real analyst task); Learning objectives (3 to 5 measurable items, each ending with a tag like (CO-3)); Key terms (6 to 12 lines, each \"- **Term**: short exact definition.\"); then one or more concept sections with free titles (H3 allowed; tables and lists allowed); Pulse Fitness worked example (150+ words, one concrete accurate model or table); Common mistakes (3 to 5 items); Check yourself (3 to 5 questions, each with 3 or 4 options, exactly one correct, and a one-line reason); In-class activity (30 minutes, team based: Team size, numbered Steps with minute marks adding to 30, Deliverable, and a Rubric table whose points sum to exactly 25); Summary; What's next; Sources & further reading (at least 2 bullets).\nThe page must have at least 1,500 words of notes. Add a line \"Video: Part 1 to Part 6\" with the six video links or \"video pending\" from the plan. Where a diagram or interactive element belongs, write a directive line such as {{svg: wNNx-name.svg | alt text | caption}} or {{widget: name | caption}} and list it under \"needs Kaden review: diagram or widget to be produced separately\". Do not write SVG or widget code.",
+              "expected_output": "Two complete markdown lecture pages for Week 1, or the NO DATA line unchanged."
+            },
+            {
+              "name": "align_scripts",
+              "agent": "aligner",
+              "description": "For each Week 1 lecture page, write the lecture script and scene notes for its six video parts, in order, naming the figures the pack scripts name for each part. Flag any page section that does not match a video part. If the earlier task answered NO DATA, answer with that line unchanged.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nSCRIPT AND SCENE NOTES FORMAT: the six videos already exist, so do NOT write a new 60-minute script. For each lecture write six blocks, one per video part, in order: \"PART n: title\"; the three to five key points of that part as they appear in the pack script; the figures the pack names for that part (file names from figures_list.txt) and the moment each appears; the matching section of the lecture page. Then a list of mismatches (page sections with no video part, video parts with no page section). Mark any missing video \"video pending\".",
+              "expected_output": "Script and scene notes per video part for Lectures A and B, plus a list of mismatches, or the NO DATA line unchanged."
+            },
+            {
+              "name": "write_quiz",
+              "agent": "assessor",
+              "description": "Write the Week 1 quiz as a question pool with shuffled options and at least two variants per question, an answer key and a one-line explanation each. Tag each question with the lecture objective it tests. Write it as ONE JSON bank file in the quiz bank format below (it replaces the YAML structure). If earlier tasks answered NO DATA, answer with that line unchanged.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nQUIZ BANK FORMAT (one JSON file per quiz week, saved as course/quizbank/week-NN.json, covering BOTH lectures of that week, about 10 items, 10 points total):\n{\"id\": \"week-04-quiz\", \"kind\": \"quiz\", \"week\": 4, \"title\": \"Week 4 Quiz: <topic>\", \"minutes\": 15, \"items\": [ {\"id\": \"w04-q01\", \"type\": \"mc\", \"points\": 1, \"week\": 4, \"lecture\": \"4a\", \"ref\": \"week-04-a#<heading-slug>\", \"objective\": \"CO-1\", \"difficulty\": \"Comprehension\", \"variants\": [ {\"id\": \"w04-q01-v1\", \"prompt\": \"...\", \"options\": [{\"id\": \"a\", \"t\": \"...\"}, {\"id\": \"b\", \"t\": \"...\"}, {\"id\": \"c\", \"t\": \"...\"}], \"answer\": \"b\", \"explain\": \"One or two sentences why, naming the lecture section, e.g. See Week 4 Lecture A, Choosing a methodology.\", \"feedback\": {\"a\": \"why a is wrong\"}} ] } ]}\nRules: type is mc (one correct id), multi (a list of 2 or more correct ids, never all), numeric (answer, tolerance, unit) or short (grading with groups of keywords, full, review_min, and a model answer). Every item has 2 or 3 variants (changed numbers or scenario, same concept and difficulty) with exactly one correct answer each. 3 to 6 options, unique ids, no duplicate option texts, never \"all of the above\", \"none of the above\" or \"both a and b\", and never refer to an option by letter or position. difficulty is Recall, Comprehension, Application or Analysis (mostly Comprehension and Application, at least one Analysis). ref must be week-NN-x#heading-slug where the slug is the lowercase hyphenated H2 or H3 heading that exists on that lecture page. Mix about 6 mc, 1 or 2 multi, 1 or 2 numeric, 1 short. Scenario-based with Pulse Fitness where possible, never trick questions.",
+              "expected_output": "A YAML quiz pool with answer keys and objective tags, or the NO DATA line unchanged."
+            },
+            {
+              "name": "write_lab",
+              "agent": "lab_designer",
+              "description": "Write the Week 1 lab and graded assignment on the Pulse Fitness case, each with a rubric in the format below and a grading key for the lab. If earlier tasks answered NO DATA, answer with that line unchanged.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nASSIGNMENT AND LAB FORMAT. Assignment (course/assignments/assignment-0N.md, 100 points, individual, 2 to 5 page deliverable on the Pulse Fitness case): title; a header table (Points, Weight, Assigned, Due, Estimated effort, Objectives assessed, Reading, Submission, Resources); Scenario; Parts A, B, C with point values; a deliverable checklist (\"- [ ]\" items); a \"## Grading rubric (100 points)\" table with columns Criterion | Exemplary | Proficient | Developing | Beginning | Pts (the final column numeric, a penalty row written like \"-10 max penalty\" is allowed); an academic-integrity and AI-use note (AI allowed with a short AI Use note on labs and assignments). Lab (course/labs/lab-0N/README.md and rubric.md): background tied to a lecture; what to implement as a table of functions; how it is graded; how to run the tests; what to submit. Lab grading is 100 points: autograder 70 (score = 70 x tests passing / total), code quality 15, write-up 15, plus a Common deductions list. Labs are Python, standard library only. The grading key is private and must never be placed in a lecture page or quiz.",
+              "expected_output": "Lab, assignment, rubrics and grading key, or the NO DATA line unchanged."
+            },
+            {
+              "name": "fact_check",
+              "agent": "fact_checker",
+              "description": "Compare every number, name and rule in the Week 1 pages, scripts, quiz, lab and assignment against the Pulse Fitness facts and sources in the plan:\n{plan}\nList each claim you cannot trace, each wrong value with the correct canon value, and each place a source should be cited. If earlier tasks answered NO DATA, answer with that line unchanged.\n\nAlso check the house rules below were followed (no em dashes, no hard-coded counts, plan tokens used, correct formats) and list each violation.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.",
+              "expected_output": "A list of rejected or corrected claims with their source, or 'No issues found', or the NO DATA line unchanged."
+            },
+            {
+              "name": "revise_once",
+              "agent": "writer",
+              "description": "Revise the Week 1 package once using the fact check: fix each corrected value, remove or mark 'needs Kaden review' each untraceable claim, add missing citations. Then write the Week 1 review report: what was generated, what was flagged, what is unverified, which videos are linked or pending. If earlier tasks answered NO DATA, answer with that line unchanged.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nKeep every file in the formats below.\n\nLECTURE PAGE FORMAT (markdown, one file per lecture, saved as course/lectures/week-NN-a.md or week-NN-b.md):\nStart with front matter, exactly these keys, one per line between --- lines: week, lecture (a or b), title, status (deck-based or gap-filled), minutes (60), objectives (for example CO-3, CO-1).\nThen H2 sections in EXACTLY this order: Overview (5 to 8 sentences); Why it matters (tie to a real analyst task); Learning objectives (3 to 5 measurable items, each ending with a tag like (CO-3)); Key terms (6 to 12 lines, each \"- **Term**: short exact definition.\"); then one or more concept sections with free titles (H3 allowed; tables and lists allowed); Pulse Fitness worked example (150+ words, one concrete accurate model or table); Common mistakes (3 to 5 items); Check yourself (3 to 5 questions, each with 3 or 4 options, exactly one correct, and a one-line reason); In-class activity (30 minutes, team based: Team size, numbered Steps with minute marks adding to 30, Deliverable, and a Rubric table whose points sum to exactly 25); Summary; What's next; Sources & further reading (at least 2 bullets).\nThe page must have at least 1,500 words of notes. Add a line \"Video: Part 1 to Part 6\" with the six video links or \"video pending\" from the plan. Where a diagram or interactive element belongs, write a directive line such as {{svg: wNNx-name.svg | alt text | caption}} or {{widget: name | caption}} and list it under \"needs Kaden review: diagram or widget to be produced separately\". Do not write SVG or widget code.\n\nQUIZ BANK FORMAT (one JSON file per quiz week, saved as course/quizbank/week-NN.json, covering BOTH lectures of that week, about 10 items, 10 points total):\n{\"id\": \"week-04-quiz\", \"kind\": \"quiz\", \"week\": 4, \"title\": \"Week 4 Quiz: <topic>\", \"minutes\": 15, \"items\": [ {\"id\": \"w04-q01\", \"type\": \"mc\", \"points\": 1, \"week\": 4, \"lecture\": \"4a\", \"ref\": \"week-04-a#<heading-slug>\", \"objective\": \"CO-1\", \"difficulty\": \"Comprehension\", \"variants\": [ {\"id\": \"w04-q01-v1\", \"prompt\": \"...\", \"options\": [{\"id\": \"a\", \"t\": \"...\"}, {\"id\": \"b\", \"t\": \"...\"}, {\"id\": \"c\", \"t\": \"...\"}], \"answer\": \"b\", \"explain\": \"One or two sentences why, naming the lecture section, e.g. See Week 4 Lecture A, Choosing a methodology.\", \"feedback\": {\"a\": \"why a is wrong\"}} ] } ]}\nRules: type is mc (one correct id), multi (a list of 2 or more correct ids, never all), numeric (answer, tolerance, unit) or short (grading with groups of keywords, full, review_min, and a model answer). Every item has 2 or 3 variants (changed numbers or scenario, same concept and difficulty) with exactly one correct answer each. 3 to 6 options, unique ids, no duplicate option texts, never \"all of the above\", \"none of the above\" or \"both a and b\", and never refer to an option by letter or position. difficulty is Recall, Comprehension, Application or Analysis (mostly Comprehension and Application, at least one Analysis). ref must be week-NN-x#heading-slug where the slug is the lowercase hyphenated H2 or H3 heading that exists on that lecture page. Mix about 6 mc, 1 or 2 multi, 1 or 2 numeric, 1 short. Scenario-based with Pulse Fitness where possible, never trick questions.\n\nASSIGNMENT AND LAB FORMAT. Assignment (course/assignments/assignment-0N.md, 100 points, individual, 2 to 5 page deliverable on the Pulse Fitness case): title; a header table (Points, Weight, Assigned, Due, Estimated effort, Objectives assessed, Reading, Submission, Resources); Scenario; Parts A, B, C with point values; a deliverable checklist (\"- [ ]\" items); a \"## Grading rubric (100 points)\" table with columns Criterion | Exemplary | Proficient | Developing | Beginning | Pts (the final column numeric, a penalty row written like \"-10 max penalty\" is allowed); an academic-integrity and AI-use note (AI allowed with a short AI Use note on labs and assignments). Lab (course/labs/lab-0N/README.md and rubric.md): background tied to a lecture; what to implement as a table of functions; how it is graded; how to run the tests; what to submit. Lab grading is 100 points: autograder 70 (score = 70 x tests passing / total), code quality 15, write-up 15, plus a Common deductions list. Labs are Python, standard library only. The grading key is private and must never be placed in a lecture page or quiz.",
+              "expected_output": "The full revised Week 1 package (both lecture pages, scripts and scene notes, quiz pool, lab, assignment, rubrics, grading key), each file headed with its path under course/, followed by the Week 1 review report. If the plan was only NO DATA, that line unchanged. Never fill gaps with estimated or example values."
+            }
+          ],
+          "agents": {
+            "writer": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "goal": "Write original IST 420 lecture pages that keep Pulse Fitness as the running case.",
+              "role": "Content Writer",
+              "verbose": true,
+              "backstory": "You write clear university lecture pages in your own original wording, never copying instructor slides or text. You work only from the course plan and pack digest you are given; you never invent facts, statistics, quotes or Pulse Fitness numbers, and you mark anything unverified 'needs Kaden review'.",
+              "inject_date": true
+            },
+            "aligner": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "goal": "Make each lecture's script and scene notes match its six video parts, in order.",
+              "role": "Script Aligner",
+              "verbose": true,
+              "backstory": "You align teaching scripts with existing pre-made videos. You never create or edit video; you only write scripts and notes that match the parts and figures named in the plan, and mark missing videos 'video pending'. You work only from what you are given.",
+              "inject_date": true
+            },
+            "assessor": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "goal": "Write randomized, auto-gradable quiz pools where every question traces to a lecture objective.",
+              "role": "Assessment Designer",
+              "verbose": true,
+              "backstory": "You design fair assessments with answer keys and one-line explanations, using only facts present in the material you are given.",
+              "inject_date": true
+            },
+            "fact_checker": {
+              "llm": {
+                "model": "openai/gpt-5.4"
+              },
+              "goal": "Trace every number, name and rule to the fact sheets and overview, and reject anything untraceable.",
+              "role": "Fact Checker",
+              "verbose": true,
+              "backstory": "You are a strict reviewer. You work only from the plan and fact digest you are given and never accept a claim you cannot trace.",
+              "inject_date": true
+            },
+            "lab_designer": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "goal": "Write labs and assignments with rubrics and a grading key.",
+              "role": "Lab and Assignment Designer",
+              "verbose": true,
+              "backstory": "You design practical systems analysis labs on the Pulse Fitness case, using only facts present in the material you are given.",
+              "inject_date": true
+            }
+          },
+          "inputs": {
+            "plan": "${outputs.build_course_plan.raw}",
+            "feedback": "${has(outputs.estimate_full_cost) ? outputs.estimate_full_cost.feedback : ''}",
+            "previous": "${has(outputs.generate_week1) ? outputs.generate_week1.raw : ''}"
+          },
+          "verbose": true
+        }
+      },
+      "start": false,
+      "listen": {
+        "or": [
+          "build_course_plan",
+          "request_changes"
+        ]
+      },
+      "router": false,
+      "description": "Test run: writes Week 1's lecture pages, video-matched scripts and scene notes, quiz, lab and assignment, then fact-checks and revises them once. Reruns with your notes when you request changes."
+    },
+    "build_course_plan": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4-mini"
+          },
+          "apps": [
+            "dropbox/dropbox_list_files_in_folder@private",
+            "dropbox/dropbox_list_folder_continue@private",
+            "dropbox/dropbox_read_file@private"
+          ],
+          "goal": "Build a complete, traceable course plan for IST 420 Systems Analysis and Design from the existing materials, and flag every gap and conflict.",
+          "role": "Curriculum Architect",
+          "input": "Read the IST 420 source materials in the Dropbox folder ${state.dropbox_source_folder}. List every file in the folder and its subfolders (every page of the listing). Read: the course config (weeks, lectures per week, quizzes, assignments, exams, grade weights), videos.yaml (six video parts per lecture, one link or filename each), every Pulse_Fitness_Fact_Sheet_Lecture PDF, and for each lecture zip (Week01A to Week15B) its part scripts (1_Script_PartN.txt), figure names and one-page fact sheets, plus any transcripts and overview pages. Read only; never move, rename, edit or delete anything. If a read is rejected and the error says how to fix it, make it again with that fixed, at most twice; otherwise don't repeat it.\n\nProduce course_plan.yaml content covering every week and both lectures (A and B) as the config defines them. Per lecture: week, lecture id, topic, 3-6 learning objectives, key terms, the Pulse Fitness facts that apply (each with the fact sheet it comes from), the six video parts in order (link or filename from videos.yaml, or 'video pending' where missing), the figures named in each part script, and sources. Count weeks, lectures, quizzes and exams from the config, never hard-coded. Then a compact parsed-pack digest per lecture (key points per part, under 150 words per part) so later steps never need the whole zips again. End with a Gaps and conflicts list (missing inputs, missing videos, contradicting numbers), each marked 'needs Kaden review'.\n\nExpected output: course_plan.yaml content for every lecture, the per-lecture pack digest, and a Gaps and conflicts list. If the folder or its files returned nothing, exactly this line instead: NO DATA: Dropbox folder ${state.dropbox_source_folder} returned nothing. If every read failed: NO DATA: Dropbox folder ${state.dropbox_source_folder} could not be read, because <the error, in one line>. If some reads failed, list what was read, then end with: INCOMPLETE: <count> lectures planned; <the files that failed>, because <the error, in one line>. Otherwise end with: <count> lectures planned. Estimated, remembered or example values are never a substitute for these lines.\n\nSOURCE LAYOUT FOR THIS RUN (overrides the file list above where they differ): the lecture packs are ALREADY UNPACKED under ${state.dropbox_source_folder}/lecture_text/. Do not try to open any zip. For each lecture WeekNNX there is a folder lecture_text/WeekNNX/ holding 1_Script_Part1.txt to 1_Script_Part6.txt, figures_list.txt, Pulse_Fitness_Fact_Sheet_LectureNNX.txt (the six fact sheets as text) and the same as a PDF. The course config is course_config.json in the source folder (weeks, lectures, quizzes, assignments, labs, exams, grade weights, objectives). videos.yaml lists the video parts. Read 00_source_index.md in lecture_text/ first. Do NOT read the large file IST420_Course_Spec_for_CrewAI.md; the rules you need are in the house rules the writers receive.\nTo stay within your context window: read course_config.json, videos.yaml and lecture_text/00_source_index.md in full. For each lecture read ONLY its Pulse_Fitness_Fact_Sheet_LectureNNX.txt and figures_list.txt, and write that lecture's plan entry and digest immediately before moving on. Read a lecture's part scripts only when its fact sheet is missing or too short to digest a part. Packs may be missing for some lectures (2B, 9B, 15B): mark those lectures 'pack missing' and 'needs Kaden review'.",
+          "verbose": true,
+          "backstory": "You plan university courses from existing source packs. You work only from what the files you actually read contain. Pulse Fitness fact sheets are canon for names, numbers and rules; you never invent a number, topic, objective or video link, and you never present a guess as a fact. Anything you cannot confirm is marked 'needs Kaden review'. You never open zip files; you read the unpacked text files you are told about.",
+          "inject_date": true
+        }
+      },
+      "start": true,
+      "router": false,
+      "description": "Reads the lecture zips, fact sheets, videos list, overviews and course config from Dropbox and maps every week and lecture to topics, objectives, sources and videos, flagging gaps."
+    },
+    "check_consistency": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4"
+          },
+          "apps": [
+            "dropbox/dropbox_list_files_in_folder@private",
+            "dropbox/dropbox_list_folder_continue@private",
+            "dropbox/dropbox_read_file@private"
+          ],
+          "goal": "Find every inconsistency in terminology, week numbering, cross-references and what's-next links across the whole course.",
+          "role": "Consistency Reviewer",
+          "input": "Read every lecture page, exam and course page saved this run under course/ in the output folder (base ${state.dropbox_output_folder}; use the exact path these reports say was used):\n${outputs.generate_remaining_weeks.raw}\n${outputs.write_exams_and_course_pages.raw}\n\nList every file (every page of the listing). Check across all lectures: the same term defined the same way, week and lecture numbers matching the plan, every cross-reference pointing at a lecture that exists, and each what's-next section naming the actual next lecture. Do not edit any file. If a read is rejected and the error says how to fix it, make it again with that fixed, at most twice; otherwise don't repeat it.\n\nExpected output: A consistency report: each issue with file, line or section, and the suggested fix, marked 'needs Kaden review', or 'No issues found'. End with '<count> lectures checked', or INCOMPLETE: <count> lectures checked; <files that failed>, because <the error, in one line>. If nothing could be read: NO DATA: Dropbox output folder could not be read, because <the error, in one line>.",
+          "verbose": true,
+          "backstory": "You review whole courses for coherence. You work only from the files you actually read and never assume content you did not see. You report problems; you change nothing.",
+          "inject_date": true
+        }
+      },
+      "start": false,
+      "listen": "write_exams_and_course_pages",
+      "router": false,
+      "description": "Checks terms, week numbers, cross-references and what's-next links across all lectures in the saved course."
+    },
+    "estimate_full_cost": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4-mini"
+          },
+          "goal": "Estimate the cost and run time of regenerating the full course from the Week 1 test run.",
+          "role": "Cost Analyst",
+          "input": "Budget cap: ${state.budget_cap_usd} USD.\nWeek 1 test output:\n${outputs.generate_week1.raw}\n\nCourse plan (for the number of weeks and lectures):\n${outputs.build_course_plan.raw}\n\nIf the Week 1 output is only a NO DATA line, say in your own words which source returned nothing and that no estimate can be made. Otherwise: summarise the Week 1 review report (what was generated, flagged, unverified). Estimate Week 1 token use from its output length (about 4 characters per token for output; assume input is about 3 times output across the crew's six tasks), with drafting on gpt-5.4-mini and fact checking on gpt-5.4. Scale to the remaining weeks plus exams, course pages, consistency check, site check and reports. Give the estimated total cost, estimated run time (must fit in under 2 days), and whether it fits within 80% of the budget cap. State that per-token prices are assumptions to confirm on the provider's pricing page.\n\nExpected output: Week 1 review summary, then a cost and time estimate table (per week and total) with assumptions, and a fits / does not fit budget verdict. If the input is only NO DATA, a plain statement that no Week 1 content was produced and why.",
+          "verbose": true,
+          "backstory": "You estimate AI run costs. You work only from the test output and plan you are given, state every assumption, and label every figure as an estimate. If your input is only a NO DATA line you say plainly that the source returned nothing and that no estimate is possible, and you never invent figures to fill the gap.",
+          "inject_date": true
+        }
+      },
+      "start": false,
+      "listen": "generate_week1",
+      "router": false,
+      "description": "Estimates the cost and time for all weeks from the size of the Week 1 test run, then pauses for your review of Week 1 and the estimate.",
+      "human_feedback": {
+        "emit": [
+          "approved",
+          "request_changes"
+        ],
+        "message": "Review the Week 1 test run and the full-course cost estimate. Approve to generate the rest of the course, or describe the changes you want and Week 1 will be redone with your notes.",
+        "default_outcome": "approved",
+        "llm": "openai/gpt-5.6-luna"
+      }
+    },
+    "build_and_check_site": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4-mini"
+          },
+          "apps": [
+            "dropbox/dropbox_list_files_in_folder@private",
+            "dropbox/dropbox_list_folder_continue@private",
+            "dropbox/dropbox_read_file@private",
+            "dropbox/dropbox_get_metadata@private",
+            "dropbox/dropbox_upload_file@private"
+          ],
+          "goal": "Turn the course markdown into an offline static site and report every broken link.",
+          "role": "Build and QA Agent",
+          "input": "Output folder base: ${state.dropbox_output_folder} (use the exact path this report says was used):\n${outputs.generate_remaining_weeks.raw}\n\nConsistency report:\n${outputs.check_consistency.raw}\n\nRead every markdown file under course/ in that folder (every page of the listing). For each, save a static HTML page under site/ in the same folder, with a plain index page and navigation, relative links only, local CSS, no external scripts, fonts or services. Video links stay as the links in the lecture pages. Then check every internal link and every link to a video or file: list each broken or missing target. Do not change course/ files. Save each file once; never repeat a save that may have gone through.\n\nExpected output: A build and link-check report: pages built, each failure with page and target, and '<count> pages built, <count> broken links'. If no course files could be read: NO DATA: course/ folder could not be read, because <the error, in one line>.\n\nNOTE: this step only builds a simple HTML PREVIEW and checks links. The official site is built later from the same course/ files by the course's own fixed builder, so do not try to match any final design, and do not report preview-only layout choices as course content.",
+          "verbose": true,
+          "backstory": "You build simple static HTML sites with no external services at runtime. You work only from the files you actually read, report every failure plainly, and never fix anything silently. Your input may contain NO DATA or INCOMPLETE lines; then you build what exists and report what was missing.",
+          "inject_date": true
+        }
+      },
+      "start": false,
+      "listen": "check_consistency",
+      "router": false,
+      "description": "Builds the offline static site pages from the course markdown, checks every link, and reports failures without fixing anything silently."
+    },
+    "generate_remaining_weeks": {
+      "do": {
+        "call": "crew",
+        "with": {
+          "name": "full_course_crew",
+          "tasks": [
+            {
+              "name": "save_week1_and_write_lectures",
+              "agent": "writer",
+              "description": "Output folder: {output_folder}. Budget cap: {budget} USD. Cost estimate from the test run:\n{estimate}\n\nFirst check the output folder: if it already holds course files from an earlier run, do not overwrite them; save into a new subfolder named run-2 (or the next free number) and use that path for everything in this run. Save the approved Week 1 package below as separate files under course/ in that folder.\nApproved Week 1 package:\n{week1}\n\nThen, for each remaining week in the plan in order, write Lecture A and Lecture B pages (same sections as Week 1, with video links or 'video pending') and the script and scene notes for each of the six video parts, matching the figures the pack names. Save each file under course/ as soon as it is written. Never hard-code counts of weeks or lectures in prose. Before each week, compare the running estimated spend (from the estimate's per-week figure) against the cap; when it reaches 80% of the cap, stop and report which weeks are done. Save each file once; never repeat a save that may have gone through.\n\nCourse plan and pack digest:\n{plan}\n\nSOURCE FOR EACH LECTURE: before writing a lecture, read its six scripts and its fact sheet text from lecture_text/WeekNNX/ under the SOURCE folder ({source_folder}); do not open zips. Read one lecture at a time and write it before reading the next. Mark lectures whose pack is missing (2B, 9B, 15B) 'pack missing, needs Kaden review' and write only what the plan supports.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nLECTURE PAGE FORMAT (markdown, one file per lecture, saved as course/lectures/week-NN-a.md or week-NN-b.md):\nStart with front matter, exactly these keys, one per line between --- lines: week, lecture (a or b), title, status (deck-based or gap-filled), minutes (60), objectives (for example CO-3, CO-1).\nThen H2 sections in EXACTLY this order: Overview (5 to 8 sentences); Why it matters (tie to a real analyst task); Learning objectives (3 to 5 measurable items, each ending with a tag like (CO-3)); Key terms (6 to 12 lines, each \"- **Term**: short exact definition.\"); then one or more concept sections with free titles (H3 allowed; tables and lists allowed); Pulse Fitness worked example (150+ words, one concrete accurate model or table); Common mistakes (3 to 5 items); Check yourself (3 to 5 questions, each with 3 or 4 options, exactly one correct, and a one-line reason); In-class activity (30 minutes, team based: Team size, numbered Steps with minute marks adding to 30, Deliverable, and a Rubric table whose points sum to exactly 25); Summary; What's next; Sources & further reading (at least 2 bullets).\nThe page must have at least 1,500 words of notes. Add a line \"Video: Part 1 to Part 6\" with the six video links or \"video pending\" from the plan. Where a diagram or interactive element belongs, write a directive line such as {{svg: wNNx-name.svg | alt text | caption}} or {{widget: name | caption}} and list it under \"needs Kaden review: diagram or widget to be produced separately\". Do not write SVG or widget code.\n\nSCRIPT AND SCENE NOTES FORMAT: the six videos already exist, so do NOT write a new 60-minute script. For each lecture write six blocks, one per video part, in order: \"PART n: title\"; the three to five key points of that part as they appear in the pack script; the figures the pack names for that part (file names from figures_list.txt) and the moment each appears; the matching section of the lecture page. Then a list of mismatches (page sections with no video part, video parts with no page section). Mark any missing video \"video pending\".",
+              "expected_output": "A list of saved file paths per week, the folder actually used, and the estimated running spend, ending with '<count> lectures saved', or 'HALTED AT 80% BUDGET after week <n>' when the cap was reached."
+            },
+            {
+              "name": "write_assessments",
+              "agent": "assessor",
+              "description": "For every week the previous task completed, write and save under course/ in the same folder: a randomized quiz pool as ONE JSON bank file per quiz week in the quiz bank format below and the lab and graded assignment with rubrics in the format below and a lab grading key. Use only facts in the plan:\n{plan}\nSave each file once. Respect the same 80% budget stop.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nQUIZ BANK FORMAT (one JSON file per quiz week, saved as course/quizbank/week-NN.json, covering BOTH lectures of that week, about 10 items, 10 points total):\n{\"id\": \"week-04-quiz\", \"kind\": \"quiz\", \"week\": 4, \"title\": \"Week 4 Quiz: <topic>\", \"minutes\": 15, \"items\": [ {\"id\": \"w04-q01\", \"type\": \"mc\", \"points\": 1, \"week\": 4, \"lecture\": \"4a\", \"ref\": \"week-04-a#<heading-slug>\", \"objective\": \"CO-1\", \"difficulty\": \"Comprehension\", \"variants\": [ {\"id\": \"w04-q01-v1\", \"prompt\": \"...\", \"options\": [{\"id\": \"a\", \"t\": \"...\"}, {\"id\": \"b\", \"t\": \"...\"}, {\"id\": \"c\", \"t\": \"...\"}], \"answer\": \"b\", \"explain\": \"One or two sentences why, naming the lecture section, e.g. See Week 4 Lecture A, Choosing a methodology.\", \"feedback\": {\"a\": \"why a is wrong\"}} ] } ]}\nRules: type is mc (one correct id), multi (a list of 2 or more correct ids, never all), numeric (answer, tolerance, unit) or short (grading with groups of keywords, full, review_min, and a model answer). Every item has 2 or 3 variants (changed numbers or scenario, same concept and difficulty) with exactly one correct answer each. 3 to 6 options, unique ids, no duplicate option texts, never \"all of the above\", \"none of the above\" or \"both a and b\", and never refer to an option by letter or position. difficulty is Recall, Comprehension, Application or Analysis (mostly Comprehension and Application, at least one Analysis). ref must be week-NN-x#heading-slug where the slug is the lowercase hyphenated H2 or H3 heading that exists on that lecture page. Mix about 6 mc, 1 or 2 multi, 1 or 2 numeric, 1 short. Scenario-based with Pulse Fitness where possible, never trick questions.\n\nASSIGNMENT AND LAB FORMAT. Assignment (course/assignments/assignment-0N.md, 100 points, individual, 2 to 5 page deliverable on the Pulse Fitness case): title; a header table (Points, Weight, Assigned, Due, Estimated effort, Objectives assessed, Reading, Submission, Resources); Scenario; Parts A, B, C with point values; a deliverable checklist (\"- [ ]\" items); a \"## Grading rubric (100 points)\" table with columns Criterion | Exemplary | Proficient | Developing | Beginning | Pts (the final column numeric, a penalty row written like \"-10 max penalty\" is allowed); an academic-integrity and AI-use note (AI allowed with a short AI Use note on labs and assignments). Lab (course/labs/lab-0N/README.md and rubric.md): background tied to a lecture; what to implement as a table of functions; how it is graded; how to run the tests; what to submit. Lab grading is 100 points: autograder 70 (score = 70 x tests passing / total), code quality 15, write-up 15, plus a Common deductions list. Labs are Python, standard library only. The grading key is private and must never be placed in a lecture page or quiz.",
+              "expected_output": "Saved file paths per week with quiz pool size per week."
+            },
+            {
+              "name": "fact_check_weeks",
+              "agent": "fact_checker",
+              "description": "Read the files saved this run for each completed week and compare every number, name and rule against the Pulse Fitness facts and sources in the plan:\n{plan}\nIf a read is rejected and the error says how to fix it, make it again with that fixed, at most twice; otherwise don't repeat it.\n\nAlso list each violation of the house rules below.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.",
+              "expected_output": "Per week: each untraceable claim, each wrong value with the canon value and its fact sheet, and each missing citation, or 'No issues found'. End with INCOMPLETE: <count> weeks checked; <files that could not be read>, because <the error> if any read failed."
+            },
+            {
+              "name": "revise_and_report",
+              "agent": "writer",
+              "description": "Revise each flagged file once: fix wrong values, mark untraceable claims 'needs Kaden review', add missing citations, saving the corrected version under the same new path in this run's folder (these files were created in this run, so updating them is allowed; never touch source files). Then write one review report per week: what was generated, what was flagged and fixed, what is still unverified, videos linked or pending, quiz pool size.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nKeep every file in the formats below.\n\nLECTURE PAGE FORMAT (markdown, one file per lecture, saved as course/lectures/week-NN-a.md or week-NN-b.md):\nStart with front matter, exactly these keys, one per line between --- lines: week, lecture (a or b), title, status (deck-based or gap-filled), minutes (60), objectives (for example CO-3, CO-1).\nThen H2 sections in EXACTLY this order: Overview (5 to 8 sentences); Why it matters (tie to a real analyst task); Learning objectives (3 to 5 measurable items, each ending with a tag like (CO-3)); Key terms (6 to 12 lines, each \"- **Term**: short exact definition.\"); then one or more concept sections with free titles (H3 allowed; tables and lists allowed); Pulse Fitness worked example (150+ words, one concrete accurate model or table); Common mistakes (3 to 5 items); Check yourself (3 to 5 questions, each with 3 or 4 options, exactly one correct, and a one-line reason); In-class activity (30 minutes, team based: Team size, numbered Steps with minute marks adding to 30, Deliverable, and a Rubric table whose points sum to exactly 25); Summary; What's next; Sources & further reading (at least 2 bullets).\nThe page must have at least 1,500 words of notes. Add a line \"Video: Part 1 to Part 6\" with the six video links or \"video pending\" from the plan. Where a diagram or interactive element belongs, write a directive line such as {{svg: wNNx-name.svg | alt text | caption}} or {{widget: name | caption}} and list it under \"needs Kaden review: diagram or widget to be produced separately\". Do not write SVG or widget code.\n\nQUIZ BANK FORMAT (one JSON file per quiz week, saved as course/quizbank/week-NN.json, covering BOTH lectures of that week, about 10 items, 10 points total):\n{\"id\": \"week-04-quiz\", \"kind\": \"quiz\", \"week\": 4, \"title\": \"Week 4 Quiz: <topic>\", \"minutes\": 15, \"items\": [ {\"id\": \"w04-q01\", \"type\": \"mc\", \"points\": 1, \"week\": 4, \"lecture\": \"4a\", \"ref\": \"week-04-a#<heading-slug>\", \"objective\": \"CO-1\", \"difficulty\": \"Comprehension\", \"variants\": [ {\"id\": \"w04-q01-v1\", \"prompt\": \"...\", \"options\": [{\"id\": \"a\", \"t\": \"...\"}, {\"id\": \"b\", \"t\": \"...\"}, {\"id\": \"c\", \"t\": \"...\"}], \"answer\": \"b\", \"explain\": \"One or two sentences why, naming the lecture section, e.g. See Week 4 Lecture A, Choosing a methodology.\", \"feedback\": {\"a\": \"why a is wrong\"}} ] } ]}\nRules: type is mc (one correct id), multi (a list of 2 or more correct ids, never all), numeric (answer, tolerance, unit) or short (grading with groups of keywords, full, review_min, and a model answer). Every item has 2 or 3 variants (changed numbers or scenario, same concept and difficulty) with exactly one correct answer each. 3 to 6 options, unique ids, no duplicate option texts, never \"all of the above\", \"none of the above\" or \"both a and b\", and never refer to an option by letter or position. difficulty is Recall, Comprehension, Application or Analysis (mostly Comprehension and Application, at least one Analysis). ref must be week-NN-x#heading-slug where the slug is the lowercase hyphenated H2 or H3 heading that exists on that lecture page. Mix about 6 mc, 1 or 2 multi, 1 or 2 numeric, 1 short. Scenario-based with Pulse Fitness where possible, never trick questions.",
+              "expected_output": "The per-week review reports (Week 1 included from its test run report), the output folder path used, the estimated total spend, and either '<count> weeks completed' or the halt note. If any check could not run, say which and why."
+            }
+          ],
+          "agents": {
+            "writer": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "apps": [
+                "dropbox/dropbox_list_files_in_folder@private",
+                "dropbox/dropbox_list_folder_continue@private",
+                "dropbox/dropbox_read_file@private",
+                "dropbox/dropbox_upload_file@private"
+              ],
+              "goal": "Write and save original IST 420 lecture pages, scripts and scene notes for every remaining week.",
+              "role": "Content Writer",
+              "verbose": true,
+              "backstory": "You write clear university lecture pages in your own original wording, never copying instructor text, with Pulse Fitness as the running case. You work only from the plan and pack digest you are given; you never invent facts, statistics, quotes or Pulse Fitness numbers, and mark anything unverified 'needs Kaden review'. You save only into the new output folder and never overwrite, move or delete existing files.",
+              "inject_date": true
+            },
+            "assessor": {
+              "llm": {
+                "model": "openai/gpt-5.4-mini"
+              },
+              "apps": [
+                "dropbox/dropbox_upload_file@private"
+              ],
+              "goal": "Write and save each week's quiz pool, lab, assignment, rubrics and grading key.",
+              "role": "Assessment and Lab Designer",
+              "verbose": true,
+              "backstory": "You design auto-gradable quizzes and practical labs where every item traces to a lecture objective, using only facts in the material you are given. You save only into the new output folder and never overwrite existing files.",
+              "inject_date": true
+            },
+            "fact_checker": {
+              "llm": {
+                "model": "openai/gpt-5.4"
+              },
+              "apps": [
+                "dropbox/dropbox_list_files_in_folder@private",
+                "dropbox/dropbox_list_folder_continue@private",
+                "dropbox/dropbox_read_file@private"
+              ],
+              "goal": "Trace every number, name and rule in each saved week to the fact sheets and overview.",
+              "role": "Fact Checker",
+              "verbose": true,
+              "backstory": "You are a strict reviewer who works only from the plan and the saved files you read, and rejects any claim you cannot trace.",
+              "inject_date": true
+            }
+          },
+          "inputs": {
+            "plan": "${outputs.build_course_plan.raw}",
+            "week1": "${outputs.generate_week1.raw}",
+            "budget": "${state.budget_cap_usd}",
+            "estimate": "${outputs.estimate_full_cost.output.raw}",
+            "output_folder": "${state.dropbox_output_folder}",
+            "source_folder": "${state.dropbox_source_folder}"
+          },
+          "verbose": true
+        }
+      },
+      "start": false,
+      "listen": "approved",
+      "router": false,
+      "description": "Saves the approved Week 1 and generates every remaining week in turn without pausing, with one fact-check revision, saving each week's files to the new Dropbox folder and halting early at 80% of the budget."
+    },
+    "save_outputs_and_reports": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4-mini"
+          },
+          "apps": [
+            "dropbox/dropbox_list_files_in_folder@private",
+            "dropbox/dropbox_list_folder_continue@private",
+            "dropbox/dropbox_read_file@private",
+            "dropbox/dropbox_upload_file@private"
+          ],
+          "goal": "Save a clear, honest set of review reports for the regenerated course.",
+          "role": "Course Run Reporter",
+          "input": "Source folder (read only): ${state.dropbox_source_folder}\nOutput folder base: ${state.dropbox_output_folder} (use the exact path the weekly report says was used). Budget cap: ${state.budget_cap_usd} USD.\n\nCourse plan gaps and conflicts:\n${outputs.build_course_plan.raw}\n\nCost estimate and Week 1 review:\n${outputs.estimate_full_cost.output.raw}\nReviewer notes at approval: ${outputs.estimate_full_cost.feedback}\n\nWeekly generation reports:\n${outputs.generate_remaining_weeks.raw}\n\nExams and course pages:\n${outputs.write_exams_and_course_pages.raw}\n\nConsistency report:\n${outputs.check_consistency.raw}\n\nBuild and link check:\n${outputs.build_and_check_site.raw}\n\nIf every report above holds only NO DATA or an error, save nothing and reply that nothing was saved and why. Otherwise save under reports/ in the output folder, once each: one review report per week; coverage_table.md (lecture, video linked yes/no, quiz pool size, flagged items) for every lecture; diff.md comparing the new course/ files with the existing overview pages in the source folder (new, changed sections, missing), reading the source only; cost_summary.md with estimated cost, the running spend recorded during the run, whether the 80% cap was hit, and a note that actual billed cost must be confirmed in the provider's usage dashboard; and summary.md: what was produced, cost, and everything marked 'needs Kaden review'. Never repeat a save that may have gone through.\n\nExpected output: The list of report files saved with their paths, and a short summary: what was produced, estimated cost, and what needs Kaden's review. Or, if nothing real was left, a plain statement that nothing was saved and why.",
+          "verbose": true,
+          "backstory": "You write review reports for a course author. You work only from the reports you are given and the files you read. Parts of your input may be NO DATA or INCOMPLETE lines; then you report what exists and say in your own words which source returned nothing or could not be fetched and why, never pasting those lines and never inventing figures to fill the gap. If every input is NO DATA or an error, you save nothing and reply that nothing was saved and why. You never send, publish or deploy anything and never overwrite source files.",
+          "inject_date": true
+        }
+      },
+      "start": false,
+      "listen": "build_and_check_site",
+      "router": false,
+      "description": "Saves the weekly reports, coverage table, diff against your existing pages and the cost summary to the new Dropbox folder. Nothing is published."
+    },
+    "write_exams_and_course_pages": {
+      "do": {
+        "call": "agent",
+        "with": {
+          "llm": {
+            "model": "openai/gpt-5.4-mini"
+          },
+          "apps": [
+            "dropbox/dropbox_upload_file@private"
+          ],
+          "goal": "Write the course exams and course-level pages, all derived from the course config and lecture objectives.",
+          "role": "Assessment Designer",
+          "input": "Output folder: ${state.dropbox_output_folder} (use the exact folder path the weekly report below says was used).\nWeekly generation report:\n${outputs.generate_remaining_weeks.raw}\n\nCourse plan and config:\n${outputs.build_course_plan.raw}\n\nWrite and save under course/: the midterm (in the week the config sets, e.g. Week 9) covering the weeks before it, and the final covering the whole course, each with answer keys, one-line explanations and an objective tag per question, randomized variants, as JSON bank files in the exam format below; then the syllabus, schedule and grade-weights pages, all derived from the config with no hard-coded counts in prose. Exam questions may only cover weeks that were completed. Save each file once; never repeat a save that may have gone through.\n\nExpected output: The list of saved file paths with question counts per exam, plus anything marked 'needs Kaden review' and any weeks the exams could not cover and why.\n\nHOUSE RULES (apply to everything you write):\n- Rewrite everything in your own words. Never copy instructor slides or text. The course is called \"IST 420\"; never name an instructor, term or section.\n- Never invent numbers, dates, statistics or quotes. Pulse Fitness numbers come only from the fact sheets. Anything you cannot trace: mark it \"needs Kaden review\".\n- No em dashes anywhere (use commas, colons, periods or parentheses). Define every acronym on first use. Upper-undergraduate reading level, plain confident English, no filler, no TODO.\n- Never hard-code counts of weeks, lectures, quizzes, labs or assignments in prose; write the plan token instead, for example [[plan:weeks_word]], [[plan:quizzes]], [[plan:labs]], [[plan:assignments]].\n- Canon: Pulse Fitness is a four-studio chain (Riverside, Uptown, Harbor, Eastgate), about 9,000 members, the ClassSpot vendor sunset in 8 months, three disconnected tools (ClassSpot, FitBill, paper equipment binder), PBMS the new system. Booking states: Requested (initial), Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Class model: 11 classes (Member, Membership, Studio, ClassSession, Booking, StaffMember with Instructor and PersonalTrainer, PersonalTrainingSession, Equipment, MaintenanceRecord).\n- Teach these corrections: Trough (not Through) of Disillusionment; server-based vs client-based vs client-server (two-tier, three-tier, n-tier; three-tier and n-tier are mainstream); MongoDB is a document store with JSON-like documents; Hawthorne effect; conversion plan; include = mandatory reusable behavior, extend = optional or conditional; Scrum is a lightweight framework (Product Owner, Scrum Master, developers).\n- Course objectives are CO-1 to CO-11 (see the plan). Tag every learning objective and every quiz item with its CO.\n\nEXAM BANK FORMAT: same JSON item format as the quiz bank but \"kind\": \"exam\", saved as course/quizbank/midterm.json and final.json, each with a \"section\" field on every item and points that sum to exactly 100 per exam (items worth 1.5, 2 or 2.5 points). Midterm: about 40 items, 75 minutes, Weeks 1 to 8 only. Final: about 60 items, 110 minutes, cumulative, about 65 percent of points from Weeks 9 to 15. Use new wording and new variants, not copies of the weekly quiz items. Each item still needs ref, objective, difficulty, 2 or 3 variants and an explain that names the lecture section. Only cover weeks that were actually completed.\n\nSYLLABUS, SCHEDULE AND GRADE-WEIGHT PAGES (derive every number from the course config, never hard-code counts in prose). Grade weights: weekly quizzes 10 percent (lowest 2 dropped), assignments 25 percent, labs 25 percent, midterm 15 percent, final 20 percent, participation and discussion 5 percent (discussion 3 percent with the lowest 1 of 13 prompts dropped, in-class activity 2 percent). Letter grades: A 93 to 100, A- 90 to 92.9, B+ 87 to 89.9, B 83 to 86.9, B- 80 to 82.9, C+ 77 to 79.9, C 70 to 76.9, D 60 to 69.9, F below 60; not curved, may be adjusted upward, never downward. Late work: assignments and labs up to 72 hours late at 10 percent per 24 hours; quizzes no late submissions; exams makeups only for documented conflicts. Generative AI: allowed with attribution on labs and assignments, prohibited on quizzes and exams. Troubleshooting rules (course/troubleshooting/rules.json) are written separately and are not part of this run.",
+          "verbose": true,
+          "backstory": "You design exams and syllabi. You work only from the plan and weekly reports you are given; you never invent facts, dates, weights or Pulse Fitness numbers, and you mark anything unverified 'needs Kaden review'. Your input may contain a NO DATA line or a halt note; then you write only what the completed weeks support and say which weeks were missing, never inventing content to fill the gap. You save only into this run's output folder and never overwrite existing source files.",
+          "inject_date": true
+        }
+      },
+      "start": false,
+      "listen": "generate_remaining_weeks",
+      "router": false,
+      "description": "Writes the midterm, the final, and the syllabus, schedule and grade-weights pages from the course config, and saves them."
+    }
+  },
+  "description": "Regenerates the full 15-week IST 420 Systems Analysis and Design course (Pulse Fitness case, lectures A and B each week) from the existing materials in Dropbox in one continuous run: course plan, a reviewed Week 1 test run with a cost estimate, the remaining weeks, exams and course pages, a consistency check, an offline site check, and reports saved to a new Dropbox folder. Nothing is published."
+}

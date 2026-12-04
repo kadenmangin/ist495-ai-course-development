@@ -1,0 +1,64 @@
+WEEK 10, LECTURE B, PART 3 OF 6
+Facade, the Pattern Widget, Singleton, Builder and the Pattern Budget
+
+[ON-SCREEN FIGURES (upload as sources): 2_Facade_CheckIn_and_God_Facade.png at the facade; 3_Pattern_Widget_Factory.png at the widget; 4_Widget_Adapter_Caveat.png at the widget caveat; 5_Singleton_Clock_Costs.png at Singleton; 6_Builder_Report_Request.png at Builder; 7_Anti_Patterns.png at anti-patterns; 8_Pattern_Budget.png at the pattern budget.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 3 of 6. In Part 2 we worked four problems. A factory earned its place for report creation, because several callers needed the same wiring. The waitlist rule stayed a sort key until a second rule becomes real. In the equipment problem, only the side effects became observers, and the maintenance record stayed an explicit step. And the ClassSpot import got an idempotent adapter that never guesses a status. Now the fifth problem.
+
+## Problem Five: The Check In Desk
+
+The figure on screen shows the check in desk facade. Problem five is the check in desk. Use case 6, Check In at Front Desk, has a main flow and two alternates. A member with no booking is offered a walk in booking. A member whose membership is frozen or cancelled is blocked. Doing all of that touches the membership, the booking, the session and the booking service. The case packet budgets tablets and kiosks for the front desk, so more than one front end will call these steps. If each front end carries its own copy of the sequence, the copies will drift apart. The walk in rule will behave differently on the kiosk than at the console, and members will notice before the developers do. This is the facade problem. Several callers repeat the same sequence of calls over a group of collaborating classes, and the sequence has one right answer.
+
+## The Facade Structure
+
+The structure is one class with one operation per use case. In the sketch, CheckInDesk has a check in method. It opens a transaction, looks up the member and their active membership, and returns a blocked result if the membership is not active. It looks for the booking, and if there is none it returns a walk in offered result, saying whether the session has space. Otherwise it tells the booking to check in. Notice two choices. The expected alternates, blocked and walk in, come back as results and not exceptions. They are part of the normal use case, and every screen has a plan for each. An unexpected breach, such as checking in a booking that is not Confirmed, is a precondition failure inside the booking, and raises an error. And the facade owns the sequence but none of the rules. It does not know the check in window. That stays in Booking and ClassSession, which keeps the facade thin.
+
+## The God Facade
+
+A facade invites growth, and that is its danger. If the check in desk also took payments, edited schedules and printed reports, every change to the system would touch it, and it would depend on everything. That is a god class wearing a facade's name. The remedy is to give each use case family its own facade, so the check in desk and the booking service stay separate and small. In review, count the facade's own dependencies. That count is the efferent coupling from Lecture 8A, the number of other classes this one needs. A facade with four collaborators is doing its job. A facade with fifteen is a warning, and the review should ask which of its operations belong to a different use case.
+
+## The Pattern Widget
+
+On the lecture page there is a widget you can try yourself, and the figure on screen is a still picture of its factory problem. It shows each of the five problems as a UML structure beside a code sketch. On the page, choose the factory problem, and with the pattern on you see callers pointing at one factory, which points at the reports. Switch the pattern off. The diagram turns into arrows from every caller to every report class, and the code turns into the same if chain repeated in each caller. Tick add the next variant, and the diagram and the code highlight exactly what must change. With the pattern, one new class and one table line. Without it, one edit in every caller. The two sliders set how many places use the thing and how many variants exist, and a small cost model counts touch points, meaning places a developer must write or edit. The numbers are deliberately simple and illustrative, not measurements, but they show the shape of the argument.
+
+## The Widget and the Adapter Problem
+
+The figure on screen shows the widget on the adapter problem. Spend a minute on the adapter problem, because it teaches the limit of any simple model. On the page, leave the sliders at one place and one record shape. The cost model says plain code is cheaper today and only ties after the next variant, and a tie goes to plain. Read the caveat the widget prints under the verdict. The model counts edits. It cannot see that ClassSpot is foreign and ends on a known date. One class knowing the format, a fake booking source in tests, and one deletion at sunset are real benefits, and they appear nowhere in the arithmetic. So a verdict from a model is an input to the argument, never the whole of it. Now move the places slider to three readers, such as the importer, a parallel run check and a go live audit. The verdict flips, and the pattern wins on touch points as well. Try the other problems, and ask for each one what the model leaves out.
+
+## Recap
+
+Recap. A facade owns the sequence and not the rules, returns results for expected alternates and raises errors for breaches, and stays small by being one facade per use case family. The widget turns each of these arguments into numbers, and its caveats remind you what numbers leave out.
+
+## Singleton
+
+The figure on screen shows the clock as a singleton, and the preferred design. Now Singleton, which deserves a few minutes because it is the pattern most often misused. A singleton guarantees one instance and a global way to reach it. The first half is occasionally a real rule. The second half is where trouble starts. Take the clock. Cancel needs to know whether the class has started, so a developer writes a call to the clock singleton, asking for the current time. Three costs follow. The dependency is invisible. Nothing in the method signature says it reads the time, which is the hidden common coupling of Lecture 8A. The boundary cases cannot be tested, because a test that needs exactly the start time has to change a global. And one instance means one per process, not one for the system. When PBMS runs on several servers, as a cloud deployment for a growing chain may well do, each process gets its own singleton. The guarantee sounds strong and is weaker than it looks.
+
+## Passing the Time In
+
+The preferred design is almost embarrassingly simple. The cancel method takes the requested time as a parameter. At the entry point, you read the system time once and pass it down. Now the method says what it needs, the contract can mention the requested time, and a test can pass any instant it likes. This is dependency injection in its simplest form, which means giving an object its collaborators from outside, instead of letting it create them or look them up. If a deep class needs the time often, inject a small clock object through its constructor, still without any global. Reserve a true singleton for a resource that really is single within a process and is managed by the framework or container, not hand written. For nearly everything else, create it once and pass it in. You get the same single copy without the costs.
+
+## Builder
+
+The figure on screen shows the builder for report requests. Builder fits when construction happens in steps. A builder collects the parts of a complex object through named steps and validates them together when you ask it to build. Pulse has a good candidate in report requests. A report kind, a date range, a set of studios, a grouping and an export format, with rules that span fields. The start must come before the end, and a grouping by instructor makes no sense for a downtime report. Is it worth a class? That depends on the language and the flow. In Python or Kotlin, named arguments with defaults and a validation step in the constructor give you most of the benefit, and a builder would be overkill. A builder earns its place when the object is assembled over time, for example by a wizard that collects one choice per screen. The builder holds the half finished request, and validates only at the end. The object is then never visible in an invalid state.
+
+## Anti-Patterns, Part One
+
+The figure on screen shows the anti-patterns. Patterns fail in recognizable ways, and naming a problem in a review is half of fixing it. The golden hammer is answering every design question with Observer because it was the last pattern you learned. The better move is to run the five questions and accept no pattern. Speculative generality is structure for variation nobody asked for, like a promotion policy interface with one implementation and no second one requested. Write the plain function, and refactor when the second real variant arrives. Singleton as global variable is a clock or settings object reached from deep in the domain. Pass it in. And the god facade is a check in desk that also takes payments and prints reports. One facade per use case family, and count its dependencies.
+
+## Anti-Patterns, Part Two
+
+Four more. The observer spiral is an equipment observer that edits Equipment and triggers itself, so observers read and react but never change the subject. A ceremony factory has a create method that only calls a constructor with no choice, so call the constructor. A leaky adapter lets ClassSpot row types appear inside the Booking class, so convert at the boundary and let the domain see only its own types. And pattern names as class names, such as a report factory manager strategy factory. Name classes for their business meaning. Two heuristics help. Fowler's catalog of code smells names speculative generality, and a related guideline, the rule of three, says to tolerate duplication until the third occurrence and refactor then. These are heuristics, not laws. A force documented in the case packet, like the priority waitlist, lets you act on the second occurrence or even the first. And a deletion test is the last check. Imagine removing the pattern, and ask what gets worse. If nothing yet, you have found over engineering.
+
+## The Pattern Budget
+
+The figure on screen shows the pattern budget. Put the whole workshop into one table and you get the result a reviewer wants. Report creation, factory, adopted, with two call sites, wiring knowledge and a growing list. Waitlist promotion, a sort key now and Strategy classes deferred, because the second rule is hypothetical. Report export formats, Strategy if requested, because variants would coexist per request. Equipment status changes, Observer for the coordinator message and the dashboard only. The ClassSpot export, adapter, adopted. The check in console, a facade, one per use case family. The current time, Singleton rejected, so we pass the time in. Report requests, a builder only if a wizard is built. Notice the mix. Some adopted, some deferred, some rejected, each with a reason. A design that adopts everything has not been reviewed. It has been decorated.
+
+## Recap
+
+Recap. Pass the time in instead of reaching for a singleton, use a builder only when construction happens in steps, learn the anti pattern names, and run the deletion test. A good pattern budget has adopted, deferred and rejected entries, each with a reason.
+
+## Bridge to Part 4
+
+That is Part 3. We now have a pattern budget with adopted, deferred and rejected entries. In Part 4, we turn from patterns to method specifications, and start with the seven parts of one.

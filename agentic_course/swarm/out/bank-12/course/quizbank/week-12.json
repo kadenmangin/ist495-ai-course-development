@@ -1,0 +1,869 @@
+{
+  "id": "week-12-quiz",
+  "kind": "quiz",
+  "week": 12,
+  "title": "Week 12 Quiz: Human-computer interaction layer design",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w12-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#consistency",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q01-v1",
+          "prompt": "In the Pulse member app, the same action is called Cancel booking on the booking detail screen, Remove on the swipe menu of the list and Drop class in the confirmation message. Which interface principle does this break most directly?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Consistency"
+            },
+            {
+              "id": "b",
+              "t": "Layout"
+            },
+            {
+              "id": "c",
+              "t": "Aesthetics"
+            },
+            {
+              "id": "d",
+              "t": "Content awareness"
+            }
+          ],
+          "answer": "a",
+          "explain": "One action with three names stops users predicting what a control will do. Consistency covers terminology as well as placement. See Week 12 Lecture A, Consistency.",
+          "feedback": {
+            "b": "Layout is about stable screen areas, not the words used for an action.",
+            "c": "Aesthetics is about a pleasing, uncluttered look, not naming.",
+            "d": "Content awareness is about knowing where you are and what you are looking at, not about names for one action."
+          }
+        },
+        {
+          "id": "w12-q01-v2",
+          "prompt": "A manager report labels a booking Pending list, while the Booking state machine, the class roster and the member app all call the same state Waitlisted. Which interface principle is the report breaking?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Minimal user effort"
+            },
+            {
+              "id": "b",
+              "t": "Consistency"
+            },
+            {
+              "id": "c",
+              "t": "User experience"
+            },
+            {
+              "id": "d",
+              "t": "Layout"
+            }
+          ],
+          "answer": "b",
+          "explain": "The state names are the shared vocabulary of the whole system, so a screen that invents its own word has quietly disagreed with the model. See Week 12 Lecture A, Consistency.",
+          "feedback": {
+            "a": "The report does not add steps or clicks; the problem is the word.",
+            "c": "User experience is about serving novices and experts, not about agreeing on terms.",
+            "d": "Layout is about where things sit on the screen, not what they are called."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#input-validation",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q02-v1",
+          "prompt": "On a walk-in booking form, an associate types PF4821 in the member ID box. The value has the right shape (PF followed by four digits), but no member with that ID exists. Which validation check rejects it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Completeness"
+            },
+            {
+              "id": "b",
+              "t": "Format"
+            },
+            {
+              "id": "c",
+              "t": "Range"
+            },
+            {
+              "id": "d",
+              "t": "Consistency"
+            },
+            {
+              "id": "e",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "e",
+          "explain": "Shape is fine, so the failure only shows up when the value is compared with stored data, which is a database compatibility check. See Week 12 Lecture A, Input validation.",
+          "feedback": {
+            "a": "The field is filled, so completeness passes.",
+            "b": "The ID has the correct shape, so a format check passes.",
+            "c": "A member ID has no numeric limits to fall outside.",
+            "d": "Consistency compares fields on the form with each other, not with stored records."
+          }
+        },
+        {
+          "id": "w12-q02-v2",
+          "prompt": "On a membership freeze request, a member enters a freeze end date that is earlier than the freeze start date. Each date is valid by itself. Which validation check should reject the form?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Completeness"
+            },
+            {
+              "id": "b",
+              "t": "Format"
+            },
+            {
+              "id": "c",
+              "t": "Range"
+            },
+            {
+              "id": "d",
+              "t": "Consistency"
+            },
+            {
+              "id": "e",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "d",
+          "explain": "Two fields disagree with each other even though each is acceptable alone, which is what a consistency check catches. See Week 12 Lecture A, Input validation.",
+          "feedback": {
+            "a": "Both dates are filled in.",
+            "b": "Both dates have the right shape.",
+            "c": "A range check looks at one value against its limits, and each date is within them.",
+            "e": "No stored data is needed to see that the dates contradict each other."
+          }
+        },
+        {
+          "id": "w12-q02-v3",
+          "prompt": "A guest-contact box on the walk-in form must hold a phone number, and an associate types the words call me later. Which validation check rejects it first?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Completeness"
+            },
+            {
+              "id": "b",
+              "t": "Format"
+            },
+            {
+              "id": "c",
+              "t": "Range"
+            },
+            {
+              "id": "d",
+              "t": "Consistency"
+            },
+            {
+              "id": "e",
+              "t": "Database compatibility"
+            }
+          ],
+          "answer": "b",
+          "explain": "The box is filled in, but the value does not have the shape of a phone number, so a format check stops it. See Week 12 Lecture A, Input validation.",
+          "feedback": {
+            "a": "The box is not empty, so completeness passes.",
+            "c": "Words have no numeric limits to violate.",
+            "d": "No other field contradicts it.",
+            "e": "The check runs on the screen before any stored data is consulted."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q03",
+      "type": "multi",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#types-of-output",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q03-v1",
+          "prompt": "A Pulse design review pairs reader needs with output types. Which TWO pairings are sound?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A studio manager wants the no-show rate for each studio each week, so the system produces a summary report"
+            },
+            {
+              "id": "b",
+              "t": "Corporate wants to be told only about equipment that is overdue for service, so the system produces an exception report"
+            },
+            {
+              "id": "c",
+              "t": "An associate needs every check-in at Uptown today, so the system produces a graph of trends"
+            },
+            {
+              "id": "d",
+              "t": "A printed form that a member completes and returns is described as a summary report"
+            },
+            {
+              "id": "e",
+              "t": "A manager wants totals per studio, so the system lists every individual booking in a detail report"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Roll-ups for a decision are summary reports, and items outside normal limits are exception reports. See Week 12 Lecture A, Types of output.",
+          "feedback": {
+            "c": "Looking up individual records is the job of a detail report, not a graph.",
+            "d": "A form that goes out and comes back as input is a turnaround document.",
+            "e": "A manager who wants totals would be forced to add up the rows by hand."
+          }
+        },
+        {
+          "id": "w12-q03-v2",
+          "prompt": "Another Pulse design review pairs reader needs with output types. Which TWO pairings are sound?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A coordinator wants to look up every booking on one class roster, so the system produces a detail report"
+            },
+            {
+              "id": "b",
+              "t": "A manager wants to see the pattern of bookings by hour across a week, so the system produces a graph"
+            },
+            {
+              "id": "c",
+              "t": "Corporate wants only the classes with a very low fill rate, so the system produces a turnaround document"
+            },
+            {
+              "id": "d",
+              "t": "An associate wants the total number of check-ins per studio, so the system produces a detail report of every row"
+            },
+            {
+              "id": "e",
+              "t": "A member needs a form to return by mail, so the system produces an exception report"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Looking up individual records is a detail report, and a graph shows patterns that tables hide. See Week 12 Lecture A, Types of output.",
+          "feedback": {
+            "c": "Listing only items outside normal limits is an exception report.",
+            "d": "Totals are a summary report; a row-by-row detail report leaves the adding to the reader.",
+            "e": "A form that returns as input is a turnaround document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q04",
+      "type": "numeric",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#minimal-user-effort",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q04-v1",
+          "prompt": "An illustrative Pulse front desk check-in takes 5 steps on the current console and 1 step on the redesign. An associate checks in 180 members on a weekday. How many fewer steps does the associate take in that day with the redesign?",
+          "answer": 720,
+          "tolerance": 0,
+          "unit": "steps",
+          "explain": "The saving is (5 minus 1) steps times 180 check-ins, which is 720. Small per-task savings add up at daily volume. See Week 12 Lecture A, Minimal user effort."
+        },
+        {
+          "id": "w12-q04-v2",
+          "prompt": "An illustrative Pulse front desk check-in takes 4 steps on the current console and 1 step on the redesign. A studio checks in 150 members on a weekday. How many fewer steps are taken in that day with the redesign?",
+          "answer": 450,
+          "tolerance": 0,
+          "unit": "steps",
+          "explain": "The saving is (4 minus 1) steps times 150 check-ins, which is 450. See Week 12 Lecture A, Minimal user effort."
+        },
+        {
+          "id": "w12-q04-v3",
+          "prompt": "An illustrative Pulse roster takes 6 steps per check-in on the current console and 2 steps on the redesign. An associate checks in 200 members in a weekday. How many fewer steps does the associate take in that day with the redesign?",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "steps",
+          "explain": "The saving is (6 minus 2) steps times 200 check-ins, which is 800. See Week 12 Lecture A, Minimal user effort."
+        }
+      ]
+    },
+    {
+      "id": "w12-q05",
+      "type": "short",
+      "points": 1,
+      "week": 12,
+      "lecture": "12a",
+      "ref": "week-12-a#input-validation",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w12-q05-v1",
+          "prompt": "A developer says: The walk-in booking screen already checks every field, so the domain layer does not need to repeat those checks. In two or three sentences, say whether you agree and why.",
+          "grading": {
+            "groups": [
+              [
+                "bypass",
+                "skip",
+                "go around",
+                "circumvent",
+                "another program",
+                "other program",
+                "api",
+                "script",
+                "not the only way",
+                "other client"
+              ],
+              [
+                "domain layer",
+                "repeat",
+                "again",
+                "also check",
+                "server",
+                "below the screen",
+                "business rule",
+                "must check",
+                "should check"
+              ],
+              [
+                "convenience",
+                "instant",
+                "fast feedback",
+                "quick feedback",
+                "user-friendly",
+                "friendly",
+                "help the user",
+                "saves a trip"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "I disagree. The screen checks are only a convenience that give the user instant feedback, and a person or another program can bypass the screen. The domain layer must repeat the checks so that bad data cannot get in by any route.",
+          "explain": "Screen validation is a convenience and can be bypassed, so the domain layer repeats the checks. See Week 12 Lecture A, Input validation."
+        },
+        {
+          "id": "w12-q05-v2",
+          "prompt": "A developer says: The studio field on the booking form is a drop-down of the four studios, so the system can never receive an invalid studio and needs no server-side check. In two or three sentences, say whether you agree and why.",
+          "grading": {
+            "groups": [
+              [
+                "bypass",
+                "skip",
+                "go around",
+                "circumvent",
+                "another program",
+                "other program",
+                "api",
+                "script",
+                "not the only way",
+                "other client",
+                "edit the request",
+                "tamper"
+              ],
+              [
+                "domain layer",
+                "repeat",
+                "again",
+                "also check",
+                "server",
+                "below the screen",
+                "business rule",
+                "must check",
+                "should check"
+              ],
+              [
+                "convenience",
+                "prevent",
+                "makes the wrong entry impossible",
+                "wrong entry",
+                "on the screen",
+                "first line",
+                "helps the user",
+                "friendly"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "I disagree. The drop-down is a good control because it makes a misspelled studio impossible on that screen, but the screen can be bypassed by a person or a program. The domain layer must still check the value.",
+          "explain": "A control that prevents wrong entries on the screen is helpful but not a guarantee, so the lower layers repeat the checks. See Week 12 Lecture A, Input validation."
+        }
+      ]
+    },
+    {
+      "id": "w12-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#the-fidelity-trap",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q06-v1",
+          "prompt": "A Pulse team wants to know whether the front-desk console should open on today's class roster or on a member search box. What is the cheapest fidelity that can answer this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Low fidelity, because the question is about arrangement and flow, not words or looks"
+            },
+            {
+              "id": "b",
+              "t": "Mid fidelity, because only real labels can show what a screen should open on"
+            },
+            {
+              "id": "c",
+              "t": "High fidelity, because the opening screen can only be judged in color"
+            },
+            {
+              "id": "d",
+              "t": "None, because it can only be tested once the console is built"
+            }
+          ],
+          "answer": "a",
+          "explain": "Which area comes first and how users arrive are structure questions, and low fidelity settles those at the lowest cost. See Week 12 Lecture B, The fidelity trap.",
+          "feedback": {
+            "b": "Real labels matter for fit and wording, which is not what is being asked.",
+            "c": "Color is detail the question does not need, and it would invite comments on polish.",
+            "d": "A wireframe exists precisely so such questions can be answered before building."
+          }
+        },
+        {
+          "id": "w12-q06-v2",
+          "prompt": "A Pulse reviewer asks whether a red Full tag is still understandable for a member who cannot tell red from green. What is the cheapest fidelity that can answer this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Low fidelity, because gray boxes show the tag position"
+            },
+            {
+              "id": "b",
+              "t": "Mid fidelity, because grayscale labels show the color effect"
+            },
+            {
+              "id": "c",
+              "t": "High fidelity, because the question depends on actual color and contrast"
+            },
+            {
+              "id": "d",
+              "t": "None, because accessibility cannot be checked on a drawing"
+            }
+          ],
+          "answer": "c",
+          "explain": "Only a drawing that actually uses the colors can show whether color carries the whole meaning. See Week 12 Lecture B, High fidelity: visual design added.",
+          "feedback": {
+            "a": "Gray boxes have no color to test.",
+            "b": "Mid fidelity stays grayscale, so it cannot test color.",
+            "d": "A high-fidelity drawing can test this before the screen is built."
+          }
+        },
+        {
+          "id": "w12-q06-v3",
+          "prompt": "A Pulse team wants to check that the label Join Waitlist fits beside a long class name on a small phone, and that the roster status words match the Booking states. What is the cheapest fidelity that can answer this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Low fidelity, because placeholder bars never overflow"
+            },
+            {
+              "id": "b",
+              "t": "Mid fidelity, because it uses the real words at realistic proportions without color"
+            },
+            {
+              "id": "c",
+              "t": "High fidelity, because only a branded screen shows text width"
+            },
+            {
+              "id": "d",
+              "t": "None, because wording is only a matter for developers"
+            }
+          ],
+          "answer": "b",
+          "explain": "Fit and wording need real words at realistic proportions, which mid fidelity gives without the extra cost of visual design. See Week 12 Lecture B, Mid fidelity: real labels and realistic content, still grayscale.",
+          "feedback": {
+            "a": "Placeholder bars hide exactly the overflow the team is worried about.",
+            "c": "High fidelity adds detail the question does not need.",
+            "d": "Wireframes are used to catch wording and fit problems before development."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#deriving-screens-from-scenarios",
+      "objective": "CO-4",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w12-q07-v1",
+          "prompt": "Verify Active Membership is included in Book a Class, so the check runs on every booking. What does that imply for the Book a Class wireframe set?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It needs a screen state for a membership that fails the check, such as a frozen membership explained in words"
+            },
+            {
+              "id": "b",
+              "t": "It needs Verify Active Membership drawn as an optional button shown only on full classes"
+            },
+            {
+              "id": "c",
+              "t": "It needs a separate screen that members choose to visit before they are allowed to book"
+            },
+            {
+              "id": "d",
+              "t": "It needs no drawing, because a mandatory check is invisible to the member"
+            }
+          ],
+          "answer": "a",
+          "explain": "An include is mandatory every time, so the failing outcome will occur and its screen state must be drawn. See Week 12 Lecture B, Deriving screens from scenarios.",
+          "feedback": {
+            "b": "Optional and conditional behaviour is an extend, not an include.",
+            "c": "The check runs as part of every booking; it is not a separate optional visit.",
+            "d": "The check can fail, and the member must be told why in words."
+          }
+        },
+        {
+          "id": "w12-q07-v2",
+          "prompt": "A reviewer notices the Classes list shows Join Waitlist on a full 6:00 pm Spin row and Book on a 7:00 pm Yoga row with seats left. Why is this the right drawing given that Join Waitlist extends Book a Class?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The extension applies only at its extension point, class is full, so the control appears only on full classes"
+            },
+            {
+              "id": "b",
+              "t": "Extensions are mandatory, so Join Waitlist should be drawn on every row beside Book"
+            },
+            {
+              "id": "c",
+              "t": "Extensions must be drawn on a separate screen from the behaviour they extend"
+            },
+            {
+              "id": "d",
+              "t": "The drawing is a mistake, because both rows should offer the same action"
+            }
+          ],
+          "answer": "a",
+          "explain": "An extension is optional and conditional, so it is offered only where its condition holds. This also prevents a mistake. See Week 12 Lecture B, Deriving screens from scenarios.",
+          "feedback": {
+            "b": "Mandatory, reusable behaviour is an include, not an extend.",
+            "c": "There is no rule that an extension needs its own screen.",
+            "d": "Different row situations deliberately offer the action that fits each."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q08",
+      "type": "multi",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#what-drawing-the-states-exposes",
+      "objective": "CO-9",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w12-q08-v1",
+          "prompt": "A team is drawing the Pulse screens from the case materials. Which TWO of these are gaps that should be annotated as open questions instead of drawn as settled fact?",
+          "options": [
+            {
+              "id": "a",
+              "t": "How Elite priority changes the order of a waitlist"
+            },
+            {
+              "id": "b",
+              "t": "Whether a member arriving after class start can still be checked in at the front desk"
+            },
+            {
+              "id": "c",
+              "t": "Whether Cancel booking is offered on a Confirmed row before class start"
+            },
+            {
+              "id": "d",
+              "t": "Whether a full class sends a newly Requested booking to Waitlisted"
+            },
+            {
+              "id": "e",
+              "t": "Whether a Waitlisted booking can be cancelled by the member"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "The case never defines the Elite priority rule, and the use case and the state machine disagree on late check-in. The other items are defined by the Booking state machine. See Week 12 Lecture B, What drawing the states exposes.",
+          "feedback": {
+            "c": "The state machine allows Confirmed to Cancelled on memberCancels before class start.",
+            "d": "The state machine sends a Requested booking to Waitlisted when the class is full.",
+            "e": "The state machine allows Waitlisted to Cancelled on memberCancels."
+          }
+        },
+        {
+          "id": "w12-q08-v2",
+          "prompt": "A second team draws a different set of Pulse screens. Which TWO of these are gaps that should be annotated as open questions instead of drawn as settled fact?",
+          "options": [
+            {
+              "id": "a",
+              "t": "How a peak-time class should appear to a Basic member"
+            },
+            {
+              "id": "b",
+              "t": "Whether a member should be asked before being waitlisted when a class fills as they tap Book"
+            },
+            {
+              "id": "c",
+              "t": "Which event moves a Waitlisted booking to Confirmed"
+            },
+            {
+              "id": "d",
+              "t": "Whether a CheckedIn booking becomes Completed when the class ends"
+            },
+            {
+              "id": "e",
+              "t": "Whether a Confirmed booking that was never checked in becomes NoShow"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "The case leaves the peak-class display for Basic members and the ask-before-waitlisting behaviour undecided. The other three are transitions in the Booking state machine. See Week 12 Lecture B, What drawing the states exposes.",
+          "feedback": {
+            "c": "The state machine names spotOpened for next in line.",
+            "d": "The state machine moves CheckedIn to Completed on classEnds.",
+            "e": "The state machine moves Confirmed to NoShow on classEnds when never checked in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#screen-states-are-not-booking-states",
+      "objective": "CO-9",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w12-q09-v1",
+          "prompt": "Which statement correctly separates a screen state from a Booking state?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A single class list can show Confirmed, Waitlisted and untouched rows at the same moment"
+            },
+            {
+              "id": "b",
+              "t": "A screen state is a stage in the life of a booking, such as Requested or NoShow"
+            },
+            {
+              "id": "c",
+              "t": "Each Booking state must appear on exactly one screen"
+            },
+            {
+              "id": "d",
+              "t": "A Booking state describes how a screen looks while it is loading"
+            }
+          ],
+          "answer": "a",
+          "explain": "A Booking state belongs to a booking, a screen state to one appearance of a screen, and one screen can show several Booking states at once. See Week 12 Lecture B, Screen states are not Booking states.",
+          "feedback": {
+            "b": "That describes a Booking state, not a screen state.",
+            "c": "One Booking state can appear on several screens.",
+            "d": "Loading is a screen state; Booking states belong to the booking object."
+          }
+        },
+        {
+          "id": "w12-q09-v2",
+          "prompt": "Which of these is a screen state that has no Booking state behind it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The Classes list showing that no class matches the chosen filters"
+            },
+            {
+              "id": "b",
+              "t": "A Cycling row showing Waitlisted"
+            },
+            {
+              "id": "c",
+              "t": "A roster row showing CheckedIn"
+            },
+            {
+              "id": "d",
+              "t": "A booking showing NoShow after the class ends"
+            }
+          ],
+          "answer": "a",
+          "explain": "An empty list is how a screen looks when there is no data, so no booking is involved. The other three are Booking states shown on screens. See Week 12 Lecture B, Screen states.",
+          "feedback": {
+            "b": "Waitlisted is a Booking state.",
+            "c": "CheckedIn is a Booking state.",
+            "d": "NoShow is a Booking state."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w12-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 12,
+      "lecture": "12b",
+      "ref": "week-12-b#the-wireframe-checklist",
+      "objective": "CO-9",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w12-q10-v1",
+          "prompt": "In a review, a front-desk associate holds the mid-fidelity wireframes and hesitates for a long time looking for a way back from the confirmation screen. Which of the six standard checklist questions does this finding mainly answer?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Which screens are essential for the users' needs?"
+            },
+            {
+              "id": "b",
+              "t": "How does the user move through the task funnel?"
+            },
+            {
+              "id": "c",
+              "t": "Are navigation and organization easy to use?"
+            },
+            {
+              "id": "d",
+              "t": "What is the main goal of each screen, and which flow does it belong to?"
+            },
+            {
+              "id": "e",
+              "t": "Which interface elements, content and interactive features does each screen need?"
+            },
+            {
+              "id": "f",
+              "t": "How do the components fit together into screen templates?"
+            }
+          ],
+          "answer": "c",
+          "explain": "Not finding the way back is a navigation and organization problem. See Week 12 Lecture B, The wireframe checklist.",
+          "feedback": {
+            "a": "Another question fits the finding better: the hesitation is about finding the way back.",
+            "b": "Another question fits the finding better: the hesitation is about finding the way back.",
+            "d": "Another question fits the finding better: the hesitation is about finding the way back.",
+            "e": "Another question fits the finding better: the hesitation is about finding the way back.",
+            "f": "Another question fits the finding better: the hesitation is about finding the way back."
+          }
+        },
+        {
+          "id": "w12-q10-v2",
+          "prompt": "A reviewer finds that booking asks the member to retype their studio and email, which the app already knows. Which of the six standard checklist questions does this finding mainly answer?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Which screens are essential for the users' needs?"
+            },
+            {
+              "id": "b",
+              "t": "How does the user move through the task funnel?"
+            },
+            {
+              "id": "c",
+              "t": "Are navigation and organization easy to use?"
+            },
+            {
+              "id": "d",
+              "t": "What is the main goal of each screen, and which flow does it belong to?"
+            },
+            {
+              "id": "e",
+              "t": "Which interface elements, content and interactive features does each screen need?"
+            },
+            {
+              "id": "f",
+              "t": "How do the components fit together into screen templates?"
+            }
+          ],
+          "answer": "b",
+          "explain": "Fields the system already knows are extra steps in the funnel where people give up. See Week 12 Lecture B, The wireframe checklist.",
+          "feedback": {
+            "a": "Another question fits better: the extra typing lengthens the path to the goal.",
+            "c": "Another question fits better: the extra typing lengthens the path to the goal.",
+            "d": "Another question fits better: the extra typing lengthens the path to the goal.",
+            "e": "Another question fits better: the extra typing lengthens the path to the goal.",
+            "f": "Another question fits better: the extra typing lengthens the path to the goal."
+          }
+        },
+        {
+          "id": "w12-q10-v3",
+          "prompt": "The Classes list, My bookings and the front-desk roster were drawn with three unrelated layouts. Which of the six standard checklist questions does this finding mainly answer?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Which screens are essential for the users' needs?"
+            },
+            {
+              "id": "b",
+              "t": "How does the user move through the task funnel?"
+            },
+            {
+              "id": "c",
+              "t": "Are navigation and organization easy to use?"
+            },
+            {
+              "id": "d",
+              "t": "What is the main goal of each screen, and which flow does it belong to?"
+            },
+            {
+              "id": "e",
+              "t": "Which interface elements, content and interactive features does each screen need?"
+            },
+            {
+              "id": "f",
+              "t": "How do the components fit together into screen templates?"
+            }
+          ],
+          "answer": "f",
+          "explain": "Screens of the same kind should share a reusable layout, which is the screen template question. See Week 12 Lecture B, The wireframe checklist.",
+          "feedback": {
+            "a": "Another question fits better: the issue is three unrelated layouts for the same kind of screen.",
+            "b": "Another question fits better: the issue is three unrelated layouts for the same kind of screen.",
+            "c": "Another question fits better: the issue is three unrelated layouts for the same kind of screen.",
+            "d": "Another question fits better: the issue is three unrelated layouts for the same kind of screen.",
+            "e": "Another question fits better: the issue is three unrelated layouts for the same kind of screen."
+          }
+        }
+      ]
+    }
+  ]
+}

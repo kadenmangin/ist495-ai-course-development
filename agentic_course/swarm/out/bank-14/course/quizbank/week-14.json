@@ -1,0 +1,585 @@
+{
+  "id": "week-14-quiz",
+  "kind": "quiz",
+  "week": 14,
+  "title": "Week 14 Quiz: System construction and testing",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w14-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 14,
+      "lecture": "14a",
+      "ref": "week-14-a#what-the-analyst-does-while-programmers-program",
+      "objective": "CO-10",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w14-q01-v1",
+          "prompt": "Programmers are building the Booking classes for the Pulse Booking and Membership System (PBMS). The sponsor asks what the systems analyst does during this stretch. Which description matches the course textbook's view?",
+          "options": [
+            {"id": "a", "t": "Assigns programmers to pieces of the design, coordinates their activities and manages the schedule"},
+            {"id": "b", "t": "Stays out of the way until programming ends, then starts planning the tests"},
+            {"id": "c", "t": "Writes every class personally so that the design stays consistent"},
+            {"id": "d", "t": "Hands the models to the programmers and answers no further questions"}
+          ],
+          "answer": "a",
+          "explain": "The analyst's job around programming is managing the effort: assigning people, coordinating activities and managing the schedule. Some analysts also write code, but that is not the role itself. See Week 14 Lecture A, What the analyst does while programmers program.",
+          "feedback": {
+            "b": "Testing is planned alongside construction, and the analyst is needed throughout to answer questions about the models.",
+            "c": "Some analysts write code, but the role is to manage the programmers' work, not to replace it.",
+            "d": "Gaps found by programmers must reach the whole team, so the analyst keeps answering and coordinating."
+          }
+        },
+        {
+          "id": "w14-q01-v2",
+          "prompt": "Two programmers on the PBMS team keep overwriting each other's changes to the same Booking class. Which analyst activity most directly prevents this?",
+          "options": [
+            {"id": "a", "t": "Give related pieces, such as the Booking classes, to one person and make everyone build against one shared version of the models and code"},
+            {"id": "b", "t": "Wait for the testers to discover the conflict in system testing"},
+            {"id": "c", "t": "Shorten the schedule so that there is less time for conflicts"},
+            {"id": "d", "t": "Keep a separate private copy of the code for each programmer and merge nothing"}
+          ],
+          "answer": "a",
+          "explain": "Assigning programmers by how the pieces depend on each other, and coordinating everyone onto one version, are the analyst's management tasks that stop conflicts. See Week 14 Lecture A, What the analyst does while programmers program.",
+          "feedback": {
+            "b": "Finding the conflict that late makes it expensive and hard to trace.",
+            "c": "Compressing the schedule increases pressure and does nothing about overlapping assignments.",
+            "d": "Private copies that are never merged are how two people end up fixing the same bug differently."
+          }
+        },
+        {
+          "id": "w14-q01-v3",
+          "prompt": "Programming of the PBMS check-in console is running a month late, and the ClassSpot sunset date cannot move. What should the analyst do?",
+          "options": [
+            {"id": "a", "t": "Report the slip early and ask the sponsor to decide what to cut or move, instead of quietly shortening the testing window"},
+            {"id": "b", "t": "Quietly shorten the testing window to recover the month"},
+            {"id": "c", "t": "Wait to see whether the programmers catch up on their own"},
+            {"id": "d", "t": "Change the sunset date in the project plan"}
+          ],
+          "answer": "a",
+          "explain": "Managing the schedule means making slippage visible in time for a decision. A team that quietly cuts testing is choosing its risk without telling the sponsor. See Week 14 Lecture A, What the analyst does while programmers program.",
+          "feedback": {
+            "b": "The slack comes out of testing unless someone decides otherwise, and that decision belongs to the sponsor.",
+            "c": "Optimistic estimates are the usual cause of slips, so waiting hides the problem.",
+            "d": "The case packet treats the sunset date as fixed; the analyst cannot change it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 14,
+      "lecture": "14a",
+      "ref": "week-14-a#reference-procedures-and-tutorials",
+      "objective": "CO-10",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q02-v1",
+          "prompt": "PBMS includes a help entry that explains what the Freeze action does to a membership and which dates it affects. What kind of document is it?",
+          "options": [
+            {"id": "a", "t": "Reference documentation"},
+            {"id": "b", "t": "Procedures documentation"},
+            {"id": "c", "t": "Tutorial documentation"},
+            {"id": "d", "t": "System documentation"}
+          ],
+          "answer": "a",
+          "explain": "A document that explains how one function works, read when something did not behave as expected, is reference documentation. See Week 14 Lecture A, Reference, procedures and tutorials.",
+          "feedback": {
+            "b": "Procedures guide a task that needs several functions in a row; this entry covers one function.",
+            "c": "A tutorial teaches the main parts of the system to a newcomer, not one function.",
+            "d": "System documentation is for programmers and analysts; this entry is for people operating the system."
+          }
+        },
+        {
+          "id": "w14-q02-v2",
+          "prompt": "Pulse wants a short guided tour for an instructor's first login: find your classes, open a roster, mark a late arrival. What kind of document is it?",
+          "options": [
+            {"id": "a", "t": "Reference documentation"},
+            {"id": "b", "t": "Procedures documentation"},
+            {"id": "c", "t": "Tutorial documentation"},
+            {"id": "d", "t": "System documentation"}
+          ],
+          "answer": "c",
+          "explain": "A guided introduction for someone new, covering the main parts of the system, is a tutorial. See Week 14 Lecture A, Reference, procedures and tutorials.",
+          "feedback": {
+            "a": "Reference answers how one function works, usually after something went wrong.",
+            "b": "Procedures cover a business task made of several functions; this tour teaches the system to a newcomer.",
+            "d": "System documentation serves programmers and analysts, not an instructor learning the screens."
+          }
+        },
+        {
+          "id": "w14-q02-v3",
+          "prompt": "A card for front-desk associates is titled \"Cancel a member's booking and offer the freed spot to the waitlist\". It lists the screens to open and the buttons to press, in order. What kind of document is it?",
+          "options": [
+            {"id": "a", "t": "Reference documentation"},
+            {"id": "b", "t": "Procedures documentation"},
+            {"id": "c", "t": "Tutorial documentation"},
+            {"id": "d", "t": "System documentation"}
+          ],
+          "answer": "b",
+          "explain": "A document that walks the user through a business task made of several functions is procedures documentation. See Week 14 Lecture A, Reference, procedures and tutorials.",
+          "feedback": {
+            "a": "Reference explains one function in detail rather than a sequence of steps for a task.",
+            "c": "A tutorial is a learning tour for a newcomer, not a card used in the middle of a task.",
+            "d": "System documentation serves programmers and analysts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 14,
+      "lecture": "14a",
+      "ref": "week-14-a#unit-testing-black-box-and-white-box",
+      "objective": "CO-10",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q03-v1",
+          "prompt": "A tester feeds the Booking logic a class with capacity 20 and 19, 20 and then 21 existing bookings, and compares each result with what the specification promises. The tester never reads the code. Which test is this?",
+          "options": [
+            {"id": "a", "t": "Black-box unit testing"},
+            {"id": "b", "t": "White-box unit testing"},
+            {"id": "c", "t": "Interaction testing"},
+            {"id": "d", "t": "Beta testing"}
+          ],
+          "answer": "a",
+          "explain": "Supplying inputs and comparing outputs with the specification, without looking inside, is black-box unit testing. See Week 14 Lecture A, Unit testing: black box and white box.",
+          "feedback": {
+            "b": "White-box testing means reading the code and designing tests around its branches.",
+            "c": "Interaction testing integrates several classes step by step using stubs; this test is on one unit.",
+            "d": "Beta testing is done by real users on real data."
+          }
+        },
+        {
+          "id": "w14-q03-v2",
+          "prompt": "A developer opens the waitlist-promotion method, which has nested conditions, and writes tests so that every branch runs at least once. Which test is this?",
+          "options": [
+            {"id": "a", "t": "Black-box unit testing"},
+            {"id": "b", "t": "White-box unit testing"},
+            {"id": "c", "t": "Use case testing"},
+            {"id": "d", "t": "Alpha testing"}
+          ],
+          "answer": "b",
+          "explain": "Looking inside a complex method and designing tests to execute its branches is white-box unit testing, planned from the method specification. See Week 14 Lecture A, Unit testing: black box and white box.",
+          "feedback": {
+            "a": "Black-box testing treats the unit as a closed box and does not use the code's structure.",
+            "c": "Use case testing runs a use case's flows through the system; it is an integration test.",
+            "d": "Alpha testing is acceptance testing by internal users on test data."
+          }
+        },
+        {
+          "id": "w14-q03-v3",
+          "prompt": "From the Membership class's CRC (class-responsibility-collaboration) card and its contract, a tester writes inputs and expected outputs for the Freeze operation and runs them without opening the source file. Which test is this?",
+          "options": [
+            {"id": "a", "t": "Black-box unit testing"},
+            {"id": "b", "t": "White-box unit testing"},
+            {"id": "c", "t": "System interface testing"},
+            {"id": "d", "t": "Performance testing"}
+          ],
+          "answer": "a",
+          "explain": "A test plan drawn from CRC cards, the class diagram and contracts, run from outside the unit, is black-box unit testing. See Week 14 Lecture A, Unit testing: black box and white box.",
+          "feedback": {
+            "b": "White-box tests come from the method specification and the code itself.",
+            "c": "System interface testing checks the exchange of data with another system.",
+            "d": "Performance testing examines behavior under high load at the system level."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 14,
+      "lecture": "14a",
+      "ref": "week-14-a#acceptance-testing-alpha-and-beta",
+      "objective": "CO-10",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w14-q04-v1",
+          "prompt": "Which TWO statements about alpha and beta testing are correct?",
+          "options": [
+            {"id": "a", "t": "Alpha testing is done by internal users, such as the client's own staff, on test data"},
+            {"id": "b", "t": "Beta testing is done by real users on real data, with no scripted plan"},
+            {"id": "c", "t": "Alpha testing is done on live member bookings from the production system"},
+            {"id": "d", "t": "Beta testing repeats the scripted system tests on a copy of the data"},
+            {"id": "e", "t": "Beta testing is done by the programmers who wrote the code"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Alpha is internal users on test data; beta is real users on real data watching for errors and improvements. See Week 14 Lecture A, Acceptance testing: alpha and beta.",
+          "feedback": {
+            "c": "Real data belongs to beta testing; alpha uses test data.",
+            "d": "Repeating the system tests on a copy of the data describes alpha testing.",
+            "e": "Acceptance testing is done by the people who will accept the system, not by its programmers."
+          }
+        },
+        {
+          "id": "w14-q04-v2",
+          "prompt": "Which TWO statements about acceptance testing at Pulse Fitness are correct?",
+          "options": [
+            {"id": "a", "t": "Associates at one studio repeating the system tests on a copy of Pulse data is alpha testing"},
+            {"id": "b", "t": "Real members making real bookings in PBMS, while ClassSpot stays the system of record, is beta testing"},
+            {"id": "c", "t": "A beta test on live bookings needs no safeguard because the users are real"},
+            {"id": "d", "t": "Alpha testing requires real member bookings to be realistic"},
+            {"id": "e", "t": "Alpha and beta testing differ only in how long they last"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Alpha uses internal users and test data; beta uses real users and real data, and the case's no-disruption constraint means the plan must say how the beta avoids harming live bookings. See Week 14 Lecture A, Acceptance testing: alpha and beta.",
+          "feedback": {
+            "c": "The case packet forbids disruption to active bookings, so a beta needs a plan such as keeping ClassSpot as the system of record.",
+            "d": "Alpha testing uses test data, not real bookings.",
+            "e": "They differ in who tests and which data they use, not in duration."
+          }
+        },
+        {
+          "id": "w14-q04-v3",
+          "prompt": "Which TWO statements about how alpha and beta tests are planned and run are correct?",
+          "options": [
+            {"id": "a", "t": "The alpha test plan comes from the system tests, often repeated by the users themselves"},
+            {"id": "b", "t": "Beta testing has no scripted plan; users watch for errors and improvements"},
+            {"id": "c", "t": "The beta test plan is the use case diagram"},
+            {"id": "d", "t": "Alpha testers are anonymous members of the public"},
+            {"id": "e", "t": "Alpha tests are run on real data to be realistic"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Alpha reuses the system tests with internal users, while beta relies on real users noticing problems in real work. See Week 14 Lecture A, Acceptance testing: alpha and beta.",
+          "feedback": {
+            "c": "A use case diagram is the source for system interface tests, not for a beta test.",
+            "d": "Alpha testers are internal users such as the client's own staff.",
+            "e": "Real data is what distinguishes beta; alpha runs on test data."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q05",
+      "type": "numeric",
+      "points": 1,
+      "week": 14,
+      "lecture": "14a",
+      "ref": "week-14-a#fig-w14a-booking-test-grid",
+      "objective": "CO-6",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q05-v1",
+          "prompt": "The Pulse Booking state machine has 7 states and 5 events, so there are 35 pairs of state and event. Seven of those pairs have a transition. For every other pair the right behavior is rejection, and each needs its own improper-action test. How many such tests are needed?",
+          "answer": 28,
+          "tolerance": 0,
+          "unit": "tests",
+          "explain": "Pairs with no transition are 35 minus 7, which is 28, and each is tested for rejection with the state unchanged. See Week 14 Lecture A, System testing: does the whole system meet the business need?"
+        },
+        {
+          "id": "w14-q05-v2",
+          "prompt": "A hypothetical Membership lifecycle for an exercise has 5 states and 4 events. Six of its state and event pairs have a transition. How many pairs need an improper-action test that the event is rejected?",
+          "answer": 14,
+          "tolerance": 0,
+          "unit": "tests",
+          "explain": "There are 5 times 4, or 20, pairs. Six have a transition, so 20 minus 6 leaves 14 to reject. See Week 14 Lecture A, System testing: does the whole system meet the business need?"
+        },
+        {
+          "id": "w14-q05-v3",
+          "prompt": "A hypothetical Equipment status machine for an exercise has 6 states and 3 events. Five of its state and event pairs have a transition. How many pairs need an improper-action test that the event is rejected?",
+          "answer": 13,
+          "tolerance": 0,
+          "unit": "tests",
+          "explain": "There are 6 times 3, or 18, pairs. Five have a transition, so 18 minus 5 leaves 13 to reject. See Week 14 Lecture A, System testing: does the whole system meet the business need?"
+        }
+      ]
+    },
+    {
+      "id": "w14-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 14,
+      "lecture": "14b",
+      "ref": "week-14-b#severity-and-priority-are-different-questions",
+      "objective": "CO-10",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q06-v1",
+          "prompt": "The utilization report crashes for a studio that has no classes yet. That studio does not open until next year. Using the four-level scheme from the lecture (S1 Critical, S2 Major, S3 Minor, S4 Cosmetic), which rating fits best?",
+          "options": [
+            {"id": "a", "t": "Severity S2 Major, priority low"},
+            {"id": "b", "t": "Severity S1 Critical, priority high"},
+            {"id": "c", "t": "Severity S4 Cosmetic, priority high"},
+            {"id": "d", "t": "Severity S4 Cosmetic, priority low"}
+          ],
+          "answer": "a",
+          "explain": "A crashing report is an important function failing, so severity is high, but nobody is affected until the studio opens, so the business can schedule the fix later. Severity and priority vary independently. See Week 14 Lecture B, Severity and priority are different questions.",
+          "feedback": {
+            "b": "Nobody is affected now, so the urgency is not high even though the failure is serious.",
+            "c": "A crash is not cosmetic, and the priority is not high.",
+            "d": "A crash in a function is not cosmetic."
+          }
+        },
+        {
+          "id": "w14-q06-v2",
+          "prompt": "During testing, a card number is found in the PBMS application log, which breaks the requirement that no card numbers are stored in or pass through PBMS. Using the lecture's four-level scheme, which rating fits best?",
+          "options": [
+            {"id": "a", "t": "Severity S1 Critical, priority high"},
+            {"id": "b", "t": "Severity S1 Critical, priority low"},
+            {"id": "c", "t": "Severity S3 Minor, priority medium"},
+            {"id": "d", "t": "Severity S4 Cosmetic, priority low"}
+          ],
+          "answer": "a",
+          "explain": "Data exposed and a security rule broken, with no workaround, is S1 Critical, and a release cannot go ahead with it open, so the priority is high. See Week 14 Lecture B, Severity and priority are different questions.",
+          "feedback": {
+            "b": "A defect that breaks a security rule cannot wait, so a low priority is wrong.",
+            "c": "Exposed card data is not a small deviation in a working function.",
+            "d": "The failure has a serious effect, so it is not cosmetic."
+          }
+        },
+        {
+          "id": "w14-q06-v3",
+          "prompt": "The subject line of a confirmation email says \"Wait-listed\" while the screens say \"Waitlisted\". Everything works. Using the lecture's four-level scheme, which rating fits best?",
+          "options": [
+            {"id": "a", "t": "Severity S4 Cosmetic, priority low"},
+            {"id": "b", "t": "Severity S2 Major, priority high"},
+            {"id": "c", "t": "Severity S1 Critical, priority high"},
+            {"id": "d", "t": "Severity S3 Minor, priority high"}
+          ],
+          "answer": "a",
+          "explain": "A wording difference with no effect on function is Cosmetic, and with no launch-week reason to hurry it can be deferred, so priority is low. See Week 14 Lecture B, Severity and priority are different questions.",
+          "feedback": {
+            "b": "No function fails, so the impact is not Major.",
+            "c": "Nothing is lost or exposed, so Critical does not apply.",
+            "d": "A small functional deviation is Minor; a wording difference has no effect on function."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 14,
+      "lecture": "14b",
+      "ref": "week-14-b#the-defect-lifecycle",
+      "objective": "CO-6",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w14-q07-v1",
+          "prompt": "A developer delivers a fix for DEF-14 in build 0.9.6, so the defect is Fixed, and asks the test lead to mark it Closed right away. According to the lecture's defect lifecycle, what must happen first?",
+          "options": [
+            {"id": "a", "t": "The tester retests on that build, and only a passing retest moves the defect to Closed"},
+            {"id": "b", "t": "Nothing, because the developer's word is enough to move it to Closed"},
+            {"id": "c", "t": "The defect must be moved to Rejected and then reopened"},
+            {"id": "d", "t": "The defect must be marked Duplicate of the previous defect"}
+          ],
+          "answer": "a",
+          "explain": "Fixed means a fix was delivered, not that the problem is gone. The only exit is the retest, and the guard on closure is a passing retest on the identified build. See Week 14 Lecture B, The defect lifecycle.",
+          "feedback": {
+            "b": "No transition closes a defect on someone's word; closure needs a passing retest.",
+            "c": "Rejected is for reports that work as designed or cannot be reproduced.",
+            "d": "Duplicate applies only when a report matches a defect already on file."
+          }
+        },
+        {
+          "id": "w14-q07-v2",
+          "prompt": "DEF-15 is a Critical defect with no workaround, and the release date is close. A manager asks the triage board to defer it to a later release. According to the lecture's defect lifecycle, what happens?",
+          "options": [
+            {"id": "a", "t": "The lifecycle blocks the deferral, because the deferDecision guard requires that severity is not Critical"},
+            {"id": "b", "t": "The deferral is allowed because the sponsor outranks the lifecycle's guards"},
+            {"id": "c", "t": "The defect moves to Rejected so that it stops blocking the release"},
+            {"id": "d", "t": "The defect moves directly to Closed with a note"}
+          ],
+          "answer": "a",
+          "explain": "The workflow guards the one decision most likely to be made under pressure: a Critical defect cannot be deferred. See Week 14 Lecture B, The defect lifecycle.",
+          "feedback": {
+            "b": "The guard is part of the process the team agreed to; it is not overridden by seniority.",
+            "c": "Rejection requires that the behavior is as designed or cannot be reproduced.",
+            "d": "No transition closes an Open defect without a fix and a passing retest."
+          }
+        },
+        {
+          "id": "w14-q07-v3",
+          "prompt": "Triage rejected a report as working as designed. The reporter now attaches a log excerpt that shows the system broke the specified rule. According to the lecture's defect lifecycle, what happens?",
+          "options": [
+            {"id": "a", "t": "The report can return to Open through a dispute, because there is new evidence"},
+            {"id": "b", "t": "It stays Rejected, because Rejected is a final state"},
+            {"id": "c", "t": "It moves straight to Fixed"},
+            {"id": "d", "t": "It moves to Duplicate of the report that rejected it"}
+          ],
+          "answer": "a",
+          "explain": "Rejection is a judgment that can be challenged: a dispute with new evidence returns the report to Open. Only Closed and Duplicate are final. See Week 14 Lecture B, The defect lifecycle.",
+          "feedback": {
+            "b": "Only Closed and Duplicate are final in this workflow.",
+            "c": "Fixed requires that a developer has delivered a fix.",
+            "d": "Duplicate applies when a report matches an existing defect, not when a rejection is disputed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q08",
+      "type": "multi",
+      "points": 1,
+      "week": 14,
+      "lecture": "14b",
+      "ref": "week-14-b#entry-and-exit-criteria",
+      "objective": "CO-10",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q08-v1",
+          "prompt": "Which TWO would make good, measurable exit criteria for a PBMS release candidate?",
+          "options": [
+            {"id": "a", "t": "No Critical or Major defect is New, Open or awaiting retest"},
+            {"id": "b", "t": "The regression suite passes on the final build"},
+            {"id": "c", "t": "The testers feel confident about the system"},
+            {"id": "d", "t": "Testing ends on the last scheduled day, whatever the results"},
+            {"id": "e", "t": "The system seems stable to the developers"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Exit criteria must be measurable and agreed in advance, so that two people would always agree whether they are met. Feelings and calendar dates are not measurable. See Week 14 Lecture B, Entry and exit criteria.",
+          "feedback": {
+            "c": "Confidence is not measurable and cannot be checked against a page.",
+            "d": "A date alone says nothing about whether the results are good enough.",
+            "e": "An impression of stability cannot be verified."
+          }
+        },
+        {
+          "id": "w14-q08-v2",
+          "prompt": "Which TWO would make good entry criteria for the first PBMS test cycle?",
+          "options": [
+            {"id": "a", "t": "The build carries a version number and is deployed to the test environment"},
+            {"id": "b", "t": "A short smoke test passes: a member can log in and a booking can be made"},
+            {"id": "c", "t": "The sponsor says she is optimistic about the schedule"},
+            {"id": "d", "t": "Real member records have been copied in to make the tests realistic"},
+            {"id": "e", "t": "The previous project's pass rate was above 75 percent"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Entry criteria protect testers from wasting a cycle on a build that is not identified or does not run at all. See Week 14 Lecture B, Entry and exit criteria.",
+          "feedback": {
+            "c": "Optimism is not a condition of the build or the environment.",
+            "d": "Real member records must stay out of test environments; synthetic data is used instead.",
+            "e": "Another project's results say nothing about whether this build can be tested."
+          }
+        },
+        {
+          "id": "w14-q08-v3",
+          "prompt": "Which TWO would make good, measurable exit criteria for the final PBMS test cycle?",
+          "options": [
+            {"id": "a", "t": "Every planned test case has been run on the final build, or its omission is agreed in writing"},
+            {"id": "b", "t": "Every Minor and Cosmetic defect is either fixed or deferred with the sponsor's knowledge"},
+            {"id": "c", "t": "Every Cosmetic defect must be fixed, with no exceptions"},
+            {"id": "d", "t": "Fewer defects were found than in the first cycle, whatever their severity"},
+            {"id": "e", "t": "The test lead says the team is done"}
+          ],
+          "answer": ["a", "b"],
+          "explain": "Good criteria are specific enough to check and leave room for recorded decisions such as an agreed omission or a deferral. See Week 14 Lecture B, Entry and exit criteria.",
+          "feedback": {
+            "c": "Deferring low-severity defects with the sponsor's knowledge is a normal, recorded decision.",
+            "d": "A falling count says nothing about how serious the remaining defects are.",
+            "e": "A statement of opinion is not a measurable condition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w14-q09",
+      "type": "numeric",
+      "points": 1,
+      "week": 14,
+      "lecture": "14b",
+      "ref": "week-14-b#executing-and-recording",
+      "objective": "CO-10",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w14-q09-v1",
+          "prompt": "Cycle 1 of the waitlist feature (illustrative figures): 61 cases planned, 57 run, of which 49 passed and 8 failed. The other 4 are Blocked and none are Not run. How many planned cases have not passed yet?",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "cases",
+          "explain": "Failed (8) and Blocked (4) cases have not passed, and so does anything Not run (0). Equivalently, 61 minus 49 is 12. See Week 14 Lecture B, Executing and recording."
+        },
+        {
+          "id": "w14-q09-v2",
+          "prompt": "Cycle 1 of the check-in feature (illustrative figures): 50 cases planned, 46 run, of which 40 passed and 6 failed. The other 4 are Blocked and none are Not run. How many planned cases have not passed yet?",
+          "answer": 10,
+          "tolerance": 0,
+          "unit": "cases",
+          "explain": "Failed (6) and Blocked (4) cases have not passed, and so does anything Not run (0). Equivalently, 50 minus 40 is 10. See Week 14 Lecture B, Executing and recording."
+        },
+        {
+          "id": "w14-q09-v3",
+          "prompt": "Cycle 2 of the cancellation feature (illustrative figures): 72 cases planned, 66 run, of which 58 passed and 8 failed. Of the rest, 5 are Blocked and 1 is Not run. How many planned cases have not passed yet?",
+          "answer": 14,
+          "tolerance": 0,
+          "unit": "cases",
+          "explain": "Failed (8), Blocked (5) and Not run (1) cases have not passed, giving 14. Equivalently, 72 minus 58 is 14. See Week 14 Lecture B, Executing and recording."
+        }
+      ]
+    },
+    {
+      "id": "w14-q10",
+      "type": "short",
+      "points": 1,
+      "week": 14,
+      "lecture": "14b",
+      "ref": "week-14-b#the-test-summary-report",
+      "objective": "CO-10",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w14-q10-v1",
+          "prompt": "At the end of Cycle 1, 49 of 61 planned cases passed (about 80 percent). The sponsor says, \"So we are 80 percent ready.\" In two or three sentences, explain what a good test summary report should add to this number.",
+          "grading": {
+            "groups": [
+              ["severity", "critical", "major", "which cases", "which ones", "what failed", "which tests failed", "which failed", "serious"],
+              ["open defect", "defects", "still open", "unresolved", "outstanding", "not fixed"],
+              ["recommend", "residual", "remaining risk", "risk", "exit criteria"]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "A pass rate hides which cases failed. The summary should list the open defects by severity, because eight cosmetic failures and one that corrupts bookings are very different, and then give a recommendation (release, release with known issues, or do not release) that names the remaining risk.",
+          "explain": "A pass rate alone can describe a healthy or a disastrous cycle. The summary reports open defects by severity and ends with a recommendation and residual risk. See Week 14 Lecture B, The test summary report."
+        },
+        {
+          "id": "w14-q10-v2",
+          "prompt": "A test lead reports, \"44 of 50 planned cases passed, so we can release.\" In two or three sentences, explain what is missing from this report.",
+          "grading": {
+            "groups": [
+              ["severity", "critical", "major", "which cases", "which ones", "what failed", "which tests failed", "which failed", "serious"],
+              ["open defect", "defects", "still open", "unresolved", "outstanding", "not fixed"],
+              ["recommend", "residual", "remaining risk", "risk", "exit criteria"]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The report gives only a pass rate. It must say which cases failed and list the open defects by severity, since six failures could be cosmetic or could corrupt bookings. It also needs to compare the results with the exit criteria and state a recommendation and the residual risk.",
+          "explain": "A summary answers what was planned, run, passed, failed or blocked, and what defects are open by severity, then recommends and names the remaining risk. See Week 14 Lecture B, The test summary report."
+        },
+        {
+          "id": "w14-q10-v3",
+          "prompt": "Cycle 2 shows 58 of 72 planned cases passed, up from the previous cycle, and a manager calls that proof the system is ready. In two or three sentences, explain why the pass rate is not enough and what the summary report should contain.",
+          "grading": {
+            "groups": [
+              ["severity", "critical", "major", "which cases", "which ones", "what failed", "which tests failed", "which failed", "serious"],
+              ["open defect", "defects", "still open", "unresolved", "outstanding", "not fixed"],
+              ["recommend", "residual", "remaining risk", "risk", "exit criteria"]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "A higher pass rate does not say which cases still fail. The summary should report the open defects by severity, since one critical failure outweighs many cosmetic ones, and finish with a recommendation measured against the exit criteria and the residual risk.",
+          "explain": "Numbers inform judgment but do not replace it: the summary needs open defects by severity plus a recommendation and the remaining risk. See Week 14 Lecture B, The test summary report."
+        }
+      ]
+    }
+  ]
+}

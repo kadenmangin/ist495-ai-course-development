@@ -1,0 +1,48 @@
+WEEK 14, LECTURE B, PART 1 OF 6
+Test Planning: Scope, Risk and Entry and Exit Criteria
+
+[ON-SCREEN FIGURES (upload as sources): 2_Message_Booking_Is_Broken.png at the message; 3_Five_Goals_of_Lecture_14B.png at the goals; 4_Six_Questions_of_a_Test_Plan.png at six questions; 5_Risk_Likelihood_Times_Impact.png at the risk rule; 6_Risk_Ranking_for_PBMS.png at the ranking; 7_Entry_Criteria.png at entry criteria; 8_Exit_Criteria.png at exit criteria.]
+
+## Welcome and Overview
+
+Welcome. Today we are starting Week 14, Lecture B, Part 1 of 6. Today's topic is the test planning and defect tracking workshop. The lecture comes in six parts. In Part 1, we write a test plan, rank what to test by risk, and set entry and exit criteria. In Part 2, we design test cases that trace to requirements, and meet equivalence classes and boundary values. In Part 3, we finish the black-box techniques with state tables, decision tables, and exploratory tests, then begin on defect reports. In Part 4, we separate severity from priority and follow a defect through its lifecycle. In Part 5, we keep that machine honest, set up test cycles and metrics, and make the release decision. In Part 6, we run one full test cycle from risk to a recommendation, and close with the five common mistakes. Let us begin.
+
+## Booking Is Broken
+
+The figure on screen shows the message from the Riverside studio, the reply, and what nobody could answer. It is month six of the Pulse Fitness project. Build zero point nine point four has just gone to the test environment, and a front-desk associate at the Riverside studio sends the team a message. Three words. Booking is broken. The developer reads it and answers with four words of her own. Works on my machine. Two days later the sponsor, Renee Okafor, asks how testing is going, and nobody can tell her. Nobody knows what was tested, what failed, or whether this broken thing is the same broken thing from last week. That is not a technology problem. It is a planning problem and a communication problem, and today we fix both. We will write a test plan that says what to test and how we will know we are done. We will design test cases that trace back to requirements. We will write defect reports that a stranger can reproduce. And we will watch a defect travel from New to Closed as a state machine.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. One, draft a test plan outline for a Pulse Fitness release, with scope, risk-based priorities, environment, roles, and entry and exit criteria. Two, derive test cases from a use-case flow and from a state machine, and record the trace from each case to a requirement. Three, choose test inputs with equivalence classes, boundary values, state-transition coverage and a decision table. Four, write a reproducible defect report, and set severity and priority as two separate judgments. Five, trace a defect through the lifecycle state machine, naming the event and the guard behind every move, and judge a test cycle against its exit criteria. Lecture 14A gave you the vocabulary of testing. This lecture is the workshop where you use it.
+
+## What a Test Plan Is For
+
+The figure on screen shows the six questions a test plan answers, and the parts of the PBMS plan. Start with what testing is for. The textbook by Dennis, Wixom and Tegarden says it plainly. Testing exists to expose differences between what the system does and what it should do. It does not exist to prove that no errors remain, because no finite set of tests can prove that. A test plan is the contract for that effort, and it answers six questions in writing. What is in scope? How deeply will each part be tested? In what environment, and with what data? Who does the work? On what schedule? And what does done mean? Standards bodies publish outlines for this document, and the international standard for test documentation is one of them. The outline matters less than the discipline. If you cannot answer those six questions before testing starts, then testing will answer them for you, in the worst possible order, during the last two weeks of the project.
+
+## The Parts of the PBMS Plan
+
+Here is the plan for the Pulse Booking and Membership System, one box at a time. Scope and out of scope. The case packet already says what the PBMS will not do, such as rebuilding payment processing, so the plan inherits that boundary. We test the integration with the payment gateway, not the gateway itself. Levels and approach. Which of unit, integration, system and acceptance testing apply, which cases are manual, which are automated, and which techniques we use. Environment and data. Roles, meaning who writes cases, who runs them, who triages defects, who fixes them, and who signs off. Schedule, placed inside the construction and testing window of months five to seven. And criteria and deliverables. The case packet even gives testing and quality assurance its own budget line, about twenty-five thousand dollars of the three hundred ten thousand dollar one-time budget. Testing is planned and funded. It is not squeezed into whatever time is left.
+
+## Ranking by Risk
+
+The figure on screen shows risk as likelihood times impact. You cannot test everything equally, so the plan ranks what to test. A simple, useful rule is that risk equals likelihood times impact. Likelihood asks how probable defects are in an area. Complex logic raises it. So does new technology, many integrations, and frequent change. Impact asks what a defect in that area would cost. Money, members, legal exposure, or a missed deadline. Score each from one to five and multiply. Now an honest caution. These scores are judgments, and I am giving you illustrative values for the exercise, not measurements from a real company. In a real project the test lead proposes the scores and the sponsor and the studio managers argue them, and that argument is valuable, because it forces the team to say out loud where it believes the system is most dangerous.
+
+## Walking the Ranking
+
+The figure on screen shows the illustrative risk ranking for PBMS. Walk the ranking. Waitlist and capacity logic scores twenty, four for likelihood and five for impact. It is stateful, it must survive two members asking for the last seat at once, and overfilled classes are one of the core complaints behind this project. Check-in with the offline roster queue scores sixteen. That is the caching design from Lecture 13B, and a stale copy of a roster is a real way to be wrong. Payment gateway renewals score fifteen, because an outside system is involved and money and trust are on the line. Freeze and cancel effects come next at twelve, then the utilization report at nine, and the equipment issue log at six. What do the scores buy you? The top rows get every kind of test, including boundary, state and concurrency cases and an automated regression suite. The bottom rows get a lighter touch. When the schedule slips, you cut from the bottom, and everyone can see why.
+
+## Entry Criteria
+
+The figure on screen shows the four entry criteria for a system test cycle. Next, entry criteria. They protect testers from wasting a whole cycle on a build that cannot be tested. A good set for a system test cycle has four checks. The build was deployed to the test environment by the normal deployment process, not by someone copying files by hand. The smoke test passes. A smoke test is a short set of cases that proves the build starts and the main paths respond, the same idea as switching on a new appliance and checking that nothing smokes. The test data is loaded. And no open defect blocks the planned cases. Each of those can be answered yes or no by a person standing at a screen, and that is the standard for every criterion. If you tried to enforce an entry criterion like the build is stable enough, two reasonable people would disagree, and the cycle would start late and angry. Entry criteria also tell the developers what they owe. A build that cannot be deployed by the normal process goes back before anyone spends an hour testing it.
+
+## Exit Criteria
+
+The figure on screen shows the five illustrative exit criteria for the pilot. Exit criteria protect the sponsor from a release that is not ready. For the pilot at one studio, an illustrative set looks like this. All high-risk cases have been executed. There is no open Critical defect. There is no open Major defect unless the sponsor has signed a workaround. Every deferred defect has been reviewed by the sponsor. And every case tied to the top three risks passes. Notice what is not on the list by itself, a pass percentage. A ninety-five percent pass rate sounds comfortable and can hide a single Critical defect in the one place that matters. So exit criteria talk about open defects by severity and about the status of high-risk cases. And an exit criterion that cannot be checked, like quality is good enough, is not a criterion. The sponsor confirms these thresholds. The analyst proposes them and defends the reasoning.
+
+## Recap
+
+Quick recap. A test plan answers six questions in writing: scope, depth, environment, people, schedule and done. Risk, likelihood times impact, decides where effort goes. Entry criteria protect testers, exit criteria protect the sponsor, and both must be checkable by a person with a yes or a no.
+
+## Bridge to Part 2
+
+That is Part 1. A test plan answers six questions in writing, risk decides where effort goes, and entry and exit criteria turn done into checks. In Part 2, we design the test cases themselves, and make sure each one traces to something.

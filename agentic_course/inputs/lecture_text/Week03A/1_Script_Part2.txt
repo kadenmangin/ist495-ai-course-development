@@ -1,0 +1,50 @@
+WEEK 3, LECTURE A, PART 2 OF 6
+SDLC Context: Planning, Project Initiation, Feasibility and the Business Case
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture A, Part 2 of 6. In Part 1 we saw that planning answers why and how, that projects begin as pressure, and that an analyst turns pressure into a short system request. We ended with a question: how does a committee choose among competing requests? We start there, then watch a request go through screening, and then open the three lenses of feasibility.
+
+## Weighted Scoring
+
+One common selection technique is weighted scoring. You rate each candidate against each criterion, multiply by a weight that says how much the criterion matters, and add up. It is simple, and it forces the committee to say out loud what it values. Its weakness is that the weights are opinions. If the committee sees the scores first, the weights quietly drift toward whatever justifies the project somebody already wanted. So the discipline is to agree on the weights before anyone sees a score. You will feel exactly why in the course site's interactive scorecard, where moving one weight can flip the winner. Notice what the technique does and does not do. It structures a conversation. It does not remove judgment, and it should never be presented as if a decimal place made it objective.
+
+## Worked Example: Weights Can Flip the Winner
+
+Let's make that concrete with illustrative numbers. Three requests sit in front of the Pulse steering group: the new booking system, a loyalty rewards program, and wearable sync. Each is scored from one to five on five criteria, and for risk and capacity a higher score means safer and easier. Suppose the committee agrees the weights first: strategic alignment twenty-five percent, value twenty-five percent, urgency twenty percent, risk fifteen percent and capacity fifteen percent. The booking system scores five, four, five, three and two, for a weighted total of four point zero. The loyalty program scores four, three, one, four and three, for three point zero. Wearable sync lands at two point two. The booking system wins clearly. Now change only the weights. Shrink urgency to five percent, cut alignment and value to fifteen percent each, and push risk to thirty percent and capacity to thirty-five percent. The booking system drops to three point two, and the loyalty program rises to three point three five and wins. Nothing about the projects changed. Only the opinions did. That is why weights must be agreed before scores, and why a must-do like the ClassSpot sunset is decided by its forcing reason, not by a spreadsheet.
+
+## Screening a Request: Wearable Sync
+
+Let's watch a request go through screening. Suppose an instructor writes a one-page request: add wearable-device sync, so members see heart-rate data after a class. The steering group asks four plain questions. Is there a sponsor who will own the value? The instructor is enthusiastic, but not accountable for budget. Is the need supported by evidence, or by an impression? No count of members asking is attached. Does it fit the portfolio, or does it collide with a must-do? PBMS already consumes the whole ceiling and the whole timeline. And does it duplicate something? Wellness tracking is excluded from PBMS, so no. Committees usually have four outcomes available: approve, defer, return for rework, or decline. Here the sensible outcome is return for rework or defer until booking is live. Neither is an insult to the instructor. A clear outcome with reasons teaches people how to write the next request better.
+
+## Part 2 Mid-Recap
+
+To recap. A system request has five elements and stays at the level of capabilities. The approval committee screens, commissions studies and decides. Selection weighs alignment, value, urgency, risk and capacity. A must-do forces a response, not a solution. And weights are opinions, so agree on them before you see the scores.
+
+## Try It: Must-Do vs. Should-Do
+
+Now try this yourself. Pause the video if you want a moment to think. Renee has one budget and two requests in front of her. Decide which is a must-do and which is a should-do, name two criteria that separate them, and say what the must-do still needs before anyone approves money.
+
+## The Answer and Why a Business Case Is Needed
+
+Here is the reasoning. Replacing booking is a must-do. A forced event, the vendor sunset, creates a deadline that does not move, and the Pulse studios cannot operate bookings without a system. The loyalty program is a should-do. Nobody is forced to build it, it is discretionary, and the case lists it as out of scope for now. The two criteria that separate them most clearly are urgency and obligation, and strategic alignment, although value, risk and capacity all matter too. Now the part many people miss. Calling booking a must-do does not tell you what to buy. Pulse could do nothing and accept the cliff, patch the problem with a stopgap, or commit to the full program. A forced response still needs a justified solution, and that justification is a business case. We will build one, but first we need to learn the three lenses it rests on.
+
+## The Three Lenses of Feasibility
+
+Feasibility analysis asks three different questions about a candidate, and the candidate must pass all three. Technical feasibility asks, can we build or acquire it? Economic feasibility asks, should we, given the money? Organizational feasibility asks, will the people affected actually use it? This diagram shows them running in parallel, with a fork at the left and a join at the right. The parallel shape is on purpose. The three lenses fail independently. A system can be easy to build, profitable on paper, and still ignored by the staff it was built for. Or it can be loved by users and impossible to deliver by the deadline. After the join, the decision is not an average. If any one lens has a fatal gap, the option goes back to be rescoped or rejected. A strong score on one lens cannot buy back a fatal gap on another.
+
+## Technical Feasibility: Four Risk Factors
+
+Let's take technical feasibility first. It is not a yes or no question about whether the technology exists. For almost any business system, it exists. The real question is whether this team, with this schedule, can deliver this system. Four risk factors shape the answer. First, familiarity with the application: does the team understand the business area? An analyst new to multi-studio fitness will not see at once why waitlist rules should differ by membership tier. Second, familiarity with the technology: has the team used the platform before? New technology adds learning time and hidden defects. Third, project size: more people, more months and more departments raise coordination work faster than they raise output. Fourth, compatibility: how well must the new system fit the old data, the other systems and the network? A project is riskier when it scores poorly on several of these at once.
+
+## Technical Feasibility Applied to Pulse
+
+Now apply the four factors to PBMS. Application familiarity is moderate. The case gives rich detail, and you can observe the front desk directly. Technology familiarity is the open question, because the choice among building, buying or outsourcing is deliberately postponed until the design phase, and the payment gateway, which PBMS must talk to through an application programming interface, is assumed usable but unproven. That is a real risk. Size is moderate: four studios, five capabilities and about twenty front-desk associates. Compatibility is demanding. Membership, booking and equipment data live in three disconnected tools, and the studios' Wi-Fi was never designed to carry a business-critical system. Add the deadline and you get a fifth consideration, timeline realism. Eight months is tight, but not obviously impossible if the design strategy is settled promptly. Overall: moderate risk, concentrated in two places.
+
+## What a Good Technical Read Sounds Like
+
+What does a good technical read sound like? Not a verdict. A good read names the risk, cites evidence, and proposes a response. Compare two sentences. The weak one says, the technology could be risky. It gives the reader nothing to check and nothing to do. The strong one says, moderate risk, concentrated in the payment gateway integration and the open build-or-buy decision. Reduce it by testing the gateway interface in the first month and settling the acquisition decision by Month Four. You can disagree with the strong sentence, and that is the point. It is specific enough to be wrong, and specific enough to be acted on. This habit will matter in Assignment One, where each of your three lens paragraphs has to be specific to Pulse. A paragraph that could be pasted into any company's report is a paragraph that will lose points.
+
+## Part 2 Wrap-Up and Bridge to Part 3
+
+Let's recap Part 2. Weighted scoring structures a conversation but never makes a decision objective, so agree on the weights first. Screening asks four plain questions and ends in approve, defer, return for rework, or decline. Feasibility has three lenses that fail independently, and a fatal gap on one cannot be bought back by another. Technical feasibility is about whether this team can deliver this system on this schedule, judged by familiarity with the application, familiarity with the technology, project size and compatibility. For Pulse the risk is moderate, concentrated in the payment gateway and the open build-or-buy decision. That is only part of the technical lens. In Part 3, we finish it with four ways to gather real evidence, and then we turn to economic feasibility: what PBMS costs, what it might return, and how to calculate payback from a simple table. After that, we take on the third lens, organizational feasibility, and ask whether people will actually use what we build.

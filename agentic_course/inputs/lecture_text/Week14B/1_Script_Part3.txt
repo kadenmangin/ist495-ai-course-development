@@ -1,0 +1,48 @@
+WEEK 14, LECTURE B, PART 3 OF 6
+Boundaries in Time, State and Decision Tables, and the Anatomy of a Defect Report
+
+[ON-SCREEN FIGURES (upload as sources): 2_Boundary_Values_Time.png at time boundaries; 3_State_Transition_Coverage.png at state coverage; 4_Decision_Table_Booking_Request.png at the decision table; 5_Exploratory_and_Concurrency.png at exploratory tests; 6_Pause_Freeze_Guard_Question.png at the pause exercise; 7_Pause_Freeze_Guard_Answer.png at the answer; 8_Defect_Report_Anatomy_Weak_vs_Strong.png at the defect report.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 14, Lecture B, Part 3 of 6. In Part 2 we designed test cases with an exact expected result taken from the specification, traced each one to a requirement or a flow, and used equivalence classes and boundary values for seats. We saw that negative tests matter as much as positive ones, and that we automate what repeats.
+
+## Boundary Values for Time
+
+The figure on screen shows the boundary values for time. Time has boundaries too. The Booking state machine lets a member cancel before class start, and check in on the class day before class end. So test cancelling one minute before the start, exactly at the start, and one minute after. Test checking in one minute before the end, at the end, and one minute after. The at the cutoff test is the one that finds the bug, because the specification says before, and a programmer's comparison might say before or at. Here is a practical consequence for the plan. To run these cases, the tester needs a way to set the clock in the test environment. Nobody wants to schedule a test for exactly six o'clock tomorrow morning and wait. That is one reason the test plan has an environment section, and why a clock control belongs in the environment requirements, long before the first case runs.
+
+## State-Transition Coverage
+
+The figure on screen shows the Booking state machine as a test design: thirty-five pairs of state and event. The Booking state machine is a ready-made test design. It has seven states, Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow, and eight transitions. So the first layer of tests is at least one test per transition, and for each guarded transition, a test where the guard is true and one where it is false. The second layer is illegal events. There are five events and seven states, so thirty-five pairs of state and event. Only seven of those pairs have any transition at all. In the other twenty-eight, the event must be rejected, the state must not change, and an error must be reported. You do not write twenty-eight hand-made cases. You write one table-driven test with a row for each pair, with state, event and expected outcome, and let the machine run it. It is cheap, and it catches the stale tablet that tries to push a Cancelled booking to CheckedIn.
+
+## Decision Tables
+
+The figure on screen shows the decision table for a booking request. When a result depends on a combination of conditions, a decision table keeps the combinations honest. Take the booking request, with one assumed business rule for this exercise, that a member may not hold two bookings in the same class session. There are three conditions. Is the membership Active? Does the member already hold a booking in this session? Is a seat available? Three conditions make eight combinations, but many of them do not matter. If the membership is not Active, the answer is refuse, whatever the others are. If the member already holds a booking, the answer is refuse as a duplicate, whatever the seat count is. That collapses eight combinations into four rules, and four tests cover the table. Rule three confirms, and rule four waitlists. Writing the table also exposes questions that the prose skipped. Does a waitlisted member count as already holding a booking? Does an Elite member's priority change which rule fires? A decision table is a requirements review tool in disguise.
+
+## Exploratory and Concurrency Testing
+
+The figure on screen shows exploratory and concurrency tests. Scripts cover what you thought of. Exploratory testing covers what you did not, and it works best with a short written charter. For example, explore the Saturday rush, with two associates checking in the same member. Concurrency deserves its own cases. When two members request the last seat in the same second, exactly one must end up Confirmed and the other Waitlisted. A scripted case that sends one request at a time can never find the defect where both succeed, because both requests are never in flight together. Finding it takes a test that sends them together on purpose. That is the pattern to take away. Partitions, boundaries, state tables and decision tables give you disciplined coverage of the specification. Exploratory and concurrency tests give you a chance at the surprises. A good plan has both, and it says which risks each is aimed at. Keep the exploratory sessions short, say sixty minutes, and have the tester write down what was covered, so the sponsor can see that the time bought something.
+
+## Recap
+
+Recap. Equivalence classes give one test per group. Boundary values test both sides of every edge, in seats and in time. State tables cover every legal transition and reject every illegal event. Decision tables test combinations of conditions. Exploratory and concurrency tests hunt what scripts miss.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. In the Membership machine, an Active membership moves to Frozen on freezeRequested only when the member has no bookings ahead. If bookings are ahead, the request is refused and the membership stays Active. Write the tests you would run for this rule, using what you just learned. Name the cases, the inputs, and the expected results. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. You needed at least four cases. First, zero bookings ahead. The membership becomes Frozen and billing pauses. Second, exactly one booking ahead, the boundary just past zero. The request is refused, the bookings are listed, and the membership stays Active. Third, a booking ahead that was already Cancelled. Does it count as ahead? The state machine does not say, so the right move is a question to the sponsor, not a guess. A tester who guesses has just invented a requirement, and a developer will build to it. Fourth, the illegal events. freezeRequested while Pending, Frozen, PastDue or Cancelled is not handled, and each must be rejected with the state unchanged. Now suppose one of those cases fails when you run it. Say the refusal never happens, and the freeze goes through with bookings ahead. You have found a defect. The next question is how to tell someone so that it actually gets fixed.
+
+## Anatomy of a Defect Report
+
+The figure on screen shows the fields of a defect report, and a weak report beside a strong one. A defect is a difference between what the system does and what it should do. A defect report is the message that lets someone else see that difference, fix it, and prove it fixed. Write it for a developer who was not there. So the report has an identifier and a title that names the symptom and the place. It names the environment and the build number, the device and the browser. It names the test case that exposed it, so the failing case can be rerun after the fix. It has numbered steps to reproduce, starting from a known state. It has the expected result, with the source in the specification, and the actual result, stated as observed fact. It says how often it happens, every time or three attempts out of five. It carries evidence, a screenshot or a log excerpt. It has a severity, a priority and, where one exists, a workaround. Everything the developer needs must be on the page.
+
+## A Weak Report and a Strong One
+
+Compare two reports of the same problem. The weak one reads, booking is broken for full classes. No build, no steps, no expected result, no evidence. A developer will spend a morning guessing, and that is exactly the cold open of this lecture. The strong one reads like this. Build zero point nine point four, test environment. A Riverside six o'clock yoga session has capacity twenty and twenty Confirmed bookings. A member with an Active membership requests a booking. Expected, status Waitlisted with a waitlist position shown, as functional requirement F R two says. Actual, status Confirmed, and the roster shows twenty-one of twenty. Reproduced three times out of three. Trace, the capacity boundary case. A developer can reproduce that in two minutes, and a tester can rerun the same case to confirm the fix. We will call it defect fourteen, and we will follow it again later.
+
+## Bridge to Part 4
+
+That is Part 3. Time has boundaries too, state tables cover every legal transition and reject every illegal event, and decision tables test combinations. A defect report is written for a developer who was not there. In Part 4, we look at the habits of good reports, then separate severity from priority and follow a defect through its lifecycle.

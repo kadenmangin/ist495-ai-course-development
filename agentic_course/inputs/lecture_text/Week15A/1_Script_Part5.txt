@@ -1,0 +1,48 @@
+WEEK 15, LECTURE A, PART 5 OF 6
+Post-Implementation, and the PBMS Go-Live: Constraints, Pieces, Sequence and Data Rehearsal
+
+[ON-SCREEN FIGURES (upload as sources): 2_System_Support_and_Handover.png at support; 3_Four_Kinds_of_Maintenance.png at maintenance; 4_Project_Assessment_Against_Case_Targets.png at assessment; 5_Step_1_Hard_Constraints.png at step one; 6_Step_2_Choose_by_Piece.png at step two; 7_Step_3_Sequence_the_Studios.png at step three; 8_Protect_the_Members_Rehearse_and_Reconcile.png at the data rehearsal.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture A, Part 5 of 6. In Part 4 we finished the policy tools, assessed cost and benefit for each group of adopters, and chose between informational and political motivation. We matched training modes to audiences and tried it on three Pulse audiences. Now the system is live and the training has happened. In this part we cover what remains, and then begin the go-live plan for Pulse Fitness.
+
+## System Support
+
+The figure on screen shows system support and the handover. The first is system support. It begins at the formal handover to the operating group, which takes over running the system from the project team that built it. Support means helping users use the system. A help desk or a named contact, online help, a clear way to report problems, and management of any vendor involved. Without a planned handover, problems land on the people who know the least about the system. Imagine a Saturday morning at Harbor. The check in console freezes, and the associate on shift is a new hire. If the project team has dispersed, and nobody has been named to own the system, then the fix is a chain of phone calls. If support was planned, the associate knows who to call, and the person who answers knows who owns the problem.
+
+## System Maintenance
+
+The figure on screen shows the four kinds of maintenance. The second is system maintenance. Maintenance means refining the system so that it keeps meeting business needs. It includes updates, inspections and repairs to keep the system efficient, secure and reliable. A common classification separates four kinds. Corrective maintenance fixes defects, like a waitlist that skips a member. Adaptive maintenance adjusts the system to a new environment or a new rule, like a change in the cancellation window or a new payment gateway version. Perfective maintenance improves features or performance, like a faster class search. Preventive maintenance reduces future problems, like cleaning up code or updating a library before it fails. Maintenance never ends. That is one reason the five year cost of a system is larger than its one time cost, and why a hosting and support line sits beside the project budget.
+
+## Project Assessment
+
+The figure on screen shows project assessment against the case targets. The third is project assessment. Its goal is to learn what worked in the system and in the project, what to keep doing, and what to fix. It looks at two things. The system, which asks whether it meets its objectives. And the project, which asks how well the plan, the estimates and the communication worked. This is where the numbers from the business case come back. The case packet gives Pulse some. Booking complaints run about one hundred fifty a month, and the target is under forty. The no show rate is about twelve percent, and with a working waitlist and reminders the typical target is six to eight percent. If PBMS is live and those numbers have not moved, either the system is not being used the way it was designed, or the design did not solve the problem. Both are worth knowing.
+
+## Recap
+
+Recap, and a link back to the start. Support makes the new system easier than the old one. Maintenance keeps it from decaying into workarounds. Assessment shows the organization that the change was worth it. Together they complete the refreeze.
+
+## The Go-Live Plan, Step One: Hard Constraints
+
+The figure on screen shows step one, the hard constraints. Let's plan a go live for Pulse Fitness. The task has four parts. Recommend a conversion strategy for PBMS, and separate booking from billing. Sequence the four studios. Plan training and motivation for each audience. And say how Pulse will know the change has stuck. Facts come from the case packet, and anything I invent is labeled as an assumption. Step one is the hard constraints. The ClassSpot sunset is at month eight and does not move. Active bookings must not be lost, so conversion must be phased or parallel run, not a single flip. The one time budget includes thirty thousand dollars for data migration and twenty thousand for training and change management. And there are four studios, with Northside opening later. Notice what we did not do. We have not argued about preferences yet. Direct simultaneous conversion of the whole system is already out.
+
+## Step Two: Choose by Piece
+
+The figure on screen shows step two, the choice by piece, and a check in the conversion chart. Step two is to choose by piece. For booking and check in, an error is annoying and fixable at the desk. The strategy is a pilot, then phased by studio, with a direct switch at each studio once acceptance testing passes. The pilot gives real world testing, and ClassSpot keeps running at the studios that have not yet switched, so there is a fallback until each one goes. For billing and membership, an error charges a member the wrong amount, which costs money and trust. The strategy is a parallel run with the old FitBill process at the pilot studio for one full billing cycle, which we assume is monthly, and then a direct switch. A repeated comparison finds errors before anyone is charged twice. For equipment records, an error is an inconvenience, so a direct switch studio by studio is fine, and the paper binder is retired when the new records are verified.
+
+## Checking in the Conversion Chart
+
+You can check this reasoning in the conversion chart widget. With the piece set to booking and the window at eight weeks, the best plan for balanced priorities is direct, pilot and whole system, which is roughly what we just chose. Now switch the piece to billing. The widget counts risk triple, an illustrative multiplier, and the best plan changes to parallel, pilot and whole system. Nothing about the system changed. Only the cost of an error did. Now drag the window down to three weeks. Plans start dropping out as they exceed the window, and at some point no plan passes at all. Read what the widget says. A real analyst would go back to the sponsor, widen the window, release fewer modules first, or agree a stopgap, instead of picking the least bad failure. The multiplier, the week counts and the averages are all illustrative. The shape of the reasoning is the point.
+
+## Step Three: Sequence the Studios
+
+The figure on screen shows step three, the illustrative sequence for the studios. Step three is the sequence. Riverside goes first. As an assumption, it has the most representative mix of classes, so it is the best test. After go live comes a stabilization period of about three weeks with extra support, and then a go or no go review. Counting weeks from Riverside's go live, here is an illustrative plan. Riverside in week one. Review at the end of week three. Uptown in week four. Harbor in week six, two weeks after Uptown. Eastgate in week seven. And the sunset at the end of week eight. Billing runs in parallel with FitBill for the Riverside members across weeks one to four, and switches when the totals match. Look at the right edge. Only one week of slack remains. So a slip in acceptance testing or the pilot spends the buffer, and the steering group should treat the pilot start date as the date to protect.
+
+## Protecting the Members
+
+The figure on screen shows the data rehearsal and the reconciliation that protect members. Now the part that protects members. Before each studio's go live, rehearse the data load on a copy. At cutover, load the future dated bookings, then reconcile seat counts class by class. If the seats confirmed in ClassSpot equal the seats confirmed in PBMS, members have lost nothing. If they do not, ClassSpot is still running and still authoritative, so rolling back costs a day and not a reputation. This is exactly why we convert before the sunset and not on it. A direct switch on the last day would have no fallback at all. It is also why the buffer week matters. The phased plan has a temporary cost, too. For a few weeks, a member who books across studios touches two systems. Pulse needs an interim rule for that, perhaps front desk staff bridging manually, and the analyst should write it down before it surprises anyone.
+
+## Bridge to Part 6
+
+That is Part 5. The data rehearsal and the reconciliation are what protect members. In Part 6, we finish the plan with cost and benefit by audience, the refreeze and the assessment, and then review the five common mistakes.

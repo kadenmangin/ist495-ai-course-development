@@ -1,0 +1,52 @@
+WEEK 12, LECTURE B, PART 1 OF 6
+Why We Draw Screens First: Wireframes and Their Purposes
+
+[ON-SCREEN FIGURES (upload as sources): 2_Dana_Nine_Seconds_at_the_Desk.png at the opening; 3_Five_Goals_of_Lecture_12B.png at the goals; 4_Blueprint_for_a_Screen.png at the blueprint; 5_Wireframe_vs_Doodle.png at the Book a class wireframe; 6_Three_Purposes.png at the three purposes; 7_Where_the_Wireframe_Sits.png at where it sits; 8_Wireframe_Mockup_Prototype.png at three words.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 12, Lecture B, Part 1 of 6. Today's topic is wireframes. The lecture comes in six parts. In Part 1, we see why analysts draw a screen before anyone builds it, what a wireframe is, its three purposes, and how it differs from a mockup and a prototype. In Part 2, we cover fidelity, low, mid and high, and how to choose the lowest one that answers your question. In Part 3, we take apart a wireframe, look at the states a screen must show, draw a screen flow, and try a pause exercise. In Part 4, we cover seven best practices and begin the six-question checklist. In Part 5, we finish the checklist, learn to review a wireframe with people, try a second pause exercise, and begin the worked example. In Part 6, we finish the worked example and close with the mistakes that come up again and again.
+
+## Month Five at Riverside
+
+The figure on screen shows Dana's nine seconds at the Riverside desk. Imagine it is month five of the Pulse Fitness project, and the team is proud. The front-desk check-in screen for the Pulse Booking and Membership System, the PBMS, is finished. It has colours, icons, a logo, and rounded corners. Then a part-time associate, whom we will call Dana, tries it at the Riverside studio, five minutes before the six a.m. cycling class. There is a search box, eleven buttons, and a list too small to read. It takes her nine seconds to check in one member, and there are fourteen people waiting. Nobody can say what went wrong, because nobody drew the screen before building it. Everything about it was decided in code, and changing it now means rewriting code. This is Lecture 12B, and it is about the cheap drawing that would have caught this problem a month earlier. It is called a wireframe, and by the end of the hour you will know how to draw one, how finished it should look, and how to judge it.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. One, explain what a wireframe is, name its three purposes, and say where it sits in the design process you met in Lecture 12A, on the human-computer interaction layer, or HCI. Two, tell low, mid and high fidelity apart by what each shows and what it costs to change, and pick the lowest fidelity that can answer a given question. Three, draw a Pulse Fitness screen with its layout regions, navigation, real content, interactive elements and annotations, in the default, success and full-class states. Four, draw a screen flow as a small state machine whose screens match the Booking states you already know. And five, apply seven best practices and a six-question checklist to critique a wireframe, tracing every screen back to a use case. Lab 6 and the interface part of the later assignment use all of it.
+
+## A Blueprint for a Screen
+
+The figure on screen compares a building blueprint with a wireframe. Start with a house. Before anyone pours concrete, an architect draws a blueprint. It shows where the walls, doors and stairs go, and it says nothing about the paint. If the stairs are in the wrong place, you want to learn that on paper, because on paper the fix costs an eraser. A wireframe is a blueprint for a screen. It shows where the header goes, where the navigation goes, where the list of classes goes, and where the Book button goes. It leaves out the colour scheme, the photographs, the fonts, and the brand polish, on purpose. It is traditionally drawn in black, white and grey so that nobody mistakes it for a finished design. Our whiteboard starts here with the Book a class screen, the screen where a Pulse member picks a class and reserves a seat. Over this lecture that blank phone outline will turn into a complete, reviewed design.
+
+## A Wireframe Versus a Doodle
+
+The figure on screen shows the Book a class wireframe, and what a wireframe says that a doodle does not. What separates a wireframe from a doodle? A doodle of a phone with some rectangles says the author has been thinking. A wireframe says something you can build from or argue with. For Book a class it says that a row of day buttons sits at the top, that a list of class cards sits under it, that each card shows the class name, the start time, the studio and the seats left, and that each card has exactly one main action. It says that the action reads Book when seats remain, and reads Join waitlist when the class is full. Notice that the last sentence is a rule about behavior, not about appearance. A wireframe is where behavior first becomes visible, and that is why a sponsor or a front-desk lead can react to it. Another analyst could take this page and either build it or tell you it is wrong, and both outcomes are useful.
+
+## Purpose One: Structural Clarification
+
+The figure on screen shows the three purposes of a wireframe. A wireframe serves three purposes, and it helps to know which one you are serving. The first is structural clarification. Before a team can argue usefully about how a screen looks, it must agree on what the screen contains and how it is arranged. Drawing forces the questions into the open. Does the member pick a day first, or a studio first? Where does the waitlist action live? Is My bookings a tab on the bottom of every screen, or a page you reach from the profile? A written requirement can stay vague about all three for months, and everyone nods because everyone imagines a different answer. A drawing cannot stay vague. The moment you put a box on the page, you have chosen a position for it, and the person across the table can say, that is not where I would look for it. Disagreement found at this stage is the cheapest kind there is.
+
+## Purposes Two and Three
+
+The second purpose is generating design ideas. A wireframe is cheap, so you can draw three versions in the time it would take to build one. That matters because the cheapest way to find a good design is to make several bad and medium ones and compare them. A team that has drawn only one layout has not designed anything. It has transcribed the first idea it had. The third purpose is iterative, incremental improvement. Draw, show it to a stakeholder, note what confused her, redraw, and show it again. Each round improves one thing, and no round is expensive enough to make anyone defensive. If this sounds like the adaptive methodologies from Week 4, it is the same logic applied to a single screen. Learn early, in small steps, while change is nearly free. Those are the three purposes: clarify structure, generate ideas, improve a little at a time.
+
+## Where the Wireframe Sits
+
+The figure on screen shows where the wireframe sits in the interface design process, and what it inherits from the analysis models. Where does the wireframe sit? In Lecture 12A you saw the interface design process: use scenarios, then navigation structure, then interface standards, then an interface prototype, with user evaluation looping back. The wireframe is how the first three steps become visible, and how the fourth begins. A use scenario says what a front-desk associate wants to do. The navigation structure says which screens exist and how they connect. The standards sheet says which patterns repeat. A wireframe puts one screen on a page using all three at once. Later versions of that same wireframe become the first rough form of the prototype, and the prototype is what you put in front of users to evaluate. So a wireframe is neither the beginning nor the end of interface design. It is the first place where your analysis models and your design principles meet a real screen.
+
+## What a Wireframe Inherits
+
+Wireframes inherit from the analysis models you built earlier. The main flow of the Check In at Front Desk use case lists what the associate does, step by step, and each step needs an element on the screen. Each alternate flow needs a state. The member has no booking today, so the screen offers a walk-in booking. The membership is frozen, so check-in is blocked and the screen says why. And the Booking state machine hands you the vocabulary for every status label: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow. If a wireframe invents a new word for the same status, say Booked on one screen and Reserved on another, it has quietly disagreed with the model. Nobody notices at first. Six months later a support call is about whether a Reserved booking is a Confirmed one.
+
+## Wireframe, Mockup, Prototype
+
+The figure on screen compares a wireframe, a mockup and a prototype. Three words get used loosely, so let us keep them apart. A wireframe shows structure, content and actions, and it does not look finished. A mockup is a finished-looking picture of a screen, with the visual design applied but no behavior. A prototype responds to input, so a person can tap through it. Each has a typical question. For a wireframe it is, what belongs on this screen? For a mockup it is, is the look right? For a prototype it is, can people complete the task? The boundaries blur. A wireframe with hot-spots linking the screens behaves like a simple prototype, and a polished wireframe is nearly a mockup. Do not spend energy on the label. Spend it on the question you are asking, because the right form follows from the question. That brings us to fidelity.
+
+## Recap
+
+So far: a wireframe is a blueprint for one screen, drawn plain on purpose. It serves three purposes: clarifying structure, generating design ideas, and improving a design in cheap steps. It inherits from your use cases, your navigation tree and your Booking states, and it is not the same as a mockup or a prototype. Next, how finished should it look?
+
+## Bridge to Part 2
+
+That is Part 1. A wireframe is a blueprint for one screen. It clarifies structure, generates design ideas and improves a design in cheap steps. In Part 2, we cover how finished it should look, which is fidelity.

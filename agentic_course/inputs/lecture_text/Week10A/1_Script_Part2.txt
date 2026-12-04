@@ -1,0 +1,48 @@
+WEEK 10, LECTURE A, PART 2 OF 6
+Constraints and Contracts: Who Owes What
+
+[ON-SCREEN FIGURES (upload as sources): 2_Three_Constraints.png at three kinds; 3_Cancel_Precondition.png at the precondition; 4_Cancel_Post_and_Invariant.png at postcondition and invariant; 5_Design_by_Contract.png at design by contract; 6_Handling_Violations.png at handling a violation; 7_Pause_AddBooking_Question.png at the pause exercise; 8_Pause_AddBooking_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 2 of 6. In Part 1 we worked down a ladder from system to package to class to attribute and method. We checked that classes are necessary and sufficient, set visibility using the least that works, and fixed signatures by name and by the count, order and types of parameters, remembering that parameters are a place where dependencies hide. Now we write down what each method promises.
+
+## Three Kinds of Constraint
+
+The figure on screen shows the three kinds of constraint. The fourth pass writes down the rules that objects must keep. There are three kinds, and the difference between them is timing. A precondition must be true when a method is called. It restricts what callers may do. A postcondition is what the method guarantees when it returns, provided the precondition held. An invariant is a condition about an object that holds whenever no operation on that object is in progress. Before every call, after every return. It may be briefly false inside a method while the method works, but never when the method finishes. Here is a way to remember them. The precondition is the caller's homework. The postcondition is the supplier's promise. The invariant is the class's own rule about itself.
+
+## A Precondition for cancel
+
+The figure on screen shows how the cancel guard becomes a precondition. Take Booking cancel. When may it be called? The state machine from Week 7 gives the answer. A waitlisted booking can be cancelled by the member at any time. A confirmed booking can be cancelled only before the class starts. As a precondition, that is one sentence. The booking is waitlisted, or it is confirmed and the class has not started. Notice we did not invent a rule. We moved a guard from the state diagram into the specification of the method, where the programmer will see it. Notice also what is not allowed. A checked in booking cannot be cancelled by a member. Under this precondition, calling cancel on one is a broken contract, and the method owes the caller nothing. That sentence matters. A precondition protects the supplier from having to handle every possible mess.
+
+## The Postcondition and the Invariant
+
+The figure on screen shows the postcondition and the invariant. Now the postcondition. After cancel returns, the status is Cancelled. And if the booking had been confirmed, the class has one more free seat. That second clause is a promise about another object, and it is the one that makes the waitlist work, because a freed seat is what lets the next member in line move up. Then the invariant, which belongs to ClassSession. The number of confirmed and checked in bookings never exceeds the capacity. Every operation that touches bookings must leave that true. Cancel preserves it, by reducing the count. Confirm preserves it only if someone checked for space first. You can see how a good invariant tests a design. If you cannot say how an operation keeps it true, the operation is not finished.
+
+## Design by Contract
+
+The figure on screen shows design by contract. Think of every call as a contract between a client, which is the caller, and a supplier, which is the object whose method runs. The idea is called design by contract, and it comes from the work of Bertrand Meyer. It makes blame precise. If a precondition fails, the bug is in the caller, or a person gave bad input. If a postcondition fails, the supplier is wrong. If an invariant fails, the class is wrong. That precision is worth a great deal when something breaks at the front desk on a Saturday morning. One more rule, for inheritance. A subclass that overrides a method must keep the parent's contract. It may accept more than the parent did, a weaker precondition. It may promise more, an equal or stronger postcondition. It may never demand more or promise less.
+
+## When a Constraint Fails
+
+The figure on screen shows three ways to handle a violation. The designer must also decide what the system does when a constraint fails. That is part of the specification, not an afterthought. There are three honest options. First, refuse the call. The method stops, raises an error, and leaves the object exactly as it was. That suits cases where the caller is another part of the program, because it exposes the bug near its source. Second, tell the person and let them fix it. People make mistakes with input all the time, and that is normal, not exceptional. The screen checks at the boundary, explains the problem, and offers another choice. Third, recover by a documented rule, which widens the contract so the situation is no longer a violation. And the option you must never choose is to carry on as though nothing happened, because the next failure will appear far from its cause.
+
+## Choosing the Response
+
+How do you choose? Ask whether the situation is expected. Booking a full class is expected. So requestBooking does not fail. Its postcondition says the booking ends up confirmed or waitlisted, and the full class is simply a branch. A member cancelling ten minutes after the class began is a predictable user error. The screen should say the class has started, and the method refuses, and nothing changes. And a class showing twenty one confirmed seats out of twenty is not a user error at all. It is a defect, so the system should fail loudly and write to a log, because somebody confirmed a booking without checking for space. Same constraint language, three different responses. The response follows from who caused the violation and how often it happens.
+
+## Recap
+
+Recap. A precondition is the caller's duty, a postcondition is the supplier's promise, and an invariant is the class's own rule. A violation points at a different party each time. Handle it by refusing, by telling the person, or by widening the contract, and never by carrying on silently.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. ClassSession has an operation called addBooking, which takes a booking and adds it to the session. In plain language, write one precondition and one postcondition. Then say who is at fault if the precondition is false. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer to that pause. The precondition for addBooking is that the session has space, and that this booking is not already in it. The postcondition is that seats taken has gone up by exactly one, and the session now contains the booking. If the precondition is false, the caller is at fault, because it should have asked for space first. And notice a subtle thing. When two members tap Book for the last seat at the same moment, checking for space and adding the booking have to happen as one indivisible step. Otherwise both checks pass, both bookings are added, and the invariant breaks. A contract exposes concurrency problems that a diagram hides. Now we turn from specifying one class to reusing designs that other people have already worked out.
+
+## Bridge to Part 3
+
+That is Part 2. We specified one class carefully. In Part 3, we turn to reusing designs that other people have already worked out, starting with what a pattern is, and the three that create objects.

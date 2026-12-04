@@ -1,0 +1,48 @@
+WEEK 8, LECTURE B, PART 4 OF 6
+The Weighted Matrix, Screens Before Scores, and What No Matrix Holds
+
+[ON-SCREEN FIGURES (upload as sources): 2_Weighted_Matrix.png at the matrix; 3_Compensatory_Trap.png at the trap; 4_Screens_Before_Scores.png at the screens; 5_Sensitivity_and_Tool.png at sensitivity and the tool; 6_What_No_Matrix_Holds.png at what no matrix holds; 7_Pause_Matrix_Question.png at the pause exercise; 8_Pause_Matrix_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture B, Part 4 of 6. In Part 3 we saw that a hybrid buys the booking and membership platform and builds equipment tracking and reporting, with a seam that Pulse owns and must test first. An RFP gives every supplier the same questions. A fit-gap analysis and a scripted demonstration turn claims into evidence, and a contract should tie payment to acceptance tests and protect the exit. Now we bring the options together in the most common decision tool, and look at where it fails.
+
+## The Weighted Matrix
+
+The figure on screen shows the matrix. Now the tool most analysts reach for, the weighted decision matrix. The textbook calls it an alternative matrix. List criteria down the side and options across the top. Give each criterion a weight for its importance and each cell a score from one to five. Then add up weight times score for each option and divide by the total weight. In my version there are seven criteria. In the cost row a high score means cheap, and in the risk row a high score means safe, so higher is always better. These weights come from an imagined balanced steering group, and every score is an illustrative judgment. Take the hybrid. Seven times four is twenty-eight, six times four is twenty-four, then eighteen, eighteen, twelve, eighteen and twelve. The sum is one hundred thirty, divided by thirty-nine, which gives three point three three. The package sums to one hundred thirty-five, or three point four six. On the matrix alone, the package wins.
+
+## The Compensatory Trap
+
+The figure on screen shows the trap. But there is a trap, and the package that tops the matrix has already fallen into it. A weighted sum is compensatory. A strong score on one criterion can buy back a weak score on another. For soft preferences, that is what you want. For a hard constraint it is wrong, because a hard constraint is pass or fail. Imagine a custom build that scores five on fit and one on time to value. Put enough weight on fit and the matrix averages them into a respectable score, while the calendar quietly passes month eight and ClassSpot shuts down with nothing to replace it. A good score on fit cannot undo a missed date. The package has the mirror problem. It scores well on speed and cost, but it has no equipment tracking, which is in scope, so it cannot be the answer however well it averages.
+
+## Screens Before Scores
+
+So test the hard constraints first, as screens, and score only the survivors. This figure shows three screens and four options. The deadline screen asks whether booking is ready by about month seven. The budget screen asks whether the one-time total stays within three hundred ten thousand dollars. The scope screen asks whether every in-scope capability is delivered. Custom fails the deadline and the budget. Packaged passes the first two and fails scope. Outsourced fails the deadline and the budget. Hybrid passes all three. Any single failure removes an option, however well it would score on fit or control. The ceiling, the deadline and the conversion months come from the case packet, and the estimates against them are mine. Under these figures only the hybrid survives, so the matrix has nothing to rank. That is an honest result. The constraints decided, and the matrix confirms that the survivor is also competitive.
+
+## Sensitivity
+
+The figure on screen shows the sensitivity results. Weights are opinions and scores are estimates, so test how fragile the answer is. That is sensitivity analysis. Give heavy weight to fit, integration and control, a wish list, and custom leads the matrix at about three point nine two. Give heavy weight to speed and cost, and the package leads at about three point nine two. In both cases the screens remove the leader, and the hybrid is left. Scores move too. One point on one criterion shifts an option's total by that criterion's weight divided by thirty-nine, roughly a tenth to nearly two tenths here. The gap between the package and the hybrid under balanced weights is only about thirteen hundredths, which is smaller than that. And the screens have tolerances. The hybrid needs about two point four months of work against three available, so about twenty-five percent schedule slip breaks the deadline, and roughly sixteen percent overrun breaks the ceiling. Always report those margins.
+
+## The Decision Tool
+
+You can try this yourself in the strategy decision tool on the lecture page, and the figure on screen is a still picture of it. On the page you pick the control and fit wish list, and custom leads the matrix at about three point nine two, just as we computed. Switching on the deadline screen, then the budget screen, then the scope screen, drops custom, then outsourced, then the package, and the recommendation changes to the hybrid. The explanation below the chart says why. A strength like fit or control cannot offset a failure that cannot be offset. Dragging the slip slider upward, the hybrid holds, holds, and then fails when the work slips past about a quarter. On the page you can also try the other presets, and turn off one screen at a time, to see which constraint is doing the work. Notice that the tool repeats, every time, that its numbers are illustrative.
+
+## What No Matrix Holds
+
+The figure on screen shows what no matrix holds. Finally, what no matrix holds. Vendor viability. A product that scores well today is worth little if its maker is gone in two years, and ClassSpot is the live example. People. Instructors with personal followings on the current app may resist the change, which is a change-management risk and not a cell in a table. Estimate quality. The matrix inherits every error in its inputs and makes them look precise. And any criterion nobody listed has weight zero by default. What if every option fails a screen? A real analyst does not pick the least bad failure. The analyst goes back to the sponsor with the facts and asks which constraint can change, for example whether a booking-only first release, with equipment tracking in a later phase, is acceptable. That is a decision for Renee Okafor, not for the analyst. The matrix informs the decision. It does not make it.
+
+## Recap
+
+Quick recap. Test hard constraints as screens before scoring. A weighted sum is compensatory, so it must never be allowed to average away a missed deadline or a missing capability. Report how sensitive the answer is to weights, scores and estimates, and say plainly what the matrix cannot see.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A steering group puts most of its weight on speed and cost. The matrix scores the package three point nine two, the hybrid three point three four, outsourced two point five and custom one point eight four. The package has no equipment tracking, and equipment tracking is in scope. What do you recommend, and why? What would have to change for your answer to change?
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. You should recommend the hybrid. The package scores highest under speed and cost first weights, but it fails the scope screen, and no amount of weight on speed can pay for a capability the system does not have. Notice also what the weights did. They changed the ranking, but not the answer, because the screens come first. Now the second half of the question. What would change your recommendation? Two things could. One is that the sponsor agrees to defer equipment tracking to a later phase. That relaxes the scope constraint, so the package passes. But that is Renee Okafor's decision, and the analyst's job is to put the choice in front of her with the consequences. The other is that a different package turns up that does include equipment tracking and passes every screen. Both are legitimate. Quietly letting the weights decide is not.
+
+## Bridge to Part 5
+
+That is Part 4. Test hard constraints as screens, score the survivors, report how fragile the answer is, and say what the matrix cannot see. The strategy decision is made. In Part 5, we change mood, and run a workshop for reviewing the analysis models, pair by pair.

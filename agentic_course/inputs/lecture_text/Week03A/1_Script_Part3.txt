@@ -1,0 +1,55 @@
+WEEK 3, LECTURE A, PART 3 OF 6
+SDLC Context: Planning, Project Initiation, Feasibility and the Business Case
+
+## Welcome Back
+
+Welcome back to Week 3, Lecture A, Part 3 of 6. So far we've seen how a request is screened and met the three lenses of feasibility, starting with the technical lens. In this part we finish the technical lens with four ways to gather evidence, and then spend the rest of our time on economic feasibility, where we put dollar figures on costs and benefits and run the numbers.
+
+## Gathering Evidence for a Technical Read
+
+How do you gather evidence for a technical read before any design exists? With four practical moves. First, inventory skills: list what the team can already do and what has to be hired, contracted or learned, phase by phase. Second, if packaged products are candidates, ask vendors for reference customers of a similar size, preferably multi-site businesses, and ask what went wrong in their rollouts, not only what went right. Third, test the riskiest interface early with a small experiment. If the payment gateway provider offers a test environment, spend a few days pushing sample transactions through it before the schedule depends on the answer. Fourth, look at real data. Pull a sample of the ClassSpot records and check for duplicates, missing fields and inconsistent names, because that quality shapes the thirty thousand dollar migration line. An analyst who has done these four things can write a technical read with evidence behind it. One who has not is guessing.
+
+## Mid-Recap: Feasibility So Far
+
+To recap. Feasibility asks can we, should we and will they. The lenses fail independently, so a fatal gap in one is not rescued by strength in another. Technical risk comes from application, technology, size and compatibility. And a good technical read ends with a specific risk and a specific response, never a vague worry.
+
+## Economic Feasibility: Four Steps and Two Kinds of Cost
+
+Economic feasibility asks whether the benefits justify the costs. The tool is a cost-benefit analysis, and it moves in four steps. List the costs. List the benefits. Put both on a common timeline. Then compute a measure that decision makers recognize. Costs come in two groups. Development costs happen once: analysis and design effort, the build or the license, moving the data, hardware, testing, training and project management. Operational costs recur: hosting, subscriptions, support and upgrades. Beginners often stop at the first group, because it gets the budget conversation. But a system that is cheap to build and expensive to run can fail the economic lens two years after launch, when the monthly bill keeps arriving and nobody budgeted for it. The Pulse case helps here by keeping hosting and subscriptions on a separate operating line, outside the one-time ceiling. Keep that line in your analysis.
+
+## The One-Time Cost Picture
+
+Here is the one-time cost picture from the case packet. Analysis and design effort is fifty-five thousand dollars. The core build or license is one hundred forty thousand, and it is the biggest bar because the build-buy-outsource decision is still open. Data migration is thirty thousand. Front-desk tablets and kiosks for the four studios are eighteen thousand. Testing and quality assurance is twenty-five thousand. Training and change management is twenty thousand. And project management plus contingency is twenty-two thousand. Add them up and you land on exactly three hundred ten thousand dollars, which is the budget ceiling. Two observations. First, the build line is not the whole story. More than half the money, about one hundred seventy thousand dollars, is spent on everything other than the core build or license: moving data, equipment, testing, project management and getting people ready. Second, the total sits right at the ceiling, so there is no slack. Any overrun has to come from somewhere, and that is a risk the charter will need to name.
+
+## Benefits: Tangible vs. Intangible
+
+Now the benefits, which are harder. A tangible benefit is one you can put a dollar figure on. For Pulse, there are three main candidates. Dues from members who stay instead of leaving, because booking stopped failing them. Class seats refilled by a working waitlist, so a cancellation becomes a filled place instead of an empty one. And front-desk hours no longer spent re-entering the same member in two systems or handling complaints. An intangible benefit is real but hard to price: instructor confidence, member goodwill, a better reputation, and the freedom to open Northside on schedule. The discipline is simple. Price what you honestly can, show how you priced it, and list the rest as unquantified. Do not inflate the tangible numbers to make up for the intangibles you cannot count. If a benefit matters, say so in words. A feasibility report that reads like a sales brochure will not survive its first skeptical reader.
+
+## Payback, ROI and NPV
+
+Three measures turn a cost-benefit table into a decision. The payback period is the month when cumulative net benefits first cover the money invested. It is simple and intuitive, but it ignores what happens afterward. Return on investment, or ROI, is total benefits minus total costs, divided by total costs, over a stated horizon. Net present value, or NPV, adds up future net benefits after discounting each one for the time value of money, then subtracts the initial cost. A dollar next year is worth less than a dollar today. At an illustrative discount rate of eight percent, one hundred dollars received in a year is worth about ninety-two dollars and fifty-nine cents today. At the planning stage, a payback view is usually enough, and heavier financial modeling belongs to a finance course. But you should recognize all three terms, because the steering group may use them. Whichever measure you use, state the horizon, and state when the benefit clock starts.
+
+## Running the Numbers (Illustrative Assumptions)
+
+Let's run the numbers, with a big warning. The case packet gives costs, but it gives no benefit estimates, so every benefit figure here is an assumption invented for this exercise. Suppose keeping one hundred fifty members who would otherwise leave is worth about fourteen thousand two hundred fifty dollars a month in dues, at ninety-five dollars each. Refilled seats add roughly four thousand one hundred sixty, and saved desk time about three thousand nine hundred. Gross benefit comes to about twenty-two thousand three hundred ten dollars a month. Subtract three thousand a month for hosting and you net about nineteen thousand three hundred ten. Divide the three hundred ten thousand investment by that, and payback is about sixteen months after go-live. Now the part that matters. About sixty-four percent of that benefit comes from one assumption, members kept. If only sixty percent of the benefits arrive, payback stretches to about thirty months. The honest conclusion is not a payback number. It is a statement of which assumption carries the case.
+
+## Where Cost-Benefit Tables Fail
+
+Cost-benefit tables fail in predictable places, so look there first. Costs hide in existing staff time that nobody invoices, such as managers sitting in workshops. They hide in training hours, because roughly thirty-five instructors and twenty front-desk associates have to learn a new tool, and their time has a price even when it is not on a bill. They hide in parallel running, because a phased conversion means two systems operate side by side for a while. Benefits fail differently. The classic trap is double counting: if you count a retained member as dues and also count that same member's refilled seat, you have counted one benefit twice. Another trap is a benefit nobody could ever measure, which turns a table into a wish list. And a third is the start date. Benefits begin at go-live, not at kickoff. Use ranges, not single numbers, and keep contingency visible instead of burying it.
+
+## Recap of the Economic Lens
+
+To recap. Count development and operational costs. Price tangible benefits honestly and describe intangible ones in words. Payback, return on investment and net present value are three ways to summarize a cost-benefit table. And the most valuable output is the biggest assumption, shown with what happens if it fails.
+
+## Try It: Compute the Payback Period
+
+Now try this yourself. Pause the video if you want to work it on paper. Using the illustrative figures on screen, compute the payback period in months. Then recompute it for the case where only sixty percent of the gross benefit arrives, while hosting stays the same.
+
+## Check the Arithmetic: Base Case vs. Weak Case
+
+Let's check the arithmetic. In the base case, twenty-two thousand three hundred ten minus three thousand gives net benefits of nineteen thousand three hundred ten dollars a month. Three hundred ten thousand divided by that is sixteen point one months. In the weak case, sixty percent of twenty-two thousand three hundred ten is thirteen thousand three hundred eighty-six. Subtract the same three thousand for hosting and you net ten thousand three hundred eighty-six. Three hundred ten thousand divided by that is twenty-nine point eight months. Look at what happened. Benefits fell by forty percent, but payback nearly doubled. Why? Because hosting does not shrink when benefits disappoint. It is a fixed drag, and it takes a bigger share of a smaller number. That is why operational costs matter in the analysis, and why a good business case shows the weak case, not just the hopeful one.
+
+## Part 3 Wrap-Up and Bridge to Part 4
+
+Let's recap Part 3. A technical read needs evidence: inventory skills, ask vendors for reference customers, test the riskiest interface early, and look at real data. Economic feasibility is a cost-benefit analysis in four steps: list costs, list benefits, put both on a timeline, and compute a measure. Development costs happen once and operating costs recur, and the Pulse one-time costs add up to exactly the three hundred ten thousand dollar ceiling, with no slack. Tangible benefits get a price, intangible ones get words. Payback, return on investment and net present value are three ways to summarize the table, and the most useful output is the biggest assumption and what happens when it fails. In our exercise, benefits that fell forty percent nearly doubled the payback period. Two of the three lenses are now in hand. In Part 4, we take on the third, organizational feasibility: will the people affected actually use this system? Then we'll bring all three lenses together into a business case.
+

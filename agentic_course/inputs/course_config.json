@@ -1,0 +1,612 @@
+{
+  "course": {
+    "code": "IST 420",
+    "title": "Systems Analysis and Design",
+    "subtitle": "An Object-Oriented Approach",
+    "case": "Pulse Fitness",
+    "text": "Dennis, Wixom & Tegarden (DWT), Systems Analysis and Design: An Object-Oriented Approach with UML",
+    "words_per_minute": 145,
+    "target_minutes": 60,
+    "midterm_week": 9,
+    "final_label": "Finals week",
+    "quiz_drop_lowest": 2,
+    "discussion_drop_lowest": 1
+  },
+  "objectives": {
+    "CO-1": "Explain SDLC phases and compare predictive and adaptive methodologies; justify a methodology choice for a context.",
+    "CO-2": "Assess feasibility (technical, economic, organizational) and produce a business case and project charter.",
+    "CO-3": "Elicit and document requirements with the five gathering techniques and evaluate their trade-offs.",
+    "CO-4": "Model functionality with UML use-case diagrams and fully dressed use-case descriptions.",
+    "CO-5": "Build an object-oriented structural model (class diagram) with attributes, operations, associations, multiplicity and generalization.",
+    "CO-6": "Build behavioral models (activity, sequence and state machine diagrams) that specify process, interaction and lifecycle.",
+    "CO-7": "Evaluate custom-build, packaged and outsourced alternatives and justify a design strategy.",
+    "CO-8": "Design architecture and class/method specifications: layers, coupling, cohesion, connascence, design patterns, contracts, and physical architecture (client-server, cloud, IoT).",
+    "CO-9": "Design the data management layer (persistence, data access layer, CRUD, ORM) and a usable human-computer interaction layer (wireframes, navigation, input validation).",
+    "CO-10": "Plan construction, testing, documentation, installation, conversion and organizational change.",
+    "CO-11": "Analyze the social and organizational context of technology: adoption and diffusion, technology and society, and the social informatics ideas."
+  },
+  "weeks": [
+    {
+      "n": 1,
+      "title": "Foundations of technological and information systems",
+      "reading": "DWT Ch. 1; Krupczak (2024)",
+      "discussion": "Pick a system you use daily. Name its boundary, two inputs and two outputs, and one thing that sits in its environment instead of inside it.",
+      "lectures": [
+        {
+          "id": "1a",
+          "title": "Welcome, how the course works, and the Pulse Fitness case",
+          "source": "deck",
+          "deck": "1A",
+          "scope": "Course map and how the course works (lectures, quizzes, labs, assignments, exams, participation). Meet the Pulse Fitness case: company, four studios, the three disconnected tools, the 8-month ClassSpot deadline, the PBMS project.",
+          "visual": "Course map graphic; Pulse Fitness company one-pager",
+          "widget": "course-map"
+        },
+        {
+          "id": "1b",
+          "title": "Fundamentals: technology, systems and information systems",
+          "source": "deck",
+          "deck": "1B",
+          "scope": "Technology: form versus function. Systems, boundary, inputs and outputs. Technological systems (matter, energy, information). System characteristics. Systems thinking. Three views of an information system. What technology integration means.",
+          "visual": "Block-diagram builder: click inputs, elements, outputs for a system; boundary toggle (open vs closed)",
+          "widget": "system-builder"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Technology, society and organizational adoption",
+      "reading": "Tornatzky & Fleischer (1990); DWT Ch. 1 (build vs. buy)",
+      "discussion": "Think of a technology that was hyped and then disappointed. Where on the hype cycle is it now, and what would move it to the plateau?",
+      "lectures": [
+        {
+          "id": "2a",
+          "title": "Technology and society, diffusion, TOE and the hype cycle",
+          "source": "deck",
+          "deck": "2A",
+          "scope": "Technology and society, innovation diffusion, the TOE (technology-organization-environment) framework, technology adoption trends, the Gartner Hype Cycle, a modern history of technology in organizations (1950s to 2020s), build vs buy vs hybrid.",
+          "visual": "Interactive hype-cycle curve (5 phases, hover for definition, Pulse Fitness wearable sync placed on it); history timeline; build-vs-buy factor scorer",
+          "widget": "hype-cycle"
+        },
+        {
+          "id": "2b",
+          "title": "Social informatics lead-in: technology and society as a two-way process",
+          "source": "gap",
+          "scope": "Technology and society as a two-way process, why technology is not value-neutral, winners and losers, unintended effects, ethics. Introduced here and revisited in 15B.",
+          "visual": "Stakeholder who-wins-who-loses sorter",
+          "widget": "winners-losers"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Planning the project and meeting the SDLC",
+      "reading": "DWT Ch. 2, Ch. 1",
+      "discussion": "Describe a project at work, school or in your life that was approved without a clear business case. What would a feasibility check have flagged?",
+      "lectures": [
+        {
+          "id": "3a",
+          "title": "SDLC context: planning, project initiation, feasibility and the business case",
+          "source": "gap",
+          "scope": "Where analysts fit, planning phase detail, project initiation, feasibility (technical, economic, organizational), project selection, the business case.",
+          "visual": "Feasibility scorecard with weights; Pulse Fitness business case mini-model",
+          "widget": "feasibility-scorecard"
+        },
+        {
+          "id": "3b",
+          "title": "Introduction to systems analysis and design: the SDLC and analyst roles",
+          "source": "deck",
+          "deck": "3B",
+          "scope": "The SDLC four phases, what each produces, analyst roles (business, systems, infrastructure, change management, project manager), the analyst goal is value, not a wonderful system.",
+          "visual": "Animated SDLC cycle with deliverables per phase; role-skill matrix",
+          "widget": "sdlc-cycle"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Methodologies and requirements determination",
+      "reading": "DWT Ch. 1 (methodologies); DWT Ch. 3",
+      "discussion": "Which gathering technique would you trust least for a system used by customers outside your company, and why?",
+      "lectures": [
+        {
+          "id": "4a",
+          "title": "Systems development methodologies",
+          "source": "deck",
+          "deck": "4A",
+          "scope": "Process-centered vs data-centered vs object-oriented; waterfall, parallel, RAD (phased, prototyping, throwaway), OO analysis and design, Agile manifesto (4 values, 12 principles), XP, Scrum, DevOps, custom methodologies, the Unified Process (phases and workflows).",
+          "visual": "Methodology picker (sliders for clarity, risk, schedule, team size, then a recommendation with reasons); waterfall vs agile timeline animation",
+          "widget": "methodology-picker"
+        },
+        {
+          "id": "4b",
+          "title": "Requirements determination",
+          "source": "deck",
+          "deck": "4B",
+          "scope": "Functional vs non-functional requirements, requirement quality, best practices, five gathering techniques (interviews, JAD, questionnaires, document analysis, observation), technique comparison, storyboarding, prototyping, AI-assisted requirements work.",
+          "visual": "Technique comparison heatmap (depth, breadth, integration, user involvement, cost); requirement-sorter exercise (drag statement to functional or NFR)",
+          "widget": "requirement-sorter"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Requirements follow-through and business modelling with UML",
+      "reading": "DWT Ch. 3, Ch. 4",
+      "discussion": "Pick an everyday service (food delivery, a library, a gym). List two actors and three use cases, and say which one is a system rather than a person.",
+      "lectures": [
+        {
+          "id": "5a",
+          "title": "Requirements follow-through: definition document, traceability and as-is vs to-be",
+          "source": "gap",
+          "scope": "Requirements definition document, traceability, system request and system proposal, as-is vs to-be analysis.",
+          "visual": "Traceability matrix demo",
+          "widget": "traceability-matrix"
+        },
+        {
+          "id": "5b",
+          "title": "Business modelling and UML: object-oriented ideas and use-case diagrams",
+          "source": "deck",
+          "deck": "5B",
+          "scope": "Why we model, UML views and diagram families, OO principles (encapsulation, abstraction, inheritance, polymorphism), OO vs procedural vs functional, use-case diagrams: actors, relationships (association, include, extend, generalization), the 5-step method, best practices.",
+          "visual": "Use-case diagram gallery drawn for Pulse Fitness; include/extend explainer with toggle",
+          "widget": "include-extend"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Structural modelling: classes and class diagrams",
+      "reading": "DWT Ch. 5",
+      "discussion": "Choose a noun from your last use case description. Argue whether it should be a class, an attribute or neither.",
+      "lectures": [
+        {
+          "id": "6a",
+          "title": "Structural modelling: objects, classes and class diagrams",
+          "source": "deck",
+          "deck": "6A",
+          "scope": "Objects, classes, attributes, operations, finding classes (textual analysis, brainstorming, patterns), class diagrams, visibility, relationships, multiplicity.",
+          "visual": "Class diagram builder walkthrough (text of a use case on the left, classes appearing on the right)",
+          "widget": "class-finder"
+        },
+        {
+          "id": "6b",
+          "title": "Class diagram practice: CRC cards, aggregation, generalization and common mistakes",
+          "source": "gap",
+          "scope": "CRC cards, aggregation vs composition, generalization, common mistakes, class diagram vs database diagram, checking a class diagram against use cases.",
+          "visual": "Before/after bad-class-diagram fixer",
+          "widget": "class-fixer"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Behavioral modelling: activities, interactions and state",
+      "reading": "DWT Ch. 4, Ch. 6",
+      "discussion": "Describe an object in your life that has a lifecycle (an order, an application, a library book). List its states and one guarded transition.",
+      "lectures": [
+        {
+          "id": "7a",
+          "title": "Behavioral modelling: activity diagrams and sequence diagrams",
+          "source": "deck",
+          "deck": "7A",
+          "scope": "Activity diagrams (actions, decisions, fork/join, merge, swimlanes), sequence diagrams (lifelines, messages, activations, fragments).",
+          "visual": "Step-through animation: one Pulse Fitness use case shown as an activity diagram then as a sequence diagram",
+          "widget": "activity-sequence-stepper"
+        },
+        {
+          "id": "7b",
+          "title": "State machine diagrams",
+          "source": "deck",
+          "deck": "7B",
+          "scope": "States, transitions, events, guards, effects, entry/do/exit/defer, initial and final states; worked examples (login, order, membership). Defer events are held in a pool until a state can handle them.",
+          "visual": "Clickable state machine for a Pulse Fitness membership object",
+          "widget": "membership-state-machine"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Moving into design: verification, layers, coupling, cohesion and strategy",
+      "reading": "DWT Ch. 7",
+      "discussion": "Think of a program or app that broke when one small thing changed. Which design criterion (coupling, cohesion, connascence) explains why?",
+      "lectures": [
+        {
+          "id": "8a",
+          "title": "Moving to design: verifying models, layers, coupling, cohesion and design strategies",
+          "source": "deck",
+          "deck": "8A",
+          "scope": "Verifying analysis models (fidelity, balancing), factoring, abstraction and refinement, partitions and collaborations, layers (foundation, problem domain, data management, HCI, physical architecture), package diagram, coupling, cohesion, connascence, design strategies (custom, packaged, outsourcing) and how to choose.",
+          "visual": "Layered-architecture diagram; coupling/cohesion slider showing a change rippling through modules; strategy decision table",
+          "widget": "coupling-ripple"
+        },
+        {
+          "id": "8b",
+          "title": "Design strategy in depth and design-model review workshop",
+          "source": "gap",
+          "scope": "Choosing custom vs packaged vs outsourced for Pulse Fitness, with trade-offs; a design-model review workshop.",
+          "visual": "Strategy decision tool",
+          "widget": "strategy-decision"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Midterm review and midterm exam",
+      "reading": "Review Weeks 1 to 8",
+      "discussion": "",
+      "lectures": [
+        {
+          "id": "9a",
+          "title": "Midterm review: Weeks 1 to 8",
+          "source": "gap",
+          "scope": "Midterm review of Weeks 1 to 8 with worked problems.",
+          "visual": "Concept map; which-diagram-would-you-draw quiz",
+          "widget": "which-diagram"
+        },
+        {
+          "id": "9b",
+          "title": "Midterm exam session",
+          "source": "gap",
+          "kind": "exam-info",
+          "scope": "Exam information page: format, allowed materials, link to the exam. No lecture video.",
+          "visual": "none",
+          "widget": ""
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Class and method design",
+      "reading": "DWT Ch. 8",
+      "discussion": "Write one precondition and one postcondition for a method you have written or used. What happens when the precondition is violated?",
+      "lectures": [
+        {
+          "id": "10a",
+          "title": "Class and method design: specifications, patterns, contracts",
+          "source": "deck",
+          "deck": "10A",
+          "scope": "Levels of abstraction, adding specifications (necessary and sufficient classes, visibility, method signatures, constraints: preconditions, postconditions, invariants), reuse and design patterns (creational, structural, behavioral; Singleton, Builder, Factory, Facade, Adapter, Strategy, Observer), libraries, frameworks, components, optimizing the design, contracts and OCL, method specification.",
+          "visual": "Design-pattern cards (problem, structure, Pulse Fitness example); contract/constraint builder",
+          "widget": "pattern-cards"
+        },
+        {
+          "id": "10b",
+          "title": "Applying patterns and writing method specifications (workshop)",
+          "source": "gap",
+          "scope": "Applying patterns and writing method specifications for Pulse Fitness.",
+          "visual": "Code-sketch side by side with UML",
+          "widget": "code-uml-sidebyside"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Data management and data access layers",
+      "reading": "DWT Ch. 9",
+      "discussion": "Pick a data type from your life (photos, grades, messages). Which storage format fits it and which would be a mistake?",
+      "lectures": [
+        {
+          "id": "11a",
+          "title": "Data management layer: persistence, files, relational and NoSQL databases",
+          "source": "deck",
+          "deck": "11A",
+          "scope": "Object persistence, files (sequential vs random), file types (master, lookup, transaction, audit, history), relational DB, object-oriented DB, object-relational DB, NoSQL (key-value, document, graph, time-series, in-memory), cloud DBs, distributed DBs and fog computing, how to choose.",
+          "visual": "Persistence-format comparison table with filter; SQL vs NoSQL explainer",
+          "widget": "persistence-chooser"
+        },
+        {
+          "id": "11b",
+          "title": "Data access layer: separation of concerns, mapping, ORM and CRUD",
+          "source": "deck",
+          "deck": "11B",
+          "scope": "Separation of concerns, DAL responsibilities, mapping problem domain classes to a data model, entity models and DTOs, ORM vs SQL, connection management, CRUD mapped to SQL.",
+          "visual": "Animated request flowing UI to domain to DAL to database; CRUD to SQL translator",
+          "widget": "crud-sql"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Human-computer interaction layer design",
+      "reading": "DWT Ch. 10",
+      "discussion": "Pick a form or screen that frustrated you. Which of the six interface principles did it break most?",
+      "lectures": [
+        {
+          "id": "12a",
+          "title": "Human-computer interaction layer: interface principles, navigation, input and output",
+          "source": "deck",
+          "deck": "12A",
+          "scope": "User interface design, six principles (layout, content awareness, aesthetics, user experience, consistency, minimal effort), design process (use scenarios, navigation structure, interface standards, prototype), navigation, input, output design, input validation types.",
+          "visual": "UI principle audit checklist applied to a Pulse Fitness screen; validation-type examples",
+          "widget": "ui-audit"
+        },
+        {
+          "id": "12b",
+          "title": "Wireframes",
+          "source": "deck",
+          "deck": "12B",
+          "scope": "Wireframe purpose, low/mid/high fidelity, best practices, checklist.",
+          "visual": "Three-fidelity wireframe of the same Pulse Fitness screen",
+          "widget": "fidelity-wireframes"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Physical architecture layer design",
+      "reading": "DWT Ch. 11",
+      "discussion": "Name an app you use that must work offline or on a slow connection. Which tier would you keep logic in, and why?",
+      "lectures": [
+        {
+          "id": "13a",
+          "title": "Physical architecture layer: server-based, client-based and client-server, cloud and IoT",
+          "source": "deck",
+          "deck": "13A",
+          "scope": "Server-based, client-based, client-server (2-tier, 3-tier, n-tier), software functions and hardware components, cloud, IoT, green IT, hardware/software specification and selection, operational, performance, security and cultural requirements, deployment diagrams.",
+          "visual": "Tier diagram with clickable layers; architecture comparison table with sliders; deployment diagram for Pulse Fitness",
+          "widget": "tier-explorer"
+        },
+        {
+          "id": "13b",
+          "title": "Deployment diagram workshop and nonfunctional requirements to architecture decisions",
+          "source": "gap",
+          "scope": "Deployment diagram workshop and mapping nonfunctional requirements to architecture decisions.",
+          "visual": "Requirements-to-architecture mapper",
+          "widget": "nfr-architecture-mapper"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "title": "System construction and testing",
+      "reading": "DWT Ch. 12",
+      "discussion": "Think of a bug you hit as a user. At which level of testing (unit, integration, system, acceptance) should it have been caught?",
+      "lectures": [
+        {
+          "id": "14a",
+          "title": "System construction: programming, documentation and testing",
+          "source": "deck",
+          "deck": "14A",
+          "scope": "Programming role of the analyst, choosing languages, cultural issues, documentation (system vs user; reference, procedure, tutorial), documentation structure, testing (unit black/white box, integration, system, acceptance alpha/beta), security in testing.",
+          "visual": "Test-pyramid graphic; test-type finder; test plan template",
+          "widget": "test-type-finder"
+        },
+        {
+          "id": "14b",
+          "title": "Test planning and defect tracking workshop",
+          "source": "gap",
+          "scope": "Test planning and defect tracking workshop.",
+          "visual": "Defect lifecycle state machine",
+          "widget": "defect-lifecycle"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Installation, change and social informatics",
+      "reading": "DWT Ch. 13; Social informatics readings",
+      "discussion": "",
+      "lectures": [
+        {
+          "id": "15a",
+          "title": "Installation and operation: conversion, change management and post-implementation",
+          "source": "deck",
+          "deck": "15A",
+          "scope": "Unfreeze-move-refreeze, cultural issues in adoption, conversion (direct, parallel; pilot, phased, simultaneous; whole vs modular), conversion strategy trade-offs (risk, cost, time), DevOps and continuous delivery, change management (sponsor, change agent, adopter; revise policies; cost-benefit by stakeholder; motivate adoption; training modes), post-implementation (support, maintenance, assessment).",
+          "visual": "Conversion strategy chart (risk/cost/time); change-curve diagram",
+          "widget": "conversion-chart"
+        },
+        {
+          "id": "15b",
+          "title": "Social informatics and course synthesis",
+          "source": "gap",
+          "scope": "The seven social informatics ideas (context, not value-neutral, paradoxical effects, ethics, configurability, trajectories, co-evolution), then final review of the whole course.",
+          "visual": "Whole-course SDLC map; final review concept map",
+          "widget": "course-sdlc-map"
+        }
+      ]
+    }
+  ],
+  "quiz_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "labs": [
+    {
+      "id": "lab-00",
+      "title": "Environment Setup",
+      "assigned": 1,
+      "due": 1,
+      "weight": "credit/no-credit",
+      "objectives": [],
+      "topic_week": null
+    },
+    {
+      "id": "lab-01",
+      "title": "Use-Case Model Validator",
+      "assigned": 5,
+      "due": 6,
+      "objectives": [
+        "CO-4"
+      ],
+      "topic_week": 5
+    },
+    {
+      "id": "lab-02",
+      "title": "Class Diagram Checker",
+      "assigned": 6,
+      "due": 7,
+      "objectives": [
+        "CO-5"
+      ],
+      "topic_week": 6
+    },
+    {
+      "id": "lab-03",
+      "title": "State Machine Engine",
+      "assigned": 7,
+      "due": 8,
+      "objectives": [
+        "CO-6"
+      ],
+      "topic_week": 7
+    },
+    {
+      "id": "lab-04",
+      "title": "Coupling & Cohesion Analyzer",
+      "assigned": 8,
+      "due": 10,
+      "objectives": [
+        "CO-8"
+      ],
+      "topic_week": 8
+    },
+    {
+      "id": "lab-05",
+      "title": "CRUD/DAL Prototype (SQLite)",
+      "assigned": 11,
+      "due": 12,
+      "objectives": [
+        "CO-9"
+      ],
+      "topic_week": 11
+    },
+    {
+      "id": "lab-06",
+      "title": "UI Wireframe & Form Validator",
+      "assigned": 12,
+      "due": 13,
+      "objectives": [
+        "CO-9"
+      ],
+      "topic_week": 12
+    }
+  ],
+  "assignments": [
+    {
+      "id": "assignment-01",
+      "title": "Feasibility Analysis & Project Charter",
+      "assigned": 3,
+      "due": 4,
+      "objectives": [
+        "CO-2"
+      ],
+      "topic_week": 3
+    },
+    {
+      "id": "assignment-02",
+      "title": "Requirements Determination Plan & Findings",
+      "assigned": 4,
+      "due": 5,
+      "objectives": [
+        "CO-3"
+      ],
+      "topic_week": 4
+    },
+    {
+      "id": "assignment-03",
+      "title": "Use-Case Model",
+      "assigned": 5,
+      "due": 6,
+      "objectives": [
+        "CO-4"
+      ],
+      "topic_week": 5
+    },
+    {
+      "id": "assignment-04",
+      "title": "Class Diagram (Structural Model)",
+      "assigned": 6,
+      "due": 8,
+      "objectives": [
+        "CO-5"
+      ],
+      "topic_week": 6
+    },
+    {
+      "id": "assignment-05",
+      "title": "Architecture & Data Design",
+      "assigned": 11,
+      "due": 14,
+      "objectives": [
+        "CO-8",
+        "CO-9"
+      ],
+      "topic_week": 13
+    },
+    {
+      "id": "assignment-06",
+      "title": "UI Design & Installation/Conversion Plan",
+      "assigned": 13,
+      "due": "finals",
+      "objectives": [
+        "CO-9",
+        "CO-10",
+        "CO-11"
+      ],
+      "topic_week": 15
+    }
+  ],
+  "grading": [
+    {
+      "component": "quizzes",
+      "label": "Weekly quizzes",
+      "weight": 10
+    },
+    {
+      "component": "assignments",
+      "label": "Assignments",
+      "weight": 25
+    },
+    {
+      "component": "labs",
+      "label": "Labs",
+      "weight": 25
+    },
+    {
+      "component": "midterm",
+      "label": "Midterm exam",
+      "weight": 15
+    },
+    {
+      "component": "final",
+      "label": "Final exam",
+      "weight": 20
+    },
+    {
+      "component": "participation",
+      "label": "Participation & discussion",
+      "weight": 5
+    }
+  ],
+  "exams": {
+    "midterm": {
+      "covers_weeks": [
+        1,
+        8
+      ],
+      "minutes": 75,
+      "target_items": 40
+    },
+    "final": {
+      "minutes": 110,
+      "target_items": 60,
+      "late_weeks": [
+        9,
+        15
+      ],
+      "late_weight": 0.65
+    }
+  }
+}

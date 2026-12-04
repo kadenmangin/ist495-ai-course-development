@@ -1,0 +1,277 @@
+# videos.yaml for the IST 420 regeneration flow (generated from course/plan.json)
+# One entry per lecture. 'repo_file' is the registered path (media/<repo_file>); 'dropbox_file' is the original file name
+# where a saved copy was found (order = the number in the file name). Edit dropbox_file to match what is in Dropbox.
+# status: pending means no video file exists yet for that lecture (currently 2A, 2B, 9B and 15B).
+lectures:
+  - id: 1a
+    title: "Welcome, how the course works, and the Pulse Fitness case"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 501, repo_file: "week-01/week-01-a-part-1.mp4", dropbox_file: "Week_1_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 478, repo_file: "week-01/week-01-a-part-2.mp4", dropbox_file: "Week_1_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 362, repo_file: "week-01/week-01-a-part-3.mp4", dropbox_file: "Week_1_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 546, repo_file: "week-01/week-01-a-part-4.mp4", dropbox_file: "Week_1_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 558, repo_file: "week-01/week-01-a-part-5.mp4", dropbox_file: "Week_1_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 571, repo_file: "week-01/week-01-a-part-6.mp4", dropbox_file: "Week_1_Lec_A_pt.6.mp4"}
+  - id: 1b
+    title: "Fundamentals: technology, systems and information systems"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 505, repo_file: "week-01/week-01-b-part-1.mp4"}
+      - {part: 2, title: "Systems: Boundaries", seconds: 553, repo_file: "week-01/week-01-b-part-2.mp4"}
+      - {part: 3, title: "Systems: Flows", seconds: 493, repo_file: "week-01/week-01-b-part-3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 397, repo_file: "week-01/week-01-b-part-4.mp4"}
+      - {part: 5, title: "Technology Integration", seconds: 377, repo_file: "week-01/week-01-b-part-5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 429, repo_file: "week-01/week-01-b-part-6.mp4"}
+  - id: 2a
+    title: "Technology and society, diffusion, TOE and the hype cycle"
+    status: pending
+  - id: 2b
+    title: "Social informatics lead-in: technology and society as a two-way process"
+    status: pending
+  - id: 3a
+    title: "SDLC context: planning, project initiation, feasibility and the business case"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 496, repo_file: "week-03/week-03-a-part-1.mp4", dropbox_file: "Week_3_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 468, repo_file: "week-03/week-03-a-part-2.mp4", dropbox_file: "Week_3_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 464, repo_file: "week-03/week-03-a-part-3.mp4", dropbox_file: "Week_3_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 608, repo_file: "week-03/week-03-a-part-4.mp4", dropbox_file: "Week_3_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 452, repo_file: "week-03/week-03-a-part-5.mp4", dropbox_file: "Week_3_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 405, repo_file: "week-03/week-03-a-part-6.mp4", dropbox_file: "Week_3_Lec_A_pt.6.mp4"}
+  - id: 3b
+    title: "Introduction to systems analysis and design: the SDLC and analyst roles"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 664, repo_file: "week-03/week-03-b-part-1.mp4", dropbox_file: "Week_3_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 492, repo_file: "week-03/week-03-b-part-2.mp4", dropbox_file: "Week_3_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 379, repo_file: "week-03/week-03-b-part-3.mp4", dropbox_file: "Week_3_lec_b_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 568, repo_file: "week-03/week-03-b-part-4.mp4", dropbox_file: "Week_3_Lec_B-pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 521, repo_file: "week-03/week-03-b-part-5.mp4", dropbox_file: "Week_3_Lec_b_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 477, repo_file: "week-03/week-03-b-part-6.mp4", dropbox_file: "Week_3_Lec_B_pt.6.mp4"}
+  - id: 4a
+    title: "Systems development methodologies"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 459, repo_file: "week-04/week-04-a-part-1.mp4", dropbox_file: "Week_4_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 551, repo_file: "week-04/week-04-a-part-2.mp4", dropbox_file: "Week_4_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 556, repo_file: "week-04/week-04-a-part-3.mp4", dropbox_file: "Week_4_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 700, repo_file: "week-04/week-04-a-part-4.mp4", dropbox_file: "Week_4_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 615, repo_file: "week-04/week-04-a-part-5.mp4", dropbox_file: "Week_4_Lec_A_pt.1.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 385, repo_file: "week-04/week-04-a-part-6.mp4", dropbox_file: "Week_4_Lec_A_pt.6.mp4"}
+  - id: 4b
+    title: "Requirements determination"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 470, repo_file: "week-04/week-04-b-part-1.mp4", dropbox_file: "week 4 Lec B pt 1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 490, repo_file: "week-04/week-04-b-part-2.mp4", dropbox_file: "week 4 Lec B pt 2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 583, repo_file: "week-04/week-04-b-part-3.mp4", dropbox_file: "week 4 Lec B pt 3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 482, repo_file: "week-04/week-04-b-part-4.mp4", dropbox_file: "week 4 Lec B pt 4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 458, repo_file: "week-04/week-04-b-part-5.mp4", dropbox_file: "week 4 Lec B pt 5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 677, repo_file: "week-04/week-04-b-part-6.mp4", dropbox_file: "week 4 Lec B pt 16.mp4"}
+  - id: 5a
+    title: "Requirements follow-through: definition document, traceability and as-is vs to-be"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 507, repo_file: "week-05/week-05-a-part-1.mp4", dropbox_file: "Week_5_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 470, repo_file: "week-05/week-05-a-part-2.mp4", dropbox_file: "Week_5_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 535, repo_file: "week-05/week-05-a-part-3.mp4", dropbox_file: "Week_5_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 442, repo_file: "week-05/week-05-a-part-4.mp4", dropbox_file: "Week_5_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 482, repo_file: "week-05/week-05-a-part-5.mp4", dropbox_file: "Week_5_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 594, repo_file: "week-05/week-05-a-part-6.mp4", dropbox_file: "Week_5_Lec_A_pt.6.mp4"}
+  - id: 5b
+    title: "Business modelling and UML: object-oriented ideas and use-case diagrams"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 550, repo_file: "week-05/week-05-b-part-1.mp4", dropbox_file: "Week_5_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 570, repo_file: "week-05/week-05-b-part-2.mp4", dropbox_file: "Week_5_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 569, repo_file: "week-05/week-05-b-part-3.mp4", dropbox_file: "Week_5_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 554, repo_file: "week-05/week-05-b-part-4.mp4", dropbox_file: "Week_5_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 551, repo_file: "week-05/week-05-b-part-5.mp4", dropbox_file: "Week_5_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 477, repo_file: "week-05/week-05-b-part-6.mp4", dropbox_file: "Week_5_Lec_B_pt.6.mp4"}
+  - id: 6a
+    title: "Structural modelling: objects, classes and class diagrams"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 501, repo_file: "week-06/week-06-a-part-1.mp4", dropbox_file: "Week_6_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 608, repo_file: "week-06/week-06-a-part-2.mp4", dropbox_file: "Week_6_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 518, repo_file: "week-06/week-06-a-part-3.mp4", dropbox_file: "Week_6_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 516, repo_file: "week-06/week-06-a-part-4.mp4", dropbox_file: "Week_6_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 479, repo_file: "week-06/week-06-a-part-5.mp4", dropbox_file: "Week_6_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 419, repo_file: "week-06/week-06-a-part-6.mp4", dropbox_file: "Week_6_Lec_A_pt.6.mp4"}
+  - id: 6b
+    title: "Class diagram practice: CRC cards, aggregation, generalization and common mistakes"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 575, repo_file: "week-06/week-06-b-part-1.mp4", dropbox_file: "Week_6_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 515, repo_file: "week-06/week-06-b-part-2.mp4", dropbox_file: "Week_6_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 315, repo_file: "week-06/week-06-b-part-3.mp4", dropbox_file: "Week_6_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 441, repo_file: "week-06/week-06-b-part-4.mp4", dropbox_file: "Week_6_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 494, repo_file: "week-06/week-06-b-part-5.mp4", dropbox_file: "Week_6_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 615, repo_file: "week-06/week-06-b-part-6.mp4", dropbox_file: "Week_6_Lec_B_pt.6.mp4"}
+  - id: 7a
+    title: "Behavioral modelling: activity diagrams and sequence diagrams"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 600, repo_file: "week-07/week-07-a-part-1.mp4", dropbox_file: "Week_7_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 805, repo_file: "week-07/week-07-a-part-2.mp4", dropbox_file: "Week_7_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 589, repo_file: "week-07/week-07-a-part-3.mp4", dropbox_file: "Week_7_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 537, repo_file: "week-07/week-07-a-part-4.mp4", dropbox_file: "Week_7_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 559, repo_file: "week-07/week-07-a-part-5.mp4", dropbox_file: "Week_7_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 442, repo_file: "week-07/week-07-a-part-6.mp4", dropbox_file: "Week_7_Lec_A_pt.6.mp4"}
+  - id: 7b
+    title: "State machine diagrams"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 446, repo_file: "week-07/week-07-b-part-1.mp4", dropbox_file: "Week_7_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 465, repo_file: "week-07/week-07-b-part-2.mp4", dropbox_file: "Week_7_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 556, repo_file: "week-07/week-07-b-part-3.mp4", dropbox_file: "Week_7_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 518, repo_file: "week-07/week-07-b-part-4.mp4", dropbox_file: "Week_7_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 530, repo_file: "week-07/week-07-b-part-5.mp4", dropbox_file: "Week_7_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 982, repo_file: "week-07/week-07-b-part-6.mp4", dropbox_file: "Week_7_Lec_B_pt.6.mp4"}
+  - id: 8a
+    title: "Moving to design: verifying models, layers, coupling, cohesion and design strategies"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 543, repo_file: "week-08/week-08-a-part-1.mp4", dropbox_file: "Week_8_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 490, repo_file: "week-08/week-08-a-part-2.mp4", dropbox_file: "Week_8_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 542, repo_file: "week-08/week-08-a-part-3.mp4", dropbox_file: "Week_8_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 570, repo_file: "week-08/week-08-a-part-4.mp4", dropbox_file: "Week_8_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 562, repo_file: "week-08/week-08-a-part-5.mp4", dropbox_file: "Week_8_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 582, repo_file: "week-08/week-08-a-part-6.mp4", dropbox_file: "Week_8_Lec_A_pt.6.mp4"}
+  - id: 8b
+    title: "Design strategy in depth and design-model review workshop"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 493, repo_file: "week-08/week-08-b-part-1.mp4", dropbox_file: "Week_8_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 519, repo_file: "week-08/week-08-b-part-2.mp4", dropbox_file: "Week_8_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 565, repo_file: "week-08/week-08-b-part-3.mp4", dropbox_file: "Week_8_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 565, repo_file: "week-08/week-08-b-part-4.mp4", dropbox_file: "Week_8_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 551, repo_file: "week-08/week-08-b-part-5.mp4", dropbox_file: "Week_8_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 584, repo_file: "week-08/week-08-b-part-6.mp4", dropbox_file: "Week_8_Lec_B_pt.6.mp4"}
+  - id: 9a
+    title: "Midterm review: Weeks 1 to 8"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 610, repo_file: "week-09/week-09-a-part-1.mp4", dropbox_file: "Week_9_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 443, repo_file: "week-09/week-09-a-part-2.mp4", dropbox_file: "Week_9_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 507, repo_file: "week-09/week-09-a-part-3.mp4", dropbox_file: "Week_9_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 493, repo_file: "week-09/week-09-a-part-4.mp4", dropbox_file: "Week_9_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 600, repo_file: "week-09/week-09-a-part-5.mp4", dropbox_file: "Week_9_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 536, repo_file: "week-09/week-09-a-part-6.mp4", dropbox_file: "Week_9_Lec_A_pt.6.mp4"}
+  - id: 9b
+    title: "Midterm exam session"
+    status: pending
+  - id: 10a
+    title: "Class and method design: specifications, patterns, contracts"
+    status: recorded
+    parts:
+      - {part: 1, title: "Class and Method Design", seconds: 518, repo_file: "week-10/week-10-a-part-1.mp4"}
+      - {part: 2, title: "Constraints and Contracts", seconds: 617, repo_file: "week-10/week-10-a-part-2.mp4"}
+      - {part: 3, title: "Creational Patterns", seconds: 565, repo_file: "week-10/week-10-a-part-3.mp4"}
+      - {part: 4, title: "Patterns, Part 4", seconds: 403, repo_file: "week-10/week-10-a-part-4.mp4"}
+      - {part: 5, title: "Reuse, Optimization, and OCL", seconds: 552, repo_file: "week-10/week-10-a-part-5.mp4"}
+      - {part: 6, title: "Method Specifications", seconds: 652, repo_file: "week-10/week-10-a-part-6.mp4"}
+  - id: 10b
+    title: "Applying patterns and writing method specifications (workshop)"
+    status: recorded
+    parts:
+      - {part: 1, title: "The Workshop Method", seconds: 461, repo_file: "week-10/week-10-b-part-1.mp4"}
+      - {part: 2, title: "Lecture 10B: Patterns", seconds: 549, repo_file: "week-10/week-10-b-part-2.mp4"}
+      - {part: 3, title: "Week 10, Lecture B, Part 3", seconds: 479, repo_file: "week-10/week-10-b-part-3.mp4"}
+      - {part: 4, title: "Method Specification", seconds: 430, repo_file: "week-10/week-10-b-part-4.mp4"}
+      - {part: 5, title: "Contracts, Code & Tests", seconds: 502, repo_file: "week-10/week-10-b-part-5.mp4"}
+      - {part: 6, title: "Writing a Method Spec", seconds: 419, repo_file: "week-10/week-10-b-part-6.mp4"}
+  - id: 11a
+    title: "Data management layer: persistence, files, relational and NoSQL databases"
+    status: recorded
+    parts:
+      - {part: 1, title: "Why Data Must Persist", seconds: 554, repo_file: "week-11/week-11-a-part-1.mp4"}
+      - {part: 2, title: "Files & Relational Tables", seconds: 533, repo_file: "week-11/week-11-a-part-2.mp4"}
+      - {part: 3, title: "DB Transactions & Objects", seconds: 630, repo_file: "week-11/week-11-a-part-3.mp4"}
+      - {part: 4, title: "NoSQL Models", seconds: 580, repo_file: "week-11/week-11-a-part-4.mp4"}
+      - {part: 5, title: "Where Data Lives", seconds: 507, repo_file: "week-11/week-11-a-part-5.mp4"}
+      - {part: 6, title: "Week 11, Lecture A, Part 6", seconds: 527, repo_file: "week-11/week-11-a-part-6.mp4"}
+  - id: 11b
+    title: "Data access layer: separation of concerns, mapping, ORM and CRUD"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 514, repo_file: "week-11/week-11-b-part-1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 527, repo_file: "week-11/week-11-b-part-2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 482, repo_file: "week-11/week-11-b-part-3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 579, repo_file: "week-11/week-11-b-part-4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 613, repo_file: "week-11/week-11-b-part-5.mp4"}
+      - {part: 6, title: "Data Access Layer Walkthrough", seconds: 544, repo_file: "week-11/week-11-b-part-6.mp4"}
+  - id: 12a
+    title: "Human-computer interaction layer: interface principles, navigation, input and output"
+    status: recorded
+    parts:
+      - {part: 1, title: "The Interface Is the System", seconds: 547, repo_file: "week-12/week-12-a-part-1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 510, repo_file: "week-12/week-12-a-part-2.mp4"}
+      - {part: 3, title: "The HCI Layer", seconds: 835, repo_file: "week-12/week-12-a-part-3.mp4"}
+      - {part: 4, title: "Navigation & Input Design", seconds: 490, repo_file: "week-12/week-12-a-part-4.mp4"}
+      - {part: 5, title: "Input & Output Design", seconds: 671, repo_file: "week-12/week-12-a-part-5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 477, repo_file: "week-12/week-12-a-part-6.mp4"}
+  - id: 12b
+    title: "Wireframes"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 426, repo_file: "week-12/week-12-b-part-1.mp4", dropbox_file: "Week_12_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 535, repo_file: "week-12/week-12-b-part-2.mp4", dropbox_file: "Week_12_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 471, repo_file: "week-12/week-12-b-part-3.mp4", dropbox_file: "Week_12_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 464, repo_file: "week-12/week-12-b-part-4.mp4", dropbox_file: "Week_12_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 507, repo_file: "week-12/week-12-b-part-5.mp4", dropbox_file: "Week_12_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 553, repo_file: "week-12/week-12-b-part-6.mp4", dropbox_file: "Week_12_Lec_B_pt.6.mp4"}
+  - id: 13a
+    title: "Physical architecture layer: server-based, client-based and client-server, cloud and IoT"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 520, repo_file: "week-13/week-13-a-part-1.mp4", dropbox_file: "Week_13_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 525, repo_file: "week-13/week-13-a-part-2.mp4", dropbox_file: "Week_13_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 475, repo_file: "week-13/week-13-a-part-3.mp4", dropbox_file: "Week_13_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 623, repo_file: "week-13/week-13-a-part-4.mp4", dropbox_file: "Week_13_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 575, repo_file: "week-13/week-13-a-part-5.mp4", dropbox_file: "Week_13_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 727, repo_file: "week-13/week-13-a-part-6.mp4", dropbox_file: "Week_13_Lec_A_pt.6.mp4"}
+  - id: 13b
+    title: "Deployment diagram workshop and nonfunctional requirements to architecture decisions"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 533, repo_file: "week-13/week-13-b-part-1.mp4", dropbox_file: "Week_13_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 539, repo_file: "week-13/week-13-b-part-2.mp4", dropbox_file: "Week_13_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 539, repo_file: "week-13/week-13-b-part-3.mp4", dropbox_file: "Week_13_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 578, repo_file: "week-13/week-13-b-part-4.mp4", dropbox_file: "Week_13_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 513, repo_file: "week-13/week-13-b-part-5.mp4", dropbox_file: "Week_13_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 482, repo_file: "week-13/week-13-b-part-6.mp4", dropbox_file: "Week_13_Lec_B_pt.6.mp4"}
+  - id: 14a
+    title: "System construction: programming, documentation and testing"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 560, repo_file: "week-14/week-14-a-part-1.mp4", dropbox_file: "Week_14_Lec_A_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 618, repo_file: "week-14/week-14-a-part-2.mp4", dropbox_file: "Week_14_Lec_A_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 675, repo_file: "week-14/week-14-a-part-3.mp4", dropbox_file: "Week_14_Lec_A_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 698, repo_file: "week-14/week-14-a-part-4.mp4", dropbox_file: "Week_14_Lec_A_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 530, repo_file: "week-14/week-14-a-part-5.mp4", dropbox_file: "Week_14_Lec_A_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 579, repo_file: "week-14/week-14-a-part-6.mp4", dropbox_file: "Week_14_Lec_A_pt.6.mp4"}
+  - id: 14b
+    title: "Test planning and defect tracking workshop"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 629, repo_file: "week-14/week-14-b-part-1.mp4", dropbox_file: "Week_14_Lec_B_pt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 494, repo_file: "week-14/week-14-b-part-2.mp4", dropbox_file: "Week_14_Lec_B_pt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 589, repo_file: "week-14/week-14-b-part-3.mp4", dropbox_file: "Week_14_Lec_B_pt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 599, repo_file: "week-14/week-14-b-part-4.mp4", dropbox_file: "Week_14_Lec_B_pt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 607, repo_file: "week-14/week-14-b-part-5.mp4", dropbox_file: "Week_14_Lec_B_pt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 561, repo_file: "week-14/week-14-b-part-6.mp4", dropbox_file: "Week_14_Lec_B_pt.6.mp4"}
+  - id: 15a
+    title: "Installation and operation: conversion, change management and post-implementation"
+    status: recorded
+    parts:
+      - {part: 1, title: "Part 1", seconds: 439, repo_file: "week-15/week-15-a-part-1.mp4", dropbox_file: "Week_15_Lec_Bpt.1.mp4"}
+      - {part: 2, title: "Part 2", seconds: 551, repo_file: "week-15/week-15-a-part-2.mp4", dropbox_file: "Week_15_Lec_Bpt.2.mp4"}
+      - {part: 3, title: "Part 3", seconds: 616, repo_file: "week-15/week-15-a-part-3.mp4", dropbox_file: "Week_15_Lec_Bpt.3.mp4"}
+      - {part: 4, title: "Part 4", seconds: 467, repo_file: "week-15/week-15-a-part-4.mp4", dropbox_file: "Week_15_Lec_Bpt.4.mp4"}
+      - {part: 5, title: "Part 5", seconds: 532, repo_file: "week-15/week-15-a-part-5.mp4", dropbox_file: "Week_15_Lec_Bpt.5.mp4"}
+      - {part: 6, title: "Part 6", seconds: 535, repo_file: "week-15/week-15-a-part-6.mp4", dropbox_file: "Week_15_Lec_Bpt.6.mp4"}
+  - id: 15b
+    title: "Social informatics and course synthesis"
+    status: pending

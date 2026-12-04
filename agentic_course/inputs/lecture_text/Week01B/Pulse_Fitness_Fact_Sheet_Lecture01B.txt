@@ -1,0 +1,36 @@
+Pulse Fitness fact sheet, Lecture 01B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 1BIST 420 Systems Analysis and Design. Fundamentals: technology, systems and information systems. Use this sheet to check names, numbers and rules; the
+lecture script wins on conflicts. Figures marked illustrative are lecture values, not project data.
+Form and function
+Form Material properties and physical characteristics of a technology.
+Function What a technology does or can do when it interacts with its environment. Write it as a verb and a noun, e.g. reserve class
+seat, record check-in, track equipment condition.
+Relationship Many to many; form follows function. Technology is not only computers (Krupczak, 2024).
+Systems, boundary, flows
+System Interacting elements treated as one unit. Without interaction there is only a collection.
+Boundary A decision. Rule of thumb: what the project can change is inside; what it must accept and connect to is outside. PBMS
+inside: booking, membership, check-in, equipment tracking, reporting. Outside: payment gateway.
+Three-way test Crosses the boundary: input or output. Stays inside: element or interaction. Outside and only trading flows: environment.
+Booking system Inputs: member request, class schedule, payment status from the gateway, electrical power. Outputs: confirmation, waitlist
+offer, utilization report (waste heat in the figure). Feedback: spot opened returns to the capacity check.
+Open and closed Every analyzed system is open; closed is an idealization. Thermodynamics: closed = energy but not matter, isolated =
+neither; this course follows Krupczak (closed = no exchange at all).
+Flows Matter and energy are conserved; information can be copied, lost or invented, and it controls.
+Characteristics and views
+Seven characteristics Emergence, hierarchy, dynamics, feedback and homeostasis (balancing and reinforcing), nonlinearity, component
+autonomy, failure.
+Systems thinking Arnold and Wade (2015): elements, interconnections, function or purpose, environment or context, inputs and outputs,
+boundary. About 150 or more complaints a month: component thinking versus systems thinking.
+Three views Boell and Cecez-Kecmanovic (2015): technological, social, socio-technical. Elite waitlist priority is the example.
+Integration Two senses: technologies at layers (presentation, application, data; A P I) and technology with the organization. Pulse today:
+three islands (ClassSpot, FitBill, binder); the associate is the integration layer.
+Worked example and mistakes
+Riverside check-in About 180 check-ins per weekday per studio, about 250 at weekends. Five steps: function, boundary (tight and wider),
+characteristics, three views, integration and one-page sketch.
+Five mistakes Starting with form; treating the boundary as a fact; listing only information flows; calling closed the ideal; equating integration
+with buying one product.
+Pulse context Four studios (Riverside, Uptown, Harbor, Eastgate); about 9,000 members; ClassSpot tier ends in 8 months; one-time ceiling
+$310,000.
+Sources Krupczak (2024); Arnold and Wade (2015); Boell and Cecez-Kecmanovic (2015); Dennis, Wixom and Tegarden, Chapter 1.
+Next Lecture 2A: technology and society, diffusion, T O E and the hype cycle.

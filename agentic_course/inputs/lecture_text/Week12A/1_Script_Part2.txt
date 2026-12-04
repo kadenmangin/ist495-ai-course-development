@@ -1,0 +1,52 @@
+WEEK 12, LECTURE A, PART 2 OF 6
+Five More Principles and the Screen Audit
+
+[ON-SCREEN FIGURES (upload as sources): 2_Content_Awareness.png at content awareness; 3_Aesthetics_Less_Is_More.png at aesthetics; 4_Space_and_Density_Tradeoff.png at the trade-off; 5_Novice_and_Expert.png at user experience; 6_Consistency_Three_Names_One_Booking.png at consistency; 7_Minimal_Effort_Arithmetic.png at minimal user effort; 8_UI_Audit_Draft_Screen.png at the audit widget.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture A, Part 2 of 6. In Part 1 we saw that to users the interface is the system. The human-computer interaction layer sets how people work with it, and every graphical interface has three mechanisms to design: navigation, input and output. We also met the first of the six principles. Layout gives each screen area one job and keeps it in the same place.
+
+## Principle Two: Content Awareness
+
+The figure on screen shows content awareness, a vague title next to a descriptive one. Second principle, content awareness. It means the interface tells users what it contains with the least effort on their part. Wherever users are, they should be able to tell their location and see what is on display. It applies at several levels: the whole screen, the areas inside it, the fields within each area, and the information a form or report holds. Picture a Pulse member who opens a screen titled just Schedule. Is that all four studios or one? This week or next? Is a filter hiding half the classes? That member might book Eastgate when they meant Riverside. The fix costs almost nothing. A descriptive title, a breadcrumb that reads Classes, Riverside, This week, and a visible chip for every active filter. Fields count too. A label that says Date is weaker than one that says Freeze starts, because the second tells you what the date means. Content awareness is the principle of never making users guess.
+
+## Principle Three: Aesthetics
+
+The figure on screen shows the aesthetics rules, including never letting color carry meaning alone. Third principle, aesthetics. It means interfaces that are pleasing to look at. They do not need to be works of art. They need to be functional and inviting. In most cases less is more, and a simple, minimal design beats a crowded one. White space, the empty room around and between elements, is not wasted. It separates groups, rests the eye and shows what belongs together. Color should be chosen with care and used sparingly, and type should be large enough to read without effort. Some textbooks give rules of thumb, such as keeping a screen about half empty, or never using type below a certain size. Treat those numbers as starting points. Type that was acceptable on an old desktop monitor is far too small on a phone, and the way to settle the question is to test with real users. One firm rule though. Never let color carry meaning alone. If a full class is only a red row, a member who cannot tell red from green misses it. Write the word Full.
+
+## White Space Is Not Free
+
+The figure on screen shows the trade-off between white space and density. Aesthetics comes with a real trade-off, and it is worth saying out loud because students often miss it. White space is not free. Every bit of room you add between rows means fewer rows on screen, which means more scrolling or more screens. A Pulse manager looking at a week of classes might prefer a dense table, while a member choosing a Tuesday morning class on a phone is better served by a looser list. The right answer depends on the user, the task and the device. That is why the principle is phrased as a balance between space and appearance, not as a number. Hold on to that habit, because three of the remaining principles also pull against something. Ease of learning pulls against ease of use. Consistency pulls against the freedom to improve one screen. And minimal effort pulls against making sure users do not slip by accident. A designer's job is to know which way to lean for this user and this task.
+
+## Recap
+
+Recap. Layout gives each screen area one job and keeps it in the same place. Content awareness means users always know where they are and what is showing. Aesthetics means less is more, with white space, restrained color, and never color alone for meaning.
+
+## Principle Four: User Experience
+
+The figure on screen shows what novices and experts each need. Fourth principle, user experience. It starts from the fact that users are not all the same. Some have experience with the system and some do not, and an interface should serve both. Novices care most about ease of learning, which is how soon they can make sense of the system. Experts care most about ease of use, which is how fast they can finish a task once it is familiar. Often one design serves both. Sometimes they pull apart. A guided six-step wizard is a gift to a first-time member and an insult to the regular who books the same Tuesday cycling class every week. Good design gives each group what it needs. A newcomer sees zero seats left plus a one-line note that explains the waitlist. A regular sees a Book again shortcut on My bookings. Same screen, two ways in. The front desk is the hardest case, because associates are often new, which argues for learnability, yet they do the same check-in about one hundred eighty times on a weekday, which argues for speed.
+
+## Principle Five: Consistency
+
+The figure on screen shows one booking object with three different names, next to the states of the Booking state machine. Fifth principle, consistency, and if you remember only one principle from today, make it this one. Consistency lets users predict what will happen before they act, and that is what makes a system feel simple. It works at several levels. Consistent navigation controls tell users how actions are performed everywhere. Consistent terminology means one word for one thing across the product. Consistent forms and reports put the same kind of information in the same place with the same shape. Pulse already owns the vocabulary, because we drew the Booking state machine. The states are Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled and NoShow. Now imagine the member app says Held for a confirmed booking, the console says OK and the manager's report says Active. Three groups, three languages, one object. Training has to bridge every gap. The analysis model is your vocabulary list. Use it, and the interface speaks the same language as the team.
+
+## Consistency in Small Things
+
+Consistency also lives in small things, and small things are where users stumble. The Book button sits in the same place, in the same color, on every row. Cancel booking never turns into Release on some other screen. If it did, a member would reasonably wonder whether Release is a different action, perhaps one that also forfeits a fee. Every inconsistency forces a small decision that the system should have made once. Consistency can be at odds with improvement, since a designer who finds a better layout for one screen may break the pattern users already learned. The usual answer is to improve the pattern everywhere or nowhere. That is also why teams write interface standards, which we will meet in the design process. Standards are the written form of consistency. They stop a hundred small disagreements before they start, and they let a new developer build a screen that looks like it belongs.
+
+## Principle Six: Minimal User Effort
+
+The figure on screen shows the click arithmetic at the front desk. Sixth principle, minimal user effort. The interface should need the fewest possible clicks, taps and keystrokes to get a task done. Many designers apply the three-click rule: from the start screen, a user should reach any needed fact or action after at most three clicks. It is a rule of thumb, not a law of physics. What really matters is that every step makes clear progress, and that the system never makes people supply what it already knows. Here is the arithmetic at Pulse. The case packet says a studio sees about one hundred eighty check-ins on a weekday. If the console needs two extra clicks for each, that is three hundred sixty wasted clicks at one studio in one day, plus the pauses where the associate wonders what to do next. Open the console on today's roster, make check-in one tap on a Confirmed row, and those clicks vanish. Defaults do the same job quietly. Preselect the home studio. Start the date on today.
+
+## The Audit Widget
+
+The figure on screen shows the draft Book a Class screen, with its eleven numbered defects. Now put the six principles to work. On the lecture page there is an interactive UI audit widget, and the figure on screen is a still picture of it. It shows a draft Pulse Book a Class screen with eleven numbered defects. Click one, and choose the principle or area you think it breaks, the six principles plus navigation, input and output. Defect six, for example, makes the member open Schedule, open Studios, pick a studio, type a class code, press Search and then press Book. Six steps, one of which is retyping something the app already knows. That is minimal user effort. Some defects can be argued under two principles, and the widget gives partial credit for the defensible second answer. In a real audit, say which principle is primary and why. When you finish, switch to the revised screen and watch the audit sheet scores move. Those scores are a teaching device, a fixed deduction per defect, not a measurement of anything. The learning is in the sorting, because each principle suggests a different kind of fix.
+
+## Recap of the Principles
+
+Recap. User experience serves novices through ease of learning and experts through ease of use. Consistency lets users predict results, so use the model's vocabulary. Minimal effort means few clicks, with three as a rule of thumb. Audit a screen by sorting each defect under the principle it breaks.
+
+## Bridge to Part 3
+
+That is Part 2. We now have all six principles, and a way to audit a screen by naming the principle each defect breaks. In Part 3, you try that on four Pulse defects in a pause exercise, and then we turn to the four-step interface design process.

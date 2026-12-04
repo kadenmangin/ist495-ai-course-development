@@ -1,0 +1,73 @@
+{
+  "jobs_applied": 44,
+  "assembly_agent_files": [
+    "tests/test_written_grader.py",
+    "tests/test_written_servers.py",
+    "server/RUBRICS_REVIEW.md",
+    "server/rubric_criteria.py",
+    "server/rubrics.json",
+    "tests/js/written_page_check.js"
+  ],
+  "videos": {
+    "lectures_with_videos_linked": [
+      "1a",
+      "1b",
+      "2a",
+      "2b",
+      "3a",
+      "3b",
+      "4a",
+      "4b",
+      "5a",
+      "5b",
+      "6a",
+      "6b",
+      "7a",
+      "7b",
+      "8a",
+      "8b",
+      "9a",
+      "10a",
+      "10b",
+      "11a",
+      "11b",
+      "12a",
+      "12b",
+      "13a",
+      "13b",
+      "14a",
+      "14b",
+      "15a",
+      "15b"
+    ],
+    "lectures_without_a_video_folder": [
+      "9b"
+    ],
+    "matching_the_real_course_plan": 20,
+    "parts_linked": 150
+  },
+  "patches": [
+    "scripts/site/render.py: patched",
+    "scripts/site/render.py: patched",
+    "scripts/site/build_quizzes.py: patched",
+    "scripts/site/hub.py: patched",
+    "scripts/site/hub.py: patched",
+    "scripts/site/hub.py: patched"
+  ],
+  "steps": [
+    {
+      "step": "build_pages",
+      "passed": true,
+      "tail": "wrote server/knowledge.md (2664 words), server/kb_links.json (77 links), docs/assets/faq.json (24 entries)"
+    },
+    {
+      "step": "build_quizzes",
+      "passed": true,
+      "tail": "15 page(s) written, 0 bank(s) skipped."
+    }
+  ],
+  "built_at": "2026-12-03 10:54:10",
+  "bank_anchor_errors": [],
+  "title_has_tag": true,
+  "site_folder": "<repo>/agentic_course/workspaces/_assembled/docs"
+}

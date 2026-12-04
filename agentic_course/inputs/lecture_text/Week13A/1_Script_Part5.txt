@@ -1,0 +1,56 @@
+WEEK 13, LECTURE A, PART 5 OF 6
+Requirements Pause Exercise, Deployment Diagrams and the Start of the Worked Example
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Requirements_Question.png at the pause exercise; 3_Pause_Requirements_Answer.png at the answer; 4_Deployment_Diagram_Notation.png at purpose and nodes; 5_Relationships_and_Levels.png at relationships and levels; 6_Seven_Steps_to_Draw.png at the seven steps; 7_Case_Facts_and_Load_Check.png at case facts and load; 8_Requirement_Signals.png at what each requirement signals.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture A, Part 5 of 6. In Part 4 we covered the Internet of Things, green IT, specifications, and selection with seven factors. We then met the four groups of nonfunctional requirements: operational, performance, security, and cultural and political. State each as a type, a definition and a measurable example, and trace each to an architecture consequence. A requirement you cannot test is still a wish.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Four statements about PBMS are on screen. Name the group each belongs to: operational, performance, security, or cultural and political. Then take a fifth statement, the system must be reliable, and rewrite it so a tester could check it. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how the pause comes apart. Statement one, working on member phones and in a browser, is operational, a technical environment requirement, because it says what devices the business imposes. Statement two is performance, specifically speed. Statement three is security, access control, because it limits who may change what. Statement four is the sneaky one. It is cultural and political, because it comes from staff turnover and limited training time, a fact about people, not machines. Now the rewrite. The system must be reliable gives a tester nothing. Try this. Booking and check-in are available at least ninety-nine point nine percent of each month, and check-in continues at a studio whose internet link is down. Now there is a number, a period and a behavior to test. Hold on to that standard. In the next lecture you will use it constantly.
+
+## Deployment Diagrams
+
+The figure on screen shows what a deployment diagram is for, and its first symbols: nodes, devices, execution environments and artifacts. Now we need a way to record all these decisions. The deployment diagram, from the Unified Modeling Language, UML, is the one diagram where hardware appears. It shows which hardware nodes exist, which software artifacts are installed on them, and how the nodes communicate. Teams use it for four things. To check that every piece of software has somewhere to run, with enough memory and processing power. To see which networks and devices are needed. To find dependencies, such as what stops if the database is down. And to talk to the people who will buy and operate the hardware, who do not read class diagrams. Draw it early and draw it rough. It is much cheaper to hear the question, why is the database not on the tablet, in Week 13 than in month seven.
+
+## The Notation: Nodes and Artifacts
+
+Here is the notation, starting with the boxes. A node is any computing resource that can host software. It is drawn as a three-dimensional box. A device is a node that is physical hardware, such as a phone, a tablet, a laptop or a server, and a stereotype in angle brackets shows the difference. An execution environment is a node that is itself software, hosting other software, such as an operating system or a web browser. An artifact is a physical piece of information. An executable, a library, a script, a configuration file or a database file. Artifacts are drawn as rectangles marked with the artifact stereotype, and they go inside the node they run on. Remember the difference. A node is where things run. An artifact is the thing that runs there. The Pulse tablet is a node, and the check-in console program installed on it is an artifact.
+
+## Relationships
+
+The figure on screen shows components, interfaces, communication paths and dependencies, and the two levels of drawing. Next, how things relate. A component is a modular, replaceable part of the system. Artifacts realize components, so the component is the design idea and the artifact is the file that implements it. An interface is a contract. A small circle, a lollipop, shows an interface a component provides, and a half circle, a socket, shows one it needs. Then the two lines people confuse. A communication path is a solid line between nodes. It carries traffic, and you label it with the protocol, such as HTTPS or SQL over TLS. Where there are many, add a multiplicity at the end, one application server and many phones. A dependency is a dashed arrow. It says one element depends on another, like an artifact depending on the node it is deployed to. Some slides describe dashed lines as communication. They are not. Solid means traffic, dashed means depends on.
+
+## Type Level and Instance Level
+
+A deployment diagram can be drawn at two levels. At the type level, a node is named for its kind, front-desk tablet, and you add a note saying how many there usually are. At the instance level, each machine is named, like harbor desk one, a front-desk tablet, with the name underlined. Architecture work almost always stays at the type level, because the question is what kinds of machine exist and how they connect, not which tablet is on which desk. Instance diagrams earn their place later, when a team plans an actual installation or a network engineer needs to know what lives in each studio's closet. A practical rule. If the diagram would have to change when you add the fifth studio, you drew it at the instance level too early.
+
+## Seven Steps
+
+The figure on screen shows the seven steps for drawing a deployment diagram. There is a simple routine for drawing one. Step one, identify the nodes and the artifacts. List every device, every server and every piece of software. Step two, understand the relationships, who talks to whom, and why. Step three, gather the requirements, the hardware needs, the network conditions and any special rules. Step four, draw the nodes and place the artifacts inside them. Step five, connect the nodes with communication paths and label each with its protocol. Step six, add detail, such as specifications and counts. And step seven, document the assumptions and decisions the picture cannot show, like why this tier exists. The seventh step is the one people skip, and it is the one that makes the diagram useful in a year. A picture without its reasons can only be admired. A picture with them can be changed with confidence.
+
+## Recap
+
+Recap. A deployment diagram shows nodes, the artifacts on them and the paths between them. A solid line carries traffic and gets a protocol label. A dashed arrow means depends on. Draw it at the type level for architecture work, follow the seven steps, and write down the reasoning behind each choice.
+
+## The Worked Example
+
+The figure on screen shows the case facts for the worked example, and the load check. Time to use everything on one case. The task. Choose a physical architecture for PBMS, place the software, and draw the first deployment diagram. We use only facts from the case packet. Four studios now and a fifth, Northside, in about ten months. Roughly nine thousand active members. About one hundred sixty classes a week across the studios, average capacity twenty. Front-desk check-ins around one hundred eighty per studio on a weekday and two hundred fifty on a weekend. Wi-Fi that was not built for a business-critical system. Booking live before ClassSpot's small-business tier ends in eight months. And a one-time budget of three hundred ten thousand dollars, with hosting counted separately. Anything I add beyond those facts I will call an assumption, and you should do the same in your own work.
+
+## Step One: Requirement Signals
+
+The figure on screen shows what each requirement signals for the architecture. Step one, read each requirement for what it signals. Members book on their own phones. That is a technical environment requirement, and it signals clients Pulse does not control, so keep rules off the client. Add a fifth studio without a redesign. Portability. That signals central, studio-aware services, not per-site servers. Rules change every term. Maintainability. That signals one place to change a rule, an application tier. Check-in must work when the Wi-Fi drops. Availability. That signals a small local cache on the front-desk tablet. Seat counts must never be given twice. Integrity. Booking decisions are made centrally, in one database transaction. Roles and payment data. Security. The database sits behind the application tier and card handling stays with the gateway. Instructors skeptical and front desk turnover. Cultural. Familiar, fast clients and a browser for managers. And the deadline and budget favor rented capacity over server rooms.
+
+## A Load Check
+
+Before choosing, test the instinct that this is a big system. At most one hundred sixty classes of twenty seats is thirty-two hundred seats a week. Now an illustrative assumption. Suppose booking for the week opens on Sunday evening, and six hundred members tap Book in the first two minutes. That is six hundred over one hundred twenty seconds, about five requests a second. One modest application server handles that comfortably. Check-ins are similar. A thousand on a busy weekend day across four studios is nothing to a database. So raw load is not what drives this design. What drives it is availability when the Wi-Fi drops, control over a rule that must hold at the last seat, speed of change, and a team that has no one to run servers. Do the arithmetic before you argue about hardware, because sometimes the numbers say it is not the problem.
+
+## Bridge to Part 6
+
+That is Part 5. We have the facts and the requirement signals for the worked example, and the numbers say load is not the hard part. In Part 6, we choose the architecture by elimination, draw the deployment diagram, test it with failures, and close with the common mistakes.

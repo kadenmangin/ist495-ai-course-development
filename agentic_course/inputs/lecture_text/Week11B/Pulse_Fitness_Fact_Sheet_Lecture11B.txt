@@ -1,0 +1,78 @@
+Pulse Fitness fact sheet, Lecture 11B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 11BIST 420 Systems Analysis and Design. The data access layer: separation of concerns, mapping, ORM and CRUD. Use this sheet to check names,
+numbers and rules; the lecture script wins on conflicts. The worked-example identifiers (member 2, session 41, 19 seats taken), the rush-hour load
+shape and the nine-thousand-member figure are illustrative.
+Separation of concerns and the data access layer
+Separation of concerns Each piece of a program has one main reason to change. Business concern: Basic members book only off-peak classes, Premium any class (changes
+with pricing). Storage concern: bookings live in a table called bookings (changes with database or a new studio). Keep them apart.
+Layers Screen, problem domain layer (Member, Booking, ClassSession), data management layer; the part everyone touches is the data access layer (DAL).
+Going in: request object, business object, SQL command. Coming back: rows, business object, summary for the screen.
+Five jobs of the DAL 1 Connect and manage connections. 2 Build and run commands (SQL). 3 Map rows to objects and back. 4 Handle errors and exceptions. 5 Support
+transactions. Not on the list: deciding whether a member may book; the DAL moves data faithfully and does not judge it.
+Policy and integrity rules Policy rule (domain): a full class means Waitlisted; Elite members go first on the waitlist. Integrity rule (schema and DAL): a booking points at an
+existing member; email is unique; status is one of seven states. Test: would it still be true if pricing changed tomorrow? Yes means integrity. Lab 5 has
+no separate domain, so its DAL plays both roles.
+Interface the domain owns BookingStore (find, add, list for a member) is owned by the domain; BookingDal implements it; FakeBookingStore keeps a list so rules test in
+milliseconds with no database. Calls flow to the database; the source dependency points at the domain.
+Entities, DTOs, SQL versus ORM, the mismatch
+DAM classes Every concrete domain class gets a persistence (data access and manipulation) class: BookingDal, MemberDal, SessionDal. Sign of a leak: a domain
+class containing select or connection.
+Entity, DTO, row Entity: identity that persists (booking 4172 stays 4172), has behavior, lives in the domain. DTO: plain data bundle for a boundary, no behavior
+(BookingSummaryDto; BookingRequest inward). Table row: shaped by schema and normalization. DTO reasons: consumer view, hide fields, stable
+contract, fewer fatter requests. Never write raw request data straight into a table.
+Three ways to write the DAL Plain SQL through a driver (control, repetition, SQL visible); query builder or light mapper; full ORM (Hibernate, SQLAlchemy, Django ORM, Entity
+Framework): mapping declared once, change tracking, one object per row in a session, lazy loading, migrations. ORM cost: hidden SQL and its own
+rules; switching database is often configuration within limits; reports and bulk updates are awkward, so drop to raw SQL.
+Impedance mismatch Six sides: identity, inheritance, associations, granularity, behavior and encapsulation, types. An ORM reduces the work; it does not cancel the bill.
+N plus one One query for 20 bookings, then 20 lazy member lookups: 21 round trips. A studio schedule of about 40 classes a week with instructor names loaded
+lazily: 41 queries. Fix: eager loading (join) or a hand-written query returning a DTO. Plan for Pulse: ORM for routine entity work, hand-written SQL for
+utilization reports, and read the generated SQL. Lab 5 uses plain SQL on purpose.
+Mapping classes to tables
+Rules Concrete class becomes a table (Member to members). Attribute becomes a typed column (email: text, not null, unique). Identity becomes a primary
+key, usually a generated integer id; email is a poor natural key. Operations become nothing. Assignment 5 Part C asks for this derivation.
+Foreign keys Foreign key on the many side: booking holds member_id, NOT NULL because exactly one member. A 0..1 end allows nulls. Wrong: a booking_ids list
+on members (breaks 1NF, nothing enforced). Junction table: bookings (two foreign keys plus status, created time) for many to many; test every
+association for a star at both ends.
+Rebooking trap Unique (member_id, session_id) breaks cancel-then-rebook because the cancelled row remains. Want: at most one active booking per member per
+session; partial unique index where status is not Cancelled, or a domain check before insert.
+Status column Seven states: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Check constraint (short) or lookup table with foreign key
+(grows). Lab 5 schema has no check constraint; the DAL raises a value error for a status outside the allowed set. Levels: class (member id string), full
+design (generated integer id), Lab 5 (same id, session as plain text, no join date).
+Generalization Single-table: one table, role column, nullable subclass columns (certifications null for trainers, hourly rate null for instructors); simple, but weak
+constraints. Class-table: superclass table plus subclass tables keyed by foreign key; join needed, two-table insert in a transaction. Concrete-table: one
+table per concrete class, repeated columns, union to list all. Pulse choice: single-table, DAL checks an instructor id is an instructor (or class-table).
+Names follow Fowler.
+Deletes Composition: part cannot outlive whole, so cascade (hypothetical NotificationPreference). Aggregation: restrict or detach (Studio to Equipment).
+Maintenance records append-only; retired machine gets a status. Lab 5: delete member refuses when bookings exist.
+Connections, transactions, errors, CRUD, injection
+Connections Costly: round trip, authentication, server memory, limited count. Open late, close early; use a pool (borrow, use, return); fear leaks on error paths and
+holding a connection during slow waits. Guarantee release: with block, try and finally, using. Case packet: about 180 check-ins on a weekday and 250
+on a weekend per studio (the rush shape is an illustrative assumption).
+Transactions Cancel plus promote: commit or rollback together (atomicity, ACID, Lecture 11A). sqlite3: with conn: commits on success, rolls back on error, does not
+close the connection. A single DAL method may commit itself (Lab 5 write functions commit before returning); a use case across several DAL calls
+belongs to the service. Isolation: check and insert in one transaction; behavior depends on the product, so read the documentation.
+Pause answers Training sessions table: PK id, member_id and trainer_id foreign keys both NOT NULL, scheduled time, status; no junction table (session is the link);
+trainer_id points at staff (DAL checks role) or personal_trainers (class-table). Cancel, promote, audit with crash after step 2: separate commits leave
+cancel and promote on disk, audit missing; one transaction rolls back all three; the service owns the boundary.
+Errors Roll back on failure; let the constraint decide (insert and catch, do not check then insert); do not leak internals (log for staff); retry only safe reads.
+SQLite: foreign keys off by default, switch on per connection (PRAGMA foreign_keys = ON).
+CRUD Create is INSERT (return the new key, sqlite3 last row id). Read is SELECT (one by id: none; none found in a list: empty list; add ORDER BY). Update
+is UPDATE and delete is DELETE: always WHERE, check row count (zero means target missing). Cancel is an UPDATE of status. CRUD lives in the
+DAL; use cases (book a class) live in the service, in one transaction; screens go through the service.
+Injection Never paste values into SQL strings: input like ' OR '1'='1 makes the WHERE true and returns every member (about nine thousand). Use placeholders:
+values arrive after the statement is parsed. Placeholders are for values, not names (allow-list a sort column). O'Neil crashes unsafe SQL. An f-string
+query costs Lab 5 points. ORM raw-SQL escape is as vulnerable.
+Worked example and the case packet
+Priya books Cycling Member 2, Premium, Tuesday 6 pm, Uptown, capacity 20, 19 taken (illustrative). 1 Screen builds BookingRequest. 2 Service validates. 3 DAL selects
+member and session. 4 DAL counts Confirmed or CheckedIn bookings: 19. 5 Domain checks tier and 19 < 20: Requested to Confirmed (count 20
+would give Waitlisted). 6 DAL inserts with four bound values, returns the id. 7 Service commits. 8 BookingSummaryDto to the screen. Crash after 6:
+rollback. Two simultaneous taps: steps 4 to 7 in one isolated transaction.
+Tables behind it members (id, email unique), studios (id), class_sessions (id, studio_id, instructor_id, capacity; booking count derived by COUNT), bookings (junction:
+member_id, session_id, status check, created time). Delete restricted, not cascaded; bookings are history.
+Case packet check Northside without a redesign: studio is a foreign key, a new row. No lost bookings: restrict and a status column. Silent overfill: count and insert in one
+transaction. Staff: single-table with role, cost of the DAL check written down beside class-table.
+Mistakes SQL in a domain class or screen handler; SQL built by joining strings (the one to remember); foreign key on the wrong side or a list of ids in a column;
+connections held across slow work or on an error path; entities straight to the screen and an ORM treated as magic.
+Next Lecture 12A: the human-computer interaction layer (interface principles, navigation, input and output). Lab 5 (CRUD and DAL prototype, SQLite) and
+Assignment 5 (start with Part C schema and normalization) are assigned this week.

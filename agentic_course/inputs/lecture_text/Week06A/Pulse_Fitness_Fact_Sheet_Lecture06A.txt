@@ -1,0 +1,62 @@
+Pulse Fitness fact sheet, Lecture 06A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Fact Sheet for Lecture 6A (Structural Modelling and
+Class Diagrams)
+Week 6, Lecture A (all six parts). Use these names, numbers and terms exactly. Facts come from the lecture transcript and overview; check against the
+Pulse case packet. Same case as Lectures 3A to 5B. Items marked (illustrative) are teaching examples, not case-packet facts.
+The case
+Company and system Pulse Fitness: four studios. PBMS = Pulse Booking and Membership System. Tiers: Basic, Premium, Elite (names only; prices and perks are not
+in the packet). About 35 pieces of equipment per studio. Studio Riverside is the brainstorming example.
+Objects, classes, attributes and operations
+Object and class An object is one specific thing with identity, state and behavior; a class is the template for objects of the same kind. Analysis classes capture
+business concepts; design classes add technology detail later. Five developer questions and the hidden inventory (members, memberships,
+sessions, bookings, studios, instructors) lead to the starting whiteboard.
+Attributes Name and type: startTime : DateTime, capacity : Integer. Enumeration for tier (Basic, Premium, Elite). Derived attribute marked with a slash:
+/availableSeats = capacity minus confirmed bookings. Status attributes are String placeholders until the Week 7 state machine. Never store a
+pointer such as memberId; the line is the link.
+Four tests Attribute or class? (1) Facts of its own? (2) Relates to other things independently? (3) Changes over time on its own schedule? (4) Single value of
+something else? Email address is an attribute of Member; Membership (tier, status, start and end dates) is a class. Tier becomes MembershipTier
+(monthlyPrice, perks, waitlistRule) if each tier has its own price, perks and waitlist rule; write the decision down.
+Operations Operation = promise in the model; method = code written in design. Keep business-level operations (checkCapacity, addBooking on
+ClassSession; confirm, waitlist, cancel, checkIn on Booking). Leave out getters, setters and screen actions such as clickBook(). Give an operation
+to the class that holds the knowledge (encapsulation).
+Finding classes
+Textual analysis Five steps: take a use case description; underline nouns and noun phrases; triage each as class, attribute or set aside; fill attributes and
+operations; draw associations. Book a Class yields six classes: Member, Membership, ClassSession, Booking, Studio, Instructor. Set aside with
+reasons: selects, sends (actions), system (boundary), schedule (a view), Confirmed and Waitlisted (status values), confirmation (an output).
+Waitlist is a judgment call: a status, or a WaitlistEntry class (joinTime, spotNumber, offerTime, offerChannel) if those are tracked.
+Brainstorming Rules: quantity first, no criticism, odd ideas welcome, filter after. Riverside: the front desk alone gives member, booking, class, waitlist, check-in;
+adding the equipment coordinator adds treadmill, bike, binder, repair, warranty, broken. Warranty is an attribute (warrantyEndDate) unless
+vendor, contract number, renewal terms or covered parts are needed. A text tool finds only what is written; people find what is missing
+(Equipment, MaintenanceRecord, StaffMember, PersonalTrainer, PersonalTrainingSession).
+Patterns and cross-check Reservation shape: guest, room, reservation; passenger, flight, ticket; member, ClassSession, Booking. Thing and history: Equipment and
+append-only MaintenanceRecord. Cross-check both ways: a class no use case needs is gold plating; a use case touching no class means a
+missing class or mis-scoped use case. Source: Fowler, Analysis Patterns.
+Notation
+Class box Three compartments: name, attributes, operations. Attribute: visibility name : type [multiplicity] = default. Operation: visibility name(param : type) :
+return. Lower camel case. Visibility: + public, - private, # protected, ~ package; convention is private attributes and public operations.
+Associations A line between classes, with an optional name and roles. Multiplicity values: 1; 0..1; 0..* (or *); 1..*; 2..4. Read the number at the far end: Member
+1 to 0..* Booking means one member has zero or more bookings, and each booking has exactly one member. Instructor 1 to 0..* ClassSession is
+named teaches. 0..1 (acting manager) and 2..4 (booking rule) are illustrative. Multiplicity records business rules. A many-to-many is split with a
+class: Member and ClassSession through Booking.
+Special relationships Aggregation: hollow diamond (Studio to Equipment). Composition: filled diamond (Lecture 6B). Generalization: hollow triangle toward the general
+class (Instructor and PersonalTrainer to StaffMember).
+The finished Pulse class model (11 classes, 9 associations, each 1 to 0..*)
+Classes (overview table) Member (email; purchaseMembership(), freezeMembership()). Membership (tier, status, startDate, endDate). ClassSession (topic, startTime,
+capacity, /availableSeats; checkCapacity(), addBooking()). Booking (status; confirm(), waitlist(), cancel(), checkIn()). Studio. Instructor.
+PersonalTrainer. PersonalTrainingSession. StaffMember. Equipment. MaintenanceRecord.
+Associations Member-Membership; Member-Booking; ClassSession-Booking; Studio-ClassSession; Instructor-ClassSession; Studio-Equipment (aggregation);
+Equipment-MaintenanceRecord; Member-PersonalTrainingSession; PersonalTrainer-PersonalTrainingSession. Plus the Instructor and
+PersonalTrainer generalization to StaffMember. Built in four rounds: Book a Class; Personal Training; Equipment and maintenance; the
+StaffMember pattern.
+Mistakes, coursework and activity
+Five mistakes Every noun a class. An attribute that points at another class. Multiplicity from the wrong end. Getters, setters or screen actions as operations. A
+class named after an action, or plural. Habits: test before you box; draw only what the business needs; read what you drew aloud in both
+directions.
+Assignment 4 and Lab 2 Tonight: highlight nouns and verbs in the Assignment 3 descriptions, two colors. Assignment 4: class diagram. Lab 2 checks malformed
+multiplicity tokens, a generalization that loops back, and aggregations whose whole side is many-valued.
+In-class activity Cancel a Booking use case; 3 or 4 students, 30 minutes: triage table; three classes, each with at least two typed attributes and one domain
+operation; associations with multiplicity read both ways; name one thing the description could not show. Rubric: Accuracy 10, Pulse Fitness fit 8,
+Clarity 7.
+Links Next: Lecture 6B (CRC cards, aggregation versus composition, testing is-a, class versus database diagram, class fixer). Text: Dennis, Wixom and
+Tegarden (DWT); OMG UML specification. Bring one noun you could not classify.

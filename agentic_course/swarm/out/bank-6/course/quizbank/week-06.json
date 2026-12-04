@@ -1,0 +1,1002 @@
+{
+  "id": "week-06-quiz",
+  "kind": "quiz",
+  "week": 6,
+  "title": "Week 6 Quiz: Structural modelling: classes and class diagrams",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w06-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#attribute-or-class",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w06-q01-v1",
+          "prompt": "Pulse Fitness wants the system to record each studio's street address. No use case treats an address as something with facts, links or behavior of its own. How should the address be modelled?",
+          "options": [
+            {
+              "id": "a",
+              "t": "As an Address class linked to Studio"
+            },
+            {
+              "id": "b",
+              "t": "As an attribute of Studio, such as address : String"
+            },
+            {
+              "id": "c",
+              "t": "As an operation on Studio"
+            },
+            {
+              "id": "d",
+              "t": "As an actor outside the system"
+            }
+          ],
+          "answer": "b",
+          "explain": "A single fact about one thing, with no life, links or behavior of its own, is an attribute. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "A class needs facts of its own, links to other things or behavior. Nothing in the use cases gives an address any of these.",
+            "c": "An operation is something a class does, not a fact it holds.",
+            "d": "An actor is a role outside the system, not a stored fact."
+          }
+        },
+        {
+          "id": "w06-q01-v2",
+          "prompt": "A draft model stores the instructor as instructor : String inside every ClassSession. Instructors are looked up and corrected in one place, and one instructor teaches many sessions. What is the best repair?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Keep the text attribute and add a second attribute for the instructor's phone number"
+            },
+            {
+              "id": "b",
+              "t": "Make Instructor a class and link it to ClassSession with an association"
+            },
+            {
+              "id": "c",
+              "t": "Move the attribute to Booking"
+            },
+            {
+              "id": "d",
+              "t": "Rename the attribute to instructorName"
+            }
+          ],
+          "answer": "b",
+          "explain": "An Instructor has a life of its own and is shared by many sessions, so it is a class with an association. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "This repeats the instructor's facts in every session, which is the problem being fixed.",
+            "c": "A booking is not the thing that knows who teaches; the problem stays and a new one appears.",
+            "d": "A better name for a text attribute still copies the instructor into each session."
+          }
+        },
+        {
+          "id": "w06-q01-v3",
+          "prompt": "A coordinator wants each repair of a treadmill remembered with a description, the time it was reported and the time it was fixed. A teammate suggests a single maintenanceNote : String attribute on Equipment. What is the best advice?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Accept it, because a note is one fact"
+            },
+            {
+              "id": "b",
+              "t": "Model a MaintenanceRecord class with its own attributes, linked to Equipment"
+            },
+            {
+              "id": "c",
+              "t": "Model each repair as an operation on Equipment"
+            },
+            {
+              "id": "d",
+              "t": "Model it as an actor"
+            }
+          ],
+          "answer": "b",
+          "explain": "A repair has several facts of its own, many of them per machine and kept over time, so it is a class. See Week 6 Lecture A, Attribute or class?",
+          "feedback": {
+            "a": "A repair has several facts and a machine has many repairs, so one string cannot hold them.",
+            "c": "An operation is something a class does; it does not store a history.",
+            "d": "An actor is a role outside the system, not stored data."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#reading-from-the-far-end",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q02-v1",
+          "prompt": "At Pulse Fitness each class session has exactly one instructor, and an instructor can teach zero or more sessions. Which multiplicities belong on the line between Instructor and ClassSession?",
+          "options": [
+            {
+              "id": "a",
+              "t": "0..* beside Instructor and 1 beside ClassSession"
+            },
+            {
+              "id": "b",
+              "t": "1 beside Instructor and 0..* beside ClassSession"
+            },
+            {
+              "id": "c",
+              "t": "1 beside both classes"
+            },
+            {
+              "id": "d",
+              "t": "0..* beside both classes"
+            }
+          ],
+          "answer": "b",
+          "explain": "The number beside a class counts that class for one object at the other end: one session has exactly one Instructor, and one Instructor has zero or more sessions. See Week 6 Lecture A, Reading from the far end.",
+          "feedback": {
+            "a": "These numbers are on the wrong ends; they say a session has many instructors.",
+            "c": "This says an instructor teaches only one session.",
+            "d": "This says a session can have many instructors and an instructor many sessions, which is not the rule."
+          }
+        },
+        {
+          "id": "w06-q02-v2",
+          "prompt": "A machine can have zero or more maintenance records over its life, and each record is about exactly one machine. Which multiplicities belong on the line between Equipment and MaintenanceRecord?",
+          "options": [
+            {
+              "id": "a",
+              "t": "1 beside Equipment and 0..* beside MaintenanceRecord"
+            },
+            {
+              "id": "b",
+              "t": "0..* beside Equipment and 1 beside MaintenanceRecord"
+            },
+            {
+              "id": "c",
+              "t": "1 beside both classes"
+            },
+            {
+              "id": "d",
+              "t": "1..* beside Equipment and 0..1 beside MaintenanceRecord"
+            }
+          ],
+          "answer": "a",
+          "explain": "Count the class beside the number for one object at the other end: one machine has 0..* records, and one record has exactly 1 machine. See Week 6 Lecture A, Reading from the far end.",
+          "feedback": {
+            "b": "These numbers are on the wrong ends; they say a record belongs to many machines.",
+            "c": "This says a machine has only one record, which loses the repair history.",
+            "d": "This makes a machine need at least one record and a record optional for it, which reverses both rules."
+          }
+        },
+        {
+          "id": "w06-q02-v3",
+          "prompt": "A member can hold zero or more memberships over time, and each membership belongs to exactly one member. Which multiplicities belong on the line between Member and Membership?",
+          "options": [
+            {
+              "id": "a",
+              "t": "0..* beside Member and 1 beside Membership"
+            },
+            {
+              "id": "b",
+              "t": "1 beside Member and 0..* beside Membership"
+            },
+            {
+              "id": "c",
+              "t": "1 beside both classes"
+            },
+            {
+              "id": "d",
+              "t": "0..1 beside Member and 1..* beside Membership"
+            }
+          ],
+          "answer": "b",
+          "explain": "One member goes with zero or more memberships, and one membership goes with exactly one member, so 1 sits beside Member and 0..* beside Membership. See Week 6 Lecture A, Reading from the far end.",
+          "feedback": {
+            "a": "These numbers are on the wrong ends; they say a membership has many members.",
+            "c": "This says a member can only ever hold one membership.",
+            "d": "This makes the member optional for a membership, which breaks the rule."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#which-class-owns-an-operation",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q03-v1",
+          "prompt": "When a coordinator logs a broken machine, the only thing that changes is the equipment's own status. Which class should own the operation that marks it as needing maintenance?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Studio, because it contains the equipment"
+            },
+            {
+              "id": "b",
+              "t": "Equipment, because it holds the status"
+            },
+            {
+              "id": "c",
+              "t": "MaintenanceRecord, because the coordinator files it"
+            },
+            {
+              "id": "d",
+              "t": "Member, because members use the machine"
+            }
+          ],
+          "answer": "b",
+          "explain": "Give an operation to the class that holds the information it needs. Equipment holds the status, so it marks itself. See Week 6 Lecture A, Which class owns an operation?",
+          "feedback": {
+            "a": "Studio would have to reach into another class's status, scattering the rule.",
+            "c": "The record describes the repair; the status belongs to the machine.",
+            "d": "Members do not hold the equipment's status."
+          }
+        },
+        {
+          "id": "w06-q03-v2",
+          "prompt": "Pulse needs to answer the question: does this class session still have a free seat? Which class should own that operation?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Member, because the member wants the seat"
+            },
+            {
+              "id": "b",
+              "t": "Studio, because it hosts the session"
+            },
+            {
+              "id": "c",
+              "t": "ClassSession, because it holds the capacity and knows its bookings"
+            },
+            {
+              "id": "d",
+              "t": "Instructor, because the instructor runs the class"
+            }
+          ],
+          "answer": "c",
+          "explain": "The class that holds the information does the work: ClassSession knows its capacity and its bookings. See Week 6 Lecture A, Which class owns an operation?",
+          "feedback": {
+            "a": "The member does not hold the capacity or the other bookings.",
+            "b": "A studio knows its sessions but not how full each one is.",
+            "d": "The instructor has no information about seats taken."
+          }
+        },
+        {
+          "id": "w06-q03-v3",
+          "prompt": "Whether a personal trainer is free at a requested time depends on the sessions that trainer already has. Which class should own the operation that checks this and books the session?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Member, because the member makes the request"
+            },
+            {
+              "id": "b",
+              "t": "Membership, because it records the tier"
+            },
+            {
+              "id": "c",
+              "t": "PersonalTrainer, because availability comes from the trainer's own sessions"
+            },
+            {
+              "id": "d",
+              "t": "Studio, because the session happens there"
+            }
+          ],
+          "answer": "c",
+          "explain": "Availability comes from the trainer's own sessions, so the operation sits with PersonalTrainer, which is where the canonical model puts bookSession(). See Week 6 Lecture A, Pulse Fitness worked example.",
+          "feedback": {
+            "a": "The member does not hold the trainer's schedule.",
+            "b": "A membership tier says nothing about trainer availability.",
+            "d": "The studio does not hold the trainer's sessions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q04",
+      "type": "numeric",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#attributes",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q04-v1",
+          "prompt": "As an illustrative assumption, a ClassSession has capacity 24 and 19 Confirmed bookings. The derived attribute /availableSeats counts capacity minus Confirmed bookings. What value does it show?",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "24 minus 19 is 5. A derived attribute is computed from other model data instead of being stored. See Week 6 Lecture A, Attributes."
+        },
+        {
+          "id": "w06-q04-v2",
+          "prompt": "As an illustrative assumption, a ClassSession has capacity 20 and 14 Confirmed bookings, and then 2 of the Confirmed bookings are cancelled. The derived attribute /availableSeats counts capacity minus Confirmed bookings. What value does it show now?",
+          "answer": 8,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "After two cancellations there are 12 Confirmed bookings, and 20 minus 12 is 8. The derived value updates with no extra bookkeeping. See Week 6 Lecture A, Attributes."
+        },
+        {
+          "id": "w06-q04-v3",
+          "prompt": "As an illustrative assumption, a ClassSession has capacity 30 and 27 Confirmed bookings, and then 4 of the Confirmed bookings are cancelled. The derived attribute /availableSeats counts capacity minus Confirmed bookings. What value does it show now?",
+          "answer": 7,
+          "tolerance": 0,
+          "unit": "seats",
+          "explain": "After four cancellations there are 23 Confirmed bookings, and 30 minus 23 is 7. See Week 6 Lecture A, Attributes."
+        }
+      ]
+    },
+    {
+      "id": "w06-q05",
+      "type": "multi",
+      "points": 1,
+      "week": 6,
+      "lecture": "6a",
+      "ref": "week-06-a#what-the-triage-produces",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w06-q05-v1",
+          "prompt": "A textual analysis of Log an Equipment Issue underlines these phrases: the system, a confirmation message, Needs Maintenance, a maintenance record with a description and dates, and the equipment. Which should be set aside or treated as a value instead of becoming a class? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "the system"
+            },
+            {
+              "id": "b",
+              "t": "a confirmation message"
+            },
+            {
+              "id": "c",
+              "t": "Needs Maintenance"
+            },
+            {
+              "id": "d",
+              "t": "a maintenance record with a description and dates"
+            },
+            {
+              "id": "e",
+              "t": "the equipment"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "The system is the thing being described, a confirmation is an output, and Needs Maintenance is a value of a status attribute. The record and the equipment have facts and links of their own. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "d": "It has its own facts and a link to the equipment, so it is a class.",
+            "e": "Equipment has facts and links of its own, so it is a class."
+          }
+        },
+        {
+          "id": "w06-q05-v2",
+          "prompt": "A textual analysis of Book a Class underlines these phrases: the system, an active Membership, a confirmation shown to the member, the Booking, and the class session. Which should not become classes? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "the system"
+            },
+            {
+              "id": "b",
+              "t": "active"
+            },
+            {
+              "id": "c",
+              "t": "a confirmation shown to the member"
+            },
+            {
+              "id": "d",
+              "t": "the Booking"
+            },
+            {
+              "id": "e",
+              "t": "the class session"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "The system is set aside, active is a value of Membership's status, and a confirmation is an output. The Booking and the class session are classes. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "d": "A booking has its own status and links to a member and a session, so it is a class.",
+            "e": "A class session has a capacity and its own links, so it is a class."
+          }
+        },
+        {
+          "id": "w06-q05-v3",
+          "prompt": "A textual analysis of Join Waitlist underlines these phrases: the system, Waitlisted, a notification sent to the member, the booking, and the member. Which should not become classes? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "the system"
+            },
+            {
+              "id": "b",
+              "t": "Waitlisted"
+            },
+            {
+              "id": "c",
+              "t": "a notification sent to the member"
+            },
+            {
+              "id": "d",
+              "t": "the booking"
+            },
+            {
+              "id": "e",
+              "t": "the member"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "The system is set aside, Waitlisted is a value of a booking's status, and nothing says Pulse must remember a notification, so it is an output. See Week 6 Lecture A, What the triage produces.",
+          "feedback": {
+            "d": "A booking has its own facts and links, so it is a class.",
+            "e": "A member has its own facts and links, so it is a class."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#the-lifetime-test",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q06-v1",
+          "prompt": "Pulse treats the equipment in a studio as part of that studio, but a machine can be sold or moved to another studio, so it outlives its link to one studio. Which symbol fits the Studio to Equipment line?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A filled diamond at the Studio end"
+            },
+            {
+              "id": "b",
+              "t": "A hollow diamond at the Studio end"
+            },
+            {
+              "id": "c",
+              "t": "A hollow diamond at the Equipment end"
+            },
+            {
+              "id": "d",
+              "t": "A hollow triangle at the Studio end"
+            }
+          ],
+          "answer": "b",
+          "explain": "The equipment is part of the studio but can move or outlive it, which is aggregation, and the diamond goes at the whole, Studio. See Week 6 Lecture B, The lifetime test.",
+          "feedback": {
+            "a": "Composition says the part is deleted with the whole, which is not true of a machine that moves.",
+            "c": "The diamond belongs at the whole's end, not the part's.",
+            "d": "A triangle means generalization, and a machine is not a kind of studio."
+          }
+        },
+        {
+          "id": "w06-q06-v2",
+          "prompt": "Suppose a team adds an illustrative NotificationPreference class that belongs to exactly one member, cannot move to another member, and should be deleted when the member is deleted. Which symbol fits?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A hollow diamond at the Member end"
+            },
+            {
+              "id": "b",
+              "t": "A filled diamond at the Member end"
+            },
+            {
+              "id": "c",
+              "t": "A filled diamond at the NotificationPreference end"
+            },
+            {
+              "id": "d",
+              "t": "A plain association with no diamond"
+            }
+          ],
+          "answer": "b",
+          "explain": "A part that belongs to one whole and is deleted with it is composition, with the filled diamond at the whole, Member. See Week 6 Lecture B, The lifetime test.",
+          "feedback": {
+            "a": "Aggregation fits a part that can move or outlive the whole, which is not the case here.",
+            "c": "The diamond goes at the whole's end, not the part's.",
+            "d": "A plain line would hide that the preference is owned by one member and removed with it."
+          }
+        },
+        {
+          "id": "w06-q06-v3",
+          "prompt": "A Booking is linked to one Member and one ClassSession, belongs to neither, and has its own life cycle. Which symbol fits the line from ClassSession to Booking?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A filled diamond at the ClassSession end"
+            },
+            {
+              "id": "b",
+              "t": "A hollow diamond at the ClassSession end"
+            },
+            {
+              "id": "c",
+              "t": "A filled diamond at the Booking end"
+            },
+            {
+              "id": "d",
+              "t": "A plain association with no diamond"
+            }
+          ],
+          "answer": "d",
+          "explain": "A booking has two parents and neither owns it, so the diamond would be a false claim and a plain association is right. See Week 6 Lecture B, Pulse decisions.",
+          "feedback": {
+            "a": "Composition would say a booking is deleted with its session and owned by it alone.",
+            "b": "Aggregation would call the booking a part of the session, but it has two parents.",
+            "c": "The diamond would also sit at the part's end, which is wrong whatever the type."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#the-is-a-test",
+      "objective": "CO-5",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w06-q07-v1",
+          "prompt": "A team draws PersonalTrainer as a subclass of Instructor, because the two have similar attributes. Which review comment is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It is fine, because both are kinds of staff member, so either can inherit from the other"
+            },
+            {
+              "id": "b",
+              "t": "It claims every personal trainer is an instructor and inherits teaching features, so both should be subclasses of a shared StaffMember"
+            },
+            {
+              "id": "c",
+              "t": "It is wrong only because the triangle should be a hollow diamond"
+            },
+            {
+              "id": "d",
+              "t": "It is wrong because generalization may be used only for states of an object"
+            }
+          ],
+          "answer": "b",
+          "explain": "A PersonalTrainer is not necessarily an Instructor, so the is-a test fails; both are kinds of StaffMember, which is the real shared parent. See Week 6 Lecture B, The is-a test.",
+          "feedback": {
+            "a": "Being the same kind of thing as a third class does not make one a kind of the other.",
+            "c": "A diamond means whole-part, which is a different claim and also false here.",
+            "d": "States should not be subclasses; kinds are exactly what generalization is for."
+          }
+        },
+        {
+          "id": "w06-q07-v2",
+          "prompt": "A team draws Member and StaffMember as sibling subclasses of a new Person class, because both have a name and contact details. A front-desk associate then joins the gym as a member. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The hierarchy says a person is exactly one of them, and that fails when roles overlap"
+            },
+            {
+              "id": "b",
+              "t": "Person must be an aggregation of Member and StaffMember"
+            },
+            {
+              "id": "c",
+              "t": "Subclasses may not share attributes with each other"
+            },
+            {
+              "id": "d",
+              "t": "There is no problem, because shared attribute names justify a hierarchy"
+            }
+          ],
+          "answer": "a",
+          "explain": "Overlapping roles break a plain hierarchy that makes the subclasses exclusive. See Week 6 Lecture B, When not to generalize.",
+          "feedback": {
+            "b": "Aggregation is a whole-part claim, and a person is not made of a member and a staff member.",
+            "c": "Subclasses inherit shared attributes from the superclass; that is not the problem.",
+            "d": "Shared attribute names alone do not pass the is-a test."
+          }
+        },
+        {
+          "id": "w06-q07-v3",
+          "prompt": "A team draws Equipment as a subclass of Studio because a studio contains equipment. Which assessment is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It passes, because a studio and its equipment share a name attribute"
+            },
+            {
+              "id": "b",
+              "t": "It fails the is-a test, because a treadmill is not a kind of studio; containment is part-of, not kind-of"
+            },
+            {
+              "id": "c",
+              "t": "It passes, because the triangle is at the superclass"
+            },
+            {
+              "id": "d",
+              "t": "It fails only because Equipment has more attributes than Studio"
+            }
+          ],
+          "answer": "b",
+          "explain": "Part-of drawn as kind-of fails the is-a test; containment calls for aggregation or composition, or a plain association. See Week 6 Lecture B, When not to generalize.",
+          "feedback": {
+            "a": "Shared attribute names are not an is-a relationship.",
+            "c": "A correct triangle position cannot rescue a relationship that is not an is-a.",
+            "d": "Subclasses normally add attributes; the problem is the kind-of claim."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q08",
+      "type": "short",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#defects-8-to-10-keys-accessors-and-borrowed-hierarchies",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w06-q08-v1",
+          "prompt": "A draft Booking class has the attributes bookingId, memberId, sessionId and status, and it also has lines to Member and to ClassSession. In one or two sentences, say which attributes should be removed and why.",
+          "grading": {
+            "groups": [
+              [
+                "memberid",
+                "sessionid",
+                "foreign key",
+                "key"
+              ],
+              [
+                "association",
+                "line",
+                "already",
+                "twice",
+                "duplicate",
+                "redundan",
+                "drift",
+                "same link",
+                "states the link",
+                "second time"
+              ],
+              [
+                "business identifier",
+                "identifier",
+                "can stay",
+                "stays",
+                "keep",
+                "remain",
+                "retain"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Remove memberId and sessionId. They are foreign keys that repeat what the association lines to Member and ClassSession already say, and they can drift from the lines. bookingId can stay as a business identifier.",
+          "explain": "Foreign keys duplicate the association lines and are database design. See Week 6 Lecture B, Defects 8 to 10."
+        },
+        {
+          "id": "w06-q08-v2",
+          "prompt": "A draft MaintenanceRecord class has the attributes recordId, equipmentId, description and resolvedAt, and it also has a line to Equipment. In one or two sentences, say which attribute should be removed and why.",
+          "grading": {
+            "groups": [
+              [
+                "equipmentid",
+                "foreign key",
+                "key"
+              ],
+              [
+                "association",
+                "line",
+                "already",
+                "twice",
+                "duplicate",
+                "redundan",
+                "drift",
+                "same link",
+                "states the link",
+                "second time"
+              ],
+              [
+                "business identifier",
+                "identifier",
+                "can stay",
+                "stays",
+                "keep",
+                "remain",
+                "retain"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Remove equipmentId. It is a foreign key that states the link to Equipment a second time, since the association line already carries it, and the two can drift apart. recordId can stay as a business identifier.",
+          "explain": "Foreign keys duplicate the association lines and are database design. See Week 6 Lecture B, Defects 8 to 10."
+        },
+        {
+          "id": "w06-q08-v3",
+          "prompt": "A draft PersonalTrainingSession class has the attributes sessionId, memberId, trainerId and scheduledTime, and it also has lines to Member and to PersonalTrainer. In one or two sentences, say which attributes should be removed and why.",
+          "grading": {
+            "groups": [
+              [
+                "memberid",
+                "trainerid",
+                "foreign key",
+                "key"
+              ],
+              [
+                "association",
+                "line",
+                "already",
+                "twice",
+                "duplicate",
+                "redundan",
+                "drift",
+                "same link",
+                "states the link",
+                "second time"
+              ],
+              [
+                "describe the session",
+                "session itself",
+                "own attribute",
+                "stay",
+                "keep",
+                "remain",
+                "retain"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "Remove memberId and trainerId. They are foreign keys that duplicate the two association lines and can drift from them. sessionId and scheduledTime describe the session itself and stay.",
+          "explain": "Foreign keys duplicate the association lines and are database design. See Week 6 Lecture B, Defects 8 to 10."
+        }
+      ]
+    },
+    {
+      "id": "w06-q09",
+      "type": "multi",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#what-carries-over-and-what-does-not",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w06-q09-v1",
+          "prompt": "Pulse's analysts turn the class diagram into a database design. Which statements are accurate? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "An association with a 1 at one end becomes a foreign key on the many side"
+            },
+            {
+              "id": "b",
+              "t": "A link class such as Booking becomes a junction table"
+            },
+            {
+              "id": "c",
+              "t": "Operations such as confirm() become columns"
+            },
+            {
+              "id": "d",
+              "t": "Visibility markers become column constraints"
+            },
+            {
+              "id": "e",
+              "t": "Derived attributes such as /availableSeats become stored columns"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Classes become tables, one-to-many links become foreign keys and link classes become junction tables. Operations, visibility and derived attributes do not become columns. See Week 6 Lecture B, What carries over and what does not.",
+          "feedback": {
+            "c": "Operations describe behavior, and a table stores data only.",
+            "d": "Visibility is a class diagram feature with no table equivalent.",
+            "e": "Derived attributes are computed, not stored."
+          }
+        },
+        {
+          "id": "w06-q09-v2",
+          "prompt": "Which parts of a Pulse class diagram have no direct column equivalent in a table design? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Operations such as cancel()"
+            },
+            {
+              "id": "b",
+              "t": "Visibility markers such as + and -"
+            },
+            {
+              "id": "c",
+              "t": "A derived attribute such as /availableSeats"
+            },
+            {
+              "id": "d",
+              "t": "An attribute such as status : String"
+            },
+            {
+              "id": "e",
+              "t": "An attribute such as scheduledTime : DateTime"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Operations, visibility and derived attributes do not become columns, while ordinary typed attributes do. See Week 6 Lecture B, What carries over and what does not.",
+          "feedback": {
+            "d": "Ordinary attributes become columns, with database types.",
+            "e": "Ordinary attributes become columns, with database types."
+          }
+        },
+        {
+          "id": "w06-q09-v3",
+          "prompt": "Which statements correctly distinguish a class diagram from a database diagram (ERD)? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A class diagram can show operations at the domain level"
+            },
+            {
+              "id": "b",
+              "t": "A database diagram shows primary and foreign keys"
+            },
+            {
+              "id": "c",
+              "t": "A class diagram uses foreign keys to show relationships"
+            },
+            {
+              "id": "d",
+              "t": "A database diagram draws generalization directly with a hollow triangle"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Class diagrams show operations and use association lines, while database diagrams show keys. Generalization has no direct database equivalent and needs a mapping. See Week 6 Lecture B, Class diagram versus database diagram.",
+          "feedback": {
+            "c": "A class diagram uses association lines with multiplicity; keys belong to the database design.",
+            "d": "Database diagrams have no direct equivalent of generalization."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w06-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 6,
+      "lecture": "6b",
+      "ref": "week-06-b#two-directions",
+      "objective": "CO-4",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w06-q10-v1",
+          "prompt": "While checking a class diagram against the use cases, a reviewer finds a Warranty class that no use case step, requirement or stakeholder statement needs. Which response fits?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Keep it, because extra classes cost nothing"
+            },
+            {
+              "id": "b",
+              "t": "Treat it as a gold-plating candidate: remove it, or find the requirement it belongs to"
+            },
+            {
+              "id": "c",
+              "t": "Change its line to composition"
+            },
+            {
+              "id": "d",
+              "t": "Add three more operations so it earns its place"
+            }
+          ],
+          "answer": "b",
+          "explain": "In the necessary direction, an element nobody needs is a gold-plating candidate. See Week 6 Lecture B, Two directions.",
+          "feedback": {
+            "a": "Unneeded classes become code and data nobody uses.",
+            "c": "Changing the symbol does not answer whether the class is needed.",
+            "d": "Adding operations does not justify the class either."
+          }
+        },
+        {
+          "id": "w06-q10-v2",
+          "prompt": "Illustratively, a use case step says the system records why a member cancelled, but no class has an attribute for that. Which response fits?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Treat it as a gap in the sufficient direction: a missing attribute or class, or a badly scoped use case, to raise with stakeholders"
+            },
+            {
+              "id": "b",
+              "t": "Treat it as a necessary-direction finding and delete the step"
+            },
+            {
+              "id": "c",
+              "t": "Ignore it, because class diagrams never hold data"
+            },
+            {
+              "id": "d",
+              "t": "Silently add a Reason class and move on"
+            }
+          ],
+          "answer": "a",
+          "explain": "In the sufficient direction, a step with no home in the model means a missing class, attribute or operation, or a badly scoped use case. See Week 6 Lecture B, Two directions.",
+          "feedback": {
+            "b": "The necessary direction asks whether model elements are needed, not whether to delete use case steps.",
+            "c": "Class diagrams record what the business must keep track of, so attributes matter.",
+            "d": "A check produces questions for stakeholders, not silent inventions."
+          }
+        },
+        {
+          "id": "w06-q10-v3",
+          "prompt": "A check against the Join Waitlist use case finds that the model has only a booking creation time and a membership tier, yet the case packet gives Elite members priority and says nothing on how the two rules combine. Which response fits?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Invent an ordering rule and add an attribute for it"
+            },
+            {
+              "id": "b",
+              "t": "Record it as an open question for the people who own the rule, and add what their answer requires"
+            },
+            {
+              "id": "c",
+              "t": "Delete the Booking class, because it caused the gap"
+            },
+            {
+              "id": "d",
+              "t": "Ignore it, because the waitlist is the state machine's job"
+            }
+          ],
+          "answer": "b",
+          "explain": "A check rarely passes cleanly; it produces questions with an owner, and the analyst should not make up a rule to complete the diagram. See Week 6 Lecture B, What a check produces.",
+          "feedback": {
+            "a": "Inventing the rule guesses at a business decision that belongs to stakeholders.",
+            "c": "Booking is a needed class; the gap is the missing rule.",
+            "d": "The state machine still needs the ordering rule from somewhere."
+          }
+        }
+      ]
+    }
+  ]
+}

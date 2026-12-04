@@ -1,0 +1,52 @@
+WEEK 13, LECTURE B, PART 6 OF 6
+The Pulse Worked Example from Targets to Sign-Off, and the Five Mistakes
+
+[ON-SCREEN FIGURES (upload as sources): 2_Steps_1_and_2_Confirm_and_Tensions.png at steps one and two; 3_Step_3_Findings.png at the findings; 4_The_Fix.png at the fix; 5_Step_4_Price_It.png at pricing; 6_Step_5_Signoff_Checklist.png at sign-off; 7_Five_Mistakes.png at the mistakes; 8_Summary_and_Next_Lecture.png at the summary.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture B, Part 6 of 6. In Part 5 we tested the diagram with failure walkthroughs, each tied to a requirement, including the human ones. Every finding updates the diagram, the matrix and the log together. We learned the six common drawing errors, and the three deliverables that must agree.
+
+## The Worked Example: Step One
+
+The figure on screen shows steps one and two of the worked example: confirming the targets, and recording the tensions. Let us run the whole path on the Pulse case. You are the systems analyst. The sponsor, Renee Okafor, wants an agreed architecture baseline before construction ramps up, whatever mix of build, buy and outsource the design strategy produces. You have the seven illustrative targets. Step one is to confirm them. At the steering meeting you present N one to N seven with their percentiles and thresholds, and you ask the sponsor and the four studio managers to confirm or change them. Suppose the Harbor manager reports, as a hypothetical for this exercise, that the studio's Wi-Fi sometimes drops for a stretch of minutes, and everyone agrees that Saturday morning is the busiest time. That confirms N two as a requirement rather than a nicety, and it echoes the case packet's warning that the networks were not built for a business-critical system.
+
+## Step Two: Decisions and Tensions
+
+Step two, propose the decisions and record the tensions. You propose D one to D eight and show the matrix. You point at the four amber cells and give each tension an owner and one of the three handling options. D one against N five is handled by D five, which encrypts the cache and allows a remote wipe. D six against N three is handled by D two and D three, which remove the single points of failure inside the shared deployment. D five against N seven cannot be removed, so it is accepted and logged, with a studio PIN to shorten the unlock. D seven against N two is accepted as well, and an offline test is added to the test plan, so the browser-storage risk is checked before launch and not discovered on a Saturday. Four tensions, four owners, nothing hidden.
+
+## Step Three: Draw and Walk
+
+The figure on screen shows the three findings from the failure walkthrough. Step three, draw the diagram and walk it. You follow the seven steps and produce the figure. During the failure walkthrough the team finds three things. First, the load balancer is a single point of failure, the same finding the pause exercise gave us. Second, the report job shares the application virtual machine, so a heavy monthly report could slow check-in at the busiest moment. Third, the diagram shows a standby database but does not say who restores from a point-in-time backup if both copies are damaged, or how long that would take. That third finding is not about nodes at all. It is an operating responsibility, and it goes in the log with an owner. A diagram cannot answer everything. What it can do is make the missing answer obvious.
+
+## Fixing What We Found
+
+The figure on screen shows the fix. Now fix what you found. Move the report job to its own instance and have it read from the standby database. Three things improve at once. Reports no longer compete with check-in for processors. The standby, which was idle insurance, becomes a working asset. And N one is better protected on Saturdays because the heavy work is somewhere else. The cost is real. The reporting instance needs a read-only path to the standby and some care that reports can tolerate data that lags a moment behind. Record the change in the log, update the matrix, and redraw the diagram. The earlier figure showed the baseline before that change, with the report job still on the application virtual machine, so that you can see the problem you were asked to find. In your own work you would show the corrected drawing.
+
+## Step Four: Price It
+
+The figure on screen shows step four, pricing it, and which items are one-time and which are recurring. Step four, price it. The node specification table goes to the hosting partner and to the vendors in the build-or-buy process. The case packet gives a one-time budget of three hundred ten thousand dollars, and it keeps hosting and subscriptions in a separate operating line. So your specification has to say which items are one-time and which are recurring. Tablets and routers are purchases and land in the front-desk hardware line. Hosting for the two application instances, the database and its standby, and the notification provider are monthly costs. The standby is the interesting one. It is a recurring cost that buys availability, and now you can show the sponsor exactly which requirement it serves, N three, and what the sponsor gives up if the standby is removed. That is what a trace matrix is for. It turns a budget cut into a visible trade.
+
+## Step Five: Sign-Off
+
+The figure on screen shows the sign-off checklist. Step five, sign-off. The sponsor accepts the log, including the two accepted tensions and the offline limit, which is that check-in covers members who already booked. The three deliverables go into the repository as the architecture baseline. Then you run a short checklist. Does every requirement have a serving decision? Yes, every column in the matrix has at least one green cell. Does every strain have an owner and a handling option? Yes, the entries for D one, D five, D six and D seven. Does every artifact sit inside a node, and is every path labeled? Yes, by review of the diagram. And does the walkthrough have any unanswered scenario? One, the load balancer redundancy decision, which is still open with the hosting partner. An honest checklist has an open row. A sign-off sheet that is all green on the first try usually means nobody tested the claims.
+
+## Mistakes One and Two
+
+The figure on screen shows the five mistakes. Five mistakes to avoid. First, writing requirements as adjectives. Fast and secure cannot be tested or priced. Add a measure, a threshold, a percentile where it fits, and a condition. Second, presenting a decision as free. If your matrix has only green cells, you have not found the cost yet. Name what each decision strains before the sponsor or the auditor does. The sponsor will feel the cost sooner or later, and the later it arrives, the more it feels like a betrayal. Say it early, with an owner, and it feels like engineering. A good habit is to write the strain before the benefit when you present a decision, because it forces you to have found it.
+
+## Mistakes Three and Four
+
+Third, replicating one tier and calling the system highly available. Two application instances in front of one database, or behind one balancer, still stop when the single part stops. Walk the chain and multiply. Fourth, assuming the cloud provides the quality. A cloud provider offers building blocks, and some of them are redundant by default. Whether you run two instances, whether you keep a standby, whether you test a restore, those are still your decisions, and they must appear in your diagram and your log. The Lecture 13A figure about who manages each layer is the right thing to keep open next to this one. Cloud changes who runs the machines. It does not change who is accountable for the requirement.
+
+## Mistake Five
+
+Fifth, letting the diagram, the matrix and the log drift apart. A diagram with a standby database and a log that never mentions it will be wrong in the next review, and everyone will have to reconstruct the intent from memory. The cure is a habit. Any change to one of the three triggers a check of the other two, and the person making the change owns that check. These five mistakes have something in common. Each one is a failure to say something out loud: a target never stated as a number, a cost never named, a weak link never walked, an assumption never questioned, a document never updated. Architecture is mostly the discipline of saying things out loud, and writing them where the next person will find them.
+
+## The Lecture in One Minute
+
+The summary is on screen, along with what comes next. Here is the lecture in one minute. Nonfunctional requirements drive physical architecture, and they become useful only when they are measurable, with a measure, a threshold and a condition. Each requirement leads to a question, a lever and a decision, and every decision serves some requirements while it strains others. The trace matrix shows both, and there are three honest responses to a strain: compensate for it, relax the target, or accept it and record it. The deployment diagram workshop turns decisions into a drawing by listing what must be deployed, naming nodes, placing artifacts, labeling paths and marking the boundary. Failure walkthroughs test the drawing and find weaknesses such as a lone load balancer before launch. Six common errors are easy to avoid when you know them. Keep the diagram, the matrix and the log in agreement.
+
+## Closing and Next Lecture
+
+Next time, in Lecture 14A, we move from designing the system to building it. The topic is system construction: programming, documentation and testing. The architecture you recorded today becomes the environment that developers build for and testers must exercise. The offline queue from D one, the failover from D three, and the labeled paths on your diagram all turn into test cases, in the same way that the Booking state machine did earlier in the course. So bring your decision log. It is the source of several nonfunctional test cases, and it is the first place a tester will look to learn what the system promised. For the in-class activity, your team will extend this design to a self-service kiosk at Northside, with its own targets, decisions and diagram fragment. Try the mapper widget before class. See you in Lecture 14A. Thank you for watching.

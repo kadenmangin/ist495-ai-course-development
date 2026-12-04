@@ -1,0 +1,45 @@
+Pulse Fitness fact sheet, Lecture 14B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 14BIST 420 Systems Analysis and Design. Test planning and defect tracking workshop. Use this sheet to check names, numbers and rules; the lecture
+script wins on conflicts. Figures marked illustrative are lecture values, not project data.
+Test plan and risk
+Six questions Scope (what), depth (how deeply), environment (where), people (who), schedule (when), done (how we know).
+Risk Likelihood x impact. Illustrative ranking for PBMS: waitlist and capacity 20, check-in offline queue 16, payment gateway renewals 15, freeze and cancel
+12, utilization report 9, equipment log 6.
+Entry and exit criteria Entry: build identified, smoke test green, synthetic data loaded. Exit: high-risk cases executed, no open Critical, no open Major without a signed
+workaround, deferred defects reviewed by the sponsor, top-three-risk cases pass.
+Test cases and techniques
+Test case Identifier, trace, steps, input, expected result from the specification (never from the program's behavior). Example trace: FR-04, UC-06, cases
+TC-06-01 to TC-06-05. Statuses: Pass, Fail, Blocked, Not run.
+Equivalence and
+boundaries
+One test per class; test both sides of every edge. Seats with capacity 20: 19, 20, 21. Time: one minute before, at and after class start (cancel) and
+class end (check-in); the test environment needs a clock control.
+State coverage Booking: 7 states, 8 transitions, 5 events = 35 pairs; 7 legal, 28 illegal (reject, state unchanged, error). One test per transition, guard true and false; one
+table-driven test for the illegal pairs.
+Decision table Assumed rule: no two bookings in the same session. 3 conditions, 8 combinations, 4 rules: refuse (not Active), refuse as duplicate, confirm, waitlist.
+Exploratory, concurrency Short written charter, about 60 minutes, record coverage. Two requests for the last seat together: exactly one Confirmed, one Waitlisted.
+Freeze guard Frozen only with no bookings ahead. Cases: zero ahead; one ahead; only a Cancelled booking ahead (ask the sponsor); freezeRequested in Pending,
+Frozen, PastDue, Cancelled (rejected).
+Defects
+Report Identifier and title, environment and build, trace, numbered steps, expected (with source) and actual, frequency, evidence, severity, priority,
+workaround. Habits: one defect per report, facts before theories, search first, neutral tone.
+Severity and priority Severity (tester proposes): Critical, Major, Minor, Cosmetic. Priority (business sets at triage): timing. Two separate fields.
+Lifecycle New, Open, Fixed, Closed, Duplicate, Rejected, Deferred; 11 transitions. Events: triageAccepts, fixCommitted, retestPasses, retestFails,
+deferDecision, releaseScheduled, newEvidence. Closed needs an independent retest in the named build plus regression; a failed retest bounces to
+Open. deferDecision guard: severity not Critical. Rules: guards do not overlap, roles own events, illegal moves rejected, a written policy for returning
+defects.
+Policy for returns A: reopen (one history, unstable closed count). B: Closed final, new linked report (honest count, regressions measurable, effort of linking).
+Cycles, metrics and release
+Environment Controllable (set the clock, cut the network) and safe (synthetic data, class seeded 19 of 20, gateway test mode, reset between runs). Illustrative
+cycles: early month six, about three weeks later, with acceptance in month seven; regression on every build.
+Four numbers Execution progress, defects by severity and state, open versus closed trend, defect removal efficiency (illustrative 46 of 50 = 92%, only after the fact).
+Metrics are signals, not targets.
+Release Go, go with named conditions, no-go. The test lead recommends; the sponsor decides and signs the residual risk.
+Worked example
+Cycle 1 (build 0.9.4) 24 cases planned, 22 executed, 2 Blocked, 17 pass, 5 fail, 10 defects (DEF-12 to DEF-21). DEF-14: Major severity, High priority, capacity overfill;
+duplicate merged. Bounce, then Closed in build 0.9.6. DEF-18 Critical (last-seat race), closed. DEF-21 Cosmetic, deferred to release 1.1. DEF-17
+Rejected (as specified). DEF-13 open Major.
+Recommendation No-go for the pilot yet: 22 of 24 executed, DEF-13 open, two failures in the offline queue area. Fix DEF-13, run the 2 Blocked cases, rerun regression,
+hold cycle 2.
+Next Lecture 15A: installation and operation (conversion, change management, post-implementation).

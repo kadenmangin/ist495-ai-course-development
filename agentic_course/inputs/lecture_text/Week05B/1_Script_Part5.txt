@@ -1,0 +1,52 @@
+WEEK 5, LECTURE B, PART 5 OF 6
+Practice, the Five-Step Method and Your Assignment
+
+[ON-SCREEN FIGURES (upload as sources): 2_Include_Extend_Widget.png at the widget; 3_Exercise_Promote_Waitlisted.png at the exercise question; 4_Three_Readings.png at the answers; 5_Five_Step_Method.png at the method; 6_Scope_of_a_Goal.png at step three; 7_Check_In_Description.png at steps four and five; 8_Habits_Assignment_Lab.png at the habits and at Assignment 3 and Lab 1.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture B, Part 5 of 6. In Part 4 we drew the elements of a use case diagram. Actors are roles outside the system boundary, and they are primary or supporting. The boundary is a scope decision. Association is the plain line between an actor and a use case. Include is mandatory, reusable behavior, with the arrow from base to included. Extend is optional or conditional behavior, with the arrow from extension to base. Generalization links two elements of the same kind. And neither include nor extend means happens after. Now it is your turn to apply them, and then we learn how to build a whole model.
+
+## The Include and Extend Widget
+
+The lecture page has an interactive include and extend widget, and the figure on screen shows how it works. It gives you ten Pulse Fitness candidates. Each one shows a short scenario and four facts. Does it run every time, or only under a condition? Is it reused by other use cases? Is it a result an actor values on its own? Then you choose how to draw the link: include, extend, or no relationship at all. The widget draws the arrow and writes out the sentence that your diagram would then claim about the system. When you choose extend for the waitlist and then flip the arrow, the sentence no longer matches what you meant, and seeing it in words is the point. Look for the candidates where no relationship is the right answer, for example choosing a membership tier while buying a membership. That is a step in a flow, not a use case. On the page, work through all ten, and read the explanation on any you miss.
+
+## Recap
+
+Quick recap. Include is mandatory, reusable behavior of the base use case, with the arrow from base to included. Extend is optional or conditional behavior added at an extension point, with the arrow from extension to base. Generalization links two elements of the same kind. Neither include nor extend ever means happens after.
+
+## Take a Moment: Three Teammates Disagree
+
+Take a moment, and pause here if you like. When a member cancels a Confirmed booking and other members are waiting, the system moves the first waitlisted member to Confirmed. Three teammates disagree. One says include, one says extend, one says draw no relationship and write it as an alternate flow. The question is on screen. Decide which readings are defensible, and for the one you pick, name the arrow direction and the condition. Give yourself about two minutes.
+
+## Checking the Reasoning
+
+Let's check the reasoning. The figure on screen applies the test to each reading. Teammate A said include. Apply the test. Can Cancel a Booking finish without the promotion? Yes. Plenty of cancellations happen with nobody waiting, and the cancellation is still complete. Does the promotion run every time? No. Only when someone is waiting. So include fails on both counts. Teammate B said extend, and that passes. The promotion is conditional, the base is complete without it, and the extension point is the moment the system sees that the class has a waitlist. The arrow runs from Promote First Waitlisted Member to Cancel a Booking. Teammate C proposed writing it as an alternate flow of the cancellation, with no separate use case at all. That is a sound choice too. A promoted member's seat is a result of value to that member, so the extend version is reasonable, but many teams would not give it an oval. Both B and C are defensible. A is not, and the reason is the test, not a rule you had to memorize.
+
+## Step One and Step Two
+
+The figure on screen shows the five steps, with the output of each. A use case model is built in steps, and the steps are also the outline of your assignment. Step one is to describe the system. Write one short statement of purpose and a first line around what is in and what is out. For PBMS, the system manages membership, class booking, front desk check in, equipment tracking and reporting, and it leaves payment processing to the gateway. Step two is to identify the actors, individuals and systems. The method is simple. Walk the stakeholder roster in the case packet and ask of each one, does this person or system interact directly with the system? Some stakeholders fail the test. The sponsor cares enormously about PBMS but never touches it, so the sponsor is not an actor. The same goes for a vendor bidding on the build. Then separate primary actors from supporting ones. If you are unsure whether something is inside or outside, ask who builds it. That one question settles most boundary disputes.
+
+## Step Three: Define the Goals
+
+The figure on screen shows how to judge the scope of a goal. Step three is to define the actors' goals. For each actor, ask, what do you want to achieve with this system? Each goal that finishes in one sitting, with a result of value, is a candidate use case. Name it with a verb and an object. The member wants to book a class, cancel a booking, join a waitlist. The front desk associate wants to check a member in. The equipment coordinator wants to log an equipment issue, and sometimes to update an item's status. Scope is the skill here. Too small, and you get clicks and fragments, like select class or confirm button. Too big, and you get subsystems, like manage memberships, which hides purchase, renew, freeze and cancel under one oval. A freeze pauses a membership and a cancellation ends it, and they have different conditions and different flows. So they are separate use cases. If you find you cannot say what result the actor gets, the goal is probably too small. If you cannot describe it in one sitting, it is probably too big.
+
+## Steps Four and Five: Scenarios and Conditions
+
+Step four is to create scenarios. For each use case, write the main success flow as numbered steps, then the alternates. What if the class is full, the membership has lapsed, or the member has no booking? Step five is to identify the preconditions, the trigger and the postconditions. A precondition is what must be true before the use case can start. The trigger is the event that starts it. A postcondition is what is true when it ends. For Check In at Front Desk, which is on screen, the member must have a Confirmed booking for a class today. The trigger is the member arriving at the desk. The main flow runs through selecting the member, verifying the booking, and marking it checked in. An alternate flow branches off a specific numbered step. If at step two the member has no booking today, the system offers a walk in booking. The postcondition is that the booking is checked in, or that nothing changed and the associate was redirected. Steps four and five are where the includes and extends reveal themselves.
+
+## Habits That Keep the Model Useful
+
+The left side of the figure on screen lists the habits. Now the habits that keep a use case model useful. Name consistently. Choose one pattern, verb plus object, and use the same actor names everywhere. Keep the level of detail low. Too much detail is confusing, because the diagram is an overview and the steps belong in the description. Review every association and ask whether this actor really takes part in this use case. A diagram with a line from every actor to everything says nothing. Show the boundary on purpose, and leave a note for anything you left out. Focus on functions and interactions, not screens and technology. Understand the dynamics of the system before you draw, because use cases come from what people do, not from what a menu says. Iterate, because use cases change as the system changes, so version the diagram and keep it in step with the requirements. And trace. Every use case should answer to a requirement, which is the matrix from Lecture 5A.
+
+## Assignment 3 and Lab 1
+
+The right side of that figure shows what Assignment 3 and Lab 1 ask for. Let's connect all this to your coursework. Assignment 3 asks for at least six actors and at least ten use cases, across membership, booking, front desk, equipment and reporting. It wants at least two includes and two extends, each modelling genuinely shared or conditional behavior, plus a generalization if your model supports one. Then come five fully dressed descriptions, each with an alternate flow branching off a numbered step, and a short trace to your requirement identifiers. See the week overview for due dates. Lab 1 approaches the same ideas from the other side. You write a program that validates a use case model. It checks that associations connect actors to use cases, that relationships connect use cases, and that there are no duplicate names, no self relationships, and no cycles. It also reports orphans, which the lab defines strictly as use cases with no direct actor association. In a real diagram, an included use case like Verify Active Membership has no actor of its own. Follow the lab's definition for the autograder, and mention the difference in your write up.
+
+## Recap
+
+Quick recap. Describe the system, identify actors, define their goals, write scenarios, then pin down preconditions, triggers and postconditions. The flows are where you discover includes and extends, so draw them after you write flows. Keep names consistent, detail low and the model current, and trace every use case to a requirement.
+
+## Bridge to Part 6
+
+That is Part 5. The method is: describe the system, identify the actors, define their goals, write scenarios, then pin down the conditions. And the flows are where you discover your includes and extends. In Part 6, we put the method to work on one slice of Pulse Fitness, the booking area, and watch the diagram grow. Then we finish with the five mistakes to avoid.

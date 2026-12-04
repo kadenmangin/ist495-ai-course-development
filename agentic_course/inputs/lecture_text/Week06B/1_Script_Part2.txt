@@ -1,0 +1,44 @@
+WEEK 6, LECTURE B, PART 2 OF 6
+Aggregation and Composition: The Diamond Goes at the Whole
+
+[ON-SCREEN FIGURES (upload as sources): 2_Two_Diamonds_at_the_Whole.png at the two diamonds; 3_Lifetime_Test.png at the lifetime test; 4_Studio_Equipment.png at Studio and Equipment; 5_Equipment_MaintenanceRecord.png at two readings of Equipment and MaintenanceRecord; 6_Whole_End_and_Neither.png at the whole end and the case for neither; 7_Pause_Locker_Pairs.png at the pause exercise; 8_Locker_Pairs_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture B, Part 2 of 6. In Part 1 we learned CRC cards. A card holds a class name, its responsibilities and its collaborators. Responsibilities that are things to know become attributes, and things to do become operations. Collaborators become candidate associations. We walk one scenario, and we treat silence, thin cards and overloaded cards as discoveries. Now we look closely at one special kind of association.
+
+## Two Diamonds, One Rule
+
+The figure on screen shows the two diamonds side by side, both at the whole. Plain association says two classes are related. Sometimes the relationship means more than that. One object is a part, and the other is the whole it belongs to. The Unified Modeling Language, UML, gives you two diamonds for this. Aggregation uses a hollow diamond. Composition uses a filled diamond. And here is the rule that matters most in this whole section. Both diamonds go at the end of the line next to the whole. Not the part. The whole. This is the placement rule students get backwards more than any other, so say it again. The diamond touches the class that holds the parts. The difference between the two diamonds is about lifetime. In aggregation the part can exist without the whole, and it could belong to a different whole later. In composition the part belongs to exactly one whole at a time, and its life depends on that whole. Delete the whole, and its parts go too.
+
+## The Lifetime Test
+
+The three questions are on screen. Do not choose by feel. Run a lifetime test on the part, with three questions. First, does the part have a life of its own? If it still means something when the whole is gone, lean toward aggregation or plain association. Second, can it be shared or moved? If the part can move to a different whole, it is not a composition, because a composition's part belongs to one whole at a time. Third, should it be deleted with the whole? If your model's rule says yes, then composition fits. Notice that these are questions about rules in the business, and the answers can differ between organizations. That is why the textbook example of a diamond is rarely the same as yours. The goal is not to memorize a correct answer for every pair of classes. The goal is to reason explicitly about lifecycle dependence and write the reason down. In Assignment 4, Part B3, the reason is the part that earns the marks.
+
+## Studio and Equipment
+
+The figure on screen shows Studio and Equipment. Apply the test to Studio and Equipment. The case packet says a studio holds roughly thirty-five major equipment items, treadmills, bikes, racks and benches. Now make an assumption, and call it an assumption, because the packet does not say it. Suppose Pulse can move a treadmill from one studio to another when a studio is refitted, or sell it. Then the treadmill has a life independent of any single studio, and it can change wholes. That points to aggregation. Hollow diamond at Studio. One at the Studio end, because an item sits in exactly one studio at a time, and zero or more at the Equipment end, because a new studio might start with none. This is the choice in the Assignment 4 solution key, and notice what the key's justification is built on. Not that the classes are related, which would be true of any association, but that ownership is weak, and the equipment record does not have to disappear if the studio association ends.
+
+## Equipment and MaintenanceRecord
+
+The figure on screen shows two readings of Equipment and MaintenanceRecord. Now the harder pair, Equipment and MaintenanceRecord. A maintenance record, reported on this date, resolved on that date, means nothing without the machine it describes, and it belongs to exactly one machine. That reads like composition, with a filled diamond at Equipment. Yet the canonical Pulse model draws a plain association here, and you should understand why. The lifetime test is about the model's rule, not about what happens to rows in a database. Pulse wants an audit trail. When a bike is retired, its repair history should stay available, perhaps for warranty claims. If the records survive the equipment's retirement, then deleted with the whole is false, and composition overclaims. So both answers are defensible, as long as you state the reason. A filled diamond because records never outlive the item and are removed with it. A plain association because the history is kept. What is not defensible is picking a diamond with no reason at all.
+
+## The Whole End, and When to Use Neither
+
+The figure on screen shows the whole end of the line, and the case for neither diamond. Two last points. First, the multiplicity at the whole's end. In a composition it is one, or zero or one if the part can briefly be unattached. It is never many, because a part belongs to one whole at a time. In an aggregation you will also normally see one in this course. The Unified Modeling Language does technically allow a part to be shared between several wholes, but a many-valued whole is nearly always a sign that the line was drawn backwards, or that the relationship is really a plain association. Lab 2 encodes that review rule in code. Its checker flags any aggregation or composition whose whole end is many-valued. Second, when to use neither. A Booking is not a part of a Member, even though a member has bookings. Most associations in a domain model are plain, and many experienced modelers use only composition. Use a diamond when you can say in one sentence which end is the whole and what happens to the parts if it disappears.
+
+## Recap
+
+Recap. The diamond always goes at the whole. Hollow means the part can live on or move. Filled means the part belongs to one whole and goes with it. Choose with the lifetime test and write the reason, and remember that most relationships are plain associations.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Imagine Pulse Fitness adds lockers. Each locker is bolted to one studio and is scrapped if the studio closes. For each of three pairs, choose plain association, aggregation or composition, and say which end gets the diamond. One, Studio and Locker. Two, Member and Booking. Three, Equipment and MaintenanceRecord, if the company keeps repair history after a machine is retired. Give yourself about a hundred seconds.
+
+## The Answer
+
+The answers are on screen. Here is how that comes apart. Studio and Locker is composition, with the filled diamond at the Studio end. A locker is bolted to exactly one studio, it cannot be shared with another, and if the studio closes the lockers are scrapped with it. So the multiplicity at the Studio end is one, and at the Locker end it is zero or more. Member and Booking is a plain association. A booking is something a member makes, and it is also tied to a class session, so it is not a part of the member. If you put a diamond there, you are claiming that cancelling a membership deletes the booking history, which is rarely what anyone wants. Equipment and MaintenanceRecord depends on a rule. If the repair history is kept after the machine is retired, the records outlive their equipment item, so composition overclaims and a plain association is right. Notice that I never asked which answer you felt was right. I asked what happens to the part when the whole disappears.
+
+## Bridge to Part 3
+
+That is Part 2. A diamond makes a whole-part claim, and you now have a test for it. But there is a different idea that also gets its own symbol on a line: one class being a more specific kind of another. In Part 3, we learn generalization, the hollow triangle and the is-a test, and then we begin the seven-defect checklist with the most damaging one, the numbers on the line.

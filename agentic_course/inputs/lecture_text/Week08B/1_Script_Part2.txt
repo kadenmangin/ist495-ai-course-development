@@ -1,0 +1,56 @@
+WEEK 8, LECTURE B, PART 2 OF 6
+Six Trade-offs, and the True Cost of Each Option
+
+[ON-SCREEN FIGURES (upload as sources): 2_Control_and_Fit.png at control and fit; 3_Time_to_Value_Bars.png at time to value; 4_Integration_and_Risk.png at integration and risk; 5_Skills_and_Lock_in.png at skills and lock-in; 6_Tradeoff_Summary.png at the trade-off summary; 7_TCO_and_Cost_Table.png at total cost and the cost table; 8_Hidden_Costs.png at hidden costs.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture B, Part 2 of 6. In Part 1 we saw that the first design decision is how the system will be acquired: custom, packaged, outsourced, or a mix. We separated configuration, customization and workaround. And we met the facts the case packet fixes before any vendor is called: an eight-month deadline, a three hundred ten thousand dollar one-time ceiling, no disrupted bookings, a fifth studio in about ten months, three disconnected tools and no developers on staff. Now we compare the options on six trade-offs, and on cost.
+
+## Control and Fit
+
+The figure on screen shows control and fit. Six trade-offs, one at a time, with cost to follow in its own section. First, control and fit. A custom system fits by construction. The Booking state machine you drew in Week 7, with its Waitlisted state and the priority rule for Elite members, can be implemented exactly as modelled. A package fits the market its vendor had in mind. For classes, bookings, waitlists and check-in, that is usually a good fit, because many fitness businesses need the same things. Where Pulse is unusual, the fit degrades into settings, customization and workarounds. Equipment tracking, with a condition status and a maintenance history for each of about thirty-five machines per studio, is the likely gap, since it is not a booking function. Control is the other half. A custom roadmap is Pulse's roadmap. A package's roadmap belongs to its vendor. The honest question is whether control is worth paying for in each capability. A booking calendar is not what makes a boutique studio special.
+
+## Time to Value
+
+The figure on screen shows time to value as bars. Second, time to value. This is how soon real members and staff get use from the system, and at Pulse it is not a preference, it is a gate. Look at the bars. They are illustrative estimates I made up for this lecture, of the months of work on the booking critical path after the decision. A custom build, at about five and a half months, starts from nothing. Architecture, construction and testing are all still ahead. A package, at about two months, starts from a working product, and the work is configuration, loading data and connecting to other systems. Outsourcing, at about four and a half, includes the weeks it takes to pick a firm and sign a contract before anyone writes a line of code. Now draw the line. Decision in month four, conversion starting around month seven. That leaves three months. Anything whose bar crosses that line is not a slower option. It is a failed option.
+
+## Integration
+
+The figure on screen shows integration and risk. Third, integration. Pulse's pain is not only that ClassSpot is going away. It is that front-desk staff re-enter the same member information in two systems, and corporate cannot see what equipment is broken. So judge each option by how much of the gap it closes. A packaged booking platform replaces ClassSpot, and it usually connects to billing and the payment gateway through interfaces the vendor publishes. But unless it includes equipment tracking, the paper binder stays, and one of the three tools is as disconnected as before. A custom build can use one data model across booking, membership and equipment, which closes the gap most cleanly. Pulse also chooses how the connections to FitBill and the payment gateway work. An outsourced build can do the same, but only as well as Pulse describes the interfaces in the specification.
+
+## Risk
+
+Fourth, risk, and the rule is that every option moves risk rather than removing it. Custom development puts construction risk on Pulse, which means estimating errors, defects, security, and key-person dependence, the danger that the one or two people who understand the code leave. A package carries far less construction risk, because it already runs in daily use elsewhere, but it brings fit risk, a gap discovered late, and vendor risk, which means the supplier changes its terms, is bought or fails. Outsourcing shifts some construction risk to the firm on paper, yet if the firm delivers late or badly, the members and the front desk still feel it, and the contract is slow to correct. So do not ask which option is least risky. Ask which risks Pulse is equipped to manage. A company with no developers is badly equipped for the first one.
+
+## Skills and Lock-in
+
+The figure on screen shows skills and lock-in. Fifth, skills. The case describes a corporate team of an owner, two operations staff and a bookkeeper. There is no development group. Building in-house therefore starts with hiring or contracting, which blurs the line with outsourcing. A package needs configuration skill and vendor management, which operations staff can learn. Outsourcing needs strong specification and contract skills, because the firm builds exactly what is written and charges for changes. Sixth, lock-in, which is the cost of leaving. Pulse already holds a live example. ClassSpot is withdrawing a tier and Pulse has no say. Packaged software can recreate that exposure with a new vendor, unless the contract guarantees data export in a usable format, notice before price or feature changes, and help with an exit. Custom code removes vendor lock-in and creates key-person lock-in. Outsourced code can lock Pulse in to the firm that holds the knowledge, even when Pulse legally owns it.
+
+## Recap
+
+The figure on screen summarizes the six trade-offs. The hybrid column is held back for Part 3. Quick recap. Custom fits best and costs the most time. A package is fastest and fits the mainstream, with a likely gap at equipment. Integration, risk and skills each point to a different mix of strengths. Every option moves risk rather than removing it, and lock-in has a different face for each: a vendor, a firm, or a few key people.
+
+## Total Cost of Ownership
+
+The figure on screen shows total cost of ownership. Now cost, where the most mistakes are made. The first number everybody asks for is the price. The first mistake is treating that number as the cost. Total cost of ownership, usually shortened to TCO, counts everything an option will cost across its life. That includes the build or license cost, the running cost, support, change, and what it costs to leave. For Pulse there is a second reason to look past the first invoice. The case packet sets a one-time ceiling of three hundred ten thousand dollars and puts hosting and subscription costs in a separate operating line. So a decision judged only against the ceiling is blind to the running cost. A cheap license with a rich subscription passes the ceiling and quietly costs more every year. Total cost is how you see it.
+
+## The Numbers
+
+The cost table is on screen. Here are the numbers, and I want to be clear that every one apart from the ceiling is an illustrative assumption made up for this lecture. The packet's indicative cost picture puts the core build-or-license line at one hundred forty thousand dollars, and the other one-time lines, analysis, migration, hardware, testing, training, management and contingency, at one hundred seventy thousand together. I keep those other lines fixed, which is a simplification, and swap in an estimate for the core line. Custom is two hundred fifteen thousand, so a one-time total of three hundred eighty-five thousand, which breaks the ceiling. Packaged is seventy-five thousand, total two hundred forty-five. Outsourced is one hundred ninety thousand, total three hundred sixty, over the ceiling again. Hybrid is one hundred twenty thousand, total two hundred ninety. Running costs run from forty-eight to fifty-eight thousand a year. These are shapes, not forecasts.
+
+## Hidden Costs of Building and Buying
+
+The figure on screen shows the hidden costs. Now the hidden costs, and the point is that both sides have them. When you build, maintenance never ends. Fixes, security updates, hosting and small changes to business rules all fall on Pulse. The knowledge lives in a few heads, and replacing them is slow. You spend effort reinventing commodity features, such as calendars, accounts and notifications, that give Pulse no advantage. And you test it all yourself, while a package arrives already tested by other customers. When you buy, per-studio fees that look small at four locations grow when Northside opens and again for a sixth. Every requirement the product cannot cover costs money, as customization or as a workaround. The connections to FitBill and the payment gateway need upkeep whenever either side changes. Prices move at renewal. And exit has a cost, because getting your data out in a usable form may be hard. Neither side is cheap in disguise.
+
+## Outsourcing, and Five Years
+
+Outsourcing has its own hidden costs. Someone at Pulse has to direct the firm, review its work and approve milestones. Every gap in the specification becomes a priced change order, so a vague requirement is cheap to write and expensive to fix. When the firm leaves, Pulse needs documentation and a handover, or it pays again for the knowledge. And a fixed price usually covers delivery only, so fixes after go-live often need a separate support agreement. Now look at five years. Counting the core line plus five years of running cost, custom comes to four hundred seventy-five thousand, packaged three hundred fifteen, outsourced four hundred forty, hybrid four hundred ten. But the packaged bar is not like for like. It is cheaper partly because it does less. Equipment stays on paper, and the cost of that is real but sits in a spreadsheet nobody has priced. Compare costs only after you have said what each option leaves unmet.
+
+## Recap
+
+Quick recap. Total cost of ownership counts running, change and exit costs, not only the first invoice. Building, buying and outsourcing all have hidden costs, just in different places. A cost comparison is fair only when each option does the same job, so state what an option leaves unmet.
+
+## Bridge to Part 3
+
+That is Part 2. Six trade-offs, and a total cost that counts the hidden costs on every side. In Part 3, we start with a short exercise on the hybrid option. Then we see why the hybrid fits Pulse, how a request for proposal and a scripted demonstration produce evidence, and what a contract must contain.

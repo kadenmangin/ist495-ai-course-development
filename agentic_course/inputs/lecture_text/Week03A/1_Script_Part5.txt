@@ -1,0 +1,56 @@
+WEEK 3, LECTURE A, PART 5 OF 6
+The Project Charter and a Compact Business Case
+
+[ON-SCREEN FIGURES (upload as sources, in this order): 2_Charter_At_A_Glance.png at the charter and constraints sections; 3_Objectives.png at the objectives section; 4_Timeline.png at the milestones section; 5_Options_Table.png at the three-options section.]
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture A, Part 5 of 6. In Part 4 we finished the third feasibility lens, organizational feasibility, and learned the five parts of a business case. We scored the three Pulse options on a scorecard and saw that the weights, not just the scores, decide the winner. Now we turn a recommendation into something a project can start from: the charter.
+
+## The Project Charter
+
+Once the committee accepts a recommendation, the project needs formal authorization. That is the job of the project charter. It is short, usually one to three pages, and it is written at a high altitude. It states the purpose and justification, tied to the business case. It lists measurable objectives and success criteria. It describes the high-level scope, including what is excluded. It names the main risks, a summary timeline and budget, the key stakeholders, the project lead and that lead's authority, and it carries the sponsor's signature. What it does not contain is just as important. No use-case diagrams, no class diagrams, no detailed schedule. Those are the products of the analysis and design weeks that follow, and putting them in a charter means you are modeling before anyone has agreed that the project exists. The charter authorizes, directs and limits. It does not design.
+
+## Writing Measurable Objectives
+
+Most charters go soft at the objectives. An objective is useful only if someone could tell, on a particular date, whether it was met. Reduce booking complaints is a wish. Compare it with this: reduce booking-related complaints from about one hundred fifty a month to under forty a month within ninety days of each studio's go-live. That sentence has a baseline, a target and a deadline. Anyone can check it. Likewise, launch before the deadline becomes: all four studios live on PBMS booking by Month Eight, the ClassSpot sunset date. For Assignment One you need at least four objectives like this, touching the hard deadline, the budget, a booking-experience measure and equipment visibility. Try this test on each one you write. Ask, what number would I look at, on what date, to decide if this succeeded? If you cannot answer, rewrite it. Notice that the case packet already gives you most of the baselines.
+
+## Constraints vs. Assumptions
+
+Charters also separate constraints from assumptions, and students mix them up all the time. A constraint is a hard limit that holds unless someone with authority formally changes it. For Pulse, three of them: bookings must be live at all studios before the ClassSpot tier ends in eight months, one-time spending is held to three hundred ten thousand dollars, and active bookings must not be disrupted at go-live. An assumption is something you treat as true for planning that might turn out false. The payment gateway has a usable interface. Front-desk turnover does not spike during rollout. Studio Wi-Fi is good enough for check-in. Here is the useful habit. Every assumption is a candidate risk. If you write an assumption in a form that you can check later, then when it fails you have already told the sponsor it might. That is far better than discovering it in month six.
+
+## Scope, Exclusions and Governance
+
+Two more charter pieces. Scope, at charter altitude, is a paragraph and an exclusion list, not a diagram. For Pulse: PBMS covers membership management, class scheduling and booking with waitlists, front-desk check-in, equipment tracking and cross-studio reporting, including the planned fifth studio. Out of scope: payment processing itself, a public marketing website, a loyalty program, franchise support, and nutrition and wellness tracking. Exclusions protect you, because in month four someone will ask for one of them, and you will be able to point to what was agreed. The second piece is governance, which just means answering in advance who decides what. A reasonable pattern is that the project lead approves changes with no schedule or budget impact, while anything touching the deadline, the three hundred ten thousand dollar ceiling, or scope across studios goes to the steering group. A signature block makes it real.
+
+## The Analyst's Contribution to the Baseline Plan
+
+What does the analyst contribute to the baseline plan? Not a full schedule. That is a project-management artifact. You contribute planning inputs: a phase-level timeline tied to the life cycle, the skills needed in each phase, the top risks to the schedule, and the milestones a steering group will actually track. For Pulse, those milestones are feasibility approved, requirements signed off, design strategy decided, architecture and design approved, construction complete, and each studio converted, all before Month Eight. Notice how one risk dominates: if the build-or-buy decision slips past Month Four, architecture and construction get squeezed against a fixed deadline. Finally, here is how today maps to Assignment One. Part A uses initiation, the three feasibility lenses and the business case. Part B uses the charter ideas from this segment. Build on the case packet, and label any assumption you add.
+
+## Recap: The Charter
+
+To recap. The charter authorizes a project at a high altitude and leaves modeling for later. A measurable objective has a baseline, a target and a deadline. Constraints are hard limits, and assumptions are beliefs that could be wrong, so treat them as candidate risks. And state who decides what before the first change request arrives.
+
+## Assembling the Business Case: The Problem, Quantified
+
+Let's assemble a compact business case for the steering group, from start to finish, and watch the reasoning at each step. Start with the problem, quantified. ClassSpot's small-business tier ends in eight months. Today, booking problems generate about one hundred fifty or more complaints a month. About twelve percent of booked seats are no-shows, partly because there is no reliable cancellation and waitlist flow. Equipment condition lives in paper binders, so corporate cannot see what is broken, and members sometimes find broken equipment before staff do. Three tools, which are ClassSpot, FitBill and paper, do not talk to each other. And Northside cannot launch on this patchwork. Now the cost of inaction. If Pulse does nothing, booking stops at Month Eight. That is not a gradual decline. It is a cliff, and it lands on all four studios at once.
+
+## Options One and Two: Do Nothing and the Stopgap
+
+Option one, do nothing. Cost near zero today. Technical feasibility is trivial, because there is nothing to build. Economic feasibility looks free but ignores the cliff. Organizational feasibility fails the moment ClassSpot switches off, because nobody can book. Verdict: reject, with that reasoning on the page so the committee sees what it is declining. Option two, the stopgap. Migrate only booking to another off-the-shelf consumer app, for roughly twenty to thirty thousand dollars plus subscription fees. Technical feasibility is high because little integration is needed. Economically it is cheap now, but it leaves equipment visibility and the three-tool problem untouched, and the chain will probably outgrow it, so the cost is deferred rather than avoided. Organizationally it is low disruption, yet front-desk staff still juggle several tools. Verdict: feasible, but it does not solve the real problem. Keep it as a fallback.
+
+## Option Three: The Full PBMS Program
+
+Option three, the full PBMS program at about three hundred ten thousand dollars one time, plus hosting. Technically, there is real but manageable risk, concentrated in the payment gateway integration and the open build-or-buy decision. The mitigation is to test the gateway interface early and settle the acquisition choice by Month Four. Economically, payback looks plausible in our illustrative model, but it depends on benefits the case does not quantify. Organizationally, the risk is real. Instructors are attached to ClassSpot, and front-desk turnover makes training a constant cost. The mitigation is a protected change-management line, which the case sizes at twenty thousand dollars, plus a phased studio-by-studio conversion so no existing booking is lost. Notice that every risk in this paragraph has a response attached. That is what makes it a feasibility read instead of a worry list.
+
+## The Economics, With Its Caveat
+
+Now the economics, with its caveat. Using our illustrative assumptions, payback is about sixteen months after go-live. Over thirty-six months, the net is about three hundred eighty-five thousand dollars, which is a return of about ninety-two percent on total costs of four hundred eighteen thousand. Measured from kickoff, with eight months of building, that puts break-even around month twenty-four. Those figures are illustrations. The thing to carry into the steering meeting is the sensitivity. About sixty-four percent of the benefit rests on members kept. If only sixty percent of benefits arrive, payback moves to about thirty months from go-live. So the economic read does not say, this will pay back in sixteen months. It says, this pays back in a reasonable time if retention improves as estimated, and here is how we will find out early.
+
+## The Recommendation and Its Fallback Trigger
+
+Now the recommendation. Approve the full PBMS program, with a phased studio-by-studio conversion. The reasoning is short. The stopgap is a deferred cost, not an avoided one, and do nothing ends bookings at Month Eight. The key assumption goes right on the page: the retention and no-show benefits arrive roughly as estimated. Because that assumption carries so much weight, the steering group should track two measures from the first studio's go-live, the complaint count and the no-show rate. Then add one more sentence that most business cases lack, a fallback trigger. If the build-or-buy decision has not been made by Month Four, the steering group reconsiders the stopgap for booking only. A recommendation with a named assumption and a trigger is not weaker for admitting what could go wrong. It is the only kind a careful committee will trust.
+
+## Bridge to Part 6
+
+You now have every piece of the Assignment One toolkit. In our last part, we contrast weak and strong versions of each piece, walk through the five mistakes that cost the most points, and pull the whole planning phase together.

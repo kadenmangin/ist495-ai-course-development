@@ -1,0 +1,44 @@
+WEEK 5, LECTURE A, PART 2 OF 6
+Traceability and the Traceability Matrix
+
+[ON-SCREEN FIGURES (upload as sources): 2_Traceability_Chain.png at the opening of the traceability section; 3_Forward_and_Backward.png at the two directions; 4_Four_Payoffs.png at the four payoffs and the many-to-many note; 5_Matrix_Patterns.png at the matrix and its patterns.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture A, Part 2 of 6. In Part 1 we saw that a requirements definition is an outline of numbered statements that sponsor, designer and tester can all use. Every row carries an identifier, type, priority, source and status. The sponsor's sign-off creates the baseline, and later changes arrive as change requests, judged by what they touch. That last phrase is where we pick up, because to know what a change touches, you need the links.
+
+## Traceability: One Thread from Need to Test
+
+The figure on screen shows one real Pulse thread, with an identifier at every stage. Traceability is the ability to follow an item from where it came from to where it ends up. For requirements, the chain runs from a business need, to a requirement that expresses it, to a use case that delivers it to a user, to a design element that implements it, to a test that proves it. Here is one real Pulse thread. The business need, BR-1, says members should start classes on time, so check-in must not create a queue. The requirement, FR-12, says an associate can find a booking by typing the first letters of the member's name and check the member in. The use case, UC-06, is Check In at Front Desk. Later, the design will include a check-in operation on the Booking class, and the test will search by first letters and check in under peak load. Each box keeps a stable identifier, so a link never depends on wording. This week you can build the first three links. The last two arrive in the design and testing phases.
+
+## Forward and Backward
+
+The figure on screen sets forward and backward traceability side by side. Traceability runs in two directions, and each direction answers a different question. Forward traceability starts at a need and asks whether it reaches the end. Does BR-1 have requirements? Does each requirement have a use case? Does each use case have a test? A break in that chain is a gap, which is a promise nobody will keep. Backward traceability starts at something built or planned and asks why it exists. Which requirement does UC-06 answer to? A use case or feature with no requirement behind it is an orphan. An orphan has exactly two possible explanations. Either it is gold plating, which is extra scope that nobody approved and somebody will pay for. Or it reveals that a real requirement is missing from the document, and the use case is the first sign. In both cases someone has to make a decision. That is why orphans are not harmless clutter. They are questions the document has not yet answered.
+
+## Four Payoffs, and Why Impact Analysis Matters Most
+
+The figure on screen lists the four payoffs. Four practical payoffs justify the effort. The first is coverage. Before design begins you can show the sponsor that every approved requirement is addressed by something in the model. The second is justification. Every use case, class and screen has a reason, so when a stakeholder asks why are we building this, the answer is a row, not an opinion. The third is impact analysis. When a requirement changes, the links tell you which use cases, designs and tests to revisit. The Harbor instructor's request would show up as FR-03 reaching the waitlist use case and the cancel-a-booking use case, and later the Booking class and its tests. The fourth is test planning and acceptance. Testers get a list of what must be demonstrated, and the sponsor can see which requirements have passed. Notice that the third payoff is the one that saves meetings. The other three make the document better. Impact analysis makes it answer questions on a deadline.
+
+## A Many-to-Many Chain, and How Far to Go
+
+The chain is not a straight line, and that surprises beginners. It is many-to-many. One requirement can need several use cases. At Pulse, a member always seeing whether a booking is Confirmed or Waitlisted touches booking, joining a waitlist and cancelling. And one use case can serve several requirements, as when check-in serves both the booking list and the speed target. That is normal and healthy. What is not normal is a requirement with zero links, or a use case with no requirement behind it. Another question is how far down the chain to go. For a project the size of PBMS, a spreadsheet with stable identifiers is plenty, and dedicated requirements tools do the same job with more automation when a team grows large. Whatever the tool, the principle holds. The effort belongs where a decision depends on the answer, so trace every requirement to a use case, and extend the chain to design and tests as those artifacts appear.
+
+## Recap
+
+Recap. Traceability follows an item from need to requirement to use case, then later to design and test. Forward tracing exposes gaps, backward tracing exposes orphans, and links are many-to-many. A requirement with no link and a use case with no requirement both demand a decision.
+
+## The Traceability Matrix and the Word Realizes
+
+The simplest working tool is the traceability matrix. Put the requirements down the side and the use cases across the top, and mark a cell when the use case realizes the requirement. Look closely at that verb, because it is where most matrices go wrong. A mark means this use case delivers that requirement. It does not mean they both involve bookings, or both appear in the same meeting notes, or both feel related. If you cannot finish the sentence, UC-06 delivers FR-12 by, and say how, then the mark does not belong. A matrix that links everything to everything looks thorough and tells you nothing, in the same way that a map with every road highlighted tells you nothing. The test of a good matrix is that it can be wrong in visible ways. When it is wrong, the mistake has a shape you can see before you read a single word, and that shape is what the next few minutes are about.
+
+## Gaps and Orphans in the Matrix
+
+The table on screen lists the patterns to look for in the matrix. Start with the two defects that matter most. A row with no marks is a gap. It is a requirement that no use case delivers, so nothing will be built or tested for it. The repair is to write or find the use case, or to ask whether the requirement is real. Sometimes the answer is that the statement was a wish that never survived review. A column with no marks is an orphan. It is a use case that answers to no requirement. Here you have to decide between two readings. If the use case is something nobody approved, it is gold plating, and you drop it or log it as a future enhancement. If the use case describes something the business obviously needs, then the requirement list is missing a row, and the repair is to write it, with a source and a priority, before the use case gets any further. The point to remember is that a gap and an orphan often belong to each other. A use case with a slightly different name from a requirement is the classic case.
+
+## Crowded Rows, Crowded Columns and Cross-Cutting Qualities
+
+Crowded rows and columns are the other two patterns. A row with many marks is usually a compound requirement. At Pulse, FR-09 says the system supports membership signup, tier changes, freezes and cancellations. It marks four use cases, because it bundles four behaviors. Split it into singular statements so each can be traced, prioritized and tested alone. A column with many marks signals an oversized use case, a whole subsystem hiding under one name. Manage memberships is the textbook example, and a use case an actor would not recognize as one goal should be split. Then there is a pattern that looks like a defect and is not. NFR-02 says a fifth studio can be added without redesigning the data model. It has no use case, and it should not have one, because scalability is a quality of the whole system, not a goal a user performs. Forcing a mark there would be false precision. You trace it later, to the architecture and data design, and to a test.
+
+## Bridge to Part 3
+
+That is Part 2. A mark in the matrix means the use case realizes the requirement. An empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement. In Part 3 we try the matrix on a rough first draft, work an exercise, and then separate the three documents that frame the analysis phase.

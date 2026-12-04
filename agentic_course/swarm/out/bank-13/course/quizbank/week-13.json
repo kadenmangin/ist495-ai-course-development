@@ -1,0 +1,957 @@
+{
+  "id": "week-13-quiz",
+  "kind": "quiz",
+  "week": 13,
+  "title": "Week 13 Quiz: Physical architecture layer design",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w13-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 13,
+      "lecture": "13a",
+      "ref": "week-13-a#fig-w13a-architectures",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q01-v1",
+          "prompt": "A reporting program installed on each Pulse manager laptop holds the report rules and sends queries to one central database server, which returns only the rows each query asks for. Which architecture is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Server-based"
+            },
+            {
+              "id": "b",
+              "t": "Client-based"
+            },
+            {
+              "id": "c",
+              "t": "Two-tier client-server"
+            },
+            {
+              "id": "d",
+              "t": "Three-tier client-server"
+            }
+          ],
+          "answer": "c",
+          "explain": "The laptop runs presentation and application logic, and the database server runs data access and storage and answers queries. That split is two-tier client-server. See Week 13 Lecture A, Client-server: two-tier, three-tier and n-tier.",
+          "feedback": {
+            "a": "In a server-based design the server runs all four functions and the client is only a terminal.",
+            "b": "In a client-based design the server only stores files and cannot answer a query.",
+            "d": "Three tiers would need a separate application server holding the rules."
+          }
+        },
+        {
+          "id": "w13-q01-v2",
+          "prompt": "Front-desk tablets at Pulse run only a browser that shows screens. A separate application server holds the seat rule and the tier rule, and a database server holds the tables. Which architecture is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Server-based"
+            },
+            {
+              "id": "b",
+              "t": "Two-tier client-server"
+            },
+            {
+              "id": "c",
+              "t": "Client-based"
+            },
+            {
+              "id": "d",
+              "t": "Three-tier client-server"
+            }
+          ],
+          "answer": "d",
+          "explain": "Presentation sits on the client, application logic on its own application server, and data on a database server, which makes three tiers. See Week 13 Lecture A, Client-server: two-tier, three-tier and n-tier.",
+          "feedback": {
+            "a": "Server-based puts all four functions on one host, not on separate application and database servers.",
+            "b": "Two-tier would put the business rules on the client, but here the browser only presents.",
+            "c": "In a client-based design the server would only store files."
+          }
+        },
+        {
+          "id": "w13-q01-v3",
+          "prompt": "Four studio coordinators open the same equipment spreadsheet from a shared drive. Each PC loads the whole file, applies the rules and searches it, and the shared drive only stores the file. Which architecture is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Server-based"
+            },
+            {
+              "id": "b",
+              "t": "Three-tier client-server"
+            },
+            {
+              "id": "c",
+              "t": "Client-based"
+            },
+            {
+              "id": "d",
+              "t": "Two-tier client-server"
+            }
+          ],
+          "answer": "c",
+          "explain": "The clients do presentation, application and data access logic, and the file server only stores files. That is client-based. See Week 13 Lecture A, Client-server: two-tier, three-tier and n-tier.",
+          "feedback": {
+            "a": "A server-based host would run all four functions itself.",
+            "b": "There is no application server and no database server answering requests.",
+            "d": "Two-tier needs a database server that returns only matching rows, which a plain file store cannot do."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q02",
+      "type": "numeric",
+      "points": 1,
+      "week": 13,
+      "lecture": "13a",
+      "ref": "week-13-a#client-based",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q02-v1",
+          "prompt": "A client-based Pulse tool keeps 10,000 member rows of about 200 bytes each in one file on a file server (illustrative; use 1 megabyte = 1,000,000 bytes). Each check-in makes the PC load the whole file and then save the whole file back. A studio handles 150 check-ins in a day. How many megabytes cross the network that day?",
+          "answer": 600,
+          "tolerance": 0,
+          "unit": "megabytes",
+          "explain": "The file is 10,000 x 200 = 2,000,000 bytes, or 2 MB. Loading and saving is 4 MB per check-in, and 150 x 4 = 600 MB. See Week 13 Lecture A, Client-based."
+        },
+        {
+          "id": "w13-q02-v2",
+          "prompt": "A client-based tool keeps 5,000 equipment-log rows of about 400 bytes each in one file on a shared drive (illustrative; use 1 megabyte = 1,000,000 bytes). Each lookup makes a PC load the whole file and then save it back. Coordinators make 200 lookups in a day. How many megabytes cross the network that day?",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "megabytes",
+          "explain": "The file is 5,000 x 400 = 2,000,000 bytes, or 2 MB. Loading and saving is 4 MB per lookup, and 200 x 4 = 800 MB. See Week 13 Lecture A, Client-based."
+        },
+        {
+          "id": "w13-q02-v3",
+          "prompt": "A client-based tool keeps 12,000 member rows of about 250 bytes each in one file on a file server (illustrative; use 1 megabyte = 1,000,000 bytes). Each check-in loads the whole file and saves it back. A studio handles 120 check-ins in a day. How many megabytes cross the network that day?",
+          "answer": 720,
+          "tolerance": 0,
+          "unit": "megabytes",
+          "explain": "The file is 12,000 x 250 = 3,000,000 bytes, or 3 MB. Loading and saving is 6 MB per check-in, and 120 x 6 = 720 MB. See Week 13 Lecture A, Client-based."
+        }
+      ]
+    },
+    {
+      "id": "w13-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 13,
+      "lecture": "13a",
+      "ref": "week-13-a#cloud-computing",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w13-q03-v1",
+          "prompt": "Pulse rents virtual machines and storage from a provider, then installs and patches the operating system, the runtime and PBMS itself. Which cloud service model is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Software as a service"
+            },
+            {
+              "id": "b",
+              "t": "Platform as a service"
+            },
+            {
+              "id": "c",
+              "t": "Infrastructure as a service"
+            },
+            {
+              "id": "d",
+              "t": "Private cloud"
+            }
+          ],
+          "answer": "c",
+          "explain": "Infrastructure as a service rents machines, storage and networking and leaves the operating system and everything above it to the customer. See Week 13 Lecture A, Cloud computing.",
+          "feedback": {
+            "a": "SaaS is a finished application that the customer only configures.",
+            "b": "With PaaS the provider also runs the operating system and runtime.",
+            "d": "Private cloud is a deployment model, not a service model."
+          }
+        },
+        {
+          "id": "w13-q03-v2",
+          "prompt": "A provider runs the servers, the operating system and the application runtime. Pulse uploads its own PBMS application and manages only that application and its data. Which cloud service model is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Infrastructure as a service"
+            },
+            {
+              "id": "b",
+              "t": "Platform as a service"
+            },
+            {
+              "id": "c",
+              "t": "Software as a service"
+            },
+            {
+              "id": "d",
+              "t": "Public cloud"
+            }
+          ],
+          "answer": "b",
+          "explain": "Platform as a service leaves the customer the application and the data and gives the provider the layers beneath. See Week 13 Lecture A, Cloud computing.",
+          "feedback": {
+            "a": "With IaaS the customer would install and patch the operating system and runtime.",
+            "c": "With SaaS the customer would not deploy its own application at all.",
+            "d": "Public cloud is a deployment model, not a service model."
+          }
+        },
+        {
+          "id": "w13-q03-v3",
+          "prompt": "A vendor runs a finished booking tool on its own systems. Pulse signs up, configures class types and owns its member data, and the vendor runs everything else. Which cloud service model is this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Infrastructure as a service"
+            },
+            {
+              "id": "b",
+              "t": "Platform as a service"
+            },
+            {
+              "id": "c",
+              "t": "Hybrid cloud"
+            },
+            {
+              "id": "d",
+              "t": "Software as a service"
+            }
+          ],
+          "answer": "d",
+          "explain": "Software as a service delivers a finished application. The customer configures it and owns its data, and the provider runs every other layer. See Week 13 Lecture A, Cloud computing.",
+          "feedback": {
+            "a": "With IaaS the customer would manage the operating system and the application.",
+            "b": "With PaaS the customer would deploy its own application code.",
+            "c": "Hybrid cloud is a deployment model that combines private and public clouds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 13,
+      "lecture": "13a",
+      "ref": "week-13-a#nonfunctional-requirements-that-shape-the-architecture",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w13-q04-v1",
+          "prompt": "A team sorts five Pulse requirements into the four requirement families. Which TWO belong in the performance family?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Check-in is confirmed within 3 seconds for 95% of check-ins at the desk"
+            },
+            {
+              "id": "b",
+              "t": "A studio manager can add a class type without a developer"
+            },
+            {
+              "id": "c",
+              "t": "Booking stays available for 99.5% of the minutes in a 30-day month"
+            },
+            {
+              "id": "d",
+              "t": "Files uploaded to PBMS are scanned before they are stored"
+            },
+            {
+              "id": "e",
+              "t": "PBMS works in a browser on tablets and phones"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Response time is a speed requirement and monthly uptime is availability, and both are performance requirements. The other three are customization, virus control and technical environment. See Week 13 Lecture A, Nonfunctional requirements that shape the architecture.",
+          "feedback": {
+            "b": "Letting local users change settings is customization, a cultural and political requirement.",
+            "d": "Scanning for malicious files is virus control, a security requirement.",
+            "e": "Needing browsers on tablets and phones is a technical environment requirement, an operational one."
+          }
+        },
+        {
+          "id": "w13-q04-v2",
+          "prompt": "A team sorts five Pulse requirements into the four requirement families. Which TWO belong in the security family?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A fifth studio is added as data with no redesign"
+            },
+            {
+              "id": "b",
+              "t": "A lost tablet exposes at most the day's roster, and that roster is encrypted"
+            },
+            {
+              "id": "c",
+              "t": "The system handles about 250 check-ins on a weekend day at one studio"
+            },
+            {
+              "id": "d",
+              "t": "Instructors see only their own class lists"
+            },
+            {
+              "id": "e",
+              "t": "A new associate checks in unaided after a short walkthrough"
+            }
+          ],
+          "answer": [
+            "b",
+            "d"
+          ],
+          "explain": "Encrypting data on a device and limiting who sees what are security requirements (encryption and access control). The others are maintainability, capacity and a cultural norm. See Week 13 Lecture A, Nonfunctional requirements that shape the architecture.",
+          "feedback": {
+            "a": "Adding a studio without redesign is maintainability, an operational requirement.",
+            "c": "Expected volume is capacity, a performance requirement.",
+            "e": "Staff turnover and training expectations are cultural norms."
+          }
+        },
+        {
+          "id": "w13-q04-v3",
+          "prompt": "A team sorts five Pulse requirements into the four requirement families. Which TWO belong in the operational family?",
+          "options": [
+            {
+              "id": "a",
+              "t": "PBMS calls the existing payment gateway through its published interface"
+            },
+            {
+              "id": "b",
+              "t": "Check-in survives a 30-minute outage"
+            },
+            {
+              "id": "c",
+              "t": "PBMS runs on the common phone and tablet operating systems, not only one"
+            },
+            {
+              "id": "d",
+              "t": "Managers see reports for their own studio only"
+            },
+            {
+              "id": "e",
+              "t": "The gateway contract limits what member data PBMS may store"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Working with an existing system is system integration and running on several platforms is portability, and both are operational requirements. See Week 13 Lecture A, Nonfunctional requirements that shape the architecture.",
+          "feedback": {
+            "b": "Surviving an outage is an availability and reliability requirement, a performance one.",
+            "d": "Limiting who sees which reports is access control, a security requirement.",
+            "e": "A contract or law that limits what is stored is a legal requirement, in the cultural and political family."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 13,
+      "lecture": "13a",
+      "ref": "week-13-a#the-five-elements",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q05-v1",
+          "prompt": "A team's deployment diagram needs to show that the BookingService component runs on the application server. Which drawing is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Draw BookingService as a three-dimensional node box beside the server"
+            },
+            {
+              "id": "b",
+              "t": "Place a pbms-app artifact on the server node and join it to BookingService with a dashed arrow marked manifest"
+            },
+            {
+              "id": "c",
+              "t": "Draw BookingService as a solid line between the tablet and the server"
+            },
+            {
+              "id": "d",
+              "t": "Replace the application server node with a lollipop labeled BookingService"
+            }
+          ],
+          "answer": "b",
+          "explain": "A component is shown through the artifact that packages it. The artifact sits on a node, and a dashed manifest arrow links the two. See Week 13 Lecture A, The five elements.",
+          "feedback": {
+            "a": "A node is hardware or an execution environment, not a software component.",
+            "c": "A solid line is a communication path between nodes, not a software part.",
+            "d": "A lollipop is a provided interface, and it cannot stand in for a node."
+          }
+        },
+        {
+          "id": "w13-q05-v2",
+          "prompt": "A team draws the link between a front-desk tablet and the application server. Which drawing is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A dashed arrow marked manifest between the two nodes"
+            },
+            {
+              "id": "b",
+              "t": "An unlabeled line, because every path is the same"
+            },
+            {
+              "id": "c",
+              "t": "A solid line labeled with the protocol, such as HTTPS"
+            },
+            {
+              "id": "d",
+              "t": "A lollipop attached to the tablet node"
+            }
+          ],
+          "answer": "c",
+          "explain": "A communication path is a solid line between nodes, labeled with the protocol or medium, plus a multiplicity where several instances exist. See Week 13 Lecture A, The five elements.",
+          "feedback": {
+            "a": "A dashed manifest arrow links an artifact to a component, not two nodes.",
+            "b": "An unlabeled path hides the protocol, which a reviewer needs to see.",
+            "d": "A lollipop shows a provided interface, not a network path."
+          }
+        },
+        {
+          "id": "w13-q05-v3",
+          "prompt": "A team must show that the checkin-console file is deployed in the tablet's web browser. Which drawing is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Nest a checkin-console artifact inside the browser, drawn as an execution environment on the tablet node"
+            },
+            {
+              "id": "b",
+              "t": "Draw a class box named checkin-console with operations inside the tablet"
+            },
+            {
+              "id": "c",
+              "t": "Label a communication path from the tablet to itself checkin-console"
+            },
+            {
+              "id": "d",
+              "t": "Draw a socket on the tablet and call it checkin-console"
+            }
+          ],
+          "answer": "a",
+          "explain": "An artifact is a file, and nesting it inside a node or execution environment says it is deployed there. The browser is an execution environment hosted on the tablet. See Week 13 Lecture A, The five elements.",
+          "feedback": {
+            "b": "Class boxes belong to the class diagram, not the deployment diagram.",
+            "c": "A path joins two different nodes and is labeled with a protocol.",
+            "d": "A socket is a required interface, not a deployed file."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 13,
+      "lecture": "13b",
+      "ref": "week-13-b#adjectives-are-not-requirements",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q06-v1",
+          "prompt": "A manager says the monthly report must load quickly. Which rewrite is a testable nonfunctional requirement (all values illustrative)?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Reports should load quickly for managers"
+            },
+            {
+              "id": "b",
+              "t": "The report must be faster than the old spreadsheet"
+            },
+            {
+              "id": "c",
+              "t": "The monthly report opens in 4 seconds or less for 95 percent of manager requests on the first working day of the month, checked by timed runs with five managers"
+            },
+            {
+              "id": "d",
+              "t": "Report loading must be as quick as possible"
+            }
+          ],
+          "answer": "c",
+          "explain": "It has a measure (load time), a threshold (4 seconds for 95 percent), a condition (first working day) and a method (timed runs). The others hold only adjectives or a comparison. See Week 13 Lecture B, Adjectives are not requirements.",
+          "feedback": {
+            "a": "This is the original adjective with no number.",
+            "b": "A comparison with an old tool gives no threshold a tester can use.",
+            "d": "As quick as possible has no pass mark."
+          }
+        },
+        {
+          "id": "w13-q06-v2",
+          "prompt": "The sponsor says booking must never be down on Saturdays. Which rewrite is a testable nonfunctional requirement (all values illustrative)?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Booking should rarely go down on Saturdays"
+            },
+            {
+              "id": "b",
+              "t": "Booking must be highly reliable"
+            },
+            {
+              "id": "c",
+              "t": "Booking should be at least as reliable as the old app"
+            },
+            {
+              "id": "d",
+              "t": "Booking is available at least 99.9 percent of each calendar month, excluding announced maintenance, checked by an uptime monitor's monthly report"
+            }
+          ],
+          "answer": "d",
+          "explain": "It names a measure (availability), a threshold (99.9 percent), a condition (each calendar month with stated exclusions) and a method (the monitor's report). See Week 13 Lecture B, Adjectives are not requirements.",
+          "feedback": {
+            "a": "Rarely gives a tester no number.",
+            "b": "Highly reliable is an adjective.",
+            "c": "A comparison with an old app gives no threshold."
+          }
+        },
+        {
+          "id": "w13-q06-v3",
+          "prompt": "The studio managers say the console must be easy for new hires. Which rewrite is a testable nonfunctional requirement (all values illustrative)?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The console must be intuitive"
+            },
+            {
+              "id": "b",
+              "t": "A new front-desk associate completes a check-in unaided after one 30-minute training session, checked by an observed trial with new hires"
+            },
+            {
+              "id": "c",
+              "t": "The console should be friendlier than the old one"
+            },
+            {
+              "id": "d",
+              "t": "New staff should learn the console easily"
+            }
+          ],
+          "answer": "b",
+          "explain": "It states what is observed (an unaided check-in), a threshold (after one 30-minute session), a condition (a new associate) and a method (an observed trial). See Week 13 Lecture B, Adjectives are not requirements.",
+          "feedback": {
+            "a": "Intuitive cannot be tested.",
+            "c": "Friendlier than the old one is an unmeasured comparison.",
+            "d": "Easily is an adverb with no threshold."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q07",
+      "type": "numeric",
+      "points": 1,
+      "week": 13,
+      "lecture": "13b",
+      "ref": "week-13-b#parts-in-a-chain-multiply",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q07-v1",
+          "prompt": "A Pulse booking request passes through a load balancer, an application server and a database server in a chain, and every one must work. Each is 99.9 percent available (illustrative). What is the availability of the chain, in percent, to two decimal places?",
+          "answer": 99.7,
+          "tolerance": 0.02,
+          "unit": "percent",
+          "explain": "Parts in a chain multiply: 0.999 x 0.999 x 0.999 is about 0.9970, or 99.70 percent. See Week 13 Lecture B, Parts in a chain multiply."
+        },
+        {
+          "id": "w13-q07-v2",
+          "prompt": "A booking request needs one application server and one database server in a chain. Each is 99.5 percent available (illustrative). What is the availability of the chain, in percent, to two decimal places?",
+          "answer": 99.0,
+          "tolerance": 0.02,
+          "unit": "percent",
+          "explain": "Parts in a chain multiply: 0.995 x 0.995 is about 0.9900, or 99.00 percent. See Week 13 Lecture B, Parts in a chain multiply."
+        },
+        {
+          "id": "w13-q07-v3",
+          "prompt": "A booking request passes through a load balancer at 99.9 percent, an application server at 99.8 percent and a database server at 99.9 percent (illustrative), and every one must work. What is the availability of the chain, in percent, to two decimal places?",
+          "answer": 99.6,
+          "tolerance": 0.02,
+          "unit": "percent",
+          "explain": "Parts in a chain multiply: 0.999 x 0.998 x 0.999 is about 0.9960, or 99.60 percent. See Week 13 Lecture B, Parts in a chain multiply."
+        }
+      ]
+    },
+    {
+      "id": "w13-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 13,
+      "lecture": "13b",
+      "ref": "week-13-b#the-trace-runs-both-ways",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w13-q08-v1",
+          "prompt": "A team adds a separate web tier between the load balancer and the application server of the Pulse diagram. No requirement on the list calls for it, but a teammate says n-tier looks more professional. What does the backward check conclude?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It is an orphan decision: either gold plating or a sign that a real requirement is missing from the list"
+            },
+            {
+              "id": "b",
+              "t": "It is acceptable, because n-tier is the standard design for every system"
+            },
+            {
+              "id": "c",
+              "t": "It is a requirement in disguise, so it goes on the list unchanged"
+            },
+            {
+              "id": "d",
+              "t": "It improves availability, because every extra tier adds a copy"
+            }
+          ],
+          "answer": "a",
+          "explain": "A decision with no requirement behind it fails the backward check. It adds cost and another hop and lowers chain availability with no justification. See Week 13 Lecture B, The trace runs both ways.",
+          "feedback": {
+            "b": "Tier count has to be justified by requirements, because each tier adds machines and failure points.",
+            "c": "Adding it to the list without a reason would just hide the orphan.",
+            "d": "More tiers in a chain lower availability, because the parts multiply."
+          }
+        },
+        {
+          "id": "w13-q08-v2",
+          "prompt": "A team's diagram includes a separate analytics database node, but no requirement mentions reporting or analytics. What does the backward check conclude?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The node proves the requirements list is complete"
+            },
+            {
+              "id": "b",
+              "t": "The node is an orphan: it is extra scope nobody approved or it exposes a missing requirement"
+            },
+            {
+              "id": "c",
+              "t": "The node is fine, because spare capacity can never hurt"
+            },
+            {
+              "id": "d",
+              "t": "The node should be kept and its cost added to the operating line without comment"
+            }
+          ],
+          "answer": "b",
+          "explain": "Backward traceability asks which requirement each decision serves. With none, the node is gold plating or a hint of a missing requirement, and the team must decide which. See Week 13 Lecture B, The trace runs both ways.",
+          "feedback": {
+            "a": "A decision with no reason shows a gap, not completeness.",
+            "c": "Every node adds cost, a path and a possible failure.",
+            "d": "Unexplained cost is exactly what the backward check is meant to surface."
+          }
+        },
+        {
+          "id": "w13-q08-v3",
+          "prompt": "A team adds a caching server in front of the database. The expected load is about five requests a second and no requirement states a speed target that the current design misses. What does the backward check conclude?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The caching server serves the speed requirement, because caches are always faster"
+            },
+            {
+              "id": "b",
+              "t": "The caching server is justified because load may grow someday"
+            },
+            {
+              "id": "c",
+              "t": "The caching server should be added to the diagram and the requirements list left alone"
+            },
+            {
+              "id": "d",
+              "t": "The caching server has no requirement behind it, so it is either gold plating or a missing requirement that must be stated"
+            }
+          ],
+          "answer": "d",
+          "explain": "No requirement points at the caching server, so it fails the backward check. If speed really is at risk, the team should write the missing requirement with a number. See Week 13 Lecture B, The trace runs both ways.",
+          "feedback": {
+            "a": "There is no speed requirement for it to serve.",
+            "b": "Possible future growth is not a requirement, and it should be written down and priced if real.",
+            "c": "Changing the diagram without the list leaves a decision nobody can defend."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q09",
+      "type": "multi",
+      "points": 1,
+      "week": 13,
+      "lecture": "13b",
+      "ref": "week-13-b#ask-what-if-for-every-node-and-every-path",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w13-q09-v1",
+          "prompt": "The workshop design has a load balancer, two application server copies, a primary and a standby database, a tablet cache and a monitoring service, all in one cloud provider. Which TWO parts, if they alone fail, still stop the whole booking service?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The load balancer"
+            },
+            {
+              "id": "b",
+              "t": "The cloud provider that hosts every cloud node"
+            },
+            {
+              "id": "c",
+              "t": "One of the two application server copies"
+            },
+            {
+              "id": "d",
+              "t": "The standby database"
+            },
+            {
+              "id": "e",
+              "t": "The local cache on one tablet"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "The workshop design removes the application server and database single points with copies, but it still has one load balancer and one provider. The diagram must say so and say what happens when they fail. See Week 13 Lecture B, Ask what if for every node and every path.",
+          "feedback": {
+            "c": "The load balancer sends traffic to the other copy.",
+            "d": "The standby is a copy, and its failure leaves the primary running.",
+            "e": "One tablet's cache affects that tablet's check-in, not the whole service."
+          }
+        },
+        {
+          "id": "w13-q09-v2",
+          "prompt": "In the first draft of the PBMS diagram from Lecture 13A, which TWO parts were single points of failure for the booking service?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The one application server"
+            },
+            {
+              "id": "b",
+              "t": "A member's phone"
+            },
+            {
+              "id": "c",
+              "t": "The one database server"
+            },
+            {
+              "id": "d",
+              "t": "The monitoring service"
+            },
+            {
+              "id": "e",
+              "t": "The number of tablets in a studio"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "The first draft ran one application server and one database, so the failure of either stopped booking. The workshop adds copies to remove them. See Week 13 Lecture B, Ask what if for every node and every path.",
+          "feedback": {
+            "b": "Members' phones are many and independent, so one failing does not stop the service.",
+            "d": "The first draft has no monitoring service, and a monitor failing does not stop booking.",
+            "e": "Several tablets per studio is a multiplicity, not a single point."
+          }
+        },
+        {
+          "id": "w13-q09-v3",
+          "prompt": "Pulse opens Northside as a fifth studio on the workshop design, adding only a studio record and tablets. Which TWO parts still stop the whole booking service if they alone fail?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The primary database server"
+            },
+            {
+              "id": "b",
+              "t": "The load balancer"
+            },
+            {
+              "id": "c",
+              "t": "The cloud provider that hosts every cloud node"
+            },
+            {
+              "id": "d",
+              "t": "One of the two application server copies"
+            },
+            {
+              "id": "e",
+              "t": "Northside's local-cache.db file"
+            }
+          ],
+          "answer": [
+            "b",
+            "c"
+          ],
+          "explain": "A standby database and a second application copy cover those parts. The load balancer and the provider are still single points, and a diagram should state this openly. See Week 13 Lecture B, Ask what if for every node and every path.",
+          "feedback": {
+            "a": "The standby database takes over after failover.",
+            "d": "The other copy keeps serving requests.",
+            "e": "The cache affects check-in at one tablet, not the whole service."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w13-q10",
+      "type": "short",
+      "points": 1,
+      "week": 13,
+      "lecture": "13b",
+      "ref": "week-13-b#the-offline-trade-off-in-the-booking-state-machine",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w13-q10-v1",
+          "prompt": "A member taps check-in on the Harbor tablet at 9:55 for a 10:00 class while the studio link is down. The link returns at 11:10, after the class has ended, and the central booking is already NoShow. In two or three sentences, say what the analyst should do and why.",
+          "grading": {
+            "groups": [
+              [
+                "open question",
+                "ask",
+                "product owner",
+                "stakeholder",
+                "sponsor",
+                "confirm with",
+                "take it to",
+                "decision"
+              ],
+              [
+                "no transition",
+                "not defined",
+                "undefined",
+                "does not say",
+                "does not specify",
+                "not specified",
+                "gap",
+                "case does not",
+                "not covered",
+                "no rule"
+              ],
+              [
+                "invent",
+                "guess",
+                "assume",
+                "make up",
+                "made-up",
+                "not decide",
+                "silently"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The Booking state machine has no transition for checkIn in NoShow, so the case does not say what should win. The analyst records an open question with the options and their consequences and takes it to the product owner instead of inventing a rule.",
+          "explain": "The pair NoShow and checkIn is one of the pairs with no transition, so any rule would be invented. The finding is an open question for the product owner. See Week 13 Lecture B, The offline trade-off, in the Booking state machine."
+        },
+        {
+          "id": "w13-q10-v2",
+          "prompt": "A member cancels online at 9:50 while the front-desk tablet is offline, and the desk checks the member in at 9:55. When the link returns, the central booking is Cancelled and the queued check-in arrives. In two or three sentences, say what the analyst should do and why.",
+          "grading": {
+            "groups": [
+              [
+                "open question",
+                "ask",
+                "product owner",
+                "stakeholder",
+                "sponsor",
+                "confirm with",
+                "take it to",
+                "decision"
+              ],
+              [
+                "no transition",
+                "not defined",
+                "undefined",
+                "does not say",
+                "does not specify",
+                "not specified",
+                "gap",
+                "case does not",
+                "not covered",
+                "no rule"
+              ],
+              [
+                "invent",
+                "guess",
+                "assume",
+                "make up",
+                "made-up",
+                "not decide",
+                "silently"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "Cancelled has no transition for checkIn, and the case does not say whether the tablet's timestamp or the arrival order decides. The analyst writes this down as an open question for the product owner with the options and their consequences, not as an invented rule.",
+          "explain": "The state machine gives no transition for checkIn in Cancelled and the case does not settle which event wins, so the right output is an open question. See Week 13 Lecture B, The offline trade-off, in the Booking state machine."
+        },
+        {
+          "id": "w13-q10-v3",
+          "prompt": "At 17:55 a member taps check-in on an offline studio tablet for a class at 18:00. The link returns at 19:30, after the class has ended, and the central booking has already moved to NoShow. In two or three sentences, say what the analyst should do and why.",
+          "grading": {
+            "groups": [
+              [
+                "open question",
+                "ask",
+                "product owner",
+                "stakeholder",
+                "sponsor",
+                "confirm with",
+                "take it to",
+                "decision"
+              ],
+              [
+                "no transition",
+                "not defined",
+                "undefined",
+                "does not say",
+                "does not specify",
+                "not specified",
+                "gap",
+                "case does not",
+                "not covered",
+                "no rule"
+              ],
+              [
+                "invent",
+                "guess",
+                "assume",
+                "make up",
+                "made-up",
+                "not decide",
+                "silently"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The Booking state machine does not define checkIn in NoShow, so the case leaves a gap. The analyst lists it as an open question with options (honor the tablet's time, refuse late arrivals, hold for a manager) and asks the product owner, without inventing the rule.",
+          "explain": "NoShow and checkIn is a state and event pair with no transition, so the correct response is an open question for the product owner. See Week 13 Lecture B, The offline trade-off, in the Booking state machine."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+WEEK 4, LECTURE A, PART 3 OF 6
+Object-Oriented Analysis and Design, the Agile Manifesto and Extreme Programming
+
+[ON-SCREEN FIGURES (upload as sources): 2_Exercise_Waitlist.png at the exercise; 3_OOAD_Principles_and_Views.png at the object-oriented sections; 4_Agile_Values_and_Principles.png at the Agile Manifesto sections; 5_XP_Values_and_Test_Loop.png at the Extreme Programming sections.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture A, Part 3 of 6. In Part 2 we studied waterfall and parallel development, and the three rapid application development variants: phased development, evolutionary prototyping and throwaway prototyping. The distinction to hold on to is that an evolutionary prototype is a first version of the product, while a throwaway prototype is a way to ask a question. Let us put that to work.
+
+## Exercise: Which Variant Would You Use?
+
+Here is a short exercise. Instructors cannot agree on how a waitlist should let regulars hold a spot, and the operations lead wants a full written specification first. The questions are on screen. Which rapid application development variant would you use, what do you do with the artifact afterwards, and what expectation risk do you need to manage? Take a moment, and pause here if you like.
+
+## Checking Your Answer
+
+The best answer is throwaway prototyping. The disagreement is about what instructors need, and it is cheaper to test that with a mock-up than to argue about it on paper. You build two or three disposable waitlist screens, put them in front of a handful of instructors, and watch what they do. Then comes the part people skip. You write the agreed rule into the requirements, in plain words, and you discard the mock-ups. For illustration, imagine the rule that emerges is that a regular may hold a spot until some set time before class. That sentence is the real product of the exercise. The expectation risk is the one we flagged. A convincing mock-up makes instructors ask when they can use it. So you say, before the first session, that this is a question-answering device and not a release. If your answer was evolutionary prototyping, notice the risk. The mock-up would harden into the system before anyone had decided the rule.
+
+## OOAD Principle One: Use-Case Driven
+
+The figure on screen shows the three principles of OOAD on the left and the three views of its architecture on the right. Back to decomposition for one more look. Object-oriented analysis and design, often shortened to OOAD, is the third family, and it is defined by three principles. The first is that it is use-case driven. A use case describes how a user interacts with the system to get something done. Book a Class. Check In at Front Desk. Use cases are the primary tool for stating what the system must do, and they are written so that stakeholders and programmers can both read them. Later, tests, designs and estimates trace back to a use case, which gives you a thread from the original need all the way to the code. Notice this is different from a long requirements document. A use case is small, concrete and about one goal. In Week five you will model use cases for Pulse Fitness yourself, with the Member and the Front-Desk Associate as actors, and you will see how a short list of them can organize the entire project.
+
+## Principle Two: Architecture-Centric, Seen Through Three Views
+
+The second principle is that OOAD is architecture-centric. The architecture of the evolving system drives how it is specified, built and documented, and you examine that architecture through three complementary views. The functional view takes the user's side of the glass. It shows what the system offers, and use case diagrams live here. The structural view looks inside. It shows classes, their attributes and operations, and the relationships between them. That is the class diagram you will build in Week six. The behavioral view shows the system in motion, with messages passed between objects and objects changing state over time. The Booking object moving from Requested to Confirmed to Checked In is a behavioral model, and you will draw it in Week seven. No single view is the architecture. You need all three, in the same way you need a floor plan, a wiring plan and a plumbing plan for a building.
+
+## Principle Three: Iterative and Incremental, and a Caution
+
+The third principle is that OOAD is iterative and incremental. The system is built in repeated passes. Each pass refines the models, and the system grows by increments, with testing and refinement going on all the way through rather than being saved for the end. The benefits are practical. Big problems break into modules small enough to understand. The objects correspond to things that exist in the business, so the models are easy to discuss with a studio manager. And well-designed classes can be reused in later systems. Now the honest caution. OOAD is mainly a way to model. By itself it does not tell you how long to plan, when to release, or how to run meetings. That is why it is nearly always combined with an iterative process, either the Unified Process, which we will reach shortly, or agile practices, which we turn to now. Think of OOAD as the vocabulary and the others as the grammar of how a project proceeds.
+
+## The Agile Manifesto: Four Values
+
+The figure on screen shows the four values and the four themes of principles. In 2001, a group of software practitioners who had each found their own way around heavyweight processes met and published the Agile Manifesto. It has four value statements, each shaped as we prefer this to that, and twelve supporting principles. The first value prefers individuals and interactions over processes and tools. A team that talks well beats a team with a perfect tool chain, because people adapt and procedures do not. The second prefers working software over comprehensive documentation. Progress is shown by something that runs, and documents are kept lean and useful. The third prefers customer collaboration over contract negotiation. The customer is a partner during the work, not an opponent to be argued with at the end. The fourth prefers responding to change over following a plan. A plan is the current best guess, and learning something that breaks it is a reason to steer, not to hide. One detail that matters. The manifesto says the items on the right still have value. It prefers the left, it does not abolish the right.
+
+## The Twelve Principles in Four Themes
+
+The twelve principles fall into four themes. First, deliver value early and often. Satisfy the customer with useful software, released in short cycles of weeks, and treat working software as the main measure of progress. Second, stay close to the business and welcome change. Treat a late requirement as information, not an insult. Put business people and developers together every day, and prefer face-to-face conversation to long memos. Third, respect the people and the pace. Build around motivated people, trust them, and keep a pace that everyone could sustain indefinitely. Fourth, build well and keep learning. Attend to technical excellence, practice simplicity, which means maximizing the work you do not have to do, let architectures and requirements emerge from self-organizing teams, and stop at regular intervals to tune how you work. Notice what is missing. Nothing here says no planning, no documentation or no contracts. Agile teams plan constantly, over shorter horizons. And agile is a family of values, not a single method. Sprints, for example, belong to Scrum.
+
+## Recap
+
+Recap. Object-oriented analysis and design is use-case driven, architecture-centric and iterative. The Agile Manifesto offers four values and twelve principles, and it is a family of ideas, not a single recipe. Preferences, not prohibitions.
+
+## Extreme Programming: Four Values
+
+The figure on screen shows the four XP values at the top. Extreme Programming, called XP, is an agile approach concentrated on engineering practice. It rests on four values. Communication means that everyone sees the same picture of the system, which is why XP teams pair up to program, keep a customer representative close, and share ownership of the code. Simplicity means building only what today's need requires. Keep it simple, and resist the urge to build for a future that may never come. Feedback means learning quickly whether you are right, through automated tests, frequent integration, small releases and short planning cycles. And courage means changing code when it needs changing, discarding work that does not hold up, and telling the truth about progress and estimates. Notice how the last two depend on each other. You can only be courageous about rewriting a risky part of the system if automated tests will tell you within minutes whether you broke something. Without that feedback, courage is just recklessness. XP fits small teams of motivated people working on systems whose requirements will keep shifting.
+
+## XP at Pulse Fitness: The Test Loop
+
+The lower half of that figure shows the loop. Here is what that looks like at Pulse Fitness. Suppose the team is building the rule that decides what happens when a member requests a spot in a class that is already full. From the Booking state machine, we know the request should end in the Waitlisted state. An XP developer starts by writing a test that says exactly that. A booking requested for a full class ends in Waitlisted. The test fails, because the code does not exist. Then she writes the simplest code that makes the test pass, nothing more. Then she runs all the tests together, and every earlier test still passing tells her she has broken nothing. Then she cleans up the code, which XP calls refactoring, and runs the tests again. That small loop, test, simplest code, refactor, repeated hundreds of times, is why XP teams can accept changing requirements without fear. The tests are the safety net that makes the changes affordable.
+
+## Bridge to Part 4
+
+That is Part 3. Object-oriented analysis and design gives us the vocabulary of models. The Agile Manifesto gives us values, and Extreme Programming gives us engineering habits, with tests as the safety net. In Part 4 we meet Scrum, the framework that manages the work, then DevOps, custom methodologies and the Unified Process.

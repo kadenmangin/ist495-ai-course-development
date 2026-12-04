@@ -1,0 +1,52 @@
+WEEK 9, LECTURE A, PART 4 OF 6
+Problems 4 and 5: Repairing Use-Case and Class Diagrams
+
+[ON-SCREEN FIGURES (upload as sources): 2_Five_Models_Four_Ideas.png at models and ideas; 3_Use_Case_Defects.png at use-case defects; 4_Use_Case_Repaired.png at the repaired use cases; 5_Class_Reading_Routine.png at the routine; 6_Class_Defects.png at class defects; 7_Class_Repaired.png at the repaired classes; 8_Generalization_or_Attribute.png at generalization or attribute.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 9, Lecture A, Part 4 of 6. In Part 3 we classified six statements by their verbs and repaired each one, we matched five gathering techniques to their situations, and we read a traceability matrix: an empty row is a gap, an empty column is an orphan, and a crowded row should be split. We also repaired three statements in the pause exercise. Now we move from requirements to models.
+
+## Models and Object-Oriented Ideas
+
+The figure on screen shows the five models and the four object-oriented ideas. Before the problem, the vocabulary it relies on. Week 5 gave you five business models, each with its diagram. The class diagram shows structure. The use-case diagram shows functions. The activity diagram shows a process. The state machine diagram shows the life cycle of one object. The sequence diagram shows information flows. Separately, structure shows what a system is made of and behavior shows what happens over time. A black-box view shows a system only from outside, so a use-case diagram is behavioral and black-box. Object-oriented thinking adds four ideas. Encapsulation bundles data with its operations and protects it. Abstraction exposes what a user needs and hides how. Inheritance lets a subclass reuse and extend a superclass. Polymorphism lets different classes answer the same message in their own way. A Booking that exposes check-in and keeps its status private shows the first two. Instructor inheriting from StaffMember shows the third.
+
+## Problem Four: Use-Case Defects
+
+The figure on screen shows the use-case diagram with its defects. Problem four. A teammate drew this use-case diagram for the Pulse booking area, and it has five planted defects. Run the checklist in order: actors, boundary, then each dashed arrow. Defect one. There is an actor named Maria. An actor is a role, not an individual. Maria plays the role of Member, and a role can be played by many people. Rename the actor Member. Defect two. The Payment Gateway is drawn inside the system boundary. Actors are outside the system, and the case packet says Pulse integrates with its gateway and does not replace it. Move the gateway outside the boundary, on the supporting-actor side. Notice that both of these defects can be found without reading a single arrow. That is why the checklist starts with actors and boundary. Cheap checks first, then the harder ones. And when you explain a repair, say what the diagram claimed, then what the business really means. A grader wants both halves.
+
+## Defect Three
+
+The repaired use-case diagram is on screen. Defect three. The include arrow runs from Verify Active Membership to Book a Class. It is reversed. The base reaches out to what it always needs, so an include runs from the base to the included use case. Book a Class includes Verify Active Membership. Defect four. Book a Class includes Join Waitlist. Include means mandatory, and most bookings never join a waitlist. This is optional, conditional behavior. So Join Waitlist extends Book a Class, at the extension point class is full, with the arrow from Join Waitlist to Book a Class. Defect five. Check In at Front Desk extends Book a Class. Extend is not a way to say happens afterward. Check-in is a separate goal, usually days later, for a different actor. Delete the arrow. The link between booking and check-in is the Booking's life cycle, which belongs on a state machine, not on a use-case diagram.
+
+## Include and Extend
+
+Two tests settle almost every include and extend question. The first asks whether the base use case can reach its goal without the second one. If it cannot, and the behavior is shared, it is an include. If it can, and the behavior runs only when a condition holds, it is an extend. The second asks which way the arrow points. Include points from the base to the included use case. Extend points from the extension to the base. The directions are opposite on purpose, so a reversed arrow says the opposite thing. That is why defect three is a real error and not a typo. And one last check. Ask whether each use case is a goal an actor cares about. Click the Book button is a step. Choose a tier is a step inside Purchase Membership. After repair, the diagram says four things you can read aloud. A Member books a class. Booking always verifies the membership. A full class optionally leads to the waitlist. And the gateway is an outside actor that helps only when money moves. Each one is true to the business.
+
+## Recap
+
+Recap. Actors are roles and sit outside the boundary. Include is mandatory and runs from the base. Extend is optional and runs toward the base. And neither one means happens afterward, because order across use cases belongs to the life cycle.
+
+## A Routine for Class Diagrams
+
+The figure on screen shows the class-diagram reading routine. A class diagram carries more claims per square inch than any other diagram, so use a fixed routine. First, read every multiplicity aloud, in both directions. The number beside a class counts the objects of that class for one object at the other end. Second, check each symbol. The diamond goes at the whole's end, filled for composition and hollow for aggregation. The generalization triangle goes at the superclass end. Third, apply the lifetime test to any diamond. Does the part have a life of its own? Can it be moved or shared? Should it be deleted with the whole? Fourth, look for attributes that are really classes, and for stored values that could be computed. This is a routine, not a talent. If you read every end aloud, and you always ask the three lifetime questions, you will find most defects a grader has planted.
+
+## Problem Five: Class Defects
+
+The figure on screen shows the class diagram with its defects. Problem five. This fragment of the Pulse model has five planted defects. Defect one. Zero or more sits at the Member end of the line to Booking, and one sits at the Booking end. Read it aloud. A booking belongs to many members, and a member has exactly one booking. That is backwards. Put one beside Member and zero or more beside Booking. Defect two. A filled diamond at Studio on the line to Equipment. Composition claims a piece of equipment belongs to one studio and is deleted with it. But the scenario says equipment can be moved between studios or sold. The part has a life of its own, so use aggregation, with a hollow diamond at Studio, one at the Studio end and zero or more at the Equipment end. Whenever you draw a diamond, write one sentence naming the whole and what happens to the parts when it disappears.
+
+## Defect Three and Beyond
+
+The repaired class diagram is on screen. Defect three. A generalization triangle between MaintenanceRecord and Equipment. Say the sentence in both directions. A record is not a kind of equipment, and equipment is not a kind of record. The real relationship is has-a, so use a plain association, one beside Equipment and zero or more beside MaintenanceRecord. Defect four. Instructor is stored as a String on ClassSession. An instructor has attributes and relationships of its own and teaches many sessions, so Instructor is a class. Add it, with one Instructor to zero or more ClassSessions. Defect five. A stored booked count on ClassSession. It can be computed from the confirmed bookings, and a stored copy drifts whenever a cancellation forgets to update it. Delete it, or mark it as derived with a leading slash. Notice what is not a defect. Booking to ClassSession, zero or more to one, is the one correct line in the picture. And if you wanted to draw the maintenance records as composition, that is defensible only with a reason. Pulse keeps repair history after a machine is retired, so deleted with the whole is false, and the plain association reads better.
+
+## Two More Decisions
+
+The figure on screen shows the two decisions. Two more decisions, because the exam loves them. First, generalization or attribute? A teammate proposes BasicMembership, PremiumMembership and EliteMembership as three subclasses of Membership. Ask whether they are truly different kinds, with attributes and operations the others lack. If they differ only in a tier name and a price, a tier attribute does the same job with less machinery, and rules like waitlist priority can simply read it. Compare Instructor and PersonalTrainer under StaffMember. Each adds attributes and operations the other lacks, certifications and teaching for one, an hourly rate and booking sessions for the other, and both really are staff members. That hierarchy earns its triangle. A hierarchy is justified by real differences and substitutability, not by similar names. Second, when many-to-many appears, ask whether the link needs a home for its own facts. That is why Booking sits between Member and ClassSession.
+
+## Recap
+
+Recap. Read every multiplicity from both ends. Put the diamond at the whole and the triangle at the superclass, and state the reason for each. Test is-a in both directions. Promote hidden classes, and compute derived values instead of storing them.
+
+## Bridge to Part 5
+
+That is Part 4. Read every end of every symbol aloud, and say what the diagram claimed and what the business means. In Part 5, we choose the right diagram for a question, trace events through the Booking state machine, compute instability, and run a decision matrix.

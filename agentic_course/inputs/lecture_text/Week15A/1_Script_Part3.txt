@@ -1,0 +1,48 @@
+WEEK 15, LECTURE A, PART 3 OF 6
+A Pause Exercise, DevOps and Continuous Delivery, and Roles, Resistance and Policy
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Three_Plans_Question.png at the pause exercise; 3_Pause_Three_Plans_Answer.png at the answer; 4_DevOps_and_Continuous_Delivery.png at DevOps; 5_Each_Release_Is_a_Small_Conversion.png at releases; 6_Sponsor_Change_Agent_Adopters.png at the three roles; 7_Resistance_Is_Rational.png at resistance; 8_Policy_Tool_One_Procedures.png at procedures.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture A, Part 3 of 6. In Part 2 we defined a conversion plan as hardware, software and data. A complete plan is one choice of style, location and modules. The ratings are tendencies, constraints in the case remove plans first, and different pieces of a system can deserve different strategies. Now it is time to practice.
+
+## Pause and Try It: Three Plans
+
+The figure on screen is a pause exercise. The question is on screen. Pulse has eight weeks. A direct wave takes one week, a parallel wave takes three, and a pilot needs a two week review before the rest convert. Test three plans. One, direct and simultaneous at all four studios. Two, a parallel run at each studio in turn. Three, a pilot studio with a direct switch, then the other three together. Which breaks a case rule, which cannot fit, and which is left? Take a moment, and pause here if you like.
+
+## The Answer
+
+The figure on screen shows the answer. The answer is on screen. Plan one, direct and simultaneous across all four studios, is exactly the single flip that the case packet forbids. If anything is wrong, every studio and every active booking is exposed on the same morning, with no fallback. Plan two, a parallel run at each studio in turn, is safe on paper. But four waves of three weeks each is twelve weeks, and the window is eight. It fails on time, not on safety. Plan three, a pilot with a direct switch, then the other three together, takes one week for the pilot, two weeks of review and one week for the rest. Four weeks in all, which fits and leaves slack. Notice how it passes. The pilot supplies the caution that a long parallel run would have supplied, and it costs far less calendar time. So far we have treated conversion as an event. A day, or a short series of days. But some organizations have removed the event altogether.
+
+## DevOps and Continuous Delivery
+
+The figure on screen shows DevOps, with continuous delivery and continuous deployment. In a DevOps approach, teams ship software updates continuously, in small pieces, so go live stops being one date and becomes a steady rhythm. DevOps brings operations staff into the development team, and it joins the work of building, testing, releasing and running software, which used to belong to separate groups. Two terms are worth keeping apart. Continuous delivery means that every change that passes the automated checks is kept ready to release. A person still decides when. Continuous deployment goes one step further and releases each passing change to users automatically. Both rest on the same idea. If releases are small, each one carries little risk and, if one goes wrong, it can be rolled back quickly. It is conversion, but sliced so thin that no single slice can hurt much.
+
+## What DevOps Needs
+
+This shift follows the trend toward service architectures and microservices, where a system is a set of small services that can each be released on its own. It is common across industries, and it has prerequisites that are easy to underestimate. First, infrastructure that can create, copy and discard environments on demand, such as a cloud platform. Second, automation of building, testing and deploying, so that a release is a routine, repeatable step and not a weekend ordeal. Third, domain understanding in the team, because small and frequent changes only help if the people making them know the business well enough to judge their effect. Fourth, project management discipline, to prioritize and sequence many small changes and to keep a clear view of what is live in each environment. A team missing any of the four does not get continuous delivery. It gets frequent breakage.
+
+## The Analyst's Questions Change
+
+The figure on screen shows why each release is a small conversion. For the analyst, continuous delivery changes the questions. Each release is a small conversion, so the risk per release falls, and a mistake can be reversed quickly. But the change management work never ends. Users face a steady flow of changes, so release notes, short training updates and a way to give feedback become permanent parts of operations. And change fatigue is a real hazard, because people stop reading notices that arrive every week. Think about how this would reach Pulse. If PBMS is bought as a vendor hosted package, the vendor may release updates on its own schedule. Pulse would not control the date. It would need a routine for reading release notes, checking the screens the front desk depends on, and telling staff before they see something new. The event is gone. The discipline is not.
+
+## Recap
+
+Recap. DevOps and continuous delivery deploy software in small, frequent steps. They need infrastructure, automation, domain understanding and project management. Risk per release falls, but release notes, short training and feedback become permanent work, and change fatigue is the cost to watch.
+
+## Change Management: Three Roles
+
+The figure on screen shows the sponsor, the change agent and the adopters. Now the organizational half of the migration plan, change management. Every major change involves three kinds of people. The sponsor has the authority and the budget. For PBMS that is Renee Okafor. A sponsor's visible, repeated backing is what makes unfreezing believable, and it has to continue after kickoff, not stop at a launch email. The change agent leads the change day to day, planning, communicating, training and removing obstacles. At Pulse that is mostly the systems analyst and project lead, joined by studio managers who carry the message to their own staff. And the adopters are everyone who must change how they work. Front desk associates, instructors, personal trainers, equipment coordinators, studio managers and members. A common failure is a sponsor who delegates everything and a change agent with no authority. The role needs both.
+
+## Resistance Is Usually Rational
+
+The figure on screen shows why an instructor's resistance is reasonable. Next, resistance. People usually have sound reasons for resisting a change, because a gain for the organization can be a loss for the individuals inside it. Consider a Pulse instructor who built a personal following on ClassSpot. She is skeptical of corporate software, and she worries that a new system will disrupt her regulars. She is not being difficult. She is reading her situation accurately. If the new booking system makes it easier for members to drift to other instructors, or removes the informal ways she held a spot for a regular, she may lose something real, whatever the organization gains. The useful response is not to label her resistant. It is to ask what each group stands to lose and gain, and then act on the answer. That is the purpose of the cost and benefit work coming shortly.
+
+## Policies: Standard Operating Procedures
+
+The figure on screen shows the first policy tool, standard operating procedures. Now policy. No information system is successfully adopted unless management policies support it. Policies set goals, define how work is performed, and determine how people are rewarded. There are three tools for changing them. The first is standard operating procedures, the habitual routines for how work is done, whether formal or informal. If the procedure still says to sign members in on a paper sheet, the console will be ignored. So rewrite it. Check in happens in the console. The paper sign in sheet is retired on a stated date. Class changes are entered in PBMS. The goal is that following the procedure and using the new system are the same act. Informal routines count too. If everyone knows that the manager texts instructors about substitutions, then the text thread is the real procedure, and it needs to change as well.
+
+## Bridge to Part 4
+
+That is Part 3. In Part 4, we finish the policy tools, weigh cost and benefit for each group of adopters, and choose how to motivate and train them.

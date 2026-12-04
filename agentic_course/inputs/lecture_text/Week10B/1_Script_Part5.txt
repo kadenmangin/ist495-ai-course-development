@@ -1,0 +1,44 @@
+WEEK 10, LECTURE B, PART 5 OF 6
+Contracts in OCL Style, Code, Tests and Error Handling
+
+[ON-SCREEN FIGURES (upload as sources): 2_OCL_Contracts_CheckIn_and_NextInLine.png at the contracts; 3_Class_Invariants.png at the invariants; 4_Invariant_Reveals_Capacity_Gap.png at the capacity gap; 5_Contract_to_Guards_and_Assertions.png at contract to code; 6_Tests_from_the_Boundaries.png at the tests; 7_Error_Handling_Table.png at the error table; 8_Transactions_Publish_After_Save.png at the rules behind the table.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 5 of 6. In Part 4 we wrote a method specification with seven parts, lifting each from a model and checking it back. We used a decision table for the check in algorithm, noted the frame condition, and logged a conflict between the use case and the state machine instead of resolving it silently. And we walked the messages through the model to find missing operations. Now the contract.
+
+## The Contract in OCL Style
+
+The figure on screen shows the contracts in OCL style. Now the contract, in Object Constraint Language style. The examples follow the syntax from Lecture 10A, but they have not been run through an OCL checker, and they write Confirmed where strict OCL would spell out the full enumeration name. Verify the syntax with a tool before relying on it. For check in, the precondition named in state says the status is Confirmed. A second precondition, in window, says the session is on the day of the check in and has not ended. The postconditions are checked in, the status is CheckedIn, and seats kept, seats taken now equals seats taken at pre. Naming the clauses makes failure messages and tests readable. For next in line, the postcondition says exactly what the sort key did. The result is on the waitlist, and nobody else on it outranks the result. Ties go to the earlier request.
+
+## Class Invariants
+
+The figure on screen shows the class invariants. The class invariants are the rules that must hold after every operation. Seats taken never exceed capacity. A waitlist exists only while the session is full, so waiting members never sit beside empty seats. And each member has at most one live booking per session, where live means not Cancelled and not NoShow. A word about that third one. It is a design rule that the case packet does not state outright, so it is an assumption to confirm with stakeholders, and the specification should label it as one. In the next clause, priority is a derived query that returns one for an Elite member and zero otherwise, and the waitlist is the Waitlisted bookings of the session as a sequence. Both are helper queries, and helper queries are exactly the kind of small operation the class model tends to lack.
+
+## What the Invariants Reveal
+
+The figure on screen shows what the invariants reveal. Reading invariants as requirements finds work the models did not list. Take waitlist only when full. At rest, after every operation, it must hold. Trace what could break it. A cancellation frees a seat, but the cancel operation promotes the next booking, so it holds. A capacity increase also adds seats, and no operation in the class model promotes anyone when it happens. Say a manager raises a class from twenty to twenty three while five members wait. Three seats are empty, and five people are still waiting. Writing the invariant revealed a missing operation, which today's in class activity asks you to specify. Without the contract, the gap would surface as a member who stays on a waitlist while the class has empty seats. The next in line contract also calls a query for the member's active membership. The class model has none, because a member may hold several memberships over time. Small, and real.
+
+## From Contract to Code
+
+The figure on screen shows the contract turned into code. A contract becomes code in three ways, chosen by who can break it. A precondition that a person can break, such as checking in a late arrival, becomes a guard clause that raises a specific error. In the sketch, the first guard refuses a booking that is not Confirmed with wrong state. The next two refuse a check in outside the class day, or after the class ended, with their own reasons. A postcondition or invariant that only a defect can break becomes an assertion, because a failure means a bug in the supplier. The sketch notes the seat count before the change and asserts afterward that it is the same. And every clause becomes at least one test. One caution about assertions. Some languages, Python included, can disable them, so they catch bugs in development and testing. They are not the mechanism that protects members in production.
+
+## The Tests
+
+The figure on screen shows the tests. The tests come straight from the decision table and from the boundaries. Check in at one minute before the class ends, accepted. Check in at exactly the end time, refused, because the precondition says not ended and the end instant counts as ended. That is a choice the contract makes explicit and the code must honor, and a team that never wrote it down would have two kiosks that disagree about the last second. Check in a Waitlisted booking, refused with wrong state. Check in on the day before, refused with not class day. Five minutes of contract writing produced the whole test list. And because the time arrives as a parameter rather than from a global clock, each of these tests simply passes the instant it needs. This is the payoff of the decision record we wrote earlier.
+
+## The Error Handling Policy
+
+The figure on screen shows the error handling table. Lecture 10A named three honest responses to a violation. Refuse the call, tell the person, or widen the contract. For booking operations, write the policy as a table with one row per way the contract can fail. A booking not found is refused with not found, and the screen offers a refresh. A cancel after the class started is refused, with no retry offered. A cancel on a booking already cancelled, say a double tap or two devices, is refused with already cancelled and shows the current status. Two requests for the last seat are decided by the transaction that checks and adds. One succeeds, and the other is waitlisted by the normal rule. A failing observer is logged and the others continue, so the business change stands. And a seat count above capacity is an invariant failure. Fail loudly, roll back and alert the team, because that is a defect, not a user error.
+
+## The Rules Behind the Table
+
+The figure on screen shows the rules behind the table. A few rules sit behind that table. A check and the change it protects must happen as one indivisible unit, a transaction. Otherwise two requests for the last seat can both pass the check, and the invariant breaks. Notifications go out after the change is saved, so a rollback never leaves a message that describes something that did not happen. And retried operations should be idempotent where possible. For cancel, the second tap is refused with a clear reason and changes nothing. The mechanics of transactions belong to the data management layer, the topic of Lecture 11A. But the specification must state the requirement now, in the error table, so the people designing the data layer know what they have to provide. A contract that nobody downstream can read has not communicated anything.
+
+## Recap
+
+Recap. Write the contract in OCL style, and read the invariants as requirements, because they reveal missing operations. Guards handle what people can break, assertions catch defects, and every clause earns a test. Back it with an error table, a transaction, and publication after the save.
+
+## Bridge to Part 6
+
+That is Part 5. We have contracts, code, tests and an error policy. In Part 6, we put all of it together in a full specification of the cancel operation, review the mistakes that cost the most, and close the workshop.

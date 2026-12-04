@@ -1,0 +1,70 @@
+Pulse Fitness fact sheet, Lecture 04A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Fact Sheet for Lecture 4A (Systems Development
+Methodologies)
+Week 4, Lecture A (all six parts). Use these names, numbers and terms exactly. Facts come from the lecture transcript and overview; check against the
+Pulse case packet. Same case as Lectures 3A and 3B.
+The case
+Company and people Pulse Fitness: multi-studio fitness company (Riverside is one studio). Renee Okafor is the owner and sponsor. Others: the operations lead, studio
+managers, instructors (attached to ClassSpot, worried about losing regulars), front-desk staff, four facilities coordinators, finance and operations
+staff.
+Today's tools ClassSpot (booking), FitBill (billing), a paper binder (equipment records).
+Project and constraints PBMS = Pulse Booking and Membership System. ClassSpot's small-business tier ends in 8 months and that date does not move. One-time
+budget ceiling $310,000. Go-live must not disrupt active bookings (phased or parallel conversion). Only scope and method can flex.
+Pain points About 150 booking complaints a month. About 12 percent no-show rate. The Elite tier gets priority on the waitlist (case packet).
+Two questions inside every methodology
+1. Decomposition Process-centered (process model, data flow diagram; weakness: data scattered across steps). Data-centered (data model, entity-relationship
+diagram; weakness: behavior hidden elsewhere). Object-oriented (use cases plus classes; data and behavior together; this course uses UML).
+2. Pacing Plan-driven (predictive): finish analysis and design, then build; change is an exception. Adaptive: short cycles, expect change, re-plan often.
+Waterfall and parallel = plan-driven end; RAD and agile = adaptive end; Unified Process = middle. RAD answers the pacing question and can pair
+with any decomposition (not 'data-centric').
+The methods
+Waterfall Plan, analyze, design, build in strict sequence; each deliverable approved before the next phase. Strong: stable requirements, audit trail,
+fixed-price contracts. Costs: no working software until the end; going back is hard. Pulse: first look at week 32.
+Parallel development One general design, then subprojects built at the same time, then integrated. Shortens the calendar. Fails if shared data is vague. Pulse tracks:
+booking, front-desk check-in console, equipment tracking, reporting.
+RAD family Ingredients: CASE tools, JAD (Lecture 4B), prototypes. Pitfall: polished prototype raises user expectations. Variants below.
+Phased development Whole system analyzed, then delivered in versions; version 1 = most important functions. Pulse: booking and waitlist first (Riverside first), then
+check-in, then equipment and reporting.
+Evolutionary prototyping Analysis, design, implementation in a cycle; first prototype grows into the system. Risk: quick-and-dirty becomes production. Pulse: equipment
+tracking with the four coordinators.
+Throwaway prototyping Thorough analysis and design, with disposable prototypes to answer questions; keep the learning, discard the code. Pulse: waitlist mock-ups with
+instructors.
+OOAD Use-case driven; architecture-centric (functional, structural, behavioral views); iterative and incremental. Use cases Week 5, class model Week 6,
+Booking state machine Week 7. Mainly a modeling approach.
+Agile family
+Agile Manifesto (2001) Four values (prefer left over right): individuals and interactions over processes and tools; working software over comprehensive documentation;
+customer collaboration over contract negotiation; responding to change over following a plan. Twelve principles in four themes: deliver value early
+and often; stay close to the business and welcome change; respect the people and the pace; build well and keep learning. Preferences, not
+prohibitions. Agile is a family of values, not one method.
+Extreme Programming Four values: communication, simplicity, feedback, courage. Loop: failing test ('a booking requested for a full class ends in Waitlisted'), simplest
+code, run all tests, refactor.
+Scrum Product Owner (one person, owns and orders the backlog), Scrum Master (servant leader), Developers (self-managing). Sprint = fixed length,
+one month or less. Events: Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective. Artifacts: Product Backlog, Sprint Backlog,
+Increment. One team about ten or fewer. Structured, not chaotic. Pulse sprint goal: a member can join the waitlist for a full class.
+DevOps, custom methods and the Unified Process
+DevOps Joins development and operations; draws on agile and lean. Continuous integration, continuous delivery and deployment, monitoring and logging,
+infrastructure as code. DAD and SAFe are frameworks for scaling agile, not 'the two main DevOps approaches'. Pulse: small tested releases
+studio by studio.
+Custom methodology Adapt a framework; keep each practice's purpose; write down what and why; review in retrospectives. Failure: cherry-picking comfortable
+practices and dropping tests.
+Unified Process Booch, Jacobson, Rumbaugh. Two-dimensional: phases = time (Inception, Elaboration, Construction, Transition); workflows = kinds of work.
+Engineering workflows (7): business modeling, requirements, analysis, design, implementation, testing, deployment. Supporting (3): project
+management, configuration and change management, environment. Iterations: Inception 1, Elaboration 2, Construction 3, Transition 2 (stylized).
+Elaboration tackles the biggest risks first. Phases are not workflows; UP is not 'waterfall with UML'.
+Choosing: factors, picker and worked example
+Factors Requirements clarity, risk and novelty, schedule pressure, team size, user availability (each 1 to 5), plus documentation obligations (signed
+documents). Picker: 7 methods, each with a sweet spot and weights; fit score 0 to 100 from weighted distance; top two within a few points = close
+call = hybrid.
+Preset: booking Clarity 2, risk 3, schedule 4, team 2, users 5, no documents: Agile 100, Evolutionary prototyping 88, Throwaway prototyping 83, Phased 72, UP
+56, Parallel 50, Waterfall 47.
+Workstreams (C,R,S,T,U) Member booking experience 2,3,4,2,5, no docs: Agile (Scrum with XP) 100, Evolutionary prototyping 88. Billing and payment integration 5,3,3,2,2,
+signed docs: Waterfall 94, Parallel 79 (Agile 53). Equipment tracking 4,1,2,1,5: Evolutionary prototyping 85, Agile 70. Whole PBMS program
+3,4,5,3,3: Phased 81, UP 78 (close call).
+Timeline (illustrative) Same 8 months, same sunset (week 32). Agile (2-week sprints): working software and the hold-a-spot request surface at week 4, built in sprint 3,
+date kept. Waterfall: surfaces at testing, week 32; fix runs 6 weeks past the sunset (6 weeks is an assumption, not data).
+Hybrid and seams UP phase gates for governance (go decision after Inception, architecture baseline after Elaboration); phased releases (Riverside first, then the
+other studios). Seams: Member, Booking, Membership tier (Basic, Premium, Elite). Agree shared data early; name an owner and decision date.
+Links
+Course links Lecture 4B: requirements determination (five techniques). Text: Dennis, Wixom and Tegarden (DWT); The Scrum Guide; the Agile Manifesto.
+Course objective 1.

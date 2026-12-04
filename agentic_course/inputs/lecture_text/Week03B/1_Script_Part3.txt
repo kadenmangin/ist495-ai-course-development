@@ -1,0 +1,48 @@
+WEEK 3, LECTURE B, PART 3 OF 6
+Analysis and Design
+
+[ON-SCREEN FIGURES (upload as sources): 2_SDLC_Board.png, shown while discussing each phase.]
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture B, Part 3 of 6. So far we have the four phases and their four deliverables, and we placed Pulse activities on the board. We toured planning, which has two steps, project initiation and project management, and produces the project plan. Next up is analysis, then design.
+
+## Analysis Strategy
+
+Now analysis. Analysis is about the business need, not the technology. It identifies the people who will use the system, the functions it must perform, and the places and times of use. The word how does not belong here yet. The phase has three steps, and the first is analysis strategy. This is the team's plan for the analysis itself, and it centers on two pictures. The as-is picture is how things work today. For Pulse Fitness that means ClassSpot for booking, FitBill for billing, and a paper binder for equipment, with desk staff re-entering the same member information in two systems. The to-be picture is how the business should work if the new system exists, one integrated platform that still uses the existing payment gateway. The strategy decides how the team will learn about both, for example which people to interview and whether someone should watch the front desk on a busy Saturday.
+
+## Requirements Gathering
+
+The second analysis step is requirements gathering. The team elicits what stakeholders actually need, forms a concept of the new system, and builds business analysis models that describe how the business will run if the system exists. In this course you will build three families of model. Use cases describe what people do with the system, such as a member booking a class. A class diagram describes what things exist and how they relate, such as members, bookings and class sessions. Behavior models describe how things change over time, such as a booking moving from requested to confirmed or to waitlisted. You will meet each one later in the course. Lecture 4B teaches the five main techniques for gathering requirements, and the models turn the raw material into something precise enough to check. Notice that none of these is a screen design or a database. They describe the business, which is why analysis can happen before anyone has chosen any technology.
+
+## The System Proposal
+
+The third analysis step is the system proposal. The findings are packaged and taken to the sponsor and the other senior people with authority, and they choose whether the project goes on. For Pulse Fitness that audience would be Renee Okafor, the four studio managers and the corporate operations lead. The proposal summarizes the requirements and models and includes a revised view of feasibility, now informed by real detail instead of early guesses. Do not treat this as a formality. It is a genuine go or no-go moment, and it is the last cheap place to change course. Perhaps the sponsor asks for a smaller scope to protect the deadline, or realizes that one requirement costs more than its value. Either answer is a success of the process, because the organization learned it before spending the large sums that live in the later phases.
+
+## The Common Mistake: Drifting Into How
+
+One mistake appears again and again in analysis, and it is drifting into how too early. Imagine a meeting during requirements gathering. A well-meaning developer says, we should use a relational database and send push alerts for waitlist openings. It sounds productive. But nobody has yet decided who gets offered a freed seat, how long they have to accept, or what an Elite member's priority means. The analyst's reply is a question about what the member must be able to do when the class is full. Analysis postpones technology choices deliberately, so they can be made against requirements that are clear. That does not mean ignoring technology. The infrastructure analyst may still be asked whether an idea is realistic. It means the decisions about mechanisms wait until design, when there is something solid to choose against.
+
+## Recap
+
+Recap. Planning has two steps, project initiation and project management, and produces the project plan. Analysis has three, strategy, requirements gathering and the system proposal, and it asks what the business needs, never how to build it.
+
+## Design Strategy
+
+Design settles the way the system will work: the hardware, software and network it runs on, the screens, forms and reports people see, and the databases and files behind them. It has four steps. The first is the design strategy. The team decides whether to develop the system in-house, outsource development to another company, or buy an existing packaged product. For Pulse Fitness, the case packet deliberately leaves this open. The choice is scheduled for around month four. Why does it come after analysis rather than before? Because you cannot compare a vendor's product against requirements you have not yet written. A packaged tool might cover the waitlist well and the equipment tracking badly, and you would only know by checking each against the proposal. Later in the course we study how to weigh these three paths, so here the key point is where the decision sits.
+
+## Architecture Design and Interface Design
+
+The second design step covers architecture design and interface design together. The architecture describes the hardware, software and network the system will use: what runs where, and how the pieces connect. For Pulse Fitness that means tablets or kiosks at four front desks, a hosted application, and a connection to the existing payment gateway. The case warns that studio Wi-Fi was not built with a business-critical system in mind, so the architecture cannot assume perfect connectivity. Interface design describes how users move through the system and what the screens, forms and reports look like. Think of the check-in console. Desk staff turn over often, they are mostly part-time students, and a long line is visible to every member. The interface has to be learnable in one shift and fast under pressure. That is a design requirement that comes from the people, not from the technology.
+
+## Database, Files and Program Design
+
+The third design step is the database and file specifications. The team defines exactly what data will be stored, in what structure and where, including files that will be loaded from old systems. For Pulse Fitness that includes how a booking records its status and, when a class is full, its position on the waitlist, plus how booking history from ClassSpot and member records from FitBill will be brought across. The fourth step is program design. The team defines the programs or modules to be written and what each one must do, in enough detail that programmers can work from it. One example is a program that promotes the next member in line whenever a cancellation opens a seat. Some summaries describe program design as choosing programming languages. Language choice is a design decision, but it belongs mainly to the strategy and architecture steps. Program design is about the pieces of software and their behavior.
+
+## Design Ends and Implementation Begins
+
+Design ends with a package of deliverables that together form the system specification. It is the blueprint handed to the people who will build the system. That brings us to implementation, where the system is actually built, or purchased and configured. This is the phase that draws the most attention, and the case packet shows why. Look at its indicative cost table. If I group the lines by my own reading, the core build or license, data migration, front-desk hardware, testing and training come to two hundred thirty-three thousand dollars. Analysis and design effort is fifty-five thousand, and project management with contingency is twenty-two thousand. That puts about three-quarters of the three hundred ten thousand dollar total in implementation-type work. Treat the grouping as a teaching illustration rather than a rule. It is still a good reminder of why mistakes found late are so expensive.
+
+## Bridge to Part 4
+
+We now have the blueprint, the system specification. In Part 4 we finish implementation: construction, installation and the support plan. Then we reach the big idea of this lecture, gradual refinement, and see why loops back to earlier phases are normal.

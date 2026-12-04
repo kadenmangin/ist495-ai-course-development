@@ -1,0 +1,44 @@
+WEEK 9, LECTURE A, PART 3 OF 6
+Problem 3: Requirements, Techniques and Traceability
+
+[ON-SCREEN FIGURES (upload as sources): 2_Requirement_Habits.png at the habits; 3_Statements_One_to_Three.png at statements one to three; 4_Statements_Four_to_Six.png at statements four to six; 5_Techniques_Matched.png at techniques matched; 6_Traceability_Matrix_Fragment.png at the matrix; 7_Pause_Three_Statements.png at the pause exercise; 8_Pause_Answers.png at the answers.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 9, Lecture A, Part 3 of 6. In Part 2 we chose a methodology for two scenarios by rating the factors, and we gave each answer a claim, evidence, a cost and a mitigation. We judged a check-in add-on on the technical, economic and organizational lenses, found a payback of sixteen months, and then stressed the benefit assumption to see the rule break. Now we turn to requirements.
+
+## Problem Three
+
+The figure on screen shows the habits for classifying requirements. Problem three is about requirements. You get six statements about Pulse Fitness. Classify each as a business, functional or non-functional requirement, or as something that is not a requirement at all, and rewrite any that fail the quality tests. Those tests are that a requirement is singular, verifiable and free of design. Two habits make this fast. The first is to look for the verb. If the statement describes something the system does or holds, it is functional. If it describes how well, or under what condition, it is non-functional. A single sentence that contains both is two requirements. The second habit is to demand a number from any quality word. Fast, easy, secure and reliable are feelings until somebody writes a measure next to them. A statement you cannot test is a wish, and a wish cannot be traced to a test.
+
+## Statements One to Three
+
+The figure on screen shows statements one to three. Statement one. Members should rarely be surprised by a full class. That is a business requirement, because it states why, not what. But it is vague and cannot be checked. Anchor it to a measure from the case packet. Booking complaints fall from about one hundred fifty a month to under forty. Statement two. When a Confirmed booking is cancelled and the class has a waitlist, the system promotes the next member and notifies them. That is functional. You could demonstrate it by walking someone through the system, and it is singular enough to test. Statement three. Waitlist notifications reach the member within sixty seconds for ninety-five percent of promotions. That is non-functional, a performance requirement. It says how well, with a number and a condition. The target is illustrative. Notice that statements two and three are about the same event, and they are still two requirements, each traced and tested separately.
+
+## Statements Four to Six
+
+The figure on screen shows statements four to six. Statement four. The roster screen uses a blue header and a drop-down for class type. That is not a requirement. It is a design decision wearing a requirement's clothes. The need behind it is that the front desk can find a class on the roster by type, and that is what you write. Statement five. The system must be easy to use and the check-in screen must load quickly. That is two non-functional statements, and both are unverifiable. Split and measure. A new associate completes check-in unaided after thirty minutes of training. The check-in screen loads within two seconds for ninety-five percent of requests at peak. Statement six. The system stores card numbers securely. This is a security statement, but it is vague, and it quietly contradicts the scope. Payment processing stays with the existing gateway. So the repair is, PBMS does not store card numbers, and the gateway holds them. That one repair uses the case packet, not just the wording.
+
+## Techniques Matched to Situations
+
+The figure on screen shows each technique matched to its situation. Now matching techniques to situations. You want to learn what the Saturday check-in queue is really like, including workarounds nobody wrote down. That is observation, and the risk to name is the Hawthorne effect, because people behave differently when watched. You want to know how many of roughly nine thousand members want text alerts for waitlist offers. That is a questionnaire, with the risk of self-selection and shallow answers. Instructors and front-desk staff disagree about waitlist rules. That calls for a Joint Application Development session, with the risk of facilitator dependence and dominant voices. You need to understand the as-is booking process from forms and exports. That is document analysis, and documents show designed behavior, not actual behavior. And you want a studio manager's reasons for cross-studio reports. That is an interview, with hierarchy bias as the risk. If an item asks you to order the techniques, justify each position by cost, depth, breadth and what it feeds next. Documents first is usually cheapest.
+
+## A Traceability Matrix
+
+The figure on screen shows the traceability matrix fragment. Last in this segment, a traceability matrix. Requirements run down the side and use cases across the top. F R zero one maps to Book a Class. F R zero two maps to Join Waitlist. F R zero three says the front desk can check in a member, and the system emails a receipt and updates the trainer's calendar, and it is marked against three use cases. F R zero four, a cross-studio utilization report, has no mark at all. And U C zero five, Redeem Loyalty Points, has no requirement behind it. Three readings. F R zero four has an empty row, so it is a gap. U C zero five has an empty column, so it is an orphan, and a doubly suspect one, because the case packet lists a loyalty program as out of scope. F R zero three is crowded because it hides several functions in one sentence, so it should be split. Repair means adding the link, deleting the item, or splitting the row, and then saying which.
+
+## Recap
+
+Recap. Classify by the verb, and demand a number from every quality word. Match each technique to a situation and name its risk. In a traceability matrix, an empty row is a gap, an empty column is an orphan, and a crowded row is a requirement to split.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Here are three statements. A, the waitlist screen looks modern and has a green Join button. B, equipment coordinators can mark a treadmill out of service and add a note. C, the system should be secure and reliable. For each one, say what kind of statement it is, and rewrite it if it needs repair. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. Statement A, looks modern with a green Join button, is a design statement, not a requirement. Modern and green describe a screen. The need underneath is that a member can join the waitlist for a full class. Write that, and leave the colors for design. Statement B is a good functional requirement. It names an actor, an action and the information involved, and you could test it by trying it. Statement C is the trap, because it sounds professional. Secure and reliable are two qualities, so it is two requirements, and neither can be checked. Split them and measure each. For reliability, booking is available ninety-nine point nine percent of studio opening hours. That figure is an illustrative target, not Pulse policy. For security, only authorized staff can view member contact details. Did you notice the pattern? Every repair either removed design or added a measure.
+
+## Bridge to Part 4
+
+That is Part 3. Classify by the verb, demand a number from every quality word, and read a matrix for gaps, orphans and crowded rows. In Part 4, we move to the models, and repair a use-case diagram and a class diagram.

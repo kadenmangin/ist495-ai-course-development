@@ -1,0 +1,39 @@
+Pulse Fitness fact sheet, Lecture 13B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 13BIST 420 Systems Analysis and Design. Deployment diagram workshop and nonfunctional requirements to architecture decisions. Use this sheet to
+check names, numbers and rules; the lecture script wins on conflicts.
+Requirements to targets
+Four-part target Quality, measure, threshold, condition. An adjective becomes a testable target. Use percentiles (for example 95 percent of requests) rather than
+averages. Targets are proposals until the sponsor confirms them.
+Seven PBMS targets N1 to N7 (illustrative): speed, offline check-in, availability, payment-card scope, security, a fifth studio without redesign, and ease for a new associate.
+Four-link chain Requirement, question, lever, decision. Seven levers: placement, replication, caching, isolation, encryption and access control, standardization,
+familiarity. Decisions D1 to D8.
+Availability arithmetic
+Minutes per month 43,200 minutes. 99% allows 432 down; 99.5% allows 216; 99.9% allows 43.2.
+Chains Components in a chain multiply: two at 99.9% give about 99.8%. Redundant pairs fail only if both fail. Replicating one tier does not make the system
+highly available.
+Trace matrix, log and tensions
+Trace matrix Rows D1 to D8, columns N1 to N7; each cell serves (s) or strains (x). Cells: D1 N1 s, N2 s, N5 x; D2 N3 s; D3 N3 s; D4 N4 s; D5 N5 s, N7 x; D6 N3 x,
+N6 s; D7 N2 x, N6 s, N7 s; D8 N4 s, N5 s (D8 columns inferred).
+Decision log Each entry: decision, what it serves, what it costs, owner, price. Every decision has a cost somewhere.
+Four tensions D1/N5, D6/N3, D5/N7, D7/N2. Three ways to handle one: accept it, mitigate it, or change the decision. Ask the sponsor when the trade is theirs.
+Deployment workshop
+Seven steps Identify nodes and artifacts; understand relationships; gather requirements; draw; label paths; add detail; document assumptions and decisions. Six
+passes build the PBMS diagram.
+Notation Node, device, execution environment, artifact (inside its node), communication path with a protocol label, dashed dependency. BookingService is a
+component, not a node.
+Six drawing errors Tablet straight to the database; class drawn as a node; someone else's system inside your boundary; path with no protocol; one box called Server;
+deploy arrow the wrong way (artifact to node, or nest it).
+Failure walkthrough
+Method Take a scenario, find the failing node or path, say what the user sees, name the requirement under test. Cover every requirement, including the human
+ones.
+Scenarios Harbor Wi-Fi loss (N2, N1); app instance crash (N3); database failover (N3); payment gateway down (N4); tablet in a taxi (N5); Northside opens (N6);
+new associate first shift (N7); load balancer fails (N3).
+Finding The report job shares the app VM and competes with Saturday check-in. Every finding changes the diagram, matrix and log together.
+Worked example and next
+Steps 1 to 5 Confirm targets; propose D1 to D8 with four amber cells; three findings (lone load balancer, report job on the app VM, no one assigned to restore from
+point-in-time backup); fix: report job on its own instance reading from the standby; price it ($310,000 one-time budget, hosting separate); sign-off
+checklist, load balancer redundancy Open with the hosting partner.
+Five mistakes Adjectives; a decision presented as free; replicating one tier and calling it highly available; assuming the cloud provides the quality; diagram, matrix and
+log drift.
+Next Lecture 14A: system construction (programming, documentation, testing). Bring your decision log. In-class activity: Northside self-service kiosk.

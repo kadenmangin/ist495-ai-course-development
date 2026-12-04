@@ -1,0 +1,60 @@
+WEEK 10, LECTURE B, PART 6 OF 6
+A Worked Example: Cancel Booking, Mistakes and Closing
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Cancel_Question.png at the pause exercise; 3_Pause_Cancel_Answer.png at the answer; 4_Cancel_Sequence_Messages.png at the sequence; 5_Cancel_Activity_Steps.png at the activity steps; 6_Cancel_Spec_and_Contract.png at the specification and contract; 7_Cancel_Code_Patterns_Consistency.png at code, patterns and the check; 8_Mistakes_and_One_Minute.png at mistakes and next.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 6 of 6. In Part 5 we wrote contracts in OCL style, and read the invariants as requirements, which revealed a missing operation when a class's capacity is raised. Guards handle what people can break, assertions catch defects, and every clause earns a test. We backed it all with an error table, a transaction, and publication after the save. Now we specify the busiest operation.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A session is full, with twenty confirmed bookings, and three members are waitlisted. One confirmed member cancels well before class. Say who is promoted, which transitions fire, and what the seats taken count is afterward. Take as long as you need.
+
+## The Answer, and the Sources
+
+The answer is on screen. Your pause question was this operation in miniature, so let's specify it in full. The operation is cancel booking on the booking service, the busiest of the booking operations. The sources are the Cancel a Booking use case with its diagrams from Lecture 7A, the Booking state machine from Lecture 7B, and the class model. The state machine allows Confirmed to Cancelled on member cancels only before class start. It allows Waitlisted to Cancelled on member cancels with no guard. And it allows Waitlisted to Confirmed on spot opened when the booking is next in line. The use case adds that when a seat is freed and a waitlist exists, the first waitlisted member is confirmed and told, and the cancelling member gets a receipt. Anything the case packet does not state, such as a waitlisted member cancelling after the class has started, is a design assumption, and we will mark it as one.
+
+## Part Three: Messages
+
+The figure on screen shows the sequence diagram for part three. The sequence diagram is the source for part three, the messages. The member app sends cancel booking to the booking service, with the booking identifier and the requested time. The service asks the booking whether it is confirmed, since only a confirmed booking holds a seat. It then sends cancel to the booking. There are two optional fragments. If the booking held a seat, the service asks the class session for the next in line, and gets a booking back or nothing. If there is one, the service sends confirm to it. Then the changes are saved as one unit. Only after the save does the service publish the events to the booking events lifeline, and finally the outcome goes back to the member app. The order matters, and the last two messages are the ones people reverse.
+
+## Part Four: The Algorithm
+
+The figure on screen shows the activity diagram for part four. The activity diagram is the source for part four, the algorithm. Seven numbered steps. One, load the booking and its session, and if the booking does not exist, refuse with not found. Two, note whether the booking is Confirmed, because only a Confirmed booking holds a seat. Three, cancel the booking, which refuses unless it is Waitlisted, or Confirmed with the class not yet started. Four, if it held a seat, ask the session for the next in line, and if there is one, confirm that booking. Five, save every change as one unit. Six, after the save, publish the status changes. That covers the cancelling member's receipt, the promoted member's seat opened message and the counters. Seven, return the outcome. The two refusals leave everything unchanged, the promotion happens before the save, and publishing happens after it.
+
+## The Rest of the Specification
+
+The figure on screen shows the rest of the specification and its contract. Now the table. Part one is a public cancel booking, taking a booking identifier and a requested time, and returning a cancel outcome. That holds the cancelled booking's identifier and, if someone was promoted, theirs. Part two, the trigger, is the member tapping Cancel on an upcoming booking, which raises member cancels on that booking and, if a seat is freed, spot opened on the next waitlisted one. Part six lists the refusals, and a rollback of everything if the save fails, so nobody is promoted by half a transaction, with a retryable error. A failing observer is logged and the cancellation stands. Part seven carries the notes. The use case checks the class start for every cancel, while the state machine applies that guard only to Confirmed bookings. We follow the state machine, and log it for the sponsor. It also lists five new queries the class model needs.
+
+## The Contract
+
+The contract has one precondition and three postconditions. The precondition, cancellable, says the booking is Waitlisted, or Confirmed with the session starting after the requested time. The postconditions say the booking is Cancelled, that if it held a seat and anyone was waiting the next in line is now Confirmed, and then the one to read slowly, seat count. If the cancelled booking held a seat and someone was promoted, one seat was freed and one taken, so the net change is zero. If it held a seat and nobody was waiting, the count falls by one. If it was only Waitlisted, the count does not change. A version of the code that frees the seat but forgets to promote fails the first scenario. A version that promotes without cancelling fails the second. That one clause catches the classic bugs.
+
+## Code and Pattern Decisions
+
+The figure on screen shows the code, the pattern decisions and the consistency check. The code mirrors the algorithm, step for step. Inside one transaction it loads the booking, notes whether it held a seat, cancels, asks the session for the next in line, and confirms that booking if there is one. After the transaction closes, it publishes the events and returns the outcome. The specification is also the right place to record the pattern decisions. The entry point is the booking facade, because the member app and the front desk console both cancel. Promotion is an explicit step, not an observer, because if it were missed the business result would be wrong. Receipts, seat opened messages and counters are observers, published after the save. The payment adapter is not involved, since the case packet states no cancellation fee, which is an assumption to confirm. The clock singleton is rejected, because the requested time is a parameter. And no builder, for two parameters.
+
+## The Consistency Check
+
+Close the example with the five minute consistency check against the four models. The state machine. Every state change in the algorithm is a transition that exists, so no new state or transition is needed. The sequence diagram. Every message in part three is on the diagram, in order, and the publish message is last because it follows the save. The activity diagram. Every decision in part four is a decision node, and the refusals and the promotion test match. The class model. Every operation the specification calls must exist, and five of them do not, so they are logged for the class model owner. The check found one conflict between models, the start of class guard, and five missing operations. That is a normal and good result for a specification pass.
+
+## The Costliest Mistakes: One and Two
+
+The figure on screen shows the five costliest mistakes. Let's finish with the mistakes that cost the most. First, choosing the pattern before the problem, and finding a problem for it afterward. Write the force in one sentence, count the places, and compare with the plain alternative before any class is drawn. Second, turning every reaction into an observer, including steps that are the business result. If the system is wrong when the reaction is missing, make it an explicit step. Derived values such as downtime should be computed from the records, not pushed into counters. Both mistakes have the same root. The pattern became the goal, when the goal was a design that a sponsor can afford and a new developer can read.
+
+## Mistakes Three and Four
+
+Third, reaching for a Singleton, or a global clock or settings object, for convenience. The dependency becomes invisible, boundary cases become untestable, and one instance means one per process once the system runs on several servers. Fourth, writing a method specification from memory instead of lifting it from the models. Every message, decision and guard should be found in the sequence diagram, the activity diagram or the state machine. When you find a conflict between models, log it. Do not resolve it silently in your favorite direction. A specification that quietly disagrees with the diagrams is worse than none, because readers will trust it. The reviewer who reads it will assume it was checked, and the programmer will build exactly what it says, including the parts that are wrong.
+
+## Mistake Five
+
+Fifth, leaving out the failure paths. No error handling table. Notifications sent before the change is saved, so a rollback leaves a member holding a message about something that did not happen. Or a precondition that the method quietly repairs instead of refusing, so the caller never learns the contract was broken. If recovery is intended, widen the contract and say so. If it is not, refuse the call. The members who meet your error cases are the ones standing at a front desk with a queue behind them. Write the table before the code, because the table is where you find out what the code owes them. Each row of the table is a conversation you would otherwise have with an angry member, so have it on paper first.
+
+## The Workshop in One Minute
+
+The workshop in one minute is on screen, along with what comes next. Here is the workshop in one minute. A pattern is a response to a force, so state the force, count the places it hurts, write the plain alternative and weigh the cost before drawing any class. For Pulse Fitness that gave a report factory that owns wiring, a waitlist rule that stays a sort key until a second rule is real, an equipment observer for side effects only, an idempotent ClassSpot adapter, and a check in facade that returns results for expected outcomes. Singleton was declined in favor of passing the time in, and Builder was reserved for step by step construction. A method specification has seven parts, each lifted from a model. Contracts in OCL style become guards, assertions and tests, and they reveal missing operations and conflicting models. The cancel specification showed the whole process.
+
+## Closing and Sign-Off
+
+Next time, Lecture 11A moves to the data management layer. We will look at persistence, files, and relational and NoSQL databases. The sketches today used a vague word, store, and a transaction. Lecture 11A turns them into real choices. It also explains why an object loaded from storage on each request changes how Observer is wired, and why a check and a change must be one indivisible step. Assignment 5 is assigned in Week 11. Its pattern part asks you to apply two patterns to scenarios of your own, so choose them from the case packet. Do not use the ones from either lecture of this week. Write each answer the way we wrote today's problems. The force, the plain alternative, the structure with named classes, and one cost. See you in Lecture 11A. Thank you for watching.

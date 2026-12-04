@@ -1,0 +1,52 @@
+WEEK 11, LECTURE B, PART 6 OF 6
+Booking a Class End to End, and the Common Mistakes
+
+[ON-SCREEN FIGURES (upload as sources): 2_Book_a_Class_Steps_1_to_3.png at steps one to three; 3_Book_a_Class_Steps_4_and_5.png at steps four and five; 4_Book_a_Class_Steps_6_to_8.png at steps six to eight; 5_Tables_Behind_the_Flow.png at the tables; 6_Checking_Against_the_Case_Packet.png at the case packet; 7_Five_Common_Mistakes.png at the mistakes; 8_Summary_and_Next_Lecture.png at the summary.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 6 of 6. In Part 5 we saw that the data access layer translates database errors, rolls back on failure and lets constraints decide. Create, read, update and delete become insert, select, update and delete. Every value goes through a placeholder, and the service layer owns use cases while the data access layer owns CRUD. Now we put it all to work.
+
+## The Worked Example
+
+The figure on screen shows the booking request and its first three steps. Let's put the lecture to work. We follow one request through every layer, then derive the tables behind it. Priya is member two, and her Premium tier allows any class. She taps Book on Tuesday at six in the evening for Cycling at Uptown. The case packet gives an average class capacity of twenty, and for this walkthrough we assume nineteen seats are already taken. The identifiers are illustrative. As we go, track three things. Which layer is acting. What artifact is travelling, a request, an entity, a statement or a summary. And which promise the design is keeping, because by the end you should see that every constraint in the case packet that touches data is met by a specific decision in this flow, not by luck.
+
+## Steps One to Three
+
+Step one. The screen builds a BookingRequest, a data transfer object holding member id two and session id forty-one, and sends it to the service. Step two. BookingService book class starts one unit of work and validates the request, both ids must be whole numbers. A request that fails here never reaches storage. Step three. The service asks the DAL for what it needs. A select of id, name and email from members where id equals a placeholder returns a Member entity. A similar select returns the ClassSession, with its capacity of twenty. Notice who is doing what. The service says, get me member two. It never writes the statement. The DAL builds the SQL with a placeholder, binds the value two separately, runs it, and maps the row into an entity. The domain receives an object and has no idea a table was involved.
+
+## Steps Four and Five
+
+The figure on screen shows steps four and five. Step four. The service needs to know how many seats are taken, so the DAL runs a count of bookings where the session id matches and the status is Confirmed or CheckedIn. Which statuses hold a seat is a domain rule, and it is worth writing down. The answer comes back as nineteen. Step five happens in the domain, and the DAL is not involved. The service checks that Priya's tier allows the class. Then it compares nineteen with capacity twenty. Seats are available, so the Booking state machine moves Requested to Confirmed on capacity checked. If the count had been twenty, the same event would have taken the other branch, to Waitlisted, and nothing else in the flow would change. That is the payoff of separation. The rule that decides between the two branches lives in one place, readable from the state diagram, and the storage code does not know it exists.
+
+## Steps Six to Eight
+
+The figure on screen shows steps six to eight. Step six. The DAL inserts the booking, member id, session id, status and created time, with all four values bound, and returns the new id. Step seven. The service commits the unit of work. Step eight. The domain builds a BookingSummaryDto with the class title, the studio, the start time and the status Confirmed, and the screen shows it. Two variations are worth reasoning through. If the server crashes after step six but before step seven, the rollback leaves no half-booking behind. And if two members tap Book at the same moment, both seeing nineteen, steps four to seven must run as one isolated transaction, so only one of them is told Confirmed and the other is waitlisted. How the database enforces that isolation depends on the product and its settings. That is a question you take to the database documentation, or to the vendor, rather than assume away.
+
+## The Tables Behind the Flow
+
+The figure on screen shows the tables behind the flow. Now the tables behind that flow, using the mapping rules. Members has an id primary key, and its email is unique, so a duplicate registration is refused by the database itself. Studios has an id, and that is all it needs. Class sessions has its own id, a foreign key to studios, because one studio has many sessions, and a foreign key for the instructor. Its booking count is derived, so we compute it with a count instead of storing it, and we never have to keep a stored count correct. Bookings is the junction table. It has two foreign keys, a status constrained to the seven states, and a created time. Deleting a member or a session is restricted, not cascaded, because a booking is history. Membership, Equipment, MaintenanceRecord and PersonalTrainingSession follow the same rules, and deriving them is your Assignment 5 work.
+
+## Checking Against the Case Packet
+
+The figure on screen checks the design against the case packet. Finally, check the design against the case packet. The requirement that the model add the fifth studio, Northside, without a redesign is met because the studio is a foreign key, so Northside is a new row, not a schema change. No lost bookings during conversion is met by restrict rules and a status column that records a cancelled booking instead of deleting it. The complaint about classes that silently overfill is met by running the count and the insert in one transaction. And for staff, we chose single-table with a role column, accepting that the DAL must check that an instructor id really refers to an instructor. That cost is written down, with the alternative, class-table, beside it. Every requirement that touches data was met by a named decision. For Lab 5, begin with connect, init schema, and the member functions, and use placeholders from your first line.
+
+## Mistakes One and Two
+
+The figure on screen shows the five common mistakes. Let's close with the mistakes that cost marks and cost projects. The first is writing SQL inside a domain class or a screen handler. Then changing the database means editing business rules, which is the nightmare from the start of this lecture. Keep SQL in the DAL and reach it through an interface the domain owns. The second is building SQL by joining strings. That is the cause of injection and also of crashes on honest names like O'Neil. Use placeholders for every value, and an allow-list when a name has to vary. In Lab 5 this is a flat deduction from the code quality score, and in real systems it is how data leaks. If you remember one thing from today's mistakes, make it this second one.
+
+## Mistakes Three and Four
+
+Third, putting the foreign key on the wrong side of a one-to-many, or storing a list of ids in one column. The key goes on the many side, and a many-to-many needs a junction table. Read each association from the one end and check your column against it. Fourth, holding connections open across slow work, or leaving one open on an error path. Open late, close early, and use a construct that guarantees release, because the failure shows up under load, at the worst moment, on the Saturday morning rush. Neither of these mistakes shows up in a quick demo. Both of them show up in production. That is why they appear on a list. They are the errors that pass casual testing and fail when real traffic arrives, so you have to catch them by design review, with the diagram in front of you.
+
+## Mistake Five
+
+Fifth, returning entities straight to the screen, and treating an ORM as magic. Shape a DTO for each consumer, so a change to an entity does not break a screen and nothing leaks that should not. And look at the SQL your ORM generates, because the abstraction hides the cost but does not remove it. A page that quietly runs forty-one queries is a design defect, not bad luck. All five mistakes share a root. Someone let one layer reach across a boundary because it was convenient that day. The layers, the interfaces, the placeholders and the transaction boundaries are all ways of keeping each concern in its own place, and every shortcut across them borrows against a future change that will come due when you least want it.
+
+## The Lecture in One Minute
+
+The summary is on screen, along with what comes next. Let's pull it together. Separation of concerns keeps business rules independent of storage, and the data access layer has five jobs, connect, run commands, map data, handle errors and support transactions. Each domain class gets a persistence class, and entities, DTOs and table rows are three different shapes. Plain SQL gives control, an ORM saves code at the price of hidden queries and the impedance mismatch. A class diagram becomes tables by rule, foreign keys on the many side, a junction table for many-to-many, one of three strategies for generalization, and cascade only where the part cannot outlive the whole. Open connections late, close them early, and wrap each use case in a transaction. And CRUD becomes insert, select, update and delete, where delete often means a status update, and every value goes through a placeholder.
+
+## Closing and Sign-Off
+
+Next time is Lecture 12A, the human-computer interaction layer, covering interface principles, navigation, and input and output. Today's work feeds straight into it. The DTOs you shaped are what the screens will display and collect, and the validation you placed in the domain is what keeps those screens honest. Two pieces of your own work start now. Lab 5, the CRUD and DAL prototype with SQLite, is assigned this week, and its due date is on the week overview. Begin with connect, init schema and the member functions, and use placeholders from the start. Assignment 5, Architecture and Data Design, is also assigned this week. Start with Part C, the schema and normalization questions, using the mapping rules from today and your own Assignment 4 class diagram. See you in Lecture 12A. Thank you for watching.

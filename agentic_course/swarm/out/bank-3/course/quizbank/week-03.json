@@ -1,0 +1,1044 @@
+{
+  "id": "week-03-quiz",
+  "kind": "quiz",
+  "week": 3,
+  "title": "Week 3 Quiz: Planning the project and meeting the SDLC",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w03-q01",
+      "type": "numeric",
+      "points": 1,
+      "week": 3,
+      "lecture": "3a",
+      "ref": "week-03-a#three-measures",
+      "objective": "CO-2",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A Pulse Fitness option has a one-time cost of $240,000, yearly benefits of $120,000 and yearly running costs of $40,000. These figures are illustrative assumptions. Using the simple payback formula, what is the payback period, in years?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "unit": "years",
+          "explain": "Net benefit is $120,000 minus $40,000, or $80,000 a year, and $240,000 divided by $80,000 is 3 years. Dividing by the gross benefit would give 2 years and ignore the running cost. See Week 3 Lecture A, Three measures.",
+          "id": "w03-q01-v1"
+        },
+        {
+          "prompt": "Suppose a candidate studio system costs $350,000 one time, brings $160,000 a year in benefits and costs $60,000 a year to run (illustrative figures). What is its simple payback period, in years?",
+          "answer": 3.5,
+          "tolerance": 0.05,
+          "unit": "years",
+          "explain": "Net benefit is $160,000 minus $60,000, or $100,000 a year, and $350,000 divided by $100,000 is 3.5 years. Using the gross benefit would give about 2.2 years, which hides the yearly running cost. See Week 3 Lecture A, Three measures.",
+          "id": "w03-q01-v2"
+        },
+        {
+          "prompt": "An equipment-tracking option for the four studios costs $125,000 one time. Assume it saves $70,000 a year and costs $20,000 a year to run (illustrative numbers). What is the simple payback period, in years?",
+          "answer": 2.5,
+          "tolerance": 0.05,
+          "unit": "years",
+          "explain": "Net benefit is $70,000 minus $20,000, or $50,000 a year, and $125,000 divided by $50,000 is 2.5 years. See Week 3 Lecture A, Three measures.",
+          "id": "w03-q01-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3a",
+      "ref": "week-03-a#feasibility-analysis-the-three-lenses-and-technical-feasibility",
+      "objective": "CO-2",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "Before the budget is committed, the PBMS team wants proof that the existing payment gateway's interface allows the planned use. Which feasibility lens is this question about?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technical feasibility"
+            },
+            {
+              "id": "b",
+              "t": "Economic feasibility"
+            },
+            {
+              "id": "c",
+              "t": "Organizational feasibility"
+            }
+          ],
+          "answer": "a",
+          "explain": "Whether the system can be built, integrated and run with the available technology and time is the technical lens, and a short proof of concept is the cheap way to test it. See Week 3 Lecture A, Feasibility analysis: the three lenses and technical feasibility.",
+          "feedback": {
+            "b": "Economic feasibility compares benefits with costs; this question is about whether the integration works at all.",
+            "c": "Organizational feasibility is about adoption and fit with people, not about an interface."
+          },
+          "id": "w03-q02-v1"
+        },
+        {
+          "prompt": "Pulse instructors built personal followings on ClassSpot and may resist moving to a new system. Which feasibility lens does this concern belong to?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technical feasibility"
+            },
+            {
+              "id": "b",
+              "t": "Economic feasibility"
+            },
+            {
+              "id": "c",
+              "t": "Organizational feasibility"
+            }
+          ],
+          "answer": "c",
+          "explain": "Acceptance, adoption and stakeholder reactions are organizational feasibility, judged through strategic fit and stakeholder analysis. See Week 3 Lecture A, Feasibility analysis: the three lenses and technical feasibility.",
+          "feedback": {
+            "a": "Nothing here asks whether the system can be built or integrated.",
+            "b": "The worry is about people's reaction, not about the cost-benefit numbers."
+          },
+          "id": "w03-q02-v2"
+        },
+        {
+          "prompt": "An analyst compares the yearly retained dues and refilled seats expected from PBMS with its one-time and running costs. Which feasibility lens is the analyst working in?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technical feasibility"
+            },
+            {
+              "id": "b",
+              "t": "Economic feasibility"
+            },
+            {
+              "id": "c",
+              "t": "Organizational feasibility"
+            }
+          ],
+          "answer": "b",
+          "explain": "Asking whether the benefits justify the costs, with a cost-benefit analysis, is economic feasibility. See Week 3 Lecture A, Feasibility analysis: the three lenses and technical feasibility.",
+          "feedback": {
+            "a": "The comparison does not test whether the system can be built or run.",
+            "c": "The comparison is about money, not about whether people will adopt the system."
+          },
+          "id": "w03-q02-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q03",
+      "type": "multi",
+      "points": 1,
+      "week": 3,
+      "lecture": "3a",
+      "ref": "week-03-a#costs-and-benefits",
+      "objective": "CO-2",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "An analyst lists possible PBMS benefits. Select every benefit that is tangible in the sense used in the lecture, meaning it can be counted in money.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Dues kept because fewer members cancel"
+            },
+            {
+              "id": "b",
+              "t": "Desk hours no longer spent fixing booking problems"
+            },
+            {
+              "id": "c",
+              "t": "Member goodwill from reliable booking"
+            },
+            {
+              "id": "d",
+              "t": "Readiness to add a fifth studio"
+            },
+            {
+              "id": "e",
+              "t": "Better information for managers"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Retained dues and saved desk hours can be counted in money, so they are tangible. Goodwill, growth readiness and better information are real but hard to price, so they are listed as intangible. See Week 3 Lecture A, Costs and benefits.",
+          "feedback": {
+            "c": "Real, but hard to price, so it is intangible; do not invent a dollar figure for it.",
+            "d": "A readiness benefit is real but hard to price, so it is intangible.",
+            "e": "Better information has value but no direct dollar amount, so it is intangible."
+          },
+          "id": "w03-q03-v1"
+        },
+        {
+          "prompt": "Pulse is listing the benefits of a working waitlist. Select every benefit that is tangible in the sense used in the lecture, meaning it can be counted in money.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Class seats refilled from the waitlist, each worth a fixed drop-in fee"
+            },
+            {
+              "id": "b",
+              "t": "Manager hours saved on manual reconciliation, at an hourly wage"
+            },
+            {
+              "id": "c",
+              "t": "Instructor confidence in the system"
+            },
+            {
+              "id": "d",
+              "t": "A reputation for reliable booking"
+            },
+            {
+              "id": "e",
+              "t": "Clearer cross-studio information for planning"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Refilled seats and saved manager hours convert directly to money. Confidence, reputation and clearer information are intangible benefits to describe without a made-up price. See Week 3 Lecture A, Costs and benefits.",
+          "feedback": {
+            "c": "Confidence is real but cannot be counted in money, so it is intangible.",
+            "d": "A reputation matters but has no direct price, so it is intangible.",
+            "e": "Clearer information helps decisions but is hard to price, so it is intangible."
+          },
+          "id": "w03-q03-v2"
+        },
+        {
+          "prompt": "The steering group reviews a draft benefit list for PBMS. Select every benefit that is tangible in the sense used in the lecture, meaning it can be counted in money.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Dues kept from members who would otherwise cancel"
+            },
+            {
+              "id": "b",
+              "t": "Desk hours saved at an hourly wage"
+            },
+            {
+              "id": "c",
+              "t": "Empty seats refilled from the waitlist"
+            },
+            {
+              "id": "d",
+              "t": "Member goodwill"
+            },
+            {
+              "id": "e",
+              "t": "Better information for cross-studio decisions"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Three of these lines can be counted in money: retained dues, saved hours and refilled seats. Goodwill and better information are intangible, so list them and describe them. See Week 3 Lecture A, Costs and benefits.",
+          "feedback": {
+            "d": "Goodwill is real but hard to price, so it is intangible.",
+            "e": "Better information is valuable but hard to price, so it is intangible."
+          },
+          "id": "w03-q03-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q04",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3a",
+      "ref": "week-03-a#project-selection-choosing-among-candidates",
+      "objective": "CO-2",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "prompt": "The steering group agreed before scoring that \"finish by Month 8\" is a knockout criterion. Reading the table, what is the sound conclusion?",
+          "context": "<table><caption>Illustrative scorecard results</caption><thead><tr><th>Option</th><th>Weighted score (1 to 5)</th><th>Meets the knockout criterion?</th></tr></thead><tbody><tr><td>Custom build from scratch</td><td>3.62</td><td>No: cannot finish by Month 8</td></tr><tr><td>Configured packaged product</td><td>3.40</td><td>Yes</td></tr><tr><td>Booking-only stopgap</td><td>3.05</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Recommend the custom build, because it has the highest weighted score"
+            },
+            {
+              "id": "b",
+              "t": "Rule out the custom build under the knockout rule and treat the configured packaged product as the leading remaining option"
+            },
+            {
+              "id": "c",
+              "t": "Lower the weight on the finish by Month 8 criterion until the custom build is comfortably ahead"
+            },
+            {
+              "id": "d",
+              "t": "Rule out the booking-only stopgap as well, because it has the lowest weighted score"
+            }
+          ],
+          "answer": "b",
+          "explain": "A must-have is applied separately from the average, so the custom build is out despite the top score and the packaged product leads among the options that remain. See Week 3 Lecture A, Project selection: choosing among candidates.",
+          "feedback": {
+            "a": "A weighted average can hide a fatal flaw; a failed must-have disqualifies an option whatever its score.",
+            "c": "Changing weights after seeing the scores to favor an option defeats the purpose of agreeing them first.",
+            "d": "A low score is not a knockout; only failing the must-have rules an option out."
+          },
+          "id": "w03-q04-v1"
+        },
+        {
+          "prompt": "The steering group agreed before scoring that \"no disruption to active bookings\" is a knockout criterion. Reading the table, what is the sound conclusion?",
+          "context": "<table><caption>Illustrative scorecard results</caption><thead><tr><th>Option</th><th>Weighted score (1 to 5)</th><th>Meets the knockout criterion?</th></tr></thead><tbody><tr><td>Overnight cutover at all four studios</td><td>3.90</td><td>No: disrupts active bookings</td></tr><tr><td>Phased studio-by-studio conversion</td><td>3.50</td><td>Yes</td></tr><tr><td>Pilot at one studio only</td><td>3.10</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Recommend the overnight cutover, because it has the highest weighted score"
+            },
+            {
+              "id": "b",
+              "t": "Rule out the overnight cutover under the knockout rule and treat the phased conversion as the leading remaining option"
+            },
+            {
+              "id": "c",
+              "t": "Lower the weight on the no disruption to active bookings criterion until the overnight cutover is comfortably ahead"
+            },
+            {
+              "id": "d",
+              "t": "Rule out the pilot as well, because it has the lowest weighted score"
+            }
+          ],
+          "answer": "b",
+          "explain": "The no-disruption rule is a knockout, so the overnight cutover is removed even though its average is highest, and the phased conversion leads among those that remain. See Week 3 Lecture A, Project selection: choosing among candidates.",
+          "feedback": {
+            "a": "A weighted average can hide a fatal flaw; a failed must-have disqualifies an option whatever its score.",
+            "c": "Changing weights after seeing the scores to favor an option defeats the purpose of agreeing them first.",
+            "d": "A low score is not a knockout; only failing the must-have rules an option out."
+          },
+          "id": "w03-q04-v2"
+        },
+        {
+          "prompt": "The steering group agreed before scoring that \"stay within the $310,000 ceiling\" is a knockout criterion. Reading the table, what is the sound conclusion?",
+          "context": "<table><caption>Illustrative scorecard results (costs are assumptions)</caption><thead><tr><th>Option</th><th>Weighted score (1 to 5)</th><th>Meets the knockout criterion?</th></tr></thead><tbody><tr><td>Full custom build, about $360,000</td><td>3.70</td><td>No: over the $310,000 ceiling</td></tr><tr><td>Packaged product with configuration, about $290,000</td><td>3.30</td><td>Yes</td></tr><tr><td>Booking-only stopgap, about $25,000</td><td>3.00</td><td>Yes</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Recommend the custom build, because it has the highest weighted score"
+            },
+            {
+              "id": "b",
+              "t": "Rule out the custom build under the knockout rule and treat the packaged product as the leading remaining option"
+            },
+            {
+              "id": "c",
+              "t": "Lower the weight on the stay within the $310,000 ceiling criterion until the custom build is comfortably ahead"
+            },
+            {
+              "id": "d",
+              "t": "Rule out the stopgap as well, because it has the lowest weighted score"
+            }
+          ],
+          "answer": "b",
+          "explain": "The budget ceiling is a constraint, so it works as a knockout and removes the custom build regardless of its score; the packaged product then leads. See Week 3 Lecture A, Project selection: choosing among candidates.",
+          "feedback": {
+            "a": "A weighted average can hide a fatal flaw; a failed must-have disqualifies an option whatever its score.",
+            "c": "Changing weights after seeing the scores to favor an option defeats the purpose of agreeing them first.",
+            "d": "A low score is not a knockout; only failing the must-have rules an option out."
+          },
+          "id": "w03-q04-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q05",
+      "type": "short",
+      "points": 1,
+      "week": 3,
+      "lecture": "3a",
+      "ref": "week-03-a#the-business-case",
+      "objective": "CO-2",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "A steering group member says, \"Everyone knows doing nothing is wrong, so leave it out of the PBMS business case.\" In two to four sentences, explain why you would keep it.",
+          "grading": {
+            "groups": [
+              [
+                "baseline",
+                "benchmark",
+                "compare",
+                "comparison",
+                "reference point",
+                "justified against",
+                "measure against",
+                "yardstick",
+                "what we are rejecting",
+                "what they are rejecting"
+              ],
+              [
+                "reject",
+                "rejecting",
+                "decision maker",
+                "committee",
+                "steering group",
+                "open eyes",
+                "show them",
+                "shows them"
+              ],
+              [
+                "cost of inaction",
+                "cost of doing nothing",
+                "cost of nothing",
+                "loss",
+                "lose",
+                "sunset",
+                "booking ends",
+                "no booking system",
+                "classspot",
+                "revenue at risk",
+                "consequence",
+                "risk"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "I would keep it because it is the baseline every other option is justified against. Including it shows the decision makers what they are rejecting and why. For Pulse, doing nothing means ClassSpot's small-business tier ends and there is no booking system, which is a large cost that has to be scored.",
+          "explain": "The do-nothing option is the baseline that every other option is justified against, and it must be scored with its own costs and risks. See Week 3 Lecture A, The business case.",
+          "id": "w03-q05-v1"
+        },
+        {
+          "prompt": "A colleague scores the do-nothing option at $0 and calls it the cheapest. In two to four sentences, explain what the business case should say about it instead.",
+          "grading": {
+            "groups": [
+              [
+                "cost of inaction",
+                "cost of doing nothing",
+                "cost of nothing",
+                "loss",
+                "lose",
+                "sunset",
+                "booking ends",
+                "no booking system",
+                "classspot",
+                "revenue at risk",
+                "consequence",
+                "risk"
+              ],
+              [
+                "baseline",
+                "benchmark",
+                "compare",
+                "comparison",
+                "reference point",
+                "justified against",
+                "measure against",
+                "yardstick",
+                "what we are rejecting",
+                "what they are rejecting"
+              ],
+              [
+                "score",
+                "scored",
+                "honest",
+                "own costs",
+                "own risks",
+                "real cost",
+                "quantif",
+                "estimate",
+                "assumption",
+                "not free",
+                "isn't free",
+                "is not free"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "Doing nothing is not free. It has its own costs and risks: for Pulse, booking disappears when ClassSpot ends its small-business tier, and members and revenue are at risk. The case should score that cost of inaction honestly and use it as the baseline for comparing the other options.",
+          "explain": "The do-nothing option is the baseline that every other option is justified against, and it must be scored with its own costs and risks. See Week 3 Lecture A, The business case.",
+          "id": "w03-q05-v2"
+        },
+        {
+          "prompt": "A draft business case compares only the booking-only stopgap and the full PBMS. In two to four sentences, name the option that is missing and say what role it plays in the case.",
+          "grading": {
+            "groups": [
+              [
+                "do nothing",
+                "do-nothing",
+                "no action",
+                "status quo",
+                "take no action",
+                "doing nothing",
+                "nothing"
+              ],
+              [
+                "baseline",
+                "benchmark",
+                "compare",
+                "comparison",
+                "reference point",
+                "justified against",
+                "measure against",
+                "yardstick",
+                "what we are rejecting",
+                "what they are rejecting"
+              ],
+              [
+                "cost of inaction",
+                "cost of doing nothing",
+                "cost of nothing",
+                "loss",
+                "lose",
+                "sunset",
+                "booking ends",
+                "no booking system",
+                "classspot",
+                "revenue at risk",
+                "consequence",
+                "risk"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "The do-nothing option is missing. It is the baseline against which the stopgap and the full PBMS are justified, and it shows what is lost if Pulse takes no action, such as having no booking system once ClassSpot ends its small-business tier.",
+          "explain": "The do-nothing option is the baseline that every other option is justified against, and it must be scored with its own costs and risks. See Week 3 Lecture A, The business case.",
+          "id": "w03-q05-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3b",
+      "ref": "week-03-b#planning-and-analysis-the-why-the-who-and-the-what",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "Pulse hires a vendor to configure its booking product. Which document does the vendor read to learn how the system is to be built or configured?",
+          "options": [
+            {
+              "id": "a",
+              "t": "System request"
+            },
+            {
+              "id": "b",
+              "t": "System proposal"
+            },
+            {
+              "id": "c",
+              "t": "System specification"
+            },
+            {
+              "id": "d",
+              "t": "Support plan"
+            }
+          ],
+          "answer": "c",
+          "explain": "The system specification comes out of design and is handed to the programmers or the vendor as the blueprint for construction. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "a": "The request is a sponsor's ask that an approval group reads to decide whether to investigate.",
+            "b": "The proposal goes to the sponsor and senior stakeholders to decide whether the project continues.",
+            "d": "The support plan covers keeping the live system repaired and supported."
+          },
+          "id": "w03-q06-v1"
+        },
+        {
+          "prompt": "Renee Okafor and other senior stakeholders read a document that holds the requirements and business models, then decide whether the project continues. Which document is it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "System request"
+            },
+            {
+              "id": "b",
+              "t": "System proposal"
+            },
+            {
+              "id": "c",
+              "t": "System specification"
+            },
+            {
+              "id": "d",
+              "t": "Support plan"
+            }
+          ],
+          "answer": "b",
+          "explain": "Analysis ends with the system proposal, a business document addressed to decision makers, not programmers. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "a": "The request comes from planning and is read by an approval committee.",
+            "c": "The specification is addressed to programmers or a vendor.",
+            "d": "The support plan belongs to implementation."
+          },
+          "id": "w03-q06-v2"
+        },
+        {
+          "prompt": "A business sponsor writes a short document, and an approval committee reads it to decide whether to spend effort on a feasibility analysis. Which document is it?",
+          "options": [
+            {
+              "id": "a",
+              "t": "System request"
+            },
+            {
+              "id": "b",
+              "t": "System proposal"
+            },
+            {
+              "id": "c",
+              "t": "System specification"
+            },
+            {
+              "id": "d",
+              "t": "Support plan"
+            }
+          ],
+          "answer": "a",
+          "explain": "The system request comes out of planning and asks for a study, not for a build. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "b": "The proposal comes later, from analysis, and asks whether the project continues.",
+            "c": "The specification is design's blueprint for programmers or a vendor.",
+            "d": "The support plan belongs to implementation."
+          },
+          "id": "w03-q06-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q07",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3b",
+      "ref": "week-03-b#the-five-analyst-roles",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "Pulse needs someone to check that the tablets at a studio front desk can reach the booking database over that studio's Wi-Fi. Which role does this task need?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Business analyst"
+            },
+            {
+              "id": "b",
+              "t": "Systems analyst"
+            },
+            {
+              "id": "c",
+              "t": "Infrastructure analyst"
+            },
+            {
+              "id": "d",
+              "t": "Change management analyst"
+            },
+            {
+              "id": "e",
+              "t": "Project manager"
+            }
+          ],
+          "answer": "c",
+          "explain": "Fit with the technical infrastructure of hardware, software, networks and databases is the infrastructure analyst's focus. See Week 3 Lecture B, The five analyst roles.",
+          "feedback": {
+            "a": "The business analyst focuses on the value the system creates and how processes could improve.",
+            "b": "The systems analyst focuses on how the system works and on IS standards, not on network capacity.",
+            "d": "The change management analyst focuses on training and resistance, not connectivity.",
+            "e": "The project manager owns delivery, schedule and budget."
+          },
+          "id": "w03-q07-v1"
+        },
+        {
+          "prompt": "Pulse wants an estimate of what a working waitlist is worth in kept members and refilled seats. Which role does this task need?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Business analyst"
+            },
+            {
+              "id": "b",
+              "t": "Systems analyst"
+            },
+            {
+              "id": "c",
+              "t": "Infrastructure analyst"
+            },
+            {
+              "id": "d",
+              "t": "Change management analyst"
+            },
+            {
+              "id": "e",
+              "t": "Project manager"
+            }
+          ],
+          "answer": "a",
+          "explain": "Estimating the value a system creates is business analyst work, which draws on business knowledge and building a business case. See Week 3 Lecture B, The five analyst roles.",
+          "feedback": {
+            "b": "The systems analyst focuses on how the information system will work.",
+            "c": "The infrastructure analyst focuses on technical fit.",
+            "d": "The change management analyst focuses on the people side of installation.",
+            "e": "The project manager owns delivery, not the value estimate."
+          },
+          "id": "w03-q07-v2"
+        },
+        {
+          "prompt": "Analysis has fallen two weeks behind, and the owner asks whether the Month 8 date still holds. Which role is responsible for answering?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Business analyst"
+            },
+            {
+              "id": "b",
+              "t": "Systems analyst"
+            },
+            {
+              "id": "c",
+              "t": "Infrastructure analyst"
+            },
+            {
+              "id": "d",
+              "t": "Change management analyst"
+            },
+            {
+              "id": "e",
+              "t": "Project manager"
+            }
+          ],
+          "answer": "e",
+          "explain": "Delivering on time and on budget, with schedule control and reporting to the sponsor, is the project manager's focus. See Week 3 Lecture B, The five analyst roles.",
+          "feedback": {
+            "a": "The business analyst focuses on business value and process improvement.",
+            "b": "The systems analyst focuses on how the information system works.",
+            "c": "The infrastructure analyst focuses on technical fit.",
+            "d": "The change management analyst focuses on training and resistance, not the schedule."
+          },
+          "id": "w03-q07-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q08",
+      "type": "multi",
+      "points": 1,
+      "week": 3,
+      "lecture": "3b",
+      "ref": "week-03-b#analysis-who-what-where-and-when",
+      "objective": "CO-1",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A Pulse analyst is drafting requirements for the waitlist and check-in. Select every statement that is written at the analysis level (what the system does) rather than as a design decision (how it does it).",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system promotes the first waitlisted member when a spot opens and notifies them"
+            },
+            {
+              "id": "b",
+              "t": "A database trigger updates a waitlist table when a booking row is removed"
+            },
+            {
+              "id": "c",
+              "t": "A confirmed member can check in on the class day before the class ends"
+            },
+            {
+              "id": "d",
+              "t": "The check-in screen has one large green button at the bottom of the tablet display"
+            },
+            {
+              "id": "e",
+              "t": "Booking data is stored in a relational table"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Statements about what the system must do for users are analysis; triggers, screen layouts and storage choices are design. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "b": "A trigger is a mechanism, so it is a design decision.",
+            "d": "Screen layout belongs to interface design.",
+            "e": "A storage choice belongs to database design."
+          },
+          "id": "w03-q08-v1"
+        },
+        {
+          "prompt": "A Pulse analyst is drafting requirements for reporting and equipment tracking. Select every statement that is written at the analysis level (what the system does) rather than as a design decision (how it does it).",
+          "options": [
+            {
+              "id": "a",
+              "t": "The system shows each studio manager how full classes are across all four studios"
+            },
+            {
+              "id": "b",
+              "t": "Reports are produced by a nightly batch job"
+            },
+            {
+              "id": "c",
+              "t": "An equipment coordinator can log an equipment problem"
+            },
+            {
+              "id": "d",
+              "t": "The equipment form spreads its fields over three tabs with dropdown lists"
+            },
+            {
+              "id": "e",
+              "t": "Equipment records are held in a document database"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "What users and managers need the system to do is analysis. A batch job, a form layout and a database product are choices about how, which belong to design. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "b": "A nightly batch job is a mechanism, so it is design.",
+            "d": "Form layout is interface design.",
+            "e": "Choosing a database product is a design decision."
+          },
+          "id": "w03-q08-v2"
+        },
+        {
+          "prompt": "A Pulse analyst is drafting requirements for cancellations. Select every statement that is written at the analysis level (what the system does) rather than as a design decision (how it does it).",
+          "options": [
+            {
+              "id": "a",
+              "t": "A member who cancels before class start has the seat released"
+            },
+            {
+              "id": "b",
+              "t": "A cancel action calls a promoteNext step in the booking code"
+            },
+            {
+              "id": "c",
+              "t": "A member is notified when moved from the waitlist to confirmed"
+            },
+            {
+              "id": "d",
+              "t": "Notifications are sent through a message queue"
+            },
+            {
+              "id": "e",
+              "t": "The cancel button sits in the upper right corner of the screen"
+            }
+          ],
+          "answer": [
+            "a",
+            "c"
+          ],
+          "explain": "Releasing a seat on cancellation and notifying the member say what the system does. Calling a step in code, using a message queue and placing a button say how, so they are design. See Week 3 Lecture B, Planning and analysis: the why, the who and the what.",
+          "feedback": {
+            "b": "Naming a step in the code is a design decision.",
+            "d": "A message queue is a technology choice, so it is design.",
+            "e": "Button placement is interface design."
+          },
+          "id": "w03-q08-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3b",
+      "ref": "week-03-b#the-value-test",
+      "objective": "CO-2",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "prompt": "A Pulse steering group has four emailed requests, summarized below with illustrative entries. Which request passes all three questions of the value test as the table stands?",
+          "context": "<table><caption>Feature requests and the value test</caption><thead><tr><th>Request</th><th>Case problem it answers</th><th>How we would know</th><th>Cost to the $310,000 and 8 months</th></tr></thead><tbody><tr><td>Equipment problem log for coordinators</td><td>No visibility of equipment condition</td><td>Share of equipment problems logged within a day</td><td>Low</td></tr><tr><td>Loyalty points program</td><td>None of the five case problems</td><td>None named</td><td>High</td></tr><tr><td>Wearable heart-rate sync</td><td>None of the five case problems</td><td>None named</td><td>Medium</td></tr><tr><td>Cross-studio utilization dashboard</td><td>Three disconnected tools</td><td>None named yet</td><td>Medium</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Equipment problem log for coordinators"
+            },
+            {
+              "id": "b",
+              "t": "Loyalty points program"
+            },
+            {
+              "id": "c",
+              "t": "Wearable heart-rate sync"
+            },
+            {
+              "id": "d",
+              "t": "Cross-studio utilization dashboard"
+            }
+          ],
+          "answer": "a",
+          "explain": "Only the equipment log answers a stated problem, names a measure and has a stated cost. The dashboard answers a problem but offers no way to know it worked yet. See Week 3 Lecture B, The value test.",
+          "feedback": {
+            "b": "It answers none of the case problems, so it fails the first question.",
+            "c": "It answers no case problem and names no measure.",
+            "d": "It answers a problem but fails the second question: no measure is named."
+          },
+          "id": "w03-q09-v1"
+        },
+        {
+          "prompt": "A Pulse steering group has four emailed requests, summarized below with illustrative entries. Which request passes all three questions of the value test as the table stands?",
+          "context": "<table><caption>Feature requests and the value test</caption><thead><tr><th>Request</th><th>Case problem it answers</th><th>How we would know</th><th>Cost to the $310,000 and 8 months</th></tr></thead><tbody><tr><td>Public marketing site</td><td>None of the five case problems</td><td>None named</td><td>Medium</td></tr><tr><td>Phased studio-by-studio conversion plan</td><td>ClassSpot deadline and no disruption to bookings</td><td>All four studios live on PBMS booking by Month 8</td><td>Medium</td></tr><tr><td>Single member record across booking and billing</td><td>Three disconnected tools</td><td>None named yet</td><td>Medium</td></tr><tr><td>Nutrition tracking</td><td>None of the five case problems</td><td>None named</td><td>High</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Public marketing site"
+            },
+            {
+              "id": "b",
+              "t": "Phased studio-by-studio conversion plan"
+            },
+            {
+              "id": "c",
+              "t": "Single member record across booking and billing"
+            },
+            {
+              "id": "d",
+              "t": "Nutrition tracking"
+            }
+          ],
+          "answer": "b",
+          "explain": "The conversion plan answers a stated problem, has a checkable measure and has a known cost. The member-record request answers a problem but names no measure. See Week 3 Lecture B, The value test.",
+          "feedback": {
+            "a": "It answers none of the case problems.",
+            "c": "It answers a problem but has no measure yet, so it fails the second question.",
+            "d": "It answers no case problem and is the most expensive."
+          },
+          "id": "w03-q09-v2"
+        },
+        {
+          "prompt": "A Pulse steering group has four emailed requests, summarized below with illustrative entries. Which request passes all three questions of the value test as the table stands?",
+          "context": "<table><caption>Feature requests and the value test</caption><thead><tr><th>Request</th><th>Case problem it answers</th><th>How we would know</th><th>Cost to the $310,000 and 8 months</th></tr></thead><tbody><tr><td>Member leaderboard</td><td>None of the five case problems</td><td>None named</td><td>Low</td></tr><tr><td>Waitlist promotion with member notification</td><td>Booking chaos and empty seats</td><td>No-show rate from about 12 percent toward 6 to 8 percent</td><td>Medium</td></tr><tr><td>Franchise support tools</td><td>None of the five case problems</td><td>None named</td><td>High</td></tr><tr><td>Cross-studio utilization report</td><td>Three disconnected tools</td><td>None named yet</td><td>Medium</td></tr></tbody></table>",
+          "options": [
+            {
+              "id": "a",
+              "t": "Member leaderboard"
+            },
+            {
+              "id": "b",
+              "t": "Waitlist promotion with member notification"
+            },
+            {
+              "id": "c",
+              "t": "Franchise support tools"
+            },
+            {
+              "id": "d",
+              "t": "Cross-studio utilization report"
+            }
+          ],
+          "answer": "b",
+          "explain": "Waitlist promotion answers a stated problem, can be checked against the no-show rate and has a known cost. A low cost alone does not pass the test, as the leaderboard shows. See Week 3 Lecture B, The value test.",
+          "feedback": {
+            "a": "Low cost does not help: it answers no case problem and has no measure.",
+            "c": "It answers no case problem and is the most expensive.",
+            "d": "It answers a problem but has no measure yet."
+          },
+          "id": "w03-q09-v3"
+        }
+      ]
+    },
+    {
+      "id": "w03-q10",
+      "type": "mc",
+      "points": 1,
+      "week": 3,
+      "lecture": "3b",
+      "ref": "week-03-b#gradual-refinement-one-idea-through-four-phases",
+      "objective": "CO-1",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "prompt": "The Pulse waitlist begins as a sentence in the system request. In which phase does it first become a numbered requirement, such as FR-03, with a model two analysts could check and test?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "b",
+          "explain": "Analysis turns the business need into a requirement and a model, such as the Waitlisted to Confirmed transition. See Week 3 Lecture B, Gradual refinement: one idea through four phases.",
+          "feedback": {
+            "a": "Planning only states the need in a sentence that nobody could build from.",
+            "c": "Design turns the requirement into a specification of how it works.",
+            "d": "Implementation turns the specification into software and tests."
+          },
+          "id": "w03-q10-v1"
+        },
+        {
+          "prompt": "In which phase does the waitlist requirement become a written specification, with an ordering rule and the step that runs on a cancellation, that a programmer could code from?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "c",
+          "explain": "Design makes the approved requirement specific enough to build, as a system specification. See Week 3 Lecture B, Gradual refinement: one idea through four phases.",
+          "feedback": {
+            "a": "Planning holds the business need, not a buildable specification.",
+            "b": "Analysis states what the system must do, and leaves how it does it to design.",
+            "d": "Implementation builds from the specification and does not write it."
+          },
+          "id": "w03-q10-v2"
+        },
+        {
+          "prompt": "A team fills a class, cancels one booking and checks that the first member in line is confirmed and notified. In which phase does the waitlist idea reach this form, working software and a test?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Planning"
+            },
+            {
+              "id": "b",
+              "t": "Analysis"
+            },
+            {
+              "id": "c",
+              "t": "Design"
+            },
+            {
+              "id": "d",
+              "t": "Implementation"
+            }
+          ],
+          "answer": "d",
+          "explain": "Implementation turns the specification into software and tests it. See Week 3 Lecture B, Gradual refinement: one idea through four phases.",
+          "feedback": {
+            "a": "Planning states the need in a sentence.",
+            "b": "Analysis produces a requirement and a model, not working software.",
+            "c": "Design produces a specification, not running code."
+          },
+          "id": "w03-q10-v3"
+        }
+      ]
+    }
+  ]
+}

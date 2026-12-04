@@ -1,0 +1,48 @@
+WEEK 3, LECTURE B, PART 1 OF 6
+Introduction, the Big Idea and the Four Phases
+
+[ON-SCREEN FIGURES (upload as sources): 2_Cost_of_Late_Mistakes.png at the section on why a process saves value; 3_SDLC_Board.png at the section on the four phases.]
+
+## Welcome and Overview
+
+Welcome to Week 3, Lecture B: Introduction to Systems Analysis and Design, the SDLC and analyst roles. This lecture comes in six parts. In Part 1 we set the stage: what a process is for, what a systems analyst does, and the one idea that judges every project. In Part 2 we open the four-phase map and begin with planning. Parts 3 and 4 walk through analysis, design and implementation, and introduce gradual refinement. Part 5 covers the loops back to earlier phases and the five analyst roles. Part 6 puts it all together on the Pulse Fitness case and closes with the mistakes that cost the most. If you watched Lecture 3A, you already know the Pulse planning story. Today we place it on the whole map.
+
+## The Last Week of Month Eight
+
+Picture the last week of month eight at Pulse Fitness. ClassSpot's small-business tier is about to switch off, and the new booking system has gone live at all four studios, right on schedule. The demo was beautiful. Smooth animations, bright colors, a booking screen the owner showed off at a staff meeting. Then Saturday morning arrives at the Riverside studio. A line forms at the front desk. The associate on shift started three weeks ago, and the check-in screen needs five taps and a search that behaves differently from the one she practiced. Instructors cannot find the waitlist button for their regulars. Corporate still cannot see which equipment is broken, because nobody ever agreed who types that in. Everything the team built works, and the project is still in trouble. Today is about why. It is about the map every systems project follows, the five analyst roles who walk it together, and one test that tells you whether all that effort mattered. I will say the test now so you can watch for it. Success is value to the organization, not a wonderful system.
+
+## What You Will Be Able to Do
+
+By the end of this lecture you will be able to do five things. First, name the four phases in order, say what question each one answers, and name what each one produces. Second, take any activity on a Pulse Fitness project and place it in the right phase and the right step. Third, explain gradual refinement, and recognize when it is perfectly normal for work to return to an earlier phase. Fourth, tell the five analyst roles apart and say which of them leads at which point in a project. And fifth, explain why an analyst is judged by value to the organization, and turn that value into numbers you could actually check. There are two short practice exercises along the way, so keep a pen nearby. Let's begin with the big idea itself.
+
+## The SDLC Is a Process
+
+The systems development life cycle, or SDLC for short, is a process. Not a product, not a piece of software, a process. It describes how an organization works out how an information system can support a business need, designs that system, builds or buys it, and delivers it to the people who will use it. Why bother with a process at all? Because systems are expensive, they involve many people who want different things, and they are hard to change once they are running. A booking system at Pulse Fitness touches roughly nine thousand members, about thirty-five instructors, about twenty front-desk associates and four studio managers. If everybody improvises, nobody knows what has been decided, what is still open, or who has to say yes before the next move. The SDLC gives the team a shared script. It names the kinds of work that must happen, the order in which decisions get firmer, and the documents that prove each decision was made.
+
+## The Systems Analyst
+
+The key person in this process is the systems analyst. So what does an analyst actually do? An analyst studies how the business operates today, spots places where a system could make things better, and then shapes a system that captures that improvement. Notice what that description leaves out. It does not say the analyst writes the software, though many analysts can read and discuss code. It does not say the analyst is graded on how clever the technology is. Think of the analyst as the person who stands between the business and the technology and makes sure each side understands the other. When a studio manager at Eastgate says, we cannot see what is happening in our classes, the analyst's job is to find out what that really means, what it costs, and what a system would need to do about it. Programmers then build from the clarity the analyst helped create.
+
+## The One Sentence to Remember
+
+Now the sentence I most want you to remember from this lecture. The analyst's goal is value for the organization, not a wonderful system. Compare two outcomes for Pulse Fitness. In the first, the team ships a gorgeous booking app, but the front desk cannot check a member in quickly on a Saturday morning, and the ClassSpot cutoff has already passed. In the second, the team delivers a plainer system on time, with a real waitlist and a check-in screen a new hire learns in one shift. The first is the more beautiful piece of engineering. The second creates the value. It cuts double-bookings, moves complaints from about one hundred fifty a month toward the target of under forty, and means a booking system exists on the day ClassSpot's small-business tier ends. Technology is the means. Value is the point.
+
+## What Value Means
+
+What does value actually mean? For most companies it ultimately means higher profit, reached through more revenue, lower cost or lower risk. Government agencies and nonprofits measure value differently. They might count people served, a service level met, or a mission advanced within a fixed budget. Whatever the measure, the system is a means to it. For Pulse Fitness, value shows up as retained members, because members who cannot book a class tend to cancel. It shows up as fewer front-desk hours spent fixing booking problems, a lower no-show rate, and a launch that beats the ClassSpot deadline. Here is a habit that will serve you for the whole course. Ask of any feature, who is better off, by how much, and how would we know? If nobody can answer, that feature is a candidate to cut. State value as something you can measure, like a complaint count or a no-show rate, never as a feeling.
+
+## Why a Process Saves Value
+
+Why does a process like this save value? Think about when you discover a mistake. Take the waitlist rule for Elite members. If you find out during analysis that nobody has defined it, fixing it costs one sentence in a requirement and a conversation with a studio manager. If you find out during design, a data layout has to change and a screen has to be redrawn. If you find out during construction, code and tests have to be rewritten. If you find out after launch, you are patching a live system while a front desk is busy and members are watching, and you are also explaining yourself to the sponsor. I am not giving you numbers for this, because the exact amounts vary between projects. The figure on screen is only an illustration. But the direction is reliable. The later a mistake is found, the more of the system stands on top of it, and the more it costs to move.
+
+## Recap
+
+Quick recap. The SDLC is a process for turning a business need into a working system. The systems analyst bridges the business and the technology. And the analyst's goal is value to the organization, stated in measurable terms, not a system that merely impresses people.
+
+## The Four Phases and Their Questions
+
+The SDLC has four phases, and the quickest way to remember them is by the question each one answers. Planning asks why we should build this, and how we will go about it. Analysis asks who the users are, what the system has to do, and the places and times it will be used. Design asks how exactly it will work. And implementation asks how we build it, deliver it and keep it running. Why, then what, then how, then do. Notice that the questions get more specific as you move right. Planning is allowed to be broad, because it is deciding whether the project deserves to exist. Analysis has to become concrete about people and needs. Design has to become exact about mechanisms. Implementation has to become real. That growing precision is the heart of this lecture, and we will name it shortly.
+
+## Bridge to Part 2
+
+That is Part 1. We now have the big idea: the SDLC is a process, the analyst's goal is value, and the four phases ask why, what, how and do. In Part 2 we open up the steps inside each phase, the four deliverables you can ask to see, and a vocabulary test that separates analysis from design. Then you will try placing real Pulse Fitness activities on the map, and we begin the tour with planning.

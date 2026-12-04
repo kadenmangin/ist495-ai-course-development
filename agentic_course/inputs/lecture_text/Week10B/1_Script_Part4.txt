@@ -1,0 +1,40 @@
+WEEK 10, LECTURE B, PART 4 OF 6
+Writing a Method Specification: Seven Parts
+
+[ON-SCREEN FIGURES (upload as sources): 2_Seven_Parts_of_a_Specification.png at the seven parts; 3_Lift_From_a_Model.png at lifting from models; 4_CheckIn_Spec_Parts_One_to_Three.png at check in, parts one to three; 5_CheckIn_Algorithm_Decision_Table.png at the algorithm; 6_Frame_Condition.png at the frame condition; 7_Spec_Conflict_Late_Arrival.png at the conflict; 8_Traceability_Walk.png at traceability.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture B, Part 4 of 6. In Part 3 we finished with the check in desk, where a facade owns the sequence and not the rules, returns results for expected alternates, and stays small. We tried the widget, whose cost model is a useful input and never the whole argument. We passed the time in instead of reaching for a singleton, reserved Builder for step by step construction, and learned the anti-pattern names. Now the method specification.
+
+## The Seven Parts
+
+The figure on screen shows the seven parts of a method specification. Lecture 10A introduced the method specification as four parts. General information, events, message passing and algorithm. A specification that a tester and a reviewer can also use needs two more things written beside them, the contract and the error policy. So this workshop uses seven parts, and I have added a seventh for notes and open questions. Check the exact layout of the specification form in your edition of the Dennis, Wixom and Tegarden textbook, because it differs between editions. Part one is general information, the name, class, visibility, typed parameters, return type and the use case it serves. Part two is the triggering event. Part three is message passing. Part four is the algorithm. Part five is the contract. Part six is the error handling for each way the contract can fail. Part seven records assumptions and conflicts.
+
+## Lift, Then Check Back
+
+The figure on screen shows which model each part is lifted from. Here is the rule that makes this efficient. You should almost never invent content for a specification. You lift it from a model and check it. The class diagram and the use case supply part one. The state machine events and the screen design supply part two. The sequence diagram supplies the messages in part three. The activity diagram supplies the steps and decisions of part four. The state machine guards and the business rules supply the contract. The alternate flows and the violation policy supply the error table. Then the check runs the other way. Every line of the specification must be found in a model. If a message in part three does not appear on the sequence diagram, either the specification is wrong or the diagram is missing something. Both are findings, and both are cheap to fix now.
+
+## A Small Example: check in, Parts One to Three
+
+The figure on screen shows parts one to three of the check in specification. Start with a small operation, check in on Booking, called from the check in desk of problem five. Part one. A public check in, taking the time of the check in, returning nothing, on Booking. It serves use case 6 and the requirement for a real time, authoritative booking list at the front desk. It raises a not check inable error carrying a reason when the contract is broken. Part two. The trigger is a front desk associate selecting a member from today's roster and tapping Check In. That is a person's action, and in the Booking state machine it is the event check in on the transition from Confirmed to CheckedIn. The time event, class ends, is a separate trigger handled elsewhere. Part three. Received, check in from the desk. Sent, an is on day question and a has ended question to ClassSession, each returning true or false, and then the status change announcement to the booking's observers.
+
+## The Algorithm and the Decision Table
+
+The figure on screen shows the algorithm and its decision table. Part four is the algorithm, and here it is short enough for numbered steps. If the status is not Confirmed, refuse with wrong state. If the class is not on the day of the check in, refuse with not class day. If the class has ended at that time, refuse with class ended. Otherwise set the status to CheckedIn and announce the change. When there are several conditions, a decision table guarantees that no combination is forgotten, so lay it out as one. Evaluate the conditions in the order shown, and the first false one decides the outcome. Part six, error handling, is then nearly free. Three refusals, each leaving the booking unchanged and returning the reason to the check in desk, which shows it to the associate. Every cell of the table has an outcome, and every outcome has a test.
+
+## The Frame Condition, and a Conflict
+
+Two reasoning steps deserve attention. The figure on screen shows the frame condition. First, the frame condition. Both Confirmed and CheckedIn bookings occupy a seat in the ClassSession invariant from Lecture 10A, so moving from one to the other leaves the seat count unchanged. The postcondition says so in one clause. The next figure shows the conflict. Second, a conflict, which goes into part seven. The use case written for Assignment 3 says the system verifies that the class has not yet started. The canonical state machine allows check in on class day, before class end. A member who arrives five minutes late is refused under one reading and admitted under the other. That is a genuine inconsistency between models, found only because the specification forced a precise answer. The state machine is the canonical lifecycle, so the specification follows it, logs a change request to the use case, and asks the front desk stakeholders whether late arrival should be allowed. It does not quietly pick the answer it prefers.
+
+## Traceability
+
+The figure on screen shows the traceability walk. Finally, check how traceable the specification is. Every message in part three must appear on the sequence diagram, in the style of Lecture 7A. And look at what the messages ask for. An is on day question and a has ended question mean ClassSession needs those two operations, and it needs an end time, which it can derive from its start time plus a duration. That is the sufficiency check from Lecture 10A, applied from the other direction. In that lecture you walked a rule through the model to see where data ran out. Here, you walk a method specification through the model, and every message it sends has to land on an operation that exists. When it does not, you have found a missing operation while it is still a line on a whiteboard.
+
+## Recap
+
+Recap. A method specification has seven parts. Lift each from a model, and check each line against a model. Use a decision table when several conditions combine, and log conflicts between models instead of resolving them silently.
+
+## Bridge to Part 5
+
+That is Part 4. We have a specification with seven parts, each lifted from a model and checked against one. In Part 5, we write the contract in OCL style, turn it into guards, assertions and tests, and build the error handling policy.

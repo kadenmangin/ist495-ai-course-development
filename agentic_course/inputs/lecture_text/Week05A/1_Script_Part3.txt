@@ -1,0 +1,52 @@
+WEEK 5, LECTURE A, PART 3 OF 6
+Repairing a Matrix, and the Three Documents Around the Definition
+
+[ON-SCREEN FIGURES (upload as sources): 2_Draft_Matrix.png at the widget section; 3_Keep_Matrix_Alive.png at the habits; 4_Exercise_Mentions_Matrix.png at the exercise; 5_Three_Documents.png at the three documents and the five roots; 6_Proposal_and_Analysis_Flow.png at the proposal and the decision flow.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture A, Part 3 of 6. In Part 2 we followed traceability from need to requirement to use case, with design and test links to come later. Forward tracing exposes gaps, backward tracing exposes orphans, and the chain is many-to-many. We learned that a mark means the use case realizes the requirement, that an empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement. Now we put the matrix to work.
+
+## The Matrix Widget and a Rough First Draft
+
+The lecture page has an interactive traceability matrix widget, and the figure on screen shows its deliberately rough first draft, with fifteen requirements against fourteen candidate use cases. The bottom line reports coverage, and the headers turn red or amber to flag trouble. You will find three red gaps and several amber orphans. Read each orphan's name beside the gaps, and the repairs often suggest themselves. On the page you press a cell to link or unlink it. Then notice a quieter problem in the draft. Check-in has been linked to book a class as well as to the front-desk use case, only because both involve bookings. That is a mention, not a realization, so unlink it. The page's trace menu lets you pick one requirement and see which use cases it touches, or pick a use case and see what it serves. A checkbox removes the loyalty points use case from the model. When you are done, you press compare, and the page lists links in the reference you missed, and links of yours it would not make, which you must be able to defend.
+
+## Habits That Keep a Matrix Alive
+
+The figure on screen lists the five habits. A matrix built once at the end of a phase is a document nobody trusts. A few habits keep it alive. Build it as you go. Add the row when you write the requirement and the column when you name the use case, because reconstructing reasons from memory produces a record of what people think happened. Keep identifiers stable, since the matrix is only as good as its keys. Link to realize, not to mention, and remove any mark you cannot explain in a sentence. Treat a clean matrix as coverage, not quality. Full marks show that each requirement has a home. Whether the use case satisfies it completely is something you check by reading the use case and, later, by testing. And extend the columns as the project advances. The same matrix gains class, design and test columns, so a requirement can be traced all the way to the check that proves it. Used this way, the matrix stops being a deliverable and becomes the working index of the whole analysis.
+
+## Recap
+
+Recap. A mark means the use case realizes the requirement. An empty row is a gap, an empty column is an orphan, and a crowded row is usually a compound requirement to split. Cross-cutting quality requirements trace to architecture and tests later. A clean matrix proves coverage, not quality.
+
+## Exercise: Every Requirement Marked Against Book a Class
+
+Here is an exercise. Take a moment, and pause here if you like. A teammate hands you a matrix in which every functional requirement is marked against Book a Class, because every one of them mentions bookings. The question is on screen. Name two problems with this matrix, and say how you would repair it. Give yourself about ninety seconds.
+
+## Checking Your Answer
+
+Here is how that comes apart. The first problem is that the marks changed meaning. Once a mark means mentions, it can no longer tell you anything, because everything mentions bookings. The most dangerous effect is a false sense of completeness. Every row has at least one mark, so the coverage figure reads one hundred percent, and the sponsor is told the model is complete when nobody has checked a single link. The gaps are still there. They are simply covered by noise. The second problem is the Book a Class column. With every requirement pointing at it, it looks as if the use case does everything, and any change to it appears to touch the whole project. The repair is mechanical and slightly tedious. Go through each mark and finish the sentence, this use case delivers that requirement by, and delete every mark you cannot complete. When you re-read the result, the empty rows will appear, and those are the findings that matter.
+
+## Three Documents, Three Altitudes
+
+The table on screen sets the three documents side by side. Two other documents frame the requirements definition, and students often blur all three together. They differ in purpose, altitude and audience. The system request belongs to planning. It is a page or two for an approval committee that is screening ideas, and the decision it supports is simple. Should we study this project further? The requirements definition belongs to analysis. It is detailed, dozens of numbered statements, written for analysts, designers, testers and the sponsor, and it answers a different question. What exactly must be built? The system proposal also belongs to analysis, but at the end of it. It is a package with an executive summary on top, written for the sponsor and senior decision makers, and it supports the biggest decision so far. Do we continue, reshape or stop? So the three are not versions of one document. They are three altitudes, written for three audiences, in service of three decisions, and a good analyst never hands the wrong one to the wrong reader.
+
+## From the System Request to the Requirements
+
+The strip along the bottom of that figure shows the five roots. Remember the system request from Lecture 3A. It named five business requirements for PBMS, membership management, class booking with real waitlists, front-desk check-in, equipment tracking and cross-studio reporting. Those five lines are the roots of a tree. Requirements determination is the process of growing detailed branches from them, so every functional requirement should trace back, through a business requirement, to a need stated in the request. That gives you a quick audit. Take any functional requirement and walk backward. If you can reach one of the five roots, the requirement belongs. If you cannot, one of two things is true. Either it belongs to a sixth need nobody has written down, in which case the system request and the sponsor need to hear about it, or it is out of scope and should go to the future enhancements list. Notice that the walk uses the same backward traceability we met earlier. Tracing does not stop at the use case. It reaches all the way back to the document that justified the project.
+
+## The System Proposal as a Decision Package
+
+The figure on screen shows what a proposal contains, and the flow of the analysis phase. The system proposal is not a pile of new facts. It repackages what the team has learned so that busy people can decide. A typical proposal holds an executive summary, the updated system request, a work plan for the remaining phases, a revised feasibility analysis, the requirements definition and the analysis models that describe how the business works now and how it would work with the new system. The revised feasibility matters because the project is better understood than it was at initiation. Costs, risks and the timeline can be restated with real detail, and sometimes the honest finding is that an assumption from the original business case did not survive contact with the stakeholders. The sponsor usually reads the summary first and the detail only where a question arises. So the summary has to state the recommendation and the key risk in plain words. A proposal whose summary says only that analysis is complete has described the effort and left out the point.
+
+## The Decision at the End of Analysis
+
+The decision at the end has more outcomes than yes and no. The sponsor can approve and move to design, approve with reduced scope, send the team back to resolve open issues, or stop or defer the project. The flow on screen places these documents in the analysis phase. The system request is an input. The team chooses an analysis strategy, gathers requirements, writes the definition, builds the models, and assembles the proposal. Then the diamond. Revise scope loops back to the definition. Approve moves on to design. Stop ends the project, and that is a legitimate result, not a failure of analysis. For PBMS, the case packet places this decision around month four, just before the design-strategy decision about building, buying or outsourcing. The proposal can say what the requirements imply for that choice, such as how much the front-desk speed target narrows the options. But the formal choice is a later week's work, so a good proposal does not pretend the decision is already settled.
+
+## Recap
+
+Recap. The system request screens an idea at a high altitude. The requirements definition holds the detail. The system proposal packages the lot, with a revised feasibility view, so the sponsor can continue, reshape or stop. Every functional requirement should trace back to a business requirement in the request.
+
+## Bridge to Part 4
+
+That is Part 3. The request screens an idea, the definition holds the detail, and the proposal packages everything so the sponsor can continue, reshape or stop. In Part 4 we turn to the systems themselves, the as-is system and the to-be system, and to the three analysis strategies that decide how far apart they should be.

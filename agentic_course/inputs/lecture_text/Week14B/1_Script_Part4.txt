@@ -1,0 +1,44 @@
+WEEK 14, LECTURE B, PART 4 OF 6
+Severity, Priority and the Defect Lifecycle
+
+[ON-SCREEN FIGURES (upload as sources): 2_Four_Habits_of_Good_Reports.png at four habits; 3_Severity_vs_Priority_Grid.png at severity and priority; 4_Severity_Levels_and_Who_Decides.png at severity levels; 5_Defect_Lifecycle_Spine.png at the spine; 6_Triage_Three_Outcomes.png at triage; 7_Fixed_Is_Not_Closed.png at fixed and closed; 8_Deferred_and_the_Critical_Guard.png at deferred.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 14, Lecture B, Part 4 of 6. In Part 3 we tested the edges of time, covered every legal transition and rejected the illegal ones with a state table, and used a decision table to test combinations. We added exploratory and concurrency tests, and we met the anatomy of a defect report, comparing a weak report with a strong one.
+
+## Four Habits of Good Reports
+
+The figure on screen shows the four habits of reports that get fixed. Four habits make reports work. One defect per report. If you combine a capacity bug and a typo in one report, the typo may be deferred while the capacity bug is fixed, and the report can never be closed cleanly. Each defect needs its own life. Two, facts before theories. Write what you saw. If you suspect that the roster cache is stale, put that in a separate comment, labeled as a guess. A wrong theory in the title sends a developer down the wrong path for hours. Three, search before filing. A duplicate costs the triage meeting time, and it splits the evidence across two reports. Four, neutral tone. Describe the product, never the person who wrote the code. The report is read by people who have to work together tomorrow, and a defect report that sounds like an accusation gets defended instead of fixed.
+
+## Severity and Priority
+
+The figure on screen shows severity and priority as two separate judgments. Now the pair of words people mix up. Severity measures the effect of the defect. Data corruption, a security breach, an outage, or a failed core function is high severity. A rarely used function failing, with a workaround, is middling. A cosmetic flaw is low. Priority measures timing. It is a business decision, made at triage with the schedule in front of everyone. Merging the two into one how-bad number throws away information. Look at the grid. The last seat granted to two members at once is high on both, so fix it now. A crash in a report export for a three-year custom range that nobody has asked for is high severity and low priority, so plan it and offer a workaround. A misspelled studio name on the booking confirmation, days before launch, is trivial in effect and urgent in practice, because every member will see it. And help text slightly misaligned on the manager dashboard is low on both.
+
+## Severity Levels and Ownership
+
+The figure on screen shows four severity levels, and who decides what. Teams often use four severity levels, Critical, Major, Minor and Cosmetic. The labels matter less than the written definitions, because two testers must rate the same defect the same way. A Pulse team might say Critical means data corruption, a security hole, an outage, or a core booking function with no workaround. Major means a main function fails but a workaround exists. Minor means a secondary function fails, or a small flaw with an easy workaround. Cosmetic means appearance or wording that does not change behavior. Then divide the ownership. The tester proposes severity, because severity comes from the observed effect. The business sets priority at triage, because priority depends on the schedule, the studios, and the sponsor's appetite for risk. When they disagree, which they will, that is the system working. Two fields exist precisely so that two different judgments can be recorded. And when two testers rate the same defect differently, say a cut-off confirmation message on a small tablet, resolve it with the written definitions. Ask whether a workaround exists, and whether any data was damaged. The definition settles the argument, not seniority.
+
+## Recap
+
+Recap. A defect report is written for someone who was not there, with steps, expected, actual, build and evidence. One defect per report, facts before theories, search first, and a neutral tone. Severity is the effect, proposed by the tester. Priority is the timing, decided by the business at triage.
+
+## The Lifecycle Is a State Machine
+
+The figure on screen shows the spine of the defect lifecycle. A defect report is an object with a lifecycle, and the lifecycle is a state machine in the notation you learned in week seven B. The states record where the report stands. The events record who did what. The guards record the rule that must hold for the move to be allowed. A report starts as New, which means filed and not yet reviewed. On the happy path, triage accepts it and it becomes Open, with an owner, a severity and a priority. The developer commits a fix and it becomes Fixed. A retest passes and it becomes Closed. That is the spine. Four boxes, three arrows. Everything else in the diagram exists because real life is messier than the spine, and each extra state or arrow answers a specific mess. We will add them one at a time. Watch for where the guards sit, because the guards are where a tracker either protects the team or lets it fool itself.
+
+## Triage
+
+The figure on screen shows the three outcomes of triage. Triage has three outcomes from New. If the defect was reproduced, is in scope, and is not a duplicate, it becomes Open. If it matches an existing report, it becomes Duplicate, linked to the original, with its evidence merged. If the behavior is as specified, or cannot be reproduced even after the reporter was asked for more detail, it becomes Rejected, with the reason recorded. Notice the phrase not a duplicate inside the first guard. Triage checks for duplicates first, so a report can never be both accepted and marked Duplicate. The guards do not overlap. That is the same lesson as the Membership machine in week seven B. Overlapping guards make a model ambiguous, and in a tracker they make two people disagree about what happens next. Rejected is not a dead end. If the reporter shows that the behavior breaks the specification, a newEvidence event sends it back to Open. A developer can also reach Rejected from Open, if the board agrees that the behavior matches the specification.
+
+## Fixed Is Not Closed
+
+The figure on screen shows why Fixed is not Closed, and the bounce. This is the part people misread. Fixed does not mean the defect is gone. Fixed means a developer claims it is resolved in a named build. Only a retest in that build, run by someone other than the developer, moves the report to Closed, and the retest runs the related regression tests too. That is the guard on retestPasses. The developer who wrote the fix knows what the fix was meant to do, which is exactly why the developer is the wrong person to verify it. If the retest fails, retestFails returns the report to Open with fresh evidence attached. That return is called a bounce. One bounce is normal. A report that bounces twice is a signal. Pair the tester with the developer, and re-read the report together, because the cause is often a missing step in the report or a misunderstanding of the requirement, not stubbornness on either side.
+
+## Deferred
+
+The figure on screen shows the Deferred branch and its guard. The side branch is Deferred. Real projects ship with known defects, and the honest way to do that is to decide it deliberately. The triage board approves a deferDecision, and the report records a target release. It sits in Deferred, visible and owned, not forgotten. When the target release arrives, releaseScheduled returns it to Open with a fresh owner. The interesting rule is the guard on deferDecision. Severity must not be Critical. A Critical defect is fixed or escalated. It is never parked. That single guard encodes a policy that otherwise gets renegotiated every Friday afternoon under deadline pressure, and it is far easier to hold when the tracker itself refuses the move. Notice also that Deferred is a decision, not a drawer. A deferred defect that nobody reviews is just a lost defect with a nicer name, which is why the exit criteria in this lecture said the sponsor reviews every deferred defect.
+
+## Bridge to Part 5
+
+That is Part 4. Severity is the effect, priority is the timing, and the lifecycle is a state machine where triage decides, Fixed means a fix was claimed, and Closed means an independent retest passed. In Part 5, we add the rules that keep the machine honest, then set up test cycles, metrics and the release decision.

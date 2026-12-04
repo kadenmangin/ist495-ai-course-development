@@ -1,0 +1,48 @@
+WEEK 14, LECTURE B, PART 2 OF 6
+Test Cases, Traceability and the First Black-Box Techniques
+
+[ON-SCREEN FIGURES (upload as sources): 2_Anatomy_of_a_Test_Case.png at the anatomy; 3_Four_Statuses_and_the_Test_Log.png at the statuses; 4_Trace_FR04_to_UC06_to_Tests.png at the trace; 5_Five_Check_In_Test_Cases.png at the five cases; 6_Positive_Negative_Manual_Automated.png at positive and negative; 7_Equivalence_Classes.png at equivalence classes; 8_Boundary_Values_Seats.png at boundary values.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 14, Lecture B, Part 2 of 6. In Part 1 we saw that a test plan answers six questions in writing: scope, depth, environment, people, schedule and done. Risk, likelihood times impact, decides where effort goes. Entry criteria protect testers, exit criteria protect the sponsor, and both must be checkable with a yes or a no.
+
+## The Anatomy of a Test Case
+
+The figure on screen shows the anatomy of a test case, with a good and a bad expected result. A test case is a small, complete experiment. It has an identifier and a title. It has a trace link to whatever it verifies. It has preconditions and data, numbered steps, and an expected result. When it runs, the tester fills in the actual result, the status, the build number, their name and the date. The most important field is the expected result, and it is the one most often written badly. It must be specific and observable. Booking status shows CheckedIn and the confirmation banner appears is a good one. Check-in works is not. And it must come from the specification, the use case or the state machine, not from watching what the program happens to do. I have seen a tester copy the actual behavior into the expected column to save time. That test can never fail. It is not a test. It is a photograph.
+
+## Four Statuses and the Test Log
+
+The figure on screen shows the four statuses of a case, and the test log. A case ends in one of four statuses. Not run. Pass. Fail. Or Blocked. Blocked deserves a story. Suppose a login defect stops every case behind it in the queue. Those cases did not pass, because nobody saw the expected result happen. They did not fail either, because nobody saw a wrong result. They simply could not run. A plan that lumps blocked cases in with passes hides risk, and one that lumps them in with failures exaggerates it. Report blocked as its own number, with the reason. All of these results go into the test log, which records for each execution the case, the build, the result, the tester and the date. Weeks later, when someone asks whether the cancellation cutoff was ever tested against build zero point nine point five, the log answers in ten seconds. Memory answers in an argument.
+
+## Traceability
+
+The figure on screen shows the trace from requirement F R four to use case U C six and its tests. Traceability is the habit of linking each requirement to the models that realize it and the tests that verify it. Follow the chain for check-in. Functional requirement F R four says the front desk gets a real-time, authoritative booking list. Use case U C six, Check In at Front Desk, realizes it. Below that, the Booking state machine from week seven B supplies the rules that make check-in legal or illegal. Now each flow in the use case deserves at least one test. The main flow. Alternate flow two A, where the member has no booking today. Alternate flow two B, where the membership is frozen or cancelled. A flow with no test is an unverified promise. Everyone has seen the project where a requirement quietly had no test at all, and the first person to test it was a member at the front desk on a Saturday morning.
+
+## The First Three Cases
+
+The figure on screen shows all five check-in test cases. Let me write the first three test cases. Case one, the main flow. The member has a Confirmed booking for today's six o'clock class, and it is ten minutes to six. The associate selects the member and taps Check in. Expected, the booking status becomes CheckedIn and the associate sees a confirmation. Case two, alternate two A. The member has no booking today, and the class has seats. Same steps. Expected, the system offers the walk-in booking flow, and no CheckedIn record is created. That last clause matters. Testing what should not happen is as important as testing what should. Case three, alternate two B. The membership is Frozen, and the booking is Confirmed. Expected, check-in is blocked with a renewal prompt, and the booking stays Confirmed. Three flows, three cases, each with a specific expected result, each taken from the use case description and not from the screen.
+
+## Two Cases from the State Machine
+
+Two more cases come from the state machine. Case four tests the guard on checkIn, which is on the class day and before class end. Set the clock to one minute before the end and check in, and expect CheckedIn. Set it to one minute after and try again, and expect a refusal, because the end of the class has already moved the booking to NoShow. Case five tests that no other state accepts checkIn. Try it on a Cancelled booking and on a Waitlisted booking, and expect a refusal with the status unchanged. Now read the matrix two ways. By requirement, every requirement should have at least one test, or the matrix has found a gap. By test, a case that traces to nothing means either a requirement is missing from the specification or the test has no purpose, and you should find out which. An orphan test is a signal worth following, not a harmless extra.
+
+## Positive, Negative, Manual and Automated
+
+The figure on screen shows positive and negative tests, and what to automate. Two last distinctions before we leave test cases. Positive tests confirm that valid input produces the right result. Negative tests confirm that invalid or out-of-order input is handled safely, with a clear message and no damage. Cases two, three and five here are negative tests, and they are at least as valuable as the happy path, because real members and real networks produce invalid input all day. Mix them on purpose. Then, manual or automated. Cases that will run again and again, especially regression checks on high-risk areas, are worth automating. The script costs effort once and repays it by the third or fourth cycle. Cases that need human judgment, like whether the tablet screen is readable in morning glare at the front desk, stay manual. Automate the stable and the repeated, and spend human attention on the unknown.
+
+## Recap
+
+Recap. A test case has an expected result taken from the specification, never from the program. Every flow and rule has a test, and every test points at something. Read the matrix by requirement and by test. Use negative tests as seriously as positive ones, and automate what repeats.
+
+## Equivalence Classes
+
+The figure on screen shows equivalence classes for a booking request. Exhaustive testing is impossible. Take one booking request. The class has twenty seats, and the member could have any of five membership statuses. The booking could be in any of seven states, and the clock could be anywhere relative to the start and the end of class. Multiply it out and no team can run every combination. Black-box techniques are principled ways to trim that space, and they derive tests from the specification without reading the code. The first is equivalence classes. Group inputs the system should treat the same way, and test one representative from each group. For seats, there are two classes. At least one seat left, and none left. For membership, Active is one class, where booking is allowed. Pending, Frozen, PastDue and Cancelled are non-Active, where booking is refused. The refusals may carry different messages, so each status earns one test. But you do not test Frozen with ten different members.
+
+## Boundary Values for Seats
+
+The figure on screen shows the boundary values for seats in a class of twenty. Defects cluster at the edges of those classes, because programmers write less than where they meant less than or equal to. The mistake is called an off-by-one error, and testing at the boundary is how you catch it. For a class with capacity twenty, the interesting requests are the nineteenth, one under the edge, the twentieth, which takes the last seat, and the twenty-first, the first one over. The twenty-first request must be Waitlisted, not Confirmed. If the program confirms it, the roster reads twenty-one of twenty, a class has silently overfilled, and that is exactly the complaint that motivated this whole project. One cheap test finds it. Notice that the fifth, tenth and fifteenth requests would tell you almost nothing, because they sit comfortably inside the Confirmed class. Test at the edge, and test on both sides of it. Once you have the cases, write them as one parameterized test with a row per value, so adding a new edge later costs one line, not one new script.
+
+## Bridge to Part 3
+
+That is Part 2. A test case takes its expected result from the specification, every flow and rule has a test, and every test points at something. In Part 3, we turn to time boundaries, state tables, decision tables and exploratory tests, and then begin writing defect reports.

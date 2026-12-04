@@ -1,0 +1,52 @@
+WEEK 11, LECTURE B, PART 3 OF 6
+The Impedance Mismatch and Mapping Classes to Tables
+
+[ON-SCREEN FIGURES (upload as sources): 2_Six_Sides_of_the_Mismatch.png at the mismatch; 3_The_N_Plus_One_Problem.png at N plus one; 4_Which_Approach_for_Pulse.png at the plan for Pulse; 5_Mapping_Rules_Class_to_Table.png at the mapping rules; 6_Foreign_Key_on_the_Many_Side.png at foreign keys; 7_Junction_Table_and_Rebooking.png at the junction table; 8_Status_Column_and_Three_Levels.png at the status column.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture B, Part 3 of 6. In Part 2 we gave each domain class a persistence class. An entity has identity and behavior, a data transfer object carries data across a boundary and has no behavior, and a table row is a third shape. We compared three ways to write the layer, plain SQL, a query builder and a full ORM, and the trade between control and repetition.
+
+## The Impedance Mismatch: Three Sides
+
+The figure on screen shows six sides of the impedance mismatch. Lecture 11A named the impedance mismatch. Mapping is where you pay for it, so let's look at the first three differences in detail. Identity. An object is identified by where it lives in memory, a row by the value of its key. The mapper has to connect those and avoid loading the same row into two objects that then drift apart. Inheritance. Objects have it, tables do not. Instructor and PersonalTrainer are kinds of StaffMember, and a table has no is-a relationship at all, so there are three standard workarounds, which we will meet shortly. And associations. In memory, a Member holds a collection of Bookings and you walk from one to the other by following a reference. In a table, the link is a foreign key stored on the other side, in the booking row, pointing back at the member. Going from a member to her bookings is a pointer hop in one world and a join in the other.
+
+## Three More Sides
+
+Three more differences. Granularity. One object can span several rows or tables, while several small objects, like a Money value or an address, may fit in two columns of one row. Behavior and encapsulation. Objects hide state behind operations, rows are open columns, and an operation like confirm or cancel corresponds to no column at all. It stays in the class. Types. A programming language has its own decimal, date-and-time and enumeration types, the database has its own, and the two do not line up one for one, so every mapping includes decisions about precision, time zones and allowed values. None of these six differences is a flaw you can remove. They are the price of the relational model's strengths, which Lecture 11A listed. An ORM reduces the manual work of paying that price. It does not cancel the bill.
+
+## The N Plus One Problem
+
+The figure on screen shows the N plus one problem. Now the classic trap, called the N plus one problem. Suppose a screen shows the roster for one class, twenty bookings, with each member's name. The code asks for the bookings. That is one query. Then, for each booking, it touches booking dot member dot name, and because relationships load lazily, each touch fetches that member on its own. Twenty more queries. Twenty-one round trips to the database for what a single join could return. Now scale it. A schedule screen for one studio shows about forty classes a week, with the instructor's name on each one. Loaded lazily, that is forty-one queries. Nobody wrote a bad loop. The ORM did exactly what it was told. The fixes are to ask the ORM to load the related rows in the same query, often called eager loading or a join, or to bypass the ORM for that read with a hand-written query that returns a DTO.
+
+## Which Approach for Pulse
+
+The figure on screen shows a sensible plan for Pulse. So which should Pulse choose? There is no universal winner, but there is a sensible plan. If Pulse builds the system, use an ORM for the routine entity work, the dozens of simple reads and writes where it saves the most typing, and keep hand-written SQL for the utilization reports, where you join and aggregate across studios and want complete control. And look at what the ORM generates. That habit alone catches most N plus one problems before they reach members. If the build or buy decision from Week 8 goes to a packaged product, the vendor has already made this choice, and your job becomes understanding it well enough to ask good questions about performance and about how to extract your own data. Lab 5 uses plain SQL on purpose. You learn what the layer really does by writing it once by hand.
+
+## Recap
+
+Recap. Plain SQL gives you control at the price of repetition. An ORM saves code at the price of hidden SQL and its own rules. The impedance mismatch has six sides: identity, inheritance, associations, granularity, behavior and types. And an abstraction that hides SQL does not hide its cost, so watch for N plus one queries.
+
+## The Mapping Rules
+
+The figure on screen shows the mapping rules. Time to do the mapping step for real. Here are three Pulse classes from the canonical model and the three tables they become. The rules are short, and if you apply them in order you can derive a schema from almost any class diagram. A concrete class becomes a table, so Member becomes members. Each attribute becomes a column, and you must choose a database type for every one. Email, a string, becomes a text column that is not null and unique. The class's identity becomes a primary key, usually a generated integer called id. A natural key such as email is a poor choice, because emails change. And operations become nothing at all. Confirm and cancel stay in the class. This is the schema derivation that Part C of Assignment 5 asks for, so keep these rules in front of you.
+
+## Foreign Keys on the Many Side
+
+The figure on screen shows which side holds the foreign key. The rule people get backwards is where the foreign key goes. Read the association from the one end. One Member has zero or many Bookings, and each Booking has exactly one Member. A column can hold one value. So the booking row holds member id, and the member row cannot hold all my bookings. Foreign key on the many side, every time. The multiplicity at the one end also sets nullability. Because every booking has exactly one member, member id is not null. If the end were zero to one, the column would allow nulls. The classic mistake is a booking ids column on the members table holding a list. That breaks first normal form, which says a cell holds one value, and it leaves the database unable to enforce anything about those ids. Assignment 5 grades foreign key direction directly, so check each one against its multiplicity.
+
+## Junction Tables
+
+The figure on screen shows the junction table. Now the many-to-many case. One member books many sessions, and one session holds many members. A foreign key on either side cannot express that, so the link gets a table of its own, called a junction table. In the Pulse model the analysis already did the work, because the link was given a name and made a class. Booking is a full class with a status and a state machine, sitting between Member and ClassSession with a one-to-many on each side. So the bookings table is the junction table, holding two foreign keys plus the columns that belong to the link itself. When you derive your own schema, test every association for a star at both ends. If you find one with no class in the middle, you need a junction table, with a primary key that is either the pair of foreign keys or a generated id of its own.
+
+## A Design Decision in the Booking Table
+
+A design decision hides in that table, and it is the kind that earns marks. The Booking state machine lets a member cancel and then book the same class again. Now suppose you declare a unique constraint on member id and session id together, to stop double bookings. The second booking fails, because the cancelled row is still there. So what rule do you actually want? Probably, at most one active booking per member per session. Some databases can enforce that with a partial unique index that applies only to rows whose status is not Cancelled. Others cannot, and then the rule has to be enforced in the domain, with a check before the insert. Either answer is defensible. A silent unique constraint that breaks rebooking is not. The skill here is reading a state machine and a schema together, and noticing where they disagree.
+
+## The Status Column
+
+The figure on screen shows the status column, and three levels of the same model. The status column deserves care. The seven Booking states are a closed list, so enforce them. A check constraint is short and keeps the list in the table definition. A lookup table with a foreign key keeps the list as data, which suits lists that will grow, and it is one of the five file roles from Lecture 11A turned into a table. Lab 5's given schema has no check constraint. The allowed statuses are a set in the starter file, and your functions raise a value error for anything else. Holding the rule in the DAL, and optionally in the table too, is good defense in depth. Keep three views of one fact separate. The class has member id as a string. The full design has an id column with a generated integer. Lab 5 has the same id, but stores the session as plain text and leaves out the join date. Lab 5 is a simplification of the design, not a different design.
+
+## Bridge to Part 4
+
+That is Part 3. We can derive tables, foreign keys, junction tables and the status column. In Part 4, we map generalization, decide what deletes do, and then turn to connections and transactions, with a pause exercise on the way.

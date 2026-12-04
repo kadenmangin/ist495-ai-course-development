@@ -1,0 +1,52 @@
+WEEK 3, LECTURE B, PART 5 OF 6
+The Five Analyst Roles
+
+[ON-SCREEN FIGURES (upload as sources): 2_Exercise_Trace_Loops.png at the exercise; 3_Roles_Who_Leads_When.png at the who-leads-when section; 4_PBMS_Timeline.png at the end, when the timeline is introduced.]
+
+## Welcome Back and Recap
+
+Welcome back to Week 3, Lecture B, Part 5 of 6. In Part 4 we finished implementation with construction, installation and the support plan, and we met gradual refinement: each phase turns the previous phase's decisions into more detail. We also saw that work can loop back to an earlier phase when you learn something new. Now let's test that.
+
+## Exercise: Trace the Loop
+
+Here is a second exercise. Three events are on screen. For each, say which earlier phase the work returns to and which deliverable changes. Take a moment, and pause here if you like.
+
+## Checking the Loops
+
+Let's check the loops. Event A, the owner holding equipment tracking out of the first release, sends work back to planning. The project plan changes, and the scope described in the system proposal changes with it. Event B, the waitlist priority for Elite members, sends work back to analysis. You add the requirement, update the booking model, and then resume design with the new information. Event C, class packs requested after launch, starts a new round at planning, entering through the support plan, and it begins with initiation and a quick feasibility look just like any new idea. Notice something about all three. Each loop needed somebody to notice a problem, understand its business meaning, and decide where the fix belonged. Those are people jobs. A project team usually divides that work among several kinds of analyst. So let's meet the five roles.
+
+## The Five Roles: Business and Systems Analysts
+
+Five roles show up in most descriptions of the SDLC. First, the business analyst, who looks after the business side of the system. That means pinning down the value the system will create and coming up with ideas for how processes could work better. At Pulse Fitness, that person works out how fewer no-shows turn into retained members and revenue, and what a better cancellation process would look like. Second, the systems analyst, who looks after the information system side. That means working out how a system can improve the business, designing the new business processes together with the business analyst, designing the new information system, and making sure the organization's standards for information systems are followed. In our case, the systems analyst models booking, waitlist and check-in, and designs how they behave in PBMS. In this course, when the assignments say you are the analyst, this is the hat you wear most.
+
+## Infrastructure and Change Management Analysts
+
+Third, the infrastructure analyst, who looks after how the system will fit the organization's technical environment: hardware, software, networks and databases. This person has experience with networking and with the products that make up the technical environment. At Pulse Fitness, they judge whether studio Wi-Fi and the link to the payment gateway can carry a business-critical system, and whether the front-desk tablets are up to the job. Fourth, the change management analyst, who looks after the human side of installation. That includes making sure documentation and support exist, teaching people the new system, and planning how to win over those who resist the change. At Pulse, that role plans how instructors who are loyal to ClassSpot, and desk staff who turn over often, will learn to use the new system. A technically perfect system that people quietly route around is a failed system.
+
+## The Project Manager and a Caveat
+
+Fifth, the project manager, who owns the finish line. The job is to land the project on time and within budget, and to make sure the system delivers the benefits the sponsor intended. That includes managing and developing the team members, creating the project plans, assigning resources, and acting as the main point of contact for people outside the team. For Pulse Fitness, this is the person who holds the month eight deadline and the three hundred ten thousand dollar ceiling, and who tells Renee Okafor the truth when either is at risk. Now an honest caveat. These are roles, not job titles. On a small project, one person often wears several hats. In the course assignments, you act as the systems analyst and also the project lead for Pulse Fitness. The other roles still describe work that someone has to do, even when the same person does it.
+
+## Who Leads When
+
+The matrix on screen shows who typically leads when. It is a teaching judgment for a typical project, not a standard, so real projects will differ. The business analyst leads early, when value is being defined and the business processes are being studied. The systems analyst leads in the middle, when requirements become models and models become design. The infrastructure analyst leads in design and implementation, when the system meets real hardware and networks. The change management analyst leads in implementation, when the system meets real people, though they should be listening from the start, because resistance is easier to prevent than to cure. The project manager leads at the start and the end and supports in between, because planning and delivery are where schedules and benefits are won or lost. Look at the lighter cells too. Light does not mean absent. It means consulted when needed.
+
+## The Skills Behind the Roles
+
+What skills do these roles lean on? The textbook by Dennis, Wixom and Tegarden groups analyst skills into six families. Technical skill is understanding the technology. Business skill is understanding how the organization works. Analytical skill is solving problems and spotting opportunities. Interpersonal skill is communicating, listening and working with people. Management skill is leading a team and handling resources and risk. Ethical skill is dealing honestly and fairly with colleagues and handling confidential information responsibly. The pattern I am about to describe is my own teaching judgment, but it is real. The infrastructure analyst leans hardest on technical and analytical skill. The change management analyst and project manager lean on interpersonal and management skill. The systems analyst needs a mix of almost everything. And ethical skill is core for every role, because analysts see sensitive information about members, staff and money.
+
+## A Chain That Carries Value
+
+Notice one more thing about the roles. They are not just a list of jobs. Together they form a chain that carries value from the first idea to the launch. The business analyst identifies the value. The systems analyst designs a system that captures it. The infrastructure analyst makes sure the technical platform can carry it. The change management analyst makes sure people actually adopt it. And the project manager makes sure it arrives on time, within budget, and with the benefits the sponsor was promised. If any link in that chain is missing, value leaks out. A brilliant design nobody is trained to use loses value. A well-trained desk using a system that cannot handle the Wi-Fi loses value too. That is why the course keeps returning to stakeholders. Systems fail more often from misunderstood people than from misunderstood technology.
+
+## Recap
+
+Recap. The business analyst owns value, the systems analyst owns the system, the infrastructure analyst owns the platform, the change management analyst owns the people side, and the project manager owns delivery. On small projects one person may wear several hats.
+
+## Putting the Map to Work
+
+Time to put the whole map to work. We will walk the Pulse Booking and Membership System through all four phases, using the indicative timeline in the case packet. Look at the timeline on screen. Project initiation, feasibility and planning take months one and two. Requirements determination runs from month two to three. The analysis models, use cases, class model and behavior models, take months three and four. The decision about build, buy or outsource lands in month four. Architecture, data and interface design run from month four to six. Construction and testing cover months five to seven. Installation and conversion, phased by studio, fill months seven and eight. Now notice what the ribbon is not. The bars overlap. Requirements start before planning is quite finished, design starts while analysis models are being completed, and construction begins before design is over. Phases are sequential in emphasis, but never perfectly separated. That overlap is gradual refinement showing up on a calendar.
+
+## Bridge to Part 6
+
+In our final part we finish walking the timeline: planning and analysis, design, and implementation, with the roles leading each one. Then we test the whole project against the value question, see one legitimate loop in action, and close with the five mistakes that cost points and projects.

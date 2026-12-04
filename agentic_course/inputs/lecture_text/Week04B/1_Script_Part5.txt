@@ -1,0 +1,52 @@
+WEEK 4, LECTURE B, PART 5 OF 6
+Bias Risks, Storyboards, Prototypes and AI
+
+[ON-SCREEN FIGURES (upload as sources): 2_Bias_Risks.png at the bias risk section; 3_Exercise_Lookup_Techniques.png at the exercise; 4_Storyboard_and_Prototype.png at the storyboard and prototype sections; 5_AI_Helps_and_Risks.png at the AI sections.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture B, Part 5 of 6. In Part 4 we met document analysis and observation, compared all five techniques on depth, breadth, integration, user involvement and cost, and saw a plan with document analysis first, then interviews, JAD, a questionnaire, and observation. The thing to hold on to is that each step feeds the next, and that is what makes a list into a plan.
+
+## Other Orders, and One Bias Risk for Each Technique
+
+The figure on screen lists one bias risk for each technique. There are good arguments for other orders. You might observe earlier if you suspect the documents are far from reality. You might run the questionnaire first, to decide where the interviews should dig. What matters is that your order is reasoned, mentions cost, speed, depth or breadth, and says what each step hands to the next. The right plan also depends on who the users are. For a system that customers use from outside the organization, as members do, a questionnaire or a prototype test with real members matters more. Finally, every technique carries a specific bias risk, and in Part A1 of Assignment 2 you must name one for each. Interviews risk the loudest voice or hierarchy bias. JAD risks facilitator dependence and dominance by one person. Questionnaires risk self-selection. Document analysis risks showing designed behavior rather than actual behavior. Observation risks the Hawthorne effect and missed periodic activity. Generic risks, such as it might not work well, earn little credit.
+
+## Recap
+
+Recap. Compare techniques on depth, breadth, integration, involvement and cost, and derive each rating from how the technique works. Combine them in a reasoned order where each step feeds the next, and name a specific bias risk for every technique you choose.
+
+## Exercise: Two Techniques for the Lookup Question
+
+Here is a second exercise. Take a moment, and pause here if you like. Pulse Fitness wants to know whether front-desk associates at all four studios share the slow member lookup problem, and what a better lookup screen should show first. The question is on screen. Choose two techniques, put them in order, and name one bias risk for each. Give yourself a little under two minutes.
+
+## Checking Your Answer
+
+Look at what the two questions ask for. The first is a question of how widespread. Does every studio's desk share this problem? That needs breadth, and about twenty associates is a small, reachable group, so a short questionnaire is cheap and fast. Its bias risk is self-selection. The associates who are most annoyed will reply first, and the answers will be shallow. The second question is about content. What should the lookup screen show first? That needs depth and a way to settle disagreements, because an associate at a busy studio and one at a quiet studio may want different things. A JAD session fits, or a paper prototype session, which we will meet shortly. The risk is that one confident voice dominates, which is why you want a facilitator. You could also have started with interviews, then the questionnaire. That is fine, provided the reasons name the trade-off. The order is not the answer. The reasoning behind the order is.
+
+## Storyboarding
+
+The figure on screen shows a storyboard on the left and a prototype on the right. Beyond the five core techniques, there are two others worth adding to your toolkit. The first is storyboarding. A storyboard is a short sequence of sketches or screens that shows a user moving through a task, rather like a comic strip. It makes a requirement visible before any code exists. A Pulse Fitness storyboard might show a member opening the app, finding a full cycling class, tapping to join the waitlist, receiving a notification when a spot opens, and confirming. Show those four frames to a few members and instructors and something useful happens. Someone says, I would want to see my place in line. That is a requirement you did not have an hour ago, found at the cost of a few sketches. Storyboards are cheap and fast. Their limit is that they show only the path you drew, so they are weaker at finding the paths you did not think of.
+
+## Prototyping
+
+The second is prototyping. A prototype is an early, partial version of the system, anything from paper sketches and wireframes to a clickable mock-up. People who cannot describe what they want can usually tell you what is wrong with something placed in front of them. A paper prototype of the front-desk check-in screen, tried by two associates in a quiet hour, can expose layout and wording problems that an interview would never find. Lecture 4A treated prototyping as a development approach. Here the point is narrower. A prototype is a requirements tool. It comes with cautions. A polished prototype makes stakeholders believe the system is nearly finished. People react to colors and fonts instead of function. And every reaction can sneak a new feature past your scope. So use the lowest fidelity that answers your question, say plainly what the prototype does not do, and record every request on the requirements list or the future enhancements list.
+
+## Where AI Helps
+
+The figure on screen shows where AI helps and where it hurts. Now artificial intelligence, or AI. Generative AI tools can help with several gathering techniques, particularly where there is a lot of text. They can summarize an interview or meeting transcript. They can pull out the questions that were asked, the questions still open, and the action items. They can organize findings into tables, for example a candidate requirements table with columns for statement, type, priority and source. They can support traceability, by linking each draft requirement to the passage in the transcript that produced it. And they can draft documents, such as a first version of a requirements definition or an interview guide. Used well, this removes hours of clerical work. Picture a long JAD session with pages of scribe notes. An assistant can sort them into an issue list in minutes, and you spend your own time on the judgment calls, such as which conflicts matter.
+
+## AI Cautions: Verify and the Flattening Effect
+
+The same tools create new risks, and you remain accountable for the result. The first caution is verify. An AI summary can drop a qualification, smooth a disagreement into false consensus, or invent a requirement nobody stated. Imagine an assistant summarizing a front-desk interview and adding, the system shall support wallet-pass check-in, when the associate never mentioned it. It sounds plausible, and that is the danger. Plausible inventions are the hardest to catch. So treat each AI-drafted requirement as unconfirmed until you can point to the source passage. If you cannot find the passage, delete it. The second caution is the flattening effect. A tool that produces a tidy summary may erase the minority view, such as the one instructor who disagreed. In a JAD session the minority view is often the one that matters. Read the summary against the transcript, and look specifically for what was lost.
+
+## AI Cautions: Privacy, Hallucinated Detail and Disclosure
+
+Third, protect privacy. Transcripts contain names, opinions and sometimes member information. Use only tools your organization or course approves, remove or mask identifying details where you can, and get consent before recording or uploading anyone's words. Fourth, beware of hallucinated detail. Numbers, standards and technical claims in AI output need checking against real sources, especially performance targets. An invented number looks exactly like a real one. Fifth, disclose. Assignment 2 requires an AI-use note, describing what you used it for and how you checked it. That is not a penalty. It is how you show your reasoning is your own. Hold on to the larger point. AI speeds up the clerical work of requirements. It does not replace talking to stakeholders, watching real work, or the judgment about what matters. The person who signs the requirements table owns every line of it, whoever or whatever drafted it.
+
+## Recap
+
+Recap. Storyboards and prototypes let stakeholders react to something concrete, and each needs a scope guard. AI can summarize, extract and draft, but you must verify against the source, protect privacy, check numbers, and disclose your use.
+
+## Bridge to Part 6
+
+That is Part 5. In our final part we follow one raw quote through the full workflow. We capture it, derive three levels of requirement, check quality, and choose the next technique. Then we review the five mistakes that cost the most marks, pull the lecture together, and close.

@@ -1,0 +1,52 @@
+WEEK 12, LECTURE B, PART 4 OF 6
+The Seven Habits and the Six-Question Checklist
+
+[ON-SCREEN FIGURES (upload as sources): 2_Habits_One_to_Three.png at habits one to three; 3_Habits_Four_and_Five.png at habits four and five; 4_Habits_Six_and_Seven.png at habits six and seven; 5_Seven_Habits_Summary.png at the seven habits; 6_Six_Question_Checklist.png at the checklist; 7_Essential_Screens_by_Actor.png at essential screens; 8_Conversion_Funnel.png at the conversion funnel.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture B, Part 4 of 6. In Part 3 we took a wireframe apart. It needs layout regions, navigation, content, interactive elements and annotations. Every screen needs its states, because alternate flows in your use cases become screens, and a full class should show Join waitlist and not an error. A screen flow connects the screens like a state machine, and its screens agree with the Booking states.
+
+## Seven Habits: Goal, Size and Simplicity
+
+The figure on screen shows habits one, two and three. Good wireframe work comes down to seven habits. Each one prevents a specific, common failure, so I will give you the failure along with the habit. The first is to start from a design goal. Before you draw anything, write the one question this wireframe is meant to answer. Does the waitlist action read clearly? Do the five front-desk tasks fit on one screen? Without a goal, a wireframe becomes an opinion contest, and reviewers comment on whatever they happen to notice first, usually the colour. With a goal, the review has a target and the wireframe has a fidelity, because the question tells you which fidelity to use. A goal also tells you when you are done. If the question has been answered, stop drawing. Extra polish after that point is not diligence, it is decoration.
+
+## Choose the Right Size, Keep It Simple
+
+The second habit is to choose the right size. Decide which device you are drawing for and set the drawing frame to match. The member app is a phone-sized screen. The check-in console runs on a tablet or a kiosk at the front desk, and the case packet budgets for tablets and kiosks in all four studios. A layout that works at tablet width may not fit on a phone, so draw in the frame where the user will actually be. If the screen has to adapt to both, draw the second size separately. Do not assume it will shrink gracefully, because it usually will not. The third habit is to keep it simple. Use few shapes, one line weight and no decoration. Every extra detail is something a reviewer can argue about and something you must redraw, and simplicity makes visible when a screen has fifteen elements and the user needs three.
+
+## Consistency and Obvious Navigation
+
+The figure on screen shows habits four and five. The fourth habit is to maintain design consistency. Use the same pattern for the same job everywhere. If the primary action sits at the right end of a card on the booking screen, it should sit at the right end on the cancellation screen. Reuse the Booking state names exactly, on the member screens and on the front-desk console. Consistency is the interface standards sheet from Lecture 12A showing up in the drawing, and it is what lets a part-time associate learn the console quickly. Remember that Pulse front-desk staff turn over often, and the case packet says training time is a real constraint. The fifth habit is to make navigation obvious. A person should always be able to tell where they are and how to leave. Put the four member destinations, Classes, My bookings, Membership and Profile, in the same place on every screen.
+
+## More on Navigation
+
+Let me stay on navigation, because it is where a wireframe either earns its keep or fails quietly. Name destinations after what the member is trying to do, not after what the company calls its modules. A label like Hub or More or Zone tells nobody what is behind it. Keep the path to the most common task short. From the home screen to a class detail should be a few taps, and you can count them directly on the wireframe, which is something you cannot do with a requirements paragraph. A wireframe whose navigation is a mystery to the reviewer will be a mystery to the user. A simple test works well. Cover the screen title and ask someone where they are and how they would get back to their bookings. If they cannot answer in a couple of seconds, the navigation is not obvious yet.
+
+## Do Not Get Attached
+
+The figure on screen shows habits six and seven. The sixth habit is perhaps the hardest. Do not get attached to the details. A wireframe is a question, not a statement. The first draft of the roster will be wrong in ways you cannot see yet. Teams that fall in love with a drawing end up defending it, and defending is the opposite of iterating. A useful rule is to expect to throw each version away. If the studio manager looks at your roster and says, we do not need the search box at all, because the associate sees the whole roster already, the right response is not to explain why the search box is helpful. The right response is to cross it out and see whether the screen got better. Throwing a wireframe away is a normal outcome and often a sign that the process worked, because it means a bad idea cost minutes rather than weeks.
+
+## Use a Tool That Fits
+
+The seventh habit is to use a tool that fits. Paper, a whiteboard, a diagram editor such as draw.io, and a design tool such as Figma are all legitimate. The right one depends on the fidelity and the audience. Paper is the fastest for low fidelity, and nothing beats it for three quick versions in five minutes. A shared design tool is better when several people must edit, annotate or link screens together, or when you want a clickable result. The principle is to choose the tool that disappears. If you spend your hour learning a complicated tool to draw boxes, the tool has become the goal, which breaks the first habit. For your assignments, paper or draw.io is fine at low fidelity, and the grading looks at the states, the annotations and the reasoning, not at how pretty the lines are.
+
+## Recap of the Habits
+
+The seven habits are on screen. Seven habits, then. Start from a design goal. Choose the right size. Keep it simple. Stay consistent. Make navigation obvious. Do not get attached to details. And pick a tool that fits, which usually means the simplest one that can hold your annotations.
+
+## The Six-Question Checklist
+
+The six checklist questions are on screen. Habits tell you how to draw. A checklist tells you whether you are finished. Before a wireframe set is called done, ask six questions of it. One, which screens are essential? List what each actor needs to finish their tasks and make sure every one has a screen. Two, what is the flow through the task? Trace the path from entry to goal and find where people could stall or give up. Three, are navigation and organization usable? Can people find things and reverse out of them? Four, what is the main goal of each screen, and where does each screen let you go next? Five, which elements, content and interactive features does each screen carry? Is each one needed, and is anything important missing? Six, how do the parts combine into screen templates, so that learning one screen teaches the rest? These work on your own drawings and on a teammate's.
+
+## Question One: Essential Screens
+
+The figure on screen shows the essential screens for each actor in the Pulse Booking and Membership System. Let us run the checklist against the whole PBMS, not just one screen. Which screens are essential? For members: the class list, class detail, booked, on waitlist, My bookings, Membership and Profile. For the front desk: the roster, walk-in booking and personal training check-in. For managers: a schedule view. Notice how each group follows an actor from the use-case model. That is the trace from screens back to use cases that keeps a wireframe set honest. If a screen has no use case behind it, ask why it exists. If a use case has no screen, ask how it will be performed. For example, Log an Equipment Issue is a real use case in the model, so a coordinator needs a screen for it. A wireframe set that quietly drops it has silently removed a requirement.
+
+## Question Two: The Flow
+
+The figure on screen shows the conversion funnel for the member app. Question two is the flow, and it is often called the conversion funnel. That is the path a person walks toward completing the thing the system exists for. For the member app, the thing is a seat in a class. The path is class list, class detail, Book or Join waitlist, and a confirming screen. Count the taps on the wireframe. If it takes three taps from the class list to Confirmed, that is the funnel to protect, and every extra screen you add is a place where a member may give up. The case packet tells us members vote with their feet when booking gets worse, so the funnel is a business concern as much as a design one. Then look for gaps. Where could a member stall? What happens at class detail if the class is full? What does she see if her plan does not include it?
+
+## Bridge to Part 5
+
+That is Part 4. Seven habits tell you how to draw, and the checklist tells you whether you are finished. In Part 5, we finish the checklist, learn to review a wireframe with people, and try a pause exercise. Then we begin the worked example.

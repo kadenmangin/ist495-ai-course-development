@@ -1,0 +1,60 @@
+WEEK 15, LECTURE A, PART 2 OF 6
+Conversion Strategy: Style, Location, Modules, and Choosing with Constraints
+
+[ON-SCREEN FIGURES (upload as sources): 2_Conversion_Plan_Three_Jobs.png at the three jobs; 3_Style_Direct_and_Parallel.png at style; 4_Location_Pilot_Phased_Simultaneous.png at location; 5_Modules_Whole_or_Modular.png at modules; 6_Risk_Cost_and_Time_Table.png at the ratings table; 7_The_Pattern_and_the_Conversion_Chart.png at the pattern and the chart; 8_Constraints_Before_Preferences_and_Pieces.png at constraints and pieces.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture A, Part 2 of 6. In Part 1 we saw that installation is a change in three stages: unfreeze, move and refreeze. Unfreeze starts early, the move has a technical part and an organizational part, and refreeze makes the new way routine. We also saw that cultural lenses are questions to ask each group, never labels. In this part we take the technical part of the move, conversion.
+
+## Conversion and the Conversion Plan
+
+The figure on screen shows the three jobs of a conversion plan. Now the technical side. Conversion is the technical process by which users move from the as-is system to the to-be system. In the Unified Process it belongs to the deployment workflow and to the configuration and change management workflow, and it runs beside the change management plan. One spelling note, because it shows up on student papers. It is a conversion plan, a plan for converting, and not a conversation plan. A conversion plan has three components. Install the hardware, which at Pulse means front desk tablets or kiosks, readers, network changes and cloud accounts. Install the software, which means the application, its configuration, its connection to the payment gateway, and the accounts for each role. And convert the data, which means moving members, memberships, class schedules, future bookings and equipment records into the new design and checking that they arrived intact.
+
+## Data Conversion and Three Axes
+
+Of the three jobs, data conversion is where schedules usually slip, because real data is messier than the sample data used in testing. Imagine loading the future bookings from ClassSpot. One member appears under two spellings. One booking points to a class that was renamed. Another has no email. A load that looks fine in the test environment can quietly drop seats or double a reservation. That is why a conversion plan includes rehearsals on a copy, and a reconciliation step that compares counts between old and new, class by class, before anyone relies on the result. Pulse's constraint is blunt. Members must not lose existing reservations. The reconciliation is how you earn the right to say that. With the three jobs defined, the next question is how to carry them out, and the textbook frames the answer as choices on three independent axes. Style, location and modules.
+
+## Style: Direct or Parallel
+
+The figure on screen shows the two styles, direct and parallel. Style is the first axis, and it asks how the old and new systems overlap. In direct conversion, the new system is switched on and the old one is switched off at the same moment. It is the simplest and cheapest approach. It is what happens when you update a phone app, or install a new version of commercial software. It is also the riskiest, because any defect that testing missed lands on everybody immediately, with no fallback. In parallel conversion, the old and new systems both run, on the same real work, until the new one is trusted. Staff enter the same transaction twice, and someone compares the results. If the new system misbehaves, switch it off, repair it, and start the conversion again, with little lost. The price is doing everything twice, with extra labor and extra time, and that effort is easy to underestimate. Parallel is most valuable where mistakes are expensive, and money is the classic case.
+
+## Location: Pilot, Phased or Simultaneous
+
+The figure on screen shows the three location approaches. The second axis is location, which matters whenever an organization has several sites or work groups. Pilot conversion converts one location first as a real test. If the system passes, it is installed at the rest. The pilot gives real world testing at small scale, and it gives the team lessons to apply later. Phased conversion installs the system at locations in sequence. A first set, then a second, then a third, until all are done. It has the same strengths as a pilot and the same temporary mismatch, because for a while different studios run different systems. It also takes longer. A pilot is really a phased conversion whose first wave is deliberately small and treated as a test. Simultaneous conversion converts every location at the same moment, on a set date. It is fast, it is usually paired with direct conversion, and it concentrates all the risk on one day.
+
+## Modules: Whole System or Modular
+
+The figure on screen shows whole system and modular conversion, with the PBMS seams. The third axis is modules, and it asks how much of the system moves at once. A whole system conversion installs the entire system in one step. It is the most common choice, and the easiest to understand. It gets hard when the system is large, because users must learn everything together. A modular conversion moves one self contained module at a time, which works when the modules are separate and distinct. It reduces what people must learn before they can begin, and it stretches the timeline and adds interfaces between the new modules and the old tools while both exist. PBMS has natural seams. Booking and check-in, membership and billing, equipment tracking and reporting. Whether to cut along those seams is a real decision, not a formality, because every seam means a temporary connection between something new and something old, and every connection is a place for data to go wrong.
+
+## Recap
+
+Recap. A conversion plan installs hardware and software and converts data. You choose a style, direct or parallel, a location approach, pilot, phased or simultaneous, and a module approach, whole or modular. A complete plan is one choice from each axis, and we will keep adding to this whiteboard.
+
+## Risk, Cost and Time
+
+The figure on screen shows the typical ratings of the seven options. Textbooks compare these options on three characteristics. Risk covers every aspect of the system, its integration and its modules. How bad is the damage if something has escaped detection? Cost covers things like salaries, travel and duplicated work. Time is how long the switch takes. Here are the typical ratings. Direct is high risk, low cost and short. Parallel is low risk, high cost and long. Pilot is low risk, medium cost and medium time. Phased is medium risk, medium cost and long. Simultaneous is high risk, high cost and short. Whole system is high risk, medium cost and short. Modular is medium risk, high cost and long. Green is better for the organization and red is worse. Do not memorize the cells. Read the pattern. They are typical tendencies, not laws, and the pattern is what carries the reasoning.
+
+## Reading the Pattern
+
+The figure on screen shows the pattern in the ratings, and the conversion chart from the lecture page. What is the pattern? No option is best on all three. The fast options, direct, simultaneous and whole system, are the risky ones. The safe options, parallel and pilot, spend either money or time to buy that safety. And the price is not the same for every kind of safety. Parallel catches mistakes by repeating the work, so you pay for every transaction twice. A pilot catches mistakes by limiting how many people a mistake can reach, so you pay mostly in calendar time and in the temporary mismatch between studios. That is why pilot and phased are often a better bargain than a full parallel run when you have many sites. Parallel earns its cost when a single error is expensive, and a pilot earns it when the main danger is the unknown. Good analysts say which of the three characteristics matters most for this system, and why, before they pick.
+
+## The Conversion Chart
+
+The conversion chart widget from the lecture page is on screen. Watch what happens when I choose direct, pilot and whole system. Each axis has its own outline on the grid. Below it, the plan gets a profile, an average of its three parts on risk, cost and time, with one as the best rating and three as the worst. Remember the point from a moment ago. The axes combine. Pilot with direct conversion at the pilot studio is a real plan, and so is parallel, phased and modular. The profile of a plan comes from all three choices, so a plan that is careful on two axes and reckless on the third still has a reckless spot. Notice the table of twelve plans underneath. Two styles, three location approaches and two module approaches make twelve combinations. That is the full menu, and it is smaller than people expect.
+
+## Constraints Come Before Preferences
+
+The figure on screen shows how constraints remove plans before preferences rank the rest, and how a strategy can differ by piece. Now the part that students skip. Constraints come before preferences. Pulse's case packet says that members must not lose existing reservations, and that conversion must be phased or parallel run, not a single flip. That one sentence removes direct simultaneous conversion before anyone argues about cost. The calendar removes more. Installation and conversion sit in months seven and eight, and the sunset does not move, so as an illustrative assumption we give the conversion about eight weeks. Suppose a parallel run adds two weeks of overlap to each wave. Phased across four studios in four waves of three weeks is twelve weeks, and it does not fit. It does not matter how safe it is. The widget applies these two rules and marks the failing plans out. Only the survivors are ranked by what the steering group cares about. This is the same lesson as the build, buy or outsource decision. A weighted score cannot rescue a plan that breaks a hard constraint.
+
+## The Strategy Need Not Be Uniform
+
+One more idea, and it will be on your assignment. The strategy does not have to be uniform across the whole system. Different pieces carry different risk. A booking glitch is annoying. A member sees the wrong seat count, the front desk fixes it, and everyone moves on. A wrong charge costs a member money and trust, and it may mean a refund and an apology. Equipment records sit at the low end, because a wrong entry in the maintenance history is an inconvenience. So the same project can use a direct switch for booking, once acceptance testing passes, and a parallel run for billing, running the old billing process alongside the new one and comparing totals. In the widget, change the piece being converted from booking to billing and watch the best plan move. Choosing by piece, on purpose, beats choosing one strategy by default.
+
+## Recap
+
+Recap. The fast options are risky and the safe ones cost money or time. A plan combines one option per axis. Hard constraints from the case remove plans before preferences rank the survivors. And different pieces of one system can deserve different strategies, because the cost of an error is different.
+
+## Bridge to Part 3
+
+That is Part 2. A complete plan is one choice on each of three axes, constraints come first, and different pieces of a system can deserve different strategies. In Part 3, we test three plans in a pause exercise, meet DevOps, and start on change management.

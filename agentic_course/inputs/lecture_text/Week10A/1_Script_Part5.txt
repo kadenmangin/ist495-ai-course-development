@@ -1,0 +1,68 @@
+WEEK 10, LECTURE A, PART 5 OF 6
+Reuse, Design Optimization, and the Object Constraint Language
+
+[ON-SCREEN FIGURES (upload as sources): 2_Library_Framework_Component.png at library, framework, component; 3_Optimization_Checks_One_to_Three.png at checks one to three; 4_Fan_Out_Reading.png at fan-out; 5_Optimization_Checks_Four_to_Six.png at checks four to six; 6_Restraint_and_Scale.png at restraint; 7_OCL_Skeleton_and_Operators.png at OCL skeleton; 8_Late_Fee_and_Contract_Builder.png at late fee and contract builder.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 5 of 6. In Part 4 we met Facade, which gives callers one front door, and Adapter, which makes an interface you do not control fit the one you expect. We met Strategy, which swaps one algorithm for another behind an interface, and Observer, which lets a subject announce a change without knowing its listeners. We learned to start from the problem sentence. Now we look at reusing working code, and then at writing contracts precisely.
+
+## Libraries, Frameworks and Components
+
+The figure on screen shows the library, the framework and the component. Patterns reuse a design idea. Software can also be reused as working code, and three kinds differ in who is in charge. A library is a collection of ready made classes and functions for a job like date handling, money or file management. Your code calls the library. A framework is a skeleton that provides the structure of an application, and it calls your code at defined points. A web framework receives the request, then calls your booking logic. That reversal is called inversion of control. A component is a self contained unit you plug into a system and use only through its interface. The payment gateway's SDK is a component. So is a calendar widget on a schedule screen. Pulse's date and time library sits in the foundation layer from Lecture 8A.
+
+## APIs as Contracts
+
+Every component has an API, short for application programming interface. That is the set of operations you may call. And an API is a contract. It says what each operation requires and what it promises. So everything we just learned about contracts applies to every library and component you adopt, and when a vendor changes an API, your contract changes. Reuse is valuable. It saves effort, and the code is often better tested than yours would be. But it adds a dependency, a learning cost, license terms, a stream of security updates, and the risk of lock in. The defense is one you have already seen. Put the vendor's interface behind your own, as the payment adapter does, so the dependency sits in exactly one class.
+
+## Optimization: Checks One to Three
+
+The figure on screen shows optimization checks one to three. Now the design optimizations. There are six checks, and each one buys speed or simplicity of operation by giving up some structure. First, access paths. If a frequent message has to travel through several objects to reach its target, consider a direct association. The cost is a redundant link that must be kept consistent. Second, attributes. Ask which methods use an attribute, and which objects call those methods. If an attribute is read mostly through messages from another class, moving it, or the method, next to its main user removes messages. Do not do it blindly, because it can damage the focus of a class. Third, fan out. Fan out is the number of messages a method sends. Direct fan out counts the messages the method sends itself. Indirect fan out also counts the messages sent by the methods it calls.
+
+## Reading Fan-Out
+
+The figure on screen shows the fan-out count. Let's read fan out on a real method. The draft requestBooking from Lecture 7A, on the confirm path, sends six messages itself. Ask the membership whether it is active. Create the booking. Ask the session to check capacity. Confirm the booking. Add the booking to the session. Send the confirmation. Direct fan out, six. Now attach the three observers to Booking. Confirm now sends three more messages that the caller never sees, one to each observer. Indirect fan out has grown, and nothing in requestBooking changed. That is why you count indirect fan out too. To reduce it, delegate a step to the class that owns the data, introduce a facade so callers send one message, or publish an event instead of calling each listener by name. Each moves messages around, so ask which place is the right one.
+
+## Optimization: Checks Four to Six
+
+The figure on screen shows checks four to six. Fourth, execution order. In a heavily used method, run cheap tests before expensive ones. In check in, test the local conditions first, status is confirmed and the class is today, before the step that reads from storage. Fifth, derived attributes. If the same value is recomputed again and again, store it, keep it up to date, and mark it in UML with a leading slash. ClassSession could store slash seats taken, and update it on every confirm and cancel. The stored value then needs an invariant tying it to the real count, so a missed update is a detectable defect. Sixth, one to one associations. If two classes always exist together and are always used together, merging them removes a message. That applies only to a true one to one. If the second object is optional, zero or one, merging leaves empty fields. A check in record that cannot exist without its booking is a fair candidate.
+
+## Restraint
+
+The figure on screen shows the scale in the case packet. Now the restraint, which matters as much as the checks. Every one of those six trades something away: redundancy, coupling or readability. So do them only for a path that you have measured and found slow, where people notice. The case packet gives us scale. About one hundred eighty check ins per studio on a weekday, about two hundred fifty on a weekend. As an extreme and purely illustrative case, suppose a whole weekday's check ins arrived inside one hour. One hundred eighty requests in thirty six hundred seconds is one every twenty seconds. A sensibly designed method will not strain at that rate. The delay a member feels at the front desk comes from weak Wi-Fi and from people, not from counting method calls. Good design first. Measured optimization second.
+
+## Recap
+
+Recap. You call a library, a framework calls you, and a component plugs in through an API that acts as its contract. Six optimization checks can improve a design, and each one costs redundancy, coupling or clarity. So measure first, and protect any redundant value with an invariant.
+
+## The Object Constraint Language
+
+The figure on screen shows the OCL contract for cancel. A contract formalizes what a client may count on from a supplier. English is fine for a first draft, but English leaves room for doubt. The Object Constraint Language, OCL, removes it. OCL is part of the UML family, standardized by the Object Management Group. It is declarative, which means an expression says what holds, not how to compute it, and expressions never change the model. Every constraint hangs on a context, the class or operation it describes, and begins with a keyword. Pre for precondition, post for postcondition, inv for invariant. Inside, self means the object, result means the value returned, and a name followed by at pre means the value before the operation ran. To keep our lines short, I will write Confirmed where strict OCL writes the enumeration name, double colon, Confirmed.
+
+## Operators
+
+OCL has four families of operator. Comparison: equals, not equals, less than, less than or equal, greater than, and greater than or equal. Two details trip people up. Equality is a single equals sign, and not equal is written as a less than sign followed by a greater than sign. And a common typo writes greater than or equal with the symbols reversed, equals then greater than. The correct form is the greater than sign, then equals. Logical: and, or, not, exclusive or, implies, and the if then else endif form. Arithmetic: plus, minus, times and divide. And collection operations, applied with an arrow rather than a dot: size, is empty, includes, sum, select and for all. The arrow is how OCL tells you that a collection is being operated on, rather than an ordinary property being read.
+
+## The Cancel Contract in OCL
+
+Let's write the cancel contract in OCL and read it aloud. Context: Booking, double colon, cancel, taking the request time. Pre: status equals Waitlisted, or, in brackets, status equals Confirmed and the session's start time is greater than the request time. Post: status equals Cancelled. A second post clause: if status at pre was Confirmed, then the session's seats taken now equals seats taken at pre, minus one. And a separate context for ClassSession. Invariant: bookings, arrow, select the ones whose status is Confirmed or CheckedIn, arrow, size, is less than or equal to capacity. That one line is a filter followed by a count followed by a comparison. Notice that cancel takes the request time as a parameter. OCL has no built in clock, and a method that reads the system clock hides a dependency. Passing the time in makes the contract testable.
+
+## The Late Fee
+
+The figure on screen shows the late fee contract. Here is a business rule stated in English. If the balance owed is one hundred dollars or less, the late fee is one percent. In OCL. Context Membership, late fee, returning Money. Pre: balance owed is greater than or equal to zero. Post: balance owed less than or equal to one hundred implies result equals balance owed times point zero one. Three things deserve attention. First, the less than or equal. A balance of exactly one hundred is covered. The wrong operator would change the answer for one value only, exactly the bug a contract exists to expose. Second, a frame condition. A query that computes a fee must not change the balance, so a third clause says balance owed equals balance owed at pre. Third, this rule is an illustration. The case packet gives no late fee policy, so treat it as an exercise, not a Pulse rule.
+
+## The Gap in implies
+
+Now the subtle part. The word implies means that if the left side is false, the whole clause is true, whatever the result is. So what does this contract say for a balance of two hundred fifty? Nothing. Any result satisfies it. The contract is incomplete. Maybe that is deliberate. Maybe the business has not decided. Or maybe a clause is missing, and a programmer will fill the gap with a guess, exactly like our two developers in the cold open. Writing a contract forces you to find those gaps, which is most of its value. If your team has no tool that checks OCL, write the same clauses as plain sentences and turn them into assertions and tests. The gain comes from writing the clause, because writing it exposes the missing data and the missing cases.
+
+## The Contract Builder
+
+On the lecture page, the contract builder tab of the same widget lets you choose the Booking cancel operation, and the figure on screen is a still picture of it. It shows eight candidate clauses, and you sort each one into precondition, postcondition, invariant, or not part of the contract. Two of them are traps. The Cancel button turning grey is a screen behavior, and looping over the waitlist is an implementation detail. Neither belongs in a contract. Then you use call it, and pick a situation. A confirmed booking, ten minutes after class started, breaks the precondition, and the widget says it is the caller's fault and offers three ways to handle it. A faulty version that forgets to release the seat breaks the postcondition, and then no handling choice helps, because the supplier is wrong. You can also try the late fee for two hundred fifty dollars and watch the contract fall silent.
+
+## Recap
+
+Recap. A contract is preconditions, postconditions and invariants. OCL writes them with a context, self, result and at pre, using four families of operator. The implies operator leaves gaps when its left side is false, and the main value of writing a contract is finding those gaps before a programmer guesses.
+
+## Bridge to Part 6
+
+That is Part 5. Now we have the language of contracts. In Part 6, we turn the models into instructions for a programmer with the method specification, work one example from start to finish, and close the lecture.

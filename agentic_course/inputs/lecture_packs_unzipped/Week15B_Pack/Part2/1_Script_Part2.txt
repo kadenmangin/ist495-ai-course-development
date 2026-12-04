@@ -1,0 +1,52 @@
+WEEK 15, LECTURE B, PART 2 OF 6
+Ideas Two to Four, a Pause Exercise, and the Start of Configurability
+
+[ON-SCREEN FIGURES (upload as sources): 2_Idea_Two_Who_Benefits_Pays_Decided.png at idea two and the three questions to ask of any rule; 3_Idea_Three_How_a_Paradox_Arises.png at idea three, how a paradox arises; 4_Idea_Four_Where_Ethical_Answers_Live.png at idea four and where each ethical answer is built; 5_Pause_Red_Flag_Question.png at the pause exercise; 6_Pause_Red_Flag_Answer.png at the answer; 7_Idea_Five_A_System_Is_an_Assembly.png at idea five, a system as an assembly; 8_Pulse_Configuration_and_Its_Options.png at Pulse's configuration and its options.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 15, Lecture B, Part 2 of 6. In Part 1 we saw that an information system is a social object as well as a technical one, why the same package becomes different systems in different places, and how the seven ideas fit together, starting with context. In this part we sharpen ideas two, three and four, try a pause exercise, and begin idea five, configurability.
+
+## Idea Two: Not Value-Neutral
+
+The figure on screen shows idea two and the three questions to ask of any rule. Idea two, design is not value-neutral. Lecture 2B gave you a table. In practice you need something quicker, so ask three questions of any rule, default or report. Who benefits. Who pays. And who decided. Add one for the long run. Can it be changed later, and by whom. Try it on cancellation. In the canonical Booking state machine, a Confirmed booking can be cancelled by the member before class start. Suppose the sponsor wants a stricter cutoff, two hours before class, as an illustrative change. Studios gain fewer empty bikes, and waitlisted members gain seats earlier. Members with unpredictable days, like shift workers and parents, pay. Neither side is wicked. The decision encodes whose uncertainty counts, and it lives in a guard on a transition. That is why it belongs in the requirements, not in a developer's head.
+
+## Idea Three: Paradoxical Effects
+
+The figure on screen shows idea three, how a paradox arises. Idea three, paradoxical effects. They have a recognizable mechanism. A rule changes what is cheap or costly. People respond sensibly. The response defeats the purpose of the rule. Take automatic promotion from the waitlist, the heart of requirement F R zero three, which exists to bring the no-show rate down from about twelve percent toward six to eight percent. Suppose joining a waitlist costs nothing. A member who wants a six o'clock class joins the waitlists for three classes that evening, intending to take whichever offer arrives first. The other two promotions go to someone who has already made other plans, and that person does not show. The feature built to cut no-shows manufactures a new kind of them. This is an illustration, not a prediction. But look at how reasonable the member was.
+
+## Catching Paradoxes
+
+Two habits catch these effects. Before go-live, run a pre-mortem. Assume it is six months later, the no-show rate has not moved, and list the reasons. After go-live, hold a post-implementation review that compares the measured result with the business case, instead of assuming the case came true. And keep three words apart. An intended effect is in the business case. An unintended effect is a side effect nobody planned, and it can be harmless, helpful or harmful. A paradoxical effect is the special case where the outcome works against the purpose of the technology. When you see a number go the wrong way after launch, ask which of the three it is, because the fix differs. A paradox calls for a change in the incentive, not a scolding of the members.
+
+## Idea Four: Ethics
+
+The figure on screen shows idea four and where each ethical answer is built. Idea four, ethics, and the thing to add at the end of a course. Ethics is not a separate phase. It is a property you can build into artifacts. P B M S will hold attendance and lateness, which associate checked whom in, and equipment logs that name coordinators. The six questions from Lecture 2B still apply. What matters now is where each gets its answer. Need and purpose are settled in the requirements. Who may see data is settled in the architecture and on the screens. How long to keep it is settled in the data layer. Fairness is settled in business rules and guards. Explaining it plainly is settled in screens and training. The data layer work gives a simple principle. A column that is never created can never leak. Law is a floor, not a ceiling, and the Association for Computing Machinery code asks you to avoid harm, be fair and respect privacy.
+
+## Recap of Ideas One to Four
+
+To recap ideas one to four. Context changes what a system means, so describe a feature from three roles. Ask who benefits, who pays and who decided. A paradox is an incentive, a sensible response, and a defeated purpose. And ethics is built into artifacts, so ask where each answer lives.
+
+## Pause and Try It
+
+The figure on screen is a pause exercise. The question is on screen. A studio manager asks that the instructor's roster show a red flag beside any member who no-showed twice last month. Name one value the feature encodes, who pays for it, one plausible paradoxical effect, and one ethical question you would raise. Take a moment, and pause here if you like. Write down your answer before you hear mine.
+
+## The Answer
+
+The figure on screen shows the answer. The answer is on screen. Here is how that one comes apart. The value is reliability, and the studio's interest in full rooms placed ahead of members' flexibility. The payers are members with illness, caregiving duties or irregular shifts, plus anyone whose instructor now sees a label beside their name. The paradox could go two ways. Flagged members may stop booking or leave, so fill rates fall. Or members may avoid cancelling in advance, because a late no-show and an early cancellation look different on the roster only if the rule says so. And the ethical questions are the ones from the table. What is the purpose, who else sees the flag, how long does it last, and can the member contest it. If you named even three of those, you are using ideas one to four fluently. Now we turn to the three ideas about the system itself, starting with idea five, configurability.
+
+## Idea Five: Configurability
+
+The figure on screen shows idea five, a system as an assembly. The first four ideas are about use. The fifth is about what a system is. An I C T system is rarely one thing. It is a collection of distinct components, many of them nearly commodities, assembled into a collection that is unique to each organization. Remember the two chains with the same package. The difference was everything around the package. Social informatics gives the whole assembly a name, the sociotechnical network. It includes the technical parts and also the practices and people that make them work, the desk routine, the manager's Monday review, the instructor who always arrives early to set up. If you draw only the technical parts, you have drawn a diagram of something that does not run by itself. The unit that matters for success is the network, and each organization has its own.
+
+## Pulse's Configuration
+
+The figure on screen shows Pulse's configuration and its options. Apply it to Pulse. Suppose Pulse follows the week eight worked example. It buys a packaged booking and membership platform, and it builds equipment tracking and reporting itself. The technical part of the configuration then includes the platform, the custom equipment module, the existing payment gateway, which the case packet says Pulse keeps, a notification provider, a cloud host, tablets at four desks and the studio Wi-Fi. The people part includes the desk routine, a super-user on each shift, the managers' weekly review, and instructors' habits for holding seats. Put them together and you have a configuration nobody else in the world has. Notice that the old configuration, ClassSpot, FitBill and a paper binder, had exactly the same property. Nobody ever ran a fitness chain on a standard system. Every one runs on its own assembly.
+
+## Options Appear Twice
+
+Options appear twice. Before the build you choose components, which platform, which gateway, which host. After the build you configure settings. The waitlist ordering rule, the cancellation cutoff, the notification timing, the tier priorities, the definition of a no-show in the reports. Each setting is a small design decision with its own winners and losers, so each needs an owner. Imagine, as an illustration, that the Eastgate manager sets a six-hour cancellation cutoff, while the other studios use twelve. A member who trains at two studios discovers the difference by being refused at the wrong desk. The tension is real. Local flexibility pleases managers, and a cross-studio system promises consistency. Neither answer is wrong. But someone must decide it on purpose, and write the answer down.
+
+## Options Have a Price
+
+An option is a way of keeping a future open. Put an adapter around the payment gateway, the adapter pattern from week ten, and Pulse could switch providers by changing one class. That is the low-coupling principle from week eight doing real work. But the option is not free. It costs design and testing effort now. So the practical rule is to pay for options at the boundaries most likely to move. The gateway, the notification provider and hosting are good candidates. The inside of your booking logic is not. A system with an option at every joint is expensive to build and hard to understand. Choose a few joints where a change would hurt, wrap those, and leave the rest simple. Spending a small known cost now to avoid a large unknown cost later is the whole idea.

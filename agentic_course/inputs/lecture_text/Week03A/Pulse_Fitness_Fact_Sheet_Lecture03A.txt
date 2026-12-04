@@ -1,0 +1,66 @@
+Pulse Fitness fact sheet, Lecture 03A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Series Fact Sheet
+Week 3, Lecture A (all six parts). Use these names, numbers and terms exactly. Final, after Part 6. Facts below come from the lecture scripts;
+check them against the Pulse case packet.
+The company and the trigger
+Company Pulse Fitness, a fitness business with four studios. A fifth studio, Northside, is planned (no sixth is named in the scripts).
+Owner / sponsor Renee Okafor, owner and general manager. She is the business sponsor, and the analyst reports to her.
+The analyst (you) Plays business analyst, systems analyst and project manager at once. Reports to Renee.
+Steering group Renee plus the four studio managers. Acts as the approval committee.
+Forced event ClassSpot, the booking app all four studios depend on, will stop supporting small businesses in eight months. Nobody at Pulse chose or
+can move that date.
+Operational pain About 150 or more booking complaints a month absorbed by the front desk. About 12% of booked seats are no-shows; no reliable
+cancellation or waitlist. Equipment condition lives in paper binders.
+Opportunity Opening Northside, which cannot launch on today's patchwork of tools.
+Today's tools The "three tools" are ClassSpot, FitBill and paper. Studio Wi-Fi was never designed for a business-critical system.
+The project: PBMS (Pulse Booking and Membership System)
+Name PBMS. Say "Pulse Booking and Membership System" on first use in each part, then PBMS.
+Five capabilities Membership management; class booking with real waitlists; front-desk check-in; equipment tracking; cross-studio reporting.
+Budget One-time budget ceiling of $310,000.
+Deadline Eight months, fixed (the ClassSpot cutoff).
+Constraint No disruption to bookings that members already hold.
+Users About 20 front-desk associates (high turnover), about 35 instructors (mostly part-time), about 9,000 members, four studio managers. About
+180 check-ins per studio on a weekday.
+Four problems Booking complaints; no-shows; invisible equipment condition; three disconnected tools. (Northside cannot launch on this patchwork.)
+Three options 1) Do nothing: about $0 now; bookings stop at Month 8. 2) Stopgap: booking only, other off-the-shelf app, about $20K-$30K plus
+subscriptions; deferred cost. 3) Full PBMS: about $310K one time plus hosting.
+Technical open items Build vs. buy vs. outsource is deliberately postponed to the design phase. The payment gateway, reached through an application
+programming interface (API), is assumed usable but unproven.
+Out of scope (kept out on purpose)
+Loyalty rewards program A should-do. Discretionary and excluded from PBMS.
+Also out of scope Payment processing itself, public marketing website, franchise support, nutrition and wellness tracking (e.g. wearable sync, heart-rate
+display). Part 1 example: sensible outcome is return for rework, or defer until booking is live.
+Course links used in this lecture
+Assignment 1 Feasibility Analysis and Project Charter. Part A: initiation, three lenses, business case. Part B: charter. Due at the start of Week 4. Needs
+3+ case-packet data points and 4+ measurable objectives.
+Next lecture Lecture 3B: the SDLC and analyst roles (four phases, five analyst roles).
+Terms and spellings (keep consistent in captions)
+System development life cycle (SDLC): planning, analysis, design, implementation. · Planning has two steps: project initiation (why) and project management (how). ·
+System request, five elements: project sponsor, business need, business requirements, business value (tangible and intangible), special issues or constraints. · Approval
+committee. · Must-do vs. should-do. · Feasibility lenses: technical, economic, organizational. · Technical risk factors: application familiarity, technology familiarity, project
+size, compatibility. · Outcomes: approve, defer, return for rework, decline.
+Economics (Part 3)
+One-time costs (case
+packet)
+Analysis and design $55,000; core build or license $140,000; data migration $30,000; front-desk tablets and kiosks for four studios
+$18,000; testing and QA $25,000; training and change management $20,000; project management plus contingency $22,000. Total exactly
+$310,000 = the ceiling, no slack. About $170,000 (55%) is everything except the core build or license.
+Operating costs Hosting and subscriptions, kept on a separate line outside the ceiling. Exercise figure: $3,000 per month.
+Benefit figures ASSUMPTIONS invented for the exercise; the case packet has no benefit estimates. 150 members kept at $95 dues =
+$14,250/month; refilled seats about $4,160; saved desk time about $3,900. Gross $22,310/month; about 64% from members kept.
+Base case Net $19,310/month (after $3,000 hosting). Payback $310,000 / $19,310 = 16.1 months after go-live.
+Weak case (60% of gross) Gross $13,386; net $10,386. Payback 29.8 months. Benefits fall 40%, payback nearly doubles, because hosting is fixed.
+Stress tests 20% overrun ($372,000): payback about 19 months. Only 50 members kept: gross about $12,810, payback about 32 months. 36 months:
+net about $385K, ROI about 92% on $418K total cost ($310K + 36 x $3K); break-even about Month 24 from kickoff (8 build + 16).
+Measures Payback period; ROI = (total benefits - total costs) / total costs over a stated horizon; NPV. Illustrative 8% discount rate: $100 in a year is
+worth about $92.59 today.
+Parts 4-6: charter and recommendation
+Objectives Complaints from about 150 a month to under 40 within 90 days of each studio's go-live. All four studios live on PBMS booking by Month 8.
+Constraints Live before the ClassSpot tier ends (8 months); $310,000 one-time ceiling; no disruption to active bookings.
+Assumptions Payment gateway has a usable interface; front-desk turnover does not spike; studio Wi-Fi is good enough for check-in.
+Governance Project lead approves changes with no schedule or budget impact; deadline, ceiling or cross-studio scope go to the steering group.
+Milestones Feasibility approved; requirements signed off; design strategy decided; architecture and design approved; construction complete; each
+studio converted, all before Month 8. Build-or-buy decision due by Month 4.
+Recommendation Approve full PBMS with studio-by-studio conversion. Key assumption: retention and no-show benefits arrive roughly as estimated. Track
+complaint count and no-show rate. Trigger: no build-or-buy decision by Month 4, so reconsider a booking-only stopgap.

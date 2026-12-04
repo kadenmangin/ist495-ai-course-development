@@ -1,0 +1,40 @@
+WEEK 15, LECTURE B, PART 6 OF 6
+The Ripple, the Recommendation, Common Mistakes and Goodbye
+
+[ON-SCREEN FIGURES (upload as sources): 2_Step_Two_The_Ripple_Map.png at step two, the ripple map; 3_The_Traceability_Matrix_Row.png at the traceability matrix row for F R zero three; 4_Step_Three_The_Seven_Idea_Pass.png at step three, the seven-idea pass; 5_Step_Four_Recommend.png at step four, the recommendation; 6_Five_Common_Mistakes.png at five common mistakes; 7_The_Lecture_in_One_Minute.png at the lecture in one minute; 8_Finish_Assignment_Six_and_Prepare_for_the_Final.png at what to do next.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are finishing Week 15, Lecture B, with Part 6 of 6. In Part 5 we followed one requirement through twelve artifacts, reviewed the tools and distinctions, and set up the sponsor's request to extend the priority waitlist. In this part we find the ripple, run the seven-idea pass, recommend, and close the course.
+
+## Step Two: The Ripple
+
+The figure on screen shows step two, the ripple map. Step two, find the ripple, using the map. Four artifacts must change. The requirement itself, its wording and every trace link. The Booking state machine, because the guard, next in line, needs a new definition. The promote next method specification, because the ordering rule and its postcondition change. And the test plan, which needs mixed-tier cases like the queue we just drew. Several more need review. The vendor demonstration, because the platform must support two priority tiers. The data layer, because queries now sort by tier rank and then time. The screens, because the position a member sees means something new, and the communication to members. The architecture needs no change at all, and that is information too. The earliest artifact that must change is the requirement, so that is where the work starts.
+
+## The Traceability Matrix
+
+The figure on screen shows the traceability matrix row for F R zero three. Here is how the traceability matrix earns its keep in this example. Open the row for F R zero three. It lists every artifact downstream of the requirement, the use case, the class model, the state machine, the method specification and the tests. Walk along the row and ask one question of each cell. Does this artifact state the ordering rule, or only depend on it. If it states the rule, it must change. If it only depends on the rule, it needs review. That distinction matters for effort. A must-change item gets edited and verified again. A needs-review item gets read by someone who knows the rule, and most of the time it is left alone. Without the matrix, you would search documents for the word waitlist, and you would miss the sequence diagram that says next in line in one message label.
+
+## Step Three: The Seven-Idea Pass
+
+The figure on screen shows step three, the seven-idea pass. Step three, run the seven-idea pass. One, context. Instructors whose regulars are Basic members will hear about the rule at the desk, not from corporate. Two, values. The rule moves access toward higher-paying members and away from Basic members who joined first. Three, paradox. If Basic members stop trusting the waitlist, they may hedge across many classes or leave, which raises no-shows or churn. Four, ethics. Treating members by tier is lawful, and it still needs a plain explanation they would accept. Five, configurability. The tier order should be a setting with an owner and a change process, not code. Six, trajectories. Decide whether a member who upgrades while waiting moves up, and check whether the platform's roadmap supports it. Seven, co-evolution. This is one of many rule changes to come, so a governed channel and a ninety-day review make it routine.
+
+## Step Four: Recommend
+
+The figure on screen shows step four, the recommendation. Step four, recommend. Do not ship the change as asked. Present the arithmetic to Renee and recommend a one-studio pilot with a measure agreed in advance. For example, Basic member cancellations and complaints at the pilot studio compared with the other three. Define next in line once, in one named rule, and reference it everywhere. Record the upgrade-while-waiting decision, the owner of the setting and the review date in the decision log. If the pilot shows a cost that the sponsor still accepts, the change goes ahead with that cost written down. That is what deciding knowingly means. You did not block the sponsor. You gave her the arithmetic, the ripple and the risks, and you left with an owner and a date. That is the job.
+
+## Five Common Mistakes
+
+The figure on screen shows five common mistakes. Let me close with five common mistakes. One, treating social informatics as a stakeholder meeting at the end. The ideas are a pass you make at every phase, and the cheapest time to find a loser is before the design hardens. Two, reading not value-neutral as technology decides, or as every choice is a villain. The same waitlist can be run fairly or unfairly. The claim is only that design choices favor someone, and that the analyst should notice and make them visible. Three, calling every post-launch request scope creep. Use teaches things analysis could not. Triage by asking whether the request serves a goal in the business case or reveals a missing one, and who loses. A quick check on mistake two. If you catch yourself saying the system decides, or the designer is to blame, step back. The useful question is which choice was made, by whom, and whether it can be revisited.
+
+## Mistakes Four and Five
+
+Four, choosing a component without looking at its trajectory. Ask for the roadmap, the support dates and the export terms, and wrap the component so that a new version touches one place. ClassSpot is the case in point. Its small-business tier ending in eight months is now the reason for the project deadline, and nobody on the Pulse team controls that date. Five, studying the course as separate topics. If you cannot follow one requirement across the artifacts, the models will drift apart in practice, and the exam will find it too. A final warning that applies to all five. Most of these mistakes feel responsible at the time. A meeting at the end, a firm refusal of a request, a trusted vendor, a tidy chapter list. They are mistakes of timing and connection, not of effort, and the cure in each case is to look earlier and to look sideways.
+
+## The Lecture in One Minute
+
+The figure on screen shows the lecture in one minute. Here is the lecture in one minute. Social informatics says an information system is a social object as well as a technical one. Its seven ideas are that context affects meaning, that design is not value-neutral, that use has multiple and sometimes paradoxical effects, that systems raise ethical questions, that systems are configurable assemblies, that components follow trajectories, and that design, development and use co-evolve. The last three are structural and temporal. Each organization ends up with a unique configuration, every component has a history that narrows later choices, and the system in use keeps changing with its users. The whole course is one chain of artifacts, each built from earlier ones and checked against them. A change enters at its earliest affected artifact, which is why traceability matters, and why you plan a post-implementation review.
+
+## What Comes Next
+
+The figure on screen shows what to do next. This is the last lecture of the course. Finish assignment six, which asks you to synthesize your interface design, your conversion plan and your change risks across the semester. The week overview shows the due date. Then use the map and the distinctions list to prepare for the final exam, whose format and rules are on the exam page. And after the course, the same habits apply to every project you will meet. Trace it. Check it against its neighbors. Write the trade-off down. And look again after launch. Somewhere there is a front desk with a paper note taped beside a console that works. When you see it, you will know what it means, and you will know what to ask. Thank you for a good semester. Thank you for watching.

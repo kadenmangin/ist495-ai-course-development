@@ -1,0 +1,914 @@
+{
+  "id": "week-10-quiz",
+  "kind": "quiz",
+  "week": 10,
+  "title": "Week 10 Quiz: Class and method design",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w10-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 10,
+      "lecture": "10a",
+      "ref": "week-10-a#pass-3-signatures",
+      "objective": "CO-5",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w10-q01-v1",
+          "prompt": "A Java class ClassSession needs two operations with the same name. Which pair can both be declared in the class because their signatures differ?",
+          "options": [
+            {
+              "id": "a",
+              "t": "seatsTaken() and seatsTaken(status : BookingStatus)"
+            },
+            {
+              "id": "b",
+              "t": "seatsTaken() : Integer and seatsTaken() : Long"
+            },
+            {
+              "id": "c",
+              "t": "cancel(bookingId : String) and cancel(id : String)"
+            },
+            {
+              "id": "d",
+              "t": "addBooking(b : Booking) : void and addBooking(b : Booking) : Boolean"
+            }
+          ],
+          "answer": "a",
+          "explain": "A signature is the method name plus its parameter list (number, order and types). In Java the return type and the parameter names are not part of it, so only a change to the parameter list makes a legal overload. See Week 10 Lecture A, Pass 3: signatures.",
+          "feedback": {
+            "b": "Differing only by return type does not create a new signature in Java.",
+            "c": "Parameter names are not part of the signature, so these two are the same.",
+            "d": "Differing only by return type does not create a new signature in Java."
+          }
+        },
+        {
+          "id": "w10-q01-v2",
+          "prompt": "Booking in a Java design needs two operations with the same name. Which pair can coexist in the class?",
+          "options": [
+            {
+              "id": "a",
+              "t": "reschedule(s : ClassSession) and reschedule(s : ClassSession, notify : Boolean)"
+            },
+            {
+              "id": "b",
+              "t": "reschedule(s : ClassSession) : void and reschedule(s : ClassSession) : Boolean"
+            },
+            {
+              "id": "c",
+              "t": "reschedule(newSession : ClassSession) and reschedule(target : ClassSession)"
+            },
+            {
+              "id": "d",
+              "t": "reschedule(s : ClassSession) : Integer and reschedule(s : ClassSession) : String"
+            }
+          ],
+          "answer": "a",
+          "explain": "A signature is the method name plus its parameter list (number, order and types). In Java the return type and the parameter names are not part of it, so only a change to the parameter list makes a legal overload. See Week 10 Lecture A, Pass 3: signatures.",
+          "feedback": {
+            "b": "Only the return type differs, so the signatures are identical.",
+            "c": "Only the parameter name differs, so the signatures are identical.",
+            "d": "Only the return type differs, so the signatures are identical."
+          }
+        },
+        {
+          "id": "w10-q01-v3",
+          "prompt": "Membership in a Java design needs two operations named pause. Which pair is legal in one class?",
+          "options": [
+            {
+              "id": "a",
+              "t": "pause(days : Integer) and pause(untilDate : DateTime)"
+            },
+            {
+              "id": "b",
+              "t": "pause(days : Integer) : void and pause(days : Integer) : Boolean"
+            },
+            {
+              "id": "c",
+              "t": "pause(days : Integer) and pause(numberOfDays : Integer)"
+            },
+            {
+              "id": "d",
+              "t": "pause(untilDate : DateTime) : void and pause(untilDate : DateTime) : String"
+            }
+          ],
+          "answer": "a",
+          "explain": "A signature is the method name plus its parameter list (number, order and types). In Java the return type and the parameter names are not part of it, so only a change to the parameter list makes a legal overload. See Week 10 Lecture A, Pass 3: signatures.",
+          "feedback": {
+            "b": "Only the return type differs, so the signatures are identical.",
+            "c": "Only the parameter name differs, so the signatures are identical.",
+            "d": "Only the return type differs, so the signatures are identical."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 10,
+      "lecture": "10a",
+      "ref": "week-10-a#constraints-preconditions-postconditions-and-invariants",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w10-q02-v1",
+          "prompt": "Pulse designers write four clauses for ClassSession.removeBooking(b). Which one is a postcondition of that operation?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Seats taken is one fewer after the call than before it"
+            },
+            {
+              "id": "b",
+              "t": "The booking passed in currently has status Confirmed"
+            },
+            {
+              "id": "c",
+              "t": "Seats taken never exceeds capacity whenever no operation is running"
+            },
+            {
+              "id": "d",
+              "t": "Capacity is always greater than zero"
+            }
+          ],
+          "answer": "a",
+          "explain": "A postcondition states what the method guarantees when it returns, here the change in seats taken. The booking's status on entry is a precondition, and the two statements about seats and capacity hold at rest, so they are invariants. See Week 10 Lecture A, Constraints: preconditions, postconditions and invariants.",
+          "feedback": {
+            "b": "That describes the state on entry, so it is a precondition.",
+            "c": "That holds before and after every call, so it is an invariant.",
+            "d": "That holds whenever no operation is running, so it is an invariant."
+          }
+        },
+        {
+          "id": "w10-q02-v2",
+          "prompt": "Four clauses are drafted for Booking.checkIn(at). Which one is a postcondition?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The booking's status is CheckedIn when the call returns"
+            },
+            {
+              "id": "b",
+              "t": "The booking's status is Confirmed when the call starts"
+            },
+            {
+              "id": "c",
+              "t": "A booking always belongs to exactly one ClassSession"
+            },
+            {
+              "id": "d",
+              "t": "The session is open for check-in at the time passed in"
+            }
+          ],
+          "answer": "a",
+          "explain": "A postcondition is a promise about the state when the method finishes. The status on entry and the open check-in window are preconditions the caller owes, and the one-session rule describes the object at rest, so it is an invariant. See Week 10 Lecture A, Constraints: preconditions, postconditions and invariants.",
+          "feedback": {
+            "b": "That is checked when the call starts, so it is a precondition.",
+            "c": "That holds at rest, before and after every call, so it is an invariant.",
+            "d": "That is checked when the call starts, so it is a precondition."
+          }
+        },
+        {
+          "id": "w10-q02-v3",
+          "prompt": "Four clauses are drafted for Membership.renew(payment). Which one is a postcondition?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The member's membership is Active when the call returns and its expiry date is later than before"
+            },
+            {
+              "id": "b",
+              "t": "The membership is Lapsed or Active when the call starts"
+            },
+            {
+              "id": "c",
+              "t": "A membership always belongs to exactly one member"
+            },
+            {
+              "id": "d",
+              "t": "The payment amount passed in is greater than zero"
+            }
+          ],
+          "answer": "a",
+          "explain": "A postcondition describes what holds after the method returns, provided the precondition held. The starting status and the payment amount are things the caller must supply, so they are preconditions, and the one-member rule is an invariant. See Week 10 Lecture A, Constraints: preconditions, postconditions and invariants.",
+          "feedback": {
+            "b": "That is checked when the call starts, so it is a precondition.",
+            "c": "That holds at rest, before and after every call, so it is an invariant.",
+            "d": "That is checked on the input when the call starts, so it is a precondition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q03",
+      "type": "multi",
+      "points": 1,
+      "week": 10,
+      "lecture": "10a",
+      "ref": "week-10-a#handling-violations",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w10-q03-v1",
+          "prompt": "A member asks to freeze a membership, but the operation's precondition says no bookings ahead and this member has three. Which TWO responses are among the honest ways to handle the violation?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Refuse the call, leave everything unchanged and report why"
+            },
+            {
+              "id": "b",
+              "t": "Have the screen explain the problem and offer to cancel the upcoming bookings first"
+            },
+            {
+              "id": "c",
+              "t": "Quietly cancel the member's upcoming bookings inside the freeze operation and continue"
+            },
+            {
+              "id": "d",
+              "t": "Freeze the membership anyway and hope the bookings are handled later"
+            },
+            {
+              "id": "e",
+              "t": "Abort the whole booking system run"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A broken precondition is the caller's fault, so the supplier refuses without changing anything, or the screen tells the person and lets them decide. Silent repair hides the defect, and aborting the whole run is rarely right for a booking system. See Week 10 Lecture A, Handling violations.",
+          "feedback": {
+            "c": "A silent repair hides the caller's defect and surprises the member.",
+            "d": "That leaves the object in a state that breaks its own rule.",
+            "e": "Aborting the run is rarely right for a booking system; refusing one call is the usual choice."
+          }
+        },
+        {
+          "id": "w10-q03-v2",
+          "prompt": "A member whose membership has lapsed tries to book a class. Booking a class requires an Active membership. Which TWO responses fit the lecture's advice for an expected situation like this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Return a result such as MembershipNotActive and create no booking"
+            },
+            {
+              "id": "b",
+              "t": "Give the use case an alternate flow for this ordinary situation"
+            },
+            {
+              "id": "c",
+              "t": "Throw an unexpected-error exception and stop the whole server"
+            },
+            {
+              "id": "d",
+              "t": "Create the booking anyway and fix the membership status afterward"
+            },
+            {
+              "id": "e",
+              "t": "Silently ignore the request and show nothing to the member"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A lapsed membership is an ordinary, expected case, so it belongs in the contract and the use case, and the operation returns a result instead of failing. See Week 10 Lecture A, Handling violations.",
+          "feedback": {
+            "c": "Loud failure is for unexpected breaches, not for an ordinary case like this.",
+            "d": "Creating the booking first breaks the rule the check exists to protect.",
+            "e": "Silent handling leaves the member without an explanation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q04",
+      "type": "numeric",
+      "points": 1,
+      "week": 10,
+      "lecture": "10a",
+      "ref": "week-10-a#six-ways-to-optimize-a-design",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w10-q04-v1",
+          "prompt": "A design review counts the messages in the Pulse Fitness operation cancelBooking. Using the lecture's definition, what is the indirect fan-out of cancelBooking?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Method</th><th>Messages it sends itself</th></tr></thead><tbody><tr><td>cancelBooking (calls the helpers below)</td><td>3</td></tr><tr><td>releaseSeat</td><td>2</td></tr><tr><td>logChange</td><td>0</td></tr><tr><td>notifyMember</td><td>4</td></tr></tbody></table>",
+          "answer": 9,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "Indirect fan-out is the method's own messages plus the messages sent by the methods it calls, as the lecture defines it. 3 + 2 + 0 + 4 = 9. See Week 10 Lecture A, Six ways to optimize a design."
+        },
+        {
+          "id": "w10-q04-v2",
+          "prompt": "A design review counts the messages in the operation recordMaintenance on Equipment. Using the lecture's definition, what is the indirect fan-out of recordMaintenance?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Method</th><th>Messages it sends itself</th></tr></thead><tbody><tr><td>recordMaintenance (calls the helpers below)</td><td>5</td></tr><tr><td>createRecord</td><td>2</td></tr><tr><td>updateDowntime</td><td>3</td></tr><tr><td>flagEquipment</td><td>1</td></tr><tr><td>alertManager</td><td>1</td></tr></tbody></table>",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "Indirect fan-out is the method's own messages plus the messages sent by the methods it calls, as the lecture defines it. 5 + 2 + 3 + 1 + 1 = 12. See Week 10 Lecture A, Six ways to optimize a design."
+        },
+        {
+          "id": "w10-q04-v3",
+          "prompt": "A design review counts the messages in the operation renewMembership. Using the lecture's definition, what is the indirect fan-out of renewMembership?",
+          "context": "<table style=\"border-collapse:collapse;width:100%;font-size:0.9em\" border=\"1\" cellpadding=\"6\"><thead><tr><th>Method</th><th>Messages it sends itself</th></tr></thead><tbody><tr><td>renewMembership (calls the helpers below)</td><td>2</td></tr><tr><td>chargeMember</td><td>3</td></tr><tr><td>extendExpiry</td><td>3</td></tr></tbody></table>",
+          "answer": 8,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "Indirect fan-out is the method's own messages plus the messages sent by the methods it calls, as the lecture defines it. 2 + 3 + 3 = 8. See Week 10 Lecture A, Six ways to optimize a design."
+        }
+      ]
+    },
+    {
+      "id": "w10-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 10,
+      "lecture": "10a",
+      "ref": "week-10-a#structural-and-behavioral-patterns",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w10-q05-v1",
+          "prompt": "The member app and the front-desk console each run the same four-step sequence to freeze a membership, and the two copies have started to drift apart. Which pattern fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Facade"
+            },
+            {
+              "id": "b",
+              "t": "Adapter"
+            },
+            {
+              "id": "c",
+              "t": "Observer"
+            },
+            {
+              "id": "d",
+              "t": "Strategy"
+            },
+            {
+              "id": "e",
+              "t": "Builder"
+            }
+          ],
+          "answer": "a",
+          "explain": "A Facade offers one simple operation in front of several classes, so the sequence is held once and shared by both front ends. See Week 10 Lecture A, Facade and Adapter.",
+          "feedback": {
+            "b": "An Adapter converts an interface that already exists; nothing here needs converting.",
+            "c": "Observer announces changes to listeners; the problem here is a duplicated sequence.",
+            "d": "Strategy swaps interchangeable algorithms, which is not the problem described.",
+            "e": "Builder assembles one complex object; the problem is a duplicated sequence of calls."
+          }
+        },
+        {
+          "id": "w10-q05-v2",
+          "prompt": "Pulse switches to a new text-message vendor whose method names and data shapes it does not control, and wants booking code to stay unchanged. Which pattern fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Facade"
+            },
+            {
+              "id": "b",
+              "t": "Adapter"
+            },
+            {
+              "id": "c",
+              "t": "Observer"
+            },
+            {
+              "id": "d",
+              "t": "Strategy"
+            },
+            {
+              "id": "e",
+              "t": "Builder"
+            }
+          ],
+          "answer": "b",
+          "explain": "An Adapter translates the interface Pulse wants into the vendor's real one, so only the adapter changes when the vendor does. See Week 10 Lecture A, Facade and Adapter.",
+          "feedback": {
+            "a": "A Facade simplifies access to several of your own classes; it does not convert a foreign interface.",
+            "c": "Observer announces changes; it does not translate interfaces.",
+            "d": "Strategy fits interchangeable algorithms chosen at run time, not a foreign interface.",
+            "e": "Builder assembles one complex object, which is not the problem."
+          }
+        },
+        {
+          "id": "w10-q05-v3",
+          "prompt": "The equipment screen must refresh whenever a MaintenanceRecord is added, but MaintenanceRecord should not name the screen or any other listener. Which pattern fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Facade"
+            },
+            {
+              "id": "b",
+              "t": "Adapter"
+            },
+            {
+              "id": "c",
+              "t": "Observer"
+            },
+            {
+              "id": "d",
+              "t": "Strategy"
+            },
+            {
+              "id": "e",
+              "t": "Builder"
+            }
+          ],
+          "answer": "c",
+          "explain": "An Observer lets one object announce a change to others it does not know, so MaintenanceRecord keeps a list of listeners and names none of them. See Week 10 Lecture A, Strategy and Observer.",
+          "feedback": {
+            "a": "A Facade simplifies a call sequence; it does not announce changes.",
+            "b": "An Adapter converts an existing interface, which is not the problem.",
+            "d": "Strategy swaps interchangeable algorithms; no algorithm choice is involved.",
+            "e": "Builder assembles one complex object, which is not the problem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 10,
+      "lecture": "10b",
+      "ref": "week-10-b#workshop-3-who-is-next-on-the-waitlist-a-pattern-you-may-not-need",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w10-q06-v1",
+          "prompt": "The Harbor studio wants an alert when a class has fewer than 6 members booked, and Eastgate wants the same alert at fewer than 4. Which design fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Store a minimum-attendance value for each studio and use no pattern"
+            },
+            {
+              "id": "b",
+              "t": "Create a Strategy class for each studio"
+            },
+            {
+              "id": "c",
+              "t": "Create a Factory that builds a different alert class for each studio"
+            },
+            {
+              "id": "d",
+              "t": "Put both numbers in a Singleton settings class and branch on the studio name"
+            }
+          ],
+          "answer": "a",
+          "explain": "The studios differ by a number, not by logic, so the variation is data and belongs in a stored value. A Strategy is for variants that differ in behavior. See Week 10 Lecture B, Workshop 3: who is next on the waitlist.",
+          "feedback": {
+            "b": "The rule is the same at every studio, only the number changes.",
+            "c": "No creation problem exists; the only difference is a value.",
+            "d": "That hides a dependency and still treats a number as code."
+          }
+        },
+        {
+          "id": "w10-q06-v2",
+          "prompt": "Pulse wants Basic members to cancel up to 2 hours before class and Elite members up to 1 hour before (illustrative numbers). The rule itself, cancel before the cutoff, is the same for both. Which design fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Store a cancellation cutoff in hours for each membership tier and use no pattern"
+            },
+            {
+              "id": "b",
+              "t": "Create a Strategy class for each tier"
+            },
+            {
+              "id": "c",
+              "t": "Create a Builder that assembles a different cutoff rule for each tier"
+            },
+            {
+              "id": "d",
+              "t": "Create an Observer that watches each tier for cutoff changes"
+            }
+          ],
+          "answer": "a",
+          "explain": "Only the number differs between tiers, so it is data, kept as a stored value per tier. Adding classes for a changing number buys nothing. See Week 10 Lecture B, Workshop 3: who is next on the waitlist.",
+          "feedback": {
+            "b": "A Strategy is for variants that differ in logic, and the logic here is identical.",
+            "c": "Builder assembles complex objects and does not fit a single changing number.",
+            "d": "Nothing here needs to announce changes to listeners."
+          }
+        },
+        {
+          "id": "w10-q06-v3",
+          "prompt": "Two studios already order their waitlists differently: one by arrival time only, the other by tier and then arrival time. A third studio has just asked for a third ordering. Which design fits best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Put each ordering behind a common interface and add one class per ordering"
+            },
+            {
+              "id": "b",
+              "t": "Store one number per studio and use no pattern"
+            },
+            {
+              "id": "c",
+              "t": "Hard-code a different if branch for each studio inside every screen"
+            },
+            {
+              "id": "d",
+              "t": "Put the choice in a Singleton so it is reachable from everywhere"
+            }
+          ],
+          "answer": "a",
+          "explain": "The variants differ in logic, several exist today and another has been requested, so a common interface with one class per ordering pays for itself. This is the tripwire from Workshop 3 being tripped. See Week 10 Lecture B, Workshop 3: who is next on the waitlist.",
+          "feedback": {
+            "b": "A number cannot express a different ordering rule.",
+            "c": "Copying the branch into every screen multiplies the edits for each new ordering.",
+            "d": "A global accessor hides the dependency and does not solve the variation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q07",
+      "type": "multi",
+      "points": 1,
+      "week": 10,
+      "lecture": "10b",
+      "ref": "week-10-b#from-diagrams-to-a-method-specification",
+      "objective": "CO-6",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w10-q07-v1",
+          "prompt": "A teammate reviews a draft specification for BookingService.requestBooking. Which TWO findings are faults in the draft?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A message in the algorithm appears nowhere on the sequence diagram"
+            },
+            {
+              "id": "b",
+              "t": "The algorithm reads the system clock instead of taking the time as a parameter"
+            },
+            {
+              "id": "c",
+              "t": "Every decision in the algorithm appears on the activity diagram"
+            },
+            {
+              "id": "d",
+              "t": "Every failure has a stated outcome and the object is unchanged after a refusal"
+            },
+            {
+              "id": "e",
+              "t": "The events part names the state machine event and the states that handle it"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A good specification is read off the models, so every message, decision and guard traces to one, and every failure has an outcome. Spec faults are lines with no source, hidden inputs, undecided cases and language-specific pseudo-code. See Week 10 Lecture B, From diagrams to a method specification.",
+          "feedback": {
+            "c": "That is a strength of the draft, not a fault.",
+            "d": "That is a strength of the draft, not a fault.",
+            "e": "That is a strength of the draft, not a fault."
+          }
+        },
+        {
+          "id": "w10-q07-v2",
+          "prompt": "A teammate reviews a draft specification for Booking.cancel. Which TWO findings are faults in the draft?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The algorithm ends a step with the word etc."
+            },
+            {
+              "id": "b",
+              "t": "The algorithm is written as language-specific pseudo-code, such as calling a setter inside an if block"
+            },
+            {
+              "id": "c",
+              "t": "Every guard in the algorithm agrees with the guard on the state machine"
+            },
+            {
+              "id": "d",
+              "t": "Every operation the method calls exists on the receiver's class"
+            },
+            {
+              "id": "e",
+              "t": "Each parameter and return value has a source in the class diagram or use case"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A good specification is read off the models, so every message, decision and guard traces to one, and every failure has an outcome. Spec faults are lines with no source, hidden inputs, undecided cases and language-specific pseudo-code. See Week 10 Lecture B, From diagrams to a method specification.",
+          "feedback": {
+            "c": "That is a strength of the draft, not a fault.",
+            "d": "That is a strength of the draft, not a fault.",
+            "e": "That is a strength of the draft, not a fault."
+          }
+        },
+        {
+          "id": "w10-q07-v3",
+          "prompt": "A teammate reviews a draft specification for Membership.freeze. Which TWO findings are faults in the draft?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The algorithm reads a value that no class in the model holds and that is not a parameter"
+            },
+            {
+              "id": "b",
+              "t": "One failure path has no stated outcome"
+            },
+            {
+              "id": "c",
+              "t": "Messages sent are listed in the order the sequence diagram shows"
+            },
+            {
+              "id": "d",
+              "t": "Time is passed in as a parameter"
+            },
+            {
+              "id": "e",
+              "t": "A decision table covers every combination of the two conditions"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A good specification is read off the models, so every message, decision and guard traces to one, and every failure has an outcome. Spec faults are lines with no source, hidden inputs, undecided cases and language-specific pseudo-code. See Week 10 Lecture B, From diagrams to a method specification.",
+          "feedback": {
+            "c": "That is a strength of the draft, not a fault.",
+            "d": "That is a strength of the draft, not a fault.",
+            "e": "That is a strength of the draft, not a fault."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 10,
+      "lecture": "10b",
+      "ref": "week-10-b#workshop-1-one-report-two-systems-factory-and-adapter",
+      "objective": "CO-8",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w10-q08-v1",
+          "prompt": "A utilization interface promises that every returned row has booked no greater than capacity. The legacy booking app is known to let some classes silently overfill, and a new adapter wraps it. Which fix to the design is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Rewrite the interface contract to say what both sources can honor and add an overbooked flag so such rows are reported"
+            },
+            {
+              "id": "b",
+              "t": "Have the adapter clamp the booked count down to capacity so the old promise still holds"
+            },
+            {
+              "id": "c",
+              "t": "Have the adapter discard every over-capacity row so the old promise still holds"
+            },
+            {
+              "id": "d",
+              "t": "Keep the contract as it is and let the adapter return rows that break it without saying so"
+            }
+          ],
+          "answer": "a",
+          "explain": "An adapter has to keep the contract of the interface it implements, so the contract must say only what every source can honestly promise, and the exception should be reported, not hidden. Clamping loses information and dropping rows understates reality. See Week 10 Lecture B, Workshop 1: one report, two systems.",
+          "feedback": {
+            "b": "Clamping hides real information from the report.",
+            "c": "Dropping rows understates what really happened.",
+            "d": "A caller trusting the contract would then be misled."
+          }
+        },
+        {
+          "id": "w10-q08-v2",
+          "prompt": "An attendance interface promises that attended is never greater than booked. Assume the legacy app lets the front desk check in a walk-in who has no booking, so its counts can break that promise. A new adapter wraps the legacy app. Which fix to the design is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Rewrite the interface contract so it allows an unmatched check-in and add a flag that marks such rows"
+            },
+            {
+              "id": "b",
+              "t": "Have the adapter lower the attended count to the booked count so the old promise still holds"
+            },
+            {
+              "id": "c",
+              "t": "Have the adapter drop every row where attended is above booked so the old promise still holds"
+            },
+            {
+              "id": "d",
+              "t": "Keep the contract as it is and let the adapter return rows that break it without saying so"
+            }
+          ],
+          "answer": "a",
+          "explain": "An adapter has to keep the contract of the interface it implements, so the contract must say only what every source can honestly promise, and the exception should be reported, not hidden. Clamping loses information and dropping rows understates reality. See Week 10 Lecture B, Workshop 1: one report, two systems.",
+          "feedback": {
+            "b": "Clamping hides real information from the report.",
+            "c": "Dropping rows understates what really happened.",
+            "d": "A caller trusting the contract would then be misled."
+          }
+        },
+        {
+          "id": "w10-q08-v3",
+          "prompt": "A utilization interface promises that every row has a capacity greater than zero. Assume the legacy app stores a capacity of zero for some old classes, and a new adapter wraps it. Which fix to the design is best?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Rewrite the interface contract to allow a missing capacity and add a flag that marks such rows"
+            },
+            {
+              "id": "b",
+              "t": "Have the adapter replace a capacity of zero with the booked count so the old promise still holds"
+            },
+            {
+              "id": "c",
+              "t": "Have the adapter drop every row with a capacity of zero so the old promise still holds"
+            },
+            {
+              "id": "d",
+              "t": "Keep the contract as it is and let the adapter return rows that break it without saying so"
+            }
+          ],
+          "answer": "a",
+          "explain": "An adapter has to keep the contract of the interface it implements, so the contract must say only what every source can honestly promise, and the exception should be reported, not hidden. Clamping loses information and dropping rows understates reality. See Week 10 Lecture B, Workshop 1: one report, two systems.",
+          "feedback": {
+            "b": "Clamping hides real information from the report.",
+            "c": "Dropping rows understates what really happened.",
+            "d": "A caller trusting the contract would then be misled."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w10-q09",
+      "type": "numeric",
+      "points": 1,
+      "week": 10,
+      "lecture": "10b",
+      "ref": "week-10-b#from-contract-to-code-and-tests",
+      "objective": "CO-8",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w10-q09-v1",
+          "prompt": "Lab 03's engine tests loop over every state and event pair of the canonical Booking state machine, which has 7 states and 5 events, and 7 of the pairs have a transition. Assume no state defers any event. How many pairs expect a refusal and an unchanged state?",
+          "answer": 28,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "A table-driven test loops over every state and event pair (states times events). Pairs with a transition expect it, and each remaining pair expects a refusal and an unchanged state, so the answer is the total minus the pairs with a transition. 7 x 5 = 35 pairs, minus 7 with a transition, gives 28. See Week 10 Lecture B, From contract to code and tests."
+        },
+        {
+          "id": "w10-q09-v2",
+          "prompt": "A hypothetical machine for an equipment loan desk has 4 states and 3 events, and 5 of the pairs have a transition. Assume no state defers any event. A table-driven test checks every pair. How many pairs expect a refusal and an unchanged state?",
+          "answer": 7,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "A table-driven test loops over every state and event pair (states times events). Pairs with a transition expect it, and each remaining pair expects a refusal and an unchanged state, so the answer is the total minus the pairs with a transition. 4 x 3 = 12 pairs, minus 5 with a transition, gives 7. See Week 10 Lecture B, From contract to code and tests."
+        },
+        {
+          "id": "w10-q09-v3",
+          "prompt": "A hypothetical machine for a locker rental has 6 states and 4 events, and 9 of the pairs have a transition. Assume no state defers any event. A table-driven test checks every pair. How many pairs expect a refusal and an unchanged state?",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "",
+          "explain": "A table-driven test loops over every state and event pair (states times events). Pairs with a transition expect it, and each remaining pair expects a refusal and an unchanged state, so the answer is the total minus the pairs with a transition. 6 x 4 = 24 pairs, minus 9 with a transition, gives 15. See Week 10 Lecture B, From contract to code and tests."
+        }
+      ]
+    },
+    {
+      "id": "w10-q10",
+      "type": "short",
+      "points": 1,
+      "week": 10,
+      "lecture": "10b",
+      "ref": "week-10-b#the-workshop-method",
+      "objective": "CO-8",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w10-q10-v1",
+          "prompt": "In two or three sentences, explain what a tripwire in a decision record is, and why recording \"no pattern yet\" with a tripwire can be a sound design decision.",
+          "grading": {
+            "groups": [
+              [
+                "tripwire",
+                "trigger",
+                "condition",
+                "revisit",
+                "observable",
+                "event",
+                "when a",
+                "if a",
+                "once a",
+                "until"
+              ],
+              [
+                "isolat",
+                "one place",
+                "one method",
+                "one operation",
+                "named",
+                "small change",
+                "cheap",
+                "easy to",
+                "local",
+                "refactor",
+                "extract"
+              ],
+              [
+                "no second",
+                "only one",
+                "one variant",
+                "not yet",
+                "no one has asked",
+                "nobody has asked",
+                "unneeded",
+                "unnecessary",
+                "extra structure",
+                "cost",
+                "over-engineer",
+                "overengineer",
+                "premature",
+                "not needed",
+                "no need",
+                "simpler",
+                "simplest"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "A tripwire is a concrete, observable event, such as a studio manager asking for a second ordering, that tells the team to revisit the decision. Choosing no pattern yet is sound when only one variant exists, because the extra structure costs something now, and keeping the rule isolated in one named place makes adding the pattern later a small, local change.",
+          "explain": "A decision record states the choice, the rejected option, the accepted cost and a tripwire, which keeps the option open without paying for structure early. See Week 10 Lecture B, The workshop method."
+        },
+        {
+          "id": "w10-q10-v2",
+          "prompt": "A Pulse design uses an adapter and a factory only because some studios still keep bookings in the old system during the conversion. In two or three sentences, say what the decision record should name so that this structure is removed at the right time, and why that matters.",
+          "grading": {
+            "groups": [
+              [
+                "tripwire",
+                "trigger",
+                "condition",
+                "when the",
+                "once the",
+                "last studio",
+                "switched off",
+                "retire",
+                "cut over",
+                "cutover",
+                "final studio"
+              ],
+              [
+                "delete",
+                "remove",
+                "retire",
+                "take out",
+                "drop the adapter",
+                "clean up",
+                "strip"
+              ],
+              [
+                "cost",
+                "clutter",
+                "extra",
+                "complex",
+                "unneeded",
+                "unnecessary",
+                "dead",
+                "leftover",
+                "maintain",
+                "no longer needed",
+                "job is finished",
+                "no purpose"
+              ]
+            ],
+            "full": 3,
+            "review_min": 1
+          },
+          "model": "The record should name a tripwire, such as the old system being switched off for the last studio, and say that the adapter and the factory's second branch are then deleted. Without that note the structure stays after its job is done and the team keeps paying to maintain code that no longer has a purpose.",
+          "explain": "The tripwire in a decision record can mark when structure should be removed, not only when it should be added. See Week 10 Lecture B, Workshop 1: one report, two systems, and The workshop method."
+        }
+      ]
+    }
+  ]
+}

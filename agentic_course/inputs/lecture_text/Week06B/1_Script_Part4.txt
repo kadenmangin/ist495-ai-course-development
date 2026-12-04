@@ -1,0 +1,52 @@
+WEEK 6, LECTURE B, PART 4 OF 6
+The Rest of the Checklist, the Class Fixer, and Class Versus Database Diagrams
+
+[ON-SCREEN FIGURES (upload as sources): 2_Wrong_Symbols.png at defects three and four; 3_Hidden_Things.png at defects five and six; 4_Derived_Attribute.png at defect seven; 5_Class_Fixer_Stand_In.png at the class fixer; 6_Class_Versus_Database.png at the two diagrams; 7_Mapping_Rules.png at what carries over.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture B, Part 4 of 6. In Part 3 we learned that generalization needs a genuine is-a relationship, tested in both directions and by substitutability, with the triangle at the superclass. We also began the seven-defect checklist with the first two defects, which are about numbers: read every line aloud from both ends, and never leave a contradictory second line behind. Now the other five.
+
+## Defects Three and Four: The Wrong Symbol
+
+The figure on screen shows the two wrong symbols and their repairs. Defects three and four are about the wrong symbol. Defect three is generalization where the real relationship is has a. The triangle at the MaintenanceRecord end claims Equipment is a kind of MaintenanceRecord, and the reverse is false too. The repair is an association, with one at the Equipment end and zero or more at the MaintenanceRecord end. Composition is a defensible stronger reading, as we saw earlier. Defect four is the mirror problem inside whole-part. Imagine the hollow diamond drawn at the Equipment end of the line to Studio. That says Equipment is the whole and a Studio is one of its parts, which is absurd. A treadmill is not made of studios. A reader who trusts the diamond will build the ownership backwards in code or in the database. The repair is simply to move the diamond to the Studio end, where the whole is. It stays hollow, because a machine can move or be sold.
+
+## Defects Five and Six: Things Hiding
+
+The figure on screen shows two things hiding. Defects five and six are about things hiding. Suppose ClassSession stores instructor as a string. It works, until someone has to correct a spelling in every session that person teaches, or asks which classes this instructor teaches, or wants the instructor's certifications. An instructor has data and behavior of their own, and teaches many sessions, so Instructor is a class, with one at the Instructor end and zero or more at the ClassSession end. The rule of thumb is simple. If a thing has its own attributes or its own relationships, it is a class. If it is a plain fact about one thing, like a start time on a session, it is an attribute. Defect six is subtler. Suppose Member and PersonalTrainer are linked many to many, and the session time is stored on Member as next personal training time. A member with two trainers has nowhere to put the second time. The time belongs to the pair, so the pair needs a home. UML offers a dashed association class hanging on the line. When the link has its own status and relationships, promote it to a full class, as Pulse does with PersonalTrainingSession.
+
+## Defect Seven: The Attribute You Can Compute
+
+The figure on screen shows the stored count and its repair. Defect seven is the attribute you can compute. Suppose ClassSession stores a booked count. Now every cancellation, every promotion from the waitlist, and every no-show has to remember to update that counter. Forget once and the stored number disagrees with the actual bookings, and nobody notices until a class turns people away with seats empty. A value that can be derived from other model data should not be a stored attribute in the analysis model. If it helps readers to see it, mark it as derived with a leading slash, slash booked count, and let the check capacity operation compute it from the session's Confirmed bookings. Later, in database design, you may choose to store a count for speed. That is a deliberate design decision with a cost, made by someone who knows the cost. It does not belong in the analysis model. Seven defects, and each has a question you can ask a diagram to find it.
+
+## The Class Fixer
+
+The lecture page has an interactive class fixer, and the figure on screen is a still picture of it. It shows an excerpt of the Pulse Fitness model with all seven defects planted. Each defect has a numbered marker on the diagram and a matching entry in the list underneath. On the page, you can select a marker to see what is wrong, why it matters and what the fix is. You can apply one fix at a time, or use the Show fixed version button to flip the whole diagram between the flawed and the corrected version, and a counter tracks how many defects you have inspected and how many fixes you have applied. Here, treat the figure as a worksheet. Before you read any explanation, try to find the defects yourself. Read each line aloud from both ends, say the is-a sentence for every triangle, and check where each diamond sits. Aim to spot at least five. When you have all seven, compare your result with the canonical model that appears in the worked example later in this lecture.
+
+## Recap on the Defects
+
+Recap. Seven defects fall into three groups. Numbers, where you read every line aloud from both ends. Symbols, where you test is-a against has-a and keep the diamond at the whole. And hidden or redundant things, which means classes hiding as attributes, links hiding as fields, and stored values that can be computed.
+
+## Class Diagram Versus Database Diagram
+
+Students often ask why the same facts get drawn twice, once as a class diagram during analysis and again as a database diagram during design. The answer is that the two diagrams answer different questions for different readers. A class diagram models the objects of the business domain. What they know, what they can do, and how they relate. It is neutral about technology. It shows operations and visibility, and it supports generalization and composition. An entity-relationship diagram, or ERD, models stored data. Tables, which an ERD calls entities, their columns with data types, primary keys and foreign keys, and the relationships implemented through those keys. It has no operations at all, because a table does not do anything. A table just holds rows. If you keep that division clear, most of the confusion between the two goes away. An analyst needs both, and needs to know which question each one answers.
+
+## The Same Facts, Drawn Both Ways
+
+The figure on screen shows both views side by side. Here are the same Pulse Fitness facts drawn both ways. On the left, the class diagram. ClassSession has a session identifier, a start time and a capacity, with domain types such as String and DateTime, and it has operations, such as check capacity and add booking. Booking has its own attributes and operations such as confirm and cancel. A single line says one ClassSession goes with zero or more Bookings. On the right is the database view of the same facts. Two tables. The CLASS SESSION table has a primary key, the column that identifies each row, and the BOOKING table has its own primary key plus a foreign key column that stores the key of the class session it belongs to. The columns carry database types such as VARCHAR and TIMESTAMP. The relationship ends in a crow's foot at the Booking end, meaning many. There are no operations on the right, and no keys on the left. Each picture is missing exactly what the other one is for.
+
+## What Carries Over
+
+The mapping rules are on screen. Much carries over from one diagram to the other, and it is worth knowing the mapping, because the data layer lectures later in the course will use it. Each class tends to become a table. Each attribute tends to become a column. And each one-to-many association becomes a foreign key column on the many side. Booking gets a column that stores the key of its ClassSession. Notice the direction. The foreign key goes in the table at the zero-or-more end of the line, because many rows can point to one. A many-to-many link needs more. A database cannot store a list in one column, so the link becomes a third table with a foreign key to each side. That is one more reason an association class is worth knowing. It already says the link has its own attributes and needs a place to live. In the Pulse model, PersonalTrainingSession becomes a table with a foreign key to Member and another to PersonalTrainer, plus its own scheduled time and status.
+
+## What Does Not Carry Over
+
+Some things do not carry over directly. Operations disappear, because a table has none. They live in application code. Generalization needs a decision. A hierarchy can be stored as one table for the whole family with a type column, as one table per class, or as one table per concrete class, and each has trade-offs that the data layer lectures cover. So a clean generalization in the class diagram is not the end of the discussion. And here is the mistake to avoid. Foreign keys never appear in the class diagram. Do not put a session identifier inside Booking to show the link to ClassSession. The association line already says it. A stray key attribute duplicates the relationship, and when the two disagree, as duplicates always eventually do, you have created a contradiction without drawing a second line. The reverse mistake is to put behavior into an entity-relationship diagram. Keep each model to its own job, and the mapping between them stays simple.
+
+## Recap
+
+Recap. A class diagram carries behavior and domain structure, and has no keys. An entity-relationship diagram carries tables, keys and types, and has no behavior. Classes map to tables, attributes to columns, and one-to-many associations to a foreign key on the many side. Many-to-many links become a third table.
+
+## Bridge to Part 5
+
+That is Part 4. You now have the full checklist, and a clear line between the class diagram and the database diagram. In Part 5, we start with a short exercise that tests exactly that line. Then we step back, because a diagram can pass every check in the checklist and still be wrong for the project. We will check the diagram against the use cases, forward and backward.

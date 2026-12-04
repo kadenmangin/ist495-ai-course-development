@@ -1,0 +1,60 @@
+WEEK 13, LECTURE A, PART 3 OF 6
+Comparing Architectures, a Pause Exercise, Cloud Computing and the Start of the Internet of Things
+
+[ON-SCREEN FIGURES (upload as sources): 2_Comparison_Table.png at the comparison; 3_Tier_Explorer_Widget.png at the widget; 4_Pause_Three_Tier_Question.png at the pause exercise; 5_Pause_Three_Tier_Answer.png at the answer; 6_Cloud_Characteristics_and_Service_Models.png at cloud; 7_Cloud_Options_and_Deployment_Models.png at cloud for Pulse; 8_Internet_of_Things.png at the Internet of Things.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture A, Part 3 of 6. In Part 2 we covered client-based and client-server. Client-based puts three functions on the client and uses a file server only to store files, so whole files travel and concurrent changes collide. In client-server, the server understands the data. Two-tier has a thick client and a database server. Three-tier has a thin client, an application server and a database server, and a rule change happens in one place. N-tier splits the application logic further, and middleware translates between the pieces.
+
+## Comparing the Families
+
+The figure on screen shows the comparison of the three families. Textbooks compare the three families on six characteristics. Scalability, hardware and network spend, development cost, how easy the build is, richness of the screens, and central control and security. Read the table as trade-offs. Client-server wins on spend and scalability, because ordinary servers can be added as demand grows, but it costs the most to develop because several pieces must be built and joined. Client-based is cheapest and easiest to build and weak on control and growth. Server-based gives the most control and the least interface richness. These are typical tendencies, not laws. A clever team can build a bad client-server system and a good client-based one. The useful step is to say which row your requirements care about most, and then see which column wins. The next scene lets you do exactly that.
+
+## The Tier Explorer
+
+The figure on screen shows the three tabs of the tier explorer. Here is the tier explorer widget on the site. The figure on screen is a still picture of it. It has three tabs. On the first, Layers and one request, you pick an architecture and press Start a booking request. Each step lights the machines involved and tells you what travels. Try it on client-based and watch the whole file move. Try it on three-tier and watch a short request go in and a short reply come out. You can also click a function inside a machine to read what it does for Pulse. On the second tab, Compare architectures, you set how much each characteristic matters from zero to five and the widget ranks the families. Load the equipment list preset and client-based wins, which is exactly right for one coordinator. Load the PBMS preset and client-server wins. Change the sliders until you can predict the winner before it moves.
+
+## Recap
+
+Recap. Client-server means the server understands the data. Two-tier has a thick client and a database server. Three-tier has a thin client, an application server and a database server, and a rule change happens in one place. N-tier splits the application logic further. Middleware translates between them. Each extra tier needs a named reason.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Pulse is using a three-tier design. Four jobs need a home. One, drawing the class list on the phone. Two, deciding that an Elite member gets priority on the waitlist. Three, counting the confirmed bookings for a session. Four, keeping a booking safe through a power cut. For each, say which function it is and which machine runs it. Then say what would change if the design were two-tier. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer to the pause. Drawing the class list is presentation logic, and it runs on the phone. Deciding that an Elite member has waitlist priority is application logic, and it runs on the application server. Counting confirmed bookings is data access logic, and storing the booking safely through a power cut is data storage. Both run on the database server, the first through a query and the second with a transaction and a backup. Now the twist. In a two-tier design, the second job moves to the client, so the Elite rule would be copied to every device. If you put the Elite rule on the phone, you hit the same problem you saw with client-based, a rule that changes on some devices and not others. The habit to build is simple. Name the function first, then name the machine.
+
+## Cloud Computing
+
+The figure on screen shows the five characteristics of cloud computing, and the three service models. Now the biggest change in physical architecture in twenty years. Cloud computing treats computing as a utility, like electricity. You do not build a power station, you plug in and pay for what you use. In architecture terms, it is the latest form of client-server in which the servers live in a provider's data centers and the clients are anywhere. It rests on virtualization, which lets one physical machine behave as many. The National Institute of Standards and Technology, NIST, describes five essential characteristics. On-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Elasticity is the one an analyst feels. Capacity can grow for a busy Sunday evening, when bookings open, and shrink on Tuesday afternoon, and you pay for the difference rather than owning the peak all year.
+
+## Three Service Models
+
+Cloud comes in three service models, and the difference is how much of the stack the provider runs. On premises, you run everything yourself, from the building's power to the application. Infrastructure as a service, or IaaS, rents you virtual machines, storage and networks. You install and manage the operating system, the runtime and the application. Platform as a service, PaaS, adds the operating system and runtime, so you deploy your application and your data. Software as a service, SaaS, hands you a complete application, and you configure it and manage your own content and users. One correction, since a slide you may have seen describes IaaS as the provider supplying all IT services. It does not. It supplies the hardware layer as a service. Running the rest is still your job. Moving right, you do less work and have less control.
+
+## Cloud for Pulse
+
+The figure on screen shows three options for hosting PBMS, and the deployment models with their challenges. Apply it to Pulse. Option one, put a server in each studio's back room. That is four purchases, four rooms with power and cooling, four backup routines, and, per the case packet, nobody on staff whose job is to run any of it. Option two, rent virtual machines in a data center, IaaS. Pulse installs and patches the operating system and the booking software, which suits a vendor or a developer who wants control. Option three, a platform service, where the provider also runs the operating system and the database engine, and Pulse deploys its application. Hosting then appears as an operating cost, which the case packet keeps separate from the one-time ceiling. A new studio is a configuration change, not a construction project. For a short deadline and a small team, the platform end looks strongest.
+
+## Deployment Models and Challenges
+
+Cloud also comes in deployment models. A public cloud is run by a provider for many customers. A private cloud is dedicated to one organization, on its own premises or hosted. A hybrid cloud combines the two, for example keeping sensitive records private and renting public capacity for peaks. Now the honest list of challenges. Performance depends on the provider and on the studio's internet link, and the link is the thing we said was weak. Lock-in is real. If your design uses a provider's special database service, leaving later means rebuilding. And security becomes a shared responsibility. The provider secures its buildings and platform. You are still responsible for your accounts, your settings, your data and who may see it. Members' personal and payment data do not become someone else's problem because they sit in someone else's building.
+
+## Recap
+
+Recap. Cloud computing rents shared, elastic computing as a utility. Infrastructure, platform and software as a service differ in how much the provider runs. Public, private and hybrid describe who shares the cloud. The risks are the network link, vendor lock-in, and security that is shared, not handed over.
+
+## The Internet of Things
+
+The figure on screen shows the Internet of Things, and the three questions every device raises. Next, small computers everywhere. The Internet of Things, IoT, means objects that have computing and network capability built in. There are two broad kinds. General-purpose devices, like phones and tablets, run many applications and you already design for them. Specialized devices are built to do one job in the background. Wearables, smart locks, sensors on machines. For architecture, IoT adds a new class of client. It is small, numerous, often battery powered and sometimes hard to update. A deployment diagram has to show it, and the design has to say where its data goes. Does the device filter data itself, does a nearby gateway do it, or does everything go to the cloud? That echoes the fog computing idea from the data lecture.
+
+## Testing the Idea on Pulse
+
+None of this is in the PBMS scope today, but let's test the idea on Pulse. A heart-rate strap in a cycling class could show effort on a screen. The privacy question comes first. A member's heart rate is personal data. Who may see it, how long is it kept, and does the member agree? A door reader could record check-in without the front desk touching anything. The benefit is speed. The question is the member who forgot the card, or a reader failing during a Saturday rush. A sensor on a treadmill could report running hours straight into the equipment record, which could replace the paper binder. The question is how it reaches a weak Wi-Fi. Each device brings the same three questions. How does it connect? Where is its data filtered? Who may see it? Ask them before the technology, not after.
+
+## Bridge to Part 4
+
+That is Part 3. In Part 4, we look at affordances and constraints, green IT, how to write a specification and select among options, and the four groups of nonfunctional requirements.

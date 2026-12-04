@@ -1,0 +1,56 @@
+WEEK 5, LECTURE A, PART 5 OF 6
+From Assignment 2 to Assignment 3, and the First Review Steps
+
+[ON-SCREEN FIGURES (upload as sources): 2_Choose_for_Pulse.png at the choice for Pulse Fitness; 3_Exercise_Two_Year_Deadline.png at the exercise; 4_Assignment_Workflow.png at the workflow; 5_Credible_vs_Weak_Trace.png at the trace sentence and the scoping reflection; 6_Review_Gaps_and_Orphans.png at the first two review steps.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 5, Lecture A, Part 5 of 6. In Part 4 we compared the as-is and to-be systems through a gap analysis, and we met three strategies: automation, improvement and reengineering, each with its own techniques. Now we decide which strategy fits Pulse Fitness, test that reasoning with an exercise, and then connect all of this to your assignments.
+
+## Choosing for Pulse Fitness
+
+The figure on screen shows the constraints, and the strategy that fits them. Now choose for Pulse Fitness, and say why. Choose from the context, not from taste. PBMS has a hard deadline eight months out, a one-time budget ceiling of three hundred ten thousand dollars, and a rule that active bookings must not be disrupted at go-live. Those constraints argue against bold reengineering, because a clean-sheet redesign multiplies risk when the date does not move. They also argue against pure automation, because copying ClassSpot's weaknesses into a new tool would waste the forced replacement. The best fit is improvement, with a deliberate boundary. Change how waitlists, member records and equipment status work, and leave class programming alone. Two traps await any strategy. One is spending months documenting the as-is system in detail that the to-be will throw away. The other is the reverse, paving the cow path, where you faithfully reproduce today's workarounds as requirements. Study what you need, challenge what you find, and write down which of the two you are doing.
+
+## Recap
+
+Recap. Automation computerizes the current process, improvement fixes its waste while keeping its purpose, and reengineering redesigns it from scratch. Risk rises along that line. Each has its own techniques. Pulse Fitness has a fixed date, a fixed budget and a no-disruption rule, so improvement is the best fit.
+
+## Exercise: What If the Deadline Were Two Years Away?
+
+Here is a second exercise. Take a moment, and pause here if you like. Suppose the ClassSpot deadline were two years away, and Renee wanted to rethink how members get into classes at all. The question is on screen. Name the strategy, the technique you would start with, and one thing you would still keep from an as-is study. Give yourself about ninety seconds.
+
+## Checking Your Answer
+
+Here is the reasoning. The thing that made reengineering a poor fit last time was the date. Take the date away, and add a sponsor who wants a bigger idea, and the balance tips. Time to absorb risk is exactly what reengineering needs. So you start where the technique starts, with outcome analysis. A member wants a seat with certainty, so what would give them that? Technology analysis then asks what is newly possible, and activity elimination asks which booking steps could vanish. But notice what a careful analyst still keeps. Even with a clean sheet, you need a light as-is study. The baseline of volumes, such as the check-ins per studio per day in the case packet, lets you prove the new design did better. The data from today's tools still has to migrate. And the workarounds tell you what real people do when the system lets them down. Finally, the rule about not disrupting active bookings still holds, so any bold new model should be piloted at one studio first.
+
+## Assignment 2 Is the Key for Assignment 3
+
+The figure on screen shows the workflow in five steps. Let's connect all of this to the two assignments. Assignment 2, Part C, asked for a requirements table with an identifier, a statement and a traces to column. That table is already the first working version of a requirements definition, and the traces to column is backward traceability. It points from each requirement back to a quote or to the case packet. What you do not have yet is the forward link. Assignment three asks you to model the use cases, and then, in Part C, to name which of your requirement identifiers three of those use cases satisfy. That means your Assignment 2 table is not a finished piece of work you can file away. It is the key you will look up every time you write a description. If your identifiers change between the two assignments, every link breaks. So the first rule of this bridge is a boring one. Keep your Assignment 2 identifiers exactly as you submitted them.
+
+## A Sensible Workflow
+
+Here is a sensible workflow. After keeping your identifiers, read your functional requirements and group them by the goal of an actor. A member books a class. A front-desk associate checks in a member. A coordinator reports a fault. Each goal is a candidate use case, and the grouping gives you names to start with. The vocabulary of actors and the diagram notation come in Lecture 5B, so for now think of a use case as one complete goal that an actor can recognize as finished. Then draw a matrix of your requirements against your candidate use cases. Do this before you write a single description, and do it on paper if you like. The matrix costs minutes, and the descriptions cost hours, so you want the matrix to find the problems first. When a requirement has no use case, you have learned something about your model, and when a use case has no requirement, you have learned something about your table.
+
+## Fix Gaps, Orphans and Compounds, Then Write Three Traces
+
+The figure on screen compares a credible trace with a weak one. Next, fix gaps, orphans and compound rows before you write descriptions. If a requirement has no use case, a use case is missing. If a use case has no requirement, a use case is invented, or your table is missing a row. If one row maps to four use cases, it bundles four behaviors, and splitting it now saves rework. Then use the matrix to fill in Part C. You only need three traces, but if your whole matrix is clean, three credible ones are easy. Make each trace specific. For example, the use case Check In at Front Desk satisfies the requirement for a real-time, authoritative booking list at the front desk, because the associate selects the member from that list. Notice that the justification is a sentence about how the use case realizes the requirement, which is the same test we applied to marks in the matrix. A trace like this use case is related to bookings earns partial credit at best, because it is a mention and not a realization.
+
+## The Scoping Reflection, and Identifiers That May Differ
+
+One more connection. Part C also asks for a short reflection on one use case you first scoped wrong, too big or too small, and how you fixed it. The matrix is where you will notice. A crowded column or a crowded row is the visible symptom of a scoping problem. Suppose you start with a single use case called manage memberships. It will attract the signup, tier change, freeze and cancellation requirements. But a freeze does not end a membership the way a cancellation does, so each has its own preconditions and flow, and the right answer is four use cases. A caution about identifiers. The numbers I used today, such as UC-01 for booking a class and UC-06 for check-in, are illustrative. Your numbering may differ, so long as it is consistent. And when Lecture 5B introduces include and extend, a use case like joining a waitlist may become an extension of booking. The trace to the waitlist requirement still holds. The relationship changes the diagram, not the reason the use case exists.
+
+## Recap
+
+Recap. Keep your Assignment 2 identifiers unchanged. Group requirements by actor goals to find candidate use cases, then build the matrix before the descriptions. Fix gaps, orphans and bundled rows first. Write three traces that say how the use case realizes the requirement.
+
+## One Full Pass, Step One: Read for Gaps
+
+The figure on screen lists the three gaps and the four orphans in the draft. Let's run one full pass, the way a reviewer would. You are the Pulse analyst. You have your Assignment 2 table, a first set of fourteen candidate use cases, and a draft matrix, the same one in the widget. You will read it in order, and every step uses something from today. Step one, read for gaps. Three requirements have no marks. FR-05 says an instructor sees a live class roster at least twenty-four hours before class. FR-10 is the cross-studio utilization report. FR-11 says a member can book a personal training session without clashing with the trainer's schedule. Nothing in the draft delivers any of them. If the model went forward like this, the sponsor would approve a design with no roster for instructors, no report for corporate, and no way to book a personal trainer, and nobody would notice until the build was nearly finished. That is why you read for gaps before anything else.
+
+## Step Two: Read for Orphans
+
+The lower part of that figure shows the repairs. Step two, read for orphans. Four use cases have no requirement behind them. View Class Roster, Generate Utilization Report, Schedule a Personal Training Session, and Redeem Loyalty Points. Now read the names beside the gaps, and the pattern jumps out. View Class Roster is obviously what FR-05 was waiting for. Generate Utilization Report is exactly FR-10. And Schedule a Personal Training Session is what FR-11 describes. Three of the four orphans were simply missing links. Nobody invented new scope. The marks were never drawn. So the repair is three links, UC-13 to FR-05, UC-08 to FR-10, and UC-05 to FR-11. This is the shape you should expect. Gaps and orphans tend to appear in pairs, because a requirement and its use case were written by different people, on different days, with different words. One orphan is left, and that one needs a different kind of thinking.
+
+## Bridge to Part 6
+
+That is Part 5. In the draft matrix we found three gaps and four orphans, and three of the orphans turned out to be missing links. In Part 6, our final part, we judge the last orphan, look for compound and cross-cutting rows, make the chain explicit, and use it on the Harbor request. Then we review the five mistakes that cost the most marks, and close the lecture.

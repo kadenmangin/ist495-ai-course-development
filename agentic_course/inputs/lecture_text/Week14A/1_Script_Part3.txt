@@ -1,0 +1,48 @@
+WEEK 14, LECTURE A, PART 3 OF 6
+User Documentation, Why We Test and the Four Stages of Testing
+
+[ON-SCREEN FIGURES (upload as sources): 2_Three_Types_of_User_Documentation.png at the three types; 3_Topics_and_Navigation_Controls.png at topics and navigation; 4_Pause_Documentation_Question.png at the pause exercise; 5_Pause_Documentation_Answer.png at the answer; 6_What_Testing_Is_For.png at what testing is for; 7_Why_OO_Is_Harder_to_Test.png at object-oriented testing; 8_Four_Stages_and_the_Pyramid.png at the pyramid.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are continuing Week 14, Lecture A, Part 3 of 6. In Part 2 we chose a programming language by eight criteria and wrote the decision down. We used Hofstede's six dimensions as questions to ask, not predictions, and learned that when a distributed team goes quiet, you ask for something written. We also saw that documentation is built throughout the project, and that system documentation must be kept current.
+
+## User Documentation: Reference and Procedure
+
+The figure on screen shows the three types of user documentation. User documentation helps people operate the system. Most projects also provide training, but written or recorded material is still needed, because people forget, new staff arrive, and nobody wants to phone for help at six a.m. The trend is toward online help and video, and in that setting two properties matter more than the format. The material must be searchable, and it must be easy to skim. User documentation comes in three types, and each serves a different moment. A reference document is for looking up one function. The reader usually opens it after she has tried and failed. At Pulse that is the help entry for change a member's tier. A procedure document describes how to complete a business task that spans several functions. Close out the day at the front desk is a procedure. It is ordered by task, in numbered steps, and it matches the way work is described in a use case.
+
+## The Tutorial
+
+The third type is the tutorial. A tutorial teaches a person how to use a major component of the system, and it is the longest of the three, because it is meant to be read in order, with practice. At Pulse, your first shift on the check-in console is a tutorial. These three are not interchangeable. A long tutorial makes a poor reference, because the associate with thirty seconds between check-ins cannot dig through it. A bare reference entry makes a poor first-day introduction, because it assumes she already knows what she is looking for. The front-desk team, with its high turnover, needs all three. And often the most valuable single item is a one-page procedure card at the desk, which costs little and is read many times. Notice what the three types have in common. Each is organized around the reader's question, not around the structure of the software. A help page that mirrors the class diagram is easy to write and hard to use.
+
+## Topics and Navigation Controls
+
+The figure on screen shows topics and navigation controls. Now, how do you structure a documentation set? It has two parts. The topics are the material the reader wants. The navigation controls are the ways the reader finds and reaches a topic: a contents page, an index, a search box, links between related topics, and a help button on the screen itself. Excellent content with poor navigation is useless. Build the structure from the same models as the system. Start with a realistic scenario for each reader, such as a new associate, a manager reviewing the week, or a coordinator with a broken treadmill. Then gather three kinds of topic material. The commands and menus of the interface, from the interface design. How to perform each set of tasks, from the use cases. And definitions of important terms, from the glossary. Use the same words as the interface. If the screen says Waitlisted, the help must not say on hold. Finally, test it. Documentation testing means someone follows every procedure exactly as written. A step that names a button renamed during construction is a defect.
+
+## Recap
+
+To recap: documentation is built throughout the project. System documentation serves programmers and analysts and must be kept current. User documentation comes as reference, procedure and tutorial, chosen by the reader's question. A documentation set needs topics and navigation controls, and it is tested like any other deliverable.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. Three Pulse Fitness readers need help. One is a part-time associate who tried twice to change a member's tier and failed. One is a new hire on her first shift. One is a manager who must close out the day and wants every step in order. Name the type of user documentation for each, and one navigation control that would help her find it. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer. The associate who tried and failed needs a reference document, a short entry on changing a tier. A search box is the best control for her, because she arrives with words in her head, change tier, and wants the entry at once. The new hire needs a tutorial, your first shift on the console, read in order and practiced on test data. Her best control is a contents page that shows the order and lets her see how far she has come. The manager closing out the day needs a procedure, numbered and ordered by task. The best control is a help button on the end-of-day screen that opens the procedure directly. If you matched them differently, check the reader's question again. Is she looking something up, learning, or finishing a task? That one question picks the type nearly every time. We will use the same style of reasoning on tests, where the question you ask picks the type of test.
+
+## What Testing Is For
+
+The figure on screen shows what testing is for, and what a test case is. Now we come to testing, and we start with what testing is for. Testing does not demonstrate that a system is free of errors. A finite number of tests cannot prove that a system with a nearly infinite range of inputs is flawless. A team that says, all tests passed, so there are no bugs, is claiming more than its evidence supports. Testing exists to expose gaps between how the system behaves and how it should behave. A good tester hunts for the case that breaks the system, not the case that flatters it. And where does should do come from? From specific places: the functional requirements and use cases, the nonfunctional requirements, the models and the contracts. A test case compares an expected result, written down before the test runs, with the observed result. A test with no predetermined expected result is not a test. It is an observation. Keep that in mind, because it comes back when we write the test plan.
+
+## Why Object-Oriented Systems Are Harder
+
+The figure on screen shows four reasons object-oriented systems are harder to test. Testing is harder in object-oriented development than in older styles, because the features that make a design flexible also hide defects. Take four. Inheritance first. Instructor and PersonalTrainer inherit from StaffMember. A method that works for StaffMember may misbehave once a subclass overrides something nearby or adds a field, so inherited behavior must be retested in each subclass. Second, encapsulation. An object keeps its data private, so a tester cannot just look at an attribute to check a result. She must ask through the object's public operations, and a defect can hide in the private part. Third, polymorphism. The same message can run different code depending on the receiving object's actual class, chosen at run time, so one test per message name is not enough. Fourth, state. The same message to the same object gives different results in different states. Cancel on a Booking works when it is Confirmed before class start and must be rejected when it is Completed. So a test has to set up the state first.
+
+## Four Stages and the Pyramid
+
+The figure on screen shows the four stages and the test pyramid. Testing runs in four stages, each with a different scope and a different source of expected results. Unit testing checks one class or method alone. Integration testing checks that the pieces work together. System testing checks the whole assembled system against the original requirements. Acceptance testing lets the users decide whether they accept the system. A common way to picture a healthy test suite is the test pyramid. The wide base is many unit tests, which are fast, cheap and precise about where a failure lives. Above them sit fewer integration tests, then fewer system tests, and at the top a small number of acceptance tests, which are slow, expensive and broad. Two cautions. The pyramid is a heuristic from practice, not a rule from the textbook. And it describes how many tests, not how important they are. The pyramid warns against one failure: a project that tests everything at the top, by clicking through the whole system, gets slow tests that say something is wrong and almost never say where.
+
+## Bridge to Part 4
+
+That is Part 3. User documentation comes as reference, procedure and tutorial, chosen by the reader's question. Testing exposes gaps between what the system does and what it should do, and it runs in four stages shaped like a pyramid. In Part 4, we go through each stage in detail.

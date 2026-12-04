@@ -1,0 +1,56 @@
+WEEK 7, LECTURE B, PART 4 OF 6
+Internal Transitions, Deferred Events, and Two Worked Patterns
+
+[ON-SCREEN FIGURES (upload as sources): 2_Internal_vs_Self_Transition.png at loop or internal; 3_Deferred_Event_Pool.png at the pool; 4_Three_Fates_of_an_Event.png at three fates; 5_Login_with_Lockout.png at the login; 6_Exclusive_and_Complete_Guards.png at the three guards; 7_Online_Order_Machine.png at the order; 8_Three_Options_for_Mid_Packing.png at the three options.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture B, Part 4 of 6. In Part 3 we studied the guard. Guards leaving one state on one event must be exclusive, or the machine is ambiguous, and if no guard is true the event is discarded. Effects can send messages to other objects, each with its own machine. Then we met the activities inside a state: entry runs on arrival, do runs while there, exit runs on leaving, and for an arrow the order is exit, effect, entry. We continue with two last pieces of the notation, and then put everything to work.
+
+## Internal Transitions and Self-Transitions
+
+The figure on screen shows a loop arrow beside an internal transition. A related distinction trips people up. Suppose Active receives renewalCharged, the monthly charge went through, and the effect is to extend the end date. You could draw a loop arrow from Active back to Active. A loop is a self transition, and it leaves the state and re-enters it. That means exit runs, disabling booking and check in, and then entry runs, enabling them again. For a split second a member with a seat in the next class could be locked out. That is almost never what you mean. The alternative is an internal transition. You write it inside the state box, event, optional guard, slash, effect. The effect runs, the object stays put, and no exit or entry action fires. In Active, renewalCharged, changeTier with a guard, and the refusal to freeze with bookings ahead are all internal. Use a loop only when you really want the object to start over.
+
+## Deferred Events
+
+The figure on screen shows a deferred event waiting in the pool. Now the fourth line of the compartment, defer. A member asks to change tier while the membership is Frozen. Frozen cannot sensibly re-price a plan that is paused, but throwing the request away loses a real intention. So the state lists defer changeTier. Here is the precise meaning, and it is the point most often misunderstood. A deferred event does not trigger a transition. It does nothing at all. It is held in the event pool, which is the place where events wait to be processed. It stays there until the object reaches a state that does not defer it and can handle it. Then the event is handled as if it had just arrived, including a check of its guard. The state that defers an event is like a receptionist who says, I have written that down, and I will pass it on when your case reaches the right desk. Nothing is lost, and nothing happens yet.
+
+## Three Fates of an Event
+
+The figure on screen shows the three fates of an event. So an event that arrives in a state has exactly three possible fates. If an arrow for it is enabled, that arrow fires. If there is no arrow for it, or every guard is false, and the state does not defer it, the event is discarded. That is the refusal. And if the state defers it, it waits in the pool. When the object later enters a new state, the pool is scanned. Events the new state also defers stay. The others are dispatched in order, as though they had just arrived. One more rule. If the object reaches a final state first, nothing will ever handle the waiting events, so they are discarded with the pool. A note on spelling. The standard writes a deferral as the event name, a slash, and the word defer. Some tools and textbooks write defer, a slash, and the event name. This course uses the second form in its diagrams. They mean the same thing, so read whichever your tool uses.
+
+## Recap
+
+Recap. Entry runs on arrival, do runs while the object is there, exit runs on leaving. The order for an arrow is exit, effect, entry. An internal transition runs its effect without leaving. A deferred event is held in the pool until a state that can handle it is reached, and is discarded if the object ends first.
+
+## Pattern One: A Login with Lockout
+
+The figure on screen shows the login machine. Let's apply everything to two small machines before we return to Pulse Fitness. First a login with lockout, because every system has one. The user starts LoggedOut. When the user submits credentials, the machine moves to Authenticating. Authenticating is a real state, with a do activity, verify the credentials, because verification takes time and can fail in different ways. Why is that a state and not just an arrow? Because something has to hold the object while the work happens, and because that is where the branching lives. When the do activity ends, the machine has to decide what the result means, and it does that with completion arrows, the ones with a guard and no event. The structure is the same one you saw for Requested. A state, some work, and a fan of exclusive guards that decide where the object goes next.
+
+## Checking the Guards
+
+The figure on screen shows the three completion guards checked for exclusivity and completeness, and the counter kept as an attribute. Three arrows leave Authenticating. The first has guard valid and goes to LoggedIn, with the effect, reset the failure count. The second has guard invalid, and fewer than two earlier failures. It returns to LoggedOut, adds one to the failure count and shows an error. The third has guard invalid, and at least two earlier failures. That is the third bad attempt in a row, and it moves to Locked. Check the guards the way you would in a review. Valid and invalid cannot both be true. Within invalid, fewer than two and at least two cannot both be true. So the three are exclusive. Do they cover every outcome? Every attempt is either valid or invalid, and every invalid one has some failure count, so yes. When a machine's guards are both exclusive and complete, the object can never be stranded after its work ends. That is the ideal to aim for on any completion fan.
+
+## Attribute or State?
+
+Notice a design choice. Locked is a state, but how many failures so far is just a number. You could draw a state for every count, Failed once, Failed twice, and so on, but that repeats the tier mistake from earlier. Those states would have identical arrows and identical rules. Only the number would differ. Keep it as an attribute, and let the guard read it. Reserve states for the things that change what is legal. Locked is a true state, because while locked, a correct password is refused. It leaves on a time event, after fifteen minutes, or when an administrator unlocks it, and both reset the count. LoggedIn leaves on logout, or on an idle timeout, after thirty minutes. Those two numbers are illustrative, a real system would take them from its security policy. The point of the example is the shape. Do, completion arrows, exclusive guards, a counter, and time events.
+
+## Pattern Two: An Online Order
+
+The figure on screen shows the generic order machine. The second pattern is an online order. This one is not part of the Pulse Fitness case. I chose it because everyone has placed an order, and because it shows deferral doing real work. The order starts Placed. When payment is authorized, it becomes Paid. When the warehouse accepts it, it becomes Packing. If the customer cancels while it is only Placed or Paid, life is simple, the order goes to Cancelled, and a refund runs if money was taken. Now the interesting state. Packing has a do activity, pick and pack the items. While staff are walking the shelves and filling the box, the order cannot sensibly be cancelled. The items are half packed, a label may be printed, and the warehouse system is partway through a sequence. What should the model do with a cancel request that arrives right then?
+
+## Three Options
+
+The figure on screen shows the three options for a cancel request in the middle of packing. The model has three options. It could reject the cancel outright, which is simple but cruel to a customer who changed their mind a minute after the warehouse started. It could interrupt the packing, which is complex and risky. Or it can defer. Packing lists defer customerCancels, so the request waits in the pool. When packing finishes, a completion arrow moves the order to Shipped. Shipped handles customerCancels with a guard, parcel not yet scanned. If the carrier has not scanned the parcel, the effect is recall it and refund, and the order goes to Cancelled. If the parcel was already scanned, the guard is false, and the request is discarded. Notice that the guard is not exhaustive on purpose. A scanned parcel simply cannot be cancelled. Deferral plus a guard is how this machine says, yes, later, if it is still possible.
+
+## Which Option Is Right?
+
+Which of the three options is right? That is not a modeling question. It is a business question that the diagram forces you to ask. Rejecting is cheapest to build and worst for the customer. Interrupting gives the best customer answer and costs the most, and it adds risk. Deferring costs a pool and one guard, and the customer gets a delayed but safe answer. The value of the state machine is that you cannot leave the question unanswered. A team with only a list of use cases can write cancel an order and never discover that nobody decided what happens mid packing. A team with a state machine has a cell on its grid for Packing and customerCancels, and an empty cell is conspicuous. When you find such a cell, take it to the stakeholder who owns the rule, and write down the decision in the diagram.
+
+## Recap
+
+Recap. The login uses a do activity and three exclusive completion guards, and keeps the failure count as an attribute. The order uses deferral plus a guard to say, handle this later, if it is still possible. In both, an empty cell on the grid is a question for a stakeholder.
+
+## Bridge to Part 5
+
+That is Part 4. We have the full notation, and two patterns that use it. In Part 5, we return to Pulse Fitness. We draw the canonical Booking machine, the one in Lab 3, and then decide which use-case flows become transitions and which never do.

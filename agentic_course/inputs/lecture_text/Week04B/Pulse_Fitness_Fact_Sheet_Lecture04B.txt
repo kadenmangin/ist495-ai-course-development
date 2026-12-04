@@ -1,0 +1,63 @@
+Pulse Fitness fact sheet, Lecture 04B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Fact Sheet for Lecture 4B (Requirements
+Determination)
+Week 4, Lecture B (all six parts). Use these names, numbers and terms exactly. Facts come from the lecture transcript and overview; check against the
+Pulse case packet. Same case as Lectures 3A, 3B and 4A. All numeric targets are illustrative.
+The case
+Company and scale Pulse Fitness: four studios (Uptown and Eastgate are named in this lecture), a fifth, Northside, planned. About 20 front-desk associates and about
+9,000 members. Roles: front-desk associates, instructors, personal trainers, equipment coordinators, studio managers, the corporate operations
+lead, the sponsor.
+Systems and project ClassSpot (booking), FitBill (billing), paper equipment binder and spreadsheet, complaint log. PBMS = Pulse Booking and Membership System.
+Existing payment gateway stays (constraint).
+Out of scope (charter) Rebuilding payment processing; a public marketing website; a loyalty or rewards program; support for multiple owners; nutrition tracking.
+Requirements: kinds, levels, quality
+Requirement A statement of what the system must do or what quality it must have, written so it can be checked. Answers WHAT, not HOW. Example need: the
+front desk can see who is on the waitlist for a class. Design (not a requirement): a dropdown lists the waitlisted members.
+Functional What the system does or holds (action, calculation, rule, output, information). Test: could you demonstrate it? Example: when a Confirmed
+booking is cancelled, the system promotes the first Waitlisted member and notifies them.
+Non-functional families Performance: check-in 5 seconds or less for 95 percent of members at peak. Usability: a new associate checks in unaided after 30 minutes of
+training. Accessibility: WCAG 2.1 level AA. Reliability: 99.9 percent availability of booking in studio opening hours. Security: card numbers
+encrypted in storage and in transit. Scalability: Northside added without redesigning the data model. Constraint: existing payment gateway.
+Three levels Business (why) BR-1; functional (what) FR-1; non-functional (how well) NFR-1, all from quote Q1 (“On a Saturday rush I call names across the
+lobby because the tablet is slow to find anyone.”). Mixed statements (function plus a number in one sentence) get split.
+Seven qualities Necessary, unambiguous, singular, verifiable (does the most work), feasible, free of design, traceable (ISO/IEC/IEEE 29148, course version).
+Habits NFRs get a number and a condition. Every statement gets an ID, priority (High, Moderate, Low) and source. Use “shall”. Collect now, classify later
+(two passes; the sorter is for the analyst). Out-of-scope but valid ideas go on the future enhancements list.
+The five techniques
+Interviews Five steps: select people (cover the hierarchy), design, prepare, conduct, follow up (summary back, same day). Questions: closed, open, probing;
+avoid leading ones. Top-down vs bottom-up. Bias: loudest voice or hierarchy.
+JAD One facilitated meeting; trained neutral facilitator, 10 to 20 users, 1 or 2 scribes, ground rules, careful planning. Best at integration. Bias: facilitator
+dependence and dominance.
+Questionnaires Mostly closed questions, short, piloted, sampling and follow-up plan. Reach and low cost per respondent; works for outside users (members).
+Bias: self-selection.
+Document analysis Describes the as-is system: fields people added, unused fields, rules in writing, data to migrate. Cheap, good first step. Bias: designed vs actual
+behavior.
+Observation Watch or shadow; catches say/do gap; validation step. Bias: Hawthorne effect (explain purpose, stay in background, observe long enough) and
+periodic activity (month-end billing, January surge, quarterly inspection); also limited breadth.
+Ratings (Depth, Breadth,
+Integration, User
+involvement, Cost)
+Interviews: High, Low, Low, Medium, Medium. JAD: High, Medium, High, High, Medium. Questionnaires: Low, High, Low, Low, Low. Document
+analysis: Low, High, Low, Low, Low. Observation: Medium, Low, Low, Low, Medium. Derive each from how the technique works.
+Suggested plan order 1 Document analysis, 2 Interviews, 3 JAD, 4 Questionnaire, 5 Observation; each step feeds the next. Other orders are fine if reasoned. Document
+analysis and observation describe as-is; interviews, JAD, questionnaires can ask about problems and improvements; interviews and JAD can
+explore to-be.
+Storyboard, prototype Storyboard: four to five frames of a member joining a waitlist; “I would want to see my place in line.” Prototype: paper, wireframe, clickable; a
+requirements tool here (Lecture 4A treated it as a methodology). Lowest fidelity that answers the question; log every request.
+AI cautions Helps: summarize, extract, organize tables, traceability, drafts. Cautions: verify (invented “wallet-pass check-in”), flattening of minority views,
+privacy, hallucinated numbers, disclose (AI-use note required).
+Worked example (one pass)
+Raw material Uptown, Saturday: associate calls names across the lobby (Q1, observation plus interview); ClassSpot export notes field holds phone numbers
+(document analysis).
+Derived rows BR-1 (business, High, Q1): members start classes on time. FR-12 (functional, High, Q1): find a booking by first letters of the name and check in.
+NFR-04 (non-functional, High, Q1 plus case packet volumes): 5 seconds or less for 95 percent at peak, provisional until confirmed with studio
+managers. FR-13 (functional, Moderate, ClassSpot notes field): phone number as its own field. FE-01 (future enhancement, Low): points for
+attending classes. Table example IDs FR-03 and NFR-01. Lecture mentions weekday check-ins about 180 and weekends about 250 per studio
+per day (check the case packet).
+Next technique Questionnaire to all front-desk staff (breadth); JAD with associates and instructors (integration).
+Assignment 2 and links
+Assignment 2 Requirements Determination Plan and Findings, due at the start of Week 5. A1: one bias risk per technique. A2: reasoned technique order. B: five
+original quotes with requirements at three levels. C: table of at least 10 functional and 3 testable non-functional requirements with IDs and
+sources. AI-use note required. In-class activity: 30 minutes, 4 students, 16 rows; rubric Accuracy 10, Pulse Fitness fit 8, Clarity 7.
+Next lecture Lecture 5A: requirements follow-through, requirements definition document, traceability, as-is vs to-be. Course objective CO-3.

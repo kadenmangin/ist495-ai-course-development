@@ -1,0 +1,56 @@
+WEEK 11, LECTURE A, PART 3 OF 6
+Transactions, ACID, Normalization and Object Databases
+
+[ON-SCREEN FIGURES (upload as sources): 2_Cancel_and_Promote_as_One_Transaction.png at one transaction; 3_ACID_Four_Promises.png at the ACID promises; 4_Normalization_Three_Forms.png at normalization; 5_Lab_5_Foreign_Key_Rule.png at Lab 5; 6_Pause_ACID_Question.png at the pause exercise; 7_Pause_ACID_Answer.png at the answer; 8_Object_Databases_and_Impedance_Mismatch.png at object databases.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 11, Lecture A, Part 3 of 6. In Part 2 we met two ways to reach a record in a file. A sequential file is read in order and suits batch work. A random-access file jumps straight to a record by arithmetic, usually because every record has the same length. Files play five roles, master, lookup, transaction, audit and history, and a bare file leaves queries, locking and integrity to your own code. Then we met relational databases. Tables are linked by primary and foreign keys, the database enforces referential integrity, and a many to many relationship becomes a junction table, which in Pulse is bookings.
+
+## Transactions
+
+The figure on screen shows the cancellation and the promotion as one transaction. Now the idea that makes a database more than a clever file. Consider a member cancelling a booking in a full class. Two things must happen. Her booking becomes Cancelled, and the next member on the waitlist becomes Confirmed. Suppose the server crashes after the first change and before the second. The class has an empty seat, a member is still waiting, and nobody knows. The fix is to treat both changes as one transaction. Either every change in the group is saved, or none is. In Python's sqlite3 module you wrap the two statements in a with block on the connection, and the library commits if the block finishes and rolls back if an error escapes. Whatever the language, the principle is the same. Group the changes that belong together, so that the database can never show the world a half-finished state.
+
+## The Four ACID Promises
+
+The figure on screen shows the four ACID promises. Transactions come with four promises, known by the acronym ACID. Atomicity: all the changes happen or none do. Consistency: the database moves from one valid state to another, so rules such as the allowed status values, a unique email and valid foreign keys hold before and after. Isolation: transactions running at the same time do not see each other's half-finished work. Picture two members tapping Book on the last seat of the Riverside six a.m. cycling class at the same instant. Without isolation both can read one seat left and both book it. With isolation they are handled as if one after the other, so the second sees the class full. How that is done depends on the product and its isolation level. A common tool is to lock the class row while checking and inserting. And durability: once the database says committed, the work survives a crash or a power cut. Those four, together, are why business records live in relational databases.
+
+## Normalization
+
+The figure on screen shows the three normal forms. A design that stores the same fact in two places will eventually disagree with itself. Normalization is the discipline of arranging columns so each fact lives once, and for Assignment 5 you need three levels. First normal form says each cell holds one value. A member row with two phone numbers in one cell breaks it, so phones get a table of their own. Second normal form says every non-key column depends on the whole key. Imagine bookings with a key of member and session, plus a member name column. The name depends only on the member, so it belongs in members. Third normal form says no non-key column depends on another non-key column. A class sessions table holding the studio address depends on the studio, not on the session, so the address belongs in studios. For your assignment, pick a table from your own schema, not these. What is being tested is whether you can see which fact is stored more than once, and say why.
+
+## Lab 5
+
+The figure on screen shows the foreign key rule in Lab 5. A word about Lab 5, because it uses everything in this segment. The lab builds a small data access layer on SQLite, a relational engine that runs inside your program and keeps a database in one file. It uses two tables from this very schema, members and bookings. There is a trap worth knowing. SQLite reads foreign key declarations but does not enforce them unless every connection runs the pragma command that switches foreign keys on. So the lab asks your layer to enforce a business rule itself. A member who still has bookings cannot be deleted. The write-up asks you to explain why refusing is better than quietly deleting everything. Think about what disappears with those bookings. Billing history. No-show records. Evidence of who attended. The rule is not fussiness. It is how the data layer protects the business from its own tidy-up scripts.
+
+## Recap
+
+Recap. Relational databases link tables by keys and enforce referential integrity. Transactions group changes under the four ACID promises, atomicity, consistency, isolation and durability. And normalization keeps each fact in exactly one place, so the data cannot disagree with itself.
+
+## Pause and Try It
+
+The figure on screen shows the four failures. Take a moment, and pause here if you like. The question is on screen. Four things went wrong at Pulse. One, the server crashed after a cancellation was saved but before the next member was promoted. Two, two members both saw one seat left and both received it. Three, a booking was confirmed and acknowledged, then lost after a power cut. Four, a booking was saved with the status Maybe. Match each failure to the ACID property that should have prevented it. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. Failure one is atomicity. The cancellation and the promotion were meant to be a single unit, and a crash split them. Failure two is isolation. Both members read the same state because their transactions overlapped, so the fix is to make the check and the insert behave as if they ran one at a time. Failure three is durability. Once the database has said committed, a power cut must not erase the work, and that is why a DBMS writes to a log on disk before it answers. Failure four is consistency. A rule said a status must be one of seven values, and the database should have refused Maybe. If you matched two of these by looking for the word, a good habit is to ask a different question. What would the member or the front desk see? Half a change, a double seat, a lost booking, or a nonsense value. Each symptom points at one promise.
+
+## Object-Oriented Databases
+
+The figure on screen shows object-oriented and object-relational databases, and the impedance mismatch. Relational databases store rows. An object-oriented database management system, or OODBMS, stores objects directly. Every class has an extent, which is the set of all stored instances of that class. The extent is roughly the equivalent of a table. The system gives each object an identifier, the object identifier or OID, that never changes however its values change. Inheritance, references between objects and nested structures are supported natively, so a program can store a whole graph of linked objects and fetch it back intact. ObjectDB and ObjectStore are examples. Why isn't everything built this way? Most of these products are tied to one programming language. Their reporting tools are thin, because the world's reporting tools speak SQL. And skilled staff are hard to find. They live in niches with complex data, such as engineering designs and multimedia. For Pulse, whose people know SQL and whose managers want reports, an OODBMS would be a hard sell. In short, an OODBMS removes the translation step, and pays for that with portability, tooling and people.
+
+## Object-Relational Databases
+
+Between the two worlds sits the object-relational database management system. It is a relational DBMS with extensions that make richer values fit in a table. User-defined types, arrays, composite values, in some products table inheritance, and in many, columns that hold JavaScript Object Notation, or JSON, which is a text format for nested data. You keep SQL, the permissions model and the concurrency control. You gain somewhere to put object-shaped data. PostgreSQL is a widely used example. Do not oversell it. The data is still in tables, so the gap between objects and tables is reduced, not removed. For Pulse the practical meaning is modest and useful. If class-type notes vary by class, a JSON column on a relational table may be enough, without bringing in a second kind of database. Ask what the extra feature buys before you add a product. Also notice what stays the same. Constraints, transactions and joins all still work, which is why teams already running a relational database like these extensions. Many well-known relational products now carry some object features, so the line between the two groups is blurry.
+
+## The Impedance Mismatch
+
+The friction between objects and tables has a name, the impedance mismatch. Look at where the two models disagree. Objects inherit. Instructor and PersonalTrainer are both StaffMember, and a table has no is-a relationship, so you must decide how a hierarchy turns into tables. One table with a type column, a table per subclass, or a table per class. Objects hold references and collections. A Member holds a list of Bookings, while a table stores the link as a foreign key in the other direction. Objects have an identity in memory whatever their values, and rows are identified by key values. And navigating from a member to her bookings is a pointer hop in memory but a join in SQL. This is the price of the relational model's strengths, and tools called object-relational mappers reduce the work without removing the mismatch. Here is a concrete cost for Pulse. If bookings lived as objects inside an OODBMS, the no-show rate by membership tier would mean writing a program that walks every booking. In the relational design it is one grouped query. How to map the Pulse classes is Lecture 11B. One correction before we move on: MongoDB, which comes next, is not an object-oriented database.
+
+## Recap
+
+Recap. An object-oriented database stores objects directly, with extents and identifiers, usually tied to one language. An object-relational database is relational with richer types. And the impedance mismatch is the friction between objects and tables, which mapping work has to resolve.
+
+## Bridge to Part 4
+
+That is Part 3. We have relational databases with transactions, and the object-oriented family. In Part 4, we tour NoSQL, one data model at a time, and we end with eventual consistency.

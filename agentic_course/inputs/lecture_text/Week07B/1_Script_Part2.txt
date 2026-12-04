@@ -1,0 +1,44 @@
+WEEK 7, LECTURE B, PART 2 OF 6
+The Notation: States, the Start, Endings, Transitions and the Label
+
+[ON-SCREEN FIGURES (upload as sources): 2_Parts_of_the_Diagram.png at the parts of the diagram; 3_Naming_a_State.png at naming a state; 4_Initial_and_Named_Endings.png at the start and the endings; 5_Booking_So_Far.png at the start of the Booking machine; 6_Review_Checklist.png at the review checklist; 7_Reading_One_Label.png at one label; 8_Four_Kinds_of_Event.png at the kinds of event.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture B, Part 2 of 6. In Part 1 we saw that for some objects the response to an event depends on the state the object is in. A state is a condition that lasts for an interval of time, not an action. The status values of a class are its states, while a value that only the rules read, like the tier, stays an attribute. Booking, Membership, PersonalTrainingSession and Equipment earn machines. Now we learn how to draw one. The figure on screen shows the parts of a state machine diagram, numbered, using a small excerpt of the Membership machine. We will take them one at a time.
+
+## The State Box
+
+The figure on screen shows good state names beside verb phrases that belong elsewhere, and the two quality rules. Time to learn the notation, one piece at a time. A state is a rounded rectangle with a name at the top. Names describe conditions. Confirmed, Waitlisted, Frozen, PastDue. If you catch yourself writing a verb phrase, like Confirming or Sending Email, you have probably drawn an action, and it belongs on an arrow or in an activity diagram. Below the name there is an optional lower compartment, where you list work that belongs to the state itself. We will fill that compartment shortly. For now, remember two quality rules. Every state should be reachable, meaning some path of arrows from the start gets you there. And every state should have a way out, unless it is deliberately an ending. A state nobody can enter is dead weight, and a state nobody can leave, which is not an ending, is a trap. Both are defects, and you hunt for them in a review.
+
+## The Start
+
+The figure on screen shows the initial pseudostate, the strict final marker, and the three named endings of a Booking. Every machine needs a start. The start is the initial pseudostate, a small filled dot. The word pseudostate is deliberate. The dot is not a state. An object never waits there. It marks where the life begins and nothing more. Exactly one unlabelled arrow leaves the dot, and it points to the state the object is in right after it is created. For a Booking, that state is Requested. For a Membership, it is Pending. Why Pending and not Active? Because a new sign up is not usable until payment clears, and the machine has to say so out loud. A common beginner move is to draw two dots, or to hang a guard on the first arrow. Do not. If an object can be born in two different states, you have probably confused two different objects, or you have hidden a decision that deserves a real transition, like the one from Requested to Confirmed or Waitlisted.
+
+## The Endings
+
+Now the ending. Strict UML draws a final state as a bullseye, a ring around a dot, with no name. But look at a Pulse Fitness booking. It can end three different ways. It can complete, because the member took the class. It can be cancelled, because the member changed their mind. Or it can be a no show, because the member never came. Those are not the same ending. The case packet says roughly twelve percent of class bookings are no shows today, and the goal is to bring that down. You cannot even measure that if the model lumps all endings into one anonymous bullseye. So this course draws named ending states. A normal rounded box, a small bullseye in the corner, and no arrows leaving. Read it as shorthand for the state, followed by an arrow to the strict final marker. Lab 3 uses the same idea and calls them final states, and its engine refuses to leave them.
+
+## Starting the Booking Machine
+
+The figure on screen shows the start of the Booking machine. Let's start drawing the Booking machine on the whiteboard, and add to it as we learn. Start with the dot, and an arrow to Requested. A booking is Requested when the member asks for a seat but the system has not yet checked the class. From Requested there are two ways out. If the class has room, the booking becomes Confirmed. If the class is full, the booking becomes Waitlisted. Notice that both arrows start at the same state and are triggered by the same thing, the capacity check finishing. That is allowed, and it is common, but it carries a responsibility. Something has to say which arrow fires, and that something is the guard, which is next. A transition is an arrow from a source state to a target state. It says, if the object is in the source, and the event happens, and the condition holds, then the object ends up in the target.
+
+## A Review Checklist
+
+The review checklist is on screen. Before we move on, here is a review checklist you can run on any machine in under a minute. Is every state reachable from the start? Does every state have a way out, or is it a named ending? Is there exactly one start? Are the endings named when the difference between them matters? And are the guards exclusive, which is the item we have not met yet. Lab 3 has a function that does the first check for you. It walks the arrows from the initial state, ignoring guards, and reports every state it can reach. Anything missing from that list is a state nobody can ever enter. Run that check on your own diagrams by hand before you hand them in. You will be surprised how often a state that looked fine on paper turns out to have no incoming arrow, because it was added late in a meeting and never wired up.
+
+## Recap
+
+Recap. A state is a rounded box holding a condition. The initial pseudostate is a dot with one arrow to the first state. Endings are final states, and we name them when the difference matters. A transition is an arrow with a source and a target. Check reachability and exits on every machine you draw.
+
+## Reading One Label
+
+The figure on screen shows one label, split into event, guard and effect. Every arrow carries a label, and every label has the same three part shape. Event, then a guard in square brackets, then a slash and an effect. Learn it as a sentence. Take the label freezeRequested, guard no bookings ahead, effect log the request. Read it aloud. When the member asks to freeze, if the member has no bookings ahead, the system logs the request, and the membership moves to the target state. The event is what triggers the arrow. It is the thing that happens. The guard is a condition that must be true at that moment for the arrow to fire. The effect is the behavior that runs while the arrow fires. All three parts are optional. No guard means always, once the event happens. No effect means nothing extra runs. And no event at all gives a special kind of arrow that we meet in a few minutes.
+
+## Where Events Come From
+
+The figure on screen shows the four kinds of event. Where do events come from? There are four kinds worth knowing. A call or signal event is a message arriving, like checkIn or memberCancels. This is the commonest kind. A time event is a duration passing. A sign up that expires after twenty four hours with no payment is a time event, written after twenty four hours. A change event fires when a condition becomes true, such as a class reaching capacity. And a completion event fires when a state's own work finishes. Two naming habits make machines readable. Name events as things that happened, like paymentCleared or classEnds, not as commands like clear payment. And keep each event name to one meaning, so that classEnds means the same thing on every arrow. One warning about numbers. The twenty four hours here, and the fifteen minute lockout later, are illustrative values for the exercise. They are not Pulse Fitness policy, and the real values would come from the sponsor.
+
+## Bridge to Part 3
+
+That is Part 2. You can draw states, the start, named endings and transitions, and you can read a label as a sentence. In Part 3, we look closely at the guard, the rule that matters most in this lecture. Then we cover effects and completion transitions, and the work that lives inside a state: entry, do and exit.

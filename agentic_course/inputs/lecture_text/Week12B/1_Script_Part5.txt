@@ -1,0 +1,48 @@
+WEEK 12, LECTURE B, PART 5 OF 6
+Review, the Mockup Pause Exercise, and Starting the Worked Example
+
+[ON-SCREEN FIGURES (upload as sources): 2_Checklist_Questions_Three_to_Six.png at the rest of the checklist; 3_Task_Not_Tour.png at reviewing with people; 4_Findings_as_Changes.png at findings as changes; 5_Pause_Mockup_Question.png at the pause exercise; 6_Pause_Mockup_Answer.png at the answer; 7_Worked_Example_Goal_Frame_Regions.png at goal, frame and regions; 8_Worked_Example_States.png at states from the use case.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture B, Part 5 of 6. In Part 4 we covered the seven habits. Start from a design goal. Choose the right size. Keep it simple. Stay consistent. Make navigation obvious. Do not get attached to details. And pick a tool that fits. We then began the six-question checklist, with essential screens traced to use cases, and the flow, which is the conversion funnel.
+
+## The Rest of the Checklist
+
+The figure on screen shows the checklist applied to the PBMS, from navigation through to templates. Continue down the table. Navigation: four top-level destinations for members, and a different, smaller navigation for the console, because the console serves different tasks. Goal and exits: class detail exists to commit to a booking, and its exits are Book, Join waitlist and Back. Elements: each class card carries a name, time, studio, seats and one primary action. Check that against the case packet scope. It has nothing about nutrition tracking or loyalty points, because those are explicitly out of scope, so a card that offers them is a design that has quietly widened the project. Templates: a shared header, a shared message strip and the same bottom navigation reused by every member screen. That last row is where consistency from the best practices pays off. When screens share a template, a new member learns one and gets the rest for free.
+
+## A Task, Not a Tour
+
+The figure on screen shows a task and not a tour. A checklist catches structural mistakes. People catch the rest. When you review a wireframe with a stakeholder, give her a task, not a tour. Do not walk her through the screen. Say, show me how you would get into the Friday cycling class if it is full. Then watch where her finger goes. If she hesitates over Join waitlist, the wording needs work. If she looks for a button that is not there, you have found a missing element. If she taps the wrong card, the card layout is ambiguous. Resist the urge to explain, because every explanation you give is a gap in the design that you are covering with your voice. Silence is difficult for the designer, and it is exactly the data you came for. Ask her to think aloud, and write down what she says in her own words.
+
+## Record Findings as Changes
+
+The figure on screen shows a verdict next to a change, and the review cycle. Record each finding as a change, not as a verdict. She did not like it is a verdict, and you cannot redraw a verdict. Rename Join waitlist to Join the waitlist, and add a line saying that it does not hold a seat, is a change. You can do it before the meeting ends and show her the new version. That is the iterative improvement we started with. Draw, review with a task, record changes, redraw, and review again. Keep the changes small and the rounds quick. Also keep a short log of what you changed and why, because it becomes the rationale you hand to developers later, and it protects the design from being undone by someone who was not in the room. Wireframes are not the only record of a design decision, but they are the cheapest place to make one.
+
+## Recap
+
+The six checklist questions cover essential screens, the flow, navigation, each screen's goal and exits, its elements, and the shared templates. Trace every screen to a use case. Then review with a task and not a tour, and write every finding as a change you could redraw before the meeting ends.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. A teammate hands you a finished, high-fidelity mockup of the waitlist screen, purple theme included, and says it is ready for the sponsor on Friday. The sponsor will decide whether the member app has four top-level destinations or six. What do you say to your teammate, and what do you take to the sponsor instead? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer. Take the low-fidelity navigation sketch, and say so kindly to your teammate. The decision on Friday is a structure question, four destinations or six, and a row of labelled boxes answers it. Better still, the sponsor, Renee Okafor, can pick up a pen and rearrange the boxes during the meeting. With the polished mockup in front of her, she is much more likely to talk about the purple, and much less likely to say, I think Profile should not be a top-level destination at all. Nothing is wasted, though. The mockup is exactly right for a later visual question, for instance whether Waitlisted can be told apart from Confirmed in bright light. Good work in the wrong place at the wrong time is still the wrong thing to hand over. Match the version to the question, and file the rest for later.
+
+## Worked Example: Goal and Frame
+
+The figure on screen shows the design goal, the frame and the fidelity for the worked example. Let us put everything together on one screen. The task: design the member's Book a class screen for Pulse Fitness, moving from a sketch to a mid-fidelity set that is ready for review. Step one is the goal and the frame. The goal is a question: can a member tell, without help, which classes she can book and what happens if one is full? The frame is a phone, because members book through a mobile-responsive web page or an app. The fidelity is low, because the open question is structure. Before drawing a single box, we know what we are testing, where it will be seen, and how finished it should look. Seat counts and class times in this example are illustrative assumptions for the exercise. The status words, though, are the canonical Booking states, and I will use them exactly.
+
+## Worked Example: Low-Fidelity Regions
+
+Step two is the low-fidelity regions. A header with the screen title. A row of day buttons. A scrolling list of class cards, each with a name, a time and seats line, and one action box. And at the bottom, the navigation with Classes, My bookings, Membership and Profile. At this level the team argues about structure, and the live argument is the day picker versus a studio picker. The team draws both in the margin and settles on day first. The reason comes from the case. Members want one booking experience with cross-studio visibility, so the screen should lead with what is available when, and the studio becomes a filter rather than the first decision. That took about five minutes and one eraser. If the team had started in a polished design tool, this argument would still have happened, only later, with more drawings to throw away.
+
+## Worked Example: List the States
+
+The figure on screen shows four states from one use case, one extension and one rule. Step three is to list the states, and the use case does the work. The main flow of Book a Class gives the default state, where a member browses, and the success state, where she is booked. The Join Waitlist use case extends Book a Class at the extension point, class is full, and that gives the third state. Then we look beyond the use case and into the business rules. The case packet describes the Basic tier as off-peak, with Premium covering any class, and illustrates it as such. So a peak-time class is not open to a Basic member, and that gives the fourth state, not allowed on this plan. Four states from one use case, one extension and one rule. If we had drawn only the default screen, three of those four would have been invented by a developer at some point later, probably under time pressure.
+
+## Bridge to Part 6
+
+That is Part 5. We have a goal, a frame, a low-fidelity layout and four states. In Part 6, we move to mid fidelity, draw the screen flow, run the checklist, review with a task, decide on high fidelity, and close with the five common mistakes.

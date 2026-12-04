@@ -1,0 +1,48 @@
+WEEK 4, LECTURE A, PART 5 OF 6
+Choosing a Methodology: Rules, the Picker and Hybrids
+
+[ON-SCREEN FIGURES (upload as sources): 2_Exercise_Equipment_Tracker.png at the exercise; 3_Five_Factors_and_Rules.png at the factors sections; 4_Picker_Ranking.png at the picker sections; 5_Timeline_Waterfall_vs_Agile.png at the timeline section.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture A, Part 5 of 6. In Part 4 we covered Scrum, with its Product Owner, Scrum Master and developers, fixed-length sprints and self-managing teams. We met DevOps, which unites development and operations, and custom methodologies, which adapt a framework to context. And we saw that the Unified Process has four phases, which are time, and ten workflows, which are kinds of work. We now know the methods. The remaining question is how to choose one.
+
+## Exercise: The Equipment Tracker
+
+Here is a second exercise, before I show you the rules. The equipment tracker replaces a paper binder. Requirements are fairly clear, risk is low, schedule pressure is mild, the team is tiny, and four facilities coordinators are eager and available. Which methodology would you pick, and which two factors drive that choice? Take a moment, and pause here if you like.
+
+## Checking Your Answer
+
+A strong answer is evolutionary prototyping, with agile close behind. Here is the reasoning. The users are eager and nearby, so they can steer a rough first version, and that is the single biggest driver. The second is that the team is tiny and the risk is low. A quick first version is safe to grow, because a mistake in it is cheap and visible. Requirements are fairly clear, so you are not guessing what an equipment record is. You are mostly discovering which fields the coordinators really use and how fast they want to log a broken treadmill. Notice what is not driving the choice. There is no heavy documentation duty, no huge team to coordinate, and no big technical unknown. That is a different profile from billing, and it should give a different answer. Hold on to that thought, because the next section turns this intuition into explicit rules.
+
+## Five Factors: Clarity, Risk and Schedule
+
+The table on screen lists the factors and their rules. No methodology is best in general. Each is a bet about what will be hardest on your project, and the useful question is which bet fits this one. Five factors do most of the work, and each has a reasoning rule. Factor one is requirements clarity. If requirements are stable and well understood, planning up front pays off, and waterfall or parallel development make sense. If they are fuzzy, you need a way to learn quickly, and prototypes and short agile cycles provide it. Factor two is risk and novelty. When the technical or business risk is high, favor methods that confront the riskiest parts early. The Unified Process does this in elaboration, throwaway prototypes do it for interface questions, and agile short loops do it by showing real software often. If the work is routine and low risk, you can plan the whole thing in advance.
+
+## Five Factors: Team Size and User Availability
+
+Factor three is schedule pressure. If the business needs value early, or the date is firm, favor incremental delivery, such as phased development or agile, because something usable exists before the end. If the work is stable and splits into independent modules, parallel development can shorten the calendar. Factor four is team size. More people means more coordination, so large efforts need shared structure, which favors the Unified Process or parallel development with a strong general design. Very small teams suit Extreme Programming and prototyping. A single Scrum team is about ten people or fewer, and larger efforts need several teams and a scaling approach. Factor five is user availability. Prototyping and agile methods assume that users, or at least a Product Owner who speaks for them, can engage every few days. If users are rarely available, the more realistic way to involve them is documents reviewed at approval gates, which is the waterfall style.
+
+## The Sixth Consideration and the Picker
+
+There is a sixth consideration, documentation obligations. If a fixed-price contract or a regulator requires signed documents at each stage, that favors plan-driven methods. Adaptive methods can still work, but you must produce the required documents alongside the increments, and you should expect friction. The methodology picker, the interactive tool on this week's lecture page, applies exactly these rules. Each of seven methods has a sweet spot, an ideal value for each factor, and a weight saying how much that factor matters to the method. Waterfall weights clarity heavily. Throwaway prototyping weights clarity and user availability heavily. The Unified Process weights risk heavily. The picker measures the weighted distance between your slider settings and each method's sweet spot, turns it into a fit score from zero to one hundred, and ranks the methods. If the top two scores are close, it flags a close call. That is a signal to split the work and use each approach where it fits.
+
+## Using the Picker
+
+The figure on screen shows the picker's output for the first workstream. Let us use it. Load the member booking experience preset. Clarity is two, because nobody is sure which flow reduces complaints. Risk is three, schedule pressure is four, the team is small, and users are right down the hall, so availability is five. The ranking puts agile first, evolutionary prototyping second, throwaway prototyping third. Read the reasons underneath. They name the factors that match, and any factor where the winner is stretched. Now imagine dragging clarity up to five. Watch the bars move. Waterfall and parallel development climb, and agile falls. Then imagine ticking the box for signed documents, and the plan-driven methods get a bonus while the adaptive ones lose a few points. On the lecture page you can open the scoring rules and see every sweet spot and weight. They are illustrative choices, so argue with them. If you would weight a factor differently, say why. That argument is exactly the reasoning I want from you.
+
+## The Timeline: When Information Arrives
+
+The second visual, on screen now, is the timeline. Same project, same eight months, same fixed sunset date for ClassSpot. In the waterfall lane, phases run in sequence and nobody outside the team sees working software until testing, at week thirty-two. In the agile lane, with two-week sprints, working booking screens exist by the second sprint review in week four. In both lanes, instructors have the same unwritten need, to hold spots for their regulars. In the agile lane it surfaces in week four, goes on the backlog, and is built in the next sprint, with a lower priority item moved out to keep the date. In the waterfall lane it surfaces in week thirty-two and the fix runs six weeks past the sunset. That six is an assumption I chose for illustration, not measured data. The lesson is about when information arrives, not about change being cheaper in one method.
+
+## Hybrids and Seams
+
+One last idea before the worked example. Methodology choice can be made per workstream. Most real programs are hybrids. A regulated, well-understood billing integration may run plan-driven, while a fast-changing member experience runs agile, and a small internal tool is grown by prototyping. A hybrid is not a compromise that pleases nobody. It is each part of the project using the bet that suits it. But hybrids have a failure mode, and it is at the seams. The workstreams meet at shared things, such as the member record and the booking record. If those are agreed late or vaguely, each method will produce a part that does not fit its neighbor, and you pay for the mismatch at integration. So when you propose a hybrid, name the seams, and agree the shared design early, before the workstreams diverge.
+
+## Recap
+
+Recap. Weigh clarity, risk, schedule pressure, team size and user availability, plus documentation duties. Match the project to each method's sweet spot. A close call means a hybrid, and every hybrid needs its seams named early.
+
+## Bridge to Part 6
+
+That is Part 5. In our final part we apply all of this to the Pulse Booking and Membership System. We score four workstreams, read what the picker says, and see what a hybrid costs at the seams. Then we review the mistakes that cost the most marks, and close the lecture.

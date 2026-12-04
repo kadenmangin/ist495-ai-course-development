@@ -1,0 +1,990 @@
+{
+  "id": "week-02-quiz",
+  "kind": "quiz",
+  "week": 2,
+  "title": "Week 2 Quiz: Technology, society and organizational adoption",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w02-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2a",
+      "ref": "week-02-a#drivers",
+      "objective": "CO-11",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w02-q01-v1",
+          "prompt": "Pulse members usually book classes with friends, so when one friend starts using a new booking app the others tend to follow. Which diffusion driver is at work?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Economics"
+            },
+            {
+              "id": "b",
+              "t": "Perceived advantage"
+            },
+            {
+              "id": "c",
+              "t": "Compatibility"
+            },
+            {
+              "id": "d",
+              "t": "Influence of others"
+            }
+          ],
+          "answer": "d",
+          "explain": "Influence of others is the driver in which peers' adoption pulls more people in. See Week 2 Lecture A, Drivers.",
+          "feedback": {
+            "a": "Economics is about cost and savings, and nothing here concerns money.",
+            "b": "Perceived advantage is a belief that the technology beats what people use now; here the pull comes from friends.",
+            "c": "Compatibility is about fit with existing systems, skills and habits."
+          }
+        },
+        {
+          "id": "w02-q01-v2",
+          "prompt": "A new member app runs on the phone members already carry and works with the payment gateway Pulse keeps. Which diffusion driver does this favor?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Economics"
+            },
+            {
+              "id": "b",
+              "t": "Compatibility"
+            },
+            {
+              "id": "c",
+              "t": "Complexity"
+            },
+            {
+              "id": "d",
+              "t": "Influence of others"
+            }
+          ],
+          "answer": "b",
+          "explain": "Compatibility asks whether a technology fits existing systems, skills and habits, and running on current phones and the existing gateway is a strong fit. See Week 2 Lecture A, Drivers.",
+          "feedback": {
+            "a": "Economics concerns what the technology costs and saves, which the prompt does not mention.",
+            "c": "Complexity is about how hard the technology is to understand and use.",
+            "d": "Influence of others concerns peers or competitors adopting it."
+          }
+        },
+        {
+          "id": "w02-q01-v3",
+          "prompt": "Many Pulse members doubt that a new waitlist will work any better than the one in ClassSpot, so they hold off trying it. Which diffusion driver is weak here?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Perceived advantage"
+            },
+            {
+              "id": "b",
+              "t": "Compatibility"
+            },
+            {
+              "id": "c",
+              "t": "Economics"
+            },
+            {
+              "id": "d",
+              "t": "Influence of others"
+            }
+          ],
+          "answer": "a",
+          "explain": "Perceived advantage is about belief, not measured benefit: if adopters do not believe it beats what they use today, it spreads slowly. See Week 2 Lecture A, Drivers.",
+          "feedback": {
+            "b": "Nothing in the prompt says the app fails to fit existing systems or habits.",
+            "c": "The doubt is about whether it works, not about what it costs.",
+            "d": "No peer behavior is described; the hesitation is about belief in the benefit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2a",
+      "ref": "week-02-a#reading-an-adoption-chart",
+      "objective": "CO-11",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w02-q02-v1",
+          "prompt": "A consultancy chart shows cloud-based booking tools rising along a smooth S-curve. The survey behind it covered only enterprises with thousands of employees. A Pulse manager says it proves a four-studio company should adopt now. What is the strongest critique?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The population differs from Pulse, so the chart says little about a company of Pulse's size"
+            },
+            {
+              "id": "b",
+              "t": "A cumulative curve cannot flatten, so the chart must be wrong"
+            },
+            {
+              "id": "c",
+              "t": "Vendors and consultancies have no reason to publish biased adoption charts"
+            },
+            {
+              "id": "d",
+              "t": "The chart places the technology on the Plateau of Productivity"
+            }
+          ],
+          "answer": "a",
+          "explain": "Treat a chart as a claim and ask who is in the population. Large-enterprise results do not transfer automatically to a small company. See Week 2 Lecture A, Reading an adoption chart.",
+          "feedback": {
+            "b": "Cumulative curves do flatten at saturation; they just cannot fall.",
+            "c": "Vendors and consultancies publish adoption charts as part of selling, so who produced it matters.",
+            "d": "An adoption chart counts adopters; the Hype Cycle, not the S-curve, has a plateau of expectations."
+          }
+        },
+        {
+          "id": "w02-q02-v2",
+          "prompt": "A slide titled 'Adoption' shows the share of organizations planning to use a technology. A manager reads it as the share already using it. Which question from the chart checklist exposes the problem?",
+          "options": [
+            {
+              "id": "a",
+              "t": "What is measured?"
+            },
+            {
+              "id": "b",
+              "t": "Who produced it?"
+            },
+            {
+              "id": "c",
+              "t": "Is the curve cumulative?"
+            },
+            {
+              "id": "d",
+              "t": "What is missing?"
+            }
+          ],
+          "answer": "a",
+          "explain": "Share using, share planning to use and money spent are different measures, so the first question is what is measured. See Week 2 Lecture A, Reading an adoption chart.",
+          "feedback": {
+            "b": "Who produced the chart matters, but the confusion here is about the quantity itself.",
+            "c": "Cumulative or not does not tell you whether the number counts plans or actual use.",
+            "d": "Missing technologies are a different problem from mislabeling a measure."
+          }
+        },
+        {
+          "id": "w02-q02-v3",
+          "prompt": "A deck shows five famous technologies that each followed a clean S-curve and concludes that any new technology, including wearable sync, will do the same. What is the most important thing the deck leaves out?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technologies that faded before anyone drew their curve"
+            },
+            {
+              "id": "b",
+              "t": "The cumulative share of the first technology in the second year"
+            },
+            {
+              "id": "c",
+              "t": "The color of each line"
+            },
+            {
+              "id": "d",
+              "t": "Whether the deck was printed or shown on screen"
+            }
+          ],
+          "answer": "a",
+          "explain": "A chart of well-known successes quietly omits the technologies that faded, so it cannot predict that yours will spread. See Week 2 Lecture A, Reading an adoption chart.",
+          "feedback": {
+            "b": "The deck's flaw is selection of examples, not a missing data point for one technology.",
+            "c": "Presentation details are not an analytic problem.",
+            "d": "The medium has no bearing on whether the conclusion follows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2a",
+      "ref": "week-02-a#sorting-a-fact-into-a-context",
+      "objective": "CO-11",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w02-q03-v1",
+          "prompt": "A competitor announces a new feature, and Pulse managers feel pressure to match it. In the TOE framework, which context does this factor belong to?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technology context"
+            },
+            {
+              "id": "b",
+              "t": "Organization context"
+            },
+            {
+              "id": "c",
+              "t": "Environment context"
+            }
+          ],
+          "answer": "c",
+          "explain": "Competition is an outside force pressing on the firm's decisions, which is the environment context. See Week 2 Lecture A, Sorting a fact into a context.",
+          "feedback": {
+            "a": "The technology context covers the tools in and around the firm, not competitive pressure.",
+            "b": "The organization context covers internal characteristics and resources."
+          }
+        },
+        {
+          "id": "w02-q03-v2",
+          "prompt": "The Pulse corporate team is small and has no in-house development group. In the TOE framework, which context does this factor belong to?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technology context"
+            },
+            {
+              "id": "b",
+              "t": "Organization context"
+            },
+            {
+              "id": "c",
+              "t": "Environment context"
+            }
+          ],
+          "answer": "b",
+          "explain": "Size and available expertise are internal resources, which belong to the organization context. See Week 2 Lecture A, Sorting a fact into a context.",
+          "feedback": {
+            "a": "The technology context is about existing and available technologies, not staff skills.",
+            "c": "The environment context covers forces outside the firm."
+          }
+        },
+        {
+          "id": "w02-q03-v3",
+          "prompt": "ClassSpot, FitBill and a paper binder do not share data, so any new capability must be wired into a patchwork. Which TOE context does this fact belong to?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technology context"
+            },
+            {
+              "id": "b",
+              "t": "Organization context"
+            },
+            {
+              "id": "c",
+              "t": "Environment context"
+            }
+          ],
+          "answer": "a",
+          "explain": "How complex the existing infrastructure is and how compatible a new technology would be are technology context factors. See Week 2 Lecture A, Sorting a fact into a context.",
+          "feedback": {
+            "b": "No internal attitude, resource or governance issue is described.",
+            "c": "The tools are Pulse's own, not an outside force."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q04",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2a",
+      "ref": "week-02-a#the-gartner-hype-cycle",
+      "objective": "CO-11",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w02-q04-v1",
+          "prompt": "A neighboring chain's rollout of a tracking feature ran late, two vendors folded and members hide the feature, yet the need to see workouts in one place is still real. Which Hype Cycle phase do these signals suggest?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Peak of Inflated Expectations"
+            },
+            {
+              "id": "b",
+              "t": "Trough of Disillusionment"
+            },
+            {
+              "id": "c",
+              "t": "Slope of Enlightenment"
+            },
+            {
+              "id": "d",
+              "t": "Plateau of Productivity"
+            }
+          ],
+          "answer": "b",
+          "explain": "Disappointing results, slow adoption and weak vendors folding mark the Trough of Disillusionment. It is a mood, not a verdict, so the real need may still be worth learning from. See Week 2 Lecture A, The Gartner Hype Cycle.",
+          "feedback": {
+            "a": "At the peak, excitement outruns capability and failures stay quiet.",
+            "c": "On the slope, early adopters get past hurdles and publish lessons.",
+            "d": "On the plateau, benefits are demonstrated and risk is low."
+          }
+        },
+        {
+          "id": "w02-q04-v2",
+          "prompt": "Two pilot studios report that members want a weekly summary and clear consent screens, and second-generation products are appearing. Which Hype Cycle phase do these signals suggest?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Innovation Trigger"
+            },
+            {
+              "id": "b",
+              "t": "Trough of Disillusionment"
+            },
+            {
+              "id": "c",
+              "t": "Slope of Enlightenment"
+            },
+            {
+              "id": "d",
+              "t": "Plateau of Productivity"
+            }
+          ],
+          "answer": "c",
+          "explain": "Lessons spreading from early adopters and second-generation products are signs of the Slope of Enlightenment. See Week 2 Lecture A, The Gartner Hype Cycle.",
+          "feedback": {
+            "a": "The trigger is a launch or demonstration with a story but little proof.",
+            "b": "The trough is marked by disappointment and weak vendors folding.",
+            "d": "The plateau is when adoption is ordinary and buyers just compare price and support."
+          }
+        },
+        {
+          "id": "w02-q04-v3",
+          "prompt": "A rival's press release and demo video announce a new kind of class-booking assistant. Nobody has run it in production and the evidence is a story. Which Hype Cycle phase do these signals suggest?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Innovation Trigger"
+            },
+            {
+              "id": "b",
+              "t": "Peak of Inflated Expectations"
+            },
+            {
+              "id": "c",
+              "t": "Slope of Enlightenment"
+            },
+            {
+              "id": "d",
+              "t": "Plateau of Productivity"
+            }
+          ],
+          "answer": "a",
+          "explain": "A launch or demonstration that sparks interest with little proof is the Innovation Trigger, where watching and learning is a sensible response. See Week 2 Lecture A, The Gartner Hype Cycle.",
+          "feedback": {
+            "b": "The peak needs excitement that has spread widely and outrun capability; here there is only an announcement.",
+            "c": "The slope requires early adopters who have gotten past real hurdles.",
+            "d": "The plateau requires demonstrated benefits and ordinary adoption."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q05",
+      "type": "numeric",
+      "points": 1,
+      "week": 2,
+      "lecture": "2a",
+      "ref": "week-02-a#pulse-fitness-worked-example",
+      "objective": "CO-7",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w02-q05-v1",
+          "prompt": "An analyst scores a Pulse Fitness feature on the five build-or-buy factors: business needs 3, budget 4, time to market 5, resources and expertise 2, scalability and future needs 4. Scores run from 1 (strongly favors build) to 5 (strongly favors buy). What is the average score?",
+          "answer": 3.6,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "The five scores sum to 18, and 18 divided by 5 is 3.6, which leans toward buying. The average starts the discussion; the dominant constraint can still decide. See Week 2 Lecture A, Pulse Fitness worked example."
+        },
+        {
+          "id": "w02-q05-v2",
+          "prompt": "A team scores a feature on the five build-or-buy factors: business needs 2, budget 3, time to market 4, resources and expertise 5, scalability and future needs 1. Scores run from 1 (strongly favors build) to 5 (strongly favors buy). What is the average score?",
+          "answer": 3.0,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "The scores sum to 15, and 15 divided by 5 is 3.0, which sits midway between build and buy. See Week 2 Lecture A, Pulse Fitness worked example."
+        },
+        {
+          "id": "w02-q05-v3",
+          "prompt": "A different Pulse Fitness feature gets these scores: business needs 1, budget 2, time to market 3, resources and expertise 2, scalability and future needs 3. Scores run from 1 (strongly favors build) to 5 (strongly favors buy). What is the average score?",
+          "answer": 2.2,
+          "tolerance": 0.05,
+          "unit": "",
+          "explain": "The scores sum to 11, and 11 divided by 5 is 2.2, which leans toward building. See Week 2 Lecture A, Pulse Fitness worked example."
+        }
+      ]
+    },
+    {
+      "id": "w02-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2b",
+      "ref": "week-02-b#two-simple-stories-and-a-third-position",
+      "objective": "CO-11",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w02-q06-v1",
+          "prompt": "A director says: 'The new app arrived, members had to adapt, and nothing else matters.' Which term names this view?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Technological determinism"
+            },
+            {
+              "id": "b",
+              "t": "Mutual shaping"
+            },
+            {
+              "id": "c",
+              "t": "Stakeholder analysis"
+            },
+            {
+              "id": "d",
+              "t": "Absorptive capacity"
+            }
+          ],
+          "answer": "a",
+          "explain": "Technological determinism holds that technology arrives from outside and forces people to adapt. Social informatics takes the third position, mutual shaping. See Week 2 Lecture B, Two simple stories, and a third position.",
+          "feedback": {
+            "b": "Mutual shaping is the two-way view that the director's statement leaves out.",
+            "c": "A stakeholder analysis lists affected groups; it is not a view about causation.",
+            "d": "Absorptive capacity is an organization's ability to take in new knowledge."
+          }
+        },
+        {
+          "id": "w02-q06-v2",
+          "prompt": "After a failed rollout a manager says the tool barely mattered and the users simply used it wrongly. How would social informatics respond?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The design and its social setting both shaped what happened, so look in both directions"
+            },
+            {
+              "id": "b",
+              "t": "Agree, because users alone decide outcomes"
+            },
+            {
+              "id": "c",
+              "t": "Blame the vendor, because technology alone decides outcomes"
+            },
+            {
+              "id": "d",
+              "t": "Ignore the rollout, because adoption is only about cost"
+            }
+          ],
+          "answer": "a",
+          "explain": "Mutual shaping rejects both one-sided stories: design carries assumptions, and use changes the setting. See Week 2 Lecture B, Two simple stories, and a third position.",
+          "feedback": {
+            "b": "This repeats the 'technology is clay' story, which social informatics calls too simple.",
+            "c": "This repeats technological determinism, the opposite one-sided story.",
+            "d": "Cost is one driver among many and does not explain a rollout."
+          }
+        },
+        {
+          "id": "w02-q06-v3",
+          "prompt": "Which sequence best shows mutual shaping at Pulse Fitness?",
+          "options": [
+            {
+              "id": "a",
+              "t": "ClassSpot has no waitlist, members build double-booking habits, and those habits shape what Pulse expects from the next system"
+            },
+            {
+              "id": "b",
+              "t": "A vendor sets a deadline and the technology therefore decides what members do"
+            },
+            {
+              "id": "c",
+              "t": "Members choose habits freely and the booking app has no effect on them"
+            },
+            {
+              "id": "d",
+              "t": "The new system is delivered and the setting stays the same"
+            }
+          ],
+          "answer": "a",
+          "explain": "Mutual shaping is a loop: a design limitation shaped member habits, and those habits now shape requirements for the next design. See Week 2 Lecture B, Mutual shaping over years.",
+          "feedback": {
+            "b": "This is a one-way, deterministic story.",
+            "c": "This denies that design influences behavior.",
+            "d": "This ignores the feedback from use to setting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q07",
+      "type": "multi",
+      "points": 1,
+      "week": 2,
+      "lecture": "2b",
+      "ref": "week-02-b#from-values-to-a-stakeholder-analysis",
+      "objective": "CO-2",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w02-q07-v1",
+          "prompt": "Select every statement that fits how a stakeholder analysis of a PBMS change should be done.",
+          "options": [
+            {
+              "id": "a",
+              "t": "A group can gain on one dimension and lose on another"
+            },
+            {
+              "id": "b",
+              "t": "'Winners and losers' describes net effects, not anyone's character"
+            },
+            {
+              "id": "c",
+              "t": "If every group comes out as a clean winner or clean loser, the analysis is strong"
+            },
+            {
+              "id": "d",
+              "t": "Resistance from a group is irrational and should be set aside"
+            },
+            {
+              "id": "e",
+              "t": "Formal power and influence mean the same thing"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Most groups are mixed across dimensions, and winners and losers is shorthand for net effects. Clean verdicts usually mean only one dimension was assessed, and resistance is information. See Week 2 Lecture B, From values to a stakeholder analysis.",
+          "feedback": {
+            "c": "Clean winners and losers usually mean the analysis looked at one dimension only.",
+            "d": "Resistance often points at a real cost the design ignored.",
+            "e": "The lecture defines formal power as authority over the project, which differs from influence."
+          }
+        },
+        {
+          "id": "w02-q07-v2",
+          "prompt": "Select every item that is one of the four dimensions used to assess a stakeholder group.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Daily effort"
+            },
+            {
+              "id": "b",
+              "t": "Control"
+            },
+            {
+              "id": "c",
+              "t": "Standing and security"
+            },
+            {
+              "id": "d",
+              "t": "Implementation language"
+            },
+            {
+              "id": "e",
+              "t": "License cost"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "The four dimensions are daily effort, control, visibility, and standing and security. See Week 2 Lecture B, From values to a stakeholder analysis.",
+          "feedback": {
+            "d": "Implementation language describes the technology, not the effect on a group.",
+            "e": "License cost is a budget item, not a dimension of effect on a group."
+          }
+        },
+        {
+          "id": "w02-q07-v3",
+          "prompt": "Select every action that is one of the five tools for handling a loss that a change imposes on a group.",
+          "options": [
+            {
+              "id": "a",
+              "t": "Redesign the feature so the cost shrinks"
+            },
+            {
+              "id": "b",
+              "t": "Sequence the change so the heaviest burden arrives with support"
+            },
+            {
+              "id": "c",
+              "t": "Give the affected group a voice before the design hardens"
+            },
+            {
+              "id": "d",
+              "t": "Remove the group from the roster"
+            },
+            {
+              "id": "e",
+              "t": "Keep the cost out of the report until go-live"
+            }
+          ],
+          "answer": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explain": "Redesign, sequence, compensate, give voice and decide knowingly are the five tools. Hiding a cost or dropping a group is the opposite of deciding knowingly. See Week 2 Lecture B, What to do about losses.",
+          "feedback": {
+            "d": "Removing a group from the roster hides its cost instead of handling it.",
+            "e": "A loss that stays should be chosen on purpose with the cost written down, not hidden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2b",
+      "ref": "week-02-b#five-sources-of-unintended-effects",
+      "objective": "CO-11",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w02-q08-v1",
+          "prompt": "After PBMS reports each instructor's class fill rate and ranks them, several instructors drop early-morning and niche classes. Fill rates rise while total attendance falls. Which source of unintended effects best explains this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Measures that become targets"
+            },
+            {
+              "id": "b",
+              "t": "Interaction between rules"
+            },
+            {
+              "id": "c",
+              "t": "Crowding and scale"
+            },
+            {
+              "id": "d",
+              "t": "Context differences"
+            }
+          ],
+          "answer": "a",
+          "explain": "Once a number is used to judge people, they manage the number, and here the figure improved while the real goal suffered. See Week 2 Lecture B, Five sources of unintended effects.",
+          "feedback": {
+            "b": "Nothing in the scenario involves two rules combining into something nobody designed.",
+            "c": "No shared-data pileup is described.",
+            "d": "The same culture is involved; the change is driven by the incentive."
+          }
+        },
+        {
+          "id": "w02-q08-v2",
+          "prompt": "PBMS has a cancellation cutoff and a separate waitlist promotion window. Together they leave a seat empty for several hours that neither rule alone would leave. Which source of unintended effects best explains this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Measures that become targets"
+            },
+            {
+              "id": "b",
+              "t": "Interaction between rules"
+            },
+            {
+              "id": "c",
+              "t": "Context differences"
+            },
+            {
+              "id": "d",
+              "t": "Crowding and scale"
+            }
+          ],
+          "answer": "b",
+          "explain": "Two sensible rules can combine into a result nobody designed. See Week 2 Lecture B, Five sources of unintended effects.",
+          "feedback": {
+            "a": "No number is being used to judge anyone.",
+            "c": "The scenario does not compare different places or cultures.",
+            "d": "The problem comes from how the rules combine, not from many users on shared data."
+          }
+        },
+        {
+          "id": "w02-q08-v3",
+          "prompt": "A cross-studio calendar shows open seats everywhere. Within a week, members all pick the same Saturday spin class at the busiest studio while a neighboring studio's class stays half full. Which source of unintended effects best explains this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Crowding and scale"
+            },
+            {
+              "id": "b",
+              "t": "Interaction between rules"
+            },
+            {
+              "id": "c",
+              "t": "Measures that become targets"
+            },
+            {
+              "id": "d",
+              "t": "Adaptation and workarounds"
+            }
+          ],
+          "answer": "a",
+          "explain": "A feature behaves differently when four studios and about 9,000 members share the same data, and visible capacity can pile members into one popular class. See Week 2 Lecture B, Five sources of unintended effects.",
+          "feedback": {
+            "b": "No pair of rules is involved.",
+            "c": "No measure is used to judge anyone.",
+            "d": "Members are not routing around a rule that costs them; they are following what the calendar shows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 2,
+      "lecture": "2b",
+      "ref": "week-02-b#the-six-question-checklist",
+      "objective": "CO-11",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w02-q09-v1",
+          "prompt": "A manager asks PBMS to record each member's arrival time to the minute. Which checklist question asks whether the stated goal really needs that level of detail?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Need"
+            },
+            {
+              "id": "b",
+              "t": "Access"
+            },
+            {
+              "id": "c",
+              "t": "Retention and accuracy"
+            },
+            {
+              "id": "d",
+              "t": "Transparency"
+            }
+          ],
+          "answer": "a",
+          "explain": "Need asks whether the data is required for a stated goal or collected only because it can be. See Week 2 Lecture B, The six-question checklist.",
+          "feedback": {
+            "b": "Access is about who can see the data.",
+            "c": "Retention asks how long data is kept and how it can be corrected.",
+            "d": "Transparency asks whether the rule could be explained plainly to the person it affects."
+          }
+        },
+        {
+          "id": "w02-q09-v2",
+          "prompt": "A proposal lets every front-desk associate see how often any named member skips classes. Which checklist question asks whether a smaller group would do?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Need"
+            },
+            {
+              "id": "b",
+              "t": "Access"
+            },
+            {
+              "id": "c",
+              "t": "Purpose"
+            },
+            {
+              "id": "d",
+              "t": "Fairness"
+            }
+          ],
+          "answer": "b",
+          "explain": "Access asks who can see the data and whether that is the smallest group that needs to. See Week 2 Lecture B, The six-question checklist.",
+          "feedback": {
+            "a": "Need asks whether the data should be collected at all.",
+            "c": "Purpose asks whether it is used only for the reason given at collection.",
+            "d": "Fairness asks whether a rule treats groups differently."
+          }
+        },
+        {
+          "id": "w02-q09-v3",
+          "prompt": "Attendance data was collected to manage waitlists, and now a manager wants to use it to build sales call lists. Which checklist question is raised?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Need"
+            },
+            {
+              "id": "b",
+              "t": "Purpose"
+            },
+            {
+              "id": "c",
+              "t": "Fairness"
+            },
+            {
+              "id": "d",
+              "t": "Transparency"
+            }
+          ],
+          "answer": "b",
+          "explain": "Purpose asks whether data is used only for the reason given when it was collected. See Week 2 Lecture B, The six-question checklist.",
+          "feedback": {
+            "a": "The data was needed for scheduling; the issue is a new use.",
+            "c": "The scenario does not describe groups being treated differently.",
+            "d": "Transparency matters, but the question being raised is the drift from the original reason."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-q10",
+      "type": "short",
+      "points": 1,
+      "week": 2,
+      "lecture": "2b",
+      "ref": "week-02-b#pair-every-number-with-a-counter-measure",
+      "objective": "CO-11",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w02-q10-v1",
+          "prompt": "Pulse Fitness is considering a no-show fee, hoping to cut its no-show rate. In two or three sentences, name one unintended effect the fee might cause and one measure you would track beside the no-show rate to catch it early.",
+          "grading": {
+            "groups": [
+              [
+                "fewer book",
+                "book fewer",
+                "stop book",
+                "avoid book",
+                "seats go empty",
+                "empty seat",
+                "empty",
+                "attendance fall",
+                "attendance drop",
+                "late cancel",
+                "cancel just before",
+                "cancel before"
+              ],
+              [
+                "bookings per member",
+                "booking per member",
+                "bookings",
+                "membership cancel",
+                "cancellations",
+                "attendance",
+                "late cancel",
+                "complaint"
+              ],
+              [
+                "no-show rate drops",
+                "rate drops",
+                "rate falls",
+                "falling rate",
+                "rate goes down",
+                "looks like success",
+                "looks good"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "One unintended effect: members book fewer classes they are unsure about, so the no-show rate drops while seats go empty and total attendance falls. Track bookings per member per week and membership cancellations beside the no-show rate, so a falling rate paired with falling bookings reveals the problem.",
+          "explain": "A good answer names a plausible unintended effect and a counter-measure that would move the other way if people were gaming the number. See Week 2 Lecture B, Pair every number with a counter-measure."
+        },
+        {
+          "id": "w02-q10-v2",
+          "prompt": "PBMS will log how many seconds each front-desk associate takes per check-in. In two or three sentences, name one unintended effect this could cause and one measure you would track beside it to catch it early.",
+          "grading": {
+            "groups": [
+              [
+                "rush",
+                "hurry",
+                "pressure",
+                "speed target",
+                "surveil",
+                "disciplin",
+                "cut staff",
+                "reduce staff",
+                "fewer staff",
+                "staffing"
+              ],
+              [
+                "member comment",
+                "complaint",
+                "feedback",
+                "satisf",
+                "error",
+                "mistake",
+                "line at",
+                "queue"
+              ],
+              [
+                "worse member experience",
+                "worse experience",
+                "poorer experience",
+                "experience get worse",
+                "experience suffer",
+                "experience is worse"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "One unintended effect: associates rush members once check-in time is logged, or managers read faster check-in as a reason to cut desk staffing. Track member comments at the desk (and complaints or errors) beside seconds per check-in, so quicker check-ins that come with worse member experience are visible.",
+          "explain": "A good answer names a plausible unintended effect and a counter-measure that would move the other way if people were gaming the number. See Week 2 Lecture B, Pair every number with a counter-measure."
+        },
+        {
+          "id": "w02-q10-v3",
+          "prompt": "PBMS will report each instructor's class fill rate. In two or three sentences, name one unintended effect this could cause and one measure you would track beside it to catch it early.",
+          "grading": {
+            "groups": [
+              [
+                "early",
+                "niche",
+                "stop teach",
+                "drop",
+                "avoid",
+                "unpopular",
+                "fewer classes",
+                "game",
+                "inflate",
+                "overbook",
+                "quit",
+                "morale",
+                "leave"
+              ],
+              [
+                "total attendance",
+                "attendance",
+                "number of classes",
+                "class variety",
+                "variety",
+                "member satisf",
+                "turnover",
+                "feedback",
+                "complaint"
+              ],
+              [
+                "fill rate rises",
+                "fill rate goes up",
+                "fill rate improves",
+                "fill rate increases",
+                "rate rises",
+                "rate goes up",
+                "looks like success",
+                "looks good"
+              ]
+            ],
+            "full": 2,
+            "review_min": 1
+          },
+          "model": "One unintended effect: instructors stop teaching early-morning or niche classes that will never fill like a Saturday cycling class, so fill rate rises while variety and total attendance fall. Track total attendance and the number of different classes offered beside fill rate.",
+          "explain": "A good answer names a plausible unintended effect and a counter-measure that would move the other way if people were gaming the number. See Week 2 Lecture B, Pair every number with a counter-measure."
+        }
+      ]
+    }
+  ]
+}

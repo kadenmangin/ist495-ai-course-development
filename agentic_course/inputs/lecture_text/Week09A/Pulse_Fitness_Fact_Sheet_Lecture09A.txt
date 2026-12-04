@@ -1,0 +1,66 @@
+Pulse Fitness fact sheet, Lecture 09A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 9AIST 420 Systems Analysis and Design. Midterm review of Weeks 1 to 8. Use this sheet to check names, numbers and rules; the lecture script wins on
+conflicts. Every figure except the packet facts is illustrative. Nothing here is an actual exam item.
+The map, and Problems 1 to 3
+Stage questions Foundations: what is this system? Planning/SDLC: should we build it? Methodology: how will we work? Requirements: what must it do? Use
+cases: who does what? Class diagrams: what does it know? Behavior models: how does it act? Design: how is it built? Name the question first,
+then pick the tool.
+Thread Traceability: need, requirement, use case, class, behavior model, design element, test; followed both ways. Empty row = gap. Empty column =
+orphan. Crowded row = split it.
+Foundations, planning System = interacting elements as one whole with a purpose; boundary is chosen; flows are matter, energy or information; PBMS gateway sits
+outside. Contexts: technology, organization, environment. Hype cycle: Innovation Trigger, Peak of Inflated Expectations, Trough of
+Disillusionment, Slope of Enlightenment, Plateau of Productivity. SDLC: planning, analysis, design, implementation. Feasibility: technical,
+economic, organizational. An assumption is believed, unconfirmed; a constraint holds until formally changed.
+Problem 1 A payroll export: plan-driven (clear rules, low risk, weekly review, signed specs). B find-a-class screen: adaptive with an early throwaway prototype
+(unclear, medium risk, firm date, users every few days). Answer = claim, evidence, cost, mitigation; say favors, not must. Hybrid seam: shared
+Member and Booking records.
+Problem 2 (illustrative) QR check-in add-on: one-time 48,000 dollars; gross benefit 3,500 a month; running 500 a month; rule: payback within 24 months of go-live. Net
+3,000; payback 16 months; 36 months: benefits 126,000, costs 66,000, ROI about 91 percent. At 60 percent of benefit: gross 2,100, net 1,600,
+payback 30 months (rule broken). Pilot pass mark: net 2,000 = gross 2,500, about 71 percent. Keep manual lookup; local roster fallback.
+Problem 3 Look for the verb; demand a number. Six statements: business need (complaints about 150 a month to under 40); functional (promote and notify);
+non-functional (notice within 60 seconds for 95 percent, target illustrative); design wearing a requirement (blue header); two vague NFRs split and
+measured (new associate unaided after 30 minutes; load within 2 seconds for 95 percent at peak); card storage contradicts scope (gateway holds
+cards). Techniques: observation (Hawthorne), questionnaire (about 9,000 members; self-selection), JAD (dominant voices), document analysis
+(designed, not actual), interview (hierarchy bias). Matrix: FR-04 gap, UC-05 orphan (loyalty out of scope), FR-03 crowded, split. Pause: A design
+statement; B good functional; C two requirements (99.9 percent availability, illustrative target; only authorized staff view contact details).
+Problems 4 and 5: use-case and class diagrams
+Five models Class = structure; use case = functions; activity = process; state machine = life cycle of one object; sequence = information flows. Use case is
+behavioral and black-box. Encapsulation, abstraction, inheritance, polymorphism.
+Use-case defects 1 Maria: actor is a role, rename Member. 2 Gateway inside boundary: move outside (supporting actor). 3 Include arrow reversed: runs from the
+base. 4 Book includes Join Waitlist: Join Waitlist extends Book (extension point class is full). 5 Check In extends Book: delete. Tests: can the base
+reach its goal without it? Which way does the arrow point? Checklist order: actors, boundary, arrows.
+Class defects Read multiplicity both ways. 1 Backwards: one at Member, zero or more at Booking. 2 Filled diamond Studio-Equipment: equipment moves or is
+sold, so hollow (aggregation). 3 Triangle MaintenanceRecord-Equipment: plain association. 4 instructor : String: make class Instructor. 5 Stored
+bookedCount: derived, compute it. Diamond sentence: name the whole and the fate of the parts. Basic/Premium/Elite: a tier attribute, not
+subclasses. Instructor and PersonalTrainer under StaffMember earn the triangle. Booking sits between Member and ClassSession.
+Problems 6 to 8: behavior and design
+Which diagram What happens, in what order, in parallel: activity. Which object sends which message: sequence. Which states and events: state machine. What is
+kept, how many: class. Which classes depend on which: package. What each role is offered: use case. Hardware: deployment (preview). Decision
+and merge never wait; fork starts all; join waits for all. Every message is a claim on a class.
+Problem 6 Booking states: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Trace: capacityChecked [class full] to Waitlisted;
+spotOpened [next in line] to Confirmed; checkIn [class day, before class end] to CheckedIn; classEnds to Completed. Discarded: checkIn while
+Waitlisted; memberCancels while CheckedIn; memberCancels after class start. Never checked in: classEnds to NoShow. Frozen defers
+changeTier (waits in the pool; discarded if cancelled first). Guards must be exclusive, not complete; test the boundary. Illustrative 2-hour rule
+overlaps at exactly 2 hours.
+Pause (guards) No bookings ahead and fewer than three overlap at 0; repair: none against some. Waitlisted receiving checkIn: discarded, stays Waitlisted.
+Problem 7 Ce = outgoing, Ca = incoming, I = Ce / (Ca + Ce). DashboardUI 2/0/1.00; FrontDeskApp 2/0/1.00; ReportingService 2/1/0.67; ScheduleService
+2/3/0.40; WaitlistService 2/2/0.50; BookingStore 0/3/0.00; NotifyGateway 0/1/0.00. Not a grade; warning = arrow toward a less stable module:
+ScheduleService (0.40) to WaitlistService (0.50), mild. Both counts zero: undefined. Dependencies point toward the problem domain; low coupling,
+high cohesion; connascence: strength, locality, degree.
+Problem 8 Illustrative weights 5, 3, 4, 3 (fit, time, cost, risk; high cost = cheap, high risk = safe). Build 52 (3.47); cloud-only Buy 67 (4.47); Outsource 46 (3.07).
+Offline rule (30 minutes, no network) removes Buy first; recommend Build. Fifth criterion weight 3: Build 67/18 = 3.72, Buy 70/18 = 3.89, Buy still
+wins: compensatory. Time weight 6: Build 3.22, Outsource 3.06.
+Worked example, traps, next
+Change request Renee Okafor: Elite waitlist members promoted first (FR-03 gets a definition of first). 1 Context: name winners and losers; publish at sign-up. 2
+Feasibility: small, low risk, adaptive workstream; organizational lens matters most. 3 Requirement: singular, verifiable, free of design; keep ID;
+update matrix. 4 Use case: Join Waitlist still extends Book (class is full); update text, not arrows. 5 Class: tier plus creation time; no stored position.
+6 Activity and sequence: choose next waitlisted booking; ClassSession gains the operation. 7 State: no new states; guard next in line exact;
+guards exclusive across bookings. 8 Design: rule in the problem domain; Booking-Membership cycle broken with a membership-frozen event. 9
+Strategy: tier-based order is a screen in the scripted demo. No new use case, no new state.
+Nine traps 1 Symbols from the wrong end (include from base, extend from extension, diamond at whole, triangle at superclass). 2 A claim with no cost. 3 A
+score or payback hiding its assumption. 4 A hard constraint as a criterion. 5 Diagram by topic; discarded vs deferred. 6 Overlapping guards. 7 A
+diamond or triangle with no reason. 8 A verdict with no assumption. 9 Instability as a grade, or backwards. Prepare: spread recall, cold problems
+and cross-links; familiar is not recalled.
+Next Lecture 9B: midterm exam session, no lecture video, an information page (format, allowed materials, exam link). Midterm covers Weeks 1 to 8, in
+Week 9. Week 10: class and method design.

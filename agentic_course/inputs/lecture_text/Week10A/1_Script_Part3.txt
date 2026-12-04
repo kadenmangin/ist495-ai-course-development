@@ -1,0 +1,44 @@
+WEEK 10, LECTURE A, PART 3 OF 6
+Design Patterns: What They Are, and the Creational Three
+
+[ON-SCREEN FIGURES (upload as sources): 2_What_a_Pattern_Is.png at what a pattern is; 3_Gang_of_Four_Seven.png at the seven patterns; 4_Singleton.png at Singleton; 5_Builder.png at Builder; 6_Factory.png at Factory; 7_Factory_Variants_and_Test.png at variants and the test; 8_Creational_Recap.png at the recap.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 10, Lecture A, Part 3 of 6. In Part 2 we wrote three kinds of constraint: the precondition is the caller's duty, the postcondition is the supplier's promise, and the invariant is the class's own rule. A violation points at a different party each time, and we handle it by refusing, by telling the person, or by widening the contract, never by carrying on silently. Our pause exercise showed that a contract can expose a concurrency problem that a diagram hides. Now we reuse proven designs.
+
+## What a Design Pattern Is
+
+The figure on screen shows what a design pattern is. A design pattern is a reusable solution to a general design problem in a context. Read that slowly. A general problem, so it recurs. In a context, so it comes with conditions. A solution, so it is a structure of classes and the way they collaborate, not a finished piece of code. It is not a library you import, and you cannot copy and paste it. A pattern description has the same parts every time: the problem, the structure, an example, and the consequences. The last part is the one beginners skip, and it is the one that stops you from overusing patterns. Every pattern costs something. More classes, more indirection, more to explain to the next developer. If you apply a pattern to a problem you do not have, you have bought the cost without the benefit.
+
+## The Catalog
+
+The figure on screen shows the seven patterns in three families. The best known catalog is the book Design Patterns, published in nineteen ninety four by four authors who are nicknamed the Gang of Four. It describes twenty three patterns in three families. Creational patterns are about how objects get made. Structural patterns are about how classes and objects are put together. Behavioral patterns are about how objects communicate and share work. We will take seven of them, in three groups. Creational: Singleton, Builder and Factory. Structural: Facade and Adapter. Behavioral: Strategy and Observer. For each one you get the same four things: the problem, the structure in UML, a Pulse Fitness example, and the cost. By the end you should be able to say not only which pattern fits a problem, but also when none should be used.
+
+## Singleton
+
+The figure on screen shows the Singleton structure. Singleton first. The problem: exactly one object of a class must exist, and every part of the system must reach that same object. The structure is simple. The class has a private constructor, so nobody can write new. It keeps its single instance in a private static attribute, and it offers a public static operation, usually called getInstance, that returns it. In UML, static members are underlined. For Pulse Fitness, imagine an AppSettings object holding the payment gateway address and the timeouts, loaded once at startup. Every module calls AppSettings dot getInstance and sees the same values. There is no second copy that could drift out of step. Look at the diagram. SettingsScreen depends on AppSettings through the getInstance call, and the note reminds us that nobody writes new.
+
+## The Price of Singleton
+
+Now the price, because Singleton is the most overused pattern in the catalog. It creates a hidden global. Any class can reach it without saying so in its parameters, which is the common coupling we met in Lecture 8A. Tests find it hard to swap in a fake. And with several threads, two can race to create the instance. Before you reach for a singleton, ask whether the real requirement is one copy, or one copy reachable from anywhere. If it is only one copy, create the object once at startup and pass it to the classes that need it. Same single instance, no hidden global. Keep Singleton for cases where being single is a rule of the problem itself.
+
+## Builder
+
+The figure on screen shows the Builder structure. Builder next. The problem: an object has many parts or optional settings, and a constructor with a long parameter list invites mistakes. A studio manager schedules a class. Studio, topic and start time are required. Instructor, capacity and a repeat pattern are optional. A constructor taking all of those means callers pass nulls in the right positions, and sooner or later in the wrong ones. A builder collects the parts through named steps, studio, topic, starts at, capacity, and finishes with a build call that creates the product. In the modern fluent form, every setter returns the builder, so the calls chain. The original Gang of Four form adds a director and a builder interface. For ClassSession, the builder applies defaults, such as the average capacity of twenty from the case packet, and build refuses a capacity of zero. The object is only ever created in a valid state, so a builder is a natural place to enforce an invariant.
+
+## Factory
+
+The figure on screen shows the Factory structure. Factory. The problem: callers should not decide which concrete class or configuration to create, and that decision keeps changing. Pulse sells Basic, Premium and Elite tiers, and they differ in which classes a member may book and whether the waitlist gives priority. Suppose the sign up screen, the data import from ClassSpot, and the upgrade flow each contain their own if and else on the tier code. When Elite changes, that is three edits and one forgotten edit. A MembershipFactory has a create operation, often static, that takes the tier and the member and returns a Membership with the right rules attached. The three callers make one call each. One design detail is worth noticing. Members can change tier, and an existing object cannot change its class. So the factory attaches tier rules to a Membership, rather than creating a different class for each tier.
+
+## Factory Variants, and a Test
+
+The figure on screen shows the factory variants, and the test. The catalog has two formal variants of factory. In Factory Method, a subclass decides what to create. In Abstract Factory, one factory makes a whole family of related products. What we drew is the simple factory that most teams use day to day: one class, one create operation. Its weakness is that the if and else chain it hides can grow, so split it when it does. Builder and Factory are easy to blur, so here is a test. A builder assembles one object from many optional parts, in several steps. A factory makes one choice among kinds, in a single call.
+
+## Recap
+
+The figure on screen recaps the creational three. Recap. A pattern is a named solution to a recurring problem, with a structure and a cost. Singleton gives one shared instance, and a hidden global as the price. Builder assembles an object with many options and can enforce its invariants. Factory moves the choice of what to create into one place.
+
+## Bridge to Part 4
+
+That is Part 3. In Part 4, we move to the structural and behavioral patterns: Facade, Adapter, Strategy and Observer. Then we practice choosing among all seven from a problem sentence.

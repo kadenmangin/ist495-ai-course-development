@@ -1,0 +1,57 @@
+Pulse Fitness fact sheet, Lecture 05B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness: Fact Sheet for Lecture 5B (Modelling and UML)
+Week 5, Lecture B (all six parts). Use these names, numbers and terms exactly. Facts come from the lecture transcript and overview; check against the
+Pulse case packet. Same case as Lectures 3A to 5A. The use-case diagram is the canonical PBMS model.
+The case
+Company and people Pulse Fitness: four studios, three tools that do not talk to each other, about a dozen stakeholder groups. Renee Okafor is owner and sponsor. The
+sponsor never touches PBMS, so she is not an actor.
+System and boundary PBMS = Pulse Booking and Membership System. It integrates with the existing payment gateway and does not replace it: the gateway is outside,
+and there is no Process a Card Payment use case. The loyalty program is out of scope: no loyalty use case.
+Models, structure and behavior
+Why we model Four jobs: understand, explain, predict, communicate. A model reduces reality; include everything and you build a copy, omit the wrong things
+and you solve a problem nobody had.
+Two separate axes Structure (what it is made of) versus behavior (what happens over time). Black box (shows only what crosses the edge) versus white box (shows
+the inside). Not 'structure = white box, behavior = black box'. A use case diagram is behavioral and black box. Sequence diagram between
+member and whole system: black box; among internal parts: white box.
+UML and the five business models
+UML Standard notation maintained by the Object Management Group (OMG); a notation, not a method. UML 2 has fourteen diagram types in two
+families. Drawn here: class (Week 6), package (Week 8), deployment (Week 13), use case (Week 5), activity, state machine and sequence
+(Week 7).
+Views and phases Structure, behavior and deployment views. Analysis: business level (what must the system do?). Design: technology detail (how will we build it?).
+External view = black box; internal view = white box.
+Five business models Structure: class. Functions: use case. Processes: activity (swim lanes). Object life cycle: state machine. Information flows: sequence. Only the
+first is structure. All five must agree (cancel operation, step, transition, message are one behavior).
+Object-oriented thinking
+Objects and classes Booking class: bookingId, status, createdAt; confirm(), waitlist(), cancel(), checkIn(). Maria's booking: Confirmed. Dev's: Waitlisted. Ana's:
+Cancelled. Benefits: reuse, room to grow, structure mirrors the business.
+Four principles Encapsulation: private status (minus sign), changed only through operations. Abstraction: caller asks checkIn() and never sees capacity or date
+checks. Inheritance: StaffMember (staffId, name, contactInfo, employmentType) to Instructor (certifications) and PersonalTrainer (hourlyRate);
+real is-a test. Polymorphism: upcomingCommitments (illustrative, not canonical) answered differently.
+Three styles Procedural, object-oriented and functional organize the same cancel-and-promote rule differently; none is wrong. Python and JavaScript support
+all three. UML leans on the object view.
+Use case diagrams
+Use case and actors A use case is a goal an actor reaches by using the system, ending in a result of value (Book a Class yes; Click the Book button no). Actors are
+roles outside the boundary, people or systems. Primary: Member, Front-Desk Associate, Instructor, Personal Trainer, Studio Manager, Equipment
+Coordinator. Supporting: Payment Gateway (external system; purchase and renewal only). Primary on left, supporting on right.
+Relationships Association: plain line, actor to use case only. Include: mandatory, reusable behavior; dashed arrow base to included (Book a Class and
+Schedule a Personal Training Session include Verify Active Membership). Extend: optional or conditional; dashed arrow extension to base;
+extension point 'class is full' (Join Waitlist extends Book a Class; Update Equipment Status extends Log an Equipment Issue). Generalization:
+solid line, hollow triangle at the general element (Personal Trainer specializes Instructor; a Staff Member parent actor is the alternative). Neither
+include nor extend means 'happens after': Check In at Front Desk is not linked to Book a Class.
+Canonical diagram Seven actors, fourteen use cases (Purchase, Renew, Freeze, Cancel Membership; Book a Class, Cancel a Booking, Check In at Front Desk,
+Schedule a Personal Training Session, View Class Roster, Join Waitlist, Verify Active Membership, Generate Utilization Report, Log an
+Equipment Issue, Update Equipment Status), two includes, two extends, one actor generalization.
+Method, assignment and lab
+Five steps 1 Describe the system. 2 Identify actors (walk the stakeholder roster; if unsure inside or outside, ask who builds it). 3 Define goals (verb plus
+object; not Select class, not Manage Memberships). 4 Create scenarios (main flow and alternates from a numbered step). 5 Preconditions,
+trigger, postconditions. Draw includes and extends after the flows. Check In at Front Desk: precondition Confirmed booking today; trigger member
+arrives; alternate 2a offers a walk-in booking.
+Assignment 3 and Lab 1 Assignment 3: at least 6 actors, at least 10 use cases (membership, booking, front desk, equipment, reporting), at least 2 includes and 2 extends,
+a generalization if supported, five fully dressed descriptions with alternates, a trace to requirement IDs. Lab 1: validates a model (associations
+actor to use case; relationships between use cases; no duplicates, self relationships or cycles); orphan = no direct actor association (strict; an
+included use case has none).
+In-class activity 3 students, 30 minutes: one-sentence system description, at least 5 actors, at least 6 use cases (booking, check-in, equipment), two flows with
+alternates, one include and one extend with tests, peer review. Rubric: Accuracy 10, Pulse Fitness fit 8, Clarity 7.
+Links Next: Lecture 6A, structural modelling (classes). Text: Dennis, Wixom and Tegarden (DWT); OMG UML specification. Discussion prompt: an
+everyday service, two actors, three use cases, say which actor is a system.

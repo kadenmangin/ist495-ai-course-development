@@ -1,0 +1,67 @@
+Pulse Fitness fact sheet, Lecture 12B (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 12BIST 420 Systems Analysis and Design. Wireframes: purposes, fidelity, parts, states, flows, habits, checklist and review. Use this sheet to check names,
+numbers and rules; the lecture script wins on conflicts. Seat counts, class times, change times and the person named Dana are illustrative.
+What a wireframe is
+Definition A plain, unstyled drawing of one screen (a blueprint) showing structure, layout, navigation, content areas and the elements a person can act on, with
+annotations. Traditionally black, white and grey. It leaves out colour scheme, photographs, fonts and brand polish on purpose. It is more than a doodle:
+it says what is on the screen and how it behaves (Book when seats remain, Join waitlist when the class is full).
+Three purposes Structural clarification (day first or studio first? where does the waitlist action live? is My bookings a tab or behind the profile?). Generating design ideas
+(draw three versions in the time it takes to build one). Iterative, incremental improvement (draw, show, note what confused her, redraw; the logic of the
+adaptive methodologies from Week 4).
+Where it sits Lecture 12A process: use scenarios, navigation structure, interface standards, interface prototype, then evaluation. The wireframe makes the first three
+visible and begins the fourth. It inherits from use cases (each main-flow step needs an element; each alternate flow needs a state) and from the
+Booking states: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow.
+Wireframe, mockup,
+prototype
+Wireframe: structure, content and actions, not finished-looking, rarely responds, asks what belongs on this screen. Mockup: finished-looking picture, no
+behavior, asks is the look right. Prototype: responds to input, asks can people complete the task. The boundaries blur; choose the form from the
+question.
+Fidelity
+Low Boxes and generic labels (Class name, time and seats, Action); pencil, paper or whiteboard. Answers regions, order, where people go next: layout,
+navigation, information architecture (how content and functions are grouped, ordered and labelled). Change cost: minutes (illustrative). Weakness:
+hides content.
+Mid Tidy, unstyled, real words and sample data (Cycling, 6:00 a.m., Riverside, Full, Join waitlist). Answers: do the words say what will happen, do status
+words match the Booking states, do twelve roster rows fit; a long class name such as Advanced Interval Strength and Conditioning will not fit a real
+card. Up to an hour. Cannot show contrast.
+High Colour, type, icons, images, often clickable. Answers contrast, tap-target size, emphasis, feel; supports a usability session. Hours to change (restyle,
+re-export, re-link); looks finished, so people critique colour instead of structure and the team defends it.
+The rule Choose the lowest fidelity that can answer the question. Four destinations or six: low. Will Join waitlist look like a held seat: mid. Does the roster
+survive twelve realistic names: mid. Waitlisted versus Confirmed in bright light: high. Where members hesitate on a phone: high and clickable. Climb
+one rung at a time: low for structure, mid for content, high only for the few visual questions.
+Parts, states and flows
+Five parts Layout regions (header bar, navigation column, work area); navigation (console: Roster, Walk-in, PT sessions, which mirror use cases, not tables);
+content (real names and canonical Booking states); interactive elements with their enabled conditions (Check in live only on a Confirmed row;
+Waitlisted shows Not yet; CheckedIn shows Done); annotations (what the picture cannot say, such as the row changes to CheckedIn at once with no
+pop-up).
+Book a class states Default (seats left, Book, no Booking yet). Success (You are booked, Confirmed). Full class (Join waitlist replaces Book, Waitlisted). Not allowed on
+this plan (reason in place of Book, e.g. Premium plans only; a Basic member is off-peak only; no Booking created). Optional: cancel confirmation ends
+in Cancelled. Lab 6 requires default, success and full waitlist at minimum. Prevent the error: never leave Book clickable on a full class.
+Screen flow Screens are states, arrows are taps or system events, brackets are guards. Class list, tap a class, Class detail; tap Book [seats available] to Booked
+(Confirmed); tap Join waitlist [class full] to On waitlist (Waitlisted); spot opens [next in line] to Booked; tap Leave waitlist to Cancelled; tap Cancel
+[before class start] to Cancelled. A Cancel button on a Completed booking would be wrong. Bottom navigation on every screen.
+Front-desk states Roster with a Confirmed member; no booking today (offer a walk-in booking); Waitlisted member (check-in blocked); membership frozen or cancelled
+(check-in blocked and says why).
+Habits, checklist and review
+Seven habits 1 Start from a design goal (one question). 2 Choose the right size (member app on a phone; console on a tablet or kiosk, budgeted in all four studios).
+3 Keep it simple. 4 Maintain consistency (reuse Booking state names). 5 Make navigation obvious (Classes, My bookings, Membership, Profile in the
+same place; name destinations after tasks, not Hub, More, Zone; cover-the-title test). 6 Do not get attached. 7 Use a tool that fits (paper, whiteboard,
+draw.io, Figma).
+Six questions 1 Which screens are essential? 2 What is the flow (conversion funnel)? 3 Are navigation and organization usable? 4 What is each screen's goal and
+exits? 5 Which elements, content and interactive features does each carry? 6 How do parts combine into screen templates? PBMS: members have
+class list, class detail, booked, on waitlist, My bookings, Membership, Profile; front desk roster, walk-in booking, personal training check-in; managers a
+schedule view. Log an Equipment Issue needs a screen. Class list to Confirmed is three taps. Nutrition and loyalty points are out of scope. Shared
+header, message strip and bottom navigation.
+Reviewing Give a task, not a tour (show me how you would get into the Friday cycling class if it is full). Hesitation: wording. Looking for a missing button: missing
+element. Wrong card: ambiguous layout. Record findings as changes, not verdicts, and keep a log. A finished high-fidelity mockup is the wrong thing to
+take to a four-or-six navigation decision; take the low-fidelity sketch.
+Worked example, mistakes and next
+Book a class Goal: can a member tell, without help, which classes she can book and what happens if one is full? Frame: phone. Fidelity: low. Day picker first (studio
+becomes a filter). States: four, from the Book a Class main flow, the Join Waitlist extension (class is full) and the Basic off-peak rule. Mid fidelity:
+Cycling, 6:00 a.m., Riverside, 4 seats left; Full and Join waitlist; Confirmed with a quiet Cancel link; Premium plans only on a 6:00 p.m. class. Review
+fix: On waitlist reads You are on the waitlist. You do not have a seat yet. We will confirm you if a spot opens. High fidelity only for Waitlisted and
+Confirmed in bright light.
+Mistakes Starting at high fidelity; only the happy path; new words for the same status; placeholder text everywhere; skipping annotations. Quick audit: every
+alternate flow has a state, every status word matches the model, every action has a note.
+Next Lecture 13A: the physical architecture layer (server-based, client-based, client-server, two-tier, three-tier, n-tier, cloud and Internet of Things). Lab 6 (UI
+wireframe and form validator) is assigned this week; due date is on the week overview.

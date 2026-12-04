@@ -1,0 +1,52 @@
+WEEK 12, LECTURE A, PART 1 OF 6
+The Interface Is the System: HCI, Mechanisms and Layout
+
+[ON-SCREEN FIGURES (upload as sources): 2_Mia_Six_Clicks_at_the_Desk.png at the opening; 3_Five_Goals_of_Lecture_12A.png at the goals; 4_What_Users_See_and_Never_See.png at the interface is the system; 5_HCI_Layer_and_System_Interface.png at the HCI layer; 6_Command_Line_vs_GUI.png at command line and GUI; 7_Three_Mechanisms.png at the three mechanisms; 8_Layout_Three_Areas.png at the layout principle.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 12, Lecture A, Part 1 of 6. Today's topic is the human-computer interaction layer: interface principles, navigation, input and output. The lecture comes in six parts. In Part 1, we see why the interface is the system, meet the three mechanisms, and start the six principles with layout. In Part 2, we cover content awareness, aesthetics, user experience, consistency and minimal user effort. In Part 3, we try a pause exercise, then learn the four-step interface design process. In Part 4, we design navigation and begin input design. In Part 5, we cover input validation, a second pause exercise and output design. In Part 6, we redesign the Pulse front-desk check-in console from its use case, and close with the mistakes that cost the most.
+
+## Six in the Morning at Riverside
+
+The figure on screen shows Mia's six clicks at the Riverside desk. It is six in the morning at the Riverside studio, and the first cycling class starts in ten minutes. Mia, a part-time student who started at the front desk on Monday, has a line of members in front of her. Each one says a name. Mia types it into a blank search box, presses Search, opens the member record, scrolls to a tab called Bookings, picks today's class and presses a button labeled Process. Six clicks and a lot of squinting, for something that should take one tap. Then a member whose membership is frozen gets the same button, and it appears to work, and then it quietly does not. Nothing is wrong with the database. Nothing is wrong with the booking rules. The people who built this console simply never asked what Mia would be looking at. Today is about that question. The screen is where all of our modeling work finally meets a person who has about four seconds of patience. This is Lecture 12A.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. One, explain what the human-computer interaction layer is, and name its three mechanisms: navigation, input and output. Two, take a Pulse Fitness screen and audit it against the six principles of interface design, naming the principle each flaw breaks and a specific fix. Three, describe the four steps of the interface design process, plus the evaluation that closes the loop, and trace a screen back to the use case it supports. Four, design navigation, input and output for a Pulse task, choosing controls and applying the principles for each. And five, specify the five input validation checks for a form field, with a clear message for each and a decision about where each check runs. Lab 6, the wireframe and form validator, builds directly on today.
+
+## The Interface Is the System
+
+The figure on screen separates what users see from what they never see. Start with an uncomfortable fact. Users never see your class diagram. They never see the schema, the servers, or the clever state machine you drew for bookings. They see screens. They press buttons. They read what comes back. So from the user's point of view, the interface is the system. If the screens are confusing, the database behind them might as well not exist. The user interface is everything people touch and read: the displays and screens, the navigation that moves between them, the forms that capture data, and the reports and messages the system produces, whether on a screen, on paper or in another medium. This is why the interface is a critical part of building a system, not a coat of paint. And look at where it sits in our process. We designed the problem domain layer first, then the data management layer, and only now do we design the interface. That order is on purpose. The interface needs to know what information exists and which actions the business actually supports.
+
+## The Human-Computer Interaction Layer
+
+The figure on screen shows where the human-computer interaction layer sits, and how a system interface differs from a user interface. The layer that does this work has a name. It is the human-computer interaction layer, usually shortened to HCI. It sets out how people work with the system, and what kinds of input the system takes and what kinds of output it gives back. Keeping it as its own layer pays off. The screens can change without touching the business classes, and the business rules can change without redrawing every screen. Now a distinction. Interface design in the broad sense means defining how a system interacts with anything outside it, customers, suppliers and other systems. A user interface is for people. A system interface connects software to software. When the Pulse Booking and Membership System, or PBMS, sends a card payment to the existing payment gateway and gets a result back, that is a system interface. It matters, and it comes back when we talk about integration and architecture. Today, though, we are designing for people, because people are the ones with feelings about button labels.
+
+## Command Line and Graphical Interfaces
+
+The figure on screen compares a command-line interface with a graphical one. Two broad families of interface are worth naming. A command-line interface accepts typed commands, the way a Linux shell does. It is wonderfully fast for experts and nearly invisible to novices, because nothing on the screen tells you what the commands are. A graphical user interface, or GUI, uses windows, menus, icons and controls, so the options are visible and can be pointed at. Everything a Pulse member or associate touches is graphical, on a phone, on a tablet at the desk or on a laptop in the manager's office. That said, the command-line idea has not died. It lives inside graphical tools as keyboard shortcuts and search boxes, which is exactly why experienced users love them. Notice the pattern, because it comes back in a few minutes. The novice wants options to be visible. The expert wants to skip past them. A good interface will have to keep both people happy, and that tension is built into this whole topic.
+
+## Three Mechanisms
+
+The figure on screen shows the three mechanisms, with a Pulse example for each. Whatever the technology, every graphical interface does three jobs, and we will design each one separately. Navigation is how the user tells the system what to do and where to go. At Pulse that is the member app menu, the Book button and the confirmation that appears when you cancel. Input is how the system captures information, and that means forms: the sign-up form, the freeze request, the class capacity field on the manager's schedule screen. Output is how the system presents information to people and to other systems. The class list, the booking confirmation, the nightly utilization report for corporate. These are mechanisms, not stages. A single screen usually mixes all three, a menu at the top, a form in the middle and a result at the bottom. So when you audit a screen, you will ask two kinds of question. First, does it follow the general principles? Second, are the navigation, the input and the output each well designed on their own terms? We start with the general principles.
+
+## Recap
+
+Quick recap. To users, the interface is the system. The human-computer interaction layer sets how people work with it and what goes in and comes out. And every graphical interface has three mechanisms to design: navigation, input and output.
+
+## Principle One: Layout
+
+The figure on screen shows the Pulse member booking screen split into three areas. Now the six principles. Interface design has an artistic side, and no formula produces a beautiful screen. But the goal is concrete. We want interfaces that are simple, pleasing and easy to move through, and six principles turn that goal into questions you can ask of any screen. They overlap, and sometimes they pull against each other, which is where judgment comes in. The first is layout. A screen should be a set of areas, each used for one purpose, and the areas should be in the same place on every screen. Most desktop software follows one plan. The top area is for navigation, the menu and the commands that move you around. The bottom is the status area, which reports what you are doing or what is being shown. The middle, the largest area, is the work area, where forms and reports live. That is the Pulse member booking screen, and each area has one job.
+
+## Layout at Pulse
+
+For Pulse, the member app keeps four destinations in the top area on every screen: Classes, My bookings, Membership and Profile. The list of class sessions fills the middle. And a status line at the bottom says which studio and which week are showing and how many classes match. On a phone the same plan adapts. The navigation may become a bar at the bottom of the screen, because that is where a thumb reaches. But the rule survives the move. Each area has one job, and it does not wander from screen to screen. Here is why that matters in practice. A member who learns where the menu lives on the Classes screen should find it in the same spot on the Membership screen without thinking. The moment one screen puts its links in a footer, every member who lands there has to hunt, and hunting feels like the system being unreliable. Layout is a promise about where things live.
+
+## Where We Stand
+
+That covers the first part. To users the interface is the system, and the human-computer interaction layer sets how people work with it. Every graphical interface has three mechanisms to design, navigation, input and output. And the first principle, layout, gives each screen area one job and keeps it in the same place on every screen.
+
+## Bridge to Part 2
+
+That is Part 1. In Part 2, we cover the other five principles: content awareness, aesthetics, user experience, consistency and minimal user effort. We finish by auditing a draft Pulse screen.

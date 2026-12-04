@@ -1,0 +1,52 @@
+WEEK 13, LECTURE A, PART 1 OF 6
+Where Does PBMS Live? The Physical Architecture Layer and Server-Based Design
+
+[ON-SCREEN FIGURES (upload as sources): 2_Renee_Okafor_Steering_Question.png at the opening; 3_Five_Goals_of_Lecture_13A.png at the goals; 4_Layers_and_Three_Outputs.png at the layers and outputs; 5_Nonfunctional_Requirements_Drive_It.png at what drives the layer; 6_Four_Functions_Three_Hardware.png at functions and hardware; 7_Whiteboard_Grid.png at the whiteboard grid; 8_Server_Based.png at server-based.]
+
+## Welcome and Overview
+
+Welcome back. Today we are starting Week 13, Lecture A, Part 1 of 6. Today's topic is the physical architecture layer. The lecture comes in six parts. In Part 1, we see what the layer decides, the four functions every application performs, the three kinds of hardware, and the first architecture, server-based. In Part 2, we cover client-based and the client-server family: two-tier, three-tier and n-tier, with middleware. In Part 3, we compare the architectures, try a pause exercise, and cover cloud computing and the start of the Internet of Things. In Part 4, we finish the Internet of Things, then cover green IT, specifications, selection, and the four groups of nonfunctional requirements. In Part 5, we try a second pause exercise, learn the deployment diagram, and begin the worked example. In Part 6, we finish the worked example and close with the common mistakes.
+
+## The Steering Group Meeting
+
+The figure on screen shows the questions Renee Okafor asks at the steering group. The steering group is meeting about the Pulse Booking and Membership System, which everyone calls PBMS. The analysis models are done. The class diagram is signed off, the booking state machine is signed off, and the screens have wireframes. Then Renee Okafor, the owner, asks the question that none of those models answers. Where is this thing actually going to live? Do I have to buy servers? Do I put one in every studio? What happens at Harbor when the Wi-Fi drops, and what happens when we open Northside in about ten months? She is not asking about features. She is asking about machines, networks and money, with a hard deadline eight months away and a one-time budget of three hundred ten thousand dollars. Answering her is the job of the physical architecture layer, and it is today's lecture. This is Lecture 13A.
+
+## What You Will Be Able to Do
+
+The five goals are on screen. By the end of this lecture you should be able to do five things. One, name the four jobs every application does and the three kinds of hardware, and place each job on a machine in server-based, client-based, two-tier, three-tier and n-tier designs. Two, compare those architectures on cost, development effort, interface, security and scalability, and choose one for a described system. Three, explain cloud computing, the Internet of Things and green information technology, with one benefit and one risk of each for Pulse Fitness. Four, write operational, performance, security and cultural requirements that are measurable, and say what each does to the architecture. And five, read and draw a deployment diagram in the Unified Modeling Language. Assignment 5 asks you to recommend a physical architecture and defend it against case constraints, so this lecture is the toolkit for that answer, and Lecture 13B is the workshop where you use it.
+
+## One Layer Among Four
+
+The figure on screen shows the four design layers and the three outputs of the physical architecture layer. You have already designed three layers. The problem domain layer says what the system is. The data management layer says how data persists. The human-computer interaction layer says how people use it. The physical architecture layer says where all of that runs. Formally, its job is to decide which parts of the application software are assigned to which hardware. That job produces three outputs. An architecture design, which is the pattern, like three-tier. A hardware and software specification, which says what each machine must have. And a deployment diagram, which draws the result so that other people can argue with it. A good way to think of it is a floor plan. The class diagram describes the rooms and what each is for. The physical architecture decides which building they go in, how thick the walls are and where the doors to the street are.
+
+## Where the Answer Comes From
+
+The figure on screen shows what drives the architecture: nonfunctional requirements. Where does the answer come from? Not from taste, and not from whatever the vendor sells. It comes mainly from the nonfunctional requirements. Functional requirements say what the system does, such as let a member cancel a booking. Nonfunctional requirements say how well, where and under what limits it must do it. Four groups matter for this layer. Operational requirements describe the environment the system must work in. Performance requirements say how fast, how many and how often available. Security requirements say who may do what and how well it is protected. And cultural and political requirements capture local customs, laws and the power relationships inside the organization. We will look at each group properly later, once we know what choices exist. For now, remember this. You can have a perfect class diagram and still fail on a Saturday morning, because nobody asked what happens when the network is slow.
+
+## The Four Functions
+
+The figure on screen shows the four functions every application performs, and the three kinds of hardware. Now the raw material. Every application, from a spreadsheet to PBMS, does four jobs. Presentation logic shows information to the user and takes their input. On the member app, it is the class list and the Book button. Application logic applies the business rules from your analysis models. Does her membership allow this class, are seats left, who is next on the waitlist. Data access logic reaches stored data on request, usually with Structured Query Language, or SQL. Count the confirmed and checked in bookings for session eight twelve. Insert a new booking. And data storage keeps the data durably, with backups, so that a crash does not erase last Tuesday. Memorize these four. The whole lecture is one question asked four times. On which machine does each of these run?
+
+## The Three Kinds of Hardware
+
+Hardware comes in three kinds. Client computers are what people touch to get input and output. Desktops, laptops, tablets and phones. Servers are larger or shared computers that store software and data and answer requests from many clients. And the network is what connects them, which varies enormously, from a wired gigabit link in a server room, to a studio's Wi-Fi, to a member's phone on mobile data. Read the case packet carefully on this point. It says Wi-Fi exists at every studio, but it was not built with a business-critical system in mind. Architecture decisions should not assume enterprise-grade connectivity. That one sentence is going to decide several things for us before the lecture is over. Keep it in your head. The weakest link in the network is part of the design, not an afterthought.
+
+## The Whiteboard
+
+The figure on screen shows the whiteboard grid we will fill in for the rest of the lecture. Let's start a whiteboard that will grow for the rest of the lecture. Across the top, our four functions. Down the side, the places a function could run for Pulse. A member's phone, which Pulse does not own, cannot update and cannot trust. A front-desk tablet, which Pulse buys, but which sits behind a weak Wi-Fi link. And a server somewhere that Pulse controls, in a studio back room or in a provider's data center. Now we can phrase today's problem exactly. Fill in the grid. For each function, pick a column. Server-based, client-based and client-server are just three different ways to fill it in, and each has a different effect on cost, on how quickly rules change, on what travels over the network, and on what survives when the network does not. Let's see them, starting with the oldest.
+
+## Recap
+
+Recap. The physical architecture layer assigns software to hardware and produces an architecture, a specification and a deployment diagram. It is driven by nonfunctional requirements. Every application has four functions, presentation, application logic, data access and storage, and three kinds of hardware, clients, servers and the network. Architectures are just different ways to place the four on the three.
+
+## Server-Based Architecture
+
+The figure on screen shows the server-based architecture. The first architecture is server-based. The server performs all four functions. The client is a terminal, a screen and a keyboard with no logic at all. When a user presses a key, only the keystroke travels to the server, and what comes back is a finished screen. The server might be a mainframe, or any central computer, and a web site that builds every page on the server is a modern cousin. Look at what this gives you. Simplicity. One place to secure, one place to back up, and one place to change a rule, so a change is made once and everyone has it. It works very well when demand is modest. Now look at what it costs. Every user makes the server do all the work, so response time degrades as demand grows, and the only way to scale is to buy a bigger server. It is also a single point of failure, and every tap needs a live connection.
+
+## Server-Based at Pulse
+
+Imagine Pulse built PBMS this way. One big machine in a back room at Riverside, with every studio connected to it. At the start it might be fine. About nine thousand members, a few hundred check-ins a day. But think about what has been concentrated in that box. Every screen for every member, every rule, every query. Add a fifth studio and the only lever is a bigger machine, which gets expensive quickly. And when the Riverside power fails, or the link to Harbor does, that studio has nothing. Not a slow system, no system. The case packet says growth is blocked on a design that scales to a fifth and sixth location. Server-based has real uses, where central control matters more than anything else. For Pulse, scalability is a requirement, and this architecture is weak at it.
+
+## Bridge to Part 2
+
+That is Part 1. The physical architecture layer assigns the four functions to the three kinds of hardware, and server-based puts all four on one server. In Part 2, we turn to the other architectures, starting with client-based.

@@ -1,0 +1,48 @@
+WEEK 13, LECTURE B, PART 5 OF 6
+Testing the Diagram: Failure Walkthroughs, Six Drawing Errors and Three Deliverables
+
+[ON-SCREEN FIGURES (upload as sources): 2_Failure_Walkthrough_Method.png at the method; 3_Scenarios_Wifi_and_Instance.png at two scenarios; 4_Scenarios_Database_Gateway_Tablet.png at three more; 5_Human_Scenarios_N6_N7.png at the human scenarios; 6_A_Good_Walkthrough_Finds_Something.png at a finding; 7_Six_Drawing_Errors.png at the six errors; 8_Three_Deliverables_Agree.png at the deliverables.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture B, Part 5 of 6. In Part 4 we ran the deployment diagram workshop. The seven steps run constraints first and tests last. We built the PBMS diagram in six passes: clients, studio network, application tier, data tier, outside systems and labels. We sized every node with an illustrative specification, and tried a pause exercise on Northside opening.
+
+## The Failure Walkthrough
+
+The figure on screen shows the failure walkthrough method. Step seven of the workshop is testing, and the test is a failure walkthrough. A deployment diagram is a model of failure as much as a model of structure. Take a scenario, find the node or the path on the drawing that fails, say what the user experiences, and name the requirement under test. Do it in a table with three columns, scenario, what fails on the drawing, and requirement under test. The method matters because it is cheap. You are not building anything. You are pointing at a picture and asking what happens next. A team that does ten of these in half an hour finds problems that would otherwise appear in production, and the problems are found by asking about the physical world, not by reading the code. If you cannot point at the thing that fails, your diagram is not detailed enough yet.
+
+## Scenarios One and Two
+
+The figure on screen shows the first two scenarios. First scenario. The Harbor studio loses Wi-Fi for twenty minutes. On the drawing, the Wi-Fi path between the tablet and the router fails. Because the tablet holds the roster and the queue, it keeps checking in booked members from its own copy, and it queues the events. When the link returns, the queue syncs upward and the server applies the transitions. The requirements under test are N two directly, and N one, because the desk answer never waited for the network. Second scenario. One application instance crashes during a patch. On the drawing, one of the two instances behind the load balancer goes dark. The balancer sends traffic to the other, and users notice nothing. The requirement under test is N three. Notice that in both scenarios the diagram does the explaining. You point to a path or to a node, and the answer follows from the structure you drew.
+
+## Three More Scenarios
+
+The figure on screen shows three more scenarios. Three more scenarios. The primary database fails. On the drawing the database server goes dark, and the standby is promoted. Booking is briefly unavailable during the switch, which is why failover time belongs in the requirement. N three is under test. The payment gateway is down. The external node fails, bookings and check-ins continue, and renewals wait. Because of D four, PBMS handles no card data either way, so there is nothing to protect or lose, and N four holds. A tablet is left in a taxi. The tablet node is gone. The roster on it is encrypted, it contains at most that day's data, and a remote wipe is sent. The audit log lists what that tablet's session could reach. That tests N five. Notice that every row has a requirement in the last column. If a scenario tests nothing, drop it. If a requirement is tested by no scenario, write one.
+
+## The Human Requirements
+
+The figure on screen shows the scenarios that test the human requirements. Notice that all the scenarios so far are technical failures. A good set of walkthroughs also covers the human requirements, or the cultural one never gets tested. N seven says a new associate checks in unaided after a fifteen-minute walkthrough. So write a scenario for it. A new hire starts a Saturday shift, gets fifteen minutes of walkthrough, and then faces the first queue. What on the drawing matters? The browser console, which looks like the booking page the associate already knows, and the auto-lock from D five, which adds an unlock step. The scenario does not need the diagram to answer it. It tells you what to put in the usability test plan: time a new volunteer through the walkthrough and watch the unlock. In the same table, add Northside opening, which tests N six. A set of scenarios should touch every requirement at least once, including the ones that are about people.
+
+## A Walkthrough That Finds Something
+
+The figure on screen shows a walkthrough that finds a weakness, and the three things every finding changes. A walkthrough that finds nothing should make you suspicious. A good one produces findings. Look at the report job on our diagram. It shares the application virtual machine with the application package. Ask what happens when a manager runs a heavy monthly utilization report during Saturday check-in. The report competes for the same processors as the check-in requests. That finding is not a drawing error. It is a design weakness that the picture made visible, and we will fix it in the worked example. The discipline is this. Every finding changes three things together: the diagram, the trace matrix and the decision log. If you fix only the drawing, the log still describes the old design. If you fix only the log, the next reviewer will find the old drawing and wonder which one is right.
+
+## Errors One to Three
+
+The figure on screen shows the six drawing errors. Now the six drawing errors that reviewers find again and again. Number one, the tablet talks straight to the database. Business rules and database credentials would then live on a device in a studio. Route the path through the application server. Number two, a class drawn as a node. BookingService is a component, a piece of software design. On a deployment diagram you show the artifact that packages it, placed on a node that can run it. Number three, someone else's system sits inside your boundary. The payment gateway is run by another organization. Draw it outside, with a labeled path. Pulse deploys nothing on it and does not run it. The test for number three is to ask who gets paged at three in the morning if it breaks. If the answer is not Pulse, it belongs outside the line, though it still belongs on the picture.
+
+## Errors Four to Six
+
+Number four, a communication path with no protocol. Label every path, whether HTTPS, Wi-Fi or SQL over TLS. The label is what lets a reviewer check speed and security, and a bare line invites everyone to imagine a different protocol. Number five, one box called Server holds everything. Website, application and database schema side by side in one node. Separate nodes or execution environments for web, application and database, so that failure, patching and security can be reasoned about one role at a time. Number six, the deploy arrow points the wrong way. A deployment dependency runs from the artifact to the node it is deployed on. Or, better, nest the artifact inside the node and skip the arrow, which says the same thing more cleanly. That last one is the easiest to get wrong, because most arrows in a diagram point from the thing that needs to the thing that provides.
+
+## Three Deliverables
+
+The figure on screen shows the three deliverables, and how they must agree. Finish every workshop with three deliverables, the diagram, the trace matrix and the decision log, and make sure they agree. If the diagram shows a standby database, the log has a D three entry and the matrix has a green cell for N three. Teams that keep the three in step find that reviews are short, because a reviewer can start from any one and check the others. Teams that let them drift apart find that every review begins with the same sentence. Which one is right? Put all three in the project repository as the architecture baseline. The construction team will build from them, the testers will derive nonfunctional test cases from the log, and the hosting partner will price from the specification. They are a small set of documents that do a surprising amount of work.
+
+## Recap
+
+Recap. Test the diagram with failure walkthroughs, each tied to a requirement, including the human ones. Every finding updates the diagram, the matrix and the log together. Watch for the six common errors, and keep the three deliverables in agreement before anyone builds from them.
+
+## Bridge to Part 6
+
+That is Part 5. Test the diagram with failure walkthroughs, watch for the six common errors, and keep the diagram, the matrix and the log in agreement. In Part 6, we run the whole path on the Pulse case, and close with the five common mistakes.

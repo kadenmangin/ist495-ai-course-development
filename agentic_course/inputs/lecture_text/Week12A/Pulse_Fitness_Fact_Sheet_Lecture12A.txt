@@ -1,0 +1,69 @@
+Pulse Fitness fact sheet, Lecture 12A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 12AIST 420 Systems Analysis and Design. The human-computer interaction layer: interface principles, navigation, input and output. Use this sheet to check
+names, numbers and rules; the lecture script wins on conflicts. The capacity limit of 40, the Riverside 6 a.m. class and the booking number in the worked
+examples are illustrative.
+The interface and the HCI layer
+Interface is the system Users never see the class diagram, schema, servers or state machine. They see screens, press buttons and read what comes back. The user interface
+is displays and screens, navigation, forms that capture data, and reports and messages. Design order: problem domain layer, data management layer,
+then the interface.
+HCI layer Sets how people work with the system, what input it takes and what output it gives. A separate layer: screens change without touching business
+classes, and rules change without redrawing every screen.
+User and system interface A user interface is for people. A system interface connects software to software, such as PBMS sending a card payment to the existing payment
+gateway and getting a result back.
+Command line and GUI Command line: typed commands, fast for experts, invisible to novices. GUI: windows, menus, icons and controls, so options are visible. Everything
+Pulse members and associates touch is graphical (phone, desk tablet, manager's laptop). The command-line idea survives as shortcuts and search
+boxes.
+Three mechanisms Navigation (member app menu, Book button, cancel confirmation), input (sign-up form, freeze request, class capacity field), output (class list, booking
+confirmation, nightly utilization report). One screen usually mixes all three.
+The six principles and the audit
+Layout Areas with one purpose each, in the same place on every screen: navigation on top, status at the bottom, work area in the middle. Member app:
+Classes, My bookings, Membership, Profile on top; class list in the middle; a status line with studio, week and number of classes matching. On a phone
+the menu may move to a bottom bar.
+Content awareness Users tell where they are and what is shown with least effort: title, breadcrumb (Classes > Riverside > This week), a chip for each active filter, and
+labels that say what a value means (Freeze starts, not Date).
+Aesthetics Less is more; white space separates groups; restrained color; readable type (rules of thumb are starting points: test with real users). Never let color
+carry meaning alone: write the word Full. White space costs scrolling, so a manager may want a dense table and a member on a phone a looser list.
+User experience Novices need ease of learning, experts ease of use. Serve both: 0 seats left plus a waitlist note for a newcomer, a Book again shortcut for a regular.
+The front desk has new associates (learnability) doing about 180 check-ins on a weekday (speed).
+Consistency Navigation, terminology, forms and reports. Booking states: Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow. Held, OK
+and Active for one Confirmed booking is the defect. Same Book button place and color; Cancel booking never becomes Release. Standards are
+consistency written down.
+Minimal user effort Fewest clicks, taps and keystrokes; the three-click rule is a rule of thumb. About 180 check-ins a weekday times 2 extra clicks is 360 clicks a day at one
+studio. Defaults: home studio preselected, date starts on today.
+Audit method Sort each defect under the principle it breaks, naming the principle by the nature of the fix, and write defect, principle, fix. The widget has 11 defects
+and nine areas (six principles plus navigation, input and output); its scores are a teaching device.
+The design process
+Four steps, then evaluation 1 Use scenarios (one path through a use case, in the user's words). 2 Navigation structure (screens and routes, drawn as a tree with click counts). 3
+Interface standards (terms, button placement, layout, colors, message pattern, date format). 4 Interface prototype (wireframe, storyboard, interactive).
+Evaluation: audit against the principles, walk a scenario, or watch real users; findings feed the next round.
+Use case six Check In at Front Desk. Main flow: the associate selects the member from today's roster; the system verifies the booking is Confirmed and the class
+has not started, marks it CheckedIn and shows a confirmation. 2A: no booking today, the system offers a walk-in booking. 2B: membership frozen or
+cancelled, check-in is blocked until resolved.
+Member app navigation Home 0 clicks; Classes, My bookings, Membership, Profile 1 click; class day list, booking detail, plan options, edit details 2 clicks; class detail (book or
+join the waitlist) and confirm cancel 3 clicks. Phone constraints: thumb-sized controls, no hover, divided attention, readable text, stricter three-click rule.
+Design phone first; the front-desk console is a tablet.
+Navigation, input and output
+Navigation Prevent mistakes: a full class shows Join Waitlist, not Book and Error 409. Simplify recovery: undo, or a confirmation that names the consequence
+(Cancel Tue 6:00 am Cycling? Your seat passes to the waitlist.). One grammar order: the Pulse console selects the member first, then the action.
+Controls: language (search box), menus (short, grouped), messages (confirmation, acknowledgment, error, delay, help).
+Input Online (processed as entered: booking) or batch (later: nightly billing run; report problems afterward). Capture data at the source; minimize keystrokes.
+Controls: text box, number field, selection controls (radio buttons, check boxes, drop-downs, sliders, date pickers). A value that cannot be typed cannot
+be mistyped.
+Five validation checks In order: completeness (email blank), format (kai.lee at example), range (start date last month; capacity 400 against a limit of 40), consistency (freeze
+ends before it starts), database compatibility (email already has an account). The first three need only the field and can run in the browser; the last two
+need other fields or stored data. The server repeats all five. A good message says what is wrong, how to fix it, and keeps what was typed.
+Output How the report will be used; manage information load (exception report, about 160 classes a week); minimize bias (no-show rate about 12% now,
+target 6 to 8%; honest axis). Forms: detailed, summary, exception, turnaround (printed equipment inspection sheet), graph (line over time, bars across
+studios, label axes and units).
+Worked example, mistakes and next
+Check-in console Draft: blank search box, Search, member record, Bookings tab, today's booking, Process: six clicks, Process always enabled. Redesign: opens on
+today's roster for this studio with a class selector; check-in is one tap on a Confirmed row; no booking shows Walk-in booking; frozen shows
+Membership frozen in words and color plus a help message. Closing report: Bookings never checked in, grouped by class, count at the top. Case
+packet: about 20 front-desk associates, many part-time students with high turnover; about 150 booking complaints a month.
+Walk-in validation Member from a search (completeness); class from a list (selection control); seat available (database check, on the server inside the booking: This class
+just filled. Offer the waitlist?); membership active (consistency with the member record, on the server).
+Mistakes Interface as decoration, or rules of thumb as laws; I like it instead of principle and fix; a live button that cannot succeed; browser-only validation;
+messages for the system (Invalid input, Error 409, Booking 48213 processed, status 2).
+Next Lecture 12B: wireframes (fidelity, habits, checklist). Lab 6 (UI wireframe and form validator) and Assignment 6 (builds on the interface work) are
+assigned this week; due dates are on the week overview.

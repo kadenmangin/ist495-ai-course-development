@@ -1,0 +1,44 @@
+WEEK 8, LECTURE B, PART 3 OF 6
+The Hybrid Option, the RFP, and Evidence from Vendors
+
+[ON-SCREEN FIGURES (upload as sources): 2_Pause_Hybrid_Question.png at the pause exercise; 3_Pause_Hybrid_Answer.png at the answer; 4_Why_Hybrid_Fits.png at why a hybrid fits; 5_Hybrid_Seam.png at the seam; 6_RFP_Eight_Parts.png at the RFP; 7_Fit_Gap_and_Demo.png at fit-gap and the demonstration; 8_Contracts.png at contracts.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 8, Lecture B, Part 3 of 6. In Part 2 we compared custom, packaged and outsourced options on control and fit, time to value, integration, risk, skills and lock-in. Custom fits best and costs the most time. A package is fastest, with a likely gap at equipment tracking. Total cost of ownership counts running, change and exit costs, and every option has hidden costs. A cost comparison is fair only when each option does the same job. Now a short exercise, using the hybrid option.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. The hybrid option has a core line of one hundred twenty thousand dollars. The other one-time lines add up to one hundred seventy thousand. The ceiling is three hundred ten thousand. One, what is the one-time total? Two, if the core line overruns by twenty percent, does the total still fit? Three, roughly how much overrun can it absorb?
+
+## The Answer
+
+The answer is on screen. Here is how that comes apart. The one-time total for the hybrid is one hundred twenty plus one hundred seventy, which is two hundred ninety thousand, so there are twenty thousand dollars of headroom. Now suppose the core line overruns by twenty percent. Twenty percent of one hundred twenty thousand is twenty-four thousand, so the total becomes three hundred fourteen thousand, which is four thousand over the ceiling. So no, it does not fit. And twenty thousand of headroom on a one hundred twenty thousand dollar line is about sixteen and two thirds percent, so call it sixteen percent of room. That is the real finding. The hybrid is feasible, not safe. An analyst who says it fits and stops has hidden the most important fact, which is how little slack there is. Say it in the memo, and say what you would do about it, such as a price cap in the contract, or a smaller first release for the custom module.
+
+## Why a Hybrid Fits Pulse
+
+The figure on screen shows why a hybrid fits Pulse. Now the option nobody at the meeting suggested. Look at what PBMS actually contains. Booking and membership management are mainstream functions, which mature products handle well, and Pulse gains nothing from writing another booking calendar. Equipment tracking is a smaller, Pulse-shaped need. There are about thirty-five major items in each studio, each with a condition status and a maintenance history, and corporate wants downtime reported across studios. Most booking platforms do not offer that. A hybrid buys the first and builds the second. In the next figure, the bought platform is blue, and the equipment tracking and cross-studio reporting components are amber, built by or for Pulse. The platform keeps its dependence on the external payment gateway, so Pulse still does not rebuild payment processing, exactly as the case packet says. The hybrid gets a package's speed where speed matters and a custom system's fit where fit matters.
+
+## The Seam
+
+But a hybrid has a price, and the diagram shows it. The dashed frame is the seam, the place where the bought part meets the built part, and Pulse owns and maintains everything inside it. Read the arrows. Equipment tracking needs the studio and staff directory from the platform, so it knows which studio a machine belongs to and who the coordinator is. Reporting needs the platform's booking export and the equipment status. Each arrow is an interface that can change on the vendor's schedule, not Pulse's. That makes the interfaces the first thing to test, before price. If the chosen platform has no directory interface and no usable export, the seam would have to be built from screen scraping and spreadsheets, and the hybrid collapses into a tangle. So when you write the request for proposal, make the interfaces a mandatory requirement, not a nice-to-have.
+
+## The Request for Proposal
+
+The figure on screen shows the eight parts of an RFP. How does Pulse get comparable answers from several suppliers? With a request for proposal, an RFP, which asks each of them the same questions in the same format. Lighter tools exist. A request for information just learns what is on the market. A request for quote asks for a price on a defined item. For a decision this size, an RFP is the usual tool, and a good one has eight parts. Background and goals. Scope, copied from the case packet, so nobody bids on payment processing. Mandatory requirements, stated as pass or fail, such as ready for phased conversion by month seven and able to add a fifth studio without a redesign. Desirable requirements, the numbered functional and nonfunctional requirements, each answered as supported, configurable, workaround or not supported. A pricing format that separates one-time from recurring costs and names the price for a fifth studio. The evaluation method, stated in advance. Supplier information. And a timeline that ends inside month four.
+
+## Fit-Gap and a Scripted Demonstration
+
+The figure on screen shows an illustrative fit-gap result, and a scripted demonstration. Then comes evidence. A brochure says what a product can do. A fit-gap analysis says what it does for Pulse. Take the numbered functional requirements from your requirements table and mark the product against each. In an illustrative case, booking, the waitlist, the front-desk list, the instructor roster and status display come back supported. Auto-promotion with Elite priority and the membership changes come back configurable, to be proved. Reporting is a workaround for the equipment downtime measure. And cross-studio equipment visibility and logging an equipment issue come back not supported. That one table already tells the story of the hybrid. Then remove the gloss with a scripted demonstration. Pulse writes the scenario and the vendor performs it live. An Elite member and a Premium member are both waitlisted for a full cycling class, a confirmed member cancels, and the vendor must show who is promoted and why.
+
+## Contracts
+
+The figure on screen shows the contract types, and what every contract needs. Contracts matter whether Pulse buys a platform or hires a firm for the equipment module. A fixed-price contract suits work whose scope is clear, because the supplier carries the cost of its own estimating error. It suits uncertain scope badly, because suppliers pad their bids and then argue over what the specification meant. Time and materials suits uncertain scope, but it gives the buyer no cost ceiling, which clashes with a fixed budget like Pulse's. Whichever you choose, tie payments to acceptance tests that come straight from your use cases, so that done means the main flow and the alternate flows work. Agree who owns the code and the data. And require help with an exit, because every supplier relationship ends one day. These are the protections that turn the lock-in we discussed earlier from a worry into a managed risk.
+
+## Recap
+
+Quick recap. A hybrid buys the mainstream capability and builds the Pulse-shaped one, and the seam between them is Pulse's to own. An RFP gives suppliers the same questions. A fit-gap analysis and a scripted demonstration turn claims into evidence. Contracts should tie payment to acceptance tests and protect exit.
+
+## Bridge to Part 4
+
+That is Part 3. A hybrid buys the mainstream capability and builds the Pulse-shaped one, and Pulse owns the seam. In Part 4, we bring the options together with a weighted decision matrix, see the trap it hides, and learn to test the hard constraints as screens before any scoring.

@@ -1,0 +1,60 @@
+Pulse Fitness fact sheet, Lecture 13A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 13AIST 420 Systems Analysis and Design. Physical architecture layer: server-based, client-based, client-server, cloud and IoT. Use this sheet to check
+names, numbers and rules; the lecture script wins on conflicts.
+Layer and architectures
+Four functions Presentation logic (the screen), application logic (the rules, such as Elite waitlist priority), data access logic (queries, such as counting confirmed
+bookings), data storage (keeping bookings safe through a power cut). Three hardware kinds: clients, servers, network. Habit: name the function first,
+then the machine.
+Server-based All four functions on one server; the client is a terminal (keystrokes in, screens out). Simple and controlled; scales only with a bigger machine; single
+point of failure; every tap needs a live connection.
+Client-based Three functions on the client; a file server only stores files, so whole files travel, concurrent changes collide (Priya and Marcus, 19 of 20 seats), locking
+makes everyone wait, and rules sit on every computer. Fine for one coordinator and a few hundred items. Test: if the server only stores and ships files,
+it is client-based.
+Client-server The server understands the data: it receives a question and returns an answer. Two-tier: thick client (presentation and application logic) plus database
+server; rule change problem returns. Three-tier: thin client, application server, database server; a rule changes in one place; cost is more machines and
+development. N-tier splits application logic further; middleware translates between tiers. Each extra tier needs a named reason.
+Comparison Six rows: scalability, hardware and network spend, development cost, ease of build, screen richness, central control and security. Client-server wins on
+spend and scalability, costs most to develop; client-based cheapest and easiest, weak on control and growth; server-based most control, least
+interface richness. Tendencies, not laws.
+Cloud, IoT and green IT
+Cloud (NIST) Five characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service. Built on virtualization. IaaS:
+provider supplies hardware layer (VMs, storage, networks); you run OS, runtime, application. PaaS: adds OS and runtime. SaaS: complete application;
+you manage content and users. Public, private, hybrid. Challenges: performance and the studio link, lock-in, shared security.
+IoT Objects with built-in computing and network capability: general-purpose (phones, tablets) and specialized (wearables, smart locks, sensors). Three
+questions: how does it connect, where is its data filtered (device, gateway, cloud), who may see it. TACT: affordances and constraints, and who carries
+the limits.
+Green IT E-waste, efficient data centers, smart grids, paperless operations. Claim a direction, not a number, unless measured.
+Specification and selection
+Four steps Decide the software per machine; list the hardware; write the least each machine must have; judge vendor proposals against the minimums. Written
+once per machine type.
+Illustrative spec Tablet: 4 GB memory, 64 GB flash. Manager laptop: Intel Core i5, 16 GB, 512 GB SSD. Application server VM: 4 virtual processors, 16 GB. Database
+server: 8 virtual processors, 32 GB, 500 GB SSD, daily backup. Check values against what ships (there is no Core i6).
+Seven factors Functions and features; performance; legacy systems (payment gateway, FitBill); hardware and OS strategy; cost of ownership (weigh most carefully);
+political preferences; vendor performance.
+Nonfunctional requirements
+Four groups Operational (technical environment, system integration, portability, maintainability). Performance (speed, capacity, availability). Security (system value,
+access control, encryption and authentication, malware control). Cultural and political (customization, legal, multilingual, unstated norms).
+Testable Fast is a wish; a lookup under two seconds for 95 percent of requests (assumed) is testable. 99% allows 87.6 hours down a year; 99.9% about 8.76
+hours. Rewrite: booking and check-in available at least 99.9 percent of each month, and check-in continues at a studio whose link is down.
+Deployment diagram
+Notation Node (3D box; where things run); device (physical, stereotype); execution environment (software node); artifact (rectangle inside its node, the thing that
+runs). Component, interface (lollipop provides, socket needs). Solid line = communication path with a protocol label (multiplicity at the ends). Dashed
+arrow = dependency. Type level for architecture; instance level later.
+Seven steps Identify nodes and artifacts; understand relationships; gather requirements; draw nodes and artifacts; connect with labeled paths; add detail; document
+assumptions and decisions.
+Worked example (PBMS)
+Case facts Four studios and Northside in about ten months; about 9,000 members; about 160 classes a week, average capacity 20 (3,200 seats); 180 check-ins
+per studio on a weekday, 250 on a weekend; weak Wi-Fi; ClassSpot small-business tier ends in 8 months; $310,000 one-time budget, hosting
+separate. Illustrative: 600 taps in 2 minutes is about 5 requests a second.
+Answer Three-tier client-server in the cloud (server-based, client-based, two-tier eliminated). Phone: member app. Tablet: console and local cache. Laptop:
+browser. Application server: pbms web, services, gateways. Database server: Pulse database. External: payment gateway, message provider. HTTPS
+from clients; SQL over TLS to the database; no client-to-database line.
+Failures Link drops: tablet works from cache and queues; new bookings wait; phones on mobile data work; dashboard unavailable. Application server fails: all
+booking lost, run more than one copy. Gateway fails: sign-ups and renewals queue. Hardware check: $18,000 for 18 stations at about $1,000
+(assumed), four per studio plus two spares.
+Mistakes and next
+Mistakes Calling two-tier client-based; more tiers always better; cloud solves security; wrong notation (dashed for traffic, no protocols); vague specs and
+hardware before requirements.
+Next Lecture 13B workshop: full PBMS deployment diagram with Northside, requirement-to-decision mapping. Bring your sketch and eight requirements.
+Assignment 5 part B; due date on the week overview.

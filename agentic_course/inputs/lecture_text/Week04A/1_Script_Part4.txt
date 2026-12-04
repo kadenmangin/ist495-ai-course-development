@@ -1,0 +1,56 @@
+WEEK 4, LECTURE A, PART 4 OF 6
+Scrum, DevOps, Custom Methodologies and the Unified Process
+
+[ON-SCREEN FIGURES (upload as sources): 2_Scrum_Roles_Sprint_Artifacts.png at the Scrum sections; 3_DevOps_Pipeline.png at the DevOps sections; 4_Unified_Process_Grid.png at the Unified Process sections.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture A, Part 4 of 6. In Part 3 we practiced choosing a rapid application development variant, then saw that object-oriented analysis and design is use-case driven, architecture-centric and iterative. We read the Agile Manifesto, with its four values and twelve principles, and we saw how Extreme Programming turns agile into engineering practice. Now we turn to Scrum, which manages the work, and then to DevOps, custom methodologies and the Unified Process.
+
+## Scrum: The Three Roles
+
+The figure on screen shows the three Scrum roles, one sprint, and the three artifacts. Now Scrum. Scrum is a lightweight framework for developing complex products in short cycles. It is defined by a small number of roles, events and artifacts, not by engineering practices. There are three roles. The Product Owner is one person, accountable for maximizing the value of the product. The Product Owner owns the product backlog, orders it, and speaks for the stakeholders. The Scrum Master is accountable for the team's effectiveness in using Scrum. That means coaching, removing obstacles and protecting the team's focus. It is a servant leader, not a project manager who assigns tasks. The developers are the people who build each increment. They are cross-functional and self-managing, which means they decide how to turn backlog items into working software. Now a correction. Some materials call Scrum the most chaotic methodology and say it has no leader. Neither is accurate. Scrum is quite structured. What it lacks is a manager handing out tasks.
+
+## Scrum: Sprints, Events and Artifacts
+
+The work happens in sprints. A sprint is a fixed-length cycle, one month or less, that ends with a usable increment of the product. Inside the sprint, there are four recurring events. In Sprint Planning, the team chooses what it will build and how. The Daily Scrum is a short daily check-in among the developers to coordinate the next day. At the Sprint Review, the team shows the increment to stakeholders and gathers feedback. At the Sprint Retrospective, the team inspects its own way of working and decides what to change. Three artifacts carry the work. The Product Backlog is the ordered list of everything that might be built. The Sprint Backlog is the items chosen for this sprint with a plan to deliver them. The Increment is the usable result. For Pulse Fitness, a sprint goal might be that a member can join the waitlist for a full class. Instructors react at the Sprint Review, and the retrospective asks whether the front desk can learn the screens quickly.
+
+## Scrum and XP Together
+
+Scrum and XP are not rivals. They answer different questions. Scrum manages the work. It gives you cadence, a backlog and a small set of roles. XP supplies engineering discipline. It tells you how to write code that stays changeable. Many teams combine them, running Scrum's rhythm with XP's tests and integration. A team that runs Scrum without engineering discipline can look fast for a few sprints, then slow down as defects pile up and every change becomes risky. Scrum has genuine challenges worth knowing. It works best with one team of about ten people or fewer, so larger efforts need several teams and a scaling approach. It needs a Product Owner who is truly available, because a backlog nobody can order starves the team. And it asks the organization to let the team manage itself, which some managers find harder than any technique. These are practical limits, not signs of chaos.
+
+## Recap
+
+Recap. Extreme Programming builds on communication, simplicity, feedback and courage, with tests as the safety net. Scrum is a lightweight framework with a Product Owner, a Scrum Master and developers, fixed-length sprints and self-managing teams. It is structured, not chaotic. The two combine well.
+
+## DevOps
+
+The figure on screen shows the traditional handoff above, and the DevOps pipeline below. Next, DevOps. Traditionally, development teams build software and hand it over to operations staff, who run it. The handoff is where releases become slow and risky. Developers say it worked on my machine. Operations says it breaks in production. DevOps joins development and operations into one effort, so operations people are part of the team, and everybody shares responsibility for the system once it is live. It draws on agile ideas and on lean manufacturing, which pursues a steady flow of small batches and the removal of waste. The goal is to shorten the distance between a change that someone wrote and a change that is safely running for real users. Notice that this is not a way to discover requirements. DevOps is a cross-cutting set of practices. It pairs with almost any development approach, which is why it is often better described as a cultural and technical practice than as a methodology on a par with waterfall.
+
+## DevOps Practices and the Pulse Payoff
+
+The core practices are easy to name. Continuous integration means developers merge small changes into a shared code base often, and every merge triggers an automatic build and test run. Continuous delivery means the software is always kept in a releasable state. Continuous deployment goes a step further, so every change that passes the automated checks goes to production without a manual release ceremony. Monitoring and logging mean the running system reports its own health, so the team finds problems before users do. And infrastructure as code means servers and environments are described in version-controlled files, so they can be rebuilt reliably. Another correction. Some summaries list Disciplined Agile Delivery and the Scaled Agile Framework as the two main approaches of DevOps. They are better described as frameworks for scaling agile across larger organizations, and either may include DevOps practices. For Pulse Fitness, the payoff is the rule that go-live must not disrupt active bookings. Small, tested releases, rolled out studio by studio, are far safer than one big switch.
+
+## Custom Methodologies
+
+Very few organizations follow a textbook method to the letter. A custom methodology starts from a high-level framework and adapts it to the context, the system and the team. A common pattern combines two ideas from this lecture. Object-oriented modeling supplies structure, with use cases and a class model, and agile delivery supplies the rhythm, with short iterations that produce working software. Customizing is legitimate, but it takes discipline. Keep the purpose of every practice you adopt, so you know why the daily meeting exists. Write down what you chose and why, so the next team does not have to guess. And revisit the choice at regular retrospectives. The classic failure is cherry-picking. A team adopts the comfortable practices, such as short daily meetings and a task board, while dropping the ones that keep quality up, such as automated tests. Six months later it is moving fast in a direction that nobody can safely change.
+
+## The Unified Process: Four Phases
+
+The grid on screen puts the four phases across the top and the workflows down the side. The Unified Process, or UP, was developed by Grady Booch, Ivar Jacobson and James Rumbaugh, the same people who shaped the Unified Modeling Language. It maps out when and how to use UML techniques in an object-oriented project. The key idea is that it is two-dimensional. Time runs across phases, and the kind of work runs down workflows. There are four phases. Inception decides whether the project is worth doing. The team makes the business case, assesses technical, economic and organizational feasibility, and sets a rough scope. At Pulse Fitness, the feasibility analysis and project charter you already wrote are inception work. Elaboration comes next. It establishes the vision and the architecture, captures most of the requirements, plans the project in detail, and, crucially, goes after the biggest risks first. In elaboration, you prove the hard parts work before you commit to building everything else.
+
+## Construction, Transition and the Workflows
+
+Construction is where most of the programming happens. The team builds the remaining system in iterations, with configuration and change management keeping the growing pile of work under control. Transition is about getting the system into users' hands. That means testing with real users, fixing defects, training, and deployment. Now the other dimension. The workflows come in two groups. The engineering workflows are business modeling, requirements, analysis, design, implementation, testing and deployment. The supporting workflows are project management, configuration and change management, and environment, which means the tools and process infrastructure the team works in. Every iteration passes through several of these workflows, in different amounts. Requirements work peaks in elaboration, but it never fully stops. Implementation peaks in construction, but some of it continues into transition. The bars on the grid on screen show that shape, as a stylized picture of emphasis rather than measured effort.
+
+## Two Warnings About the Unified Process
+
+Two warnings about UP. First, phases are not workflows. Elaboration is a stretch of time. Requirements is a kind of activity that appears in several phases. That is why the common claim that UP is just waterfall with UML diagrams is wrong. In UP, you can discover a requirement in construction, and you do the requirements work then. Second, UP exists in enhanced forms that extend it beyond delivery, with a production phase and extra enterprise workflows. If you need the exact list, verify it against the course text. For Pulse Fitness, elaboration is where you test the riskiest assumptions early. Can the booking system really integrate with the existing payment gateway? Does the Booking state machine handle the waitlist, the cancellations and the no-shows? You want those answers in the first months, while there is still time to change the design.
+
+## Recap
+
+Recap. DevOps unites development and operations with continuous integration, delivery and monitoring. A custom methodology adapts a framework to context but keeps each practice's purpose. The Unified Process has four phases and ten workflows, and phases are time while workflows are kinds of work.
+
+## Bridge to Part 5
+
+That is Part 4. We now know the main methods and the families they belong to. In Part 5 we begin with a second short exercise, on the equipment tracker. Then we turn your intuition into explicit rules for choosing a methodology, with the methodology picker, a timeline of when users first see working software, and the idea of a hybrid.

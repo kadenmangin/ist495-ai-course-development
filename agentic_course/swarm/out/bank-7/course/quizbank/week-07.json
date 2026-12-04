@@ -1,0 +1,1014 @@
+{
+  "id": "week-07-quiz",
+  "kind": "quiz",
+  "week": 7,
+  "title": "Week 7 Quiz: Behavioral modelling: activities, interactions and state",
+  "minutes": 15,
+  "items": [
+    {
+      "id": "w07-q01",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7a",
+      "ref": "week-07-a#forks-and-joins",
+      "objective": "CO-6",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w07-q01-v1",
+          "prompt": "A draft Book a Class activity diagram has a decision after the capacity check, with one path that takes a seat and one that adds the member to the waitlist. Both paths must rejoin into one flow before a confirmation is shown. Which node should bring them together?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A merge node"
+            },
+            {
+              "id": "b",
+              "t": "A join node"
+            },
+            {
+              "id": "c",
+              "t": "A fork node"
+            },
+            {
+              "id": "d",
+              "t": "An activity final node"
+            }
+          ],
+          "answer": "a",
+          "explain": "The two paths are alternatives, so only one of them ever carries the token, and a merge lets whichever arrives first continue. See Week 7 Lecture A, Forks and joins.",
+          "feedback": {
+            "b": "A join waits for every incoming flow, so it would wait forever for the path that was never taken.",
+            "c": "A fork splits one flow into several; it does not bring flows together.",
+            "d": "An activity final node would end the whole activity before the confirmation."
+          }
+        },
+        {
+          "id": "w07-q01-v2",
+          "prompt": "After a member is checked in, the front desk shows a confirmation and the system records attendance. These two steps are independent, but 'Update class roster' must wait until both are finished. Which pair of nodes models this?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A fork before the two steps and a join after them"
+            },
+            {
+              "id": "b",
+              "t": "A decision before the two steps and a merge after them"
+            },
+            {
+              "id": "c",
+              "t": "A fork before the two steps and a merge after them"
+            },
+            {
+              "id": "d",
+              "t": "A decision before the two steps and a join after them"
+            }
+          ],
+          "answer": "a",
+          "explain": "A fork starts both independent paths, and a join holds the token until both have arrived. See Week 7 Lecture A, Forks and joins.",
+          "feedback": {
+            "b": "A decision sends the token down only one path, so the other step would never run.",
+            "c": "A merge does not wait, so 'Update class roster' would run twice, once per path.",
+            "d": "A decision runs only one path, so the join would wait forever for the other."
+          }
+        },
+        {
+          "id": "w07-q01-v3",
+          "prompt": "A reviewer finds a join node drawn where the yes and no paths of a decision meet again in the Cancel a Booking diagram. What happens when the process runs?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The process waits forever for the path that was not taken"
+            },
+            {
+              "id": "b",
+              "t": "The process continues twice, once per path"
+            },
+            {
+              "id": "c",
+              "t": "The process ends at once"
+            },
+            {
+              "id": "d",
+              "t": "The process picks the path with the shorter guard"
+            }
+          ],
+          "answer": "a",
+          "explain": "A join waits for a token on every incoming flow, but a decision sends the token down exactly one flow, so the join never fires. See Week 7 Lecture A, Forks and joins.",
+          "feedback": {
+            "b": "That is what a merge on parallel paths does, not a join on alternative paths.",
+            "c": "Ending the activity is the job of a final node, not a join.",
+            "d": "Guards belong to the decision, and the join does not choose between paths."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q02",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7a",
+      "ref": "week-07-a#who-does-it",
+      "objective": "CO-6",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w07-q02-v1",
+          "prompt": "In the Cancel a Booking activity diagram, the system sends a seat-opened message to the next waitlisted member, and that member reads it. Which placement of the two actions in swimlanes is correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Send in the PBMS lane, read in the Next in line lane"
+            },
+            {
+              "id": "b",
+              "t": "Both in the PBMS lane"
+            },
+            {
+              "id": "c",
+              "t": "Both in the Next in line lane"
+            },
+            {
+              "id": "d",
+              "t": "Send in the Next in line lane, read in the PBMS lane"
+            }
+          ],
+          "answer": "a",
+          "explain": "Each action goes in the lane of the party that performs it. The system sends and the waiting member reads. See Week 7 Lecture A, Who does it.",
+          "feedback": {
+            "b": "The system does not read the message; the member does.",
+            "c": "The member does not send the message; the system does.",
+            "d": "The lanes are swapped: the system sends and the member reads."
+          }
+        },
+        {
+          "id": "w07-q02-v2",
+          "prompt": "In the Check In at Front Desk activity diagram, the associate selects a member from the roster and the system then marks the booking CheckedIn. In which lane does 'Mark booking CheckedIn' belong?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The PBMS lane"
+            },
+            {
+              "id": "b",
+              "t": "The front desk associate lane"
+            },
+            {
+              "id": "c",
+              "t": "The Member lane"
+            },
+            {
+              "id": "d",
+              "t": "The studio manager lane"
+            }
+          ],
+          "answer": "a",
+          "explain": "The system performs the status change, even though the associate triggered it, so the action sits in the PBMS lane. See Week 7 Lecture A, Who does it.",
+          "feedback": {
+            "b": "The associate selects the member; the system performs the marking.",
+            "c": "The member only arrives and does not perform this step.",
+            "d": "The studio manager takes no part in this step."
+          }
+        },
+        {
+          "id": "w07-q02-v3",
+          "prompt": "In the Log an Equipment Issue activity diagram, the coordinator types a description of the fault and the system stores it. In which lane does 'Enter fault description' belong?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The equipment coordinator lane"
+            },
+            {
+              "id": "b",
+              "t": "The PBMS lane"
+            },
+            {
+              "id": "c",
+              "t": "The maintenance vendor lane"
+            },
+            {
+              "id": "d",
+              "t": "The studio manager lane"
+            }
+          ],
+          "answer": "a",
+          "explain": "A lane holds the actions its party performs. The coordinator enters the text, while the system's own step is storing it. See Week 7 Lecture A, Who does it.",
+          "feedback": {
+            "b": "The system stores the text, but the typing is the coordinator's action.",
+            "c": "The vendor does not take part until the fault has been reported and reviewed.",
+            "d": "The studio manager does not enter the description in this use case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q03",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7a",
+      "ref": "week-07-a#reading-the-page",
+      "objective": "CO-6",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w07-q03-v1",
+          "prompt": "In the Cancel a Booking sequence diagram, the message cancel(now) is drawn higher on the page than the message confirm(). What does that tell you?",
+          "options": [
+            {
+              "id": "a",
+              "t": "cancel(now) happens earlier than confirm()"
+            },
+            {
+              "id": "b",
+              "t": "cancel(now) is more important than confirm()"
+            },
+            {
+              "id": "c",
+              "t": "The sender of cancel(now) is closer to the left edge"
+            },
+            {
+              "id": "d",
+              "t": "cancel(now) is a synchronous call and confirm() is not"
+            }
+          ],
+          "answer": "a",
+          "explain": "Time runs down the page, so a higher message happens earlier. See Week 7 Lecture A, Reading the page.",
+          "feedback": {
+            "b": "Vertical position carries no importance; it shows order in time.",
+            "c": "Horizontal position only shows which participants talk to each other.",
+            "d": "The kind of message depends on the arrowhead and line style, not the height."
+          }
+        },
+        {
+          "id": "w07-q03-v2",
+          "prompt": "A teammate sketches a sequence diagram for Check In at Front Desk with the lifelines running left to right and the messages drawn as vertical arrows. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Lifelines run down the page and messages are horizontal, because time runs downward"
+            },
+            {
+              "id": "b",
+              "t": "Nothing is wrong, since the direction is a matter of taste"
+            },
+            {
+              "id": "c",
+              "t": "Lifelines should be drawn as solid lines"
+            },
+            {
+              "id": "d",
+              "t": "Messages should be drawn only between the actor and the first object"
+            }
+          ],
+          "answer": "a",
+          "explain": "Participants are spread across the top and each lifeline hangs down from its head box. Messages are horizontal arrows and time runs down. See Week 7 Lecture A, Reading the page.",
+          "feedback": {
+            "b": "UML fixes the layout: lifelines are vertical and time runs downward.",
+            "c": "Lifelines are dashed, not solid.",
+            "d": "Messages go between any two lifelines, not only from the actor."
+          }
+        },
+        {
+          "id": "w07-q03-v3",
+          "prompt": "In the Cancel a Booking sequence diagram, 'show receipt' is drawn below confirm(). The activity diagram, however, shows the receipt and the promotion on parallel paths. How should you read the order in the sequence diagram?",
+          "options": [
+            {
+              "id": "a",
+              "t": "It is one chosen order, because a sequence diagram must place messages in some order even when the process does not require one"
+            },
+            {
+              "id": "b",
+              "t": "The receipt must always be shown after the promotion in the real system"
+            },
+            {
+              "id": "c",
+              "t": "The activity diagram is wrong and must be redrawn in sequence"
+            },
+            {
+              "id": "d",
+              "t": "The receipt is optional because it is drawn last"
+            }
+          ],
+          "answer": "a",
+          "explain": "The activity diagram can say there is no required order, while a sequence diagram has to draw one. The story, the same steps and outcomes, is what must match. See Week 7 Lecture A, Mapping one to the other.",
+          "feedback": {
+            "b": "The use case treats the two as independent, so the lower position is only a drawing choice.",
+            "c": "The two diagrams need not match line for line, only in the story they tell.",
+            "d": "Position does not mark a step as optional; an opt fragment does."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q04",
+      "type": "multi",
+      "points": 1,
+      "week": 7,
+      "lecture": "7a",
+      "ref": "week-07-a#mapping-one-to-the-other",
+      "objective": "CO-4",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w07-q04-v1",
+          "prompt": "A team turns the Cancel a Booking activity diagram into a sequence diagram. Which TWO mappings are correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A decision with guards becomes an alt or opt fragment with the same guards"
+            },
+            {
+              "id": "b",
+              "t": "A fork and join become a par fragment, or one chosen order"
+            },
+            {
+              "id": "c",
+              "t": "A swimlane becomes a loop fragment"
+            },
+            {
+              "id": "d",
+              "t": "The activity final node becomes a destroy cross on every lifeline"
+            },
+            {
+              "id": "e",
+              "t": "A merge node becomes a create message"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A decision maps to alt or opt, and parallel paths map to par or to one chosen order. See Week 7 Lecture A, Mapping one to the other.",
+          "feedback": {
+            "c": "A swimlane maps to an actor or a lifeline, not to a repetition fragment.",
+            "d": "The activity final maps to nothing; the interaction simply stops.",
+            "e": "A merge maps to the end of the fragment where flows rejoin."
+          }
+        },
+        {
+          "id": "w07-q04-v2",
+          "prompt": "A team turns the Check In at Front Desk activity diagram into a sequence diagram. Which TWO mappings are correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A swimlane becomes an actor or a lifeline for that party"
+            },
+            {
+              "id": "b",
+              "t": "An action becomes one or more messages, often a call and a reply"
+            },
+            {
+              "id": "c",
+              "t": "The activity final node becomes a par fragment"
+            },
+            {
+              "id": "d",
+              "t": "A decision becomes a loop fragment"
+            },
+            {
+              "id": "e",
+              "t": "A join node becomes a create message"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "Lanes become participants and each action becomes messages behind it. See Week 7 Lecture A, Mapping one to the other.",
+          "feedback": {
+            "c": "The activity final has no counterpart; the interaction ends when no more messages are drawn.",
+            "d": "A decision becomes an alt or opt fragment; a loop is for repetition.",
+            "e": "A join is the end of parallel paths, which a par fragment covers; it is not a create message."
+          }
+        },
+        {
+          "id": "w07-q04-v3",
+          "prompt": "The Cancel a Booking use case says the system confirms the next member only if the waitlist is not empty. A team maps the activity diagram to the sequence diagram. Which TWO mappings are correct?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The guarded step becomes an opt fragment guarded by the waitlist not being empty"
+            },
+            {
+              "id": "b",
+              "t": "A merge becomes the end of the fragment where the flows rejoin"
+            },
+            {
+              "id": "c",
+              "t": "A fork becomes an alt fragment"
+            },
+            {
+              "id": "d",
+              "t": "A swimlane becomes an alt fragment"
+            },
+            {
+              "id": "e",
+              "t": "The activity final node becomes a destroy cross on every lifeline"
+            }
+          ],
+          "answer": [
+            "a",
+            "b"
+          ],
+          "explain": "A conditional step becomes an opt, and a merge shows up where a fragment ends and the flows rejoin. See Week 7 Lecture A, Mapping one to the other.",
+          "feedback": {
+            "c": "A fork maps to a par fragment or one chosen order, since all its paths run.",
+            "d": "A swimlane maps to a participant, not to a fragment.",
+            "e": "The activity final maps to nothing in a sequence diagram."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q05",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7a",
+      "ref": "week-07-a#pulse-fitness-worked-example",
+      "objective": "CO-4",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w07-q05-v1",
+          "prompt": "A member cancels a Confirmed booking before class starts. The class was full, but nobody is on the waitlist. Which description matches the Cancel a Booking sequence diagram?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The alt takes its first operand, ClassSession answers nextInLine() with none, the inner opt is skipped and the receipt is shown"
+            },
+            {
+              "id": "b",
+              "t": "The alt takes the else operand and b replies refused(reason)"
+            },
+            {
+              "id": "c",
+              "t": "ClassSession sends confirm() to the next Booking even though none exists"
+            },
+            {
+              "id": "d",
+              "t": "The first opt is skipped because the booking held no seat"
+            }
+          ],
+          "answer": "a",
+          "explain": "The booking held a seat, so the outer opt runs and asks nextInLine(). The reply is none, so the nested opt is skipped. See Week 7 Lecture A, Pulse Fitness worked example.",
+          "feedback": {
+            "b": "The else operand is only for a booking that cannot be cancelled.",
+            "c": "The nested opt is guarded by a next booking existing, so no confirm() is sent.",
+            "d": "A Confirmed booking does hold a seat, so the first opt does run."
+          }
+        },
+        {
+          "id": "w07-q05-v2",
+          "prompt": "A member cancels a Confirmed booking after the class has already started. Which description matches the Cancel a Booking diagrams?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The alt takes the else operand: b replies refused(reason), the screen shows the reason, and nothing changes"
+            },
+            {
+              "id": "b",
+              "t": "b becomes Cancelled and the receipt is still sent"
+            },
+            {
+              "id": "c",
+              "t": "b becomes Cancelled and the seat is offered to the waitlist"
+            },
+            {
+              "id": "d",
+              "t": "b becomes NoShow because the class has started"
+            }
+          ],
+          "answer": "a",
+          "explain": "The guard on cancelling a Confirmed booking is that the class has not started, so the refusal path runs and no state changes. See Week 7 Lecture A, Pulse Fitness worked example.",
+          "feedback": {
+            "b": "The refusal path changes nothing, so no receipt is sent for a cancellation that did not happen.",
+            "c": "Nothing is cancelled, so no seat is opened.",
+            "d": "NoShow is reached by classEnds in the Booking machine, not by a refused cancel."
+          }
+        },
+        {
+          "id": "w07-q05-v3",
+          "prompt": "A member cancels a Confirmed booking before class starts, the class is full and another member is waiting. Which pair of Booking state machine transitions fires, one for the cancelled booking and one for the waiting booking?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Confirmed to Cancelled on memberCancels, and Waitlisted to Confirmed on spotOpened"
+            },
+            {
+              "id": "b",
+              "t": "Confirmed to Cancelled on memberCancels, and Waitlisted to Cancelled on memberCancels"
+            },
+            {
+              "id": "c",
+              "t": "Confirmed to NoShow on classEnds, and Waitlisted to Confirmed on spotOpened"
+            },
+            {
+              "id": "d",
+              "t": "Requested to Confirmed on capacityChecked, and Waitlisted to Confirmed on spotOpened"
+            }
+          ],
+          "answer": "a",
+          "explain": "The cancelling booking leaves Confirmed on memberCancels, and the first waitlisted booking is promoted on spotOpened. See Week 7 Lecture A, Pulse Fitness worked example.",
+          "feedback": {
+            "b": "The waiting member did not cancel, so memberCancels does not reach that booking.",
+            "c": "NoShow needs classEnds, which has not happened yet.",
+            "d": "The cancelling booking is already Confirmed, so capacityChecked is not involved."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q06",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7b",
+      "ref": "week-07-b#state-or-attribute-the-response-test",
+      "objective": "CO-5",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w07-q06-v1",
+          "prompt": "Which property of a Pulse Fitness Equipment item is best modeled as a state rather than an attribute?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Whether the item is NeedsMaintenance, which changes how it is handled"
+            },
+            {
+              "id": "b",
+              "t": "The serial number printed on the item"
+            },
+            {
+              "id": "c",
+              "t": "The date the item was purchased"
+            },
+            {
+              "id": "d",
+              "t": "The name of the studio where it stands"
+            }
+          ],
+          "answer": "a",
+          "explain": "A state is a condition in which the object reacts to events differently. An item that needs maintenance is handled differently from one in service. See Week 7 Lecture B, State or attribute? The response test.",
+          "feedback": {
+            "b": "A serial number is a value that never changes how the item reacts.",
+            "c": "A date does not change what the item can do.",
+            "d": "The studio name is data about where the item is, not a different way of reacting."
+          }
+        },
+        {
+          "id": "w07-q06-v2",
+          "prompt": "A designer draws the Membership machine with the states ActiveBasic, ActivePremium and ActiveElite. What is the best critique?",
+          "options": [
+            {
+              "id": "a",
+              "t": "Tier fails the response test: members of every tier react to the same events in the same way, so tier should be an attribute"
+            },
+            {
+              "id": "b",
+              "t": "Elite members get a priority waitlist, so every tier needs its own state"
+            },
+            {
+              "id": "c",
+              "t": "State names should never include an adjective"
+            },
+            {
+              "id": "d",
+              "t": "Three states are too few for a membership"
+            }
+          ],
+          "answer": "a",
+          "explain": "The tier changes data, not the way the Membership responds to events, so it is an attribute. The Elite waitlist priority is a rule about ordering waitlists. See Week 7 Lecture B, State or attribute? The response test.",
+          "feedback": {
+            "b": "Priority on the waitlist is a rule for ordering waitlists, not a different life cycle for the membership.",
+            "c": "Names can be adjectives or past participles, such as Frozen or Confirmed.",
+            "d": "The problem is that the three copies add no behavior, not that there are too few."
+          }
+        },
+        {
+          "id": "w07-q06-v3",
+          "prompt": "A developer wants to delete the Frozen state and give an Active membership a Boolean attribute isFrozen, since both carry the same fields. Which argument best supports keeping Frozen as a state?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A frozen membership responds to bookings and billing differently from an active one, so it passes the response test"
+            },
+            {
+              "id": "b",
+              "t": "A Boolean attribute cannot be stored in a database"
+            },
+            {
+              "id": "c",
+              "t": "UML requires at least five states in every machine"
+            },
+            {
+              "id": "d",
+              "t": "A state is needed whenever a date is recorded"
+            }
+          ],
+          "answer": "a",
+          "explain": "The deciding factor is behavior: a frozen membership refuses bookings and pauses billing. See Week 7 Lecture B, State or attribute? The response test.",
+          "feedback": {
+            "b": "Booleans can be stored; storage is not the issue.",
+            "c": "UML sets no minimum number of states.",
+            "d": "Recording a date does not by itself make a state."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q07",
+      "type": "numeric",
+      "points": 1,
+      "week": 7,
+      "lecture": "7b",
+      "ref": "week-07-b#counting-the-pairs",
+      "objective": "CO-6",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w07-q07-v1",
+          "context": "<table><thead><tr><th>Source</th><th>Event</th><th>Target</th></tr></thead><tbody><tr><td>Requested</td><td>capacityChecked</td><td>Confirmed</td></tr><tr><td>Requested</td><td>capacityChecked</td><td>Waitlisted</td></tr><tr><td>Waitlisted</td><td>spotOpened</td><td>Confirmed</td></tr><tr><td>Waitlisted</td><td>memberCancels</td><td>Cancelled</td></tr><tr><td>Confirmed</td><td>memberCancels</td><td>Cancelled</td></tr><tr><td>Confirmed</td><td>checkIn</td><td>CheckedIn</td></tr><tr><td>Confirmed</td><td>classEnds</td><td>NoShow</td></tr><tr><td>CheckedIn</td><td>classEnds</td><td>Completed</td></tr></tbody></table>",
+          "prompt": "The Pulse Fitness Booking machine has seven states (Requested, Confirmed, Waitlisted, CheckedIn, Completed, Cancelled, NoShow) and five events (capacityChecked, spotOpened, memberCancels, checkIn, classEnds). Its transitions are listed above. How many state and event pairs have no transition at all?",
+          "answer": 28,
+          "tolerance": 0,
+          "unit": "pairs",
+          "explain": "Seven states and five events give 35 pairs. The eight transitions fill only seven pairs, because the two transitions on capacityChecked in Requested share one pair, so 35 minus 7 leaves 28. See Week 7 Lecture B, Counting the pairs."
+        },
+        {
+          "id": "w07-q07-v2",
+          "context": "<table><thead><tr><th>Source</th><th>Event</th><th>Target</th></tr></thead><tbody><tr><td>Draft</td><td>submit</td><td>Submitted</td></tr><tr><td>Submitted</td><td>approve</td><td>Approved</td></tr><tr><td>Submitted</td><td>reject</td><td>Cancelled</td></tr><tr><td>Approved</td><td>placeOrder</td><td>Ordered</td></tr><tr><td>Ordered</td><td>deliver</td><td>Received</td></tr><tr><td>Draft, Submitted or Approved</td><td>cancel</td><td>Cancelled</td></tr><tr><td>Ordered</td><td>cancel (guard: not yet shipped)</td><td>Cancelled</td></tr></tbody></table>",
+          "prompt": "The replacement-part order machine has six states (Draft, Submitted, Approved, Ordered, Received, Cancelled) and six events (submit, approve, reject, placeOrder, deliver, cancel). Its transitions are listed above. How many state and event pairs have no transition?",
+          "answer": 27,
+          "tolerance": 0,
+          "unit": "pairs",
+          "explain": "Six states and six events give 36 pairs. Nine pairs have a transition (Draft: submit and cancel; Submitted: approve, reject and cancel; Approved: placeOrder and cancel; Ordered: deliver and cancel), so 36 minus 9 leaves 27. See Week 7 Lecture B, Counting the pairs."
+        },
+        {
+          "id": "w07-q07-v3",
+          "context": "<table><thead><tr><th>Source</th><th>Event</th><th>Target</th></tr></thead><tbody><tr><td>LoggedOut</td><td>submitCredentials</td><td>Authenticating</td></tr><tr><td>Authenticating</td><td>credentialsAccepted</td><td>LoggedIn</td></tr><tr><td>Authenticating</td><td>credentialsRejected (guard: attempts below three)</td><td>LoggedOut</td></tr><tr><td>Authenticating</td><td>credentialsRejected (guard: attempts three or more)</td><td>Locked</td></tr><tr><td>LoggedIn</td><td>signOut</td><td>LoggedOut</td></tr><tr><td>LoggedIn</td><td>sessionTimeout</td><td>LoggedOut</td></tr><tr><td>Locked</td><td>lockoutExpires</td><td>LoggedOut</td></tr></tbody></table>",
+          "prompt": "The login session machine has four states (LoggedOut, Authenticating, LoggedIn, Locked) and six events (submitCredentials, credentialsAccepted, credentialsRejected, signOut, sessionTimeout, lockoutExpires). Its transitions are listed above. How many state and event pairs have no transition?",
+          "answer": 18,
+          "tolerance": 0,
+          "unit": "pairs",
+          "explain": "Four states and six events give 24 pairs. Six pairs have a transition, because the two guarded transitions on credentialsRejected in Authenticating share one pair, so 24 minus 6 leaves 18. See Week 7 Lecture B, Counting the pairs."
+        }
+      ]
+    },
+    {
+      "id": "w07-q08",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7b",
+      "ref": "week-07-b#guards-choosing-between-transitions",
+      "objective": "CO-6",
+      "difficulty": "Analysis",
+      "variants": [
+        {
+          "id": "w07-q08-v1",
+          "prompt": "In the login session machine, two transitions leave Authenticating on the event credentialsRejected. Which pair of guards is exclusive, exhaustive and testable?",
+          "options": [
+            {
+              "id": "a",
+              "t": "[attempts below three] and [attempts three or more]"
+            },
+            {
+              "id": "b",
+              "t": "[attempts below three] and [attempts three or fewer]"
+            },
+            {
+              "id": "c",
+              "t": "[attempts below three] and [attempts above three]"
+            },
+            {
+              "id": "d",
+              "t": "[attempts below three] and [the member forgot the password]"
+            }
+          ],
+          "answer": "a",
+          "explain": "Exactly one of the two guards is true for every value of attempts. See Week 7 Lecture B, Guards: choosing between transitions.",
+          "feedback": {
+            "b": "Both are true when attempts is exactly three, so the guards overlap.",
+            "c": "Neither is true when attempts is exactly three, so the event would be left unhandled.",
+            "d": "The second guard cannot be tested from data the software holds, and it can overlap the first."
+          }
+        },
+        {
+          "id": "w07-q08-v2",
+          "prompt": "In the Booking machine, two transitions leave Requested on the event capacityChecked. Which pair of guards is exclusive, exhaustive and testable?",
+          "options": [
+            {
+              "id": "a",
+              "t": "[seats available] and [class full]"
+            },
+            {
+              "id": "b",
+              "t": "[seats left] and [class full or seats left]"
+            },
+            {
+              "id": "c",
+              "t": "[seats available] and [the waitlist has exactly three members]"
+            },
+            {
+              "id": "d",
+              "t": "[seats available] and [the member seems keen]"
+            }
+          ],
+          "answer": "a",
+          "explain": "A class either has a free seat or is full, so exactly one guard is true in every situation. See Week 7 Lecture B, Guards: choosing between transitions.",
+          "feedback": {
+            "b": "Whenever seats are left, both guards are true, so they overlap.",
+            "c": "A class with no seats and a waitlist of two satisfies neither guard, so the event is left unhandled.",
+            "d": "The second guard is not testable from the data the system holds."
+          }
+        },
+        {
+          "id": "w07-q08-v3",
+          "prompt": "In the Membership machine, two transitions leave Active on the event freezeRequested. Which pair of guards is exclusive, exhaustive and testable?",
+          "options": [
+            {
+              "id": "a",
+              "t": "[no bookings ahead] and [bookings ahead]"
+            },
+            {
+              "id": "b",
+              "t": "[no bookings ahead] and [freeze not yet used this year]"
+            },
+            {
+              "id": "c",
+              "t": "[no bookings ahead] and [more than one booking ahead]"
+            },
+            {
+              "id": "d",
+              "t": "[no bookings ahead] and [the member seems likely to return]"
+            }
+          ],
+          "answer": "a",
+          "explain": "A member either has bookings ahead or does not, so one guard is always true and the other false. See Week 7 Lecture B, Guards: choosing between transitions.",
+          "feedback": {
+            "b": "A member with no bookings ahead who has never frozen makes both guards true.",
+            "c": "A member with exactly one booking ahead makes neither guard true.",
+            "d": "The second guard is a judgment that software cannot test."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q09",
+      "type": "mc",
+      "points": 1,
+      "week": 7,
+      "lecture": "7b",
+      "ref": "week-07-b#the-event-pool-and-deferral",
+      "objective": "CO-6",
+      "difficulty": "Comprehension",
+      "variants": [
+        {
+          "id": "w07-q09-v1",
+          "prompt": "In the Membership machine, Frozen defers changeTier and Active handles it with an internal transition. A frozen member requests a tier change and later sends unfreeze. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "t": "The request waits in the event pool and is applied once the membership is back in Active"
+            },
+            {
+              "id": "b",
+              "t": "The request is discarded as soon as it arrives"
+            },
+            {
+              "id": "c",
+              "t": "The request is applied immediately while the membership is still Frozen"
+            },
+            {
+              "id": "d",
+              "t": "The request turns into an unfreeze event"
+            }
+          ],
+          "answer": "a",
+          "explain": "A deferred event is held in the pool until the state changes, then offered to the new state, where Active handles it. See Week 7 Lecture B, The event pool and deferral.",
+          "feedback": {
+            "b": "Discarding is what happens to an event in a state that neither handles nor defers it.",
+            "c": "Frozen has no transition for changeTier, so it cannot apply the change.",
+            "d": "Deferral never converts an event into another one."
+          }
+        },
+        {
+          "id": "w07-q09-v2",
+          "prompt": "The Pending state in the Membership machine has no transition for memberCancels and does not defer it. A member sends memberCancels while Pending, and then paymentApproved arrives, so the membership becomes Active. Does the earlier cancel request take effect?",
+          "options": [
+            {
+              "id": "a",
+              "t": "No, it was discarded on arrival in Pending and Active never sees it"
+            },
+            {
+              "id": "b",
+              "t": "Yes, it waits in the pool and cancels the membership once Active"
+            },
+            {
+              "id": "c",
+              "t": "Yes, because paymentApproved carries the cancel request with it"
+            },
+            {
+              "id": "d",
+              "t": "No, because Cancelled is the only state that can handle memberCancels"
+            }
+          ],
+          "answer": "a",
+          "explain": "An event that arrives in a state with no transition for it and no defer entry is discarded, not stored. See Week 7 Lecture B, The event pool and deferral.",
+          "feedback": {
+            "b": "Only events listed under defer wait in the pool.",
+            "c": "Events are independent; paymentApproved does not carry another event.",
+            "d": "Active also has a transition for memberCancels, but the event was already gone."
+          }
+        },
+        {
+          "id": "w07-q09-v3",
+          "prompt": "Which statement correctly separates a discarded event from a deferred event in a state machine?",
+          "options": [
+            {
+              "id": "a",
+              "t": "A discarded event is dropped with no effect, while a deferred event waits in the pool and is offered again when the object changes state"
+            },
+            {
+              "id": "b",
+              "t": "A discarded event waits in the pool, while a deferred event fires immediately"
+            },
+            {
+              "id": "c",
+              "t": "Both are errors that stop the machine"
+            },
+            {
+              "id": "d",
+              "t": "A deferred event triggers its transition on its own after a timeout"
+            }
+          ],
+          "answer": "a",
+          "explain": "Discard means the event is dropped. Deferral parks the event until a state that can handle it, and it never triggers anything by itself. See Week 7 Lecture B, The event pool and deferral.",
+          "feedback": {
+            "b": "The roles are reversed.",
+            "c": "In UML neither is an error, although a test engine may report one.",
+            "d": "Deferral only parks an event; a later state change is what offers it again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w07-q10",
+      "type": "short",
+      "points": 1,
+      "week": 7,
+      "lecture": "7b",
+      "ref": "week-07-b#self-transitions-and-internal-transitions",
+      "objective": "CO-6",
+      "difficulty": "Application",
+      "variants": [
+        {
+          "id": "w07-q10-v1",
+          "prompt": "In the Membership machine, Active has the entry action enable booking and the exit action disable booking. A teammate draws changeTier as an arrow from Active back to Active. In two or three sentences, say what goes wrong and what you would draw instead.",
+          "grading": {
+            "groups": [
+              [
+                "exit",
+                "entry",
+                "leave",
+                "leaves",
+                "leaving",
+                "re-enter",
+                "reenter",
+                "enter again",
+                "runs again"
+              ],
+              [
+                "disable",
+                "enable",
+                "switch off",
+                "switched off",
+                "turned off",
+                "booking off",
+                "refused",
+                "can't book",
+                "cannot book"
+              ],
+              [
+                "internal"
+              ],
+              [
+                "inside the state",
+                "without leaving",
+                "stay in",
+                "stays in",
+                "no arrow",
+                "not leave",
+                "does not leave",
+                "doesn't leave"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "A self transition leaves and re-enters Active, so the exit action disables booking and the entry action enables it again, and a member trying to book in between could be refused. Draw changeTier / set tier as an internal transition inside Active, which runs only its effect. See Week 7 Lecture B, Self transitions and internal transitions.",
+          "explain": "A self transition runs exit, the effect and entry, while an internal transition runs only the effect. See Week 7 Lecture B, Self transitions and internal transitions."
+        },
+        {
+          "id": "w07-q10-v2",
+          "prompt": "In the Membership machine, Frozen has the entry action pause billing and the exit action log freeze end. A developer handles a contact-details update while Frozen with an arrow from Frozen back to Frozen. In two or three sentences, say what goes wrong and what you would draw instead.",
+          "grading": {
+            "groups": [
+              [
+                "exit",
+                "entry",
+                "leave",
+                "leaves",
+                "leaving",
+                "re-enter",
+                "reenter",
+                "enter again",
+                "runs again"
+              ],
+              [
+                "log freeze end",
+                "freeze end",
+                "freeze ended",
+                "wrongly",
+                "falsely",
+                "pause billing",
+                "pause again",
+                "paused again",
+                "billing"
+              ],
+              [
+                "internal"
+              ],
+              [
+                "inside the state",
+                "without leaving",
+                "stay in",
+                "stays in",
+                "no arrow",
+                "not leave",
+                "does not leave",
+                "doesn't leave"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The arrow is a self transition, so the object leaves and re-enters Frozen: the exit action logs a freeze end that never happened, and the entry action pauses billing again. Write the update as an internal transition inside Frozen, so only its effect runs. See Week 7 Lecture B, Self transitions and internal transitions.",
+          "explain": "A self transition runs the exit and entry actions even though the state does not really change, while an internal transition does not. See Week 7 Lecture B, Self transitions and internal transitions."
+        },
+        {
+          "id": "w07-q10-v3",
+          "prompt": "In the Membership machine, PastDue has the entry action notify member, the do activity retry the charge and the exit action stop retrying. When a retry is declined, paymentDeclined arrives again while the membership is still PastDue. A teammate draws an arrow from PastDue back to PastDue. In two or three sentences, say what goes wrong and what you would draw instead.",
+          "grading": {
+            "groups": [
+              [
+                "exit",
+                "entry",
+                "leave",
+                "leaves",
+                "leaving",
+                "re-enter",
+                "reenter",
+                "enter again",
+                "runs again"
+              ],
+              [
+                "notify",
+                "notified",
+                "notification",
+                "message again",
+                "again",
+                "stop retrying",
+                "restart",
+                "restarts",
+                "interrupt"
+              ],
+              [
+                "internal"
+              ],
+              [
+                "inside the state",
+                "without leaving",
+                "stay in",
+                "stays in",
+                "no arrow",
+                "not leave",
+                "does not leave",
+                "doesn't leave"
+              ]
+            ],
+            "full": 3,
+            "review_min": 2
+          },
+          "model": "The arrow is a self transition, so the exit action stops the retrying and the entry action notifies the member again each time a retry fails, so the member is notified repeatedly and the retry activity restarts. Draw paymentDeclined as an internal transition inside PastDue, which runs only its effect. See Week 7 Lecture B, Self transitions and internal transitions.",
+          "explain": "A self transition leaves and re-enters the state, so exit and entry run again, while an internal transition runs only its effect. See Week 7 Lecture B, Self transitions and internal transitions."
+        }
+      ]
+    }
+  ]
+}

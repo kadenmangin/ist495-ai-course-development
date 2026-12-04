@@ -1,0 +1,52 @@
+WEEK 12, LECTURE B, PART 3 OF 6
+Anatomy of a Wireframe, Its States, and Screen Flows
+
+[ON-SCREEN FIGURES (upload as sources): 2_Five_Parts_of_a_Wireframe.png at the five parts; 3_Check_In_Button_Rules.png at interactive elements and annotations; 4_Four_States_of_Book_a_Class.png at the four states; 5_Screen_Flow_Booking.png at the screen flow; 6_Flow_Matches_State_Machine.png at the flow and the state machine; 7_Pause_States_Question.png at the pause exercise; 8_Pause_States_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 12, Lecture B, Part 3 of 6. In Part 2 we covered fidelity. Low fidelity answers structure questions, mid fidelity answers wording and realistic-content questions, and high fidelity answers appearance and feel. Cost to change and the urge to defend the details both rise as you climb. So choose the lowest fidelity that answers the question you actually have.
+
+## Five Parts: Layout, Navigation, Content
+
+The figure on screen shows the five parts of a wireframe on the front-desk check-in console. Whatever the fidelity, a wireframe you can build from contains five kinds of information. The figure labels them on a mid-fidelity front-desk check-in console. One, layout regions. The big areas of the screen and their relative size. A header bar, a navigation column, a work area. Regions are the first thing to settle, and the thing a low-fidelity sketch is best at. Two, navigation. How a person moves elsewhere. The console has one destination per front-desk task, Roster, Walk-in, and PT sessions, which means personal training sessions. That follows the earlier rule that navigation should mirror use cases and not database tables. Three, content. The information actually shown. At mid fidelity this is real. Priya Shah, Cycling six a.m., Confirmed, with the Booking state spelled exactly as the model spells it.
+
+## Interactive Elements
+
+The figure on screen shows the rules for the Check in button. Callout four is interactive elements. Buttons, links, fields and toggles, with the conditions under which each one is live. In the figure, Check in works only on a row whose Booking is Confirmed. A Waitlisted row shows a blocked action marked Not yet, because a member on the waitlist does not have a seat. A row that is already CheckedIn shows Done. This is where the state machine becomes a design tool. The Booking state machine allows Confirmed to move to CheckedIn on the check-in event, and it does not allow Waitlisted to do the same. So the screen should not offer a button the model forbids. Showing a clickable button that can only fail is the kind of design flaw that costs a front-desk associate a few wasted seconds each time, repeated across a busy morning.
+
+## Annotations
+
+The fifth part is annotations, and it is the cheapest part to skip and the most expensive to lack. A Check in button on a drawing does not say whether the system shows a confirmation dialog, changes the row in place, or moves the associate to another page. That choice is the feedback principle from Lecture 12A. If you write next to the button, the row changes to CheckedIn at once, with no pop-up, and the message strip shows who was checked in and when, the button stops being decoration and becomes a decision. Without annotations a reviewer has to guess the behavior, and guesses are where misunderstandings begin. A good annotation is short and specific. It states a rule, a condition, or a consequence. It does not say, this is the button for checking in, because the picture already says that. Add what the picture cannot say.
+
+## The Same Screen Has Many States
+
+The figure on screen shows the four states of the Book a class screen. Now the point students most often miss. A wireframe of the happy path is not a finished wireframe. A screen changes with the situation, and each situation needs its own drawing. For Book a class, four states matter immediately. Default, where the member is browsing classes with seats left. Success, where a message says the member is booked and the card shows Confirmed. Full class, where Join waitlist replaces Book and a plain note says the class is full. And not allowed on this plan, which comes from the case packet's tiers. A Basic member has off-peak access only, so a peak-time class shows a reason in place of the Book button. Each of these states traces back to a use case. The main flow of Book a Class gives the first two. The Join Waitlist extension, triggered when the class is full, gives the third. A business rule gives the fourth.
+
+## Prevent the Error
+
+The full-class row is the one most often drawn badly. The tempting design leaves Book clickable and shows an error after the member taps it. The member has done something and been told no, which is exactly the experience that generates complaints. The better design removes the mistake. When the class is full, the button already reads Join waitlist, so the only possible tap is one that works. This is the error prevention principle from Lecture 12A, and a wireframe is where you can apply it, because here the button is a box you can relabel in two seconds. The same idea applies to the plan limit. A Basic member never sees a Book button on a peak class. She sees a reason. That design also answers a stakeholder's likely question, why can I not book this, before she has to ask it.
+
+## From Screens to a Screen Flow
+
+The figure on screen shows the screen flow for booking a class. One wireframe shows a moment. A task usually takes several screens, and the connections between them are part of the design. A screen flow shows them, and it looks very much like a state machine, because it is one. Screens are states, arrows are taps or system events, and the bracketed conditions are guards. Read the figure on screen. The member starts at the class list, taps a class, and reaches class detail. From there, tapping Book under the guard, seats available, leads to the Booked screen, where the booking is Confirmed. Tapping Join waitlist under the guard, class full, leads to the On waitlist screen, where the booking is Waitlisted. Every screen also carries the bottom navigation, which is why the figure does not draw a back arrow from each one. Look at which words the screens show. Booked, On waitlist, Cancelled. They map onto Booking states.
+
+## The Flow and the State Machine
+
+The figure on screen puts the screen flow beside the Booking state machine. Now compare the flow with the Booking state machine. From On waitlist, the system event, spot opens, under the guard, next in line, moves the member to Booked. That is the state machine's transition from Waitlisted to Confirmed on the spotOpened event. Tapping Leave waitlist ends in Cancelled, matching Waitlisted to Cancelled on memberCancels. And a Confirmed booking may be cancelled only before class start, the same guard the canonical machine uses. The correspondence is deliberate. The screen flow is a view of the Booking state machine through the member's eyes. If a screen flow ever offers a move that the state machine forbids, such as a Cancel button on a Completed booking, one of the two is wrong. It is far cheaper to find that out now, with two diagrams side by side, than after the button has been built and a member has pressed it.
+
+## Recap
+
+To recap: every wireframe needs layout regions, navigation, content, interactive elements and annotations. Every screen needs its states, because alternate flows become screens. Prevent errors by designing the button that can only succeed. And draw a screen flow whose screens and guards agree with the Booking state machine.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. You are drawing the wireframe set for Book a class, and Lab 6 will check that your screen definition covers its required states. List every state you will draw, say what the screen shows in each, and name the Booking state, if any, that the member ends in. Think about the main flow, the extension for a full class, and one more case from the plan rules. Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the answer. State one is default, the member is browsing, with seats left and a Book button on each card. No Booking exists yet. State two is success, with a message such as, you are booked for Cycling at six a.m., and the card showing Confirmed. State three is the full class, where Join waitlist replaces Book, and the member ends in Waitlisted. State four is the one that is not a booking at all. A Basic member looks at a peak-time class and sees a reason in place of the Book button, and no Booking is created. That fourth state is the one people forget, because it does not come from the happy path. A fifth, a cancel confirmation that ends in Cancelled, is optional here and useful. Lab 6 checks for default, success and full waitlist at a minimum, so those three are the floor, not the ceiling.
+
+## Bridge to Part 4
+
+That is Part 3. A wireframe shows five parts, every screen shows its states, and a screen flow agrees with the Booking state machine. In Part 4, we cover the seven habits that turn a drawing into good work, and we begin the six-question checklist.

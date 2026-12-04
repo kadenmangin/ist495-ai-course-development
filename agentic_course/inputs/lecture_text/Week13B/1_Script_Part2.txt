@@ -1,0 +1,52 @@
+WEEK 13, LECTURE B, PART 2 OF 6
+From Requirement to Decision: The Chain, the Levers, Availability and the Decision Log
+
+[ON-SCREEN FIGURES (upload as sources): 2_Chain_and_Seven_Levers.png at the chain and levers; 3_Cache_Chain_N1_N2.png at one chain; 4_D1_Consequences.png at consequences of D one; 5_Availability_Arithmetic.png at availability; 6_Decision_Log.png at the log; 7_Pause_Availability_Question.png at the pause exercise; 8_Pause_Availability_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture B, Part 2 of 6. In Part 1 we saw that fast and secure are adjectives, and a usable requirement has a quality, a measure, a threshold and a condition. A percentile target keeps the unlucky cases visible, targets are proposals until the sponsor confirms them, and the seven PBMS targets are about quality, not size.
+
+## The Four-Link Chain
+
+The figure on screen shows the four-link chain, and the seven levers. A decision is justified when you can walk a chain from a stakeholder concern to a physical choice, and back again. Use four links. First, the requirement, which is the measurable target. Second, the question the architecture must answer. Third, the lever, which is a general technique that could answer the question. Fourth, the decision, which is the specific choice you make for Pulse, with its price. The reason to use all four is that people argue about decisions, but they should be arguing about requirements. If a developer proposes a cache and the sponsor asks why, you walk back along the chain. The cache answers a question about round trips, the round trips come from a response time target, and that target is something the sponsor confirmed. Now the sponsor is not arguing with a technology preference. The sponsor is arguing with their own requirement, and that is a much better conversation.
+
+## Seven Levers
+
+You will reach for the same handful of levers again and again. Placement means moving a software function to a different node, which is what Lecture 13A did with the four functions and the tiers. Replication means running more than one copy of something so that one failure does not stop the service. Caching means keeping a copy of data near the user so the user does not wait for a distant system. Isolation means putting a risky or regulated activity inside someone else's system so yours never touches it. Encryption and access control make captured data unreadable and limit who can reach it. Standardization means one shared structure for every site, so growth is adding rows instead of designing again. And familiarity means reusing interaction patterns people already know, so training stays short. Seven levers, and almost every Pulse decision today is one of them wearing a costume.
+
+## One Chain, N One and N Two
+
+The figure on screen shows the chain for N one and N two, and the single decision that answers both. Follow one chain all the way. N one wants a fast check-in at the desk. A check-in that works only by calling the cloud passes through the studio Wi-Fi, the Internet, a load balancer, the application server and the database, and then back. Every hop adds delay, and on a bad afternoon the Wi-Fi alone can add seconds. The same chain fails completely during an outage, which is exactly what N two forbids. One lever answers both questions, and it is caching. Decision D one puts today's roster, with each member's booking status, on the tablet, plus a queue of check-in events waiting to be sent. The tablet confirms the check-in against its own copy in a fraction of a second and syncs in the background. One decision, two requirements served. Hold on to that idea, because it is why the matrix we draw later has columns with more than one green cell.
+
+## The Consequences of D One
+
+The figure on screen shows the consequences of decision D one. A careful analyst writes down the consequences of a decision immediately, so let us do that for D one. First, the roster is now a copy on a portable device. That strains N five, and we will come back to it. Second, the copy can be stale. A member who cancelled a minute ago still looks confirmed on the tablet. The Booking state machine tells you what to do. Confirmed moves to CheckedIn on the check-in event, with the guard that it is the class day and the class has not ended. Confirmed moves to Cancelled when the member cancels before class start. When the queued check-in reaches the server and the booking is already Cancelled, the server's state wins, and the desk sees a needs-review flag. Third, the queue holds only check-in events. A walk-in or a payment that needs the server waits for the connection. That limit is a decision too. The sponsor must hear that offline mode means checking in members who already booked, not running the whole studio.
+
+## The Arithmetic of Availability
+
+The figure on screen shows the arithmetic of availability. Now N three. Ninety-nine point five percent availability. A thirty-day month has forty-three thousand two hundred minutes. Half a percent of that is two hundred sixteen minutes, or three hours thirty-six minutes of allowed downtime in the month. Look at the neighbors. Ninety-nine percent allows four hundred thirty-two minutes, which is seven hours twelve minutes. Ninety-nine point nine percent allows only forty-three point two minutes. Each extra nine is roughly ten times less downtime, from ninety-nine to ninety-nine point nine, and the cost of the architecture climbs with it. So a legitimate analyst question for the sponsor is which nine do you really need, and what does a missed minute cost the business? On a Saturday morning with a class starting every hour at four studios, that answer is not obviously the same as on a Tuesday afternoon.
+
+## Two Rules of Availability
+
+Two small rules explain most availability design. Rule one: parts in a chain, where each is needed, multiply. Two parts that are each up ninety-nine point nine percent of the time give a chain that is up about ninety-nine point eight percent of the time. A chain is always less available than its weakest part. Rule two: parts in a redundant pair, where either one can serve, fail together only when both are down. Two independent instances that are each up ninety-nine percent of the time are both down about one hundredth of one percent of the time, a pair availability of ninety-nine point nine nine percent. Treat these numbers as an illustration of the idea, not a promise. Real failures are not always independent, switching over takes a moment, and whatever sits in front of or behind the pair can still be a single point of failure. That is why the PBMS design pairs D two, two application instances, with D three, a standby database. Replicate one tier and leave another single, and you pay for resilience and do not receive it.
+
+## The Decision Log
+
+The figure on screen shows the decision log. Each decision earns a short record, in the spirit of lightweight architecture decision records. Four fields carry most of the value. Which requirement does it answer. Which options were considered. What does it cost, which means its consequences. And who owns the acceptance of that cost. For D one, the answers are N one and N two, the alternative rejected is always calling the server, and the consequences are that N five is strained, data can be stale, and walk-ins and payments need a connection. The owner is the operations lead. For D two, the answer is N three, the alternative is one bigger instance, the consequence is extra hosting cost and a need for sessions that do not depend on one instance, and the owner is the hosting partner. Keep the log beside the diagram. The diagram says what is deployed where. The log says why, and what you gave up.
+
+## Recap
+
+Recap. Walk the chain from requirement to question to lever to decision. Seven levers cover most choices. One decision can serve several requirements, and each carries consequences. Availability is arithmetic: minutes of allowed downtime, chains that multiply, and pairs that need nothing shared. Write every decision in a log with its owner.
+
+## Pause and Try It
+
+Take a moment, and pause here if you like. The question is on screen. After the budget talk, the sponsor says she wants ninety-nine point nine percent availability instead of ninety-nine point five. How many minutes of downtime does that allow in a thirty-day month? Which single part of the current design would worry you first? And what must change about how you patch the system? Take as long as you need.
+
+## The Answer
+
+The answer is on screen. Here is the walkthrough. Ninety-nine point nine percent of forty-three thousand two hundred minutes leaves forty-three point two minutes. That is five times less than the two hundred sixteen the sponsor had before. Now ask where one failure still stops everything. The two application instances are a pair, and the database has a standby. But the load balancer in front of them is single. If it fails, the pair is unreachable, and a pair nobody can reach is no pair at all. A managed balancing service that is itself redundant, or a second balancer, is the likely answer. Next, the standby has to take over inside the allowance, so failover time is now part of the requirement. And planned maintenance counts as downtime unless you avoid it. With two instances you patch one at a time, a rolling patch, and users never notice. Finally, tell the sponsor the price, and ask what a missed minute is worth.
+
+## Bridge to Part 3
+
+That is Part 2. Walk the chain from requirement to question to lever to decision, count minutes of allowed downtime, and write every decision in a log with an owner. In Part 3, we bring it all together in the trace matrix.

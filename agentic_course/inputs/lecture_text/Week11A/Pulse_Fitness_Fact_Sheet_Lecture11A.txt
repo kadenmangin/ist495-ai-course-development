@@ -1,0 +1,59 @@
+Pulse Fitness fact sheet, Lecture 11A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 11AIST 420 Systems Analysis and Design. Data management layer: persistence, files, relational and NoSQL databases. Use this sheet to check names,
+numbers and rules; the lecture script wins on conflicts. Volumes beyond the case packet, the retention period, member counts and sensor numbers are
+illustrative assumptions.
+Persistence, the layer and files
+Persistence Copying an object's state (attribute values) from volatile RAM to non-volatile storage, and rebuilding the object later. A booking, member and
+maintenance record persist; a highlighted screen row need not.
+Three steps, one rule 1 Select the storage format (11A). 2 Map classes to it (11B). 3 Design the data access classes (11B). Rule: independence. Business classes never
+build SQL; only data access classes talk to storage, so a change happens in one place.
+File, database, DBMS File: records for one kind of processing. Database: related data shared by many programs. DBMS: stores, answers queries, controls access, handles
+concurrency, recovers after a crash. A bare file does none of these.
+Sequential, random Sequential: front to back, any record length; unsorted file of 10,000 records averages about 5,000 reads per lookup. Random access: fixed length
+(illustrative 64 bytes), booking 6 starts at (6 - 1) x 64 = 320, seek then read. Index file maps keys to positions.
+Five file roles Master: core long-lived records (members). Lookup: fixed validation values (class types, four studios, seven statuses: Requested, Confirmed,
+Waitlisted, CheckedIn, Completed, Cancelled, NoShow). Transaction: changes to apply (day's sign-ups, freezes). Audit: who, what, when (cancellation
+log). History: archived past records (retention period is an assumption). Roles survive inside a database as tables.
+Batch update Old master plus sorted transaction file, read in order, give the new master: 1001 Basic, none, Basic; 1002 Basic, upgrade, Premium; 1003 Premium,
+freeze, Frozen. Trap: a transaction file is a list of changes; a database transaction is a group that succeeds or fails together.
+Relational databases
+Tables and keys Rows are records, columns are attributes. Primary key identifies a row; foreign key stores another table's primary key. Referential integrity: a booking
+cannot name a missing member, and a member with bookings cannot be deleted without dealing with them. SQL is declarative and set-oriented.
+PBMS slice members (PK member_id, name, email unique, joined_on); bookings (PK booking_id, FK member_id, FK session_id, status, created_at);
+class_sessions (PK session_id, FK studio_id, topic, starts_at, capacity); studios (PK studio_id, name, address). bookings is the junction table: many to
+many, with its own facts. Ask of each pair: one to many (foreign key on the many side) or many to many (junction table)?
+Transactions, ACID Cancel plus promote is one transaction (Python sqlite3: with conn: commits on success, rolls back on error). Atomicity: all or none. Consistency: valid
+state to valid state (status values, unique email, foreign keys). Isolation: concurrent work does not interfere (two members, last Riverside 6 a.m. seat;
+lock the class row). Durability: committed work survives a crash (log written first).
+Pause answers Crash between cancel and promote: atomicity. Two members got the last seat: isolation. Booking lost after a power cut: durability. Status Maybe
+saved: consistency.
+Normalization 1NF: one value per cell (two phones in one cell: separate table). 2NF: non-key columns depend on the whole key (member name in bookings: move to
+members). 3NF: no non-key depends on another non-key (studio address in class_sessions: move to studios). Assignment 5: use a table from your
+own schema.
+Lab 5 SQLite runs inside the program, one file. It parses foreign keys but enforces them only if each connection runs PRAGMA foreign_keys = ON. The data
+layer refuses to delete a member who still has bookings: billing history, no-show records and attendance evidence would disappear.
+Other families, NoSQL and where data lives
+OODBMS, ORDBMS OODBMS stores objects directly: extent (all instances), OID that never changes, native inheritance; ObjectDB, ObjectStore; tied to one language, thin
+reporting. ORDBMS is relational plus user-defined types, arrays, JSON columns (PostgreSQL); mismatch reduced, not removed. Impedance
+mismatch: inheritance, references, identity, pointer hop versus join. MongoDB is not an OODBMS.
+NoSQL models Key-value (Redis, DynamoDB): fetch by key, no questions across values. Document (MongoDB, Couchbase): nested JSON-like documents,
+duplication cost. Graph (Neo4j, Neptune; Cypher): follow edges, not needed at Pulse. Time-series (InfluxDB, TimescaleDB): timestamped streams.
+In-memory (Redis, Ignite): cache; stale copies; never decides a seat.
+Volume check Check-ins: 180 a weekday and 250 a weekend day per studio, about 1,400 a week per studio, about 5,600 across four. Hypothetical sensors: about 35
+machines per studio, a reading every 10 seconds, 8,640 per machine per day, about 302,000 per studio, about 1.2 million a day. More than 1,000 to 1.
+Consistency Eventual consistency: if updates stop, copies converge; until then a read can be old. Cut link: refuse some requests (transfer, last seat) or answer and
+reconcile later (likes count). Many products let you choose per operation.
+Cloud, distributed, fog Cloud: provider runs it, pay by usage; no database administrator at Pulse; depends on the network. Distributed: replication (copies) and sharding (split
+by key); active-active needs a conflict rule; Pulse needs replication only (about 9,000 members). Fog: a node per studio (Riverside, Uptown, Harbor,
+Eastgate; Northside planned) with local store and check-in queue, synced when the link returns. Offline conflict (cancelled online, checked in at the
+desk): a business rule; propose door check-in wins once class has started.
+Choosing, and the Pulse plan
+Six questions Data shape, consistency, query patterns, scale, skills, cost; also existing systems and maturity. Default relational; polyglot persistence needs a named
+reason for every store (cache, audit table, local node).
+Plan Up to 160 classes a week x 20 capacity = 3,200 rows a week, 166,400 a year (ceiling). 1 Members, studios, staff: relational. 2 Sessions and bookings:
+relational in transactions. 3 Equipment: relational. 4 Home-screen schedule: cache over the database, short expiry. 5 Cancellation audit: append-only
+table. 6 Lookups: small tables. 7 Old bookings: history table. 8 Outage check-in: local store and queue. 9 Sensors: time-series only if added.
+Left out No graph (reverse if a recommendation feature is approved); no document store (JSON column first); no OODBMS (SQL skills, one language).
+Mistakes NoSQL as replacement; MongoDB called object-oriented; one format for everything; a cache as source of truth; confusing the two transactions.
+Next Lecture 11B: data access layer. Lab 5 and Assignment 5 (Part B architecture, Part C schema of six or more tables) are assigned this week.

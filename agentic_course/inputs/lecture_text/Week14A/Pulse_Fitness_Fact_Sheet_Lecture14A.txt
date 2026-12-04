@@ -1,0 +1,58 @@
+Pulse Fitness fact sheet, Lecture 14A (the pack contains this same one-lecture sheet in each of its six parts; it is shown once)
+
+Pulse Fitness Fact Sheet: Lecture 14AIST 420 Systems Analysis and Design. System construction: programming, documentation and testing. Use this sheet to check names, numbers and
+rules; the lecture script wins on conflicts.
+Construction and the analyst
+Construction Builds every part of the system: software, documentation and new operating procedures. Programming and testing form a loop (write, test, fix, test
+again). A program is finished when its tests pass.
+Configuration and change
+management
+Record which version is in which environment, which tests ran against it, who approved each change and which documents changed. A pass for an
+unidentified build is worth little.
+Analyst's four jobs Assign programmers; coordinate activities (one written interface, such as the spelling of Confirmed, Waitlisted, CheckedIn); manage the schedule
+(construction and testing in months 5 to 7 of 8; ClassSpot sunset fixed); keep the models alive (cancel at class start: guard is before class start, so not
+allowed). Weak models are expensive in construction.
+Chain to tests Each test plan comes from a model: 13 test types (unit 2, integration 4, system 5, acceptance 2).
+Language and culture
+Eight criteria Platform and domain fit; team skills and hiring pool; ecosystem (libraries, SDK for the payment gateway); performance (about 180 weekday check-ins
+per studio); integration (SQL, gateway); maintainability and longevity; security properties; cost. Decide in writing, with criteria.
+PBMS choice Screens: TypeScript or JavaScript. Booking service: partner's strength, gateway SDK and test tools decide. Data layer: SQL.
+Hofstede Six: power distance; individualism vs collectivism; masculinity vs femininity (competition vs cooperation); uncertainty avoidance; long vs short-term
+orientation; indulgence vs restraint. National averages from one multinational: questions, not predictions. When a distributed team is silent, ask for
+something written.
+Documentation
+Principles Built throughout, not in the last week. Agile Manifesto: working software over comprehensive documentation, and the items on the right still have value.
+System documentation For programmers and analysts: use cases, class diagram and Booking state machine, schema, deployment diagram and decision log (13B), interface
+contracts, build steps, runbook (promote the standby). Keep with the code under configuration management.
+User documentation Reference (look up one function, by feature), procedure (one task, numbered steps), tutorial (learn a component, in order). Choose by the reader's
+question. Topics (interface, use cases, glossary) plus navigation controls (contents, index, search, links, help button). Use the screen's words.
+Documentation testing: follow every procedure as written.
+Testing
+Purpose Exposes gaps between behavior and what it should be; cannot prove no errors. Expected result is written before the run; without one, it is an
+observation.
+Object-oriented difficulty Inheritance, encapsulation, polymorphism, state.
+Four stages and pyramid Unit, integration, system, acceptance. Many cheap tests at the base. A heuristic, not a textbook rule. Each level sees defects the others cannot see
+cheaply. Driver calls the unit; stub stands in for what it calls.
+Unit Black-box: from CRC cards, class diagram, contracts. Partitions and boundaries: checkCapacity with capacity 20, test 0, 19, 20, 21. White-box: from
+the code; cancel method has four paths plus the start-time boundary.
+Integration (4) User interface; use case; interaction (stubs, add one class at a time); system interface (approved, declined, timeout, repeated message; N4 no card
+numbers stored).
+System (5) Requirements (with regression), usability (N7), security, performance (N1: 95 percent within 2 seconds at the 6 a.m. rush), documentation.
+Acceptance (2) Alpha: internal users, test data. Beta: real users, real data, usually no formal plan. Agree criteria first.
+Security and the test plan
+Controls Administrative (policies, training), technical (role-based access, encryption, lockout, remote wipe), physical (locked docks). A test for each; negative
+tests for forbidden actions; role by use case grid with no empty cells.
+Three kinds of work Authorization and access control; authentication and data protection (search for card-number patterns, N4); disaster recovery (promote standby,
+restore backup, remote wipe). Use synthetic data in alpha; hire expertise for important systems.
+Test plan template Front part: scope, stages and types, environment and data, roles and schedule, entry and exit criteria, risks. Test case: ID, title, traces to, stage and
+type, preconditions, steps, expected, actual, result. Detail in Lecture 14B.
+Waitlist worked example (illustrative counts)
+Trace FR-02 waitlist when full; FR-03 automatic promotion; Join Waitlist extends Book a Class at "class is full". Transitions: Requested to Waitlisted;
+Waitlisted to Confirmed; Waitlisted to Cancelled.
+Tests Unit TC-U1 to U5 (1 seat left: Confirmed; 0 seats: Waitlisted; next in line: Confirmed; not next: stays Waitlisted; Completed cancel: rejected).
+Integration: sequence, use case, system interface (booking stays Confirmed if message fails). System: 60 requests at a 20-seat class gives 20
+Confirmed, 40 Waitlisted, none twice. Acceptance: alpha and beta at Riverside. Balance: 40, 12, 6 and 3; budget $25,000 for testing and QA.
+Mistakes and next
+Five mistakes Passing run as proof; happy path only; skipping a level; documentation last or the wrong type; security as a finishing coat.
+Next Lecture 14B: test planning and defect tracking workshop. Bring test cases from the in-class activity (equipment module). Then installation, change
+management and social informatics.

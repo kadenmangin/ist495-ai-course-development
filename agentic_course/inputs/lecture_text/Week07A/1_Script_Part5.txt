@@ -1,0 +1,44 @@
+WEEK 7, LECTURE A, PART 5 OF 6
+Three Artifacts, One Use Case: The Six Consistency Checks
+
+[ON-SCREEN FIGURES (upload as sources): 2_Three_Artifacts_Trace.png at the trace; 3_Stepper_Stand_In.png at the stepper; 4_Checks_One_to_Three.png at the first three checks; 5_Checks_Four_to_Six.png at the second three checks; 6_Detail_vs_Contradiction.png at differences and contradictions; 7_Requirement_Change_Ripple.png at a changed requirement; 8_Audit_Day_Before_Review.png at the audit.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 7, Lecture A, Part 5 of 6. In Part 4 we learned that a combined fragment boxes the messages that are conditional or repeated. Alt chooses one operand, opt runs one or skips it, loop repeats, par runs at the same time, and ref points to another diagram. The absence of a message can mean something, like no booking being created. We keep one scenario per diagram, or at most two levels of nesting, and every message is a claim about the class model. Now we compare the whole set.
+
+## Three Descriptions of One Behavior
+
+The trace figure on screen shows how one line of the description lands in each artifact. You now have three descriptions of Book a Class. The use-case description in prose, the activity diagram, and the sequence diagram. They are three views of one behavior, and each does something the others do badly. The prose carries the exact wording and the preconditions and postconditions. The activity diagram shows every branch and every parallel step at a glance. The sequence diagram shows the objects and the order of their requests. The trace figure shows how one line of the description lands in each. Step one becomes an action in the Member lane and a request booking message. Step two becomes an action and a decision, and a self message. Alternate two a becomes a guard, a renewal action and a final node, and an operand of the outer alt. Alternate three a becomes a guard, two actions, and the second operand of the inner alt. The shaded rows are the ones people forget, and the next section is about catching them.
+
+## The Activity Sequence Stepper
+
+The lecture page has an interactive element called the activity sequence stepper, and the figure on screen is a still picture of it. On the page it walks Book a Class one step at a time. You choose a scenario at the top, seats available, class full, or membership not active, and press Next step. The matching element lights up in the activity diagram, and when you switch views, the same step lights up in the sequence diagram. Three panels above the diagram show the use-case step, the activity element and the sequence messages together, so you never lose your place. Watch step five of the main flow. In the activity view, the fork and join light up. In the sequence view, two messages light up in order, and the explanation says why the sequence diagram has to pick one. There is also a box labeled draft with a gap. It leaves the alternate flows out of the sequence diagram. With class full chosen, stepping to the waitlist makes the sequence view report a gap, and that is check two doing its job. Here, treat the figure as a worked trace, and follow the three scenarios by hand on the diagrams you have already seen.
+
+## The First Three Checks
+
+The first three checks are on screen. Models drift apart when requirements change and only one of them is updated. The cure is a short, repeatable check, run whenever one artifact changes. Treat the use-case description as the master, and test the others against it. Check one, steps. Every step of the main flow appears as at least one action in the activity diagram, and at least one message in the sequence diagram. A step with no counterpart is either missing from a diagram, or not really a step. Check two, alternate flows. Every alternate flow in the description is a guarded branch in the activity diagram, and an alt operand or a diagram of its own in the sequence diagram. This one finds the most defects, because alternates are what authors forget. Check three, names and actors. The actors in the use case are the swimlanes and the actor lifelines, and the same verbs describe the same step everywhere, so a reader can search for one phrase and find it in all three.
+
+## The Second Three Checks
+
+The second three checks are on screen. Check four, guards and ends. The guards use the same wording in both diagrams, they are exclusive and complete, and the final nodes match the postconditions in the description. Check five, operations. Every message arrives at an object whose class in the class diagram has that operation, and any operation that no message ever calls gets a question mark. Check six, statuses. Every message that changes a booking's status matches a transition in the Booking state machine, which Lecture 7B draws. For example, a confirm that follows has space corresponds to the transition from Requested to Confirmed. That makes check six the bridge to the next lecture. Notice that checks two and five go beyond the pair of diagrams. They reach back to the use case and across to the class model. That is the whole point. These are not separate drawings. They are one model, seen from five directions.
+
+## Detail Versus Contradiction
+
+The figure on screen shows differences of detail beside contradictions, and which diagram answers which question. Some differences are not inconsistencies. The sequence diagram has to draw add booking above notify confirmed, because messages have an order, while the activity diagram says the two steps are independent. The activity diagram has no objects at all, while the sequence diagram names four. Those are differences of detail, and each diagram is true to the use case. An inconsistency is when one diagram contradicts another. A path that exists in one and not the other, or a guard that says something different. So which diagram do you reach for? What can happen, in what order, and what runs in parallel, an activity diagram. Who is responsible for each step, and where are the hand-offs, an activity diagram with swimlanes. Which object asks which other object, and which operation does each need, a sequence diagram. What statuses can one object be in, and what moves it between them, a state machine diagram.
+
+## When a Requirement Changes
+
+The figure on screen shows the ripple of one changed requirement. The reason all this matters is that requirements change. Suppose the sponsor decides that a member who is offered a waitlist place must accept it. Trace the change. The use-case description gets a new step in alternate three a. The system offers the waitlist, and the member accepts or declines. The activity diagram gains a Member-lane action and a decision with two guards, accepts and declines, and the decline branch needs its own end. The sequence diagram gains an offer message to the member, a reply, and an alt on the answer. The Booking state machine may need a new event. Nothing is finished until all four have been touched. If you update only the description, your diagrams will lie to the next reader, and a lie in a diagram is worse than a gap, because people trust pictures. The six checks are how you know that nothing was forgotten.
+
+## Recap
+
+Quick recap. The description, the activity diagram and the sequence diagram are three views of one behavior, and the description is the master. Six checks keep them honest, steps, alternate flows, names, guards and ends, operations and statuses. A difference of detail is fine. A contradiction is a defect. And when a requirement changes, touch every artifact, or none of them can be trusted.
+
+## The Audit
+
+The figure on screen shows the day-before audit, and the four issues we will find. Let's finish by doing what an analyst does the day before a review. You have drafted Book a Class for Pulse Fitness, and tomorrow the studio managers at Riverside and Harbor will walk through it. Before you let anyone see it, you audit it. You have the use-case description, a draft activity diagram and a draft sequence diagram, and a marker. The method is the six checks, run in order, and each defect you find gets a fix and a reason. We will find four issues, and each one is a different kind of mismatch. Three of them are defects in the drawings. The fourth is not a mistake at all. It is the behavioral model finding a hole in the structural model, which is exactly why we build models in layers. Let's start with the one that finds most defects.
+
+## Bridge to Part 6
+
+That is Part 5. You have six checks, and a use-case description as the master. In Part 6, we run all six on a draft of Book a Class, and find four issues, each a different kind of mismatch. Then we review the five mistakes that cost the most marks, summarize the lecture, and look ahead to state machines.

@@ -1,0 +1,56 @@
+WEEK 13, LECTURE A, PART 2 OF 6
+Client-Based and the Client-Server Family: Two-Tier, Three-Tier and N-Tier
+
+[ON-SCREEN FIGURES (upload as sources): 2_Client_Based_File_Server.png at client-based; 3_Two_Users_Collide.png at two users; 4_Client_Based_Range_and_Mislabel.png at range and mislabel; 5_Five_Architectures_Grid.png at the whole family; 6_Two_Tier.png at two-tier; 7_Three_Tier_One_Booking.png at three-tier; 8_N_Tier_and_Middleware.png at n-tier and middleware.]
+
+## Welcome Back and Recap
+
+Welcome back. Today we are starting Week 13, Lecture A, Part 2 of 6. In Part 1 we saw that the physical architecture layer assigns software to hardware, and produces an architecture, a specification and a deployment diagram. It is driven by nonfunctional requirements. Every application has four functions, presentation, application logic, data access and storage, and three kinds of hardware, clients, servers and the network. We also met server-based, where the server does all four functions.
+
+## Client-Based
+
+The figure on screen shows the client-based architecture, with a file server. When desktop computers became cheap, designers flipped the pattern. In a client-based architecture, the client computers do the screens, the rules and the reaching for data. The server has exactly one job, storing files, so it is called a file server. Here is the catch. The file server does not understand the data. It cannot run a query. So when a client needs to know how many seats are left in session eight twelve, it asks for the entire bookings file. All of it travels across the network. The client counts, and if it adds a booking, it sends the changed file back. Notice that the network traffic grows with the size of the file, not the size of the question. A question that needs one number can move the whole file.
+
+## Two Users, One Seat
+
+The figure on screen shows what happens when Priya and Marcus book at the same moment. Now watch what happens with two users. Priya and Marcus both open the cycling class on Saturday at the same moment. Nineteen of twenty seats are taken. Each client downloads the file, each sees one seat free, each adds a booking, and each sends its copy back. The second upload overwrites the first. Depending on who wins, one booking is lost or the class holds twenty-one people, and nobody has been told. You can fix this by locking the file while someone uses it, but then everyone else waits, which makes the system slow just when it is busiest. There is a second cost. The rules live in the software on every client. To change a rule, you must install a new version on every computer, and any computer that misses the update quietly applies the old rule.
+
+## Is Client-Based a Bad Idea?
+
+The figure on screen shows where client-based fits, and the test that separates it from client-server. Does that make client-based a bad idea? No. It makes it a tool with a range. A shared spreadsheet on a network drive is client-based, and for one equipment coordinator at one studio, tracking a few hundred items, it is a perfectly good answer. The data is small, there is one user at a time, and nothing terrible happens if two people occasionally disagree. The problem arrives when the number of users and the size of the data grow, or when the data has rules that must hold under concurrent use, like a seat limit. For nine thousand members across four studios, with a booking that must never be double-given, it is the wrong answer. The skill is matching the architecture to the load, the rules and the risk.
+
+## A Warning About Labels
+
+One warning before we move on, because labels get tangled. Some course material calls the arrangement with a database server answering queries client-based, and calls it the most common architecture today. Both parts of that are wrong. The test is simple. Ask what the server does. If it only stores and ships files, that is client-based. If it receives a question, runs it against the data and returns an answer, that is client-server, even when there are only two machines in the picture. And the most common modern pattern is not even two-tier. It is three-tier or n-tier client-server, increasingly hosted in the cloud. If a diagram shows a database server running queries and says client-based, say so in an exam.
+
+## Recap
+
+Recap. Server-based puts all four functions on the server. It is simple and controlled, but it scales only by buying a bigger machine and fails all at once. Client-based puts three on the client and uses a file server only to store files, so whole files travel, concurrent changes collide and rules sit on every computer. Both have a place, and neither fits four studios.
+
+## The Whole Family
+
+The figure on screen shows all five architectures in one grid. Here is the whole family on one picture. Five columns, four rows, and a last row that says what crosses the network. The first two columns are the ones we just saw. Now look at the other three. Client-server means the work is split between clients and one or more servers, and the crucial difference from client-based is that the server understands the data. It receives a question and returns an answer, not a whole file. How many kinds of server there are is what gives us the tier count. Two-tier has one kind of server, a database server. Three-tier adds an application server in the middle. N-tier spreads the application logic across several kinds of server. Blue cells in the picture run on the user's own device, plain cells run on a server. Watch the blue shrink as we move to the right.
+
+## Two-Tier
+
+The figure on screen shows the two-tier design. In a two-tier design, the client runs presentation and application logic, and a database server runs the data access logic and storage. This is the classic desktop program talking to a database. Compare the traffic with client-based. A query goes out, count the bookings for session eight twelve, and one number comes back. Not the file, one number. That is a huge improvement, and the database can lock a single row instead of the whole file. But the application logic still runs on the client. A client that holds the rules is called a thick client, or fat client, and the rule change problem returns. Every client also needs a network path to the database, with credentials, which is awkward to secure. It suits an internal program on a modest number of managed computers. It does not suit thousands of member phones that Pulse neither owns nor controls.
+
+## Three-Tier
+
+The figure on screen shows one booking in a three-tier design, and why designers love it. Three-tier fixes this by adding a middle tier. The client runs only the presentation logic and is therefore a thin client. An application server runs the application logic. A separate database server runs data access and storage. Follow one booking. Priya taps Book on her phone. The phone sends one short request, book session eight twelve. It holds no rules and no database login. The application server receives it, applies the tier and capacity rules, and asks the database what it needs. The database counts, inserts the booking and commits it as a single transaction. A short answer, Confirmed, goes back to the phone. The phone never touched the data. Because only the application server talks to the database, the database can sit on a private link where clients cannot reach it at all.
+
+## Why Designers Love Three-Tier
+
+Why do designers love three-tier? Start with change. Suppose Pulse revises the Elite waitlist rule before the spring term. In three-tier, you install the change on the application server, once, and every phone, tablet and browser follows it instantly because none of them contained the rule. In two-tier, you must reach every client, and some will miss it. Then variety. A client in a three-tier design can be anything that can show a screen and make a request. A phone, a tablet, a browser. Then security and scaling. Each tier can be protected and scaled on its own. If bookings surge on Sunday evening, add application servers without touching the database. The price is more machines to run, more layers to build and test, and more places for something to fail. That is why development cost is high.
+
+## N-Tier
+
+The figure on screen shows the n-tier design, and middleware. N-tier goes further. It uses more than three sets of computers by spreading the application logic over two or more kinds of server. The usual case splits the middle. A web server handles the web itself, sessions, routing requests and shaping the reply for a browser or app. An application server holds the business rules. A database server sits behind both. The benefit is independence. Web-facing changes and business-rule changes can be released and scaled separately, possibly by different teams. The cost is another hop for every request, another machine to monitor, and another set of settings that must stay consistent. Let me say this plainly, because students overdo it. More tiers are not better by default. Each tier adds a hop and a failure mode. Add a tier for a named reason, like independent scaling or release, and not before.
+
+## Middleware
+
+One more piece, because it appears in every client-server design. In real systems the software on the client and the software on the server are rarely written by the same people or built on the same products. Middleware is software that sits between them and translates. It hides differences in operating systems, communication protocols and database products, so that the application can ask for data without caring which brand answers. A database connectivity driver is a small example. Middleware is a big reason client-server designs can mix operating systems and vendors, which is why a phone running one system and a server running another can cooperate. It is also one more thing to configure, version and test, and it is part of why client-server costs more to develop than client-based. Nothing here is free, which brings us to the comparison.
+
+## Bridge to Part 3
+
+That is Part 2. In client-server, the server understands the data. Two-tier has a thick client, three-tier adds an application server, and n-tier splits the application logic further. In Part 3, we compare the families, try a pause exercise, and move on to cloud computing.

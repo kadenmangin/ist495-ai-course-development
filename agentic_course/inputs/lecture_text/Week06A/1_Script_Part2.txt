@@ -1,0 +1,48 @@
+WEEK 6, LECTURE A, PART 2 OF 6
+Inside a Class: Attributes, Operations and the Attribute-or-Class Question
+
+[ON-SCREEN FIGURES (upload as sources): 2_Attributes_and_Types.png at attributes; 3_No_Pointer_Attributes.png at the pointer habit; 4_Attribute_or_Class_Tests.png at the four tests; 5_Tier_Becomes_a_Class.png at the tier example; 6_Operations_Methods_Owners.png at operations and ownership; 7_Exercise_Check_In.png at the pause exercise; 8_Check_In_Answer.png at the answer.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 6, Lecture A, Part 2 of 6. In Part 1 we saw that a use case tells you what happens, and a structural model tells you what exists. An object is one particular thing with its own identity. A class is the description shared by every object of that kind. Analysis classes use the language of the business, not of screens or tables. And a class diagram is static: it shows what is true across time, and leaves order to the behavioral models. Our whiteboard has three empty boxes, so now we fill them.
+
+## Attributes
+
+The figure on screen shows typed attributes, an enumeration and a derived attribute. Now what goes inside a class. An attribute is a piece of information that every object of the class holds. It has a name and a type. Start time is a date time. Capacity is an integer. The membership tier is a string, or better, one of a short fixed list of allowed values, called an enumeration, since the case packet gives exactly three tiers: Basic, Premium and Elite. Some attributes are derived. The number of seats left in a session is just capacity minus the number of confirmed bookings, so it can be computed from other things. UML marks a derived attribute with a leading slash, and writing it that way tells the reader the number matters to the business. Whether the system stores it or recomputes it each time is a design question for later. Your job in analysis is only to say the number exists and where it comes from.
+
+## A Habit to Stop Early: No Pointers
+
+The figure on screen compares the two ways of showing a Booking's member. Here is a habit to stop early. An attribute holds a single fact. It does not hold a pointer to another class. Suppose a Booking needs to know its member. Beginners often add an attribute called memberId to Booking, and then also draw a line to Member. You have now said the same thing twice, and the attribute version is database thinking, a choice about how records will be matched, which belongs to design. In the class diagram, the link is the line. The line says the link exists, and the number at the end says how many. So do not write memberId inside Booking. Draw the line instead. The Booking class keeps what is truly its own, such as its status and the time it was created. You will see the same instinct again when we reach multiplicity. A relationship is information about the model, not about a column.
+
+## Attribute or Class? Four Tests
+
+The figure on screen lists the four tests. The most common modeling question is whether something deserves a box or is just a line of text inside a box. Use four tests. First, does it have facts of its own? An email address has none, so it is an attribute of Member. A membership has a tier, a status and start and end dates, so it is a class. Second, does it relate to other things independently? If other classes need to point at it, it needs to be a class. Third, does it change over time on a schedule of its own? A booking has a status that moves through a life cycle, and that is one reason Booking is a class and not just a line between Member and ClassSession. Fourth, is it a single value of something else? Then it is an attribute. Notice that the answer can move with the requirements. The case packet gives only the tier names, so tier is an attribute today.
+
+## When the Answer Changes
+
+The figure on screen shows tier promoted to a class. Let's push on that last point with a hypothetical. Suppose the sponsor says each tier has its own monthly price, its own list of perks, and its own rule about the priority waitlist. Now tier has facts of its own, and it relates to other things. It has been promoted to a class, which we might call MembershipTier, and Membership would link to it. Nothing in the world changed. We simply learned more. That is why good analysts write down decisions that depend on a fact they do not yet have. A note on the diagram that says tier is an attribute until pricing is known saves the next person an argument. It also shows a stakeholder exactly which question to answer, and a precise question is far more useful than a vague worry.
+
+## Operations
+
+The left side of the figure on screen shows an operation, and the method that later implements it. Now the bottom compartment. An operation is a service that objects of a class can be asked to perform, or a rule that they enforce. Confirm is an operation. Cancel is an operation. Check capacity is an operation. In analysis you give it a name a stakeholder would understand and, if it helps, parameters and a result. During design, the team decides how each one actually works, and the code that does it is called a method. That is the whole difference. An operation is the promise in the model, and a method is the implementation. You can have an operation long before anyone picks a programming language. Keep analysis operations at the level of the business. Check capacity is a business operation. Get status and set status are simple access routines that every attribute has, and listing them buries the interesting ones. Leave out screen actions such as click book, too. They describe the interface, not the domain.
+
+## Which Class Owns an Operation?
+
+The right side of that figure shows who owns each operation. Which class owns an operation? Give it to the class that holds the information it needs. A ClassSession knows its own capacity and its own bookings, so check capacity and add booking belong to ClassSession. A Booking knows its own status, so confirm, waitlist, cancel and check in belong to Booking. Sometimes two placements are defensible. A book class operation on Member and an add booking operation on ClassSession could both be argued. Choose the one where the needed knowledge lives, and write one sentence of reasoning, because a reviewer will ask. There is a deeper reason for this habit, called encapsulation. If anyone could set a booking's status to Confirmed directly, the capacity rule could be skipped, and a studio could be overfilled. If status changes only through the booking's own operations, the rule lives in one place and cannot be bypassed. The notation for that decision comes in a few minutes. It is called visibility.
+
+## Recap
+
+Quick recap. An attribute is one typed fact and never a pointer to another class. Four tests decide whether something is an attribute or a class. An operation is the promise in the model, and a method is the code written in design. Give each operation to the class that holds the knowledge needed to do it, and the rule stays in one place.
+
+## Take a Moment: Find the Classes
+
+Take a moment, and pause here if you like. Here is part of the check-in use case. The text is on screen. The associate selects the member from today's class roster. The system verifies that the booking is Confirmed and the class has not yet started. The system marks the booking CheckedIn and shows a confirmation. List the candidate classes, attributes and operations, and say what you would set aside. Give yourself about two minutes.
+
+## Working Through the Answer
+
+The figure on screen shows the answer. Let's check your work. Underline the nouns and you find the member, the roster, the booking, the class, the associate and the confirmation, plus the status values. Three of these are classes. Member, Booking and ClassSession all have facts of their own and relate to each other. The booking's status is an attribute, and Confirmed and CheckedIn are not new things. They are values that attribute can hold, and Week 7 will show how a booking moves between them. The class's start time is an attribute of ClassSession, and the sentence about the class not having started is a comparison against it. The verb is marks, and that becomes a check in operation on Booking, because a booking changes its own status. What do you set aside? The associate is an actor, and this flow stores nothing about her. The roster is just the day's bookings for one class session, so a separate class would repeat what a line already says. The confirmation is an output. If you caught most of that, you just did textual analysis.
+
+## Bridge to Part 3
+
+That is Part 2. An attribute is one typed fact and never a pointer to another class. Four tests decide between an attribute and a class. And an operation goes to the class that holds the knowledge it needs. In the exercise you just underlined nouns and marked verbs, which is the heart of a technique called textual analysis. In Part 3, we turn that habit into a procedure, and run it on the full Book a Class description.

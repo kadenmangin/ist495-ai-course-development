@@ -1,0 +1,48 @@
+WEEK 4, LECTURE B, PART 4 OF 6
+Document Analysis, Observation, and Comparing the Techniques
+
+[ON-SCREEN FIGURES (upload as sources): 2_Document_Analysis.png at the document analysis sections; 3_Observation.png at the observation sections; 4_Technique_Heatmap.png at the comparison sections; 5_Plan_Order.png at the plan sequence.]
+
+## Welcome Back and Recap
+
+Hello, and welcome back to Week 4, Lecture B, Part 4 of 6. In Part 3 we finished the interview, with five steps, three kinds of question, and a choice between top-down and bottom-up. We saw that a JAD session brings ten to twenty stakeholders together with a facilitator, scribes and ground rules. And we saw that a questionnaire gives reach and low cost, with a plan needed against self-selection. Now we turn to the last two techniques, and then compare all five.
+
+## Document Analysis: What to Look For
+
+The figure on screen lists what to look for in the documents of the as-is system. The fourth technique is document analysis. You study the artifacts of the current system to learn how work is really done today. That current system is called the as-is system. At Pulse Fitness the candidates are plentiful. The ClassSpot configuration and exports. FitBill's report templates. The paper equipment binder and its spreadsheet. The complaint log. Any written cancellation policy. What should you look for? Fields people added. A note scrawled in a margin, a sticky note on a form, or an extra column in the equipment spreadsheet shows a need that the official system never served. If associates type phone numbers into a free-text notes field, there is a requirement hiding there: the system needs a proper phone number field. Look also for fields nobody uses. A box that is always blank may reflect a requirement that no longer exists. And look for rules in writing. Does the policy say members can cancel up to two hours before class? Check whether the front desk actually follows it.
+
+## Document Analysis: Data to Migrate, and Its Limits
+
+Documents also show you the data you will need to migrate. They reveal what information exists, how it is formatted, and how clean it really is, which matters for the data migration line in the project budget. Document analysis needs no one's calendar and no special training, which makes it a good first step. You can do it on a Sunday with a laptop. It also sharpens everything that follows, because your interview questions get better when you already know the forms. Its limit is that documents record the designed process, not the lived one. They tell you what, not why. They can be out of date, and the most important rules, the unwritten ones, are exactly the ones that never reach a document. So treat documents as a set of hypotheses to check. Pair them with observation, which is what we turn to next, and with interviews that ask people about the oddities you found.
+
+## Observation and the Hawthorne Effect
+
+The figure on screen shows the three cautions that come with observation. The fifth technique is observation. You watch people do the work, either from the side or by shadowing them for part of a shift. People forget parts of their routine. They describe the official version. They do some things so automatically that they never mention them. Observation catches the gap between what people say and what they do, and it is a valuable check on what interviews and questionnaires told you. Sit through a Saturday morning rush at one studio, and you may see a shouted head count or a sticky note that nobody would think to describe. But observation has a famous problem, the Hawthorne effect. People who know they are being watched often change their behavior, usually by working more carefully or following the official procedure to the letter. The name comes from productivity studies at the Hawthorne Works, a Western Electric factory, in the early twentieth century. How those studies should be interpreted is still debated, but the practical lesson is sound.
+
+## Reducing Bias, Periodic Activity and Limited Breadth
+
+How do you reduce the Hawthorne effect? Explain your purpose, stay in the background, observe for long enough that people relax, and do not interrupt or correct them. Then there is a second trap, periodic activity. A single shift misses whatever happens weekly, monthly or seasonally. Month-end billing runs. The January membership surge. The quarterly equipment inspection. None of these appear on a random Tuesday. So ask people what happens at other times, and schedule observation to catch the rare but important events. A third limit is breadth. You can only be in one place at a time, so a day at Uptown does not tell you how Eastgate differs. Because of that, treat observation as a validation step. It confirms or challenges what the other techniques suggested. It is rarely enough on its own, and it is at its best when you arrive knowing what to look for.
+
+## Recap
+
+Recap. Document analysis is cheap and shows the designed as-is system, so look for added fields, unused fields and written rules. Observation shows what people actually do, but beware of the Hawthorne effect and of periodic activity that one shift will miss.
+
+## Five Questions for Comparing Techniques
+
+The figure on screen lists the five questions that we use to compare techniques. No technique does everything, so let's compare them. To compare, ask five questions about how each technique works. Depth. How much detail and reasoning does it give about each topic? Breadth. How many people, or how much of the organization, does it reach? Integration. Does it bring different views together and resolve their conflicts, or leave you to reconcile separate pieces afterward? User involvement. Do users shape the requirements, or are they only asked or watched? And cost. How much analyst and stakeholder time and money does it consume? I want you to hold on to something important. The ratings you are about to see are not facts handed down from a table. They follow from how each technique works. If you understand the mechanism, you can rebuild any cell yourself, and you can adjust it when your project is different.
+
+## Reading the Heatmap: Interviews and JAD
+
+The heatmap on screen gives the ratings. Darker cells mean more of the quantity, and for cost, more expensive. Start with interviews. They are deep, because you can probe, and narrow, because each takes an hour of one person's time. Notes from separate interviews are not reconciled until you do it yourself, so integration is low. User involvement is medium, because people answer your questions but do not set the agenda. Cost is medium, mostly analyst hours. Now JAD. It is deep, and it has the highest user involvement, because the users work on the requirements themselves. It is the best at integration, because disagreements surface live. Breadth is medium, because you reach more people than one interview, but only the ten to twenty who attend. Cost is medium. It is many people-hours at once, plus a facilitator, but it can replace a long run of separate interviews, so the real cost depends on what it replaces. Notice that no row is simply better than the others. Each trades something for something else.
+
+## Reading the Heatmap: Questionnaires, Documents and Observation
+
+Questionnaires have the widest reach for the lowest cost per respondent, but depth is low and users are answering, not collaborating. Document analysis covers the whole formal process, often years of history across all four studios, at low cost. It is shallow about people's reasons, and it involves no users at all. Observation gives fairly rich insight into actual behavior, so I rate its depth medium, but only for whatever happens to occur in the window you watch. Breadth is low. Cost is medium, once you count the hours spent waiting for the interesting moment to happen. Where the information comes from also differs. Document analysis and observation describe the as-is system. Interviews, JAD and questionnaires can also ask about problems and improvements, and interviews and JAD can explore the to-be system, the one you are about to build. You might disagree with one of my ratings. That is fine, if you can explain it from the mechanism.
+
+## Building a Plan: A Reasoned Order
+
+The figure on screen shows the suggested order for Pulse Fitness, with a reason at every step. A plan combines techniques so the strengths of one cover the weaknesses of another, and the order matters because early steps make later ones cheaper. Here is a defensible sequence for Pulse Fitness. One, document analysis first. It costs the least, needs no one's calendar, and gives you the vocabulary and the questions for interviews. Two, interviews, for depth by role, across the hierarchy. Three, a JAD session to bring the conflicts into one room, such as instructor flexibility versus front-desk speed. Four, a questionnaire to test how widespread each need is among members and staff. Five, observation to confirm what you now believe against real behavior at a peak shift. Each step feeds the next. The documents shape the interviews, the interviews decide the JAD agenda, the JAD results become questionnaire items, and observation checks the whole picture. That chain of reasons, not the list itself, is what makes it a plan.
+
+## Bridge to Part 5
+
+That is Part 4. We have all five techniques, a way to compare them, and a first plan order in which each step feeds the next. In Part 5 we look at other defensible orders and at the bias risk that each technique carries. Then we try a second exercise, and add storyboards, prototypes and the use of artificial intelligence.

@@ -1,0 +1,13 @@
+
+=== Verifier (plain code, not the agent) ===
+PASS required files exist
+PASS nothing written outside the write list
+PASS no key-like text in written files
+PASS lecture_check 11a
+PASS script_tools 11a
+PASS originality 11a
+PASS widget_smoke persistence-chooser
+
+Files written: course/lectures/week-11-a.md, course/lectures/scripts/week-11-a-script.md, course/lectures/diagrams/w11a-relational-schema.svg, course/lectures/diagrams/w11a-where-data-lives.svg, course/lectures/diagrams/w11a-sql-vs-document.svg, course/lectures/diagrams/w11a-persistence-formats.svg, course/lectures/diagrams/src/w11a_diagrams.py, docs/assets/widgets/persistence-chooser.js
+Real repo unchanged: True
+Seconds: 1  Tokens: 0
