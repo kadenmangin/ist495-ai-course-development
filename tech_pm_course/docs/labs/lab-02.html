@@ -85,6 +85,7 @@ Implement every function below. Run:  pytest labs/lab-02/tests -v
 """
 from __future__ import annotations
 
+# Starter file for Lab 02. Replace each `raise NotImplementedError` with working code; the docstrings say what every function must do.
 
 class CPMError(ValueError):
     """Raised for an invalid activity network (bad ref, cycle, bad duration)."""
@@ -251,15 +252,21 @@ class CPMError(ValueError):
 
 
 def _index(activities: list[dict]) -&gt; dict:
+    """Validate the activity list and return {id: {id, duration, predecessors}}.
+
+    Raises CPMError for a duplicate id, a negative or non-numeric duration, a task that depends on itself, or an unknown predecessor.
+    """
     idx: dict[str, dict] = {}
     for act in activities:
         aid = act["id"]
         if aid in idx:
             raise CPMError(f"duplicate activity id: {aid!r}")
+        # Durations must be non-negative numbers.
         dur = act["duration"]
         if not isinstance(dur, (int, float)) or dur &lt; 0:
             raise CPMError(f"activity {aid!r} has invalid duration {dur!r}")
         idx[aid] = {"id": aid, "duration": dur, "predecessors": list(act.get("predecessors", []))}
+    # Second pass: now that every id is known, check the predecessor references.
     for aid, act in idx.items():
         for p in act["predecessors"]:
             if p == aid:
@@ -271,28 +278,33 @@ def _index(activities: list[dict]) -&gt; dict:
 
 def _topo_order(idx: dict) -&gt; list[str]:
     """Kahn's algorithm; raises CPMError on a cycle."""
+    # Kahn's algorithm: indeg counts each activity's unfinished predecessors; succ lists who comes after whom.
     indeg = {aid: 0 for aid in idx}
     succ: dict[str, list[str]] = {aid: [] for aid in idx}
     for aid, act in idx.items():
         for p in act["predecessors"]:
             indeg[aid] += 1
             succ[p].append(aid)
+    # Start with the activities that have no predecessors; sorting keeps the order deterministic.
     queue = sorted(a for a, d in indeg.items() if d == 0)
     order = []
     while queue:
         cur = queue.pop(0)
         order.append(cur)
+        # Finishing "cur" frees its successors: when a successor has no unfinished predecessors left, it can be scheduled.
         for s in succ[cur]:
             indeg[s] -= 1
             if indeg[s] == 0:
                 queue.append(s)
         queue.sort()
+    # If some activities were never freed, they sit in a dependency loop.
     if len(order) != len(idx):
         raise CPMError("cycle detected in the activity network")
     return order
 
 
 def successors(activities: list[dict]) -&gt; dict:
+    """Return {id: [ids that directly follow it], sorted}."""
     idx = _index(activities)
     succ = {aid: [] for aid in idx}
     for aid, act in idx.items():
@@ -304,11 +316,14 @@ def successors(activities: list[dict]) -&gt; dict:
 
 
 def forward_pass(activities: list[dict]) -&gt; dict:
+    """Forward pass: earliest start (es) and earliest finish (ef) of every activity, with day 1 as the first working day."""
+    # Process in dependency order so every predecessor's dates are known before its successors.
     idx = _index(activities)
     order = _topo_order(idx)
     out: dict[str, dict] = {}
     for aid in order:
         preds = idx[aid]["predecessors"]
+        # Start the day after the latest predecessor finishes (day 1 if there is none).
         es = 1 if not preds else max(out[p]["ef"] for p in preds) + 1
         ef = es + idx[aid]["duration"] - 1
         out[aid] = {"es": es, "ef": ef}
@@ -316,24 +331,33 @@ def forward_pass(activities: list[dict]) -&gt; dict:
 
 
 def project_duration(activities: list[dict]) -&gt; int:
+    """The project length in days: the latest earliest-finish."""
     fwd = forward_pass(activities)
     return max(v["ef"] for v in fwd.values())
 
 
 def backward_pass(activities: list[dict], forward: dict | None = None) -&gt; dict:
+    """Backward pass: latest start (ls) and latest finish (lf) that still keep the whole project on time.
+
+    forward is the result of forward_pass; it is computed if not given.
+    """
     idx = _index(activities)
     order = _topo_order(idx)
     fwd = forward or forward_pass(activities)
+    # The project finishes on the latest earliest-finish.
     finish = max(v["ef"] for v in fwd.values())
     succ = {aid: [] for aid in idx}
     for aid, act in idx.items():
         for p in act["predecessors"]:
             succ[p].append(aid)
     out: dict[str, dict] = {}
+    # Work from the end backwards, so every successor's late dates are known first.
     for aid in reversed(order):
         if not succ[aid]:
+            # An activity with no successors may finish as late as the project end.
             lf = finish
         else:
+            # Otherwise it must finish the day before its earliest-starting successor must start.
             lf = min(out[s]["ls"] for s in succ[aid]) - 1
         ls = lf - idx[aid]["duration"] + 1
         out[aid] = {"ls": ls, "lf": lf}
@@ -357,8 +381,10 @@ def schedule(activities: list[dict]) -&gt; dict:
     for aid in idx:
         es, ef = fwd[aid]["es"], fwd[aid]["ef"]
         ls, lf = bwd[aid]["ls"], bwd[aid]["lf"]
+        # Total float: how many days the activity can slip without delaying the project.
         total_float = ls - es
         if succ[aid]:
+            # Free float: how many days it can slip without delaying any successor's earliest start.
             free_float = min(fwd[s]["es"] for s in succ[aid]) - ef - 1
         else:
             free_float = finish - ef
@@ -367,6 +393,7 @@ def schedule(activities: list[dict]) -&gt; dict:
             "total_float": total_float, "free_float": free_float,
         }
 
+    # Activities with zero total float are critical: any delay to them delays the project.
     critical = sorted(aid for aid in idx if out[aid]["total_float"] == 0)
 
     # Walk one critical path: from a critical start to a critical successor that
@@ -395,6 +422,7 @@ def schedule(activities: list[dict]) -&gt; dict:
 
 
 def critical_path(activities: list[dict]) -&gt; list[str]:
+    """The activity ids of one critical path, in order."""
     return schedule(activities)["_meta"]["critical_path"]
 </code></pre></div></div></details><div class="prevnext"><a href="lab-01.html"><span class="lbl">← Previous</span>Lab 01</a><a class="next" href="lab-03.html"><span class="lbl">Next →</span>Lab 03</a></div></main>
 <footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>

@@ -86,7 +86,7 @@ source .venv/bin/activate
   Everything is built from `course/plan.json` and the markdown under `course/`; `docs/` is generated output.
 * **Agentic course**: [`agentic_course/README.md`](agentic_course/README.md). The saved run shows 44 jobs (29 lectures, 13 quiz banks,
   midterm, final). Week 9 Lecture B does not exist because Week 9 is the midterm week.
-* **Starter agent**: [`starter_agent/README.md`](starter_agent/README.md) (needs an API key to talk to Claude; see its README for the no-key demo).
+* **Starter agent**: [`starter_agent/README.md`](starter_agent/README.md) (`pip install -r starter_agent/requirements.txt`; needs your API key to talk to Claude, and without one it prints a clear "key missing" message). The LangGraph practice chatbot has its own `requirements.txt` in `starter_agent/practice_chatbot/`.
 * **Technology Project Management course**: [`tech_pm_course/README.md`](tech_pm_course/README.md).
 * **Notes**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/HOW_AI_WAS_USED.md`](docs/HOW_AI_WAS_USED.md).
 

@@ -44,6 +44,8 @@ pytest labs/lab-00/tests -v
 <h2>Submit</h2>
 <p><code>starter/pm_toolkit.py</code> only.</p><h3>Starter: <code>pm_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>starter/pm_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — tiny PM toolkit. Implement the two TODO functions."""
 
+# Starter file for Lab 00. Students replace each `raise NotImplementedError` below with working code, then run the tests in
+# ../tests. The docstrings (including the &gt;&gt;&gt; examples) describe what each function must do.
 
 def is_project(is_temporary: bool, is_unique: bool) -&gt; bool:
     """Return True only if the endeavor is BOTH temporary AND produces a unique result.
@@ -88,19 +90,29 @@ def percent_complete(completed: int, total: int) -&gt; float:
 </table>
 <p><strong>Credit</strong> = all 6 tests pass. <strong>No-credit</strong> = otherwise. There is no partial credit and no write-up for Lab 00. If your environment will not run the tests, contact the instructor during Week 1 — that is the point of this lab.</p>
 <p>Instructor note: to grade against the reference solution, run <code>GRADE_SOLUTION=1 pytest labs/lab-00/tests -v</code>.</p><details class="solution"><summary>Reference solution</summary><div class="solution-body"><h3><code>pm_toolkit.py</code></h3><div class="codeblock"><div class="capbar"><span>solution/pm_toolkit.py</span><button class="copybtn" type="button">Copy</button></div><pre><code>"""Lab 00 — reference solution."""
+# Reference solution for the Lab 00 starter file. Students never see this file; the autograder can be pointed at it
+# (GRADE_SOLUTION=1) to prove the tests are passable.
 
 
 def is_project(is_temporary: bool, is_unique: bool) -&gt; bool:
+    """Return True only when the endeavor is both temporary and produces a unique result (the textbook definition of a project)."""
+    # bool() turns any truthy input (1, "yes") into True or False so the result is always a real bool.
     return bool(is_temporary) and bool(is_unique)
 
 
 def percent_complete(completed: int, total: int) -&gt; float:
+    """Return completed / total as a percentage (a float from 0.0 to 100.0).
+
+    Raises ValueError for a non-positive total, a negative completed count, or completed greater than total.
+    """
+    # Reject impossible inputs first: you cannot divide by zero, and "done" work cannot be negative or exceed the whole.
     if total &lt;= 0:
         raise ValueError("total must be positive")
     if completed &lt; 0:
         raise ValueError("completed must be non-negative")
     if completed &gt; total:
         raise ValueError("completed cannot exceed total")
+    # 100.0 (a float) makes the result a float even when both inputs are integers.
     return 100.0 * completed / total
 </code></pre></div></div></details><div class="prevnext"><span></span><a class="next" href="lab-01.html"><span class="lbl">Next →</span>Lab 01</a></div></main>
 <footer class="sitefoot">ETI 3XX &middot; Technology Project Management &middot; Penn State College of IST &middot; course materials build</footer>

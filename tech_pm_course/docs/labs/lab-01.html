@@ -96,6 +96,7 @@ Implement every function below. Run:  pytest labs/lab-01/tests -v
 from __future__ import annotations
 
 
+# Starter file for Lab 01. Replace each `raise NotImplementedError` with working code; the docstrings say what every function must do.
 class WBSError(ValueError):
     """Raised when a WBS cannot be built (structural problem)."""
 
@@ -284,6 +285,10 @@ class WBSError(ValueError):
 
 
 def _sort_key(node_id: str):
+    """Turn a dotted WBS id such as "1.10" into a list that sorts in natural order, so "1.2" comes before "1.10".
+
+    Numeric segments compare as numbers; text segments sort after numbers, alphabetically.
+    """
     parts = []
     for seg in str(node_id).split("."):
         parts.append((0, int(seg)) if seg.isdigit() else (1, seg))
@@ -297,6 +302,7 @@ def build_index(nodes: list[dict]) -&gt; dict:
     not exactly one root (parent is None); a cycle / disconnected subtree.
     """
     index: dict[str, dict] = {}
+    # Pass 1: copy every node into the index, filling defaults, and reject duplicate ids.
     for node in nodes:
         nid = node["id"]
         if nid in index:
@@ -305,16 +311,19 @@ def build_index(nodes: list[dict]) -&gt; dict:
             "id": nid,
             "parent": node.get("parent"),
             "name": node.get("name", ""),
+            # "or 0" also turns a missing or None effort into 0.
             "effort": float(node.get("effort", 0) or 0),
             "children": [],
         }
 
+    # Pass 2: there must be exactly one root (a node with no parent).
     roots = [n for n in index.values() if n["parent"] is None]
     if len(roots) == 0:
         raise WBSError("no root node (exactly one node must have parent None)")
     if len(roots) &gt; 1:
         raise WBSError(f"multiple root nodes: {sorted(r['id'] for r in roots)}")
 
+    # Pass 3: link each node into its parent's children list, rejecting parents that do not exist.
     for nid, node in index.items():
         parent = node["parent"]
         if parent is None:
@@ -323,6 +332,7 @@ def build_index(nodes: list[dict]) -&gt; dict:
             raise WBSError(f"node {nid!r} references unknown parent {parent!r}")
         index[parent]["children"].append(nid)
 
+    # Natural-sort every children list so output order is stable and predictable.
     for node in index.values():
         node["children"].sort(key=_sort_key)
 
@@ -330,6 +340,7 @@ def build_index(nodes: list[dict]) -&gt; dict:
     root_id = roots[0]["id"]
     seen: set[str] = set()
     stack = [root_id]
+    # Depth-first walk from the root using an explicit stack (no recursion).
     while stack:
         cur = stack.pop()
         if cur in seen:
@@ -344,14 +355,17 @@ def build_index(nodes: list[dict]) -&gt; dict:
 
 
 def is_leaf(index: dict, node_id: str) -&gt; bool:
+    """True if the node has no children (it is a work package)."""
     return not index[node_id]["children"]
 
 
 def leaf_ids(index: dict) -&gt; list[str]:
+    """Ids of all leaf nodes in natural order."""
     return sorted((nid for nid in index if is_leaf(index, nid)), key=_sort_key)
 
 
 def rollup_effort(index: dict, node_id: str) -&gt; float:
+    """Total effort under a node: a leaf's own effort, or the sum of its children's roll-ups (computed recursively)."""
     node = index[node_id]
     if not node["children"]:
         return node["effort"]
@@ -359,6 +373,8 @@ def rollup_effort(index: dict, node_id: str) -&gt; float:
 
 
 def depth(index: dict, node_id: str) -&gt; int:
+    """Depth of a node: the root is 1, its children 2, and so on."""
+    # Walk up through the parents, counting levels, until the root (parent None) is reached.
     d = 1
     parent = index[node_id]["parent"]
     while parent is not None:
@@ -368,6 +384,7 @@ def depth(index: dict, node_id: str) -&gt; int:
 
 
 def max_depth(index: dict) -&gt; int:
+    """Depth of the deepest node in the tree."""
     return max(depth(index, nid) for nid in index)
 
 
@@ -375,21 +392,27 @@ def hundred_percent_violations(index: dict, tolerance: float = 1e-6) -&gt; list[
     """Non-leaf nodes whose *stated* effort is nonzero and disagrees with the
     roll-up of their children. Nodes with stated effort 0 are 'roll-up only' (ok).
     """
+    # Only parents can violate the "100% rule"; leaves have nothing to compare against.
     out = []
     for nid, node in index.items():
         if is_leaf(index, nid):
             continue
         stated = node["effort"]
+        # A parent with stated effort 0 just rolls up its children, which is allowed.
         if stated == 0:
             continue
         rolled = rollup_effort(index, nid)
+        # Compare within a small tolerance because the numbers are floats.
         if abs(stated - rolled) &gt; tolerance:
             out.append({"id": nid, "stated": stated, "rollup": rolled})
+    # Natural-sort the violations by id so results are stable.
     out.sort(key=lambda r: _sort_key(r["id"]))
     return out
 
 
 def wbs_metrics(index: dict) -&gt; dict:
+    """Summary numbers for the whole WBS: node count, leaf count, deepest level and total effort (the root's roll-up)."""
+    # The root is the one node whose parent is None.
     root_id = next(nid for nid, n in index.items() if n["parent"] is None)
     return {
         "node_count": len(index),
@@ -400,6 +423,7 @@ def wbs_metrics(index: dict) -&gt; dict:
 
 
 def dictionary_skeleton(index: dict) -&gt; list[dict]:
+    """One empty planning row per leaf (work package): the planner fills in owner, deliverables, acceptance criteria and predecessors."""
     rows = []
     for nid in leaf_ids(index):
         node = index[nid]
@@ -419,11 +443,13 @@ def dictionary_skeleton(index: dict) -&gt; list[dict]:
 
 def validate(nodes: list[dict]) -&gt; dict:
     """Full report. Never raises; structural problems come back as ok=False."""
+    # Never raise: a structural error is reported in the result instead.
     try:
         index = build_index(nodes)
     except WBSError as exc:
         return {"ok": False, "errors": [str(exc)], "hundred_percent_violations": [], "metrics": None}
 
+    # The "100% rule": a parent's stated effort must equal what its children add up to.
     violations = hundred_percent_violations(index)
     return {
         "ok": len(violations) == 0,

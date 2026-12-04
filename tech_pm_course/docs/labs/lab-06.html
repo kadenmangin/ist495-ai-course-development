@@ -74,10 +74,13 @@ scale where &gt;= 3 is "high".  Standard library only.
 
 Implement every function. Run:  pytest labs/lab-06/tests -v
 """
+# Starter file for Lab 06. Replace each `raise NotImplementedError` with working code; the docstrings say what every function must do.
 from __future__ import annotations
 
+# The engagement scale from lowest to highest.
 ENGAGEMENT = ["unaware", "resistant", "neutral", "supportive", "leading"]
 
+# How and how often to communicate with each quadrant of the power/interest grid. Use this table in comms_plan and analyze.
 _METHOD_BY_QUADRANT = {
     "manage_closely": {"method": "interactive", "frequency": "weekly"},
     "keep_satisfied": {"method": "push", "frequency": "monthly"},
@@ -250,8 +253,11 @@ scale where &gt;= 3 is "high".  Standard library only.
 """
 from __future__ import annotations
 
+# The engagement scale from lowest to highest; a stakeholder's "gap" is the distance along this list.
 ENGAGEMENT = ["unaware", "resistant", "neutral", "supportive", "leading"]
 
+# For each power/interest quadrant, how often and in what way to communicate: "interactive" = two-way meetings,
+# "push" = send updates, "pull" = they look it up when they want, "push_pull" = send plus a place to read more.
 _METHOD_BY_QUADRANT = {
     "manage_closely": {"method": "interactive", "frequency": "weekly"},
     "keep_satisfied": {"method": "push", "frequency": "monthly"},
@@ -265,6 +271,7 @@ class StakeholderError(ValueError):
 
 
 def _is_high(value) -&gt; bool:
+    """True if a power or interest value counts as "high": the words high/h, or a number of 3 or more on a 1-5 scale. Other words raise StakeholderError."""
     if isinstance(value, str):
         s = value.strip().lower()
         if s in ("high", "h"):
@@ -276,6 +283,7 @@ def _is_high(value) -&gt; bool:
 
 
 def power_interest_quadrant(power, interest) -&gt; str:
+    """Place a stakeholder in the power/interest grid: manage_closely, keep_satisfied, keep_informed or monitor."""
     hi_p, hi_i = _is_high(power), _is_high(interest)
     if hi_p and hi_i:
         return "manage_closely"
@@ -287,6 +295,11 @@ def power_interest_quadrant(power, interest) -&gt; str:
 
 
 def salience(power: bool, legitimacy: bool, urgency: bool) -&gt; str:
+    """Mitchell-Agle-Wood salience class from three yes/no attributes (power, legitimacy, urgency).
+
+    Three attributes is "definitive", none is "non_stakeholder", and the classes in between are named for the attributes held.
+    """
+    # True counts as 1, so adding the three flags counts how many attributes the stakeholder has.
     p, l, u = bool(power), bool(legitimacy), bool(urgency)
     count = p + l + u
     if count == 3:
@@ -311,6 +324,7 @@ def engagement_gap(current: str, desired: str) -&gt; int:
     """desired index minus current index on the unaware-&gt;leading scale.
     Positive = needs to move up; negative = currently over-engaged.
     """
+    # Both labels must be on the scale.
     for label in (current, desired):
         if label not in ENGAGEMENT:
             raise StakeholderError(f"unknown engagement level {label!r}")
@@ -326,6 +340,7 @@ def channel_count(n: int) -&gt; int:
 
 def comms_plan(stakeholders: list[dict]) -&gt; list[dict]:
     """One row per stakeholder: name, quadrant, method, frequency."""
+    # ** unpacks the method and frequency for the quadrant into the row.
     rows = []
     for s in stakeholders:
         q = power_interest_quadrant(s["power"], s["interest"])
@@ -340,6 +355,7 @@ def analyze(stakeholders: list[dict]) -&gt; dict:
          "priority_actions": [rows with engagement_gap &gt; 0, biggest gap first,
                               then manage_closely/keep_satisfied ahead of the rest]}
     """
+    # Lower number = more important quadrant, used as a tie-breaker when sorting priorities.
     quadrant_rank = {"manage_closely": 0, "keep_satisfied": 1, "keep_informed": 2, "monitor": 3}
     rows = []
     for s in stakeholders:
@@ -358,6 +374,7 @@ def analyze(stakeholders: list[dict]) -&gt; dict:
         }
         rows.append(row)
 
+    # Priority actions: only stakeholders who must move up, largest gap first, then quadrant importance, then name.
     priority = [r for r in rows if r["engagement_gap"] &gt; 0]
     priority.sort(key=lambda r: (-r["engagement_gap"], quadrant_rank[r["quadrant"]], r["name"]))
     return {
