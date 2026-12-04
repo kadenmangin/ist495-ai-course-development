@@ -15,6 +15,9 @@ The same course was built **two different ways**, and this repository contains b
 The two sites are independent. The agentic one reuses the generative course's *site engine* (page templates, quiz engine, tests)
 but every lecture, quiz bank and exam on it was written by the agents.
 
+**Note for students:** this repository includes instructor material (assignment solutions, lab reference solutions, grading keys and quiz/exam banks with
+answers) because the courses cannot be rebuilt or tested without them. It is a course-development portfolio, not a place to find answers.
+
 ## Folder map
 
 ```
