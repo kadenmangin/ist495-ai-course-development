@@ -7,7 +7,7 @@ booking and membership system).
 
 The same course was built **two different ways**, and this repository contains both so they can be compared:
 
-| | What it is | Folder | Local address |
+| | What it is | Folder | Address once started on your computer |
 |---|---|---|---|
 | **Generative course** | The IST 420 course site built step by step by prompting AI assistants, then checked by tests. 15 weeks of two lectures each (the Week 9 slot B is the midterm information page), with scripts, diagrams and interactive widgets; 13 quizzes, a midterm and a final; 6 assignments; 7 Python labs; a grade tracker, an assignment drop box and AI grading. | [`generative_course/`](generative_course/) | http://localhost:8420 |
 | **Agentic course** ("Agentic Created") | The same course regenerated from scratch by **AI agents**: one agent per lecture, quiz bank and exam, with plain code (not the agents) deciding pass or fail. A compile step then assembles the agents' files into a second, separate site. A live dashboard shows each job. | [`agentic_course/`](agentic_course/) | site http://localhost:8440, dashboard http://localhost:8450 |
@@ -17,6 +17,54 @@ but every lecture, quiz bank and exam on it was written by the agents.
 
 **Note for students:** this repository includes instructor material (assignment solutions, lab reference solutions, grading keys and quiz/exam banks with
 answers) because the courses cannot be rebuilt or tested without them. It is a course-development portfolio, not a place to find answers.
+
+## How to open both course sites on your own computer
+
+The `localhost` addresses above are **not public websites**. They work only after you start the sites on your own computer.
+
+### Option A: the course folder (easiest, includes the videos)
+
+If you were sent the course folder through OneDrive (it is not part of this repository):
+
+1. Download the **whole folder** to your computer. If it arrives as a `.zip`, unzip it first (Windows: right-click, **Extract All**).
+2. Open the folder and double-click **`START_HERE.html`**.
+3. Click **Open the generative course** or **Open the agentic course**.
+
+Nothing to install, no terminal and no API key.
+
+### Option B: from this repository (no videos)
+
+You need macOS or Linux (on Windows use WSL), Git, and Python 3.10 or newer. Check with `python3 --version`;
+if it is older (the one built into macOS can be), install a newer one from [python.org](https://www.python.org/downloads/).
+
+**1. Download and set up (once).** Open a terminal and run:
+
+```bash
+git clone https://github.com/kadenmangin/ist495-ai-course-development
+cd ist495-ai-course-development
+./setup.sh
+```
+
+**2. Generative course.** In the same window:
+
+```bash
+./run_generative_course.sh
+```
+
+When it prints `Open http://localhost:8420`, open <http://localhost:8420> in your browser.
+Lines saying `video part not found` are expected, because the videos are not in this repository.
+
+**3. Agentic course.** Open a **second** terminal window, go into the same `ist495-ai-course-development` folder, and run:
+
+```bash
+./run_agentic_course.sh
+```
+
+When it prints the addresses, open <http://localhost:8440> for the site (titled "Agentic Created").
+The agent dashboard, showing 44 / 44 jobs passed, is at <http://localhost:8450>.
+
+Keep both terminal windows open while you browse. To stop, press Ctrl+C in each. The agentic site keeps running in the
+background until you also run `pkill -f "dev_server.py 8440"`.
 
 ## Folder map
 
@@ -56,26 +104,7 @@ ist495-ai-course-development/
   Anthropic key; without one they say so politely instead of crashing. See "Keys" below.
 * Lecture **videos are not in this repository** (several GB). Video players on the lecture pages will be empty unless you add your own `.mp4` files.
 
-## Quick start (about 3 minutes)
-
-```bash
-git clone <this repository's URL>
-cd ist495-ai-course-development
-./setup.sh                      # one time: creates .venv and installs the packages
-./run_generative_course.sh      # builds the generative course, then serves http://localhost:8420  (Ctrl+C to stop)
-```
-
-In a second terminal window:
-
-```bash
-./run_agentic_course.sh         # builds the agent-made site (http://localhost:8440) and starts the dashboard (http://localhost:8450)
-```
-
-Expected result: the generative course home page at port 8420; at port 8440 a page titled **"IST 420: Systems Analysis and Design
-— Agentic Created"**; at port 8450 a dashboard showing **44 / 44 jobs passed** and a link to the Agentic Created site.
-Each script prints what it is doing.
-
-### Run the tests
+## Tests
 
 ```bash
 source .venv/bin/activate
