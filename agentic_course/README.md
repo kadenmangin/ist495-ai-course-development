@@ -50,7 +50,26 @@ python -m pytest tests -q           # tests of the job list, write guards and bo
 python swarm.py plan                # list the 44 jobs
 ```
 
-## Run the agents yourself (needs your key)
+## Run one agent job with your Claude Code login (no API key)
+
+You need macOS or Linux (on Windows, WSL), and Claude Code installed and signed in (`claude auth login`).
+The run counts against your own Claude usage. From the repository's top folder:
+
+```bash
+./setup.sh                                  # once
+cd agentic_course
+../.venv/bin/python cc_run.py lecture 8b    # one agent writes Lecture 8B, then plain code checks it
+```
+
+The agent's files go to `workspaces/lecture-8b/` and the report to `runs/lecture-8b-<time>/report.json`. The course itself is not changed.
+
+Tested on 2026-12-08 from a fresh download: Lecture 8B passed in about 14 minutes. Keep in mind:
+
+* Only that one lecture job was tested this way, not quiz banks, exams or all 44 jobs. The final run used Claude Code subagents (below).
+* The instructor's reference material and notes are not in this repository, so the originality check is **skipped**, even though it is listed as PASS.
+* New output differs from the saved run.
+
+## Run the agents with CrewAI (needs your API key)
 
 ```bash
 cp .env.example .env                # then edit .env: put YOUR Anthropic key after ANTHROPIC_API_KEY=  (never commit it)
