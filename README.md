@@ -34,8 +34,9 @@ Nothing to install, no terminal and no API key.
 
 ### Option B: from this repository (no videos)
 
-You need macOS or Linux (on Windows use WSL), Git, and Python 3.10 or newer. Check with `python3 --version`;
-if it is older (the one built into macOS can be), install a newer one from [python.org](https://www.python.org/downloads/).
+You need macOS or Linux (on Windows use WSL), Git, and Python 3.10 or newer. `./setup.sh` looks for a new enough Python by itself.
+If it stops and says none was found (the Python built into macOS is 3.9, which is too old), install one from
+[python.org](https://www.python.org/downloads/), open a new terminal window, and run `./setup.sh` again.
 
 **1. Download and set up (once).** Open a terminal and run:
 
