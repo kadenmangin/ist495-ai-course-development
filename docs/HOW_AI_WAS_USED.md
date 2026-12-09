@@ -24,9 +24,3 @@ Plain account for the supervisor (Dr. Kaamran Raahemifar) and anyone reading the
 * Keys: never in the repository, in the generated site or in any notebook; `.env` is git-ignored and each folder ships a `.env.example`.
 * Originality: lecture text is checked against the instructor's reference material so nothing is copied verbatim; slides and the
   textbook are the instructor's and are not included.
-* Honest limits: agents could not look at images, so diagrams need a human visual review; quiz-grading rubrics are drafts until the
-  instructor approves them; a few citations are marked "verify".
-
-## What still needs a human
-
-Visual review of diagrams; instructor approval of rubrics; checking the "verify" citations in Weeks 15A and 15B; adding your own videos.
