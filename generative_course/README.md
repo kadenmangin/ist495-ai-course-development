@@ -174,7 +174,7 @@ The site makes no network requests at runtime, with one optional exception: when
 
 A lecture can also carry recorded video in several parts: list the files under a `parts` key on that lecture in `course/plan.json` (file, title, seconds), copy them into `media/week-NN/`, and run `build_pages.py`. The page then shows one player with a part list that plays the next part automatically. Serve the site with `python3 scripts/serve.py` so the videos can be scrubbed.
 
-All 29 lectures are set up this way, with six parts each (Week 9 has no Lecture B; it is midterm week). **The video files are not in this repository because they are too large.** In a downloaded copy the players appear but have nothing to play, and `build_pages.py` prints `video part not found` for each lecture and leaves the committed page as it is.
+All 29 lectures are set up this way, with six parts each (Week 9 has no Lecture B; it is midterm week). **The video files are too large for the git repository itself**, so they are published on the repository's Releases page. From the top folder, `python3 download_videos.py` (also run by `run_generative_course.sh`) downloads them into `media/week-NN/` and links them into `docs/media/`. Until then the players appear but have nothing to play, and `build_pages.py` prints `video part not found` for each lecture and leaves the committed page as it is.
 
 Lecture scripts are written for roughly one hour of narration each. The pipeline in
 `scripts/video/` is a separate way to build a video from a lecture's scenes file. A lecture

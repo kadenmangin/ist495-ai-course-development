@@ -19,7 +19,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 # ---- Large or generated things that are rebuilt, or not kept in the repo ----
-# Lecture videos (several GB). Put your own .mp4 files in generative_course/media/ if you want video playback.
+# Lecture videos (5.5 GB). They are published on the GitHub Releases page; download_videos.py fetches them into these ignored folders.
 *.mp4
 *.mov
 generative_course/media/*/audio/

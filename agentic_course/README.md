@@ -111,7 +111,7 @@ with the prompt in `swarm/agent_prompt.md`, then calls `python cc_run.py <kind> 
 ## Limits worth knowing
 
 * The saved agent output is the evidence of the real run; rebuilding the site replays it. Re-running agents costs usage/money and gives different text.
-* Lecture videos are not included. If you have videos, put them under `videos/Week_N_Lec_X/*.mp4` (or set `SAD_VIDEO_ROOT`) and the assembler links them.
+* Lecture videos are downloaded by `../download_videos.py` into `videos/Week_N_Lec_X/` (`run_agentic_course.sh` does this for you), and the assembler links them. Without them the lecture pages say "Video coming soon". Set `SAD_VIDEO_ROOT` to use videos kept somewhere else.
 * Agents could not render images, so the SVG diagrams were checked by size estimates, not by eye: review them visually.
 * The files under `swarm/out/` are the agents' own output, kept exactly as accepted by the verifier. They are not hand-commented (the code files there are mostly diagram scripts and widgets); the pipeline code around them is fully commented.
 * Labs, assignments, the syllabus and `plan.json` were not agent-written in this run; they come from the generative course.

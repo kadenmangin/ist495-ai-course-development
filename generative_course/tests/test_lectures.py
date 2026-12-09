@@ -54,7 +54,7 @@ def test_multipart_video_panel(lec):
     from common import DOCS, MEDIA, read
     # Videos are too large to store in the repository, so skip when no .mp4 file is present.
     if not any(f.lower().endswith(".mp4") for _r, _d, fs in os.walk(MEDIA) for f in fs):
-        pytest.skip("lecture videos are not stored in the repository (too large); copy them into media/week-NN/ to run this check")
+        pytest.skip("lecture videos are not downloaded yet; run python3 download_videos.py from the top folder to run this check")
     html = read(os.path.join(DOCS, "lectures", f"{lec['page']}.html"))
     # One video-part element per recorded part, and no placeholder text left over.
     assert html.count('class="vp-part"') == len(lec["parts"])

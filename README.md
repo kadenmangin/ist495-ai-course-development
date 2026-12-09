@@ -32,11 +32,15 @@ If you were sent the course folder through OneDrive (it is not part of this repo
 
 Nothing to install, no terminal and no API key.
 
-### Option B: from this repository (no videos)
+### Option B: from this repository (the videos download automatically)
 
 You need macOS or Linux (on Windows use WSL), Git, and Python 3.10 or newer. `./setup.sh` looks for a new enough Python by itself.
 If it stops and says none was found (the Python built into macOS is 3.9, which is too old), install one from
 [python.org](https://www.python.org/downloads/), open a new terminal window, and run `./setup.sh` again.
+
+The first run also downloads the **lecture videos** (174 files, 5.5 GB, once). They come from this repository's
+[Releases page](https://github.com/kadenmangin/ist495-ai-course-development/releases), so you need an internet connection and
+about 12 GB of free disk space. After that, both sites show every lecture with its six video parts.
 
 **1. Download and set up (once).** Open a terminal and run:
 
@@ -52,8 +56,8 @@ cd ist495-ai-course-development
 ./run_generative_course.sh
 ```
 
-When it prints `Open http://localhost:8420`, open <http://localhost:8420> in your browser.
-Lines saying `video part not found` are expected, because the videos are not in this repository.
+The first time, it downloads the videos before starting, so it can take several minutes. When it prints `Open http://localhost:8420`,
+open <http://localhost:8420> in your browser.
 
 **3. Agentic course.** Open a **second** terminal window, go into the same `ist495-ai-course-development` folder, and run:
 
@@ -67,12 +71,17 @@ The agent dashboard, showing 44 / 44 jobs passed, is at <http://localhost:8450>.
 Keep both terminal windows open while you browse. To stop, press Ctrl+C in each. The agentic site keeps running in the
 background until you also run `pkill -f "dev_server.py 8440"`.
 
+**Shortcut for the generative course only:** run `python3 download_videos.py`, then double-click
+`generative_course/docs/index.html`. It opens in your browser with the videos and needs no server or setup.
+
 ## Folder map
 
 ```
 ist495-ai-course-development/
 ├── README.md                  <- you are here
 ├── setup.sh                   one-time setup (Python virtual environment + packages)
+├── download_videos.py         downloads the 174 lecture videos from the Releases page (the run scripts call it for you)
+├── video_manifest.json        the list of videos with their sizes and checksums
 ├── run_generative_course.sh   build and serve the GENERATIVE course   (port 8420)
 ├── run_agentic_course.sh      build and serve the AGENTIC course + dashboard (ports 8440, 8450)
 ├── requirements.txt           pinned Python packages for both courses
@@ -103,13 +112,13 @@ ist495-ai-course-development/
 * **No API key is needed** to build, view and test either course. Optional features that call Claude (AI grading of written
   answers, the drop box's AI score, the troubleshooting helper, running the CrewAI crew, the starter agent) need your own
   Anthropic key; without one they say so politely instead of crashing. See "Keys" below.
-* Lecture **videos are not in this repository** (several GB). Video players on the lecture pages will be empty unless you add your own `.mp4` files.
+* Lecture **videos** (5.5 GB) are not stored in the code itself. `download_videos.py` fetches them from the Releases page the first time you run either site, and needs internet. `SKIP_VIDEOS=1 ./run_generative_course.sh` skips the download (the video players then stay empty).
 
 ## Tests
 
 ```bash
 source .venv/bin/activate
-(cd generative_course && python -m pytest tests -q)     # about 370 tests; the video-file checks are skipped without videos
+(cd generative_course && python -m pytest tests -q)     # about 370 tests; the video-file checks run once the videos are downloaded
 (cd agentic_course && python -m pytest tests -q)        # the agent pipeline's tests
 ```
 
@@ -142,7 +151,7 @@ browser JavaScript or in the generated site.
 | `python3: command not found`, or Python older than 3.10 | Install Python 3.10+ from python.org, then run `PYTHON=python3.12 ./setup.sh`. |
 | `./setup.sh: Permission denied` | Run `chmod +x setup.sh run_*.sh`, or start them with `bash setup.sh`. |
 | `Address already in use` | Another program is using the port. Stop it, or give the server another port: `generative_course` takes the port as an argument (`python server/dev_server.py 8421`). |
-| Video players are blank | Expected: videos are not in the repo. Add your own files as `generative_course/media/week-NN/week-NN-a-part-N.mp4`. |
+| Video players are blank | The videos were not downloaded. Run `python3 download_videos.py` (needs internet), then reload the page. |
 | Tests for the JavaScript widgets are skipped or fail | Install Node 18+ and run `./setup.sh` again (it installs jsdom). |
 | AI grading says it is not configured | You have not set `ANTHROPIC_API_KEY` in `generative_course/.env`. Everything else works without it. |
 | `run.py` (CrewAI) fails at start | It needs `pip install -r agentic_course/requirements-crewai.txt` (Python 3.10 to 3.13) and your key in `agentic_course/.env`. |

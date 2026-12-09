@@ -35,7 +35,7 @@ node scripts/dev/widget_smoke.js          # every interactive widget under jsdom
 python3 scripts/serve.py
 ```
 
-Lecture videos are not in this repository, so video players on lecture pages are empty and the video-file checks are skipped.
+Lecture videos are not stored in the code itself. `python3 download_videos.py` (run from the top folder; the run scripts call it too) downloads them from the repository's Releases page. Until then the video players are empty and the video-file checks are skipped.
 
 Then open **http://localhost:8420**.
 

@@ -8,7 +8,7 @@ Plain account for the supervisor (Dr. Kaamran Raahemifar) and anyone reading the
 |---|---|
 | **Me (Kaden Mangin, IST 495 intern)** | Chose the approach; wrote the specifications and the Pulse Fitness case; defined the review checklists and the checks that decide whether output is acceptable; ran the pipelines; reviewed results; decided what to fix. |
 | **Claude** (via Claude Code and the Claude desktop app) | Drafted lecture pages, video scripts, SVG diagrams, interactive widgets, quiz questions, assignments, labs, and the site-building and test code, under my direction. In the agentic course, one Claude subagent per job wrote that job's files. |
-| **NotebookLM** | Produced the lecture videos from the scripts and figures (videos are not in this repository). |
+| **NotebookLM** | Produced the lecture videos from the scripts and figures (the videos are published on this repository's Releases page, not in the code itself). |
 | **Plain Python code** | Builds the sites, runs the ~370 tests, and, in the agentic course, decides pass or fail for every agent's output. |
 
 ## Two ways of working, compared
